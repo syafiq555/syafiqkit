@@ -2233,7 +2233,8 @@ function explainerCues(s) {
     whooshes.push({ at: e.at - 0.12, length: 0.35, rising: true, gain: 0.05, pan: 0.2 });
     const b = e.build;
     if (b) {
-      const at = buildAt(e, b) ?? (typing ? start + total / cps + 0.1 : start + words.length * step + 0.15);
+      const typeEnd = sync ? sync[sync.length - 1] + words[words.length - 1].length / cps : start + total / cps;
+      const at = buildAt(e, b) ?? (typing ? typeEnd + 0.15 : start + words.length * step + 0.15);
       if (b.alert) alerts.push({ at: at + (b.kind === 'bar' ? (b.delay ?? 0.7) : 0), length: b.alertLength ?? 0.9 });
       if (b.kind === 'checklist' || b.kind === 'cards') (b.items || []).forEach((_, i) => clicks.push(at + i * (b.every ?? 0.45) + 0.25));
     }

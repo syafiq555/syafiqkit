@@ -7,7 +7,7 @@ Gotchas (critical; full list in ## Critical Gotchas below):
   - SKILL.md is at 4,483 of the 5,000 tokens kept after compaction (06/11/2026): about 500 tokens of room; past that, move detail to references/
   - The ElevenLabs/OpenAI voices have never run with a real key
 Related: tasks/plugin-maintenance/skill-authoring/current.md, decisions/media-and-approvals.md
-Last updated: 2026-11-06
+Last updated: 2026-11-29
 -->
 
 # syafiqkit: motion-clip skill
@@ -197,6 +197,8 @@ Chosen by the user on 2026-10-23, after watching both clips ("seems like no chan
 | Text that would overflow shrinks to fit; text that fits is untouched | A longer hook ran off a vertical frame; the shrink only fires on overflow, so the Autorentic frames stayed byte-identical |
 | `stat` count-up scene beside the `number` merge scene; no citable number means no number beat | The common promo figure ("99.9%", "3x faster") isn't a many-into-one fact |
 | Side-layout camera zoom 60% for `browser` and `none`, 25% for `phone` | Desktop UI text in a widescreen frame was too small at a quarter of the zoom |
+| News-style `explainer` scene as opt-in story fields (1.502.0, 1.503.0) | Explainer films need a headline over a diagram that builds as the voice speaks: kinds `icon`, `checklist`, `cards`, `bar`, `picture`, `dots`, `flow`, `stamp`, `share`, `quote`; `then` + `untilWord` swaps two diagrams on one screen; `typeSync` types each word on its spoken time or a 0.32 s beat, whichever comes first, since waiting for the voice alone left headlines blank 2 s or more. Older stories render byte-identical (checked frame by frame). Example: `templates/examples/einvoice-explainer.story.js`; fields in `references/premium-motion.md#explainer` |
+| Captions or stickers over someone's existing footage are out of scope (1.504.0, 29/11/2026) | Every render is an opaque full frame. Found on the video-zikry vlog pack (Running Man style captions for a CapCut edit), where a separate engine was built: a transparent canvas read as PNG into ProRes 4444 (`prores_ks`, `yuva444p10le`), plus a flat `#00B140` green `.mp4` for CapCut, which has no alpha import, with every translucent layer (shadow, vignette, flash) drawn solid or skipped so the key leaves no halos. The skill says so before promising and gives that route |
 | 30 fps, no motion-blur subframes | 20 s at 1080x1920 renders in about 1.5 minutes per format with parallel pages (3 serial, D-hyperframes-trial); the playbook's 60 fps with 4 subframes was not needed for UI motion |
 
 ---
@@ -224,8 +226,8 @@ Chosen by the user on 2026-10-23, after watching both clips ("seems like no chan
 
 ## Last Session
 
-- 06/11/2026, 1.421.3: SKILL.md refreshed (restructure, condense, judgement-prose passes on haiku, then a `/done` review). Sections now run in work order: §0 tools, §1 brief, §2 write the story (ends on the storyboard gate), §3 gather pictures, §4 music and sound (voice-over inside it), §5 review and render (check, contact sheets, draft gate, full renders, mux), §6 deliver. Before, pictures came before the story although the storyboard gate said "before capturing", and music came after the full renders although the draft gate needed `score.wav`. The early stills render now says it catches a missing logo, font or backdrop, since screens are expected missing until §3. 4,865 to 4,483 tokens; the backdrop key list, extra engine options and the four lens questions now live only in `references/voice-captions-backgrounds.md#backdrops`, `references/premium-motion.md` and `references/review-lenses.md`. No engine or script change.
-- Earlier sessions (HyperFrames trial and parallel render, research round two, the Autorentic re-cut at `VOICE_SPEED=0.8` with five-word subtitles) are recorded in D-hyperframes-trial below and decisions/media-and-approvals.md#research-round-two.
+- 29/11/2026: a `/done` pass over 1.503.0 to 1.505.2. Motion review approved the explainer motion (stamp, share count-up, quote sweep, travelling dot, mascot hop). The product reviewer found the footage-overlay route is one sentence in SKILL.md with no script or reference behind it (Next Steps).
+- Earlier sessions (the 06/11 SKILL.md refresh into work order, HyperFrames trial and parallel render, research round two, the Autorentic re-cut) are recorded in Key Technical Decisions and decisions/media-and-approvals.md#research-round-two.
 
 ---
 
@@ -236,6 +238,7 @@ Chosen by the user on 2026-10-23, after watching both clips ("seems like no chan
 - [ ] 🔴 Trigger test in a session started after the upgrades ship ("make a launch clip for X" without the skill name)
 
 ### Next build
+- [ ] 🟠 Overlay-on-footage route has nothing runnable behind it: SKILL.md §"What it does not do" holds only the one-sentence recipe. Either a `references/overlay-on-footage.md` with a minimal transparent and green render, or a pointer to wherever the video-zikry engine gets published; SKILL.md has about 500 tokens of room, so the detail goes in references/
 - [ ] 🟡 Read the Neuron cost of one Klein 4B still in the Cloudflare dashboard (first `image.mjs` run worked 2026-10-21)
 - [ ] 🟡 Read Mixkit's music licence in a browser before any Mixkit track goes into a published film
 - [ ] 🟡 Data-driven batch mode (one story template, one record per clip), from the GitHub Unwrapped and Spotify Wrapped cases

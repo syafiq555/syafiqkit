@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.505.3
+
+**`motion-clip` explainer sounds land with the picture when headlines type with the voice.**
+- Update with `claude plugin update syafiqkit@syafiqkit`.
+- With `typeSync` on, a diagram with no `at` or `atWord` (a checklist, cards, a bar with an alert) had its clicks and alert scheduled from the plain typing speed, up to about half a second before the diagram appeared. The sound cue now uses the same end-of-typing time as the picture.
+- `motion-clip`'s note on captioning existing footage now says which file goes where: the ProRes 4444 file for editors that import transparency (Premiere, Final Cut, DaVinci Resolve), the green `.mp4` for CapCut.
+
 ## 1.505.2
 
 **`/task-docs` shows a skill's frontmatter as a short header instead of a wall of bold text, and long docs and decisions files scroll without redrawing the whole file.**
