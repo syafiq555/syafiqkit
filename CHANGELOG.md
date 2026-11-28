@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.505.4
+
+**`/motion-clip` now has a working recipe for captions and stickers on a video someone already shot.**
+- Update with `claude plugin update syafiqkit@syafiqkit`.
+- New `motion-clip` reference, overlays on existing footage: a small renderer that leaves the background empty and delivers a transparent ProRes 4444 `.mov` for Premiere, Final Cut or DaVinci Resolve plus a green `.mp4` for CapCut's Chroma Key, the rules that stop green halos around shadows and fades, and the checks to run before handing it over (placement on a real frame of the edit, alpha present, clean key). Before, the skill said this was out of scope and gave a one-sentence route.
+- Explainer `stamp` count-ups take `prefix` and `suffix`, so a counting figure can be a percentage or another currency. It still defaults to "RM", so existing films are unchanged (41 stills and the sound cues matched the old template byte for byte).
+- `/task-docs`: the "Show full description" toggle now shows its key, `(m)`, like `Top (u)` beside it.
+- Internal tidy-up in the side pane (shared scroll-to-top and home-folder helpers); no visible change, all 170 tests pass.
+
 ## 1.505.3
 
 **`motion-clip` explainer sounds land with the picture when headlines type with the voice.**

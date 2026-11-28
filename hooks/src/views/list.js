@@ -1,7 +1,6 @@
-import { hostUiInvalidate, hostUiScroll } from '../core/api.js'
-import { DESKTOP_STRIP_ROWS, GROUPS, LIST_FOLD_FROM, LIST_TOP_ROWS, NAME_WIDTH, NARROW_COLUMNS, PANE } from '../core/constants.js'
+import { DESKTOP_STRIP_ROWS, GROUPS, LIST_FOLD_FROM, LIST_TOP_ROWS, NAME_WIDTH, NARROW_COLUMNS } from '../core/constants.js'
 import { clip, clipMiddle, docAgeOf, docLabel, heavyNote, isHeavy, shortName } from '../core/format.js'
-import { state } from '../core/state.js'
+import { scrollPaneToTop, state } from '../core/state.js'
 import { heavyDocs, recentDocs } from '../docs/discovery.js'
 import { paneColumns } from './changes.js'
 import { desktopDocRow, docGauge, windowedRows } from './desktop.js'
@@ -196,7 +195,7 @@ export function listView($, c) {
         ...(note ? [Text({ key: prefix + 'list-loading', dimColor: true, children: note })] : []),
         ...(state.version ? [Text({ key: prefix + 'list-version', dimColor: true, children: 'mod v' + state.version })] : []),
         ...(!desktop && !prefix
-          ? [Button({ key: 'list-top-u', label: '↑ Top', plain: true, hotkey: 'u', onPress: () => hostUiScroll($, { in: PANE, to: 'start', block: 'start' }).then(() => hostUiInvalidate($, 'ui.render')) })]
+          ? [Button({ key: 'list-top-u', label: '↑ Top', plain: true, hotkey: 'u', onPress: () => scrollPaneToTop($) })]
           : []),
       ],
     })

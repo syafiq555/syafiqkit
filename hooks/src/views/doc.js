@@ -1,7 +1,6 @@
-import { hostUiInvalidate, hostUiScroll } from '../core/api.js'
-import { DOC_PARSE_CACHE, DOC_TEXT_CHUNK_LINES, ITEM_CAP_ROWS, META_DESCRIPTION_ROWS, PANE, TYPESET_WIDTH_STEP } from '../core/constants.js'
+import { DOC_PARSE_CACHE, DOC_TEXT_CHUNK_LINES, ITEM_CAP_ROWS, META_DESCRIPTION_ROWS, TYPESET_WIDTH_STEP } from '../core/constants.js'
 import { condenseFileRequest, decisionNeedsAction, decisionSizeNote, hasOutline, isInstructionFile, kb, refreshRequest, shrinkRequest, splitRequest, wrapWords } from '../core/format.js'
-import { state } from '../core/state.js'
+import { scrollPaneToTop, state } from '../core/state.js'
 import { copyDocFile, openInEditor } from '../docs/export.js'
 import { fitImage, hashOf, svgPicture } from '../docs/images.js'
 import { blockChunks, markdownRows, reshapeTables, segments } from '../docs/markdown.js'
@@ -47,7 +46,7 @@ function entry(height, node) {
 }
 
 function topButton($, c) {
-  return c.Button({ key: 'top-end', label: '↑ Top (u)', hotkey: 'u', onPress: () => hostUiScroll($, { in: PANE, to: 'start', block: 'start' }).then(() => hostUiInvalidate($, 'ui.render')) })
+  return c.Button({ key: 'top-end', label: '↑ Top (u)', hotkey: 'u', onPress: () => scrollPaneToTop($) })
 }
 
 function metaEntries(c, meta, names, columns) {
@@ -79,7 +78,9 @@ function metaEntries(c, meta, names, columns) {
   const hidden = [...(clipped ? ['full description'] : []), ...(others.length ? [others.map((item) => item.key).join(', ')] : [])]
   const foldable = rows.length > META_DESCRIPTION_ROWS || Boolean(leadRows) || others.length > 0
   if (foldable && (state.showMeta || hidden.length)) {
-    const label = state.showMeta ? '▾ Show less' : '▸ Show ' + hidden.join(' and ')
+    const text = state.showMeta ? '▾ Show less' : '▸ Show ' + hidden.join(' and ')
+    const room = labelMax - 4
+    const label = (text.length > room ? text.slice(0, room - 1) + '…' : text) + ' (m)'
     out.push(
       entry(
         1,
@@ -87,7 +88,7 @@ function metaEntries(c, meta, names, columns) {
           key: 'meta-toggle',
           plain: true,
           hotkey: 'm',
-          label: label.length > labelMax ? label.slice(0, labelMax - 1) + '…' : label,
+          label,
           onPress: () => {
             state.showMeta = !state.showMeta
             c.redraw()

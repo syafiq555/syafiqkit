@@ -1,6 +1,6 @@
-import { homeOf, isDirectory } from '../core/format.js'
+import { isDirectory } from '../core/format.js'
 import { gitRun } from '../core/run.js'
-import { state } from '../core/state.js'
+import { cachedHome, state } from '../core/state.js'
 import { safeList } from '../docs/discovery.js'
 import { parseStatus } from './status.js'
 
@@ -50,8 +50,7 @@ export async function countRepoChanges($, root) {
 export async function resolveRepoPath($, typed) {
   const path = typed.trim().replace(/\/+$/, '')
   if (path === '~' || path.startsWith('~/')) {
-    if (!state.home) state.home = await homeOf($)
-    return state.home + path.slice(1)
+    return (await cachedHome($)) + path.slice(1)
   }
   return path.startsWith('/') ? path : state.cwd + '/' + path
 }

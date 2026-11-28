@@ -198,7 +198,7 @@ Chosen by the user on 2026-10-23, after watching both clips ("seems like no chan
 | `stat` count-up scene beside the `number` merge scene; no citable number means no number beat | The common promo figure ("99.9%", "3x faster") isn't a many-into-one fact |
 | Side-layout camera zoom 60% for `browser` and `none`, 25% for `phone` | Desktop UI text in a widescreen frame was too small at a quarter of the zoom |
 | News-style `explainer` scene as opt-in story fields (1.502.0, 1.503.0) | Explainer films need a headline over a diagram that builds as the voice speaks: kinds `icon`, `checklist`, `cards`, `bar`, `picture`, `dots`, `flow`, `stamp`, `share`, `quote`; `then` + `untilWord` swaps two diagrams on one screen; `typeSync` types each word on its spoken time or a 0.32 s beat, whichever comes first, since waiting for the voice alone left headlines blank 2 s or more. Older stories render byte-identical (checked frame by frame). Example: `templates/examples/einvoice-explainer.story.js`; fields in `references/premium-motion.md#explainer` |
-| Captions or stickers over someone's existing footage are out of scope (1.504.0, 29/11/2026) | Every render is an opaque full frame. Found on the video-zikry vlog pack (Running Man style captions for a CapCut edit), where a separate engine was built: a transparent canvas read as PNG into ProRes 4444 (`prores_ks`, `yuva444p10le`), plus a flat `#00B140` green `.mp4` for CapCut, which has no alpha import, with every translucent layer (shadow, vignette, flash) drawn solid or skipped so the key leaves no halos. The skill says so before promising and gives that route |
+| Captions or stickers over someone's existing footage are out of scope (1.504.0, 29/11/2026) | Every render is an opaque full frame. Found on the video-zikry vlog pack (Running Man style captions for a CapCut edit), where a separate engine was built: a transparent canvas read as PNG into ProRes 4444 (`prores_ks`, `yuva444p10le`), plus a flat `#00B140` green `.mp4` for CapCut, which has no alpha import, with every translucent layer (shadow, vignette, flash) drawn solid or skipped so the key leaves no halos. The skill says so before promising and builds from `references/overlay-on-footage.md` (1.505.4; a reference rather than a new skill, Syafiq 29/11/2026) |
 | 30 fps, no motion-blur subframes | 20 s at 1080x1920 renders in about 1.5 minutes per format with parallel pages (3 serial, D-hyperframes-trial); the playbook's 60 fps with 4 subframes was not needed for UI motion |
 
 ---
@@ -226,7 +226,7 @@ Chosen by the user on 2026-10-23, after watching both clips ("seems like no chan
 
 ## Last Session
 
-- 29/11/2026: a `/done` pass over 1.503.0 to 1.505.2. Motion review approved the explainer motion (stamp, share count-up, quote sweep, travelling dot, mascot hop). The product reviewer found the footage-overlay route is one sentence in SKILL.md with no script or reference behind it (Next Steps).
+- 29/11/2026: a `/done` pass over 1.503.0 to 1.505.2. Motion review approved the explainer motion (stamp, share count-up, quote sweep, travelling dot, mascot hop). The review found the build sounds ran up to 0.5 s early under `typeSync` (fixed, 1.505.3) and the footage-overlay route was one sentence with nothing behind it (`references/overlay-on-footage.md`, 1.505.4, chosen by Syafiq over a new skill). Stamp count-ups got `prefix`/`suffix`; the explainer helper tidy-up was checked against 41 stills and the cue JSON of the e-invoice example (subtitles removed, fonts from the Autorentic clip folder), all byte-identical.
 - Earlier sessions (the 06/11 SKILL.md refresh into work order, HyperFrames trial and parallel render, research round two, the Autorentic re-cut) are recorded in Key Technical Decisions and decisions/media-and-approvals.md#research-round-two.
 
 ---
@@ -238,7 +238,7 @@ Chosen by the user on 2026-10-23, after watching both clips ("seems like no chan
 - [ ] 🔴 Trigger test in a session started after the upgrades ship ("make a launch clip for X" without the skill name)
 
 ### Next build
-- [ ] 🟠 Overlay-on-footage route has nothing runnable behind it: SKILL.md §"What it does not do" holds only the one-sentence recipe. Either a `references/overlay-on-footage.md` with a minimal transparent and green render, or a pointer to wherever the video-zikry engine gets published; SKILL.md has about 500 tokens of room, so the detail goes in references/
+- [ ] 🟡 `references/overlay-on-footage.md` (1.505.4) is a recipe, not a script: the next overlay job writes its own renderer from it. If a second job comes, lift the video-zikry engine into `skills/motion-clip/scripts/` as a tested script
 - [ ] 🟡 Read the Neuron cost of one Klein 4B still in the Cloudflare dashboard (first `image.mjs` run worked 2026-10-21)
 - [ ] 🟡 Read Mixkit's music licence in a browser before any Mixkit track goes into a published film
 - [ ] 🟡 Data-driven batch mode (one story template, one record per clip), from the GitHub Unwrapped and Spotify Wrapped cases

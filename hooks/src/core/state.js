@@ -1,7 +1,7 @@
 import { atom, update } from 'claude-code'
-import { hostClockSleep, hostFsRead, hostPluginRoot, hostUiInvalidate, hostUiOpen } from './api.js'
+import { hostClockSleep, hostFsRead, hostPluginRoot, hostUiInvalidate, hostUiOpen, hostUiScroll } from './api.js'
 import { CLOSE_REDRAW_MS, PANE, PICTURES_BUMP_MS, PICTURES_BUMP_STALE_MS } from './constants.js'
-import { messageOf } from './format.js'
+import { homeOf, messageOf } from './format.js'
 import { modLog } from './log.js'
 
 export const state = {
@@ -123,6 +123,22 @@ export function invalidatePane($) {
   if (state.isOpen) hostUiInvalidate($, 'ui.render')
 }
 
+export function resetPaneScroll($) {
+  state.allScroll = { view: '', offset: 0, body: state.allScroll.body }
+  Promise.resolve()
+    .then(() => hostUiScroll($, { in: PANE, to: 'start', block: 'start' }))
+    .catch(() => {})
+}
+
+export function scrollPaneToTop($) {
+  return hostUiScroll($, { in: PANE, to: 'start', block: 'start' }).then(() => hostUiInvalidate($, 'ui.render'))
+}
+
+export async function cachedHome($) {
+  if (!state.home) state.home = (await homeOf($)) || ''
+  return state.home
+}
+
 export async function openPaneWindow($, label) {
   try {
     const opened = await hostUiOpen($, { id: PANE, title: 'syafiqkit', focus: true, closeOnEscape: true, columns: 110 })
@@ -149,16 +165,15 @@ const picturesTick = atom({ plugin: 'syafiqkit', key: 'picturesTick' }, 0)
 let picturesBumpDue = false
 let picturesBumpAt = 0
 
-export function bumpPictures($) {
+export async function bumpPictures($) {
   if (picturesBumpDue && Date.now() - picturesBumpAt < PICTURES_BUMP_STALE_MS) return
   picturesBumpDue = true
   picturesBumpAt = Date.now()
-  Promise.resolve()
-    .then(() => hostClockSleep($, PICTURES_BUMP_MS))
-    .catch(() => {})
-    .then(() => {
-      picturesBumpDue = false
-      return update($, picturesTick, (tick) => (tick ?? 0) + 1)
-    })
-    .catch(() => {})
+  try {
+    await hostClockSleep($, PICTURES_BUMP_MS)
+  } catch {}
+  picturesBumpDue = false
+  try {
+    await update($, picturesTick, (tick) => (tick ?? 0) + 1)
+  } catch {}
 }

@@ -1,7 +1,6 @@
-import { hostUiInvalidate, hostUiScroll } from '../core/api.js'
 import { DESKTOP_DRAW_LIMIT, DESKTOP_TONE, MOD_LOG_FILE, PANE, STICKY_AFTER, STICKY_PREFIX, TOP_BUTTON_AFTER, TOP_BUTTON_ROWS, WINDOW_ROWS } from '../core/constants.js'
 import { drawingSize, modLog, treeProblem } from '../core/log.js'
-import { state } from '../core/state.js'
+import { scrollPaneToTop, state } from '../core/state.js'
 import { closePane } from '../docs/reader.js'
 import { CHANGE_VIEWS } from '../git/controller.js'
 import { changeAllView, changeFileView, changesView } from './changes.js'
@@ -71,7 +70,7 @@ export function withFloats($, c, tree) {
                 c.Button({
                   key: 'pane-top',
                   label: '↑ Top',
-                  onPress: () => hostUiScroll($, { in: PANE, to: 'start', block: 'start' }).then(() => hostUiInvalidate($, 'ui.render')),
+                  onPress: () => scrollPaneToTop($),
                 }),
               ],
             }),

@@ -1,9 +1,9 @@
 import { atom, read } from 'claude-code'
 import { hostFsRead, hostFsStat, hostFsWrite, hostProcessRun, hostSessionCwd, hostUiResolve } from '../core/api.js'
 import { ANSWER_FILE_CAP, ANSWER_IMAGE_EXT, ANSWER_SCAN_CACHE, ANSWER_MISSING_RETRY_MS, ANSWER_MATH_COLUMNS, ANSWER_PICTURES_PROMPT, ANSWER_VIDEO_EXT, PICTURE_TIMEOUT_MS } from '../core/constants.js'
-import { homeOf, lockDown, messageOf } from '../core/format.js'
+import { lockDown, messageOf } from '../core/format.js'
 import { modLog } from '../core/log.js'
-import { bumpPictures, state } from '../core/state.js'
+import { bumpPictures, cachedHome, state } from '../core/state.js'
 import { wantDiagrams } from '../docs/diagrams.js'
 import { safeExists } from '../docs/discovery.js'
 import { openInViewer } from '../docs/gallery.js'
@@ -84,7 +84,7 @@ async function convertToPng($, source, out, cwd, isImage) {
 }
 
 async function prepareReadBytes($, job) {
-  const home = await homeOf($)
+  const home = await cachedHome($)
   if (!home) throw new Error('no home folder for the picture cache')
   const dir = home + '/.claude/doc-pane-cache/answers'
   const out = dir + '/' + job.key + '.png'
@@ -117,7 +117,7 @@ async function preparePicture($, job) {
       state.answerPics[job.key] = { status: 'missing', at: Date.now() }
       return
     }
-    const home = await homeOf($)
+    const home = await cachedHome($)
     if (!home) throw new Error('no home folder for the picture cache')
     const dir = home + '/.claude/doc-pane-cache/answers'
     const stat = await hostFsStat($, job.path).catch(() => null)
@@ -189,11 +189,6 @@ async function cwdOf($) {
   if (state.cwd) return state.cwd
   if (!sessionCwd) sessionCwd = (await hostSessionCwd($).catch(() => '')) || ''
   return sessionCwd
-}
-
-async function cachedHome($) {
-  if (!state.home) state.home = (await homeOf($)) || ''
-  return state.home
 }
 
 export function wantFilePictures($, items) {

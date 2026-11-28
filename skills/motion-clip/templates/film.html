@@ -106,8 +106,7 @@ function start() {
   if (STORY.explainerMotion === 'type') EXIT = 0.05;
   STORY.explainer.forEach((e, i) => {
     if (!e || !String(e.headline || '').trim() || !Number.isFinite(Number(e.at)) || !(Number(e.out) > Number(e.at))) throw new Error(`STORY.explainer[${i}] needs a headline, and numeric at and out with out after at`);
-    if (e.build && !BUILD_KINDS.includes(e.build.kind)) throw new Error(`STORY.explainer[${i}].build.kind must be one of ${BUILD_KINDS.join(', ')}, got "${e.build.kind}"`);
-    if (e.then && !BUILD_KINDS.includes(e.then.kind)) throw new Error(`STORY.explainer[${i}].then.kind must be one of ${BUILD_KINDS.join(", ")}, got "${e.then.kind}"`);
+    for (const key of ['build', 'then']) if (e[key] && !BUILD_KINDS.includes(e[key].kind)) throw new Error(`STORY.explainer[${i}].${key}.kind must be one of ${BUILD_KINDS.join(', ')}, got "${e[key].kind}"`);
   });
   STORY.fonts = STORY.fonts || {};
   STORY.fonts.heading = { family: 'Helvetica Neue', weight: 800, ...STORY.fonts.heading };
@@ -1919,7 +1918,7 @@ function buildStamp(b, box, top, t, s) {
   const size = fitFont(b.value, box.head * (b.size || 1.6), w);
   const vy = ly + size * 1.05;
   const counting = b.countFrom != null ? Math.round(lerp(b.countFrom, b.countTo, easeInOut((t - b.at) / (b.countFor ?? 0.9)))) : null;
-  const text = counting != null ? `RM${counting.toLocaleString('en-MY')}` : b.value;
+  const text = counting != null ? `${b.prefix ?? 'RM'}${counting.toLocaleString('en-MY')}${b.suffix ?? ''}` : b.value;
   g.fillStyle = color(b.color || 'ink');
   g.fillText(text, x0, vy);
   g.restore();
@@ -2119,6 +2118,11 @@ function buildQuote(b, box, top, t, s) {
   return y + h;
 }
 
+function wordAt(word, span, offset) {
+  const w = wordTime(word, span.at, span.out);
+  return w == null ? null : w + offset;
+}
+
 function wordTime(word, from, to) {
   const want = String(word).toLowerCase().replace(/[^a-z0-9']/g, '');
   for (const line of spoken) for (const w of line) {
@@ -2179,9 +2183,9 @@ function sceneTransform(s, t) {
 
 function runBuild(s, b, box, top, t, head, key) {
   const bb = { ...b, at: buildAt(s, b) ?? head.ready + 0.1 };
-  if (b.stampWord) { const w = wordTime(b.stampWord, s.at, s.out); bb.stampAt = w == null ? bb.at + 1 : w + (b.stampOffset ?? 0); }
-  if (b.markWord) { const w = wordTime(b.markWord, s.at, s.out); bb.markAt = w == null ? bb.at + 1 : w + (b.markOffset ?? -0.1); }
-  if (b.untilWord) { const w = wordTime(b.untilWord, s.at, s.out); if (w != null) bb.until = w + (b.untilOffset ?? 0); }
+  if (b.stampWord) bb.stampAt = wordAt(b.stampWord, s, b.stampOffset ?? 0) ?? bb.at + 1;
+  if (b.markWord) bb.markAt = wordAt(b.markWord, s, b.markOffset ?? -0.1) ?? bb.at + 1;
+  if (b.untilWord) { const w = wordAt(b.untilWord, s, b.untilOffset ?? 0); if (w != null) bb.until = w; }
   const sc = bb.until != null ? { ...s, out: Math.min(s.out, bb.until) } : s;
   if (bb.kind === 'checklist' || bb.kind === 'cards') buildRows(bb, box, top, t, sc);
   else if (bb.kind === 'bar') buildBar(bb, box, top, t, sc);
@@ -2240,8 +2244,10 @@ function explainerCues(s) {
     }
     for (const x of [b, e.then]) {
       if (!x) continue;
-      if (x.stampWord) { const w = wordTime(x.stampWord, e.at, e.out); if (w != null) alerts.push({ at: w + (x.stampOffset ?? 0), length: 0.6 }); }
-      if (x.alertWord) { const w = wordTime(x.alertWord, e.at, e.out); if (w != null) alerts.push({ at: w + (x.alertOffset ?? 0), length: 0.6 }); }
+      for (const [word, offset] of [[x.stampWord, x.stampOffset], [x.alertWord, x.alertOffset]]) {
+        const at = word ? wordAt(word, e, offset ?? 0) : null;
+        if (at != null) alerts.push({ at, length: 0.6 });
+      }
       if (x !== b && x.whoosh !== false) { const at = buildAt(e, x); if (at != null) whooshes.push({ at: at - 0.1, length: 0.3, rising: true, gain: 0.04, pan: -0.2 }); }
     }
   }

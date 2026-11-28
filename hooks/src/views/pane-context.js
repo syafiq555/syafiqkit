@@ -1,6 +1,5 @@
-import { hostUiResolve, hostUiScroll } from '../core/api.js'
-import { PANE } from '../core/constants.js'
-import { invalidatePane, state } from '../core/state.js'
+import { hostUiResolve } from '../core/api.js'
+import { invalidatePane, resetPaneScroll, state } from '../core/state.js'
 import { loadDoc, readDecision, submitPrompt } from '../docs/reader.js'
 
 export function paneContext($, e) {
@@ -24,11 +23,8 @@ export function paneContext($, e) {
     if (!file) return
     state.decisionOpen = file.path
     state.view = 'decision'
-    state.allScroll = { view: '', offset: 0, body: state.allScroll.body }
+    resetPaneScroll($)
     redraw()
-    Promise.resolve()
-      .then(() => hostUiScroll($, { in: PANE, to: 'start', block: 'start' }))
-      .catch(() => {})
     if (state.decisionTexts[file.path] === undefined) {
       state.decisionTexts[file.path] = await readDecision($, file)
       redraw()
