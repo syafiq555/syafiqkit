@@ -1,6 +1,6 @@
 import { atom, update } from 'claude-code'
 import { hostClockSleep, hostFsRead, hostPluginRoot, hostUiInvalidate, hostUiOpen } from './api.js'
-import { CLOSE_REDRAW_MS, PANE } from './constants.js'
+import { CLOSE_REDRAW_MS, PANE, PICTURES_BUMP_MS, PICTURES_BUMP_STALE_MS } from './constants.js'
 import { messageOf } from './format.js'
 import { modLog } from './log.js'
 
@@ -145,6 +145,19 @@ export async function redrawBandAfterClose($) {
 
 const picturesTick = atom({ plugin: 'syafiqkit', key: 'picturesTick' }, 0)
 
+let picturesBumpDue = false
+let picturesBumpAt = 0
+
 export function bumpPictures($) {
-  update($, picturesTick, (tick) => (tick ?? 0) + 1).catch(() => {})
+  if (picturesBumpDue && Date.now() - picturesBumpAt < PICTURES_BUMP_STALE_MS) return
+  picturesBumpDue = true
+  picturesBumpAt = Date.now()
+  Promise.resolve()
+    .then(() => hostClockSleep($, PICTURES_BUMP_MS))
+    .catch(() => {})
+    .then(() => {
+      picturesBumpDue = false
+      return update($, picturesTick, (tick) => (tick ?? 0) + 1)
+    })
+    .catch(() => {})
 }

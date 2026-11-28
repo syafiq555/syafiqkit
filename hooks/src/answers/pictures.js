@@ -1,6 +1,6 @@
 import { atom, read } from 'claude-code'
 import { hostFsRead, hostFsStat, hostFsWrite, hostProcessRun, hostSessionCwd, hostUiResolve } from '../core/api.js'
-import { ANSWER_FILE_CAP, ANSWER_IMAGE_EXT, ANSWER_MISSING_RETRY_MS, ANSWER_MATH_COLUMNS, ANSWER_PICTURES_PROMPT, ANSWER_VIDEO_EXT, PICTURE_TIMEOUT_MS } from '../core/constants.js'
+import { ANSWER_FILE_CAP, ANSWER_IMAGE_EXT, ANSWER_SCAN_CACHE, ANSWER_MISSING_RETRY_MS, ANSWER_MATH_COLUMNS, ANSWER_PICTURES_PROMPT, ANSWER_VIDEO_EXT, PICTURE_TIMEOUT_MS } from '../core/constants.js'
 import { homeOf, lockDown, messageOf } from '../core/format.js'
 import { modLog } from '../core/log.js'
 import { bumpPictures, state } from '../core/state.js'
@@ -165,6 +165,37 @@ export async function answerPicturesPrompt($, e, next) {
   return { ...result, sections: [...result.sections, { id: 'syafiqkit:answer-pictures', text: ANSWER_PICTURES_PROMPT, scope: 'session' }] }
 }
 
+export function isWaiting(entry) {
+  return !entry || entry.status === 'rendering'
+}
+
+export function needsFetch(entry) {
+  return isWaiting(entry) || entry.status === 'missing'
+}
+
+const foundByText = new Map()
+
+function picturesIn(text) {
+  if (foundByText.has(text)) return foundByText.get(text)
+  const found = findPictures(text)
+  foundByText.set(text, found)
+  if (foundByText.size > ANSWER_SCAN_CACHE) foundByText.delete(foundByText.keys().next().value)
+  return found
+}
+
+let sessionCwd = ''
+
+async function cwdOf($) {
+  if (state.cwd) return state.cwd
+  if (!sessionCwd) sessionCwd = (await hostSessionCwd($).catch(() => '')) || ''
+  return sessionCwd
+}
+
+async function cachedHome($) {
+  if (!state.home) state.home = (await homeOf($)) || ''
+  return state.home
+}
+
 export function wantFilePictures($, items) {
   for (const item of items) {
     const known = state.answerPics[item.key]
@@ -189,14 +220,13 @@ async function withPictures($, e, drawn) {
   const props = e.props || {}
   if (props.isSummary || typeof props.text !== 'string' || !props.text.trim()) return drawn
   if (!drawn || hasImage(drawn)) return drawn
-  const found = findPictures(props.text)
+  const found = picturesIn(props.text)
   if (!found.length) return drawn
-  await read($, picturesTick)
   const { Box, Text, Button, Image } = hostUiResolve($, e)
   if (!Image) return drawn
 
-  const cwd = state.cwd || (await hostSessionCwd($).catch(() => '')) || ''
-  const home = (await homeOf($)) || ''
+  const cwd = await cwdOf($)
+  const home = await cachedHome($)
   const columns = Math.max(20, ((e.viewport && e.viewport.columns) || 100) - 4)
   const mathColumns = Math.min(columns, ANSWER_MATH_COLUMNS)
   const math = found.filter((item) => item.kind === 'math').map((item) => item.source)
@@ -207,9 +237,14 @@ async function withPictures($, e, drawn) {
       const path = resolvePath(item.path, cwd, home)
       return { kind: item.kind, path, key: hashOf(item.kind + ':' + path) }
     })
-  if (found.some((item) => item.kind === 'mermaid')) wantDiagrams($, props.text)
-  if (math.length) wantTypeset($, math, mathColumns, cwd + '/answer').catch(() => {})
-  if (files.length) wantFilePictures($, files)
+  const mathKeyOf = (source) => (state.look ? typesetKeyOf(source, mathColumns, state.look) : '')
+  const diagramWaiting = found.some((item) => item.kind === 'mermaid' && isWaiting(state.diagrams[hashOf(item.source)]))
+  const mathWaiting = state.typst !== '' && math.some((source) => !state.look || isWaiting(state.typeset[mathKeyOf(source)]))
+  if (diagramWaiting) wantDiagrams($, props.text)
+  if (mathWaiting) wantTypeset($, math, mathColumns, cwd + '/answer').catch(() => {})
+  if (files.some((target) => needsFetch(state.answerPics[target.key]))) wantFilePictures($, files)
+  const fileWaiting = files.some((target) => isWaiting(state.answerPics[target.key]))
+  if (diagramWaiting || mathWaiting || fileWaiting) await read($, picturesTick)
 
   const items = []
   let fileAt = 0

@@ -39,6 +39,7 @@ async function lookUpTypst($) {
   }
   state.typst = ''
   invalidatePane($)
+  bumpPictures($)
   return ''
 }
 

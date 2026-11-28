@@ -34,7 +34,7 @@ const stubSession = (on: any, sent: string[], opened: string[], names: string[] 
   if (!skip.includes('fs.list')) on('fs.list', () => ({ value: [] }))
   if (!skip.includes('fs.exists')) on('fs.exists', () => ({ value: false }))
   on('clock.now', () => ({ value: 1_000_000 }))
-  on('clock.sleep', () => ({ value: undefined }))
+  if (!skip.includes('clock.sleep')) on('clock.sleep', () => ({ value: undefined }))
   if (!skip.includes('clock.every')) on('clock.every', () => ({ value: {} }))
   on('ui.open', (_$: any, e: any) => {
     opened.push(e.id)
@@ -2742,9 +2742,19 @@ const ANSWER_TEXT = [
   'The recording is at `/Users/test/out/demo.mp4`.',
 ].join('\n')
 
-const stubAnswerIo = (on: any, runs: string[][], decodes = false) => {
-  stubSession(on, [], [], [], ['env.get', 'fs.exists'])
-  on('env.get', () => ({ value: '/Users/test' }))
+const stubAnswerIo = (on: any, runs: string[][], decodes = false, counts?: { env: number; sleeps: number; gate: Promise<unknown> }) => {
+  stubSession(on, [], [], [], ['env.get', 'fs.exists', ...(counts ? ['clock.sleep'] : [])])
+  on('env.get', () => {
+    if (counts) counts.env += 1
+    return { value: '/Users/test' }
+  })
+  if (counts) {
+    on('clock.sleep', async () => {
+      counts.sleeps += 1
+      await counts.gate
+      return { value: undefined }
+    })
+  }
   on('fs.exists', (_$: any, e: any) => ({ value: String(e.path).startsWith('/Users/test/out/') }))
   on('fs.write', (_$: any, e: any) => {
     runs.push(['write', String(e.path)])
@@ -2788,6 +2798,34 @@ test('an answer keeps its text and gains pictures for a diagram, display math, a
   expect(madeFolder).toBeLessThan(runs.findIndex((run) => run[0] === 'ffmpeg'))
   expect(await ui.find({ key: 'ap-3-open' })).toBeDefined()
   await ui.unmount()
+})
+
+test('four pictures finishing together wake the transcript once, not once each, and a finished answer scrolled back into view asks the host nothing', async ($, on) => {
+  const runs: string[][] = []
+  let release: (value?: unknown) => void = () => {}
+  const counts = { env: 0, sleeps: 0, gate: new Promise((resolve) => (release = resolve)) }
+  stubAnswerIo(on, runs, false, counts)
+  stubRender(on)
+  await $.session.start({ surface: 'terminal', isInteractive: true, cwd: '/work' })
+  const first = await mountAnswer($, ANSWER_TEXT)
+  try {
+    expect(counts.sleeps).toBe(1)
+  } finally {
+    release()
+  }
+  await settleImages(first, 4)
+  expect((await first.findAll({ type: 'Image' })).length).toBe(4)
+  await first.unmount()
+  const envBefore = counts.env
+  const pictureWork = () => runs.filter((run) => run[0] !== 'git').length
+  const runsBefore = pictureWork()
+  for (let index = 0; index < 5; index += 1) {
+    const again = await $.ui.mount({ plugin: 'syafiqkit', component: 'AssistantMessage', requestId: 'answer-again-' + index, surface: 'terminal', viewport: { columns: 100, rows: 40 }, props: { text: ANSWER_TEXT } })
+    expect((await again.findAll({ type: 'Image' })).length).toBe(4)
+    await again.unmount()
+  }
+  expect(counts.env).toBe(envBefore)
+  expect(pictureWork()).toBe(runsBefore)
 })
 
 test('an answer another mod already drew as pictures is left alone', async ($, on) => {

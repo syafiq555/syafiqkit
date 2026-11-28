@@ -1,11 +1,11 @@
 import { atom, read } from 'claude-code'
 import { hostUiResolve } from '../core/api.js'
-import { ANSWER_FILE_CAP } from '../core/constants.js'
+import { ANSWER_FILE_CAP, READ_PRINT_CACHE } from '../core/constants.js'
 import { messageOf } from '../core/format.js'
 import { modLog } from '../core/log.js'
 import { state } from '../core/state.js'
 import { fitImage, hashOf } from '../docs/images.js'
-import { wantFilePictures } from './pictures.js'
+import { isWaiting, needsFetch, wantFilePictures } from './pictures.js'
 
 const picturesTick = atom({ plugin: 'syafiqkit', key: 'picturesTick' }, 0)
 
@@ -22,8 +22,8 @@ function contentPrint(call, file) {
   if (call.tool_use_id && contentPrints.has(id)) return contentPrints.get(id)
   const size = (file && file.dimensions) || {}
   const print = [file && file.originalSize, size.originalWidth, size.originalHeight, base64.length, hashOf(base64)].join('x')
-  if (contentPrints.size > 200) contentPrints.clear()
   if (call.tool_use_id) contentPrints.set(id, print)
+  if (contentPrints.size > READ_PRINT_CACHE) contentPrints.delete(contentPrints.keys().next().value)
   return print
 }
 
@@ -46,10 +46,10 @@ async function withReadImages($, e, drawn) {
   if (!drawn) return drawn
   const targets = readImageTargets(readCallsOf(e.props || {}))
   if (!targets.length) return drawn
-  await read($, picturesTick)
   const { Box, Image } = hostUiResolve($, e)
   if (!Image) return drawn
-  wantFilePictures($, targets)
+  if (targets.some((target) => needsFetch(state.answerPics[target.key]))) wantFilePictures($, targets)
+  if (targets.some((target) => isWaiting(state.answerPics[target.key]))) await read($, picturesTick)
   const columns = Math.max(20, ((e.viewport && e.viewport.columns) || 100) - 4)
   const items = targets.flatMap((target, index) => {
     const picture = state.answerPics[target.key]

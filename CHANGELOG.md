@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.505.1
+
+**Claude Code no longer crashes, and scrolls smoothly, in a long session full of images.**
+- Update with `claude plugin update syafiqkit@syafiqkit`.
+- Mod: a transcript row with pictures (images Claude read, answer images, diagrams, math) now listens for a finished picture only while one of its own is still being made, and finished pictures redraw the transcript at most four times a second. Before, every picture row redrew on every finished picture, which crashed Claude Code with React error #185 on resume and on scroll in sessions with dozens of images.
+- Mod: a finished picture row redrawn on scroll asks Claude Code for nothing (home folder and working folder cached, the answer scan remembered), and the Read-image fingerprint cache no longer empties itself at 200 entries, which re-read megabytes of image data while scrolling.
+- A picture whose file is written after its answer now appears on that row's next redraw (scroll, resize or a new message) rather than on its own.
+
 ## 1.505.0
 
 **A how-to posted to people who also run syafiqkit now names the skill behind each step.**
