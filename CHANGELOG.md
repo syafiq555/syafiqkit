@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.505.2
+
+**`/task-docs` shows a skill's frontmatter as a short header instead of a wall of bold text, and long docs and decisions files scroll without redrawing the whole file.**
+- Update with `claude plugin update syafiqkit@syafiqkit`, then `/reload-plugins` or a new session.
+- Mod, doc reader: a SKILL.md or agent file's `name:` / `description:` block used to draw as one giant bold heading. It now shows as a dim header with the description's first sentence; press `m` for the full description and the other fields (`allowed-tools`, `model`, …).
+- Mod, doc reader: tables reach the rendered (Typst) view as real tables again. Text view and Desktop still turn wide tables into bullets.
+- Mod, doc reader: the doc page and a decisions file now draw only the part near the scroll position in every state (rendering, Text view, no Typst, a failed render), and no longer redraw on every wheel tick. A decisions file is now rendered like the doc in the terminal; `u` jumps back to the top, and Prev/Next opens each file at the top.
+- Mod, doc reader: the toolbar's `Open in editor` reads `Editor` in the terminal so a skill's toolbar fits one row at about 88 columns.
+- Not yet checked on a real screen; if a doc in Text view shows a blank band or jumps while scrolling, say so.
+
 ## 1.505.1
 
 **Claude Code no longer crashes, and scrolls smoothly, in a long session full of images.**

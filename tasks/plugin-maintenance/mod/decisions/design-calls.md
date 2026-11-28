@@ -53,8 +53,9 @@ Decisions with their reasoning, most of them the user's calls. Routed from `../c
 ### D-scope-column: Scope column kept on recent rows, filter matches, the over-limit view and CLAUDE.md rows; dropped where a folder header or group name already says it
 - Why: those rows have no header above them.
 - Also: warning text comes first in a row's tail, so a narrow pane clips the status, not the warning.
-### D-tables-to-bullets: Tables become bullets in the reader
+### D-tables-to-bullets: Tables become bullets where host `Markdown` draws them
 - Why: `Markdown` draws wide tables badly in a narrow pane.
+- Scope since 1.505.2 (29/11/2026): Text view, Desktop and the `/changes` preview only. Typst draws tables well at 60 and 88 columns (checked on rendered `motion-clip` pages), so the rendered view gets them whole: `docText` no longer reshapes, `reshapeTables` runs where a `Markdown` node is built.
 
 ### D-es-modules-folders: One source tree of ES modules in folders by concern, loaded from `mod.js` with no build step · 2026-10-19
 - Why: until 2026-10-19 the fragments were joined by `build.sh` into `register.js`, on the belief that `$` cannot cross files. cc-intelligent-ui showed the host follows imports and only requires `$` to go into function declarations (`pictures.md`).

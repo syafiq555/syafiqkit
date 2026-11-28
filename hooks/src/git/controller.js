@@ -1,5 +1,5 @@
-import { hostClockEvery, hostSessionCwd, hostUiAsk, hostUiInvalidate, hostUiToast } from '../core/api.js'
-import { DIFF_BATCH, POLL_MS, REPO_COUNT_EVERY } from '../core/constants.js'
+import { hostClockEvery, hostSessionCwd, hostUiAsk, hostUiInvalidate, hostUiScroll, hostUiToast } from '../core/api.js'
+import { DIFF_BATCH, PANE, POLL_MS, REPO_COUNT_EVERY } from '../core/constants.js'
 import { messageOf, parentOf } from '../core/format.js'
 import { modLog } from '../core/log.js'
 import { invalidatePane, openPaneWindow, state } from '../core/state.js'
@@ -361,7 +361,11 @@ export async function openDocFromChanges($, path, back) {
     state.view = 'decision'
     state.decisionTexts[absolute] = await readDecision($, file)
   }
+  state.allScroll = { view: '', offset: 0, body: state.allScroll.body }
   redrawPane($)
+  Promise.resolve()
+    .then(() => hostUiScroll($, { in: PANE, to: 'start', block: 'start' }))
+    .catch(() => {})
 }
 
 export async function returnFromDoc($) {

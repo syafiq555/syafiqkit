@@ -1,10 +1,10 @@
 import { hostUiInvalidate, hostUiScroll } from '../core/api.js'
-import { ITEM_CAP_ROWS, PANE, TYPESET_WIDTH_STEP } from '../core/constants.js'
+import { DOC_PARSE_CACHE, DOC_TEXT_CHUNK_LINES, ITEM_CAP_ROWS, META_DESCRIPTION_ROWS, PANE, TYPESET_WIDTH_STEP } from '../core/constants.js'
 import { condenseFileRequest, decisionNeedsAction, decisionSizeNote, hasOutline, isInstructionFile, kb, refreshRequest, shrinkRequest, splitRequest, wrapWords } from '../core/format.js'
 import { state } from '../core/state.js'
 import { copyDocFile, openInEditor } from '../docs/export.js'
 import { fitImage, hashOf, svgPicture } from '../docs/images.js'
-import { segments } from '../docs/markdown.js'
+import { blockChunks, markdownRows, reshapeTables, segments } from '../docs/markdown.js'
 import { typesetKeyOf, typesetSize, wantTypeset } from '../docs/typeset.js'
 import { send, stopWatch } from '../docs/reader.js'
 import { openDocDiff, returnFromDoc } from '../git/controller.js'
@@ -14,9 +14,14 @@ import { hoverScope, isDesktop, liveOnly, stickyTop } from './ui.js'
 
 const DOC_TOP_ROWS = 4
 
+const parses = new Map()
+
 function parsedDoc(text) {
-  if (!state.docParse || state.docParse.text !== text) state.docParse = { text, parts: segments(text), keys: {} }
-  return state.docParse
+  const parsed = parses.get(text) || { parts: segments(text), keys: {}, chunks: {} }
+  parses.delete(text)
+  parses.set(text, parsed)
+  if (parses.size > DOC_PARSE_CACHE) parses.delete(parses.keys().next().value)
+  return parsed
 }
 
 function typesetKeyAt(parsed, index, columns, look) {
@@ -25,17 +30,174 @@ function typesetKeyAt(parsed, index, columns, look) {
   return parsed.keys[id]
 }
 
+function textChunksAt(parsed, index, columns) {
+  const id = index + ':' + columns
+  if (!(id in parsed.chunks)) {
+    parsed.chunks[id] = blockChunks(reshapeTables(parsed.parts[index].text), DOC_TEXT_CHUNK_LINES).map((text) => ({ text, rows: markdownRows(text, columns) }))
+  }
+  return parsed.chunks[id]
+}
+
 function wrappedRows(text, columns) {
   return text.split('\n').reduce((sum, line) => sum + wrapWords(line, columns).length, 0)
 }
 
+function entry(height, node) {
+  return { height, node }
+}
+
+function topButton($, c) {
+  return c.Button({ key: 'top-end', label: '↑ Top (u)', hotkey: 'u', onPress: () => hostUiScroll($, { in: PANE, to: 'start', block: 'start' }).then(() => hostUiInvalidate($, 'ui.render')) })
+}
+
+function metaEntries(c, meta, names, columns) {
+  const { Text, Button } = c
+  const fields = (meta || []).filter((item) => !(item.key === 'name' && names.includes(item.value)))
+  if (!fields.length) return []
+  const description = fields.find((item) => item.key === 'description')
+  const others = fields.filter((item) => item !== description)
+  const width = Math.max(20, columns - 2)
+  const labelMax = width - 3
+  const rows = description ? wrapWords(description.value, width) : []
+  const lead = description ? description.value.match(/^.+?[.!?](?=\s+[A-Z"'(]|$)/) : null
+  const whole = lead && lead[0] !== description.value && !/\b(e\.g|i\.e|vs|etc|cf|Dr|Mr|Ms|No)\.$/i.test(lead[0])
+  const leadRows = whole ? wrapWords(lead[0], width) : null
+  const byLead = !state.showMeta && Boolean(leadRows) && leadRows.length <= META_DESCRIPTION_ROWS
+  const cut = !state.showMeta && !byLead && rows.length > META_DESCRIPTION_ROWS
+  const clipped = byLead || cut
+  const shown = byLead ? leadRows : cut ? rows.slice(0, META_DESCRIPTION_ROWS) : rows
+  const out = shown.map((row, at) =>
+    entry(1, Text({ key: 'meta-d' + at, dimColor: true, children: cut && at === META_DESCRIPTION_ROWS - 1 ? row.replace(/\s*\S*$/, '') + ' …' : row })),
+  )
+  if (state.showMeta) {
+    others.forEach((item, at) => {
+      wrapWords(item.key + ': ' + item.value, width).forEach((row, line) => {
+        out.push(entry(1, Text({ key: 'meta-f' + at + '.' + line, dimColor: true, children: row })))
+      })
+    })
+  }
+  const hidden = [...(clipped ? ['full description'] : []), ...(others.length ? [others.map((item) => item.key).join(', ')] : [])]
+  const foldable = rows.length > META_DESCRIPTION_ROWS || Boolean(leadRows) || others.length > 0
+  if (foldable && (state.showMeta || hidden.length)) {
+    const label = state.showMeta ? '▾ Show less' : '▸ Show ' + hidden.join(' and ')
+    out.push(
+      entry(
+        1,
+        Button({
+          key: 'meta-toggle',
+          plain: true,
+          hotkey: 'm',
+          label: label.length > labelMax ? label.slice(0, labelMax - 1) + '…' : label,
+          onPress: () => {
+            state.showMeta = !state.showMeta
+            c.redraw()
+          },
+        }),
+      ),
+    )
+  }
+  out.push(entry(1, Text({ key: 'meta-gap', children: ' ' })))
+  return out
+}
+
+function docBody($, c, parsed, docPath, prefix) {
+  const { e, Box, Text, Markdown, Image } = c
+  const parts = parsed.parts
+  const columns = paneColumns(e)
+  const desktop = isDesktop(e)
+  const sourceOf = (source, key) => Markdown({ key, text: '```mermaid\n' + source + '\n```' })
+  const pictureColumns = Math.max(20, Math.floor((columns - 2) / TYPESET_WIDTH_STEP) * TYPESET_WIDTH_STEP)
+  const canTypeset = !desktop && Boolean(Image) && state.typst !== ''
+  const typesetting = canTypeset && !state.textView
+  const keyAt = (index) => typesetKeyAt(parsed, index, pictureColumns, state.look)
+  if (typesetting && (!state.look || parts.some((part, index) => part.kind === 'md' && !state.typeset[keyAt(index)]))) {
+    wantTypeset($, parts.filter((part) => part.kind === 'md').map((part) => part.text), pictureColumns, docPath).catch(() => {})
+  }
+  const renderedAt = (index) => (typesetting && state.look ? state.typeset[keyAt(index)] : undefined)
+  const allPictures = typesetting && parts.every((part, index) => part.kind !== 'md' || (renderedAt(index) || {}).status === 'ready')
+
+  const asText = (part, index) => {
+    if (desktop) return [entry(wrappedRows(part.text, columns), Markdown({ key: prefix + 'm' + index, text: reshapeTables(part.text) }))]
+    return textChunksAt(parsed, index, columns).flatMap((chunk, at) => [
+      ...(at ? [entry(1, Text({ key: prefix + 'm' + index + 'g' + at, children: ' ' }))] : []),
+      entry(chunk.rows, Markdown({ key: prefix + 'm' + index + 'c' + at, text: chunk.text })),
+    ])
+  }
+
+  const mdPart = (part, index) => {
+    const rendered = renderedAt(index)
+    if (!rendered || rendered.status === 'rendering') return asText(part, index)
+    if (rendered.status === 'error') {
+      return [entry(1, Text({ key: prefix + 'me' + index, dimColor: true, wrap: 'truncate-end', children: 'Rendered view failed: ' + rendered.message })), ...asText(part, index)]
+    }
+    return rendered.pages.map((page, at) => {
+      const size = typesetSize(page, pictureColumns, state.look.cell)
+      return entry(
+        size.rows,
+        Image({
+          key: prefix + 'm' + index + 'p' + at,
+          source: { file: page.file, format: 'png' },
+          ...size,
+          alt: 'Rendered page not drawn here: press t for Text view',
+        }),
+      )
+    })
+  }
+
+  const diagramPart = (part, index) => {
+    const diagram = state.diagrams[hashOf(part.source)]
+    const svgDiagram = desktop && Boolean(c.Svg)
+    const sourceRows = wrappedRows(part.source, columns) + 2
+    const withSource = (key, note) =>
+      entry(1 + sourceRows, Box({ key, flexDirection: 'column', children: [note, sourceOf(part.source, prefix + 's' + index)] }))
+    if (!Image && !svgDiagram) return entry(sourceRows, sourceOf(part.source, prefix + 's' + index))
+    if (!diagram || diagram.status === 'rendering') {
+      return entry(1, Text({ key: prefix + 'w' + index, dimColor: true, children: '… rendering diagram (the first run can take a minute)' }))
+    }
+    if (diagram.status === 'error') {
+      return withSource(prefix + 'e' + index, Text({ color: 'red', wrap: 'truncate-end', children: 'Diagram failed: ' + diagram.message }))
+    }
+    if (svgDiagram) {
+      const drawn = svgPicture(diagram)
+      if (!drawn) {
+        return withSource(prefix + 'e' + index, Text({ dimColor: true, children: 'Diagram too large for Desktop to draw; source below.' }))
+      }
+      return entry(1, Box({ key: prefix + 'g' + index, children: [c.Svg({ source: drawn.source, alt: 'Mermaid diagram', width: drawn.width, height: drawn.height })] }))
+    }
+    const size = fitImage(diagram.size, Math.max(20, (e.bodyColumns || 100) - 2))
+    return entry(
+      size.rows,
+      Image({
+        key: prefix + 'g' + index,
+        source: { png: diagram.png },
+        columns: size.columns,
+        rows: size.rows,
+        alt: 'Diagram not drawn here: start Claude Code with CLAUDE_CODE_FORCE_TERMINAL_IMAGES=1',
+      }),
+    )
+  }
+
+  const entries = parts.flatMap((part, index) => {
+    if (part.kind === 'md') return mdPart(part, index)
+    if (part.kind !== 'item') return [diagramPart(part, index)]
+    const text = '   ' + (part.done ? '[x] ' : '[ ] ') + part.text
+    return [entry(wrappedRows(text, columns), Text({ key: prefix + 't' + index, dimColor: true, children: text }))]
+  })
+  return { entries, allPictures, canTypeset }
+}
+
+function bodyOf(c, content, topRows) {
+  if (isDesktop(c.e)) return content.map(({ node }) => node)
+  state.noTopFloat = true
+  return windowedRows(c, content.map(({ height, node }) => ({ height, make: () => node })), topRows)
+}
+
 export function docView($, c) {
-  const { e, Box, Text, Button, Markdown, Image, goto, redraw, sendNow, openDecision } = c
+  const { e, Box, Text, Button, goto, redraw, sendNow, openDecision } = c
   const parsed = parsedDoc(state.text)
   const parts = parsed.parts
   const openItems = parts.filter((part) => part.kind === 'item' && !part.done)
   const doneItems = parts.filter((part) => part.kind === 'item' && part.done)
-  const sourceOf = (source, key) => Markdown({ key, text: '```mermaid\n' + source + '\n```' })
 
   const columns = paneColumns(e)
   const itemWidth = Math.max(20, columns - 10)
@@ -92,8 +254,6 @@ export function docView($, c) {
       ],
     })
   }
-
-  const entry = (height, node) => ({ height, node })
 
   const pickableRows = (part) => {
     const all = wrapWords(part.text, itemWidth)
@@ -180,84 +340,7 @@ export function docView($, c) {
       ]
     : []
 
-  const pictureColumns = Math.max(20, Math.floor((columns - 2) / TYPESET_WIDTH_STEP) * TYPESET_WIDTH_STEP)
-  const canTypeset = !isDesktop(e) && Boolean(Image) && state.typst !== ''
-  const typesetting = canTypeset && !state.textView
-  const keyAt = (index) => typesetKeyAt(parsed, index, pictureColumns, state.look)
-  if (typesetting && (!state.look || parts.some((part, index) => part.kind === 'md' && !state.typeset[keyAt(index)]))) {
-    wantTypeset($, parts.filter((part) => part.kind === 'md').map((part) => part.text), pictureColumns, state.current.path).catch(() => {})
-  }
-  const renderedAt = (index) => (typesetting && state.look ? state.typeset[keyAt(index)] : undefined)
-  const allPictures = typesetting && parts.every((part, index) => part.kind !== 'md' || (renderedAt(index) || {}).status === 'ready')
-  const mdPart = (part, index) => {
-    const rendered = renderedAt(index)
-    const plainRows = () => wrappedRows(part.text, columns)
-    if (!rendered || rendered.status === 'rendering') return [entry(plainRows(), Markdown({ key: 'm' + index, text: part.text }))]
-    if (rendered.status === 'error') {
-      return [
-        entry(
-          1 + plainRows(),
-          Box({
-            key: 'm' + index,
-            flexDirection: 'column',
-            children: [Text({ dimColor: true, wrap: 'truncate-end', children: 'Rendered view failed: ' + rendered.message }), Markdown({ key: 'mt' + index, text: part.text })],
-          }),
-        ),
-      ]
-    }
-    return rendered.pages.map((page, at) => {
-      const size = typesetSize(page, pictureColumns, state.look.cell)
-      return entry(
-        size.rows,
-        Image({
-          key: 'm' + index + 'p' + at,
-          source: { file: page.file, format: 'png' },
-          ...size,
-          alt: 'Rendered page not drawn here: press t for Text view',
-        }),
-      )
-    })
-  }
-
-  const diagramPart = (part, index) => {
-    const diagram = state.diagrams[hashOf(part.source)]
-    const svgDiagram = isDesktop(e) && Boolean(c.Svg)
-    const sourceRows = wrappedRows(part.source, columns) + 2
-    const withSource = (key, note) =>
-      entry(1 + sourceRows, Box({ key, flexDirection: 'column', children: [note, sourceOf(part.source, 's' + index)] }))
-    if (!Image && !svgDiagram) return entry(sourceRows, sourceOf(part.source, 's' + index))
-    if (!diagram || diagram.status === 'rendering') {
-      return entry(1, Text({ key: 'w' + index, dimColor: true, children: '… rendering diagram (the first run can take a minute)' }))
-    }
-    if (diagram.status === 'error') {
-      return withSource('e' + index, Text({ color: 'red', wrap: 'truncate-end', children: 'Diagram failed: ' + diagram.message }))
-    }
-    if (svgDiagram) {
-      const drawn = svgPicture(diagram)
-      if (!drawn) {
-        return withSource('e' + index, Text({ dimColor: true, children: 'Diagram too large for Desktop to draw; source below.' }))
-      }
-      return entry(1, Box({ key: 'g' + index, children: [c.Svg({ source: drawn.source, alt: 'Mermaid diagram', width: drawn.width, height: drawn.height })] }))
-    }
-    const size = fitImage(diagram.size, Math.max(20, (e.bodyColumns || 100) - 2))
-    return entry(
-      size.rows,
-      Image({
-        key: 'g' + index,
-        source: { png: diagram.png },
-        columns: size.columns,
-        rows: size.rows,
-        alt: 'Diagram not drawn here: start Claude Code with CLAUDE_CODE_FORCE_TERMINAL_IMAGES=1',
-      }),
-    )
-  }
-
-  const body = parts.flatMap((part, index) => {
-    if (part.kind === 'md') return mdPart(part, index)
-    if (part.kind !== 'item') return [diagramPart(part, index)]
-    const text = '   ' + (part.done ? '[x] ' : '[ ] ') + part.text
-    return [entry(wrappedRows(text, columns), Text({ key: 't' + index, dimColor: true, children: text }))]
-  })
+  const { entries: body, canTypeset } = docBody($, c, parsed, state.current.path, '')
 
   const actions = (isTop, prefix = '') => {
     const action = (id, label, topProps, onPress) =>
@@ -285,7 +368,7 @@ export function docView($, c) {
           : []),
         action('changes', state.docBack ? 'Doc diff' : 'Changes', { hotkey: 'd' }, () => openDocDiff($, state.current.path, 'doc')),
         action('copy', 'Copy', { hotkey: 'y' }, (press) => copyDocFile($, state.current.path, 'the doc', press && press.surface)),
-        action('open', 'Open in editor', { hotkey: 'o' }, () => openInEditor($, state.current.path)),
+        action('open', isDesktop(e) ? 'Open in editor' : 'Editor', { hotkey: 'o' }, () => openInEditor($, state.current.path)),
         ...(canTypeset
           ? [
               action('view', state.textView ? 'Rendered view' : 'Text view', { hotkey: 't' }, () => {
@@ -320,27 +403,28 @@ export function docView($, c) {
               }),
             ]
           : []),
-        ...(!isTop && allPictures
-          ? [Button({ key: 'top-end', label: '↑ Top (u)', hotkey: 'u', onPress: () => hostUiScroll($, { in: PANE, to: 'start', block: 'start' }).then(() => hostUiInvalidate($, 'ui.render')) })]
-          : []),
+        ...(!isTop && !isDesktop(e) ? [topButton($, c)] : []),
       ],
     })
   }
 
-  const content = [
+  const above = [
     ...(state.current.group === 'Task docs'
       ? [entry(1, Text({ bold: true, children: openItems.length ? 'OPEN (' + openItems.length + ')  press items to select' : 'No open items in this doc' }))]
       : []),
     ...openBlock,
     ...doneBlock,
     ...decisionsBlock,
-    entry(1, Text({ dimColor: true, children: '─── the doc, for reading ───' })),
-    ...(!isDesktop(e) && Image && state.typst === ''
+  ]
+  const content = [
+    ...metaEntries(c, state.meta, [state.current.name, state.current.label], columns),
+    ...above,
+    ...(above.length ? [entry(1, Text({ key: 'doc-rule', dimColor: true, children: '─── The doc ───' }))] : []),
+    ...(!isDesktop(e) && c.Image && state.typst === ''
       ? [entry(1, Text({ key: 'typst-hint', dimColor: true, children: 'Rendered docs need Typst: brew install typst' }))]
       : []),
     ...body,
   ]
-  if (allPictures) state.noTopFloat = true
 
   return Box({
     flexDirection: 'column',
@@ -358,12 +442,7 @@ export function docView($, c) {
       state.status ? Text({ dimColor: true, wrap: 'truncate-end', children: state.status }) : Text({ children: ' ' }),
       state.error
         ? Text({ color: 'red', children: state.error })
-        : Box({
-            flexDirection: 'column',
-            children: allPictures
-              ? windowedRows(c, content.map(({ height, node }) => ({ height, make: () => node })), DOC_TOP_ROWS)
-              : content.map(({ node }) => node),
-          }),
+        : Box({ flexDirection: 'column', children: bodyOf(c, content, DOC_TOP_ROWS) }),
       Text({ children: ' ' }),
       actions(false),
     ],
@@ -371,11 +450,12 @@ export function docView($, c) {
 }
 
 export function decisionView($, c) {
-  const { Box, Text, Button, Markdown, goto, openDecision, sendNow } = c
+  const { e, Box, Text, Button, goto, openDecision, sendNow } = c
   const files = state.current.decisions || []
   const index = files.findIndex((file) => file.path === state.decisionOpen)
   if (index < 0) return docView($, c)
   const file = files[index]
+  const text = state.decisionTexts[file.path]
   const toDoc = (key, hotkey) =>
     Button({
       key,
@@ -409,7 +489,7 @@ export function decisionView($, c) {
         }),
         Button({
           key: prefix + 'dec-open',
-          label: 'Open in editor',
+          label: isDesktop(e) ? 'Open in editor' : 'Editor',
           ...liveOnly(prefix, { hotkey: 'o' }),
           onPress: () => openInEditor($, file.path),
         }),
@@ -433,6 +513,15 @@ export function decisionView($, c) {
       ],
     })
   }
+  const content =
+    text === undefined
+      ? [entry(1, isDesktop(e) ? c.Markdown({ key: 'dec-md', text: '_Loading…_' }) : Text({ key: 'dec-loading', dimColor: true, children: 'Loading…' }))]
+      : isDesktop(e)
+        ? [entry(1, c.Markdown({ key: 'dec-md', text: reshapeTables(text) }))]
+        : [
+            ...(c.Image && state.typst === '' ? [entry(1, Text({ key: 'dec-typst-hint', dimColor: true, children: 'Rendered docs need Typst: brew install typst' }))] : []),
+            ...docBody($, c, parsedDoc(text), file.path, 'd').entries,
+          ]
   return Box({
     flexDirection: 'column',
     children: [
@@ -451,9 +540,14 @@ export function decisionView($, c) {
         ],
       }),
       Text({ children: ' ' }),
-      Markdown({ key: 'dec-md', text: state.decisionTexts[file.path] || '_Loading…_' }),
+      Box({ key: 'dec-body', flexDirection: 'column', children: bodyOf(c, content, DOC_TOP_ROWS) }),
       Text({ children: ' ' }),
-      toDoc('dec-back-end'),
+      Box({
+        flexDirection: 'row',
+        flexWrap: 'wrap',
+        columnGap: 2,
+        children: [toDoc('dec-back-end'), ...(isDesktop(e) ? [] : [topButton($, c)])],
+      }),
     ],
   })
 }

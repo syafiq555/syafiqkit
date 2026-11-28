@@ -5,11 +5,13 @@ import { modLog } from '../core/log.js'
 import { invalidatePane, redrawBandAfterClose, state } from '../core/state.js'
 import { noteSubmit, noteSubmitFailed } from '../git/wrapup.js'
 import { wantDiagrams } from './diagrams.js'
-import { segments, shape } from './markdown.js'
+import { docText, segments, splitFrontmatter } from './markdown.js'
 
 export async function readDecision($, file) {
   try {
-    return shape(await hostFsRead($, file.path))
+    const text = docText(await hostFsRead($, file.path))
+    if (!state.desktop) wantDiagrams($, text)
+    return text
   } catch {
     return '_Could not read this file._'
   }
@@ -32,7 +34,8 @@ export async function refresh($) {
     state.error = ''
     if (raw !== state.raw) {
       state.raw = raw
-      state.text = shape(raw)
+      state.text = docText(raw)
+      state.meta = splitFrontmatter(raw).meta
       state.status = statusLineOf(raw)
       const stamp = new Date(await hostClockNow($)).toLocaleTimeString()
       if (!state.current || state.current.path !== path) return
@@ -103,12 +106,14 @@ export async function submitPrompt($, text, note) {
 export async function loadDoc($, doc) {
   try {
     state.raw = await hostFsRead($, doc.path)
-    state.text = shape(state.raw)
+    state.text = docText(state.raw)
+    state.meta = splitFrontmatter(state.raw).meta
     state.status = statusLineOf(state.raw)
     state.error = ''
   } catch {
     state.raw = ''
     state.text = ''
+    state.meta = []
     state.status = ''
     state.error = 'Could not read ' + doc.path
   }
@@ -118,6 +123,7 @@ export async function loadDoc($, doc) {
   state.selected = []
   state.showDone = false
   state.showDecisions = false
+  state.showMeta = false
   state.decisionOpen = ''
   state.decisionTexts = {}
   state.changedAt = ''

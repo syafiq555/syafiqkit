@@ -2659,12 +2659,15 @@ const TYPESET_PNG = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mN
 
 const TYPESET_DOC = '# T\n\nSome **bold** text.\n\n| a | b |\n|---|---|\n| 1 | 2 |'
 
-const openTypesetDoc = async ($: any, on: any, runs: string[][], hasTypst: boolean, bodyColumns = 100, docText = TYPESET_DOC) => {
+const openTypesetDoc = async ($: any, on: any, runs: string[][], hasTypst: boolean, bodyColumns = 100, docText = TYPESET_DOC, writes: string[] = []) => {
   stubSession(on, [], [], [], ['fs.list', 'env.get'])
   on('env.get', () => ({ value: '/Users/test' }))
   stubTree(on, { '/work/tasks': [dirEntry('a')], '/work/tasks/a': [fileEntry('current.md', 60)] })
   on('fs.read', (_$: any, e: any) => ({ value: String(e.path).endsWith('.png') ? { base64: TYPESET_PNG } : docText }))
-  on('fs.write', () => ({ value: undefined }))
+  on('fs.write', (_$: any, e: any) => {
+    writes.push(JSON.stringify(e))
+    return { value: undefined }
+  })
   on('config.list', () => ({ value: [{ key: 'theme', label: 'Theme', value: 'dark' }] }))
   on('process.run', (_$: any, e: any) => {
     const argv = e.argv || e.command || e
@@ -2726,6 +2729,217 @@ test('without Typst the doc stays text and says how to get the rendered view', a
   expect((await ui.findAll({ type: 'Text', text: /Rendered docs need Typst/ })).length).toBe(1)
   expect(await ui.find({ key: 'view' })).toBeUndefined()
   await ui.unmount()
+})
+
+const SKILL_DOC = [
+  '---',
+  'name: a',
+  'description: >',
+  '  Make a short designed video for any product or brand by having Claude write the film as code, render it frame by frame,',
+  '  and ship MP4s in vertical, square and widescreen with an original music bed. Fires on "make a launch clip", "promo video",',
+  '  "product video", "explainer video", "motion graphics", "reel for Instagram", "animate the new feature" and more.',
+  'allowed-tools: Read, Bash',
+  '---',
+  '',
+  '# Motion clip',
+  '',
+  'Body text.',
+  '',
+  '---',
+  '',
+  'After the rule.',
+].join('\n')
+
+test('frontmatter is never drawn as a heading: the reader shows its description, clipped, with a press for the rest, and a later rule stays in the doc', async ($, on) => {
+  const runs: string[][] = []
+  const writes: string[] = []
+  const ui = await openTypesetDoc($, on, runs, true, 100, SKILL_DOC, writes)
+  const sent = writes.filter((text) => text.includes('/typeset/') && text.includes('segments')).join('\n')
+  expect(sent).toContain('# Motion clip')
+  expect(sent).toContain('After the rule.')
+  expect(sent).toContain('---')
+  expect(sent).not.toContain('description:')
+  expect(sent).not.toContain('allowed-tools')
+  const described = await ui.findAll({ type: 'Text', text: /Make a short designed video/ })
+  expect(described.length).toBe(1)
+  expect((await ui.findAll({ type: 'Text', text: /bed\.$/ })).length).toBe(1)
+  expect((await ui.findAll({ type: 'Text', text: /Fires on/ })).length).toBe(0)
+  expect((await ui.findAll({ type: 'Text', text: /allowed-tools: Read, Bash/ })).length).toBe(0)
+  await ui.press({ key: 'meta-toggle' })
+  expect((await ui.findAll({ type: 'Text', text: /allowed-tools: Read, Bash/ })).length).toBe(1)
+  expect((await ui.findAll({ type: 'Text', text: /^name: / })).length).toBe(0)
+  await ui.unmount()
+})
+
+const AGENT_DOC = '﻿---\r\nname: reviewer\r\ndescription: "Reviews a change for \\"logic\\" errors before it ships.\\nUse it at wrap-up."\r\ntools:\r\n  - Read\r\n  - Grep\r\nmodel: sonnet\r\n---\r\n\r\n# Reviewer\r\n\r\nBody.'
+
+test('an agent file with a byte-order mark, CRLF lines and a list value gets the same header, its list joined, in a narrow pane whose press never wraps', async ($, on) => {
+  const runs: string[][] = []
+  const writes: string[] = []
+  const ui = await openTypesetDoc($, on, runs, true, 30, AGENT_DOC, writes)
+  const sent = writes.filter((text) => text.includes('/typeset/') && text.includes('segments')).join('\n')
+  expect(sent).toContain('# Reviewer')
+  expect(sent).not.toContain('tools:')
+  expect((await ui.findAll({ type: 'Text', text: /^Reviews a change/ })).length).toBe(1)
+  expect((await ui.findAll({ type: 'Text', text: /"logic"/ })).length).toBe(1)
+  expect((await ui.findAll({ type: 'Text', text: /\\n|\\"|wrap-up/ })).length).toBe(0)
+  const toggle = await ui.find({ key: 'meta-toggle' })
+  expect(toggle).toBeDefined()
+  expect(String(toggle.props.label).length).toBeLessThanOrEqual(30 - 3)
+  await ui.press({ key: 'meta-toggle' })
+  expect((await ui.findAll({ type: 'Text', text: /tools: Read, Grep/ })).length).toBe(1)
+  expect((await ui.findAll({ type: 'Text', text: /model: sonnet/ })).length).toBe(1)
+  await ui.unmount()
+})
+
+test('a doc that opens with a rule and has another rule later keeps every line between them', async ($, on) => {
+  const runs: string[][] = []
+  const writes: string[] = []
+  const ui = await openTypesetDoc($, on, runs, true, 100, '---\n\nIntro paragraph.\n\n---\n\n# Heading\n\nBody.', writes)
+  const sent = writes.filter((text) => text.includes('/typeset/') && text.includes('segments')).join('\n')
+  expect(sent).toContain('Intro paragraph.')
+  expect(sent).toContain('# Heading')
+  await ui.unmount()
+})
+
+test('a skill toolbar (no task-doc Read-summary button) fits one row at 88 columns on the terminal, as [ label ] buttons two apart', async ($, on) => {
+  const runs: string[][] = []
+  const ui = await openTypesetDoc($, on, runs, true, 88, SKILL_DOC)
+  const keys = ['back', 'changes', 'copy', 'open', 'view', 'refresh', 'shrink']
+  const labels: string[] = []
+  for (const key of keys) {
+    const button = await ui.find({ key })
+    if (button) labels.push(String(button.props.label))
+  }
+  expect(labels.length).toBe(7)
+  const width = labels.reduce((sum, label) => sum + label.length + 4, 0) + 2 * (labels.length - 1)
+  expect(width).toBeLessThanOrEqual(88)
+  await ui.unmount()
+})
+
+test('in a narrow pane a first sentence longer than three rows is cut there with an ellipsis', async ($, on) => {
+  const runs: string[][] = []
+  const ui = await openTypesetDoc($, on, runs, true, 30, SKILL_DOC)
+  const rows = await ui.findAll({ type: 'Text', text: /^Make a short|…$/ })
+  expect((await ui.findAll({ type: 'Text', text: / …$/ })).length).toBe(1)
+  expect(rows.length).toBeGreaterThan(0)
+  expect((await ui.findAll({ type: 'Text', text: /bed\.$/ })).length).toBe(0)
+  await ui.unmount()
+})
+
+test('a rendered doc hands its tables to Typst whole, while the text view still turns them into bullets', async ($, on) => {
+  const runs: string[][] = []
+  const writes: string[] = []
+  const ui = await openTypesetDoc($, on, runs, true, 100, TYPESET_DOC, writes)
+  const job = writes.filter((text) => text.includes('/typeset/') && text.includes('segments')).join('\n')
+  expect(job).toContain('| a | b |')
+  expect(job).not.toContain('- **1**')
+  await ui.press({ key: 'view' })
+  const markdown = (await ui.findAll({ type: 'Markdown' })).map((node: any) => node.props.text).join('\n')
+  expect(markdown).toContain('- **1**')
+  expect(markdown).not.toContain('| a | b |')
+  await ui.unmount()
+})
+
+const LONG_DOC = Array.from({ length: 60 }, (_, index) => '## Part ' + index + '\n\nSome text for part ' + index + ' that runs on for a while.').join('\n\n')
+
+test('without Typst a long doc still draws only the text near the scroll position, and scrolling it adds no floating Top button', async ($, on) => {
+  const runs: string[][] = []
+  const ui = await openTypesetDoc($, on, runs, false, 100, LONG_DOC)
+  const top = (await ui.findAll({ type: 'Markdown' })).map((node: any) => node.props.text).join('\n')
+  expect(top).toContain('Part 0')
+  expect(top).not.toContain('Part 59')
+  await ui.unmount()
+  const down = await $.ui.mount({ ...PANE, surface: 'terminal', props: { ...PANE.props, scroll: { offset: 300, bodyRows: 30 } } })
+  const deep = (await down.findAll({ type: 'Markdown' })).map((node: any) => node.props.text).join('\n')
+  expect(deep).not.toContain('Part 0\n')
+  expect(deep.length).toBeLessThan(LONG_DOC.length / 3)
+  expect(await down.find({ key: 'pane-top' })).toBeUndefined()
+  expect(await down.find({ key: 'top-end' })).toBeDefined()
+  await down.unmount()
+})
+
+test('the Text view of a long rendered doc is windowed too', async ($, on) => {
+  const runs: string[][] = []
+  const ui = await openTypesetDoc($, on, runs, true, 100, LONG_DOC)
+  await ui.press({ key: 'view' })
+  expect((await ui.findAll({ type: 'Image' })).length).toBe(0)
+  await ui.unmount()
+  const down = await $.ui.mount({ ...PANE, surface: 'terminal', props: { ...PANE.props, scroll: { offset: 300, bodyRows: 30 } } })
+  const deep = (await down.findAll({ type: 'Markdown' })).map((node: any) => node.props.text).join('\n')
+  expect(deep.length).toBeGreaterThan(0)
+  expect(deep).not.toContain('Part 0\n')
+  expect(deep.length).toBeLessThan(LONG_DOC.length / 3)
+  expect(await down.find({ key: 'pane-top' })).toBeUndefined()
+  await down.unmount()
+})
+
+test('a doc whose Typst render failed shows why once and still draws only the text near the scroll position', async ($, on) => {
+  stubSession(on, [], [], [], ['fs.list', 'env.get'])
+  on('env.get', () => ({ value: '/Users/test' }))
+  stubTree(on, { '/work/tasks': [dirEntry('a')], '/work/tasks/a': [fileEntry('current.md', LONG_DOC.length)] })
+  on('fs.read', () => ({ value: LONG_DOC }))
+  on('fs.write', () => ({ value: undefined }))
+  on('config.list', () => ({ value: [{ key: 'theme', label: 'Theme', value: 'dark' }] }))
+  on('process.run', (_$: any, e: any) => {
+    const argv = e.argv || e.command || e
+    if (argv[1] === '--version') return { value: { exitCode: argv[0] === 'typst' ? 0 : 1, stdout: '', stderr: '' } }
+    return { value: { exitCode: 1, stdout: '', stderr: 'error: bad markup' } }
+  })
+  stubRender(on)
+  await $.session.start({ surface: 'terminal', isInteractive: true, cwd: '/work' })
+  await $.command.run({ command: 'task-docs', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: 'r0b' })
+  for (let tries = 0; tries < 20 && !(await ui.find({ key: 'me0' })); tries += 1) {
+    await new Promise((resolve) => setTimeout(resolve, 20))
+    await ui.rerender?.()
+  }
+  expect((await ui.findAll({ type: 'Text', text: /Rendered view failed: error: bad markup/ })).length).toBe(1)
+  await ui.unmount()
+  const down = await $.ui.mount({ ...PANE, surface: 'terminal', props: { ...PANE.props, scroll: { offset: 300, bodyRows: 30 } } })
+  const deep = (await down.findAll({ type: 'Markdown' })).map((node: any) => node.props.text).join('\n')
+  expect(deep.length).toBeGreaterThan(0)
+  expect(deep).not.toContain('Part 0\n')
+  expect(deep.length).toBeLessThan(LONG_DOC.length / 3)
+  expect(await down.find({ key: 'me0' })).toBeUndefined()
+  await down.unmount()
+})
+
+test('a long decisions file is rendered and windowed like the doc, not drawn whole on every scroll', async ($, on) => {
+  const runs: string[][] = []
+  stubSession(on, [], [], [], ['fs.list', 'env.get'])
+  on('env.get', () => ({ value: '/Users/test' }))
+  stubTree(on, { '/work/tasks': [dirEntry('a')], '/work/tasks/a': [fileEntry('current.md', 60), dirEntry('decisions')], '/work/tasks/a/decisions': [fileEntry('big.md', LONG_DOC.length)] })
+  on('fs.read', (_$: any, e: any) => ({ value: String(e.path).endsWith('.png') ? { base64: TYPESET_PNG } : String(e.path).endsWith('big.md') ? LONG_DOC : '# T\n- [ ] one' }))
+  on('fs.write', () => ({ value: undefined }))
+  on('config.list', () => ({ value: [{ key: 'theme', label: 'Theme', value: 'dark' }] }))
+  on('process.run', (_$: any, e: any) => {
+    const argv = e.argv || e.command || e
+    runs.push(argv)
+    if (argv[1] === '--version') return { value: { exitCode: argv[0] === 'typst' ? 0 : 1, stdout: '', stderr: '' } }
+    return { value: { exitCode: argv[1] === 'compile' ? 0 : 1, stdout: '', stderr: '' } }
+  })
+  stubRender(on)
+  await $.session.start({ surface: 'terminal', isInteractive: true, cwd: '/work' })
+  await $.command.run({ command: 'task-docs', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.press({ key: 'r0b' })
+  await ui.press({ key: 'decisions-toggle' })
+  await ui.press({ key: 'dec0' })
+  for (let tries = 0; tries < 20 && !(await ui.findAll({ type: 'Image' })).length; tries += 1) {
+    await new Promise((resolve) => setTimeout(resolve, 20))
+    await ui.rerender?.()
+  }
+  expect(runs.some((run) => run[1] === 'compile')).toBe(true)
+  expect((await ui.findAll({ type: 'Image' })).length).toBeGreaterThan(0)
+  expect(await ui.find({ key: 'dm0p0' })).toBeDefined()
+  expect(await ui.find({ key: 'dec-md' })).toBeUndefined()
+  await ui.unmount()
+  const down = await $.ui.mount({ ...PANE, surface: 'terminal', props: { ...PANE.props, scroll: { offset: 1000, bodyRows: 30 } } })
+  expect(await down.find({ key: 'dm0p0' })).toBeUndefined()
+  expect(await down.find({ key: 'top-end' })).toBeDefined()
+  await down.unmount()
 })
 
 const ANSWER_TEXT = [

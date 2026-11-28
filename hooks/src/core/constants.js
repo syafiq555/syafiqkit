@@ -180,3 +180,6 @@ export const ANSWER_PICTURES_PROMPT =
 export const TYPESET_RENDER_VERSION = '2'
 export const ANSWER_MISSING_RETRY_MS = 10000
 export const TYPESET_WIDTH_STEP = 4
+export const DOC_TEXT_CHUNK_LINES = 12
+export const DOC_PARSE_CACHE = 4
+export const META_DESCRIPTION_ROWS = 3

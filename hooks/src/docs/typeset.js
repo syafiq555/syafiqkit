@@ -4,6 +4,7 @@ import { homeOf, lockDown, messageOf, parentOf } from '../core/format.js'
 import { bumpPictures, invalidatePane, state } from '../core/state.js'
 import { safeExists } from './discovery.js'
 import { hashOf, pngSize } from './images.js'
+import { blockChunks } from './markdown.js'
 
 const CELL_SH = `perl -e 'open(T, "</dev/tty") or exit 1; my $w = " " x 8; ioctl(T, ($^O eq "darwin" ? 0x40087468 : 0x5413), $w) or exit 1; print join(" ", unpack("S4", $w))'`
 
@@ -59,30 +60,6 @@ export async function readLook($) {
   } catch {}
   state.look = { mode, cell }
   return state.look
-}
-
-function hasContent(rows) {
-  return rows.some((row) => row.trim() !== '' && !/^\s*([-*_]\s*){3,}$/.test(row))
-}
-
-function typesetChunks(text) {
-  const lines = text.split('\n')
-  const chunks = []
-  let current = []
-  let fenced = false
-  for (const line of lines) {
-    if (/^\s*(```|~~~)/.test(line)) fenced = !fenced
-    const atBreak = !fenced && line.trim() === '' && current.length >= TYPESET_CHUNK_LINES
-    const atHeading = !fenced && /^#{1,3} /.test(line) && hasContent(current)
-    if (atBreak || atHeading) {
-      if (hasContent(current)) chunks.push(current.join('\n'))
-      current = atBreak ? [] : [line]
-      continue
-    }
-    current.push(line)
-  }
-  if (hasContent(current)) chunks.push(current.join('\n'))
-  return chunks
 }
 
 export function typesetKeyOf(text, columns, look) {
@@ -164,7 +141,7 @@ export async function wantTypeset($, texts, columns, docPath) {
   const look = await readLook($)
   for (const text of texts) {
     const key = typesetKeyOf(text, columns, look)
-    enqueue(typesetQueue, state.typeset, key, () => ({ key, typst, chunks: typesetChunks(text), columns, mode: look.mode, cell: look.cell, base: parentOf(docPath) }))
+    enqueue(typesetQueue, state.typeset, key, () => ({ key, typst, chunks: blockChunks(text, TYPESET_CHUNK_LINES), columns, mode: look.mode, cell: look.cell, base: parentOf(docPath) }))
   }
   pumpTypeset($)
 }
