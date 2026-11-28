@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.505.0
+
+**A how-to posted to people who also run syafiqkit now names the skill behind each step.**
+- Update with `claude plugin update syafiqkit@syafiqkit`.
+- `gchat-format`: when the readers run the same plugin, a how-to names the skill (slash command) that drives each step and gives the opening prompt to paste, so they can repeat the work rather than rediscover the route.
+
 ## 1.504.0
 
 **`motion-clip` now says up front that it can't put captions or stickers on someone's existing video, and `score-loop` shows caption rewrites on the real frame.**
