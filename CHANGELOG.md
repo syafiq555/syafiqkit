@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.504.0
+
+**`motion-clip` now says up front that it can't put captions or stickers on someone's existing video, and `score-loop` shows caption rewrites on the real frame.**
+- Update with `claude plugin update syafiqkit@syafiqkit`.
+- `motion-clip`'s description and "What it does not do" name editing or captioning existing footage as out of scope (every render is an opaque full frame) and give the route that works: a transparent canvas read as PNG into ProRes 4444, plus a flat green `.mp4` with every translucent layer drawn solid.
+- `score-loop`'s headroom step counts words that appear on a screen or video as part of the rendered direction: offer them on the real frame beside the current version, not as a text list.
+
 ## 1.503.0
 
 **`motion-clip` explainers can show the payoff, the proof and the scale, not only state them.**
