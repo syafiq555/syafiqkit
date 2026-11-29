@@ -6,7 +6,7 @@ description: >
 
 # Motion clip
 
-A clip is a program, not a recording: one function draws the exact frame for any time `t`, a headless browser photographs each frame, and ffmpeg joins them. Render any single moment, look at it, fix it, re-render. Quality comes from the harness and the review loop, not the prompt.
+A clip is a program, not a recording: one function draws the exact frame for any time `t`, a headless browser photographs each frame, and ffmpeg joins them. Render any single moment, look at it, fix it, re-render.
 
 The engine needs only pictures and a story. Three frames cover most films:
 
@@ -16,15 +16,15 @@ The engine needs only pictures and a story. Three frames cover most films:
 | `browser` | Web apps, SaaS, websites | Screens at 2880x1800 (1440x900 at 2x) |
 | `none` | Physical products, places, brand imagery, slides | Photos or images; each is cropped to fill the story's `shot` size |
 
-A personal film (anniversary, birthday, family) is `none` with full-frame `photos`: 📖 `references/premium-motion.md#photo-film` before writing the story, for overlapping the photos and fitting landscape ones into 9:16. A film with no pictures at all (a logo animation, a type-only teaser) leaves out `screens` and runs on the hook, a stat and the lockup.
+A personal film (anniversary, birthday, family) is `none` with full-frame `photos`: 📖 `references/premium-motion.md#photo-film` before writing the story. A film with no pictures (a logo animation, a type-only teaser) leaves out `screens` and runs on the hook, a stat and the lockup.
 
-What it does not do: character animation, scrolling a long page (capture viewport shots at several offsets and push between them), long-form teaching videos, or editing footage someone already shot. The film paints a full background and `render.mjs` encodes `yuv420p` H.264, so captions, stickers or titles meant to sit on another video need a separate renderer that outputs a transparent ProRes 4444 file (Premiere, Final Cut, DaVinci Resolve) plus a flat green `.mp4` (CapCut): say so before promising the user a `motion-clip` result, then build it from 📖 `references/overlay-on-footage.md`. An app not yet built is filmed from the team's design exports, labelled as a preview in the brief, never from UI Claude draws. Name the missing part rather than improvising.
+What it does not do: character animation, scrolling a long page (capture viewport shots at several offsets and push between them), long-form teaching videos, or editing footage someone already shot. Captions, stickers or titles meant to sit on another video are not this output (every render is an opaque full frame): say so before promising a `motion-clip` result, then 📖 `references/overlay-on-footage.md` (separate renderer, ProRes and green-screen deliverables). An app not yet built is filmed from the team's design exports, labelled as a preview in the brief, never from UI Claude draws. Name the missing part rather than improvising.
 
 ## 0. Check the tools
 
 Confirm `node -v`, `ffmpeg -version`, `python3 -c "import numpy"`, and a folder where `playwright` resolves with Chromium. If none, run `npm i playwright && npx playwright install chromium` in a scratch folder (downloads Chromium), then point `PLAYWRIGHT_DIR` at it.
 
-A voice-over, spoken captions or a depth background need the local tools: `sh scripts/setup-local.sh voice captions depth`, naming only the parts the brief needs (about 1.5 GB plus models: check free disk). It prints the Python path, `PY` below. 📖 `references/voice-captions-backgrounds.md`.
+A voice-over, spoken captions or a depth background need the local tools, installed for only the parts the brief names: 📖 `references/voice-captions-backgrounds.md#local-tools` (install and disk cost; the setup prints the Python path, `PY` below).
 
 ## 1. Brief before pixels
 
@@ -32,60 +32,53 @@ Make a clip folder outside any product repo with `docs/brief.md`: who is watchin
 
 Every claim on screen must be true. The number beat is the trap: a session wants a metric and invents one. Use a citable fact (a limit in the code, a figure on the product's site, a number someone gives you) and write its source in the brief. Never invent a metric: drop the number beat without one. A claim must stay true while the clip circulates: "coming soon" or a date forces a re-render once it passes. Write the call to action as it will read after launch ("on iOS and Android"); a dated line needs a stale-date note in the brief.
 
-The five beats are a starting shape; followed blindly they make every film look the same. Ask whether the film could belong to another company with the logo swapped; a hook, caption or number that fits any product is filler, to be replaced with something only this product can say or show. Write the answer as one line in the brief, so the next session can see it was asked. Who is watching sets the voice: a showcase speaks from its user's side, even when the client paid for it; lines addressing the client as approver ("as you asked") read as a sign-off checklist (📖 `references/review-lenses.md#brand`). That holds for family films too: the owner's name stays off screen. Captions in a local language use the words its people post, not its formal register (📖 `references/review-lenses.md#brand`).
+The five beats are a starting shape; followed blindly they make every film look the same. Ask whether the film could belong to another company with the logo swapped; a hook, caption or number that fits any product is filler, to be replaced with something only this product can say or show. Write the answer as one line in the brief. Who is watching sets the voice: a showcase speaks from its user's side, even when the client paid for it, and a family film keeps the owner's name off screen. Voice and local-language caption rules: 📖 `references/review-lenses.md#brand`.
 
-**Research before the story.** An agent fetches a URL per claim on how strong teams make this kind of film; without web access, it uses examples it knows and says so. The brief notes what it borrowed. A room-presented film (pitch, tender, keynote) uses full-frame `photos`, not a device beside captions: 📖 `references/premium-motion.md#room-presentation`. So does a client walkthrough of a web app watched on a phone, with its capture widths (📖 `references/premium-motion.md#walkthrough`).
+**Research before the story.** An agent fetches a URL per claim on how strong teams make this kind of film; without web access, it uses examples it knows and says so. The brief notes what it borrowed. A room-presented film and a client walkthrough watched on a phone use full-frame `photos`, not a device beside captions: 📖 `references/premium-motion.md#room-presentation` and `#walkthrough` (capture widths).
 
-**A store listing clip** follows the store's rules from the brief on, not a social clip's (📖 `references/store-presets.md`): check and render it with `PRESET=app-store` or `google-play` on `check` and `video`.
+**A store listing clip** follows its store's rules from the brief on, not a social clip's (📖 `references/store-presets.md`: the presets for `check` and `video`, including the App Store 886x1920 render command).
 
 ## 2. Write the story
 
 Copy `templates/film.html`, `templates/story.js`, `scripts/render.mjs`, `scripts/score.py`, `../_shared/scripts/review-page.mjs` (and whichever of `voice.mjs`, `kokoro_tts.py`, `words.py`, `image.mjs`, `depth.py` the brief needs) into the clip folder, with `assets/` beside them. Copy pictures in (📖 `references/review-lenses.md#render-pitfalls`: the server serves only the clip folder).
 
-`film.html` is the engine and is not edited per film. Everything about one film lives in `story.js`: frame, colours, fonts (a `file` per brand font, or none for a system font), logo, picture size, when each picture shows and how it enters (`via: 'push'` or `'fade'`), taps, camera keyframes, captions, an optional number scene and the closing lockup. The starter is a 15-second browser film with placeholder words; `templates/examples/autorentic.story.js` is a finished 20-second phone film for timing and camera work. An uncaptured picture draws as a "missing" card, so the story can be blocked out first. A story built by code wraps itself in `(() => { ... })()`, or its top-level `const` clashes with the engine's (📖 `references/review-lenses.md#render-pitfalls`).
+`film.html` is the engine and is not edited per film. Everything about one film lives in `story.js`: frame, colours, fonts (a `file` per brand font, or none for a system font), logo, picture size, when each picture shows and how it enters (`via: 'push'` or `'fade'`), taps, camera keyframes, captions, number scene and closing lockup. The starter is a 15-second browser film with placeholder words; `templates/examples/autorentic.story.js` is a finished 20-second phone film for timing and camera work. An uncaptured picture draws as a "missing" card, so the story can be blocked out first. Wrap a story built by code first (📖 `references/review-lenses.md#render-pitfalls`).
 
-The engine already holds what took iteration to get right:
+The engine already holds:
 
-- **Time is the only input.** Every value comes from `t`; no timers, no state carried between frames, no unseeded random. Frame 300 renders the same alone as in sequence.
+- **Time is the only input.** Every value comes from `t`; no timers, no state carried between frames, no unseeded random.
 - **Springs, not easing curves.** Closed-form springs (`snappy`, `smooth`, `playful`) give weight. Text slides up inside a mask, never fades in.
-- **A camera that pushes into the picture.** Zoom to the part the caption is about; a whole screen shown small leaves its UI unreadable on a phone (📖 `references/premium-motion.md#camera-size`).
-- **One timeline, three layouts.** The layout is computed from the frame size, so 9:16, 1:1 and 16:9 are re-composed, not cropped; side-by-side layouts take smaller captions and less zoom, or the text runs into the picture (📖 `references/premium-motion.md#camera-size`). `check` warns when a caption shrinks below 80%: split that row into shorter ones (📖 `references/premium-motion.md#camera-size`).
+- **A camera that pushes into the picture, one timeline in three layouts.** Zoom to the part the caption is about; 9:16, 1:1 and 16:9 are re-composed, not cropped (📖 `references/premium-motion.md#camera-size`: readable sizes, side-by-side text, the 80% shrink warning).
 
-Two scenes carry the number beat, `stat` and `number`; their shapes and examples are in 📖 `references/premium-motion.md#number-examples`.
+Number beat: `stat` and `number` scenes, 📖 `references/premium-motion.md#number-examples`. `backdrops` (slow push-in behind everything; `depth: true` needs `$PY depth.py <picture>`): 📖 `references/voice-captions-backgrounds.md#backdrops`. A news-style teaching film uses `explainer` instead of a device: 📖 `references/premium-motion.md#explainer` (its 9:16 safe-zone line before the first draft). When a device beside captions reads as basic, 📖 `references/premium-motion.md#which-move` before using any extra move (some help a viewer follow the screen, others only decorate); before/after effort counters and the logo blend are in `#counters` and `#logo-blend` there.
 
-`backdrops` fill the frame behind everything with a slow push-in; `depth: true` needs a map from `$PY depth.py <picture>`. Keys in 📖 `references/voice-captions-backgrounds.md#backdrops`.
+`screens`, `number`, `stat`, `success`, `taps`, `music`, `voice`, `subtitles`, `backdrops` and `lockup` are optional; a film without `lockup` ends with no logo, which the brief should mean on purpose.
 
-A teaching film shaped like a news explainer (kicker, word-by-word headline, diagrams building under it, one fact per screen) uses `explainer` instead of a device, starting from `templates/examples/einvoice-explainer.story.js`: 📖 `references/premium-motion.md#explainer` (read its 9:16 safe-zone line before the first draft).
+**Frame 0 is the thumbnail.** Feeds show it before anyone presses play, so give the first hook line an `in` below 0 to be complete at t = 0 (why: 📖 `references/review-lenses.md#render-pitfalls`; `check` warns on a flat frame 0). A client's logo above the hook, a studio's credit and its end card are in 📖 `references/premium-motion.md#studio-credit`.
 
-When a device beside captions reads as basic, the engine has more: `spotlights`, `cursor`, `tilt`, `motionBlur`, `ambient`, `softText`, `photos`, `products`. 📖 `references/premium-motion.md` before using them: which help a viewer follow the screen and which only decorate.
-
-`screens`, `number`, `stat`, `success`, `taps`, `music`, `voice`, `subtitles`, `backdrops` and `lockup` are optional; a film without `lockup` ends with no logo, which the brief should mean on purpose. Before/after films count effort with `counters: [{ from, to, label, color }]` (📖 `references/premium-motion.md#counters`), and the logo blend is set per page colour (📖 `references/premium-motion.md#logo-blend`, with `logoBlend: 'source-over'` for a dark page).
-
-**Frame 0 is the thumbnail.** WhatsApp, Chat and most feeds show the first frame before anyone presses play, so a hook that reveals from a blank page shares as an empty square (18/11/2026: a client's launch clip went round WhatsApp looking blank). Give the first hook line an `in` below 0 so it is complete at t = 0. `check` warns when frame 0 is one flat colour. A client's logo above the hook, a studio's credit and its end card are in 📖 `references/premium-motion.md#studio-credit`.
-
-Run one stills render after copying to catch a missing logo, font or backdrop (📖 `references/review-lenses.md#render-pitfalls`). Take the times from your own beats, and clear `out/stills` between rounds or old frames mix into the sheet. The `x` argument, `STORY=<path>` and watching while writing: 📖 `references/review-lenses.md#render-pitfalls`.
+Run one stills render after copying to catch a missing logo, font or backdrop. Take the times from your own beats and clear `out/stills` between rounds or old frames mix into the sheet (📖 `references/review-lenses.md#render-pitfalls`: the `x` argument, `STORY=<path>`, watching while writing).
 
 ```
 node render.mjs stills 1080 1920 x 1.4 4.5 8.5 12.5 16.6 19.9
 ```
 
-Pass the still times literally: in zsh a `$TIMES` variable is not split into words, and every still comes out as `NaN`.
+Pass the still times literally: zsh does not split a `$TIMES` variable into words, so every still comes out `NaN`.
 
 With a voice-over, make it right after the first story draft (steps in §4, Voice-over), and time captions and scenes to the spoken lines before the contact sheet (📖 `references/voice-captions-backgrounds.md#voice-timing`).
 
-Block the story out before capturing: run `node render.mjs board 1080 1920` (a timed table of every beat, caption, voice line and sourced number, in `out/storyboard.md`), paste it into your reply and get the user's yes. Each change costs a full re-render, so settle the story here.
+Block the story out before capturing, since each change after costs a full re-render: run `node render.mjs board 1080 1920` (a timed table of every beat, caption, voice line and sourced number, in `out/storyboard.md`), paste it into your reply and get the user's yes.
 
 ## 3. Gather the real pictures
 
-Collect the pictures into `assets/screens/<name>.png` (or give any path as a screen's `file`), with demo data rather than a real customer's account.
+Collect the pictures into `assets/screens/<name>.png` (or give any path as a screen's `file`), with demo data, not a real customer's account.
 
-- **Flutter app**: a throwaway widget test with goldens; boxed fonts, a DEBUG ribbon or a missing icon font all pass silently (📖 `references/capture-real-ui.md`). Simulator screenshots signed in as a team demo account also work.
+- **Flutter app**: a throwaway widget test with goldens (📖 `references/capture-real-ui.md`: fonts, icon fonts and the DEBUG ribbon all pass silently). Simulator screenshots signed in as a team demo account also work.
 - **Web app or website**: Playwright screenshots at the frame's viewport and `deviceScaleFactor` (table above), signed in via the suite's storageState and seeded demo user (`setup-playwright`). Fix an old build, dev overlays or fake-reading fixture names before shooting: 📖 `references/capture-web-ui.md` has the checks and how to record tap points from real buttons.
 - **A screen recording** (a phone or desktop capture of the real flow): crop the device's status bar off before use, since it carries a recording pill and the real clock (📖 `references/capture-real-ui.md#screen-recording`).
 - **Products, places, brands**: photos and logos from the brand kit, shop listing or the user. Ask for them rather than generating them.
-- **Mood backgrounds** (a city at night) behind the hook or lockup, never the product, its UI, or people shown as its customers: free stock (Pexels), or `node image.mjs` (📖 `references/voice-captions-backgrounds.md#images`, with its allowance and fallback). The prompt goes to Cloudflare; ask before sending unreleased product names. For depth motion, run `$PY depth.py` on the picture now.
+- **Mood backgrounds** (a city at night) behind the hook or lockup, never the product, its UI or people shown as its customers: free stock or `node image.mjs` (📖 `references/voice-captions-backgrounds.md#images`, allowance and fallback). The image prompt goes to Cloudflare, so ask before sending unreleased product names. Depth motion: `$PY depth.py` on the picture now.
 
-Capturing into the product repo: check `git status` first and remove only what you added afterwards (📖 `references/capture-web-ui.md`). Look at a sheet of every picture: fake-reading demo data (`INV-1`) is fixed at the source. Check the same sheet for private data (real emails and phone numbers, keys and tokens, notifications, other tabs and bookmarks) and hide it or reshoot; a video gets shared further than a screenshot. Read each picture against the film's own claim too: a real screen can carry the very thing the film says the viewer doesn't need (an "e-Invoice Verified" QR on an invoice in a film saying "no e-Invoice from you"), so crop it out (29/11/2026: no judge caught it).
+Capturing into the product repo: check `git status` first and remove only what you added afterwards (📖 `references/capture-web-ui.md`). Look at a sheet of every picture: fix fake-reading demo data (`INV-1`) at the source. Check the same sheet for private data (real emails and phone numbers, keys and tokens, notifications, other tabs and bookmarks) and hide it or reshoot; a video gets shared further than a screenshot. Read each picture against the film's own claim too: a real screen can carry the very thing the film says the viewer doesn't need, so crop it out (📖 `references/review-lenses.md#brand`).
 
 ## 4. Music and sound
 
@@ -104,10 +97,9 @@ This `check` also measures `score.wav`'s loudness; a `score.wav` left from an ea
 Run it with plain `python3`, not `python3 -I`: isolated mode drops the user site-packages where numpy lives. `music.mood` (`bright`, `calm` or `dark`) matches the brief's feeling (📖 `references/real-track.md#generated-bed`).
 **A real track** gives a genuinely different sound. Check licence and Content ID before the user downloads it (📖 `references/real-track.md`, which also covers the drop cut and the README entry).
 
-You cannot hear the result. Check what you can (a waveform showing the beat starting where the film says, the loudness figure, no clipping) and say the sound still needs a human ear.
+You cannot hear the result. Check what you can (the beat's start on the waveform, the loudness figure, no clipping) and say a human ear is still needed.
 
-**Voice-over (only when the brief asks).** The story's `voice` lines, their `say` spellings, the three commands and the provider rules are in 📖 `references/voice-captions-backgrounds.md#voice-over`. Pass the same `VOICE_SPEED` on every run, since one run without it silently re-records every line at speed 1. A paid voice runs only with `VOICE_PROVIDER` set, never from a key alone, and only after the user agrees to send the script there. With subtitles on, headline captions differ from the spoken words (📖 `#subtitles` there).
-`check` fails while a voice line has no file, and `score.py` stops on one, so a skipped step can't ship a silent film.
+**Voice-over (only when the brief asks).** Story `voice` lines, `say` spellings and the provider rules: 📖 `references/voice-captions-backgrounds.md#voice-over`. Pass the same `VOICE_SPEED` on every run; one run without it silently re-records every line at speed 1. A paid voice runs only with `VOICE_PROVIDER` set, never from a key alone, and only after the user agrees to send the script there. With subtitles on, headline captions differ from the spoken words (📖 `references/voice-captions-backgrounds.md#subtitles`). `check` fails while a voice line has no file, and `score.py` stops on one.
 
 ## 5. Review and render
 
@@ -119,15 +111,14 @@ node render.mjs check 1080 1920
 
 It fails, with the times named, on any frame that depends on more than `t`, and on 2 s or more where nothing moves; its other warnings and the exit code are in 📖 `references/review-lenses.md#check-warnings`. A pass says the film is consistent, not good; the sheet judges that.
 
-**A film for TikTok, Reels or Shorts is checked with that platform's preset** (`PRESET=tiktok`, `instagram-reels` or `youtube-shorts` on `check` and `review`), which fails any text under the app's own caption, tabs or buttons, naming the line, time and band. Fix it in the story (`subtitles: { y }`, a caption's position), never by dropping the preset. The starter fails `PRESET=tiktok` as shipped, so its hook, captions and subtitles move inside the bands from the first draft (📖 `references/review-lenses.md#check-warnings`, which also says what the freed bottom third holds).
-
+**A film for TikTok, Reels or Shorts is checked with that platform's preset** (`PRESET=tiktok`, `instagram-reels` or `youtube-shorts` on `check` and `review`), which fails text under the app's own caption, tabs or buttons, naming the line, time and band. Fix it in the story (`subtitles: { y }`, a caption's position), never by dropping the preset.
 Then render one still per beat and tile them into a contact sheet:
 
 ```
 ffmpeg -pattern_type glob -i 'out/stills/1080x1920_*.png' -vf "scale=270:-1,tile=6x2:padding=8" -frames:v 1 out/contact_9x16.png
 ```
 
-One sheet per size (change `1080x1920` in the glob): frames of different shapes distort when tiled, and a clean vertical cut says nothing about the square one. Review the sheets four times, one lens per pass (parallel agents where you can spawn them): design, readability, pacing, brand (📖 `references/review-lenses.md` has each lens's questions). Merge, fix the worst three problems and re-render the sheet. A builder agent cannot spawn the lens agents, so its own look at the sheet is not this review: it reports the sheet paths, and the dispatching session runs the four lenses (with `impeccable` critique and `emil-review-animations` on the story; 📖 `references/review-lenses.md` intro). **Tell: you are about to show a film whose only review was the agent that made it.**
+One sheet per size (change `1080x1920` in the glob): frames of different shapes distort when tiled, and a clean vertical cut says nothing about the square one. Review the sheets four times, one lens per pass (parallel agents where you can): design, readability, pacing, brand (📖 `references/review-lenses.md` has each lens's questions). Merge, fix the worst three problems and re-render the sheet. A builder agent cannot spawn the lens agents, so its own look at the sheet is not this review: it reports the sheet paths, and the dispatching session runs the four lenses (with `impeccable` critique and `emil-review-animations` on the story; 📖 `references/review-lenses.md` intro). **Tell: you are about to show a film whose only review was the agent that made it.**
 
 Once pictures, voice and a first `score.wav` exist (§4), send the draft and the review page together, and get a yes before the full renders.
 
@@ -136,7 +127,7 @@ node render.mjs draft 1080 1920                     # half size, with sound and 
 PRESET=tiktok node render.mjs review 1080 1920      # after check; same PRESET as check, or none
 ```
 
-The review page (`out/review_1080x1920.html`) is what the user or client sees, separate from the four lenses, which are your own review. Its contents are in 📖 `references/review-lenses.md#check-warnings`; its "Copy change list" button turns the reviewer's notes into a numbered list to paste back. Why it helps an approver: `references/review-lenses.md#approval-gates`.
+The review page (`out/review_1080x1920.html`) is what the user or client sees, apart from your four lenses (📖 `references/review-lenses.md#check-warnings` contents; `#approval-gates` why).
 
 Then render the videos (1.5 to 3 minutes each for 20 s; run them in the background, plugged in, each command prefixed with `caffeinate -dims` so neither the display nor the system idles mid-render):
 
@@ -145,9 +136,8 @@ Then render the videos (1.5 to 3 minutes each for 20 s; run them in the backgrou
 | Vertical (Reels, TikTok, Shorts) | 1080x1920 | `node render.mjs video 1080 1920 out/clip_9x16.mp4` |
 | Square (feed) | 1080x1080 | `node render.mjs video 1080 1080 out/clip_1x1.mp4` |
 | Widescreen (YouTube, decks, websites) | 1920x1080 | `node render.mjs video 1920 1080 out/clip_16x9.mp4` |
-| App Store preview | 886x1920 | `PRESET=app-store node render.mjs video 886 1920 out/clip_appstore.mp4` |
 
-Length comes from the story's `duration`. A render dying on a negative `locator.screenshot` timeout or 30-second canvas timeouts was laptop sleep or Low Power Mode (📖 `references/review-lenses.md#render-pitfalls`). Chain a mux after a render with `&&`, never `;` or a pipe into `tail`: either hides the failure and muxes a half-second file. A background run only reports that it exited, so `ffprobe` it for size and frame count, and pull the 12-frame motion strip around the fastest action for jumps (📖 `references/review-lenses.md#render-pitfalls`).
+Length comes from the story's `duration`. Chain a mux after a render with `&&`, never `;` or a pipe into `tail`: either hides the failure and muxes a half-second file. A timeout is usually laptop sleep; check a background run with `ffprobe` and the motion strip (📖 `references/review-lenses.md#render-pitfalls`).
 
 Mux the score into each finished video, using the `score.wav` from §4:
 

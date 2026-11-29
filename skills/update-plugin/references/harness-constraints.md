@@ -18,6 +18,8 @@ Once a skill is invoked, Claude re-attaches only its first 5,000 tokens on subse
 python3 -c "import tiktoken,sys; print(len(tiktoken.get_encoding('cl100k_base').encode(open(sys.argv[1]).read())))" <file>
 ```
 
+The mod's `/task-docs` list shows this count on every skill row (`4998/5k`, with `~` when it fell back to an estimate because no `python3` with tiktoken was found), so a glance there replaces running it skill by skill; run the command above to check one file. The per-file ratio varies, so the estimate errs both ways here: `motion-clip` estimated 4,676 and counted 5,300 (29/11/2026).
+
 Bytes remain the right unit for prose density and for before/after deltas within one file. They are not the unit the ceiling is stated in, and converting between them is where the wrong number enters.
 
 Two consequences follow:

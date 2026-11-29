@@ -31,6 +31,7 @@ A builder agent running this skill cannot spawn the lens agents, so its own look
 - Does each line speak from the user's side ("Shop by product, or by what you need"), not to the client as the approver ("your brief", "as you asked")? A showcase of a client's own site still speaks as their shopper; proof of what the brief asked for belongs in the handover notes. Measured 2026-10-27: a storefront script written as a checklist to the client read as "weird" and was rewritten after research into agency case studies, Shopify theme pages and brands' own launch posts, which narrate from the shopper's side.
 - Is the call to action written as it will read after launch, with no date that will go stale?
 - Does any frame show something private (real emails, phone numbers, notifications, other tabs)?
+- Does a real screen carry the thing the film says the viewer does not need (an "e-Invoice Verified" QR on an invoice in a film saying "no e-Invoice from you")? Crop it out (29/11/2026: no judge caught it).
 - Captions in a local language use the words its people post, not its formal register (a Malaysian shop: catchy BM-English mix, not "kini dalam talian"); read each line aloud and ask whether the brand would post it as is.
 
 ## Approval gates {#approval-gates}
@@ -70,3 +71,4 @@ The starter story's vertical layout predates these bands and fails `PRESET=tikto
 - **Stills and missing files.** The renderer logs any file it cannot load; screens draw as "missing" until they are captured.
 - **Picture paths.** Renderer paths are relative to the folder `render.mjs` sits in, not the shell's, and the render server serves only that folder: a `../` picture 404s and draws as "missing", so copy pictures in.
 - **A background run** only reports that it exited, so `ffprobe` it for size and frame count before trusting it.
+- **Frame 0 is the thumbnail.** WhatsApp, Chat and most feeds show the first frame before anyone presses play, so a hook that reveals from a blank page shares as an empty square (18/11/2026: a client's launch clip went round WhatsApp blank). The first hook line takes an `in` below 0.

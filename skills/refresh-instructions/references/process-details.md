@@ -24,6 +24,7 @@ The set's total is not a condense budget: `condense-task-doc`'s thresholds apply
 - **Provenance churn** (12/11/2026): on a 35-file set, Pass 3 restored provenance notes in most scaffold files that Pass 2 had cut, because the condense prompt never said provenance was evidence.
 - **Body against description** (2026-10-27): an unhobble pass made `condense-task-doc`'s body require asking before a split its description says is automatic; no byte, pointer or anchor check saw it.
 - **Pre-condense snapshot** (17/11/2026): split files copied into the pre-condense folder overwrote the one baseline Pass 3 needed.
+- **Shared snapshot folder** (28/11/2026): two refreshes on one day wrote `/tmp/refresh-<date>/` together, and an agent read the other session's files as its baseline. Name the folder for the session.
 - **Skill unit** (15/11/2026): a bare refresh took two task docs and skipped the skills the session had rewritten, and the user asked why, then widened it to "all the design skills". A silent exclusion reads as a missed file.
 - **Bare refresh read as the working directory** (15/11/2026): the working-directory reading alone refreshed one CLAUDE.md while a task doc flagged an hour earlier waited. A bare refresh at session end is usually that session's own cleanup; with nothing touched and no CLAUDE.md in the working directory, ask rather than climb to a parent (the parent-tree reading is the one that got reverted).
 
@@ -87,6 +88,7 @@ A move can make a rule unreachable as easily as it saves bytes, and no prose tes
 
 1. **A rule moves into a folder's `CLAUDE.md` only if every task that applies it touches that folder.** A rule that also fires from the repo root (a push, a test run, a question answered without opening a file) stays where it loads, or leaves a pointer there.
 2. **A rule leaving an always-loaded file leaves a 📖 pointer that names the moment it applies** ("before running or checking anything in the app, or answering where to log in"), so reachability can be grepped and a session asking the question in its own words still finds it.
+3. **A `.claude/rules/` file with `paths:` loads in full every session**, so it is not a lever for moving a rule (📖 `../update-claude-docs/references/structure.md`).
 
 Report each move with its loading effect ("root drops 2 KB; loads when work touches `resources/js`"), which also makes a no-op reorganization visibly empty.
 
@@ -125,3 +127,66 @@ A README reshaped into a task doc is a worse file than the one you started with,
 When editing this skill: read 📖 `../update-plugin`, which owns ownership checks (never edit a consumer-side install), shared-mechanism searches (never assume a fix is single-file), and version bump + CHANGELOG entry. For a third-party file, none of it applies.
 
 All dispatch mechanics are already in `syafiqkit:haiku`'s body. This file only says which three skills, in which order, on which file type. Changes to the sequence itself live here; changes to how haiku works live there.
+
+## Splitting before Pass 1 {#split-before-pass-1}
+
+Judge a split from the first read, by the readers each section serves. A 46 KB companion ran three passes down to 41 KB (14/11/2026); the split was knowable from the start, and condense alone could not bring it under the trigger.
+
+## Decision files that are mostly records {#record-heavy-decisions}
+
+A `decisions/` file under ~40 KB that is mostly decision blocks, verbatim quotes or a meeting record reads dense by bytes per line, yet `condense-task-doc` keeps those whole. Measured 17/11/2026: condense moved under 2% across 30 such files, so run Pass 1 and 3 only and say so in the scope line.
+
+## Budget figures {#budget-figures}
+
+A byte target derived from the 5,000-token re-attach limit let a skill pass `done` at 5,026 tokens (2026-10-27). Count with a tokenizer after the last pass, never bytes.
+
+## Skill unit: upstream copies {#skill-unit-upstream}
+
+Before Pass 1, a skill with no `upstream/SKILL.upstream.md` gets one: upstream's file untouched, taken from the pinned upstream commit. An existing copy is never overwritten. Each move is recorded in the skill's `SOURCE.md` (📖 its § Updating), so a later upstream release merges three-way.
+
+## Protected-list incidents {#protected-list-incidents}
+
+- **Locked stories (14/11/2026):** about 20 locked stories held a pass at 41 KB. Lock in place only a sentence nothing else records and no rule line restates.
+- **Facts not checked:** a fact listed as "keep as is" without a check was a false write-guard claim that survived three passes. List only facts checked this session.
+
+## Status lines in restructure prompts {#status-line-incidents}
+
+- **04/11/2026:** a Pass 1 agent called a feature live on production "switched off", because a restructure rewrites status lines too.
+- **28/11/2026:** per-row "Now (28/11)" cells took a 28 KB audit to 42 KB. Put re-check results in one grouped status section dated today.
+
+## Destination reads {#destination-reads}
+
+22/11/2026: a `uiux` restructure appended 8 paragraphs to an existing file, 6 of them restating sections already there. Read the destination first; where it already states the rule, delete from the source and point at it.
+
+## Count gates {#count-gate-incidents}
+
+06/11/2026: a condense folded 20 laws into five paragraphs, dropped about ten, and reported the section intact. Bullets folded into a paragraph lose items while the report says nothing moved, so count the destinations too.
+
+## Waves under the agent cap {#waves}
+
+The harness runs at most 20 subagents at once and does not retry a rejected dispatch, so a larger set goes out in waves from a queue kept on disk.
+
+## Losses past every count {#extract-loss-incidents}
+
+- **18/11/2026:** six unnamed rules vanished past every count.
+- **20/11/2026:** about 50 facts were lost between a condense and its reviewer, found only by comparing the pre-condense snapshot section by section.
+
+## Why condense-task-doc takes the bottom rows {#condense-task-doc-rows}
+
+`condense-task-doc` on the bottom two rows of the target table is deliberate: its keep-test is facts-based, not file-type-based (would losing this make a future session act incorrectly?). It covers spec siblings and docs without templated headings (📖 `../condense-task-doc/`).
+
+## Vendored skill numbering {#vendored-numbering}
+
+A vendored file whose scripts cite it by step or rule number keeps that numbering. A vendored skill is in scope like any other file in the set.
+
+## Split briefs for over-limit files {#split-brief}
+
+A brief that allows one sibling or in-file cuts only gets back "a split needs your approval" at the limit (28/11/2026: four of five over-limit files did). The brief names the split up front, as many siblings by reader as it takes.
+
+## Prompt-time incidents {#prompt-incidents}
+
+- **Uncommitted diff (04/11/2026):** a `condense-claude-md` agent stopped on Pass 1's restructure and wrote nothing, because the target's uncommitted diff looked like a peer's. Every condense prompt from Pass 2 on says the diff is the earlier pass's own output.
+
+## Irreversible-act survival {#irreversible-act-survival}
+
+Step 8's reviewer must be fresh: a moved rule reads as kept to any reviewer who sees only the pointer. 28/11/2026: after twelve refreshes, the rule keeping customer data out of `ship`'s release captures, and the live-provider hold, survived only in references, and the between-pass reviewer had passed them.
