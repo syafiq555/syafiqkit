@@ -30,7 +30,10 @@ export const TOKEN_COUNT_PY = [
   'enc = tiktoken.get_encoding("cl100k_base")',
   'for path in sys.stdin.read().split("\\n"):',
   '    if not path: continue',
-  '    try: print(path + "\\t" + str(len(enc.encode(open(path, encoding="utf-8").read(), disallowed_special=()))))',
+  '    try:',
+  '        ids = enc.encode(open(path, encoding="utf-8", newline="").read(), disallowed_special=())',
+  '        cut = len(enc.decode(ids[:' + SKILL_MAX_TOKENS + ']).encode("utf-16-le")) // 2 if len(ids) > ' + SKILL_MAX_TOKENS + ' else -1',
+  '        print(path + "\\t" + str(len(ids)) + "\\t" + str(cut))',
   '    except Exception: pass',
 ].join('\n')
 export const NESTED_SCAN_DEPTH = 4

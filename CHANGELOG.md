@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.508.0
+
+**`/ship` now warns when a release includes a skill too big for Claude to keep after compaction, and `/task-docs` marks the spot where such a skill gets cut.**
+- Update with `claude plugin update syafiqkit@syafiqkit`, then `/reload-plugins` or a new session.
+- `/ship`, Step 2: before committing, a repo with a `skills/` folder runs `skills/ship/scripts/skill-limits.py --changed`. It checks every `SKILL.md` the release changes (new untracked skills included, from any folder of the repo) and the Commit row names each one past the 5,000 tokens kept after compaction or with a description past 1,536 characters, with its fix. It warns and never blocks. Without tiktoken it reports "may be over" rather than all clear, and a git problem or a file it cannot read is said, never read as "nothing changed".
+- `/task-docs`, a skill over 5,000 tokens: its page draws a "Cut line, about here" note at the paragraph break just before its real 5,000th token (outside code blocks), saying how far over it is and what to move. The position comes from the same tiktoken run that counts the skill, which now also reports where token 5,000 ends; files with Windows line endings are read as written, so the position no longer drifts. A count that is only an estimate draws no line.
+- `ship` itself was over the line once the warning was added (5,065 tokens); its rare-case detail moved into its reference files with no step changed, bringing it to about 4,900.
+
 ## 1.507.1
 
 **`continue-session`: a multi-doc handoff lists every doc on one `read-summary` call.**

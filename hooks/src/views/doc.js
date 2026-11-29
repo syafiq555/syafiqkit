@@ -1,5 +1,5 @@
 import { DOC_PARSE_CACHE, DOC_TEXT_CHUNK_LINES, ITEM_CAP_ROWS, META_DESCRIPTION_ROWS, SKILL_MAX_TOKENS, TIKTOKEN_INSTALL, TYPESET_WIDTH_STEP } from '../core/constants.js'
-import { childFilesOf, condenseFileRequest, cutHeadingOf, decisionNeedsAction, decisionSizeNote, descriptionNote, fileTokens, hasOutline, isInstructionFile, isSkill, isSkillOverDescription, isSkillOverTokens, isTokenCountExact, kb, outlineOfText, tokenCount, refreshRequest, shrinkRequest, splitRequest, wrapWords } from '../core/format.js'
+import { childFilesOf, condenseFileRequest, cutHeadingOf, decisionNeedsAction, decisionSizeNote, descriptionNote, fileTokens, hasOutline, isInstructionFile, isSkill, isSkillOverDescription, isSkillOverTokens, isTokenCountExact, kb, outlineOfText, tokenCount, withCutLine, refreshRequest, shrinkRequest, splitRequest, wrapWords } from '../core/format.js'
 import { scrollPaneToTop, state } from '../core/state.js'
 import { copyDocFile, openInEditor } from '../docs/export.js'
 import { fitImage, hashOf, svgPicture } from '../docs/images.js'
@@ -195,7 +195,7 @@ function bodyOf(c, content, topRows) {
 
 export function docView($, c) {
   const { e, Box, Text, Button, goto, redraw, sendNow, openDecision } = c
-  const parsed = parsedDoc(state.text)
+  const parsed = parsedDoc(withCutLine(state.text, state.raw, state.current))
   const parts = parsed.parts
   const openItems = parts.filter((part) => part.kind === 'item' && !part.done)
   const doneItems = parts.filter((part) => part.kind === 'item' && part.done)
@@ -464,7 +464,7 @@ export function tokenLimitText(doc, raw) {
   const figure = tokens.toLocaleString('en-US') + ' / ' + SKILL_MAX_TOKENS.toLocaleString('en-US') + ' tokens'
   if (!isTokenCountExact(doc)) return 'about ' + figure + (state.tokenCounter ? ', recounted when the pane is reopened' : ', estimated: ' + TIKTOKEN_INSTALL + ' for exact')
   if (!isSkillOverTokens(doc)) return figure
-  const heading = cutHeadingOf(outlineOfText(raw), tokens)
+  const heading = cutHeadingOf(outlineOfText(raw), tokens, doc.cutAt)
   return figure + ': the last ' + (tokens - SKILL_MAX_TOKENS).toLocaleString('en-US') + ' are cut after compaction' + (heading ? ', from about "' + heading + '"' : '')
 }
 

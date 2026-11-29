@@ -1,4 +1,6 @@
 import { expect, test } from 'claude-code/testing'
+import { cutLineAt, withCutLine } from './src/core/format.js'
+import { parseTokenCounts } from './src/docs/discovery.js'
 
 const PANE = {
   plugin: 'syafiqkit',
@@ -1183,6 +1185,10 @@ test('skills show tokens against the 5k limit, description length near or over i
   expect((await ui.find({ key: 'decisions-toggle' }))?.props.label).toBe('▾ REFERENCES (2 files, 2.1k tokens)')
   expect(await ui.find({ type: 'Text', text: /^5,300 \/ 5,000 tokens: the last 300 are cut after compaction, from about "Skill"$/ })).toBeDefined()
   expect(await ui.find({ type: 'Text', text: /^description 1,600\/1,536 chars, cut in the skill list$/ })).toBeDefined()
+  const pageTexts = (await ui.findAll({ type: 'Markdown' })).map((node: any) => node.props.text).join('\n')
+  expect(pageTexts).toMatch(/Cut line, about here/)
+  expect(pageTexts.indexOf('Cut line')).toBeLessThan(pageTexts.indexOf('word word'))
+  expect(pageTexts.indexOf('Cut line')).toBeGreaterThan(pageTexts.indexOf('# Skill'))
   await ui.unmount()
 
   const narrow = await $.ui.mount({ ...PANE, props: { ...PANE.props, bodyColumns: 36 }, surface: 'terminal' })
@@ -1210,6 +1216,7 @@ test('with no python3 that has tiktoken, skills show a marked estimate and the c
   expect(await ui.find({ type: 'Text', text: /cut after compaction/ })).toBeUndefined()
   await ui.press({ key: 'd1b' })
   expect(await ui.find({ type: 'Text', text: /^about 5,157 \/ 5,000 tokens, estimated: pip3 install tiktoken for exact$/ })).toBeDefined()
+  expect((await ui.findAll({ type: 'Markdown' })).map((node: any) => node.props.text).join('\n')).not.toMatch(/Cut line/)
   expect((await ui.find({ key: 'decisions-toggle' }))?.props.label).toBe('▾ REFERENCES (2 files, ~2.0k tokens)')
   await ui.unmount()
 
@@ -1217,6 +1224,30 @@ test('with no python3 that has tiktoken, skills show a marked estimate and the c
   expect(tried).toBe(5)
   await $.command.run({ command: 'task-docs', args: '' })
   expect(runs.length).toBe(tried)
+})
+
+test('the cut line lands at a paragraph break outside code fences, at or before the cut, and only on an exact count over the limit', async () => {
+  const doc = (tokens: number, exact = true) => ({ group: 'Skills', scope: 'skill', tokens: exact ? tokens : undefined, size: tokens * 4.46 })
+  const fenced = 'Intro paragraph.\n\nSecond paragraph.\n\n```\ncode\n\nmore code\n```\n\nAfter the fence.\n'
+  const atFence = fenced.indexOf('```')
+  const placed = cutLineAt(fenced, fenced, Math.round(5000 * fenced.length / (atFence + 12)))
+  expect(placed).toBeLessThan(atFence)
+  expect(fenced[placed]).toBe('\n')
+  expect(cutLineAt('one long paragraph with no break at all', 'one long paragraph with no break at all', 6000)).toBe(-1)
+  expect(withCutLine(fenced, fenced, doc(4900))).toBe(fenced)
+  expect(withCutLine(fenced, fenced, doc(6000, false))).toBe(fenced)
+  expect(withCutLine('', '', doc(6000))).toBe('')
+  const marked = withCutLine(fenced, fenced, doc(Math.round(5000 * fenced.length / (atFence + 12))))
+  expect(marked).toMatch(/Cut line, about here.*3,061 over/)
+  expect(marked.indexOf('Cut line')).toBeLessThan(marked.indexOf('```'))
+  const exactAfterFence = withCutLine(fenced, fenced, { ...doc(6000), cutAt: fenced.indexOf('After the fence') })
+  expect(exactAfterFence.indexOf('Cut line')).toBeGreaterThan(exactAfterFence.lastIndexOf('```'))
+  const exactBeforeFence = withCutLine(fenced, fenced, { ...doc(6000), cutAt: fenced.indexOf('Second') + 3 })
+  expect(exactBeforeFence.indexOf('Cut line')).toBeLessThan(exactBeforeFence.indexOf('Second'))
+  const counts = parseTokenCounts('/a/SKILL.md\t5300\t19736\n/b/SKILL.md\t2966\t-1\n/c/old.md\t120\n')
+  expect(counts.get('/a/SKILL.md')).toEqual({ tokens: 5300, cutAt: 19736 })
+  expect(counts.get('/b/SKILL.md')).toEqual({ tokens: 2966, cutAt: undefined })
+  expect(counts.get('/c/old.md')).toEqual({ tokens: 120, cutAt: undefined })
 })
 
 test('the filter finds a reference file by its own name or its skill', async ($, on) => {

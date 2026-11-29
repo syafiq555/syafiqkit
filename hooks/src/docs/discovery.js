@@ -365,19 +365,23 @@ export function tokenTargets(docs) {
 
 function cachedTokensOf(file) {
   const hit = tokenCache.get(file.path)
-  return hit && hit.mtime === file.mtime && hit.size === file.size ? hit.tokens : undefined
+  return hit && hit.mtime === file.mtime && hit.size === file.size ? hit.count : undefined
 }
 
-function applyTokens(file, tokens) {
-  if (typeof tokens === 'number') file.tokens = tokens
+function applyTokens(file, count) {
+  if (!count) return
+  file.tokens = count.tokens
+  file.cutAt = count.cutAt
 }
 
 export function parseTokenCounts(stdout) {
   const counts = new Map()
   for (const line of String(stdout || '').split('\n')) {
-    const cut = line.lastIndexOf('\t')
-    const count = Number(line.slice(cut + 1))
-    if (cut > 0 && Number.isInteger(count)) counts.set(line.slice(0, cut), count)
+    const parts = line.split('\t')
+    const withCut = parts.length >= 3 && Number.isInteger(Number(parts[parts.length - 2]))
+    const [tokens, cutAt] = parts.splice(withCut ? -2 : -1).map(Number)
+    const path = parts.join('\t')
+    if (path && Number.isInteger(tokens)) counts.set(path, { tokens, cutAt: Number.isInteger(cutAt) && cutAt >= 0 ? cutAt : undefined })
   }
   return counts
 }
@@ -430,9 +434,9 @@ export async function countTokens($, docs, now, isStale) {
     return { tried: true, counted: 0, cached }
   }
   for (const file of missing) {
-    const count = counts.has(file.path) ? counts.get(file.path) : null
+    const count = counts.get(file.path) || null
     applyTokens(file, count)
-    tokenCache.set(file.path, { mtime: file.mtime, size: file.size, tokens: count })
+    tokenCache.set(file.path, { mtime: file.mtime, size: file.size, count })
   }
   return { tried: true, counted: counts.size, cached }
 }

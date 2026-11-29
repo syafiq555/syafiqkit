@@ -42,6 +42,7 @@ export async function refresh($) {
         state.current.descChars = descriptionChars(raw)
         state.current.size = new TextEncoder().encode(raw).length
         state.current.tokens = undefined
+        state.current.cutAt = undefined
       }
       const stamp = new Date(await hostClockNow($)).toLocaleTimeString()
       if (!state.current || state.current.path !== path) return

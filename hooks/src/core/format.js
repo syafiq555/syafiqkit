@@ -206,10 +206,9 @@ export function outlineOfText(text) {
   let offset = front ? front[0].length : 0
   let fence = ''
   for (const line of source.slice(offset).split('\n')) {
-    const marker = line.match(/^\s{0,3}(`{3,}|~{3,})(.*)$/)
-    if (marker && !fence) fence = marker[1]
-    else if (marker && fence && marker[1][0] === fence[0] && marker[1].length >= fence.length && !marker[2].trim()) fence = ''
-    else if (!fence) {
+    const step = fenceStep(line, fence)
+    fence = step.fence
+    if (!step.isMarker && !fence) {
       const heading = line.match(/^#{1,6}[ \t]+(.+?)\s*(?:\{#[^}]*\})?\s*$/)
       if (heading) headings.push([offset, heading[1]])
     }
@@ -218,15 +217,57 @@ export function outlineOfText(text) {
   return { length: source.length, headings }
 }
 
-export function cutHeadingOf(outline, tokens) {
+function fenceStep(line, fence) {
+  const marker = line.match(/^\s{0,3}(`{3,}|~{3,})(.*)$/)
+  if (!marker) return { fence, isMarker: false }
+  if (!fence) return { fence: marker[1], isMarker: true }
+  const closes = marker[1][0] === fence[0] && marker[1].length >= fence.length && !marker[2].trim()
+  return { fence: closes ? '' : fence, isMarker: closes }
+}
+
+function cutOffsetOf(length, tokens, cutAt) {
+  return typeof cutAt === 'number' ? cutAt : Math.floor((length * SKILL_MAX_TOKENS) / tokens)
+}
+
+export function cutHeadingOf(outline, tokens, cutAt) {
   if (!outline || !tokens) return ''
-  const at = Math.floor((outline.length * SKILL_MAX_TOKENS) / tokens)
+  const at = cutOffsetOf(outline.length, tokens, cutAt)
   const before = outline.headings.filter(([offset]) => offset < at)
   return before.length ? before[before.length - 1][1] : ''
 }
 
+export function cutLineAt(text, raw, tokens, cutAt) {
+  const source = String(raw || '')
+  const at = cutOffsetOf(source.length, tokens, cutAt) - (source.length - text.length)
+  let offset = 0
+  let fence = ''
+  let lastBreak = -1
+  for (const line of text.split('\n')) {
+    if (offset > at) break
+    const step = fenceStep(line, fence)
+    fence = step.fence
+    if (!step.isMarker && !fence && !line.trim()) lastBreak = offset
+    offset += line.length + 1
+  }
+  return lastBreak
+}
+
+export function withCutLine(text, raw, doc) {
+  if (!isSkillOverTokens(doc) || !text.trim()) return text
+  const tokens = tokenCount(doc)
+  const at = cutLineAt(text, raw, tokens, doc.cutAt)
+  if (at < 0) return text
+  const note =
+    '\n> **Cut line, about here:** after a long chat is compacted, Claude keeps only the first ' +
+    SKILL_MAX_TOKENS.toLocaleString('en-US') +
+    ' tokens of a skill. This one is ' +
+    (tokens - SKILL_MAX_TOKENS).toLocaleString('en-US') +
+    ' over, so text from about here to the end can be lost. Move rare branches or long detail into `references/` until it fits.\n'
+  return text.slice(0, at) + note + text.slice(at)
+}
+
 export function cutNote(doc) {
-  const heading = cutHeadingOf(doc.outline, tokenCount(doc))
+  const heading = cutHeadingOf(doc.outline, tokenCount(doc), doc.cutAt)
   return heading ? 'cut near "' + heading + '"' : 'cut after compaction'
 }
 

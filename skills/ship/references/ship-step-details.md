@@ -64,8 +64,16 @@ A heading this push adds sits above the last shipped one (re-number an uncommitt
 
 ## Step 3: GitHub account
 
-Check `gh auth status` first. The active account is shared with other sessions, so a `gh` call that needs the other account takes `GH_TOKEN=$(gh auth token --user <user>)` rather than a switch. When the push is rejected or the branch is behind, `sync-push.sh` replays your commits on the remote tip instead of a pull.
+Check `gh auth status` first. `gh` auth is independent of the SSH remote alias. The active account is shared with other sessions, so a `gh` call that needs the other account takes `GH_TOKEN=$(gh auth token --user <user>)` rather than a switch. When the push is rejected or the branch is behind, `sync-push.sh` replays your commits on the remote tip instead of a pull.
 
 ## Step 5: No-changelog repos
 
 A repo with no `CHANGELOG.md` skips the changelog gate and the release note, except an internal repo (plugin, script, tooling), which still gets a release note: it ships too.
+
+## Follow-up deploy after the Output
+
+A follow-up fix pushed to the deploy branch in the same session owes Steps 4b and 5 again: the CHANGELOG line, the task doc's verified state, the tracker entry, the team post, and the client's sheet row when the fix answers one (a row told "live on staging" is answered again once production is verified). Edit the earlier post when the fix only adds to it, so nobody is notified twice.
+
+## Step 4b: CI failure loop
+
+A rerun is for a fault outside the change: a runner fault, a network blip, a flaky test in untouched code whose earlier runs on this branch pass; name it in the report. A failure the change caused is fixed in this run through the Prerequisites review gate and `/commit`, Step 4a runs again on its own SHA, and Step 5 is re-read against the fixed payload (a posted release note is edited, not reposted). A deploy-step SSH timeout goes to `ci-ssh-deploy-timeout`; a job refused for billing gets no rerun.
