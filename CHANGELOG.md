@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.507.1
+
+**`continue-session`: a multi-doc handoff lists every doc on one `read-summary` call.**
+- Update with `claude plugin update syafiqkit@syafiqkit`, then `/reload-plugins` or a new session.
+- Corrects 1.507.0, which moved the other docs into `Next:`. The paste now reads `/syafiqkit:read-summary <doc1> <doc2> ...` with the first step's doc first: every doc stays listed, and only the repeated command is gone.
+
 ## 1.507.0
 
 **`continue-session` writes one `read-summary` line, even when the next work spans several task docs.**
