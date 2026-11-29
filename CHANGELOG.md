@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.510.4
+
+**Asking Claude to send a result to someone now sends the result itself, not a retelling of it.**
+- Update with `claude plugin update syafiqkit@syafiqkit`.
+- `/gchat-format` keeps an advisory answer, review or report word for word (only the Chat syntax changes), with one casual intro line above it in your voice.
+- A result too long for one Chat message comes back in a box for you to paste, instead of a run of sends.
+- `/casual-message` points to the same rule when you pass someone's result on.
+
 ## 1.510.3
 
 **`/uiux` research knows what each of the three design galleries is actually good for, from a first real run.**
