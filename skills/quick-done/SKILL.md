@@ -1,6 +1,9 @@
 ---
 name: quick-done
-description: The cheap post-task wrap-up for a session you already know was small — the CLAUDE.md capture pass and one task-doc update, nothing else. Use when the user says "quick done", "quick wrap", "small change, just quick-done it", "wrap it up cheaply", or otherwise pairs a wrap-up request with a size or cost signal ("small", "quick", "cheap", "light", "just a typo") — that pairing beats /done's bare "wrap up" trigger. This skill is docs-only and spawns no reviewer, so nothing here reads the code for defects; it deliberately skips the code review, the simplifier, and the product reviewer. Use /done instead for anything multi-file, multi-domain, a new user-facing flow, anything about to ship, or when it isn't clear which fits — /done is the safe default, this skill is the deliberate exception.
+description: >
+  Cheap docs-only wrap-up for a session known to be small: CLAUDE.md capture and one task-doc update,
+  no code review. Triggers: "quick done", "quick wrap", or a wrap-up with "small" or "just a typo".
+  Use done for anything multi-file or about to ship.
 ---
 
 # Quick Done

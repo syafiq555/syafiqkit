@@ -1,6 +1,9 @@
 ---
 name: patch-advisory
-description: Answer a security advisory across the servers you can reach. Read the CVE into facts, find every host and container running the affected software, judge which are actually exposed (version AND the precondition AND reachability), patch or mitigate the ones the user owns, verify the running process, record it and report back where it was asked. Use when the user pastes a CVE id, a CVSS 9 headline, an NVD or GitHub advisory link, a vendor or researcher write-up (Wiz, oss-security, a vendor security release), or a colleague's "patch if got any nginx", "cve 9+ again", "are we affected by", "check our servers for", "any server running X", "PHP/nginx/OpenSSL/OpenSSH/Node/kernel security release", "is this CVE on our box". Not for dependency advisories inside a repo (npm audit, composer audit, Dependabot: a code change shipped through the normal review and `ship`, which also carries a base-image bump), not for deploying an app (`ship`), not for a Mac's own disk (`reclaim-disk`) or its tool setup (`setup-tools`).
+description: >
+  Answer a security advisory across the servers you can reach: read the CVE, find each host running
+  the software, judge real exposure, patch what you own and verify. Triggers: a pasted CVE id, "are
+  we affected by", "patch if got any nginx". Not for repo dependency advisories (ship).
 ---
 
 # Patch Advisory

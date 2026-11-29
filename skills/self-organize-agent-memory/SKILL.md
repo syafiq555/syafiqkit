@@ -1,6 +1,10 @@
 ---
 name: self-organize-agent-memory
-description: ANY project agent's own .md definition (code-simplifier, code-reviewer, product-reviewer, task-builder — whichever one has the problem) has grown a large inline reference table or block of standing facts that's crowding out its procedural instructions — e.g. code-simplifier's "Don't Simplify" table, or code-reviewer's "Known False Positives" table. Dispatch THAT SAME agent to read its own file and decide what stays inline versus what belongs in its own .claude/agent-memory/<agent>/ directory. Trigger phrasings: "this agent file is too long, move some of it to memory", "let the agent organize its own memory", "the [agent]'s [table name] is huge again", "have the agent self-organize its instructions", "code-reviewer's false-positives list is bloated". Does NOT apply to a bare "shrink/condense/trim this agent file" with no memory-migration intent (that's just editing the file directly, or condense-claude-md's mechanism applied by hand — this skill is specifically about MOVING content to agent-memory, not making prose denser in place), to CLAUDE.md/companion files (unhobble-instructions or condense-claude-md), or to creating a NEW agent from scratch (agent-setup) — this is specifically an EXISTING agent reorganizing content it already owns into its own memory, and it applies the same way regardless of WHICH agent that is.
+description: >
+  Have a project agent move a bloated table or standing-facts block out of its own .md file into
+  .claude/agent-memory/<agent>/. Triggers: "code-reviewer's false-positives list is bloated", "move
+  some of it to memory". Not for a plain condense of a file.
+disable-model-invocation: true
 ---
 
 # Self-Organize Agent Memory

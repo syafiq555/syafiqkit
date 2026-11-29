@@ -1,16 +1,9 @@
 ---
 name: unblock
 description: >
-  Answer "what can I do now, what's blocked, and what would unblock it" for a project, however large and stale its
-  task docs are: every open item across tasks/**/current.md AND decisions/*.md read whole (big docs split across
-  haiku agents; past about a hundred, a named recency cut), each checked against git, the tracker and team chat newer than the doc, sorted into for you, can
-  build, waiting on someone and needs your decision, with every doc or source not checked named. Fires on "what's
-  unblocking", "what can we do now unblocking", "what's unblocking for me to do", "what's blocked, what would
-  unblock them", "is there any development I can do", "so only these are unblocked?", "what else left for this
-  project", "what's next?", "is X still blocking", "let's finish all unblocking", typed
-  bare or as `/read-summary` arguments. After the answer it builds the "I can build" items in the same session once
-  the user says go; reads production only when asked. NOT for a handoff prompt for a fresh session (`continue-session`); NOT for the weekly report to a lead
-  (`weekly-report`); NOT for a specific question about one feature (`read-summary`).
+  List what you can build now, what is waiting on someone and what needs a decision, across every open
+  item in a project's task docs, checked against git, tracker and chat; then build the can-do items on a
+  go. Fires on "what's unblocking", "any development I can do", "what else left", "what's next?".
 ---
 
 # Unblock

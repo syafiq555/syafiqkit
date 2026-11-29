@@ -1,6 +1,9 @@
 ---
 name: emil-design-eng
-description: Emil Kowalski's design-engineering philosophy for UI polish, component design, animation decisions, and the invisible details that make software feel great. Use when building or reviewing a UI component's interactions and polish (press and hover states, popover origin, tooltip timing, transitions vs keyframes, clip-path techniques, drag details) and no narrower skill fits. In syafiqkit, a general design request (polish, redesign, critique, "use design skills") starts at `uiux`, which calls this skill for the motion part; a public-facing page build is `taste`.
+description: >
+  Apply Emil Kowalski's component-polish rules: press and hover states, popover origin, tooltip
+  timing, transitions vs keyframes, clip-path, drag details. Use when building or reviewing a component's
+  interactions and no narrower skill fits. General design requests start at uiux.
 ---
 
 # Design Engineering

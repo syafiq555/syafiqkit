@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.510.0
+
+**Skills fire more reliably on their own: every skill description is now short enough that Claude sees all of them, instead of about half showing as a bare name.**
+- Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session (a reload doesn't pick up new descriptions).
+- Why: Claude Code shows the model every skill's description inside a budget of 1% of the context window. syafiqkit's descriptions were about 61,000 characters, so the least-used skills lost theirs and rarely fired unless typed (`/unblock`, `/taste`, `/patch-advisory`, `/design-handoff` and about 30 more). They are now about 19,000 characters, each 350 or fewer, keeping the phrases people actually type.
+- `/ship`'s skill check now marks a description over 350 characters as "long", warns when the whole list passes 22,000, and prints the list's total (`python3 skills/ship/scripts/skill-limits.py --total` measures it any time).
+- Six commands now start only when typed, not from a plain-words ask: `/write-summary` and `/update-summary` (or use `/task-summary`), `/read-notes` and `/update-notes` (or `/notes-summary`), `/extract-shared-package` and `/self-organize-agent-memory`.
+- `/update-plugin` and `/skill-creator` now keep new descriptions to 350 characters and say how to measure the plugin's total.
+
 ## 1.509.0
 
 **`/task-docs` opens a big decisions file as a list of its entries, skill pages show their model and tools, and the doc toolbar is quieter. Also: `motion-clip` checks App Store files and custom margins, and `/casual-message`, `/continue-session` and `/task-summary` each get a small behaviour fix.**

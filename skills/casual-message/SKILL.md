@@ -1,20 +1,9 @@
 ---
 name: casual-message
 description: >
-  Write a message in the sender's own voice to a specific person or small group —
-  a WhatsApp reply, a Google Chat DM to a colleague, texting someone back, telling
-  a named person something, including a reply the session offers unasked while
-  investigating a chat screenshot or wrapping up work. Casual by default: short, in a copyable fence, no section headers,
-  closes the way the sender actually talks. Fires on "reply to X", "tell Y that...",
-  "make it sound like me", "my usual WhatsApp message", "just a quick text", "reply
-  casually", "what should we reply", "what do I say if they ask", "what should I
-  tell them", or naming a recipient by name or relationship rather than by audience
-  category. Includes preparing the sender's answer to a question colleagues are
-  expected to ask about something just posted. Includes a reply on a team thread or task card
-  (ClickUp, Chat) that speaks for the sender, even a long one such as a timeline.
-  NOT for a document being posted or converted — a changelog, release note, status
-  update, or already-drafted prose someone wants reformatted for Chat's markdown is
-  `gchat-format`, even when the destination is a 1:1 DM.
+  Write a short message in the sender's own voice to a named person or small group: a WhatsApp reply, a Chat
+  DM, a reply on a team thread. Use for "reply to X", "tell Y that...", "what should we reply", "make it
+  sound like me". A changelog or status update for a space is gchat-format.
 ---
 
 # Casual Message

@@ -1,6 +1,9 @@
 ---
 name: md-to-pdf
-description: Convert Markdown documents to professional PDFs with rendered Mermaid diagrams and charts (bar/line trend charts via xychart-beta). Use when user asks to "export to PDF", "generate PDF", "make a PDF", needs a shareable document from markdown files, or asks for a "chart"/"graph"/"diagram" in a report or document. The reverse direction (a .docx, .pdf or .xlsx into Markdown) is `doc-to-md`.
+description: >
+  Convert Markdown into a shareable PDF with rendered Mermaid diagrams and bar or line trend charts.
+  Use for "export to PDF", "make a PDF", "generate PDF", or a chart or diagram inside a report.
+  PDF to Markdown is doc-to-md.
 ---
 
 # Markdown to PDF

@@ -8,7 +8,8 @@ Related:
   - ../agent-architecture/current.md (sibling feature — dispatch and delegation; issue #27 closed from here)
   - ../doc-condensation/current.md (sibling feature — the pointer-defers-a-rule finding behind the deferred `skill-creator` item)
   - ../motion-clip/current.md (a skill created 2026-10-15 from one real run, then generalised after review)
-Last updated: 27/11/2026
+  - decisions/skill-listing-budget.md (descriptions sized to the 1% listing budget, 1.510.0)
+Last updated: 29/11/2026
 -->
 
 # Plugin Maintenance — Skill Authoring
@@ -38,6 +39,7 @@ How skills in this plugin get created, scoped against their siblings, and verifi
 | `score-loop` from a colleague's run (#32, 1.420.0) | ✅ Shipped, issue closed. User's stop rule, measured thresholds, retained-judge option, builder claims checked, builder kept across rounds |
 | `casual-message` casual-Malay defaults (#33, 1.420.0) | ✅ Shipped, issue closed. Sender's sent messages first, defaults for short peer replies, `references/casual-malay.md` |
 | `casual-message` bullets for options (#36, 1.466.16) | ✅ Shipped, issue closed. Score-loop: fresh headless runs via `--plugin-dir` on the issue example plus five controls, fresh judge 18/20 |
+| Skill listing budget (1.510.0) | ✅ Built, not yet pushed at time of writing. All 74 descriptions at most 350 chars, 18,883 total (was 61,393); 7 entries hidden. Score loop 19/20, `/done` review fixes applied. 📖 `decisions/skill-listing-budget.md` |
 | `doc-to-md` (1.399.0) | ✅ Both stdlib scripts ran on generated `.docx`/`.xlsx` under python 3.9 and 3.14 (headings, bold, pipe table, shared/inline strings, cached values, `--formulas`); lists, images, merged cells and dates untested. Covers the no-repo case (convert both, `diff -u`) and says which check was skipped when `pdftotext`/`pandoc` is absent. ⏸️ Trigger test ("what changed between these two docx versions") in a fresh session |
 
 ## Key Technical Decisions
@@ -68,12 +70,16 @@ How skills in this plugin get created, scoped against their siblings, and verifi
 
 **`casual-message` bans bullets that organise the sender's points, not bullets the recipient answers (#36, 23/11/2026).** The blanket "no bullet structure" joined four options into one comma-and-"atau" sentence the colleague couldn't answer point by point. Three or more alternatives answered item by item keep `- ` bullets (`* ` in Chat's composer, numbers in a client group); two options, and lists of what the sender did, steps or offers, stay prose. The threshold is three because two options read naturally inline ("pdf ke excel?"), and the tell includes back-to-back "... ke?" questions since that is the natural Malay shape and has no commas. Headless controls (status reply, steps, what-I-did, two options) all stayed prose.
 
+**Descriptions are budgeted as a set, not per skill (29/11/2026).** Claude Code's listing holds about 1% of the context window; the per-skill 1,536 cap never binds first. So each description stays at most 350 characters with the user's own trigger phrases, the plugin's total stays near 20,000, and hiding (`disable-model-invocation`) is reserved for entries nothing calls and the user asked to hide. Rubric, test harness and results: 📖 `decisions/skill-listing-budget.md`.
+
 ## Gotchas
 
 ### Registration and trigger verification
 
 | Symptom | Cause | Fix |
 |---------|-------|-----|
+| A skill with a full description on disk shows as a bare name in the listing, and stops firing unprompted | The plugin's descriptions overflow the 1%-of-context listing budget; the least-used skills lose theirs first | Measure the total (command in `skills/update-plugin/references/harness-constraints.md`) and cut descriptions, not the budget |
+| Headless trigger tests answer about the test itself | `claude -p` inside a `while read` loop reads the loop's stdin, and a cwd holding the case list gets read | Run each with `< /dev/null` from an empty folder |
 | New skill resolves by name but never auto-fires; listing shows it with an empty description | A mid-session `/reload-skills` or `/reload-plugins` registers the NAME but not the `description`, and the description is what a request is matched against | Trigger-test only in a session started after the file was written. Four other skills showed the same blank with full descriptions on disk |
 | `Unknown skill` on a file that is correct | Skills register at session start | Reload first; the error names the skill, not the registry, which sends you editing a good file |
 | A new skill quietly competes with an existing one | The sibling claims your subject in CATEGORY words your vocabulary grep never searched (`tackle` owns "continuation"; found only by reading descriptions) | Read the descriptions of every adjacent skill before writing. `skill-creator`'s own reference says this — but behind a `📖` after "Registering it", so it arrives after the skill is written |
@@ -90,6 +96,11 @@ How skills in this plugin get created, scoped against their siblings, and verifi
 ### Blocking issue closure
 
 - [ ] 🔴 Trigger-test all four phrasings in a fresh session (see Quick Start) — the one check that settles the overlap risk
+
+### Skill listing budget
+
+- [ ] 🟡 The mod's `/task-docs` still marks a description against 1,536 (`hooks/src/core/constants.js` `SKILL_DESC_MAX_CHARS`, used in `format.js`); the working limit is now 350. A mod change needs its own score loop (CLAUDE.md § Testing Changes); owner of that display: `tasks/plugin-maintenance/mod/`.
+- [ ] 🟡 Watch the first commits under the new pre-commit block (listed total over 22,000 fails); `skill-limits.py --total` measures 18,993 at 1.510.0.
 
 ### `unblock` follow-ups
 
@@ -109,6 +120,6 @@ How skills in this plugin get created, scoped against their siblings, and verifi
 
 - [ ] 🟡 `done`'s one-message dispatch rule failed a seventh time this session (reviewer sent alone, then two). Count corrected in the skill; deliberately **not** reworded — 1.288.0 ruled that a further restatement makes it less followed, and the sixth and seventh both came after the paragraph was already moved to the dispatch. The next person changes the instrument or accepts it as a model-side lapse
 
-## Last Session (27/11/2026)
+## Last Session (29/11/2026)
 
-Triaged the 13 to 27/11 `/insights` report against the plugin. Most suggestions were already covered: the tracker reply after a ship (`ship` Step 5 item 11), chat style (`casual-message`), Waiting vs Not run (`uat-script`), "can't" needing three routes (the output-style hook). The Python-edit hook had been declined on 19/11. Two gaps went into `ship` (1.498.0, hardened to 1.498.1 by a three-round score loop): when CI fails, read `--log-failed` and fix what the change caused, with a rerun only for faults outside the change; and on a provider's test-to-live switch, create and check live webhooks and keys, or hand the user the settings and mark the deploy not verified. The plan skipped the score-loop pass, because the plugin's CLAUDE.md had not loaded while planning from the home directory. It ran after Syafiq said yes, and `update-plugin`'s plan-mode step now adds the pass itself. `/done`'s product reviewer then raised two owner calls, which Syafiq answered (1.498.2): `/ship` shows the live webhook settings and creates them only on the user's yes; and while a go-live is unverified, the release note, release card and client row are held, not posted with a caveat.
+A `/doctor` run found the skill listing at 9.9k of its ~10k-token budget with about half the descriptions dropped. Researched with haiku (docs, per-skill measure, past decisions), audited all 74 skills in four haiku slices against 30 days of usage and the user's `/read-summary` wording, then shortened every description and hid the agreed entries. Syafiq set his own `skillListingBudgetFraction` to 0.02. The rule now sits in `update-plugin`, `skill-creator`, the root CLAUDE.md and ARCHITECTURE-ESSENTIALS.

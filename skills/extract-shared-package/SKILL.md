@@ -1,6 +1,10 @@
 ---
 name: extract-shared-package
-description: Pull a module that two or more apps need out of the app that has it and ship it as a shared package — Composer or npm, any vendor, any framework — consumed by every app, with the boundary, hosting, versioning, CI and rollout decided in the right order. Use when the user says "extract this into a package", "make this reusable by both apps", "shared package", "build it once for both", "monorepo or separate repo for the shared package?", "private composer/npm package", "publish this as a library", "add a capability to our shared package", or asks how another project should consume code that lives in this one. Not for scaffolding a brand-new library with no existing consumer (write it in the app first), not for a fact that belongs in CLAUDE.md (that is `update-claude-docs`), not for cutting an app's own release (that is `ship`), not for an open design question with no module to extract yet (that is `brainstorming`); the research legs inside this skill go to `haiku`.
+description: >
+  Pull a module two or more apps need out of one app into a shared Composer or npm package,
+  deciding boundary, hosting, versioning, CI and rollout in that order. Use for "extract this
+  into a package", "shared package", "make this reusable by both apps".
+disable-model-invocation: true
 ---
 
 # Extract a shared package

@@ -1,18 +1,9 @@
 ---
 name: ci-ssh-deploy-timeout
-description: >-
-  Diagnose and fix CI/CD deploys that intermittently fail when the runner can't
-  SSH into the target server — errors like `dial tcp ***:22: i/o timeout`,
-  `ssh: connect to host ... port 22: Connection timed out`, `Connection
-  refused`, or a deploy step that "usually passes on the 2nd or 3rd re-run."
-  Use this WHENEVER a GitHub Actions / GitLab CI / generic SSH deploy step times
-  out reaching a server, ESPECIALLY before adding a firewall rule or IP
-  allowlist — those are usually the wrong fix. The skill rules out firewall /
-  fail2ban / sshd throttling systematically, then converts the deploy to a
-  connect-retry pattern that self-heals transient drops without re-running
-  genuine failures. Triggers on "deploy keeps timing out", "ssh i/o timeout in
-  CI", "runner can't connect to my server", "flaky deploy", "should I allowlist
-  the runner IPs", "deploy fails intermittently then works on retry".
+description: >
+  Diagnose a CI deploy that intermittently cannot reach its server over SSH ("i/o timeout", "Connection timed
+  out", "deploy keeps timing out", "passes on re-run"). Rules out firewall and fail2ban, then adds connect-retry.
+  Check before adding an IP allowlist, usually the wrong fix.
 ---
 
 # CI SSH Deploy Timeout — Diagnose & Fix

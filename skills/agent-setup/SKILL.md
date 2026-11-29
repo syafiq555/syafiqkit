@@ -1,6 +1,9 @@
 ---
 name: agent-setup
-description: This skill should be used when the user asks to "setup project agents", "create code reviewer", "update agent prompts", or when starting a new project — AND whenever a project's `.claude/agents/*.md` files are missing, have fallen behind what `templates/*.template.md` can now do — a step, a tool grant, a guard or a whole subject the template covers and the agent has no counterpart for, which is different from the two files merely wording the same rule differently — or the user reports an agent misfiring/under-triggering (wrong dispatch behavior traces back to a stale or absent agent file, not the calling skill). Also trigger when a NEW agent template is added upstream and an existing project's agents need to pick it up. Creates project-specific agents with the Bootstrap pattern. Do NOT use for a one-off tweak to a single agent's wording (edit that agent file directly) or for fixing a SKILL.md's own trigger description (that's update-plugin).
+description: >
+  Create or refresh a project's .claude/agents files (code-reviewer, product-reviewer, others) from the
+  agent templates, Bootstrap pattern. Use for "setup project agents", "create code reviewer", "update agent
+  prompts", or an agent that misfires or has fallen behind its template. Not a one-line wording tweak.
 ---
 
 # Project Agent Setup

@@ -1,6 +1,9 @@
 ---
 name: ship
-description: Ship code to production — commit, changelog, push, verify CI/CD deploy, generate release note, close the tracker cards the shipped commits name. Use when the user says "ship", "ship it", "deploy", "push to prod", "send it", or after /done is complete and code is ready to go live. Works with single repos and multi-repo setups (root + sub-repos). Assumes /done (or /quick-done for a small session) was already run.
+description: >
+  Ship code to production: commit, changelog, push, verify the CI/CD deploy, write the release note and
+  close the tracker cards the commits name. Triggers: "ship it", "deploy", "push to prod". Assumes /done
+  or /quick-done has already run.
 ---
 
 # Ship
@@ -43,7 +46,7 @@ Two rules ON TOP of `/commit`, specific to ship:
 
    **Then print every version the repo declares and read them as a set; they must all match the CHANGELOG's top heading.** A printed list is the check, not recall. Take the highest value only once its CHANGELOG entry exists (📖 `references/ship-step-details.md` § Step 2: Version heading order; `references/ship-incidents.md`).
 
-   **Before `/commit`, a repo with a root `skills/` folder runs `python3 <this skill's base directory>/scripts/skill-limits.py --changed`** (the skills this release changes). The Commit row names each skill it reports OVER (past the 5,000 tokens kept after compaction, or a description past 1,536 characters) or "may be over", with its fix: move rare branches into `references/`, or install tiktoken for an exact count. It warns and never blocks.
+   **Before `/commit`, a repo with a root `skills/` folder runs `python3 <this skill's base directory>/scripts/skill-limits.py --changed`** (the skills this release changes). The Commit row names each skill it reports OVER (past the 5,000 tokens kept after compaction, or a description past 1,536 characters), "may be over" or "long" (a listed description past 350), plus its closing skill-listing total when that says OVER, with its fix: move rare branches into `references/`, or install tiktoken for an exact count. It warns and never blocks.
 
 2. **Task-doc deploy state is verified output from Step 4, not input to it.** Write no deploy-state lines now; Step 4b writes what lands. Fix other stale content in the doc.
 

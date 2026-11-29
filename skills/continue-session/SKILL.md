@@ -1,16 +1,9 @@
 ---
 name: continue-session
 description: >
-  Produce a copy-paste prompt that starts a fresh session where this one stopped —
-  the task doc path, the next goal and uncommitted state — open decisions stay in the
-  task doc for the NEXT session to ask via AskUserQuestion, never listed in the paste. Use when
-  the user says "continuation prompt", "handoff prompt", "carry this over", "I'm
-  running out of context", "start a new session for this", "what do I paste into the
-  next one", or when a session is ending with work deferred rather than finished.
-  Offered by `done` and `quick-done` at wrap-up. This WRITES A PROMPT and stops —
-  it does not continue the work. "Let's continue" / "do the next steps", meaning
-  carry on building now in this session, is `read-summary`; "what can we do now" is `unblock`. Briefing a person or an
-  external designer is `design-handoff`.
+  Write a copy-paste prompt that starts a fresh session where this one stopped: task doc path, next goal,
+  uncommitted state. Use for "continuation prompt", "handoff prompt", "carry this over", "I'm running out of
+  context", or work deferred at session end. Writes the prompt only. A brief for a designer is design-handoff.
 ---
 
 # Continue Session

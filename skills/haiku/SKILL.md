@@ -1,6 +1,9 @@
 ---
 name: haiku
-description: Run a task, or a named skill, on one or more haiku agents instead of the current session — then verify the result before reporting it. Fires WITHOUT being named whenever the work is brute force over too much for one context to hold well: auditing every row, check or case of a sheet or script against the code, sweeping a whole doc set or commit range, drafting one item per feature across many features: split it across several haiku agents in parallel rather than grinding through it in one agent or inline. Use for research, bulk reading and survey work, and for mechanical rewrite passes (`condense-claude-md`, `condense-task-doc`, `unhobble-instructions`) where haiku is fast and good at restructuring. Trigger on "haiku this", "run X on haiku", "get haiku to research Y", "use haiku for the condense", "spin up N haikus for Z", "delegate this to haiku", or any request naming haiku as the thing that should do the work. Also fires when the user asks for several agents in parallel on disjoint work and doesn't name a tier. Not for choosing WHICH skill to run — name the skill and this dispatches it; deciding what needs doing is the calling session's job.
+description: >
+  Run a task or named skill on haiku agents in parallel, then verify the result before reporting
+  it. Use for "use haiku to research X", "spin up N haikus", "haiku this", or brute-force work
+  over many rows, files or commits. Choosing which skill to run is not its job.
 ---
 
 # Dispatch to haiku

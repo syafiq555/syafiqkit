@@ -64,6 +64,14 @@ if echo "$staged" | grep -qE '(^|/)SKILL\.md$' && ! echo "$staged" | grep -qx 'C
 	echo "pre-commit: warning, a SKILL.md is staged without CHANGELOG.md (not blocking)." >&2
 fi
 
+if echo "$staged" | grep -qE '(^skills/[^/]+/SKILL\.md|^commands/[^/]+\.md)$' && command -v python3 >/dev/null 2>&1; then
+	if ! listing=$(SKILL_LIMITS_REEXEC=1 python3 "$root/skills/ship/scripts/skill-limits.py" --total --staged --strict); then
+		echo "pre-commit: $listing" >&2
+		echo "Measure with: python3 skills/ship/scripts/skill-limits.py --total" >&2
+		exit 1
+	fi
+fi
+
 duplicate_ids=$(git grep --cached -hoE '^### D([0-9]+|-[A-Za-z0-9-]+)' -- 'tasks/**/*.md' | sort | uniq -d)
 if [ -n "$duplicate_ids" ]; then
 	echo "pre-commit: these decision ids appear more than once under tasks/:" >&2

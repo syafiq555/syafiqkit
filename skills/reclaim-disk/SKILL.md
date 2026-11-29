@@ -1,6 +1,9 @@
 ---
 name: reclaim-disk
-description: Free disk space on a developer's Mac: measure where the space went, show a plan of what rebuilds itself (package caches, build output, Docker build cache, simulator and IDE leftovers, app temp files) and clear it once confirmed, and ask item by item before anything personal. Use when the user says "check my laptop storage", "disk is full", "free up space", "low on storage", "what's eating my disk", "clean my mac", "System Data is huge", "Docker is taking too much space", or asks how developers clean their Mac. Not for shrinking a doc or code ("clean up this file" is condense-claude-md, condense-task-doc or code-simplifier), and not for a server's disk (that is a remote-ops task, not this Mac).
+description: >
+  Free space on this Mac: measure what is using the disk, show a plan of caches and build output that
+  rebuild themselves, and clear only what the user confirms. Triggers: "disk is full", "free up
+  space", "what's eating my disk". Not for shrinking docs or a server's disk.
 ---
 
 # Reclaim Disk

@@ -1,6 +1,9 @@
 ---
 name: emil-review-animations
-description: Reviews animation and motion code against a high craft bar derived from Emil Kowalski's design engineering philosophy. Default to flagging; approval is earned. In syafiqkit, a general design request (polish, redesign, critique, "use design skills") starts at `uiux`, which calls this skill for the motion part; a public-facing page build is `taste`.
+description: >
+  Review animation and motion code against a strict craft bar. Flags by default; approval is
+  earned. Use when motion was added or changed and needs a verdict, e.g. "review the motion" or
+  "is this animation right".
 ---
 
 # Reviewing Animations

@@ -1,17 +1,9 @@
 ---
 name: setup-tracker
 description: >
-  Set up, or restructure, a shared tracker spreadsheet for a project: client asks, change requests, issues,
-  questions and what each side owes the other, in Google Sheets. It works for one project shared with a client
-  or with a team, and for a master sheet that rolls several project trackers into one view. Fires on "set up a
-  tracker", "make a client tracker", "issue log", "bug tracker sheet", "change request log", "feedback
-  tracker", "punch list", "snag list", "RAID log", "decision log", "action items sheet", "tracker for the new
-  project", "one tracker for all our projects", "our tracker sheet is messy", "the remarks column is too long",
-  "client can't tell what's waiting on them", "make the tracker intuitive", "no tutorial", "turn this sheet
-  into a template", and on a pasted screenshot of a tracker sheet to improve. Any team, any client; every
-  label is set per project, so any language. NOT for a per-person daily or weekly huddle or timesheet, NOT for
-  a UAT test script (test cases with steps and expected results: uat-script), NOT for a project plan or Gantt chart, NOT
-  for moving work into ClickUp, Jira or Linear boards (configure that tool directly).
+  Set up or restructure a shared tracker spreadsheet in Google Sheets for client asks, change requests,
+  issues and what each side owes the other, for one project or a master view. Triggers: "set up a
+  tracker", "issue log", "client can't tell what's waiting on them". Not for UAT scripts (uat-script).
 ---
 
 # Set up a tracker

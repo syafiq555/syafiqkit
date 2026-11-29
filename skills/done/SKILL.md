@@ -1,6 +1,9 @@
 ---
 name: done
-description: Post-task cleanup - simplify code, review changes, design-review any screen the diff changed (uiux grading plus impeccable critique, and taste on customer-facing pages), update docs, capture session knowledge. Use when finished implementing or when user says "done", "wrap up", "finalize", "wrap up with the design skills", "done with a design review".
+description: >
+  Post-task cleanup: simplify changed code, review the diff, design-review any screen it changed, update task
+  docs, capture session knowledge. Use for "/done", "done", "wrap up", "finalize", "done with a design review". A
+  small session goes to quick-done.
 ---
 
 # Post-Task Workflow

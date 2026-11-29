@@ -1,6 +1,9 @@
 ---
 name: update-claude-docs
-description: Create, rewrite, condense, or capture-into CLAUDE.md files and their `.claude-companions/` companion files following best-practice structure (a companion's rewrite is Pass 1 when `refresh-instructions` runs on one). Use after implementing features or fixing bugs to capture reusable patterns/gotchas (the /done Step 3 default), OR when the user wants to scaffold a new CLAUDE.md for a repo/subdir, restructure an existing one to the canonical section layout, or shrink a bloated file. The CLAUDE.md analog of task-summary. Triggers on "update claude docs", "capture this into CLAUDE.md", "create/write a CLAUDE.md", "rewrite/restructure CLAUDE.md", "make CLAUDE.md follow best practice", "add this gotcha to the docs".
+description: >
+  Create, rewrite or condense CLAUDE.md files and their companions, or capture a reusable gotcha or
+  pattern into them. Fires on "capture this into CLAUDE.md", "add this gotcha to the docs", "make
+  CLAUDE.md follow best practice". Task docs go to task-summary.
 ---
 
 # Update CLAUDE.md

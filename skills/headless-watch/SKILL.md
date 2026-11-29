@@ -1,19 +1,10 @@
 ---
 name: headless-watch
 description: >
-  Run a read-only check on a schedule on this Mac with every Claude window closed, using this Mac's files, MCP
-  servers and login, and alert the user's phone (Telegram or ntfy) only when something needs them: a shared
-  sheet, a tracker, a ClickUp list, a log, any check a skill or a prompt can do that ends in "alert or stay
-  quiet". Fires on stopping or changing a watcher ("stop the watcher", "stop the alerts", "turn off the CRP45
-  watcher", "can we stop it any time", "check every hour instead", "run it on haiku", "is the watcher still
-  running"), and on "check X every 10 minutes during work hours", "even when Claude is closed", "crontab claude -p",
-  "run this skill on a cron", "launchd job for claude", "alert me on Telegram if anything needs attention,
-  otherwise stay quiet", "background watcher", or a pasted crontab line that calls `claude -p`. Sets up one job per check (state kept
-  between runs, a cheap change gate, an alert when the watcher itself breaks, a daily "still watching" line),
-  tests it end to end, and shows how to stop it. NOT for a check that only needs to run while this session is
-  open (`/loop` or `watch-sheets`' own session job), NOT for a cloud agent on Anthropic's servers that cannot
-  reach this Mac (`schedule`), NOT for scheduled work that writes or ships (deploys, replies, reports), and NOT
-  for what the check itself looks for (that is the skill the job runs, such as `watch-sheets`).
+  Run a read-only check on a schedule with Claude closed, on this Mac's logins, alerting the phone
+  (Telegram or ntfy) only when something needs them. Use for "check every 10 minutes during work
+  hours", "alert me on Telegram, otherwise stay quiet", a crontab line calling claude -p, or "stop the
+  watcher".
 ---
 
 # Headless Watch

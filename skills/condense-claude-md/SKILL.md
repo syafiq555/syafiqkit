@@ -1,6 +1,9 @@
 ---
 name: condense-claude-md
-description: Aggressively condense and restructure a bloated CLAUDE.md file — strip verbose WHY columns, discoverable content, redundant tables, and overly long rows, then rewrite it shorter and clearer. Use when the user says "condense", "shrink", "trim", "clean up", or "make CLAUDE.md shorter", or when the file exceeds ~200 lines OR ~40KB — check both, since a dense file can hold its line count while bytes climb well past budget. Also use when asked to "restructure" or "rephrase" CLAUDE.md sections. Do NOT confuse with claude-md-improver (which adds missing content) — this skill removes excess.
+description: >
+  Shrink a bloated CLAUDE.md: strip verbose WHY columns, discoverable content and redundant tables. Use for
+  "condense", "shrink", "trim" or "make CLAUDE.md shorter", or a file over ~200 lines or ~40KB. Removes excess
+  only; it does not add content.
 ---
 
 # Condense CLAUDE.md

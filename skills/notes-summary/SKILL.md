@@ -1,6 +1,9 @@
 ---
 name: notes-summary
-description: Create, update, or read a personal session journal — a living log of non-code conversations, decisions, feedback, and dynamics that don't belong in the repo. Use whenever the user wants to record or recall a discussion that isn't feature work: boss/teammate/client feedback, career or relationship dynamics, strategy and planning chats, vendor calls, or any "remember this conversation so I can refer back later" request. Stores logs privately under ~/.claude/notes/<domain-slug>/<thread-slug>.md (never committed, never auto-memory). Trigger this even when the user just says "log this", "save this convo", "what did we decide about X", "record this somewhere", "start a journal for X", or references an existing notes file.
+description: >
+  Keep a private journal of non-code conversations (boss, teammate or client feedback, career,
+  strategy, vendor calls) under ~/.claude/notes/. Log or recall a talk: "log this", "save this convo",
+  "what did we decide about X". Not for feature work.
 ---
 
 # Notes Summary

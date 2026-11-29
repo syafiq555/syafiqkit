@@ -1,6 +1,9 @@
 ---
-description: Read and load a personal session journal (non-code conversation log) before continuing a thread. Use at the start of a session to recall what was discussed/decided about a boss/team/career/strategy topic.
+description: >
+  Alias for notes-summary: read a personal session journal before continuing a boss, team, career or
+  strategy thread.
 argument-hint: "[domain/about or full path to summary.md, or a fuzzy description]"
+disable-model-invocation: true
 ---
 
 **Storage convention**: `~/.claude/notes/<domain-slug>/<thread-slug>.md` (descriptive segments, no constant `summary.md` leaf)

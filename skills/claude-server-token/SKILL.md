@@ -1,6 +1,9 @@
 ---
 name: claude-server-token
-description: Give a server-side Claude agent (Claude Agent SDK, `claude -p` in a container, cron or service) a one-year `claude setup-token` token instead of a login file that keeps dying, or renew that token, including when the owner is away from the Mac and can only tap a link on their phone. Fires on "the AI agent on the server lost its login", "Claude credentials expired" / "OAuth session expired and could not be refreshed" / "401 OAuth access token is invalid" from a server, "refreshToken is blank", "the agent keeps logging out every few weeks", "renew the Claude token", "set up claude for the server", "CLAUDE_CODE_OAUTH_TOKEN". Not for logging in Claude Code on this Mac (just `/login`), and not for paid API-key auth (`ANTHROPIC_API_KEY`), which needs no browser step.
+description: >
+  Give a server-side Claude agent a one-year claude setup-token instead of a login file that expires, or renew it,
+  even from the owner's phone. Use for "credentials expired", "OAuth session expired", a 401 from a server, "the
+  agent keeps logging out". Not /login on this Mac, not API keys.
 ---
 
 # Claude Server Token

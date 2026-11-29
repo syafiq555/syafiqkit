@@ -1,6 +1,9 @@
 ---
 name: refresh-instructions
-description: Run a full three-pass refresh on any living doc (a CLAUDE.md, task doc, skill or agent file and its references, project docs set, README, runbook, design doc, or spec sibling) by dispatching restructure, condense, and unhobble-instructions in sequence on `haiku`, each verified before the next, with a reorganization of the files between condense and unhobble wherever it changes what loads when. For a task doc the target is the SET: current.md plus its decisions/*.md siblings; for a CLAUDE.md, the file plus its companions.
+description: >
+  Full three-pass refresh of a living doc (CLAUDE.md, task doc set, skill or agent file, README,
+  runbook): restructure, condense, then unhobble, each checked before the next. Triggers: "refresh the
+  instructions", "tidy this doc in one go". One pass only: run that skill directly.
 ---
 
 # Refresh Instructions

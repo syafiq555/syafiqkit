@@ -1,6 +1,8 @@
 ---
 name: write-summary
-description: Same skill as task-summary under another name — create task summary documentation when starting new feature work.
+description: >
+  Alias for task-summary: create a task summary doc when starting feature work.
+disable-model-invocation: true
 ---
 
 > 📖 See `syafiqkit:task-summary` — this skill is a thin pointer to that skill. Go run it with the same args this skill was invoked with.

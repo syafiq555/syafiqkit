@@ -59,7 +59,7 @@ Each entry names the `CLAUDE.md` section it extracts. Placing a rule by when it 
 *Extracts: Plugin Mechanics, Design Constraints.* `condense-claude-md` and `condense-task-doc` own thresholds. A caller may name a number as a trigger and never enforces it as policy.
 
 ## `description` plus `when_to_use` share a 1,536-character cap {#description-cap}
-*Extracts: Skill and Command Structure.* The two share one cap, so a long `when_to_use` eats the description's budget.
+*Extracts: Skill and Command Structure.* The two share one cap, so a long `when_to_use` eats the description's budget. The binding limit is the shared listing budget (1% of the context window): keep each description at 350 characters or fewer and the plugin's total under 22,000 (the pre-commit hook blocks past it), or the least-used skills lose their descriptions and stop auto-firing.
 
 ## `.githooks/pre-commit` must be executable {#hook-executable}
 *Extracts: CLAUDE.local.md, Git hooks.* Without `chmod +x` git skips it in silence, the same way an unset `core.hooksPath` does.

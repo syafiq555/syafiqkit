@@ -1,6 +1,9 @@
 ---
 name: read-summary
-description: Read task summary context and project instructions before answering investigative questions, implementing work, or starting a new domain within a session. When a request about current system behavior, a deploy question, a bug report, or an unfamiliar domain is asked, this skill finds and reads the right docs first — decisions and gotchas live there, not in the code alone, so skipping them is how confident-but-wrong answers happen. Also the entry for "let's continue" or "do the next steps" against a doc: read it, then build. A project-wide "what can I do now / what's blocked" is `unblock`.
+description: >
+  Read the task docs and project CLAUDE.md before answering, investigating or implementing, so
+  recorded decisions and gotchas come first. Triggers: "let's continue", "do the next steps", a bug
+  report, a deploy question, a task doc path. Not for a project-wide "what's blocked" (unblock).
 ---
 
 # Read Summary

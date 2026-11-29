@@ -1,6 +1,9 @@
 ---
 name: condense-task-doc
-description: Aggressively condense a bloated task doc (current.md or any markdown living-doc) — collapse investigation narratives into table rows, strip verification numbers and commit hashes, remove duplicated facts across sections AND sibling files, trim Quick Start to ≤15 lines, and rewrite in place. Trigger on "condense this", "shrink this doc", "trim the task doc", "remove what's not needed", "restructure/rephrase shorter", or any variation implying the doc has grown too large. A named path is the doc SET (index AND decisions/*.md) unless the request names one decisions file, which is then the whole scope. Also auto-trigger when a decisions/*.md file is over ~40 KB, or when updating a task doc already >300 lines — condense first, then write the update. A whole-doc MADR still >300 lines after conversion is SPLIT (index + decisions/<theme>.md) instead — see Process step 2. Do NOT confuse with condense-claude-md (CLAUDE.md files).
+description: >
+  Condense a bloated task doc (current.md or decisions/*.md) into table rows: strip commit hashes and verification
+  numbers, remove facts repeated across sections and sibling files, trim Quick Start. Use for "condense this",
+  "shrink this doc", "trim the task doc". CLAUDE.md goes to condense-claude-md.
 ---
 
 # Condense Task Doc

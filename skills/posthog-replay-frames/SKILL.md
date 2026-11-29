@@ -1,6 +1,10 @@
 ---
 name: posthog-replay-frames
-description: Find out what one real user actually did and saw in a PostHog session, from their raw events and screenshots of the replay at the moments that matter. Use when someone asks "what did this user see", "check the replay", "why did this user drop off", "where did they get stuck", forwards a PostHog AI session summary or a shared replay link (us.posthog.com/shared/...), or a sign-up or customer is reported stuck. Works for any product sending events to PostHog. NOT for a product-wide audit across many users (funnels, rage clicks across the app): in Autorentic that is the project skill posthog-uiux-intelligence. NOT for screenshots of your own app's pages (a Playwright spec or uiux does that).
+description: >
+  Find what one real user did and saw in PostHog: their raw events, then screenshots of the shared
+  replay at the moments that matter. Triggers: "check the replay", "where did they get stuck", a
+  us.posthog.com/shared link, or a PostHog AI session summary to check first. Not for a product-wide
+  funnel audit.
 ---
 
 # PostHog Replay Frames

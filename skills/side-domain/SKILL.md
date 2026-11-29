@@ -1,6 +1,10 @@
 ---
 name: side-domain
-description: Put a personal side project on its own subdomain of the owner's umbrella domain (a Docker app behind Traefik on their VPS), redirect the temporary address it used before, and, only when the app stores uploads, move its files to Cloudflare R2 behind a photo subdomain. Fires on "put it on auraa.stream", "give this app a domain", "custom domain", "subdomain for this project", "move it off sslip.io", "redirect the old url", "go live on a real address", "connect it in Cloudflare", "set up R2", "move the photos to R2", "connect a domain to the new project", and from `ship` when a side project's go-live still runs on a temporary address. Not for a client or employer app with its own domain and deploy docs (follow that project's docs), Laravel Cloud (`deploying-to-cloud`), a CI deploy that fails or times out (`ship`, `ci-ssh-deploy-timeout`), or picking a domain name (suggest names, never registry-check them).
+description: >
+  Put a personal side project on its own subdomain of the owner's umbrella domain on the VPS,
+  redirect the temporary address, and move uploads to R2 only when the app stores photos. Fires
+  on "put it on auraa.stream", "move it off sslip.io", "move the photos to R2". Not for client or
+  employer apps with their own deploy docs.
 ---
 
 # Side Domain

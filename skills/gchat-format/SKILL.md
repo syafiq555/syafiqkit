@@ -1,16 +1,9 @@
 ---
 name: gchat-format
 description: >
-  Convert Markdown or plain text into Google Chat-compatible formatting. Use this
-  skill whenever the user wants to send a message in Google Chat ("send this to the
-  team", "post it in <space>", even a document already drafted), format a
-  changelog/release note for Google Chat, convert a Markdown document for posting
-  in Google Chat, or says anything like "format this for Google Chat", "convert to
-  Google Chat", "post this in Chat", "gchat format", or "make this Chat-friendly".
-  Google Chat has a limited, non-standard subset of Markdown -- this skill ensures
-  correct output every time. NOT for composing a message in the sender's own voice
-  to a named person or small group -- a WhatsApp reply, a quick DM, "tell X that..."
-  -- even when the destination is Google Chat: that's `casual-message`.
+  Convert Markdown or plain text into Google Chat formatting for a document posted to a space:
+  release notes, changelogs, status updates. Use for "format this for Google Chat", "post this
+  in Chat", "make this Chat-friendly". A message to a named person is casual-message.
 ---
 
 # Google Chat Formatter

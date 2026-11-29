@@ -1,6 +1,9 @@
 ---
 name: doc-to-md
-description: Convert a Word (.docx), PDF, Excel (.xlsx), scanned document, photo or screenshot of a document into Markdown, so its text can be read, grepped, committed and diffed in git. Scanned and image-only pages are read by OCR on the machine (Apple Vision on a Mac; tesseract elsewhere), with table rows rebuilt as tables and each scanned page saved as a picture beside the text for diagrams. Use when the user asks to "convert to md", "make a markdown copy", "turn this docx/pdf/excel into markdown", "OCR this", "read this scan", "extract the text from this image/photo", "so I can see the changes between versions", "what changed between these two versions", "compare/diff these Word files", hands over two versions of a document that are hard to compare, or hands over a scanned contract, invoice, form or photo of a page whose words the work depends on. The reverse direction (Markdown to PDF) is `md-to-pdf`.
+description: >
+  Convert a Word, PDF, Excel, scan or photo of a document into Markdown so it can be read, grepped and diffed
+  in git. Scans are read by on-machine OCR. Use for "convert to md", "OCR this", "what changed between these two
+  versions". Markdown to PDF is md-to-pdf.
 ---
 
 # Document to Markdown

@@ -1,6 +1,9 @@
 ---
 name: judgement
-description: Something came up mid-task that is arguably not yours to decide — a defect found while building something else, a fix that would refuse what currently succeeds, a scope question, a workaround whose cost lands on someone else. Use when about to escalate ("should I fold this in", "is this in scope", "do you want me to also fix", "worth doing now or later", "I found something while doing X"), and equally when about to stay silent about a real finding. Decides whether the call is yours or the user's, and makes the question answerable before asking it. Not for shaping a question you have already decided to ask (that's `_shared/references/decision-first-output.md`), not for choosing between design approaches on work already agreed (that's `brainstorming`).
+description: >
+  Decide whether a mid-task finding is yours or the user's call, and make the question answerable
+  before asking it. Use before "should I fold this in", "is this in scope", "do you want me to also
+  fix", or before staying silent on a real finding.
 ---
 
 # Judgement

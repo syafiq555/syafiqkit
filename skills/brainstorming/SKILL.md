@@ -1,6 +1,9 @@
 ---
 name: brainstorming
-description: Use this before creative work that involves design decisions - new features where what to build is still open, or architectural changes. Explores intent and requirements before implementation. Triggers on brainstorming, design exploration, or "how should we build". For UI/UX specifically, `uiux` owns design judgement on a surface whose purpose is already settled (polish, rethink, redesign) — this skill runs first only when what to build is itself open, since its hard gate blocks all implementation until the user approves a direction.
+description: >
+  Explore intent and requirements before building something new or architectural, while what to build
+  is still open. Use for "brainstorming", "design exploration", or "how should we build". A screen whose
+  purpose is settled goes to uiux. Blocks implementation until a direction is approved.
 ---
 
 # Brainstorming Ideas Into Designs

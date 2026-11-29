@@ -1,6 +1,9 @@
 ---
 name: setup-project-docs
-description: Establish a project's core documentation set — PRD, ARCHITECTURE.md, ARCHITECTURE-ESSENTIALS.md and the CLAUDE.md/AGENTS.md entry points — either for a greenfield project being scoped or for an EXISTING codebase adopting docs for the first time. Use when the user says "set up the docs", "we need a PRD", "scaffold the project docs", "adopt this repo", "there's no documentation here", "write an architecture doc", "onboard this codebase", "document what this thing actually does", or names the five-file doc structure. Also fires when work is about to start on a repo whose constraints live only in people's heads or in scattered meeting notes. Do NOT use for capturing one gotcha or pattern into an existing CLAUDE.md (that's `update-claude-docs`), for a feature's task doc under `tasks/` (that's `task-summary`), for an end-user guide (`user-manual`), or for shrinking docs that already exist (`condense-claude-md` / `condense-task-doc`).
+description: >
+  Establish a project's core doc set (PRD, ARCHITECTURE, ARCHITECTURE-ESSENTIALS, CLAUDE.md and
+  AGENTS.md) for a new project or an existing codebase with no docs. Triggers: "set up the docs", "we
+  need a PRD", "onboard this codebase". Not for one gotcha in CLAUDE.md (update-claude-docs).
 ---
 
 # Set Up Project Docs

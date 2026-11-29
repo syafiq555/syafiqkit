@@ -1,6 +1,10 @@
 ---
 name: task-summary
-description: Create, update, or rewrite task summary documentation (current.md and its decisions/*.md theme files). Handles path resolution, domain inference, template selection, cross-references, Quick Start writing, and splitting an oversized theme file into sub-files. This is `/done` Step 4 — after implementation work, invoke `/done` rather than this skill alone, so the sibling steps (review, CLAUDE.md capture) run too. Use directly for ANY task documentation workflow — including "rewrite with proper template", "conform to template", "add a Quick Start", or continuing/finishing doc work from an earlier turn in the same session — even if the template shape is already known from a prior read. Invoke this skill fresh each time rather than editing docs directly against a recalled structure; its rules (condense/split thresholds, validation greps) can move between sessions.
+description: >
+  Create or update task docs (current.md and decisions/*.md): path, template, cross-references,
+  Quick Start and splitting oversized theme files. Fires on "add a Quick Start", "rewrite with proper
+  template", "update the task doc". After implementation, run /done so review and CLAUDE.md capture
+  also run.
 ---
 
 # Task Summary

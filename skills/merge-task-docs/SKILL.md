@@ -1,7 +1,9 @@
 ---
 name: merge-task-docs
 description: >
-  Find related task docs that should be merged together, merge them into a single coherent document, delete the sources, and reconcile all back-references to the deleted paths. Use this whenever the user says "merge these docs", "find payment docs and merge", "consolidate task docs", "combine related docs", "find all X docs and merge", "these docs overlap, merge them", or asks to clean up / reduce the number of task docs in a domain. Also use it proactively when a task-summary update reveals that a doc's content already lives in another doc — don't just update both, propose a merge.
+  Find related task docs (one domain, a keyword, or a pair from sweep-doc-overlaps), merge them into one
+  document, delete the sources and fix every back-reference. Use for "merge these docs", "consolidate task docs", "these docs
+  overlap", or when a task-summary update shows content already lives in another doc.
 ---
 
 # Merge Task Docs

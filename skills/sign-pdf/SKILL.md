@@ -1,6 +1,10 @@
 ---
 name: sign-pdf
-description: Sign a PDF form with the user's own signature image, initial its pages and fill the date, as a signed copy ready to send. Use when the user says "sign this form", "put my signature", "sign it for me", "tandatangan borang ni", "initial every page", "sign here and here", "use my signature from somewhere in my laptop", "sign and date the application", "e-sign this PDF", or hands over a bank, loan, tenancy, insurance or campaign form that needs their signature. Finds their signature (their notes, or an earlier signed document), confirms it is theirs and which boxes to sign, stamps a copy, checks the rendered page, and never overwrites the original or sends anything. NOT for a cryptographic digital signature (PAdES/certificate) or a DocuSign-style signing request. Filling a form's other fields is the `pdf` skill: it fills, this one signs the result. A Word form is exported to PDF first.
+description: >
+  Sign and date a PDF form with the user's own signature image, initial each page, and save a
+  signed copy. Never overwrites the original or sends anything. Fires on "sign this form", "put my
+  signature", "tandatangan borang ni", "initial every page". Not a certificate (PAdES) or
+  DocuSign-style signing.
 ---
 
 # Sign a PDF with the user's signature

@@ -1,6 +1,9 @@
 ---
-description: Create or update a personal session journal (non-code conversation log). Use to record a boss/team/career/strategy conversation, decision, or dynamic — append a dated entry to an existing thread or start a new one. Stores privately under ~/.claude/notes/.
+description: >
+  Alias for notes-summary: record a boss, team, career or strategy conversation as a dated journal
+  entry.
 argument-hint: "[domain/about or full path, or just describe what to log]"
+disable-model-invocation: true
 ---
 
 **Storage convention**: `~/.claude/notes/<domain-slug>/<thread-slug>.md` (private, never committed; descriptive segments, no constant `summary.md` leaf)

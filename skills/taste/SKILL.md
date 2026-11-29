@@ -1,18 +1,10 @@
 ---
 name: taste
-description: >-
-  Build, redesign, restyle, polish or improve a public-facing web page: a company or product site,
-  landing page, marketing page, portfolio, shop, cafe, studio or SaaS one-pager, in any stack. Fires
-  whatever the verb, even mid-way through `uiux`, and when the user calls a page generic, templated,
-  cheap, boring, plain, flat, busy or "AI-made", says it doesn't stand out or has no focal point, or asks for
-  premium, bold or "wow". Builds to the figma.com and x.ai bar: plain
-  copy, one system, one section per screen, real photographs and product UI, a hero entrance and dealt
-  moments, with a checker and a finish gate that run in a real browser. Vendored from tasteskill
-  2.5.1 (MIT). NOT for screens inside an existing app (dashboard, admin, settings, an in-product
-  form) or for working within an app's own design language: that is `uiux`, which owns the app-screen
-  kit. A marketplace or grocery storefront of product rails, deals and grids is a shop screen and also
-  `uiux`'s ("shop" above means a small brand's site). Not for a scored critique with no rebuild (`uiux`), nor when the user names impeccable
-  (`impeccable`). An image composed from the product's own screens is `product-still`.
+description: >
+  Build, redesign or polish a public-facing page (company site, landing page, portfolio, shop,
+  one-pager) so it stops looking generic, boring or AI-made. Fires on "make it premium", "make it
+  wow", "this looks generic". App screens and a marketplace storefront of rails and grids go to uiux;
+  a named impeccable request goes to impeccable.
 hooks:
   Stop:
     - hooks:

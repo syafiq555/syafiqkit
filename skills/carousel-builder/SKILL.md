@@ -1,17 +1,9 @@
 ---
 name: carousel-builder
 description: >
-  Build a swipeable photo post (a TikTok photo carousel, Instagram carousel, Reels or Stories slide set) as HTML slides
-  rendered by a headless browser to 1080x1920 or 1080x1350 JPEGs, with the brand's own fonts and colour tokens and real
-  screenshots of the product, then MEASURE every slide: text inside the platform's UI bands (top, caption area, action
-  buttons), capital letters smaller than the readable minimum, low contrast, clipped or spilling text, a web font or
-  weight that silently fell back, a missing image, dashes, emoji and the project's banned words all fail the build with
-  a boxed overlay; the caption file gets the same copy check, and a review page carries every slide with its results and a
-  copyable change list. Fires on "make a carousel", "carousel post", "photo
-  slides", "TikTok slides", "slide post", "swipe post", "7-slide set", "Instagram carousel", "rebuild the slides",
-  "check the safe zone", "is the text big enough", "lift the carousel builder", and on a post's slides.html or
-  build.mjs. Any product or brand. NOT for one designed image or social card (`product-still`), NOT for video, reels
-  with motion or voice-over (`motion-clip`), NOT for a meeting deck (`explainer-deck`); a LinkedIn PDF carousel has no preset yet.
+  Build a TikTok or Instagram photo carousel (1080x1350 or 1080x1920 JPEG slides) from HTML with brand fonts and
+  real screenshots, then measure safe zones, text size, contrast and banned words. Use for "make a carousel",
+  "carousel post", "photo slides", "check the safe zone". One still is product-still.
 ---
 
 # Carousel builder

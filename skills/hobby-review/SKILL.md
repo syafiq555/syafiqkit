@@ -1,6 +1,9 @@
 ---
 name: hobby-review
-description: Socratic debrief of a hobby item (anime, book, game, etc.) against the taste rubric in the matching current.md. Use when the user says they've watched/read/played something, wants to share their experience, or says "I finished X". Derives questions from the existing Criteria Reference Card — does not hardcode any domain. Outputs a structured verdict: axes passed/failed + any new taste signals worth capturing.
+description: >
+  Socratic debrief of a finished hobby item (book, anime, game, show) against its taste rubric in
+  current.md: passed and failed axes plus new taste signals. Use when the user says "I finished X",
+  "I watched or read or played X", or wants to share the experience.
 ---
 
 # Hobby Review — Socratic Debrief

@@ -1,6 +1,9 @@
 ---
 name: setup-tools
-description: Set up syafiqkit's own tools on this machine for the person running it - the Google Sheets and Drive tool (gsheets), the Google Chat tool (gchat), the Gmail tool (gmail) and the `remote` SSH command - each with their own Google Cloud project and sign-in, step by step until a real read works. Fires on "set up the Google Sheets tool", "set up gchat / Google Chat for me", "set up the Gmail tool", "I want Claude to send email", "how do I get the Chat tools", "gsheets tools are missing", "I want the remote command", "set up the plugin's tools", "the gchat server won't connect", "the Sheets or Chat tool stopped working" (repair: check its sign-in first), or a colleague asking how to use the Sheets, Chat or remote tools named in the syafiqkit README. Not for building a tracker sheet (`setup-tracker`), using the tools once they work, or a server's Claude login (`claude-server-token`).
+description: >
+  Set up syafiqkit's Google Sheets, Google Chat, Gmail and remote SSH tools on this machine, each with
+  its own Google Cloud project and sign-in, until a real read works. Triggers: "set up the Google
+  Sheets tool", "the gchat server won't connect", "I want the remote command".
 ---
 
 # Set Up syafiqkit's Tools

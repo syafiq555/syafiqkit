@@ -1,17 +1,10 @@
 ---
 name: watch-sheets
 description: >
-  Keep watching shared Google Sheets that other people write in (a client tracker, UAT or test workbooks, a
-  feedback or issue log) on a repeating check, and alert the user only when something is their turn. Fires on
-  "keep checking the tracker", "watch the tracker", "stop watching the tracker", "check the tracker and the UAT sheets every 10 minutes",
-  "monitor the sheet", "alert me when the client replies", "tell me if a tester marks something Fail", "lots of
-  people are in the sheets today", a `/loop` whose prompt checks a tracker or a test sheet, and a one-off "check
-  the tracker" during a busy testing or launch week. Each check reads only what changed since the last one, tells
-  routing lines ("Sam pls review") apart from asks to us, notices a status that moved with no new text, checks
-  live peer sessions for the same work so two sessions don't answer one row, and stays quiet when nothing needs
-  the user. NOT for building or restructuring a tracker (`setup-tracker`), NOT for writing the reply itself in
-  the user's voice (`casual-message`), and NOT for watching CI, a deploy or a log file (use `/loop` or Monitor
-  directly).
+  Keep checking shared Google Sheets other people write in (client tracker, UAT workbooks) on a
+  repeat, and alert only when it is the user's turn. Fires on "check the tracker", "watch the tracker",
+  "stop watching the tracker", "alert me when the client replies", "tell me if a tester marks Fail". Building a tracker is
+  setup-tracker.
 ---
 
 # Watch Sheets

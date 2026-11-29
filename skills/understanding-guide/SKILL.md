@@ -1,6 +1,10 @@
 ---
 name: understanding-guide
-description: Turn a large body of text the user must understand (several research reports, a spec set, legal drafts, a long transcript, agent reports in ~/Downloads) into an offline question-and-answer page they can actually read, before any decision is asked. Fires on "help me understand these", "I need to read all of this without missing anything", "how would you present these to me", "too long to read", "I can't read all that", "make it easier for me to read", "study these reports", "explain these documents topic by topic", and when the user says they are a slow reader or have ADHD and is facing more text than one sitting holds. Each topic gets three plain questions with short answers always visible, every claim checked against its primary source, and proof one tap away. NOT for writing a task doc from a source (that is `task-summary`), converting a .docx or .pdf to Markdown (`doc-to-md`), an end-user product manual (`user-manual`), a deck explaining the material to a meeting (`explainer-deck`), or a quick summary of one short document, which needs no page at all.
+description: >
+  Turn a large body of text the user must understand (research reports, a spec set, legal drafts, a
+  long transcript) into an offline question-and-answer page with short answers and checked sources.
+  Fires on "too long to read", "help me understand these", "I can't read all that". Not a meeting deck
+  (explainer-deck).
 ---
 
 # Understanding guide

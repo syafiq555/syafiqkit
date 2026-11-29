@@ -69,6 +69,25 @@ class Report(unittest.TestCase):
         line, over, unsure = skill_limits.report("a", skill("short"), exact(1200))
         self.assertEqual(line, "a: 1200/5000 tokens, description 5/1536")
 
+    def test_description_over_the_listing_share(self):
+        line, over, unsure = skill_limits.report("a", skill("a" * 400), exact(100))
+        self.assertFalse(over)
+        self.assertIn("long: description past 350", line)
+
+    def test_hidden_skill_may_run_long(self):
+        line, over, unsure = skill_limits.report("a", skill("a" * 400, "disable-model-invocation: true\n"), exact(100))
+        self.assertFalse(over)
+
+
+class ListingTotal(unittest.TestCase):
+    def test_sums_listed_entries_and_skips_hidden(self):
+        texts = [skill("a" * 100), skill("b" * 50), skill("c" * 999, "disable-model-invocation: true\n")]
+        self.assertEqual(skill_limits.listing_total(texts), (150, 2))
+
+    def test_total_line_flags_over(self):
+        self.assertNotIn("OVER", skill_limits.total_line(21000, 60))
+        self.assertIn("OVER", skill_limits.total_line(23000, 60))
+
 
 class Summary(unittest.TestCase):
     def test_nothing_changed(self):

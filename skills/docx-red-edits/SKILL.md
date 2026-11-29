@@ -1,6 +1,9 @@
 ---
 name: docx-red-edits
-description: Edit someone else's Word (.docx) file with every change shown in red text, new words in red and removed lines in red strikethrough, while their own formatting, numbering, letterhead and layout stay exactly as they were. Use when the user says "update their Word file in red", "mark our changes in red", "changes in red text", "show changes in red", "red font for what we changed", "redline it in red", "red strikethrough the deleted lines", "edit the quotation/contract/proposal they sent and show what we changed", or when a colleague or client marks their own revisions in red and expects yours the same way. Saves the result as the next version beside their file, never over it. NOT for Word's own Track Changes (insertions and deletions accepted or rejected in Word's Review pane): that is the `docx` skill's redlining. NOT for comparing two Word versions or making a text copy to diff: that is `doc-to-md`.
+description: >
+  Edit someone else's Word file with your changes in red (new words red, deleted lines red strikethrough), their
+  formatting untouched, saved as a new version beside theirs. Use for "mark our changes in red", "show changes in
+  red text", "redline it in red". Word's own Track Changes is the docx skill.
 ---
 
 # Red edits in someone else's Word file

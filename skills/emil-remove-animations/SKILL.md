@@ -1,6 +1,9 @@
 ---
 name: emil-remove-animations
-description: Find the animations an interface doesn't need and remove them — motion on keyboard actions, high-frequency surfaces, functional data, and decoration with no purpose — then clean up what they leave behind. Edits code, but only to subtract; it never adds or retunes motion. Use when the user says the app "feels slow", "has too much animation", "feels over-animated", wants to "tone down the motion", or asks what animations to remove. For finding places that should animate, use find-animation-opportunities (not bundled); for fixing animations that should stay, use improve-animations (not bundled) or emil-review-animations. In syafiqkit, a general design request (polish, redesign, critique, "use design skills") starts at `uiux`, which calls this skill for the motion part; a public-facing page build is `taste`.
+description: >
+  Remove animations an interface doesn't need: motion on keyboard actions, high-frequency
+  surfaces, functional data, decoration with no purpose. Only subtracts, never adds or retunes
+  motion. Use when the app "feels slow", "has too much animation", or the user asks what to cut.
 ---
 
 # Removing Animations

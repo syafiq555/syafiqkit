@@ -1,6 +1,9 @@
 ---
 name: setup-playwright
-description: Set up or harden a Playwright E2E suite in any project, either first-time scaffolding (config, auth storageState, first spec) or fixing one that is flaky, times out more as workers rise, races between spec files, depends on hand-made local DB rows, or has no CI story. Use when the user says "set up playwright", "add e2e tests", "set up e2e", "set up browser tests", "scaffold browser tests", "we need integration tests for the frontend", "our e2e tests are flaky", "the test suite is flaky", "why do the e2e tests time out", "the e2e run takes too long", "it only passes with one worker", "specs pass alone but fail together", "e2e breaks after a db reset", "e2e writes into my dev database", "run e2e on its own database", "tests only pass on my machine", "screenshot tests fail randomly", "pixel diff fails with no code change", "make the e2e suite parallel-safe", "the e2e never tests mobile", "add a mobile viewport project", "record the e2e run", "video of the tests", "watch the flows", or names Playwright while describing an untrustworthy suite. NOT for writing one more spec in a suite that already works, NOT for backend/unit test setup, NOT for a CI runner that cannot reach a server (ci-ssh-deploy-timeout), NOT for a designed promo video (motion-clip). Bare footage requests against a working suite ("give me the videos", "record these specs", "show me the flows", "can I see it running") belong here too, because the traps are in what the recording shows.
+description: >
+  Set up or harden a Playwright E2E suite: first-time config, auth storage state and first spec, or
+  fixing a flaky one that times out as workers rise or races between specs. Triggers: "set up
+  playwright", "our e2e tests are flaky", "specs pass alone but fail together".
 ---
 
 # Set Up / Harden a Playwright E2E Suite

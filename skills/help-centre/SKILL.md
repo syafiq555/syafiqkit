@@ -1,17 +1,9 @@
 ---
 name: help-centre
 description: >
-  Build an in-app HELP CENTRE for a big system, or convert an existing user manual into one: the
-  guides served inside the product to its logged-in users, one page per task, a book per reader role,
-  server-side search and the command palette, and a "Help for this screen" link on every covered screen.
-  Fires on "help centre", "help center", "in-app help", "a knowledge base inside the app", "help for
-  this screen", "put the guide in the system", "drop the PDF, show it in the app", "the manual is too
-  big", "nobody can find anything in the manual", "which part of the manual is for me", "convert the
-  manual into a help centre", "per-role guides", "context help", and on keeping such a help centre in
-  step with screen changes. Any stack (Laravel, Rails, Next.js, Django). NOT for writing the guide's
-  content from scratch for a small system, or a Word or PDF manual handed over for sign-off
-  (`user-manual`), NOT for a public docs site's content (`user-manual`, then a static site
-  generator), NOT for UAT checks (`uat-script`).
+  Build an in-app help centre for a big system, or turn a user manual into one: a book per reader
+  role, server-side search, a "Help for this screen" link on each covered screen. Use for "help
+  centre", "in-app help", "bring the manual into the system". A small manual is user-manual.
 ---
 
 # Help centre

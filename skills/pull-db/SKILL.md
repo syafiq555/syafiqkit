@@ -1,6 +1,9 @@
 ---
 name: pull-db
-description: Pull a remote server's database to the local development environment, or, where the project forbids client personal data on the machine (NDA, PDPA, "no customer data locally"), an allowlist copy of only its non-personal tables. Handles mysqldump on server, binary-safe transfer via scp, MariaDB→MySQL compatibility fixes, password reset, and cleanup. Use when the user says "pull db", "copy production database", "sync db from server", "get real data", "import prod db", "pull database locally", or wants to test with production/staging data.
+description: >
+  Pull a remote server's MySQL or MariaDB database to local dev, or an allowlist copy of non-personal
+  tables where client data may not sit on the machine. Triggers: "pull db", "copy production
+  database", "get real data".
 ---
 
 # Pull Remote Database to Local

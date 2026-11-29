@@ -1,7 +1,10 @@
 ---
 name: uiux
 description: >
-  Apply design judgement to UI/UX work at any scope: polish, rethink, redesign, tighten, "make this nicer"; a screen someone calls boring, plain, flat, busy or default ("doesn't stand out", "no focal point"); a CRITIQUE/audit/review with no edits ("what's wrong with this", "does this look generic or AI-made"); RESEARCH ("research", "case study", "benchmark", "how do other apps do this", even about the user's own screen), answered with sourced case studies from real products, never a design from memory; or a GO-LIVE CHECK of a site about to launch or just launched ("is the site ready", a team's launch SOP: indexing, titles, sitemap, speed, security routes, WordPress settings, hidden login). Also fires when a screenshot arrives or someone reports what they saw ("looks wrong", "shows the old one") without naming UI, and on greenfield projects; mobile-first by default. Making a public-facing page (landing page, marketing site, portfolio, one-pager) look better goes to `taste`, whatever the verb; a request naming impeccable goes to `impeccable`; this skill keeps a critique of such a page, research and a named small fix. NOT for backend-only work or charts (dataviz), nor a BRIEF for someone else to design (an external designer, a contractor, a Claude Design project): that is `design-handoff`, which withholds the decisions this skill makes. When what to build comes before how it looks, `brainstorming` runs first.
+  Design judgement for UI and UX work: polish, redesign, critique a screen with no edits, research how
+  other apps solve it, pre-launch site check. Fires on a screenshot with "can improve this" or "why does
+  it look like this", "use design skills", "this looks boring". Landing pages go to taste; a brief for
+  another designer to design-handoff.
 ---
 
 # Apply Design Judgement

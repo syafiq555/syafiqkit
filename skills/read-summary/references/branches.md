@@ -8,7 +8,7 @@ A document the work rests on that exists only as a PDF, scan, photo or screensho
 
 ## Investigation details {#investigation}
 
-Video soundtrack, the parenthetical after "extract and transcribe the audio before diagnosing": (reuse an installed speech-to-text model, such as the `mlx_whisper` that `motion-clip`'s setup installs, before installing another).
+Video soundtrack, the parenthetical after "extract and transcribe the audio before diagnosing": (reuse an installed speech-to-text model, such as the `mlx_whisper` that `motion-clip`'s setup installs at `~/.local/share/motion-clip/venv/bin/mlx_whisper`, before installing another: it is not on PATH, so `which` finds nothing; 29/11/2026, a second copy was built in `/tmp` after a `which` search).
 
 Where-do-I-get-X answer, the story after "a fee-breakdown answer named one export": (25/11/2026: a fee-breakdown answer named one export, and the user asked "are u sure this is the only way?" before a monthly summary screen in the same menu turned up).
 

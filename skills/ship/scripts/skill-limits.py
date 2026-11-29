@@ -6,6 +6,9 @@ import sys
 
 TOKEN_LIMIT = 5000
 DESCRIPTION_LIMIT = 1536
+LISTING_ENTRY_LIMIT = 350
+LISTING_TOTAL_LIMIT = 22000
+LISTED_PATTERNS = ("skills/*/SKILL.md", "commands/*.md")
 NEAR_SHARE = 0.8
 BYTES_PER_TOKEN = 4.46
 DESCRIPTION_KEYS = ("description", "when_to_use")
@@ -31,9 +34,23 @@ def unquote(value):
 
 
 def description_chars(text):
+    values = frontmatter(text)
+    return sum(len(values.get(name, "")) for name in DESCRIPTION_KEYS)
+
+
+def is_hidden(text):
+    return frontmatter(text).get("disable-model-invocation", "").strip().lower() == "true"
+
+
+def listing_total(texts):
+    listed = [text for text in texts if not is_hidden(text)]
+    return sum(description_chars(text) for text in listed), len(listed)
+
+
+def frontmatter(text):
     match = re.match(r"﻿?---[ \t]*\r?\n(.*?)\r?\n---[ \t]*(\r?\n|$)", text, re.S)
     if not match:
-        return 0
+        return {}
     values = {}
     key = None
     for line in match.group(1).splitlines():
@@ -44,7 +61,7 @@ def description_chars(text):
             values[key] = "" if re.fullmatch(r"[>|][+-]?", value) else unquote(value)
         elif key and line.strip():
             values[key] = (values[key] + " " if values[key] else "") + line.strip()
-    return sum(len(values.get(name, "")) for name in DESCRIPTION_KEYS)
+    return values
 
 
 def main(paths):
@@ -79,8 +96,8 @@ def report(path, text, count):
         notes.append("near the token limit" if exact else "may be over: the estimate can be 15% off either way")
     if chars > DESCRIPTION_LIMIT:
         notes.append(f"OVER: description is cut at {DESCRIPTION_LIMIT} characters")
-    elif chars >= DESCRIPTION_LIMIT * NEAR_SHARE:
-        notes.append("description near its limit")
+    elif chars > LISTING_ENTRY_LIMIT and not is_hidden(text):
+        notes.append(f"long: description past {LISTING_ENTRY_LIMIT} characters crowds the shared skill listing")
     over = any(note.startswith("OVER") for note in notes)
     figure = f"{'' if exact else '~'}{tokens}/{TOKEN_LIMIT} tokens, description {chars}/{DESCRIPTION_LIMIT}"
     return f"{path}: {figure}" + (f" ({'; '.join(notes)})" if notes else ""), over, unsure
@@ -130,21 +147,62 @@ def changed_skills(cwd=None):
     return [path for path in paths if os.path.exists(path)], f"since {label}"
 
 
+def listed_texts(staged, cwd=None):
+    root = git(["rev-parse", "--show-toplevel"], cwd).strip()
+    listing = ["ls-files", "-z", "--", *LISTED_PATTERNS] if staged else ["ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", *LISTED_PATTERNS]
+    paths = sorted({path for path in git(listing, root).split("\0") if path})
+    texts = []
+    if staged:
+        for path in paths:
+            try:
+                texts.append(git(["show", f":{path}"], root))
+            except subprocess.CalledProcessError:
+                continue
+        return texts
+    for path in paths:
+        full = os.path.join(root, path)
+        if os.path.exists(full):
+            with open(full, encoding="utf-8", newline="") as handle:
+                texts.append(handle.read())
+    return texts
+
+
+def total_line(total, entries):
+    line = f"Skill listing: {total} description characters across {entries} listed entries (limit {LISTING_TOTAL_LIMIT}; hidden entries skipped)."
+    if total > LISTING_TOTAL_LIMIT:
+        line += " OVER: Claude Code keeps about 1% of the context window for this list and drops the least-used skills' descriptions first; shorten descriptions."
+    return line
+
+
+def run_total(arguments):
+    try:
+        total, entries = listing_total(listed_texts("--staged" in arguments))
+    except (OSError, subprocess.CalledProcessError) as error:
+        print(f"Could not total the skill listing (git: {(getattr(error, 'stderr', '') or str(error)).strip()}).")
+        return 0
+    print(total_line(total, entries))
+    return 1 if "--strict" in arguments and total > LISTING_TOTAL_LIMIT else 0
+
+
 def run(arguments):
+    if arguments and arguments[0] == "--total":
+        return run_total(arguments)
     if arguments == ["--changed"]:
         paths, note = changed_skills()
         if paths is None:
             print(note)
-            return
+            return 0
         if paths:
             main(paths)
         else:
             print(f"No SKILL.md changed {note}.")
-        return
+        run_total(["--total"])
+        return 0
     if not arguments:
-        print("No paths given: pass SKILL.md paths, or --changed to check the skills this release changes.")
-        return
+        print("No paths given: pass SKILL.md paths, --changed for the skills this release changes, or --total [--staged] [--strict] for the whole listing.")
+        return 0
     main(arguments)
+    return 0
 
 
 PYTHON_CANDIDATES = ("python3", "/usr/bin/python3", "/opt/homebrew/bin/python3", "/usr/local/bin/python3", "python")
@@ -188,4 +246,4 @@ if __name__ == "__main__":
         code = run_under(other, sys.argv[1:]) if other else None
         if code is not None:
             sys.exit(code)
-    run(sys.argv[1:])
+    sys.exit(run(sys.argv[1:]))

@@ -1,7 +1,9 @@
 ---
 name: reverse-engineer
 description: >
-  Study a third-party web app that the client or user already works in (their accounting, booking, POS or CRM system, logged in as them) and rebuild its mechanism inside our own app. Fires on "reverse engineer X", "how does <app> do it, build similar in ours", "my friend/client uses <app>, we want the same", "study <client's tool>", "clone the mechanism of", "utilize REA" against a web app someone is logged into. Reads the client's real records read-only through REA and the browser's DevTools protocol, learns how they actually use the tool, and lands findings in a task doc verified by a separate reviewer before any design. Not for decompiling a binary, APK or Electron bundle with no rebuild goal (REA's own `reverse-engineer-anything` skill), not for researching how public products solve a UI pattern (`uiux` research), not for designing screens once findings exist (`uiux`).
+  Study a web app the client already uses, logged in as them, read-only through REA and DevTools, and
+  rebuild its mechanism in our app via a task doc a reviewer verifies. Triggers: "reverse engineer X",
+  "the same as <app> my client uses". Not for decompiling a binary or designing screens (uiux).
 ---
 
 # Reverse engineer a client's tool

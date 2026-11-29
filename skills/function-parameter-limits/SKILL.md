@@ -1,19 +1,9 @@
 ---
 name: function-parameter-limits
-description: >-
-  Apply and enforce the function/method parameter-count best practice — 0 params
-  is ideal, 1-2 is fine, 3 is the signal to stop and wrap arguments into an
-  object/DTO, and 4+ almost always means the function is doing too much. Use this
-  WHENEVER you are writing or reviewing a function with a growing argument list,
-  when someone asks "how many parameters is too many", "should I wrap these into
-  an object", "is this signature too long", or "add a lint rule for parameter
-  count", and ESPECIALLY before adding a 4th positional argument (or a 2nd
-  boolean/same-typed one) to any function. Also use it to set up an enforceable
-  linter rule — ESLint `max-params` for TS/JS, PHPMD `ExcessiveParameterList`
-  for PHP, Pylint for Python — with the right limit and the right carve-outs.
-  Triggers on "too many parameters", "long parameter list", "parameter object",
-  "introduce a DTO", "max-params", "this function takes too many args", "wrap
-  these arguments", "lint rule for function arguments".
+description: >
+  Enforce the parameter-count rule: 0 ideal, 1-2 fine, 3 means wrap arguments into an object,
+  4+ means the function does too much. Use before adding a 4th positional argument or a second
+  boolean, or for "too many parameters", "parameter object", "max-params".
 ---
 
 # Function Parameter Limits

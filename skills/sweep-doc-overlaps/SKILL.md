@@ -1,7 +1,9 @@
 ---
 name: sweep-doc-overlaps
 description: >
-  Fleet-wide scan across ALL tasks/ domains to surface CROSS-domain doc merge candidates that a single-domain `merge-task-docs` invocation would never see (e.g. `payment/stuck-payment` overlapping `payment/gateway`, or a stray doc that belongs under a different domain entirely). Use when the user says "check for similar docs across domains", "find overlapping docs across the whole project", "sweep all task docs for merges", "is anything duplicated across domains", or asks a merge question without naming a specific domain/keyword. Hands the resulting candidate list to `merge-task-docs` for execution — this skill does discovery only, never writes/deletes docs itself.
+  Scan every tasks/ domain for task docs that overlap across domains and list the merge candidates
+  for merge-task-docs. Discovery only: it never edits or deletes docs. Fires on "check for similar
+  docs across domains", "is anything duplicated across domains", "sweep all task docs for merges".
 ---
 
 # Sweep Doc Overlaps

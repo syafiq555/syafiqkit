@@ -1,18 +1,10 @@
 ---
 name: product-still
 description: >
-  Make a designed STILL image from a product's real screens: a "how it works" step picture, a feature illustration,
-  a landing-page or hero composite, a social or Open Graph card, a device-style mockup, a marketing image replacing an
-  outdated screenshot. Real captured UI goes into floating, cropped cards with numbered steps, connector lines and an
-  icon badge, rendered from HTML by a headless browser to PNG, with a desktop image, a separate phone image and
-  transparent-background variants. Fires on "update the images on our website", "the screenshots on the page are
-  outdated", "make an image like this one", "feature image", "how it works image", "marketing screenshot", "hero image
-  from the app", "mockup of our screens", "put our app in a picture", "social card", "OG image", "image with the UI
-  floating", "transparent background version", "phone version of the image", and on a URL or screenshot of an
-  existing composite to redo in the current UI. Any product: web app, mobile app, SaaS, website. NOT for video or
-  animation (`motion-clip`), NOT for a multi-slide TikTok or Instagram carousel (`carousel-builder`), NOT for building or polishing the web page itself (`taste`, or `uiux` inside an app),
-  NOT for plain screenshots inside a user guide (`user-manual`, `help-centre`); a designed composite for that guide's landing page
-  is this skill.
+  Make a designed still image from the product's real screens: a how-it-works step picture, feature
+  illustration, hero composite or OG card, with desktop and phone sizes and transparent variants.
+  Triggers: "update the images on our website", "feature image", "phone version". Not for video
+  (motion-clip).
 ---
 
 # Product still

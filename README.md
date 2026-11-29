@@ -41,8 +41,8 @@ It draws nothing in the VS Code panel or `claude -p`. It runs with your permissi
 
 | Command | Description |
 |---------|-------------|
-| `/read-notes` | Read a personal session journal |
-| `/update-notes` | Create/update a personal session journal |
+| `/read-notes` | Read a personal session journal (typed only) |
+| `/update-notes` | Create/update a personal session journal (typed only) |
 
 ## Shell tools
 
@@ -84,12 +84,12 @@ Four skills can rewrite a CLAUDE.md, so pick by what you want: `/condense-claude
 | `/unblock` | What you can do now, what's waiting on whom, and what needs your decision, from every task doc read whole and checked against git, tracker and chat; says what it couldn't check and lists stale doc lines without editing them |
 | `/score-loop` | Score work against a fixed rubric out of N (10 criteria scored 0/1/2, or yes/no checks for a design, shown on the scale you name), fix the gaps, re-score with an independent reviewer, and repeat until it meets your stop rule; if the score stalls it asks whether to keep one reviewer beside a fresh one (both scores shown, both must reach your target), go on or stop |
 | `/judgement` | Something came up mid-task that may not be yours to decide — measure who the change newly affects, then decide it yourself or escalate with the number attached |
-| `/write-summary` | Create new task documentation (thin pointer → `task-summary`) |
-| `/update-summary` | Append findings to existing summary (thin pointer → `task-summary`) |
+| `/write-summary` | Create new task documentation (thin pointer → `task-summary`; typed only) |
+| `/update-summary` | Append findings to existing summary (thin pointer → `task-summary`; typed only) |
 | `/task-summary` | Create/update task summary docs with path resolution, templates, cross-refs |
 | `/done` | Post-task cleanup — simplify, review, update docs |
 | `/setup-project-docs` | Establish a project's core doc set (PRD, ARCHITECTURE, ARCHITECTURE-ESSENTIALS, CLAUDE.md/AGENTS.md) — for a greenfield project or an existing codebase adopting docs for the first time |
-| `/extract-shared-package` | Extract a module shared by two or more apps into a Composer or npm package: boundary, one package with an entry per capability, hosting and auth where installs really run, exact pins, CI matrix, strangler rollout |
+| `/extract-shared-package` | Extract a module shared by two or more apps into a Composer or npm package: boundary, one package with an entry per capability, hosting and auth where installs really run, exact pins, CI matrix, strangler rollout (typed only) |
 | `/update-claude-docs` | Create / rewrite-to-best-practice / condense / capture-into CLAUDE.md files — the CLAUDE.md analog of task-summary |
 | `/update-plugin` | Scan the session for plugin learnings and patch the affected skill files — the plugin equivalent of update-claude-docs |
 | `/ship` | End-to-end ship: commit → changelog → push → CI verify → release note |
@@ -138,7 +138,7 @@ Four skills can rewrite a CLAUDE.md, so pick by what you want: `/condense-claude
 | `/refresh-instructions` | Full three-pass refresh on any living doc — CLAUDE.md, task doc, `docs/` set file, README or runbook — restructure, condense, then unhobble, each on haiku and verified in sequence |
 | `/skill-creator` | Create a new skill — place it, draft it, register it, and verify its trigger actually fires |
 | `/posthog-replay-frames` | What one user did and saw in PostHog: their raw events, then screenshots of the shared replay at the moments that matter, checked against any AI summary |
-| `/self-organize-agent-memory` | Dispatch a project agent onto its own bloated `.md` file to decide what stays inline vs. what moves to its own agent-memory |
+| `/self-organize-agent-memory` | Dispatch a project agent onto its own bloated `.md` file to decide what stays inline vs. what moves to its own agent-memory (typed only) |
 | `/taste` | Build, redesign, restyle, polish or improve a landing page, marketing site or portfolio with real art direction: deals a layout, type and palette per page kind, licensed stand-in photos and real logos, then a finish gate (layout, containment, copy and phone checks in a real browser) before it reports. Vendored from tasteskill 2.5.1 (MIT); needs Node 22+ and Chrome |
 | `/emil-design-eng`, `/emil-animate`, `/emil-choreograph`, `/emil-gestures`, `/emil-mobile-native`, `/emil-remove-animations`, `/emil-review-animations` | Emil Kowalski's motion and interaction skills, vendored from emilkowalski/skills (MIT): whether something should animate and with which curve and duration, building an animation, coordinating several, drag and swipe sheets, making a web app feel native on a phone, cutting needless motion, and a strict motion review. `/uiux` calls them for the motion part of a polish or redesign, and `/done` runs the reviewer when a change adds motion |
 | `/impeccable` | Design-director toolkit for any interface, run only when named (`/impeccable`, `/impeccable polish`, `audit`, `bolder`…; a bare "polish" is `/uiux`): modes, a craft floor of bans, per-command playbooks. Vendored from impeccable 4.10.0 (Apache-2.0); its launcher downloads a binary on first use |

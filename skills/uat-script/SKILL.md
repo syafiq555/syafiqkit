@@ -1,16 +1,10 @@
 ---
 name: uat-script
 description: >
-  Build or extend a client UAT script: the test scenarios a client's non-technical testers run before
-  sign-off, kept as CSV rows and rendered to an Excel workbook (and a Google Sheet copy) with a tab per
-  role, a status dropdown, a Summary and per-module counts, and a Defects tab. Each check quotes the
-  screen's own words and names the requirement (spec or BRS ID, with its scenario) and the signed
-  quotation line it proves, and a script fails when a quoted screen text no longer exists in the app.
-  Fires on "prepare UAT", "UAT script", "UAT pack", "UAT workbook", "test scenarios for the client",
-  "acceptance test pack", "test cases for sign-off", "the client needs test cases before testing",
-  "add UAT checks for this module", "the UAT sheet is out of date". NOT for a client tracker or issue
-  log (setup-tracker), NOT for watching testers' edits on a repeating check (watch-sheets), NOT for an
-  end-user guide (user-manual, or help-centre for one served in the app), NOT for automated Playwright tests (setup-playwright).
+  Build or update a client UAT script: test scenarios per role, rendered to an Excel workbook with
+  status dropdowns, a summary and a defects tab, each check quoting the screen's own words. Fires on
+  "prepare UAT", "UAT pack", "clean up the uat script". Not a tracker (setup-tracker) or watching
+  testers (watch-sheets).
 ---
 
 # UAT script

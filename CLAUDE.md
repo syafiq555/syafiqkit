@@ -55,8 +55,8 @@ These skills accept explicit user command:
 | `commit` | Git commits from staged changes; `/commit push` also pushes |
 | `claude-server-token` | One-year `claude setup-token` for a server-side Claude agent, or its renewal, even from the owner's phone |
 | `setup-tools` | Set up the gsheets, gchat, gmail and `remote` tools for whoever runs it, until a real read works |
-| `write-summary` | Create a task summary document |
-| `update-summary` | Update an existing task summary |
+| `write-summary` | Create a task summary document (typed only) |
+| `update-summary` | Update an existing task summary (typed only) |
 | `task-summary` | Create/update task summaries with full machinery |
 | `ship` | End-to-end release: commit → changelog → push → CI verify → release note |
 | `side-domain` | Put a side project on `<name>.<umbrella>` on the VPS, 301 its temporary host, and move uploads to R2 only when it stores any |
@@ -101,7 +101,7 @@ These skills accept explicit user command:
 | `skill-creator` | New skill: judges whether it should be one, drafts SKILL.md, registers it |
 | `update-plugin` | Capture plugin learnings and patch SKILL.md files |
 | `setup-project-docs` | Core doc set (PRD, ARCHITECTURE, ARCHITECTURE-ESSENTIALS, CLAUDE/AGENTS), greenfield or by archaeology |
-| `extract-shared-package` | Module two or more apps need → shared package, strangler rollout |
+| `extract-shared-package` | Module two or more apps need → shared package, strangler rollout (typed only) |
 | `update-claude-docs` | Create, rewrite or condense CLAUDE.md files |
 | `condense-task-doc` | Condense a bloated task doc; splits over 300 lines or a decisions file over 40 KB |
 | `condense-claude-md` | Condense a bloated CLAUDE.md; removes excess |
@@ -109,7 +109,7 @@ These skills accept explicit user command:
 | `haiku` | Run a task or skill on haiku agents, then verify the result |
 | `unhobble-instructions` | Audit and rewrite a SKILL.md, agent or CLAUDE.md for overconstraint. The lens is judgement vs constraint, not length |
 | `refresh-instructions` | Three-pass refresh (restructure → condense → unhobble) on haiku. One pass alone: invoke that skill directly |
-| `self-organize-agent-memory` | Bloated inline table in a project agent moves to `.claude/agent-memory/<agent>/`; verify with an identifier sweep |
+| `self-organize-agent-memory` | Bloated inline table in a project agent moves to `.claude/agent-memory/<agent>/`; verify with an identifier sweep (typed only) |
 
 ### Proactive invocation (model auto-fires on symptom match) {#proactive-invocation}
 
@@ -166,8 +166,8 @@ These skills accept explicit user command:
 
 | Command | Purpose |
 |---------|---------|
-| `read-notes` | Read a personal session journal |
-| `update-notes` | Create/update a personal session journal |
+| `read-notes` | Read a personal session journal (typed only) |
+| `update-notes` | Create/update a personal session journal (typed only) |
 
 ## Typical Workflow Sequences {#workflow-sequences}
 
@@ -188,6 +188,7 @@ Invoked as separate commands, not chained:
 
 Facts about how a skill is *read* and *registered*, none derivable from the file:
 
+- **All descriptions share one listing budget** (1% of the context window by default); past it, the least-used skills lose their descriptions and stop auto-firing. Keep each at 350 characters or fewer; `python3 skills/ship/scripts/skill-limits.py --total` measures the total, and `.githooks/pre-commit` blocks one over 22,000.
 - **The body enters context once and is never re-read**, so guidance meant to hold for a whole task must be a standing instruction.
 - **A mid-session reload registers a new skill's name but not its `description`**, so it is invocable but cannot auto-fire, and the reload output reads like confirmation. **A trigger test is only meaningful in a session started after the file was written** (measured 2026-09-17). 📖 `docs/ARCHITECTURE.md` § Skill and Command Structure.
 - **After compaction only each skill's first 5,000 tokens re-attach** (25,000 shared, most recently invoked first). Count in tokens with a tokenizer, never `bytes ÷ 4`: this corpus runs 4.46 bytes per token, so the divisor over-reports by ~12%. Count command: `skills/update-plugin/references/harness-constraints.md`. **A recurrence: after disproving a figure, fix the method that computed it.** **Tell: your changelog entry lists corrected values and names no method.**

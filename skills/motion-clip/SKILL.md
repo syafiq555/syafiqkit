@@ -1,7 +1,10 @@
 ---
 name: motion-clip
 description: >
-  Make a short designed video for any product or brand (a launch clip, promo reel, feature teaser or walkthrough, release announcement, app store preview, explainer, client demo, website or SaaS promo, product showcase from photos, brand intro or social reel) by having Claude write the film as code, render it frame by frame, and ship MP4s in vertical, square and widescreen with an original music bed. Fires on "make a launch clip", "promo video", "product video", "explainer video", "motion graphics", "reel for Instagram/TikTok", "animate the new feature", "video for the release", "demo video for the client", "video for our website", "product ad", "teaser", "trailer", "animate my logo", "logo animation", "video from these photos", "showcase video", "brand video", "add music to the video". Shows real pixels (screens captured from the product itself, real photos, the real logo), never redrawn UI. NOT for editing, cutting or captioning someone's existing footage, nor overlays or stickers to drop onto a vlog in CapCut or Premiere: every render is an opaque full frame (see "What it does not do"). NOT for screen recordings of test runs or "record the e2e flows" (that is `setup-playwright`), NOT for a still image made from the screens (`product-still`), NOT for a photo carousel or slide post (`carousel-builder`), NOT for still marketing pages (`uiux`), and NOT for a user guide with screenshots (`user-manual`).
+  Make a short designed promo, launch, explainer or reel video for a product or brand from its real
+  screens and photos, as vertical, square and widescreen MP4s with a music bed. Triggers: "make a
+  launch clip", "promo video", "add music to the video". Not for editing existing footage or test-run
+  recordings (setup-playwright).
 ---
 
 # Motion clip

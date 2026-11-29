@@ -1,7 +1,10 @@
 ---
 name: unhobble-instructions
 description: >
-  Read an instruction-bearing file as a whole and rewrite it into better shape — a SKILL.md, an agent definition, a CLAUDE.md/CLAUDE.local.md, a slash command, an on-demand reference table, a task doc (current.md or decisions/*.md), or a payload delivered whole into a context rather than opened by a session (a hook's injected ruleset, a runtime-assembled prompt). This is a whole-file improver, not a marker checker: it judges what the file makes a reader DO (ordering, where each rule sits relative to the moment it applies, what's stated in three places, what the balance trains) and restructures accordingly, then folds rigid imperatives and mechanical thresholds into judgement prose wherever judgement already covers them — while keeping every fact a model can't derive. Moving, merging and resequencing whole sections is in scope and often the main deliverable. Trigger on "unhobble X", "rewrite this as judgement prose", "read this file as a whole and improve it", "is this skill overconstrained", "this file has too many rules", "check this agent for rigid instructions", "de-constrain this", or when authoring or reviewing an instruction file carrying more enforcement machinery than the judgement it protects warrants. The lens is judgement-vs-constraint, not length — plain trimming is `condense-claude-md`/`condense-task-doc`. Applies equally to live and half-drafted files; invoking it during authoring, before drift sets in, is legitimate and usually cheaper than fixing later.
+  Rewrite an instruction file (SKILL.md, agent, CLAUDE.md, command, reference) as a whole: reorder
+  rules to where they apply, fold rigid steps into judgement, keep every fact a model cannot derive.
+  Fires on "unhobble X", "is this skill overconstrained", "this file has too many rules". Plain
+  trimming is condense-claude-md.
 ---
 
 # Unhobble Instructions

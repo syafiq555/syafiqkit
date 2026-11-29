@@ -1,6 +1,9 @@
 ---
 name: emil-animate
-description: Build an animation from scratch, making the decisions in the order that determines whether it feels right — should it animate at all, what purpose, which tool, which properties, which curve and duration, how it interrupts, how it exits. Writes the implementation. Use when asked to animate something, add motion, make a component feel alive, or build a transition. For critiquing existing motion use emil-review-animations; for auditing a whole codebase use improve-animations (not bundled). In syafiqkit, a general design request (polish, redesign, critique, "use design skills") starts at `uiux`, which calls this skill for the motion part; a public-facing page build is `taste`.
+description: >
+  Build an animation from scratch: decide whether it should animate, its purpose, tool, properties, curve,
+  duration, interruption and exit, then write it. Use for "animate this", "add motion", "make it feel alive",
+  "build a transition". Critiquing existing motion goes to emil-review-animations.
 ---
 
 # Building Animations

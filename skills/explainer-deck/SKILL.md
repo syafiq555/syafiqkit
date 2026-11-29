@@ -1,7 +1,10 @@
 ---
 name: explainer-deck
 description: >
-  Build a slide deck (Google Slides or .pptx) that explains how a system, process, product, contract or long document works to people in a live meeting, with every mechanism drawn as a picture beside a worked example, each one a person goes through preceded by that person's user journey, and all of it checked against its source. Also a team plan or sprint kick-off deck (who builds what, the system being built), and any change to a deck this skill built (a `deck.json` spec beside the deck). Fires on "make a deck to explain X", "the sprint plan slides are too simple", "brief everyone their part in the deck", "make the deck more visual/less generic", "show the user journey", "who does what, step by step", "slides for the team on how it works", "present this to the boss/client", "walkthrough deck", "turn this into Google Slides", "a presentation of the flow", "they can't understand it from words, make it visual", or a deck whose slides read as walls of text or step lists. NOT for a page one slow reader studies alone (that is `understanding-guide`), a promo or explainer video (`motion-clip`), a designed still image (`product-still`), an end-user guide (`user-manual`), or editing an existing .pptx someone else made (the generic pptx skill).
+  Build a Google Slides or .pptx explainer deck for a live meeting: how a system, process or
+  contract works, each mechanism drawn beside a worked example and checked against its source.
+  Also a team plan or sprint kick-off deck. Use for "make a deck to explain X", "make the deck
+  more visual". A page read alone is understanding-guide.
 ---
 
 # Explainer deck

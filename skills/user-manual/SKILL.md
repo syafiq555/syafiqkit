@@ -1,7 +1,10 @@
 ---
 name: user-manual
 description: >
-  Write or extend an END-USER manual for a small system: a guide for the people who use the product, not the people who build it. Fires on "write a user manual", "buat guide", "we need a guide for the dealers/customers/staff", "document how to use X", "make a manual for the new module", and on requests for a shareable Word or PDF edition of one. Also fires when someone reports an existing guide is wrong in shape: "this reads like a reference not a manual", "there are no steps", "it's just a QnA", "where are the screenshots". Covers scoping against what users actually do, capturing screenshots from the E2E suite rather than by hand, and building .docx/.pdf editions. NOT for a guide served inside a big app to several roles, with search and "Help for this screen" links, or for converting a manual that has outgrown one document (help-centre), NOT for internal engineering docs (that is task-summary), NOT for CLAUDE.md instruction files (update-claude-docs), and NOT for plain format conversion of a document whose content is already settled (md-to-pdf), and NOT for a designed marketing composite of the screens (product-still).
+  Write or extend an end-user manual for a small system from what users actually do: steps,
+  screenshots from the E2E suite, Word or PDF editions. Fires on "write a user manual", "buat guide",
+  "we need a guide for the staff". A guide served inside an app goes to help-centre; a marketing image
+  goes to product-still.
 ---
 
 # User Manual

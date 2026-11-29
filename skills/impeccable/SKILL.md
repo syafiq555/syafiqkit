@@ -1,6 +1,9 @@
 ---
 name: impeccable
-description: "Run when the user names impeccable, alone or with a command (/impeccable, impeccable polish, audit, critique, bolder, quieter, distill, harden, animate, colorize, typeset, layout, delight, overdrive, shape, adapt, optimize, live, generate, init, document, foundations, shot, doctor): a design director's toolkit for any frontend interface, from websites and landing pages to dashboards, product UI, forms and native iOS or Android screens, with modes (persuade, operate, read, experience), a craft floor of absolute bans, and commands for making bland UI bolder, loud UI quieter, or ambitious visual effects. Vendored from impeccable (Apache-2.0). Without the name, making a public-facing page look better goes to `taste`, and polish, critique or redesign inside an existing app goes to `uiux`."
+description: >
+  Design director's toolkit, run when the user names impeccable: critique, polish, bolder, quieter,
+  audit and other commands for any frontend, native screens included. Runs beside uiux and taste
+  for "use design skills". A public page's look goes to taste; an app screen to uiux.
 version: 4.10.0
 license: Apache 2.0
 allowed-tools:

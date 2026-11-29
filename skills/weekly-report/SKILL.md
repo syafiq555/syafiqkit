@@ -1,16 +1,10 @@
 ---
 name: weekly-report
 description: >
-  Gather and send the user's part of a recurring weekly report that a lead compiles for a boss across several
-  projects: what was done, what is stuck, what needs the boss, pending issues and counts, under the headings the
-  boss set. Each project is checked against its chat space, git history, task docs and shared trackers by its own
-  agent, last week's report is carried forward and closed or kept item by item, and the result is drafted in Chat
-  format and sent to the lead. Fires on "weekly report", "weekly update for KL", "what do we report to HL",
-  "what do I feed KL this week", "update for my lead", "run the weekly report", "find what to report", or a
-  boss's ask for a summary report of all projects. NOT for a release note or one project's progress post to its
-  own space (`gchat-format` or `ship`), NOT for a personal huddle or timesheet row (a week's summary rows
-  there borrow only this skill's every-repo gathering; see the body), and NOT for watching a
-  tracker for replies (`watch-sheets`).
+  Gather the user's part of the weekly report their lead sends the boss across projects, carry last
+  week's items forward, and draft it in Chat format for the lead. Fires on "weekly update for KL",
+  "what do we report to HL", "what do I feed KL this week", "run the weekly report". Watching a tracker
+  is watch-sheets.
 ---
 
 # Weekly report
