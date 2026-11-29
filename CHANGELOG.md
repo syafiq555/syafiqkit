@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.510.3
+
+**`/uiux` research knows what each of the three design galleries is actually good for, from a first real run.**
+- Update with `claude plugin update syafiqkit@syafiqkit`.
+- 60fps.design: how to get a clip's video and read it frame by frame. It is the strongest of the three for shopping screens.
+- uiverse.io suits a single control such as a checkbox, not a whole pattern.
+- Watermelon UI's full list lives at one link. Its animated pieces bring their own colours and animation library, so they give the idea rather than a drop-in component.
+
 ## 1.510.2
 
 **`/uiux` research now actually sends its agents to the three design galleries added in 1.510.1, and keeps their code out of your project.**
