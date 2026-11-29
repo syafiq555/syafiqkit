@@ -16,9 +16,10 @@ Last updated: 2026-11-27 (both hooks to shell form for Windows, issue #37)
 
 **Next actions** (detail in Next Steps):
 1. Judge adherence from outside transcripts, never from the session that read the ruleset.
-2. In a fresh session after `claude plugin update`, confirm the start banner shows the full ruleset with no "Output too large" line.
-3. Waiting on the #37 reporter to confirm the Windows shell-form fix (1.488.0, tested on macOS only).
-4. See the restart line once in a live session (Next Steps), then pick up the copy-size follow-up: each cached copy is 287 MB, mostly `tools/*/node_modules`.
+2. Waiting on the #37 reporter to confirm the Windows shell-form fix (1.488.0, tested on macOS only).
+3. See the restart line once in a live session (Next Steps).
+
+Settled 29/11/2026: the full 1.455.0 ruleset reached a fresh `SessionStart:clear` with no "Output too large" line. The 287 MB per cached copy stays as it is (Syafiq: "Leave it"): it is this machine's `directory` source copying `tools/*/node_modules`, while a colleague's GitHub install measured 52 MB, since git carries no `node_modules`.
 
 **Key facts for cold start**: the size check is `wc -m hooks/RULESET.md` under a UTF-8 locale; it must stay under 10,000. The headroom is about 1,000 characters; if a session misses a detail the 2026-10-08 cut dropped, `git show bd98189:hooks/RULESET.md` holds the pre-cut wording to restore from.
 
@@ -143,13 +144,11 @@ A `reclaim-disk` run found 105 retired syafiqkit copies in the plugin cache (22 
 
 ### Blocking the adherence verdict
 - [ ] Confirm the ruleset is *followed*, judged from outside the session that read it. Still open: `SessionStart` fires at turn 0 but the failure appears past turn ~23, so moving a rule inside a once-injected payload cannot reach the moment it fails. A scripted `claude -p --resume` chain proves the probe works, not adherence. Judge any future pass against the 84% baseline (Adherence Measurements)
-- [ ] Confirm the fix reached sessions: after `claude plugin update`, a fresh session's start banner must show the full 1.455.0 ruleset with no "Output too large" line. That check is on the session, not the commit
 - [ ] Treat the register recurrences (2026-09-20, 2026-09-21) and the 1.311.0 pass as **untested, not failed**: rule 2's callout sits past char 2,000, which the capped payload did not deliver then. The first real test is a transcript from a session that received the full payload
 - [ ] After any pass, count to ten and count eight exceptions (Critical Gotchas)
 - [ ] Measure the "It can't be done" exception (1.455.0) from outside, on a transcript started after it shipped: of the replies that conclude something is impossible or unsupported, how many open with a recommended route and name other checked routes. It sits seventh of eight in the least-recalled section, so expect decay like rule 1; log the rate in Adherence Measurements before rewording it
 - [ ] See the restart line in a live session (D-stale-session-notice): rename `RULESET.md` in the installed version folder, run `/clear`, and check that the model tells the user to restart. Today it is tested only from `env -i`
 - [ ] Confirm the Windows fix on a real machine (issue #37, 1.488.0): the reporter (Windows 11, Git Bash, launched from cmd.exe) updates and reports whether both `SessionStart` errors are gone and the ruleset prints. #37 was closed on ship (owner's call, 27/11/2026) with a comment asking them to confirm; reopen it if they report a failure. If prune fails with a `done\r`-style syntax error, the plugin clone applied CRLF despite `.gitattributes`
-- [ ] 🟡 Shrink each cached copy (owner chose this as the follow-up, 24/11/2026): about 225 MB of each 287 MB copy is `tools/*/node_modules`, which a `directory` marketplace copies every release. D-prune-hook's "only a handful of copies remain" reason for not moving them was disproved at 105 copies. Options: keep dependencies outside the copied tree, or bump the version less often than every commit
 
 ### Deferred / accepted
 - [ ] 🟡 `fork` matcher, add once its behaviour is confirmed (D-fork-excluded)

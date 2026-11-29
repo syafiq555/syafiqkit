@@ -50,7 +50,7 @@ Each entry names the `CLAUDE.md` section it extracts. Placing a rule by when it 
 *Extracts: Authoring Checklist.* `git -C <plugin-dir>` walks up to an enclosing repo. State what a step does when git errors, not only when it returns empty.
 
 ## `tasks/**` writes go through `update-plugin` {#tasks-not-shipped}
-*Extracts: Authoring Checklist.* `tasks/**` is recorded as not shipped to consumers, so nothing a consumer needs may live only there.
+*Extracts: Authoring Checklist.* `tasks/**` ships with every GitHub install (measured 29/11/2026), but nothing keeps it current for a consumer, so nothing a consumer needs may live only there.
 
 ## `claude-md-pruner` keeps its name {#pruner-name}
 *Extracts: Plugin Mechanics, Design Constraints.* It prunes task docs too, and renaming it breaks silent gates in `update-claude-docs` and `agent-setup`. Its `description:` carries the real trigger surface.

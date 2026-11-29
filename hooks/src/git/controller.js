@@ -358,6 +358,8 @@ export async function openDocFromChanges($, path, back) {
   const file = decision && (doc.decisions || []).find((item) => item.path === absolute)
   if (file) {
     state.decisionOpen = absolute
+    state.decisionSection = -1
+    state.decisionListAt = -1
     state.view = 'decision'
     state.decisionTexts[absolute] = await readDecision($, file)
   }

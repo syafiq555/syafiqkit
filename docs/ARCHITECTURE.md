@@ -62,8 +62,8 @@ External partners: GitHub (distribution); optional plugins `code-simplifier`, `f
 | Mod | `hooks/src/**/*.js` (entry `mod.js`), `hooks/render/` (vendored Typst template), `types/index.d.ts`, `hooks/register.test.ts` | Band above the prompt, /task-docs reader, /changes view, pictures under answers and under Read rows |
 | Agent templates | `skills/agent-setup/templates/*.template.md` | Source for generated project agents |
 | Generated agents | `.claude/agents/*.md` | This repo's own agents; must stay in parity with templates |
-| Task docs | `tasks/plugin-maintenance/<feature>/` | The plugin's own decision history; not shipped |
-| Release gate | `.githooks/pre-commit` | Version-drift check; armed per clone |
+| Task docs | `tasks/plugin-maintenance/<feature>/` | The plugin's own decision history; ships with the repo, read by no skill |
+| Release gate | `.githooks/pre-commit` | Version drift, ruleset size, staged `.DS_Store`, duplicate decision ids; armed per clone |
 | Release log | `CHANGELOG.md` | One entry per version, written with the bump |
 
 Skill families and which skills spawn which are in `CLAUDE.md` (invocation-pattern tables and Sub-skills). `ls skills` is the authoritative list.

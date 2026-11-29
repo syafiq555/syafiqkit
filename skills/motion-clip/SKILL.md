@@ -36,7 +36,7 @@ The five beats are a starting shape; followed blindly they make every film look 
 
 **Research before the story.** An agent fetches a URL per claim on how strong teams make this kind of film; without web access, it uses examples it knows and says so. The brief notes what it borrowed. A room-presented film and a client walkthrough watched on a phone use full-frame `photos`, not a device beside captions: 📖 `references/premium-motion.md#room-presentation` and `#walkthrough` (capture widths).
 
-**A store listing clip** follows its store's rules from the brief on, not a social clip's (📖 `references/store-presets.md`: the presets for `check` and `video`, including the App Store 886x1920 render command).
+**A store listing clip** follows its store's rules from the brief on, not a social clip's (📖 `references/store-presets.md`: the presets for `check`, `video` and `verify`, including the App Store 886x1920 render command).
 
 ## 2. Write the story
 
@@ -111,8 +111,8 @@ node render.mjs check 1080 1920
 
 It fails, with the times named, on any frame that depends on more than `t`, and on 2 s or more where nothing moves; its other warnings and the exit code are in 📖 `references/review-lenses.md#check-warnings`. A pass says the film is consistent, not good; the sheet judges that.
 
-**A film for TikTok, Reels or Shorts is checked with that platform's preset** (`PRESET=tiktok`, `instagram-reels` or `youtube-shorts` on `check` and `review`), which fails text under the app's own caption, tabs or buttons, naming the line, time and band. Fix it in the story (`subtitles: { y }`, a caption's position), never by dropping the preset.
-Then render one still per beat and tile them into a contact sheet:
+**A film for TikTok, Reels or Shorts is checked with that platform's preset** (`PRESET=tiktok`, `instagram-reels` or `youtube-shorts` on `check` and `review`; any other shape or margin, a 4:5 post included, takes `SAFE_ZONE="top:14%,bottom:35%"` instead), which fails text under the app's own caption, tabs or buttons, naming the line, time and band. Fix it in the story (`subtitles: { y }`, a caption's position), never by dropping the preset.
+Then render one still per beat and tile them into a contact sheet (a run with `STORY=<file>` prints its own stills folder; glob that one):
 
 ```
 ffmpeg -pattern_type glob -i 'out/stills/1080x1920_*.png' -vf "scale=270:-1,tile=6x2:padding=8" -frames:v 1 out/contact_9x16.png
@@ -145,7 +145,7 @@ Mux the score into each finished video, using the `score.wav` from §4:
 for f in 9x16 1x1 16x9; do ffmpeg -i out/clip_$f.mp4 -i score.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -ac 2 -ar 48000 -shortest out/clip_${f}_music.mp4; done
 ```
 
-Then run `node render.mjs verify 1080 1920 out/clip_9x16_music.mp4` on each muxed file. It reads the finished video, not the story, so what fails and what warns is in 📖 `references/review-lenses.md#check-warnings`. It measures; a person still has to listen.
+Then run `node render.mjs verify 1080 1920 out/clip_9x16_music.mp4` on each muxed file (a store upload: with `PRESET=app-store` at its store size). It reads the finished video, not the story, so what fails and what warns is in 📖 `references/review-lenses.md#check-warnings`. It measures; a person still has to listen.
 
 ## 6. Deliver
 

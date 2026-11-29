@@ -218,7 +218,7 @@ export function outlineOfText(text) {
   return { length: source.length, headings }
 }
 
-function fenceStep(line, fence) {
+export function fenceStep(line, fence) {
   const marker = line.match(/^\s{0,3}(`{3,}|~{3,})(.*)$/)
   if (!marker) return { fence, isMarker: false }
   if (!fence) return { fence: marker[1], isMarker: true }

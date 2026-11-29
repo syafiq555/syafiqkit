@@ -95,7 +95,7 @@ const BACKABLE_VIEWS = ['changes', 'change-file', 'change-all', 'images']
 
 function confirmBack() {
   if (!state.isOpen) return { back: 'close' }
-  if ((state.view === 'doc' || state.view === 'decision') && state.current) return { back: state.view, backDoc: state.current, docBack: state.docBack, decisionOpen: state.decisionOpen }
+  if ((state.view === 'doc' || state.view === 'decision') && state.current) return { back: state.view, backDoc: state.current, docBack: state.docBack, decisionOpen: state.decisionOpen, decisionSection: state.decisionSection }
   return { back: BACKABLE_VIEWS.includes(state.view) ? state.view : 'list' }
 }
 

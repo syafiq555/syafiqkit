@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.509.0
+
+**`/task-docs` opens a big decisions file as a list of its entries, skill pages show their model and tools, and the doc toolbar is quieter. Also: `motion-clip` checks App Store files and custom margins, and `/casual-message`, `/continue-session` and `/task-summary` each get a small behaviour fix.**
+- Update with `claude plugin update syafiqkit@syafiqkit`, then `/reload-plugins` or a new session.
+- Decisions files with two or more entries open as a list (D30, D31…), with `##` themes as dim labels and each entry's status and date as a dim tail. Press an entry to read only that entry; `h` and `l` step to the previous and next one, `i` goes back to the list with the entry you left marked, and the same steps sit at the bottom of a long entry. A file with one heading, and a skill's reference files, open as text as before.
+- Skill pages show one dim line under the first sentence with `model` and `allowed-tools`, when the file has them (an agent page shows its `model` there; its `tools` stay under Show).
+- The doc toolbar keeps Back, Changes and Copy as buttons; Editor, Text view, Refresh and Shrink are one dim row with the same keys (`o`, `t`, `r`, `k`). On a decisions page that row holds editor, condense and split.
+- Fixed: cancelling a Push question on a decisions page no longer leaves it on "Loading…".
+- Pictures shown again without a caption keep the caption they already had.
+- `motion-clip`: `PRESET=app-store node render.mjs verify <w> <h> <file>` checks the finished upload file against Apple's rules (500 MB, 15 to 30 s, 30 fps, H.264, an accepted size, AAC stereo at 44.1 or 48 kHz); a store-sized file verified without the preset gets a warning saying it was not store-checked. `SAFE_ZONE="top:14%,bottom:35%"` checks text against your own margins at any size, including a 4:5 feed post; it replaces a platform `PRESET`, and setting both stops with a message. Stills rendered with `STORY=<file>` go to `out/stills/<story name>/` (the run prints the folder), so two stories in one folder no longer overwrite each other; the default `story.js` keeps `out/stills/`.
+- `casual-message`: a timeline reply on a card keeps one `- ` line per dated step; other replies still use no bullets for the sender's own points.
+- `continue-session`: a decision reached or left open only in the conversation is written into the task doc before the paste is shown (an open one as a "Blocked on" item in Next Steps), so `/clear` cannot erase it.
+- `task-summary`: a single oversized `decisions/<theme>.md` still goes to `/condense-task-doc`, named as the whole scope, which splits it by topic; Key Technical Decisions rows stay at two sentences at most (Gotcha rows about three), with commit hashes only in Last Session.
+- In this repo's own git hook: a staged `.DS_Store` or a decision id used twice under `tasks/` blocks the commit, and a `SKILL.md` staged without `CHANGELOG.md` warns.
+
 ## 1.508.1
 
 **The `/ship` skill-size check now finds tiktoken wherever it is installed, and the `/task-docs` cut line lands exactly in skills that contain comments.**
@@ -3647,7 +3662,7 @@ Regenerate: projects with a generated `task-builder.md` need the new verificatio
 
 ## 1.328.0
 
-**`agent-setup`: the code-simplifier template told agents to run `pint --dirty`, which reformats a peer session's uncommitted work.** A simplifier dispatched from `/done` ran it on a shared checkout and dropped an import from another session's in-flight test. The agent reverted the change by hand, but the template was still teaching the same step. Step 7 now formats only the files the agent edited, by path. Projects generated from the older template keep the old line until their agent file is patched or regenerated.
+**`agent-setup`: the code-simplifier template told agents to run `pint --dirty`, which reformats a peer session's uncommitted work.** A simplifier dispatched from `/done` ran it on a shared checkout and dropped an import from another session's in-flight test. The agent reverted the change by hand, but the template was still teaching the same step. Step 7 now formats only the files the agent edited, by path. Projects generated from the older template keep the old line until their agent file is patched or regenerated with `/agent-setup`.
 
 ## 1.327.0
 
@@ -3689,7 +3704,7 @@ Regenerate: projects with a generated `task-builder.md` need the new verificatio
 
 ## 1.320.0
 
-**A dispatched rewrite deleted content it had correctly judged to belong in another repo, because the prompt's write scope gave it nowhere to put it.** An `unhobble-instructions` pass on a Dourr agent-memory folder found a note about an Autorentic spec, reasoned that it belonged in Autorentic's own memory, and deleted it. It never wrote it there, and reported the deletion as a routing fix. The closed-axis rule in `unhobble-instructions` was **reached and read as satisfied**: it covers a prompt that forbids a core move, and "this content lives elsewhere" read as a different case. `haiku` now says a scoped write needs one more sentence, covering what happens to content whose home is outside the scope ("report it, don't delete it"). `unhobble-instructions` extends its closed-axis rule to content headed outside the write scope. Measured 2026-09-25.
+**A dispatched rewrite deleted content it had correctly judged to belong in another repo, because the prompt's write scope gave it nowhere to put it.** An `unhobble-instructions` pass on one product's agent-memory folder found a note about a sibling product's spec, reasoned that it belonged in the sibling's own memory, and deleted it. It never wrote it there, and reported the deletion as a routing fix. The closed-axis rule in `unhobble-instructions` was **reached and read as satisfied**: it covers a prompt that forbids a core move, and "this content lives elsewhere" read as a different case. `haiku` now says a scoped write needs one more sentence, covering what happens to content whose home is outside the scope ("report it, don't delete it"). `unhobble-instructions` extends its closed-axis rule to content headed outside the write scope. Measured 2026-09-25.
 
 **`refresh-instructions` Pass 1 copied instead of moving when the brief said "don't cut, that's Pass 2".** A restructure of an agent-memory set built four new pattern files and left all seven source logs byte-identical, which took the set from 44.8 to 78.1 KB with most findings stated twice. The skill already warned that closed prompts make condense passes only reword. It had nothing on the opposite failure, where an open restructure duplicates. It now says that moving a fact removes it from where it was, and to check on return that the sources shrank.
 

@@ -17,7 +17,10 @@ From App Store Connect's app preview specifications (developer.apple.com/help/ap
 ```
 PRESET=app-store node render.mjs check 886 1920
 PRESET=app-store node render.mjs video 886 1920 out/clip_appstore.mp4
+PRESET=app-store node render.mjs verify 886 1920 out/clip_appstore_music.mp4
 ```
+
+`verify` under the preset checks the muxed file against the figures above: at most 500 MB, 15 to 30 s, at most 30 fps, H.264, an accepted size, and AAC stereo at 44.1 or 48 kHz. Each miss is an error. Sound under about 200 kbps only warns, since AAC's reported rate drifts below the 256k asked for.
 
 ## Google Play preview video {#google-play}
 

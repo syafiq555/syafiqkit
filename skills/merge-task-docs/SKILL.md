@@ -61,7 +61,7 @@ For every source doc being deleted, delegate the grep sweep to the `Explore` age
 For each merge group:
 
 1. **Read both docs in full** before writing.
-2. **Read `task-summary/references/templates.md`** for structure: section headings, table columns, MADR layout, Density Rules (one fact per home, ≤15-line Quick Start, rows ≤2 sentences). Don't paraphrase — copy the authoritative rules.
+2. **Read `task-summary/references/templates.md`** for structure: section headings, table columns, MADR layout, Density Rules (one fact per home, ≤15-line Quick Start, decision rows ≤2 sentences, Gotcha rows about three). Don't paraphrase — copy the authoritative rules.
 3. **Choose the canonical path** from Step 2's naming decision, or keep the richer doc's path if no renaming was confirmed.
 4. **Write the merged doc** matching `templates.md`: LLM-CONTEXT (`Status`, `Domain`, `Related`, `Last updated`), Quick Start, Overview, Architecture, Files, Task Status, Key Technical Decisions, Critical Gotchas, Next Steps, Last Session. Regroup multi-doc Next Steps by kind of work (task-summary template), not by source doc. Strip `<content>` tags from `Read` results before writing.
 5. **Merge sections without duplication** — one Gotchas table, one Files map, never per-doc subsections. Absorb rows from both sources.

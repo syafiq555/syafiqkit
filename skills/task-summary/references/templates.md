@@ -343,7 +343,7 @@ This mirrors `update-claude-docs`'s capture rule: one fact, one home, cross-refe
 
 ## Sentence Style (Bad vs Good)
 
-Rows hold the rule + the single strongest reason. No metrics, hashes, verification narratives, or filler words ("basically", "essentially", "in order to", "please note that", "this means that", "it is important to", "as mentioned").
+Rows hold the rule + the single strongest reason. A Key Technical Decisions row stays at two sentences at most (a third means it wants its own `decisions/` entry); a Gotcha row may run to about three, and past that it gets its own subsection (above). Commit hashes live only in Last Session, plus the deploy SHA a Bugs Fixed fix cell keeps. No metrics, verification narratives, or filler words ("basically", "essentially", "in order to", "please note that", "this means that", "it is important to", "as mentioned").
 
 | Bad (bloated) | Good (condensed) |
 |---------------|------------------|

@@ -95,6 +95,7 @@ Alerts are one-way. Answering happens in an interactive session.
 | Decision | Rationale |
 |----------|-----------|
 | Model returns a verdict; script sends | The model never holds the token or a send tool, so allowed tools stay read-only |
+| A tracker row parked as Pending TSB does not alert (Syafiq, 29/11/2026) | It waits on our side by agreement, so a reminder every run is noise; it alerts again once someone writes in it. Row 60 on the crp45 tracker was the case that raised it |
 | Every run passes `--disallowedTools` (Skill, Agent, Edit, Write, NotebookEdit, git `--output`); a job's skill is `SKILL=<name>`, read as a file; `install` refuses a `SKILL` without plain `Read` (1.494.0) and moves a job still listing `Skill` onto `SKILL=` (1.496.0, Last Session) | an allow list alone leaks: in a watcher-shaped run a skill's own `allowed-tools: Bash(touch *)` wrote a file, while with Skill denied and the file read instead the touch was refused; `git diff --output` was refused too (all measured 27/11/2026; rubric and rounds: `decisions/score-loop-1494.md`) |
 | launchd, not cron | cron skips runs during sleep and has no profile PATH |
 | `install` copies the script to `~/.claude/watchers/bin/` | the plugin cache version folder can be pruned a day after the next update |
@@ -132,5 +133,4 @@ Alerts are one-way. Answering happens in an interactive session.
 - [ ] 🟠 Keychain login under launchd with the screen locked is unverified; if a locked-screen run fails, move the job to a `claude setup-token` token (`claude-server-token`).
 
 ### Deferred / accepted
-- [ ] 🟡 First full run did not alert on Tracker row 60 (Pending TSB), recorded as parked until after go-live; confirm with Syafiq whether parked Pending TSB rows should alert.
 - [ ] 🟡 Linux support (systemd timer) only if a colleague asks; only `install`/`uninstall` are launchd-specific.

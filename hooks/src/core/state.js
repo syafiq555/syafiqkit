@@ -32,6 +32,8 @@ export const state = {
   tokensCounting: null,
   skillOrder: 'name',
   decisionOpen: '',
+  decisionSection: -1,
+  decisionListAt: -1,
   decisionTexts: {},
   isOpen: false,
   changedAt: '',

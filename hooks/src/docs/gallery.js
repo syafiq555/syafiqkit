@@ -121,7 +121,8 @@ export async function showImages($, e) {
   const paths = wanted.slice(0, MAX_GALLERY)
   if (!paths.length) return 'Nothing shown: pass paths, an array of absolute PNG file paths.'
   const caption = typeof e.caption === 'string' ? e.caption.slice(0, 200) : ''
-  const read = await Promise.all(paths.map((path) => readGalleryImage($, path, caption)))
+  const earlier = new Map(state.images.map((image) => [image.path, image.caption || '']))
+  const read = await Promise.all(paths.map((path) => readGalleryImage($, path, caption || earlier.get(path) || '')))
   const added = []
   for (const item of read) if (item.image) added.push(await shrinkForDesktop($, item.image))
   const refused = read.filter((item) => item.refused).map((item) => item.refused)

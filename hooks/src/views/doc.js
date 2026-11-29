@@ -1,17 +1,17 @@
-import { DOC_PARSE_CACHE, DOC_TEXT_CHUNK_LINES, ITEM_CAP_ROWS, META_DESCRIPTION_ROWS, SKILL_MAX_TOKENS, TIKTOKEN_INSTALL, TYPESET_WIDTH_STEP } from '../core/constants.js'
+import { DOC_PARSE_CACHE, DOC_TEXT_CHUNK_LINES, ITEM_CAP_ROWS, META_DESCRIPTION_ROWS, META_SPEC_FIELDS, META_SPEC_KEY, META_SPEC_SEPARATOR, SECTION_TITLE_MIN, SECTION_TITLE_ROOM_PAD, SKILL_MAX_TOKENS, TIKTOKEN_INSTALL, TYPESET_WIDTH_STEP } from '../core/constants.js'
 import { childFilesOf, condenseFileRequest, cutHeadingOf, decisionNeedsAction, decisionSizeNote, descriptionNote, fileTokens, hasOutline, isInstructionFile, isSkill, isSkillOverDescription, isSkillOverTokens, isTokenCountExact, kb, outlineOfText, tokenCount, withCutLine, refreshRequest, shrinkRequest, splitRequest, wrapWords } from '../core/format.js'
-import { scrollPaneToTop, state } from '../core/state.js'
+import { resetPaneScroll, scrollPaneToTop, state } from '../core/state.js'
 import { copyDocFile, openInEditor } from '../docs/export.js'
 import { fitImage, hashOf, svgPicture } from '../docs/images.js'
-import { blockChunks, markdownRows, reshapeTables, segments } from '../docs/markdown.js'
+import { blockChunks, entriesOfText, markdownRows, reshapeTables, segments } from '../docs/markdown.js'
 import { typesetKeyOf, typesetSize, wantTypeset } from '../docs/typeset.js'
 import { send, stopWatch } from '../docs/reader.js'
 import { openDocDiff, returnFromDoc } from '../git/controller.js'
 import { paneColumns } from './changes.js'
 import { windowedRows } from './desktop.js'
-import { hoverScope, isDesktop, liveOnly, stickyTop } from './ui.js'
+import { hoverScope, isDesktop, liveOnly, stickyTop, toolStrip } from './ui.js'
 
-const DOC_TOP_ROWS = 4
+const DOC_TOP_ROWS = 5
 
 const parses = new Map()
 
@@ -54,7 +54,8 @@ function metaEntries(c, meta, names, columns) {
   const fields = (meta || []).filter((item) => !(item.key === 'name' && names.includes(item.value)))
   if (!fields.length) return []
   const description = fields.find((item) => item.key === 'description')
-  const others = fields.filter((item) => item !== description)
+  const spec = META_SPEC_FIELDS.map((key) => fields.find((item) => item.key === key)).filter(Boolean)
+  const others = fields.filter((item) => item !== description && !spec.includes(item))
   const width = Math.max(20, columns - 2)
   const labelMax = width - 3
   const rows = description ? wrapWords(description.value, width) : []
@@ -68,6 +69,9 @@ function metaEntries(c, meta, names, columns) {
   const out = shown.map((row, at) =>
     entry(1, Text({ key: 'meta-d' + at, dimColor: true, children: cut && at === META_DESCRIPTION_ROWS - 1 ? row.replace(/\s*\S*$/, '') + ' …' : row })),
   )
+  if (spec.length) {
+    out.push(entry(1, Text({ key: META_SPEC_KEY, dimColor: true, wrap: 'truncate-end', children: spec.map((item) => item.key + ' ' + item.value).join(META_SPEC_SEPARATOR) })))
+  }
   if (state.showMeta) {
     others.forEach((item, at) => {
       wrapWords(item.key + ': ' + item.value, width).forEach((row, line) => {
@@ -351,7 +355,27 @@ export function docView($, c) {
   const actions = (isTop, prefix = '') => {
     const action = (id, label, topProps, onPress) =>
       Button({ key: prefix + (isTop ? id : id + '-end'), label, ...(isTop ? liveOnly(prefix, topProps) : {}), onPress })
-    return Box({
+    const hints = [
+      { key: 'open', label: 'editor', hotkey: 'o', onPress: () => openInEditor($, state.current.path) },
+      ...(canTypeset
+        ? [
+            {
+              key: 'view',
+              label: state.textView ? 'rendered view' : 'text view',
+              hotkey: 't',
+              onPress: () => {
+                state.textView = !state.textView
+                redraw()
+              },
+            },
+          ]
+        : []),
+      { key: 'refresh', label: 'refresh', hotkey: 'r', onPress: () => sendNow('Refresh ' + state.current.label, refreshRequest(state.current)) },
+      ...(state.current.group === 'Task docs' || isInstructionFile(state.current)
+        ? [{ key: 'shrink', label: 'shrink', hotkey: 'k', onPress: () => sendNow('Shrink ' + state.current.label, shrinkRequest(state.current)) }]
+        : []),
+    ]
+    const buttons = Box({
       flexDirection: 'row',
       flexWrap: 'wrap',
       columnGap: 2,
@@ -374,25 +398,6 @@ export function docView($, c) {
           : []),
         action('changes', state.docBack ? 'Doc diff' : 'Changes', { hotkey: 'd' }, () => openDocDiff($, state.current.path, 'doc')),
         action('copy', 'Copy', { hotkey: 'y' }, (press) => copyDocFile($, state.current.path, 'the doc', press && press.surface)),
-        action('open', isDesktop(e) ? 'Open in editor' : 'Editor', { hotkey: 'o' }, () => openInEditor($, state.current.path)),
-        ...(canTypeset
-          ? [
-              action('view', state.textView ? 'Rendered view' : 'Text view', { hotkey: 't' }, () => {
-                state.textView = !state.textView
-                redraw()
-              }),
-            ]
-          : []),
-        action('refresh', 'Refresh', { hotkey: 'r' }, () =>
-          sendNow('Refresh ' + state.current.label, refreshRequest(state.current)),
-        ),
-        ...(state.current.group === 'Task docs' || isInstructionFile(state.current)
-          ? [
-              action('shrink', 'Shrink', { hotkey: 'k' }, () =>
-                sendNow('Shrink ' + state.current.label, shrinkRequest(state.current)),
-              ),
-            ]
-          : []),
         ...(cappedCount
           ? [
               action('expand', state.expandItems ? 'Collapse long' : 'Expand ' + cappedCount + ' long', { hotkey: 'e' }, () => {
@@ -412,6 +417,8 @@ export function docView($, c) {
         ...(!isTop && !isDesktop(e) ? [topButton($, c)] : []),
       ],
     })
+    if (!isTop || prefix) return buttons
+    return Box({ key: 'doc-top', flexDirection: 'column', children: [buttons, toolStrip(c, hints, 'doc-hints')] })
   }
 
   const above = [
@@ -496,6 +503,16 @@ export function decisionView($, c) {
   if (index < 0) return docView($, c)
   const file = files[index]
   const text = state.decisionTexts[file.path]
+  const sections = skill || text === undefined ? [] : entriesOfText(text)
+  const listing = sections.length >= 2
+  const picked = listing && state.decisionSection >= 0 && state.decisionSection < sections.length ? state.decisionSection : -1
+  const shown = picked >= 0 ? text.slice(sections[picked].from, sections[picked].to) : text
+  const pick = (at) => {
+    state.decisionListAt = at < 0 ? picked : -1
+    state.decisionSection = at
+    resetPaneScroll($)
+    c.redraw()
+  }
   const toDoc = (key, hotkey) =>
     Button({
       key,
@@ -503,9 +520,23 @@ export function decisionView($, c) {
       ...(hotkey ? { hotkey, autoFocus: true } : {}),
       onPress: () => goto('doc'),
     })
+  const hints = [
+    ...(picked >= 0
+      ? [
+          { key: 'sec-list', label: 'list', hotkey: 'i', onPress: () => pick(-1) },
+          ...(picked > 0 ? [{ key: 'sec-prev', label: 'prev section', hotkey: 'h', onPress: () => pick(picked - 1) }] : []),
+          ...(picked < sections.length - 1 ? [{ key: 'sec-next', label: 'next section', hotkey: 'l', onPress: () => pick(picked + 1) }] : []),
+        ]
+      : []),
+    { key: 'dec-open', label: 'editor', hotkey: 'o', onPress: () => openInEditor($, file.path) },
+    ...(skill ? [] : [{ key: 'dec-condense', label: 'condense', hotkey: 'k', onPress: () => sendNow('Condense ' + file.name, condenseFileRequest(state.current, file), state.current) }]),
+    ...(skill || hasOutline(state.current, file)
+      ? []
+      : [{ key: 'dec-split', label: 'split', hotkey: 't', onPress: () => sendNow('Split ' + file.name, splitRequest(state.current, file), state.current) }]),
+  ]
   const topRow = (prefix) => {
-    return Box({
-      key: prefix + 'dec-top',
+    const buttons = Box({
+      key: prefix + 'dec-buttons',
       flexDirection: 'row',
       flexWrap: 'wrap',
       columnGap: 2,
@@ -527,45 +558,34 @@ export function decisionView($, c) {
           ...liveOnly(prefix, { hotkey: 'y' }),
           onPress: (press) => copyDocFile($, file.path, file.name, press && press.surface),
         }),
-        Button({
-          key: prefix + 'dec-open',
-          label: isDesktop(e) ? 'Open in editor' : 'Editor',
-          ...liveOnly(prefix, { hotkey: 'o' }),
-          onPress: () => openInEditor($, file.path),
-        }),
-        ...(skill
-          ? []
-          : [
-              Button({
-                key: prefix + 'dec-condense',
-                label: 'Condense',
-                ...liveOnly(prefix, { hotkey: 'k' }),
-                onPress: () =>
-                  sendNow('Condense ' + file.name, condenseFileRequest(state.current, file), state.current),
-              }),
-            ]),
-        ...(skill || hasOutline(state.current, file)
-          ? []
-          : [
-              Button({
-                key: prefix + 'dec-split',
-                label: 'Split',
-                ...liveOnly(prefix, { hotkey: 't' }),
-                onPress: () => sendNow('Split ' + file.name, splitRequest(state.current, file), state.current),
-              }),
-            ]),
       ],
     })
+    if (prefix) return buttons
+    return Box({ key: 'dec-top', flexDirection: 'column', children: [buttons, toolStrip(c, hints, 'dec-hints')] })
   }
   const content =
     text === undefined
       ? [entry(1, isDesktop(e) ? c.Markdown({ key: 'dec-md', text: '_Loading…_' }) : Text({ key: 'dec-loading', dimColor: true, children: 'Loading…' }))]
-      : isDesktop(e)
-        ? [entry(1, c.Markdown({ key: 'dec-md', text: reshapeTables(text) }))]
-        : [
-            ...(c.Image && state.typst === '' ? [entry(1, Text({ key: 'dec-typst-hint', dimColor: true, children: 'Rendered docs need Typst: brew install typst' }))] : []),
-            ...docBody($, c, parsedDoc(text), file.path, 'd').entries,
-          ]
+      : listing && picked < 0
+        ? sections.flatMap((section, at) => {
+            const room = Math.max(SECTION_TITLE_MIN, paneColumns(e) - SECTION_TITLE_ROOM_PAD)
+            const tail = section.tail && section.tail.length + 2 + SECTION_TITLE_MIN <= room ? '  ' + section.tail : ''
+            const titleRoom = room - tail.length
+            const mark = at === state.decisionListAt ? '› ' : ''
+            const title = mark + (section.title.length > titleRoom - mark.length ? section.title.slice(0, titleRoom - mark.length - 1) + '…' : section.title)
+            const label = isDesktop(e) ? { label: title + tail } : { children: [Text({ key: 'sec' + at + 't', bold: Boolean(mark), children: title }), ...(tail ? [Text({ key: 'sec' + at + 'x', dimColor: true, children: tail })] : [])] }
+            const labelRow = section.group && (at === 0 || sections[at - 1].group !== section.group)
+            return [
+              ...(labelRow ? [entry(1, Text({ key: 'secg' + at, dimColor: true, bold: true, wrap: 'truncate-end', children: section.group }))] : []),
+              entry(1, Button({ key: 'sec' + at, plain: true, ...label, onPress: () => pick(at) })),
+            ]
+          })
+        : isDesktop(e)
+          ? [entry(1, c.Markdown({ key: 'dec-md', text: reshapeTables(shown) }))]
+          : [
+              ...(c.Image && state.typst === '' ? [entry(1, Text({ key: 'dec-typst-hint', dimColor: true, children: 'Rendered docs need Typst: brew install typst' }))] : []),
+              ...docBody($, c, parsedDoc(shown), file.path, 'd').entries,
+            ]
   return Box({
     flexDirection: 'column',
     children: [
@@ -585,14 +605,26 @@ export function decisionView($, c) {
               : []),
         ],
       }),
-      Text({ children: ' ' }),
+      listing
+        ? Text({ key: 'dec-count', dimColor: true, wrap: 'truncate-end', children: picked >= 0 ? 'section ' + (picked + 1) + ' of ' + sections.length + ' · ' + sections[picked].title : sections.length + ' sections' })
+        : Text({ children: ' ' }),
       Box({ key: 'dec-body', flexDirection: 'column', children: bodyOf(c, content, DOC_TOP_ROWS) }),
       Text({ children: ' ' }),
       Box({
         flexDirection: 'row',
         flexWrap: 'wrap',
         columnGap: 2,
-        children: [toDoc('dec-back-end'), ...(isDesktop(e) ? [] : [topButton($, c)])],
+        children: [
+          toDoc('dec-back-end'),
+          ...(picked >= 0
+            ? [
+                Button({ key: 'sec-list-end', label: 'List', onPress: () => pick(-1) }),
+                ...(picked > 0 ? [Button({ key: 'sec-prev-end', label: '‹ Section', onPress: () => pick(picked - 1) })] : []),
+                ...(picked < sections.length - 1 ? [Button({ key: 'sec-next-end', label: 'Section ›', onPress: () => pick(picked + 1) })] : []),
+              ]
+            : []),
+          ...(isDesktop(e) ? [] : [topButton($, c)]),
+        ],
       }),
     ],
   })

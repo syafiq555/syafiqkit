@@ -1,5 +1,5 @@
 <!--LLM-CONTEXT
-Status: ✅ Doc set shipped as 1.363.0 on 2026-10-07 (84fc1b3 on origin/master); only the git-sourced install check remains
+Status: ✅ Doc set shipped as 1.363.0 on 2026-10-07 (84fc1b3 on origin/master); git-sourced install checked 29/11/2026 (`docs/` and `tasks/` ship)
 Domain: plugin-maintenance/project-docs
 Gotchas: `[SOURCED]`/`[INFERRED]`/`[TBD]` tags and `[TBD]` headings in the set are content, not scaffolding — pruners must not strip them
 Related:
@@ -13,7 +13,8 @@ Last updated: 2026-11-16
 
 ## Quick Start (read this first in next session)
 
-**Next action**: 1.363.0 is shipped. List a git-sourced install to settle whether `docs/` ships.**Current state**: All Next Steps from the first pass are done, at 1.363.0 in both manifests. The seven generated agents carry a Bootstrap row to the docs; `claude-md-pruner` also covers `docs/` and protects the tags. `product-reviewer`'s row cites the PRD only, on purpose (completeness reviewer, not a silent-rule checker). Essentials holds 20 entries, each tagged with the `CLAUDE.md` section it extracts. `plugins/vue-lsp/` is removed. Nothing was measured against a git-sourced install.
+**Next action**: none blocking; the open items below are 🟡 (agents' task-doc rows, PRD metrics, roadmap).
+**Current state**: All Next Steps from the first pass are done, at 1.363.0 in both manifests. The seven generated agents carry a Bootstrap row to the docs; `claude-md-pruner` also covers `docs/` and protects the tags. `product-reviewer`'s row cites the PRD only, on purpose (completeness reviewer, not a silent-rule checker). Essentials holds 20 entries, each tagged with the `CLAUDE.md` section it extracts. `plugins/vue-lsp/` is removed. A GitHub install ships `docs/` and `tasks/` with the rest of the repo (Key Technical Decisions).
 **Success looks like**: A session opening this repo reads `docs/ARCHITECTURE-ESSENTIALS.md` whole before its first edit, and agents bootstrap from the same files.
 
 ## Overview
@@ -33,7 +34,7 @@ The plugin's core doc set: `docs/PRD.md` (Shape Up pitch plus standard PRD secti
 | Placing a rule is a §8 judgement; renumbering and reload-trigger-test stay in essentials | They pass essentials' own admission test (one line, silent) and §8 is not read before an edit; restored after product review, reversible |
 | Bump 1.363.0 with CHANGELOG | User's call: agent rows ship in the repo, and "every change is a bump" holds |
 | `plugins/vue-lsp/` removed | No manifest, setting or doc wired it up; owner unknown, user chose removal |
-| `docs/` shipping stays unverified | The local marketplace is a `directory` source, so its cache is a working-tree copy and proves nothing; check a git-sourced install |
+| `docs/` and `tasks/` ship to every GitHub install | Measured 29/11/2026 by installing `syafiq555/syafiqkit` into a throwaway `CLAUDE_CONFIG_DIR`: the 1.508.1 cache held the whole repo root (marketplace `source: "./"`), 52 MB, no `tools/*/node_modules`. Root `CLAUDE.md`, ESSENTIALS and ARCHITECTURE §5 corrected the same day |
 | A consumer project's derived views are kept in step by `task-summary`'s reconcile step (1.437.4), searching for the OLD value | Nothing else opened `docs/PRD.md` or `ARCHITECTURE*.md` after a task-doc change (beacon-mart 16/11/2026: "1 January" survived three days after the date moved). The step sits where the fact changes, so every `/done` and `/quick-done` reaches it. A grep for the feature's name misses a view that words the fact its own way. Versioned client documents and verbatim captures are excluded, since they hold old values on purpose. `update-claude-docs` (a fact moved only in CLAUDE.md), `setup-project-docs` (on refresh) and `read-summary` (task doc wins on dates, code on built status) each carry one line |
 
 ## Gotchas
@@ -50,7 +51,6 @@ The plugin's core doc set: `docs/PRD.md` (Shape Up pitch plus standard PRD secti
 - [ ] 🟡 Agents' task-doc rows enumerate feature folders and omit `skill-authoring` and `project-docs`; this predates the set and was left alone (`update-plugin`'s routing row was fixed)
 
 ### Blocked on a decision from Syafiq
-- [ ] 🟠 Do `docs/` files ship to marketplace consumers? The local marketplace is a `directory` source, so its cache copies the working tree (it held `docs/` and `tasks/`) and proves nothing. List a git-sourced install after the release. `tasks/**` stays recorded as not shipped until then
 - [ ] 🟡 Success targets for ruleset adherence and skill auto-fire (PRD metrics): kept `[TBD]`
 
 ### Deferred / accepted

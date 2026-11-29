@@ -1,5 +1,5 @@
-import { FENCE, HEADING, ITEM, MAX_CHARS } from '../core/constants.js'
-import { wrapWords } from '../core/format.js'
+import { DOC_PARSE_CACHE, FENCE, HEADING, ITEM, MAX_CHARS, SECTION_BARE_ID, SECTION_TAIL, SECTION_TAIL_MARK } from '../core/constants.js'
+import { fenceStep, wrapWords } from '../core/format.js'
 
 export function splitCells(line) {
   return line
@@ -102,6 +102,62 @@ export function splitFrontmatter(raw) {
 
 export function docText(raw) {
   return capped(withoutComments(splitFrontmatter(raw).body))
+}
+
+function scanEntries(source) {
+  const headings = []
+  let offset = 0
+  let fence = ''
+  for (const line of source.split('\n')) {
+    const step = fenceStep(line, fence)
+    fence = step.fence
+    if (!step.isMarker && !fence) {
+      const heading = line.match(/^(#{2,3})[ \t]+(.+?)\s*(?:\{#[^}]*\})?\s*$/)
+      if (heading) headings.push({ level: heading[1].length, raw: heading[2], from: offset })
+    }
+    offset += line.length + 1
+  }
+  const starts = []
+  let group = null
+  headings.forEach((heading, at) => {
+    const parent = heading.level === 2 && at + 1 < headings.length && headings[at + 1].level === 3
+    if (parent) {
+      group = { title: heading.raw.replace(/[*`]/g, ''), from: heading.from, used: false }
+      return
+    }
+    if (heading.level === 2) group = null
+    const tail = splitTail(heading.raw)
+    const own = group && !group.used
+    if (group) group.used = true
+    starts.push({
+      title: tail.title.replace(/[*`]/g, ''),
+      tail: tail.tail,
+      group: group ? group.title : '',
+      from: own ? group.from : heading.from,
+    })
+  })
+  if (starts.length && source.slice(0, starts[0].from).trim()) starts[0].from = 0
+  return starts.map((start, at) => ({ ...start, to: at + 1 < starts.length ? starts[at + 1].from : source.length }))
+}
+
+function splitTail(raw) {
+  const match = raw.match(SECTION_TAIL)
+  if (!match) return { title: raw, tail: '' }
+  const head = raw.slice(0, match.index).trim()
+  if (SECTION_BARE_ID.test(head) || !SECTION_TAIL_MARK.test(match[1])) return { title: raw, tail: '' }
+  return { title: head, tail: match[1] }
+}
+
+const entryCache = new Map()
+
+export function entriesOfText(text) {
+  const key = String(text || '')
+  const cached = entryCache.get(key)
+  if (cached) return cached
+  const entries = scanEntries(key)
+  entryCache.set(key, entries)
+  if (entryCache.size > DOC_PARSE_CACHE) entryCache.delete(entryCache.keys().next().value)
+  return entries
 }
 
 function hasContent(rows) {

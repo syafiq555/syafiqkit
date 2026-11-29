@@ -226,6 +226,7 @@ Chosen by the user on 2026-10-23, after watching both clips ("seems like no chan
 
 ## Last Session
 
+- 29/11/2026, later (1.509.0, from `/unblock`): `verify` under `PRESET=app-store` checks the muxed file against Apple's app preview rules (read on developer.apple.com/help/app-store-connect/reference/app-preview-specifications 29/11/2026: at most 500 MB, 15 to 30 s with 0.15 s slack for AAC priming, at most 30 fps, H.264, an accepted size, AAC stereo at 44.1 or 48 kHz, 256 kbps asked, under 200 only warns), and a store-sized file verified without the preset warns that it was not store-checked. Google Play takes only a YouTube URL ("by entering a YouTube URL in the "preview video" field", support.google.com/googleplay/android-developer/answer/9866151), so its preset has no file rules. `SAFE_ZONE` margins in percent replace a platform preset at any shape (4:5 included; both set stops). `STORY=<file>` stills go to `out/stills/<path with / as ->/`, except `story.js`. A generated bad file (10 s, 60 fps, mono, 22 kHz) failed all four rules; a good one passed.
 - 29/11/2026: a `/done` pass over 1.503.0 to 1.505.2. Motion review approved the explainer motion (stamp, share count-up, quote sweep, travelling dot, mascot hop). The review found the build sounds ran up to 0.5 s early under `typeSync` (fixed, 1.505.3) and the footage-overlay route was one sentence with nothing behind it (`references/overlay-on-footage.md`, 1.505.4, chosen by Syafiq over a new skill). Stamp count-ups got `prefix`/`suffix`; the explainer helper tidy-up was checked against 41 stills and the cue JSON of the e-invoice example (subtitles removed, fonts from the Autorentic clip folder), all byte-identical.
 - Earlier sessions (the 06/11 SKILL.md refresh into work order, HyperFrames trial and parallel render, research round two, the Autorentic re-cut) are recorded in Key Technical Decisions and decisions/media-and-approvals.md#research-round-two.
 
@@ -242,10 +243,8 @@ Chosen by the user on 2026-10-23, after watching both clips ("seems like no chan
 - [ ] 🟡 Read the Neuron cost of one Klein 4B still in the Cloudflare dashboard (first `image.mjs` run worked 2026-10-21)
 - [ ] 🟡 Read Mixkit's music licence in a browser before any Mixkit track goes into a published film
 - [ ] 🟡 Data-driven batch mode (one story template, one record per clip), from the GitHub Unwrapped and Spotify Wrapped cases
-- [ ] 🟡 Platform presets: a 4:5 size and caption margins clear of the Reels/TikTok buttons (published figures disagree, so make them settings). App Store and Google Play are done (`PRESET`); subtitles sit at 0.8 H in vertical, which may fall under the Reels buttons
 - [ ] 🟡 Flash check (WCAG 2.3.1, three flashes a second): ranked fifth and not chosen; needs a pass over every frame, not every 0.5 s
 - [ ] 🟡 Ask Apple's rule before the first App Store upload: 2.3.4 allows "video screen captures of the app itself", and the engine animates stills inside a device frame; nothing on Apple's pages settles whether that passes
-- [ ] 🟡 A probe of the final muxed MP4 for store uploads (size, fps, audio codec and bitrate, length); `check` sees only the story and `score.wav`
 - [ ] 🟡 Voice pace mixes sources: when some lines have word timings and others don't, the untimed lines go unmeasured
 
 ### Deferred / accepted
@@ -255,4 +254,4 @@ Chosen by the user on 2026-10-23, after watching both clips ("seems like no chan
 - [ ] 🟡 A brief skeleton beside the starter story: the Autorentic `docs/brief.md` is the working example until then
 - [ ] 🟡 A first real `browser` or `none` film: both modes are tested on screenshots only, never shipped as a clip
 - [ ] 🟡 Scrolling through a long page: not built; the skill says to push between viewport captures at different scroll offsets
-- [ ] 🟡 Stills of two stories in one folder overwrite each other (`out/stills/<w>x<h>_<t>.png` carries no story name)
+- [ ] 🟡 Unrun live: a `STORY=<file>` stills render into `out/stills/<name>/` and a `SAFE_ZONE` check on a real 4:5 film (1.509.0; `verify`'s App Store rules were tested on generated videos, these two need Playwright and a film)

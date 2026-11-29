@@ -23,6 +23,8 @@ export function paneContext($, e) {
     const file = childFilesOf(state.current)[index]
     if (!file) return
     state.decisionOpen = file.path
+    state.decisionSection = -1
+    state.decisionListAt = -1
     state.view = 'decision'
     resetPaneScroll($)
     redraw()

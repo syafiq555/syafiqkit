@@ -284,7 +284,7 @@ Find the group for the moment you are in:
 #### Registering and publishing a skill {#checklist-registry}
 
 - **Skill registry sync**: the registry is this file's Skills tables plus `README.md`; both drift independently, so check each against disk.
-- **Plugin-internal paths**: `tasks/**` is not shipped; verify against a git-sourced install, since a `directory` cache shows uncommitted files. Route writes there through `update-plugin`, the only skill with an ownership gate. A colleague's `tools/` link resolves to their marketplace clone, never the cache.
+- **Plugin-internal paths**: a GitHub install copies the whole repo root (marketplace `source: "./"`), so `tasks/**`, `docs/` and `CLAUDE.md` do reach colleagues (measured 29/11/2026 from a clean config: 52 MB, no `tools/*/node_modules`, which git does not carry). No skill may still depend on a task doc, because nothing keeps one current for a consumer's project. Check what ships against a git-sourced install, since a `directory` cache shows uncommitted files. Route writes there through `update-plugin`, the only skill with an ownership gate. A colleague's `tools/` link resolves to their marketplace clone, never the cache.
 - **Scope and naming**: a name that stops matching scope is renamed in the same change; a stale name under-fires forever. A command whose body becomes "run skill X" migrates to a skill.
 - **Model invocation**: never add `disable-model-invocation` without a user request; it kills auto-suggestion.
 - 📖 `skills/_shared/references/editing-skills-checklist.md` § Registering and publishing a skill: read for `tools/` paths.
@@ -319,7 +319,7 @@ Find the group for the moment you are in:
 
 ### Version Bumping {#version-bumping}
 
-**Run the `core.hooksPath` command from `## Commands` (`{#commands}`) once per checkout.** It arms `.githooks/pre-commit`, which blocks a commit where the two manifests disagree (the drift recurred ten times). The setting is local config, so an unset `core.hooksPath` looks identical to a passing hook; a bare `/commit` on an unconfigured clone has no defence.
+**Run the `core.hooksPath` command from `## Commands` (`{#commands}`) once per checkout.** It arms `.githooks/pre-commit`, which blocks a commit where the two manifests disagree (the drift recurred ten times), `hooks/RULESET.md` reaches 10,000 characters, a `.DS_Store` is staged, or a decision id (`### D12`, `### D-slug`) appears twice under `tasks/` (two collisions had to be renumbered by hand); a `SKILL.md` staged without `CHANGELOG.md` only warns. The setting is local config, so an unset `core.hooksPath` looks identical to a passing hook; a bare `/commit` on an unconfigured clone has no defence.
 
 Version lives in two files and must match:
 

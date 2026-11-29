@@ -132,6 +132,8 @@ export async function loadDoc($, doc) {
   state.showDecisions = isSkill(doc)
   state.showMeta = false
   state.decisionOpen = ''
+  state.decisionSection = -1
+  state.decisionListAt = -1
   state.decisionTexts = {}
   state.changedAt = ''
   wantDiagrams($, state.text)

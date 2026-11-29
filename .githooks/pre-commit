@@ -54,4 +54,22 @@ if [ -n "$ruleset_chars" ] && [ "$ruleset_chars" -ge "$ruleset_limit" ]; then
 	exit 1
 fi
 
+staged=$(git diff --cached --name-only --diff-filter=ACMR)
+if echo "$staged" | grep -qE '(^|/)\.DS_Store$'; then
+	echo "pre-commit: a .DS_Store file is staged. Unstage it with: git rm --cached <path>" >&2
+	exit 1
+fi
+
+if echo "$staged" | grep -qE '(^|/)SKILL\.md$' && ! echo "$staged" | grep -qx 'CHANGELOG.md'; then
+	echo "pre-commit: warning, a SKILL.md is staged without CHANGELOG.md (not blocking)." >&2
+fi
+
+duplicate_ids=$(git grep --cached -hoE '^### D([0-9]+|-[A-Za-z0-9-]+)' -- 'tasks/**/*.md' | sort | uniq -d)
+if [ -n "$duplicate_ids" ]; then
+	echo "pre-commit: these decision ids appear more than once under tasks/:" >&2
+	echo "$duplicate_ids" >&2
+	echo "Give the newer one the next free number (git grep -hoE '^### D[0-9]+' -- 'tasks/**/*.md' | sort -V | tail -1)." >&2
+	exit 1
+fi
+
 exit 0

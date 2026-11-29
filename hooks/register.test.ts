@@ -1,5 +1,6 @@
 import { expect, test } from 'claude-code/testing'
 import { cutLineAt, shownOffset, withCutLine } from './src/core/format.js'
+import { entriesOfText } from './src/docs/markdown.js'
 import { parseTokenCounts } from './src/docs/discovery.js'
 
 const PANE = {
@@ -1115,7 +1116,7 @@ const stubSkills = (on: any, runs: any[], answer: (argv: string[], stdin: string
     return { value: [] }
   })
   on('fs.stat', (_$: any, e: any) => ({ value: { kind: 'file', size: e.path.includes('/uiux/') ? 23000 : 100, mtimeMs: 999_000, isLink: false } }))
-  on('fs.read', (_$: any, e: any) => ({ value: e.path.endsWith('uiux/SKILL.md') ? skillText(1600, 'word '.repeat(2000)) : e.path.endsWith('commit/SKILL.md') ? skillText(1300) : '# Ref\n\nText.\n' }))
+  on('fs.read', (_$: any, e: any) => ({ value: e.path.endsWith('uiux/SKILL.md') ? skillText(1600, 'word '.repeat(2000)) : e.path.endsWith('commit/SKILL.md') ? skillText(1300) : '# Ref\n\n## One\n\nText.\n\n## Two\n\nMore text.\n' }))
   on('process.run', (_$: any, e: any) => {
     const argv = e.argv ?? []
     if (String(argv[2] || '').includes('tiktoken')) runs.push(e)
@@ -1688,6 +1689,31 @@ test('a reloaded mod brings back the session gallery from its saved list and kee
   await band.unmount()
   const saved = writes.filter((w) => w.path.endsWith('/gallery-sess-1.json')).pop()
   expect(JSON.parse(saved.content ?? saved.text ?? saved.data).map((i: any) => i.path)).toEqual(['/tmp/old.png', '/tmp/new.png'])
+})
+
+test('showing a picture again without a caption keeps the caption it already had', async ($, on) => {
+  const writes: any[] = []
+  stubSession(on, [], [])
+  on('tool.register', () => ({ value: { tool: 'mcp__syafiqkit__show_image' } }))
+  on('session.id', () => ({ value: 'sess-2' }))
+  on('fs.stat', () => ({ value: { size: 100, mtimeMs: 0, isLink: false, kind: 'file' } }))
+  on('fs.read', (_$: any, e: any) => ({
+    value: e.path.endsWith('/gallery-sess-2.json')
+      ? '[]'
+      : { base64: 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==' },
+  }))
+  on('fs.write', (_$: any, e: any) => {
+    writes.push(e)
+    return { value: undefined }
+  })
+  stubRender(on)
+  await $.session.start({ surface: 'terminal', isInteractive: true, cwd: '/work' })
+  await $.tool.call({ tool: 'mcp__syafiqkit__show_image', paths: ['/tmp/a.png'], caption: 'login screen' })
+  await $.tool.call({ tool: 'mcp__syafiqkit__show_image', paths: ['/tmp/a.png', '/tmp/b.png'] })
+  await $.tool.call({ tool: 'mcp__syafiqkit__show_image', paths: ['/tmp/b.png'], caption: 'checkout' })
+  const saved = writes.filter((w) => w.path.endsWith('/gallery-sess-2.json')).pop()
+  const list = JSON.parse(saved.content ?? saved.text ?? saved.data)
+  expect(list.map((i: any) => [i.path, i.caption])).toEqual([['/tmp/a.png', 'login screen'], ['/tmp/b.png', 'checkout']])
 })
 
 test('on Desktop a picture too big for an Svg falls back to the viewer button instead of a broken drawing', async ($, on) => {
@@ -2937,10 +2963,29 @@ test('frontmatter is never drawn as a heading: the reader shows its description,
   expect((await ui.findAll({ type: 'Text', text: /bed\.$/ })).length).toBe(1)
   expect((await ui.findAll({ type: 'Text', text: /Fires on/ })).length).toBe(0)
   expect((await ui.findAll({ type: 'Text', text: /allowed-tools: Read, Bash/ })).length).toBe(0)
+  expect((await ui.findAll({ type: 'Text', text: /^allowed-tools Read, Bash$/ })).length).toBe(1)
   await ui.press({ key: 'meta-toggle' })
-  expect((await ui.findAll({ type: 'Text', text: /allowed-tools: Read, Bash/ })).length).toBe(1)
+  expect((await ui.findAll({ type: 'Text', text: /allowed-tools: Read, Bash/ })).length).toBe(0)
+  expect((await ui.findAll({ type: 'Text', text: /^allowed-tools Read, Bash$/ })).length).toBe(1)
   expect((await ui.findAll({ type: 'Text', text: /^name: / })).length).toBe(0)
   await ui.unmount()
+})
+
+test('a skill header carries one dim line with its model and allowed tools', async ($, on) => {
+  const runs: string[][] = []
+  const full = await openTypesetDoc($, on, runs, true, 100, SKILL_DOC.replace('allowed-tools: Read, Bash', 'model: sonnet\nallowed-tools: Read, Bash'))
+  const line = await full.findAll({ type: 'Text', text: /^model sonnet · allowed-tools Read, Bash$/ })
+  expect(line.length).toBe(1)
+  expect(line[0].props.dimColor).toBe(true)
+  expect(line[0].props.wrap).toBe('truncate-end')
+  await full.unmount()
+})
+
+test('a skill with neither model nor allowed tools draws no such line', async ($, on) => {
+  const runs: string[][] = []
+  const bare = await openTypesetDoc($, on, runs, true, 100, SKILL_DOC.replace('allowed-tools: Read, Bash\n', ''))
+  expect((await bare.findAll({ type: 'Text', text: /allowed-tools|^model / })).length).toBe(0)
+  await bare.unmount()
 })
 
 const AGENT_DOC = '﻿---\r\nname: reviewer\r\ndescription: "Reviews a change for \\"logic\\" errors before it ships.\\nUse it at wrap-up."\r\ntools:\r\n  - Read\r\n  - Grep\r\nmodel: sonnet\r\n---\r\n\r\n# Reviewer\r\n\r\nBody.'
@@ -2960,7 +3005,7 @@ test('an agent file with a byte-order mark, CRLF lines and a list value gets the
   expect(String(toggle.props.label).length).toBeLessThanOrEqual(30 - 3)
   await ui.press({ key: 'meta-toggle' })
   expect((await ui.findAll({ type: 'Text', text: /tools: Read, Grep/ })).length).toBe(1)
-  expect((await ui.findAll({ type: 'Text', text: /model: sonnet/ })).length).toBe(1)
+  expect((await ui.findAll({ type: 'Text', text: /^model sonnet$/ })).length).toBe(1)
   await ui.unmount()
 })
 
@@ -2974,18 +3019,34 @@ test('a doc that opens with a rule and has another rule later keeps every line b
   await ui.unmount()
 })
 
-test('a skill toolbar (no task-doc Read-summary button) fits one row at 88 columns on the terminal, as [ label ] buttons two apart', async ($, on) => {
+test('a skill toolbar keeps Back, Changes and Copy as buttons on one row at 88 columns, and Editor, Text view, Refresh and Shrink become a dim hint line of plain buttons that keep their hotkeys', async ($, on) => {
   const runs: string[][] = []
   const ui = await openTypesetDoc($, on, runs, true, 88, SKILL_DOC)
-  const keys = ['back', 'changes', 'copy', 'open', 'view', 'refresh', 'shrink']
   const labels: string[] = []
-  for (const key of keys) {
+  for (const key of ['back', 'changes', 'copy']) {
     const button = await ui.find({ key })
-    if (button) labels.push(String(button.props.label))
+    expect(button.props.plain).toBeFalsy()
+    labels.push(String(button.props.label))
   }
-  expect(labels.length).toBe(7)
   const width = labels.reduce((sum, label) => sum + label.length + 4, 0) + 2 * (labels.length - 1)
   expect(width).toBeLessThanOrEqual(88)
+  const hotkeys: Record<string, string> = { open: 'o', view: 't', refresh: 'r', shrink: 'k' }
+  for (const key of Object.keys(hotkeys)) {
+    const button = await ui.find({ key })
+    expect(button.props.plain).toBe(true)
+    expect(button.props.hotkey).toBe(hotkeys[key])
+  }
+  expect((await ui.findAll({ type: 'Text', text: /^(editor|text view|refresh|shrink)$/ })).map((node: any) => node.props.dimColor)).toEqual([true, true, true, true])
+  expect(await ui.find({ key: 'open-end' })).toBeUndefined()
+  await ui.unmount()
+})
+
+test('the hint line items still act: pressing Text view switches its own label to rendered view', async ($, on) => {
+  const runs: string[][] = []
+  const ui = await openTypesetDoc($, on, runs, true, 88, SKILL_DOC)
+  await ui.press({ key: 'view' })
+  expect((await ui.findAll({ type: 'Text', text: /^rendered view$/ })).length).toBe(1)
+  expect((await ui.findAll({ type: 'Text', text: /^text view$/ })).length).toBe(0)
   await ui.unmount()
 })
 
@@ -3078,12 +3139,14 @@ test('a doc whose Typst render failed shows why once and still draws only the te
   await down.unmount()
 })
 
+const FLAT_LONG_DOC = LONG_DOC.replace(/^## /gm, '# ')
+
 test('a long decisions file is rendered and windowed like the doc, not drawn whole on every scroll', async ($, on) => {
   const runs: string[][] = []
   stubSession(on, [], [], [], ['fs.list', 'env.get'])
   on('env.get', () => ({ value: '/Users/test' }))
-  stubTree(on, { '/work/tasks': [dirEntry('a')], '/work/tasks/a': [fileEntry('current.md', 60), dirEntry('decisions')], '/work/tasks/a/decisions': [fileEntry('big.md', LONG_DOC.length)] })
-  on('fs.read', (_$: any, e: any) => ({ value: String(e.path).endsWith('.png') ? { base64: TYPESET_PNG } : String(e.path).endsWith('big.md') ? LONG_DOC : '# T\n- [ ] one' }))
+  stubTree(on, { '/work/tasks': [dirEntry('a')], '/work/tasks/a': [fileEntry('current.md', 60), dirEntry('decisions')], '/work/tasks/a/decisions': [fileEntry('big.md', FLAT_LONG_DOC.length)] })
+  on('fs.read', (_$: any, e: any) => ({ value: String(e.path).endsWith('.png') ? { base64: TYPESET_PNG } : String(e.path).endsWith('big.md') ? FLAT_LONG_DOC : '# T\n- [ ] one' }))
   on('fs.write', () => ({ value: undefined }))
   on('config.list', () => ({ value: [{ key: 'theme', label: 'Theme', value: 'dark' }] }))
   on('process.run', (_$: any, e: any) => {
@@ -3112,6 +3175,294 @@ test('a long decisions file is rendered and windowed like the doc, not drawn who
   expect(await down.find({ key: 'dm0p0' })).toBeUndefined()
   expect(await down.find({ key: 'top-end' })).toBeDefined()
   await down.unmount()
+})
+
+const SECTIONED = ['# Decisions', '', 'Intro line.', '', '## D30 First choice', '', 'First body.', '', '```', '## not a heading', '```', '', '## D31 Second choice {#d31}', '', 'Second body.', '', '## D31a Sub', '', 'Sub body.'].join('\n')
+
+test('entriesOfText cuts a file at its second level headings when it has no third level, keeps fenced hash lines inside their section, and folds an intro into the first entry', () => {
+  const entries = entriesOfText(SECTIONED)
+  expect(entries.map((entry) => entry.title)).toEqual(['D30 First choice', 'D31 Second choice', 'D31a Sub'])
+  expect(entries[0].from).toBe(0)
+  expect(entries[0].to).toBe(entries[1].from)
+  expect(entries[2].to).toBe(SECTIONED.length)
+  expect(SECTIONED.slice(entries[0].from, entries[0].to)).toContain('## not a heading')
+  expect(SECTIONED.slice(entries[1].from, entries[1].to)).not.toContain('Sub body.')
+  expect(entriesOfText('# Only title\n\ntext')).toEqual([])
+})
+
+const openSectionedDecisions = async ($: any, on: any, text: string, extra = '', surface = 'terminal', pane: any = PANE) => {
+  stubSession(on, [], [], [], ['fs.list', 'env.get'])
+  on('env.get', () => ({ value: '/Users/test' }))
+  stubTree(on, {
+    '/work/tasks': [dirEntry('a')],
+    '/work/tasks/a': [fileEntry('current.md', 60), dirEntry('decisions')],
+    '/work/tasks/a/decisions': [fileEntry('big.md', text.length), ...(extra ? [fileEntry('big2.md', extra.length)] : [])],
+  })
+  on('fs.read', (_$: any, e: any) => ({ value: String(e.path).endsWith('big.md') ? text : String(e.path).endsWith('big2.md') ? extra : '# T\n- [ ] one' }))
+  on('fs.write', () => ({ value: undefined }))
+  on('process.run', () => ({ value: { exitCode: 1, stdout: '', stderr: '' } }))
+  stubRender(on)
+  await $.session.start({ surface, isInteractive: true, cwd: '/work' })
+  await $.command.run({ command: 'task-docs', args: '' })
+  const ui = await $.ui.mount({ ...pane, surface })
+  await ui.press({ key: 'r0b' })
+  await ui.press({ key: 'decisions-toggle' })
+  await ui.press({ key: 'dec0' })
+  return ui
+}
+
+const shownMarkdown = async (ui: any) => (await ui.findAll({ type: 'Markdown' })).map((node: any) => node.props.text).join('\n')
+
+test('a decisions file opens as a list of its entries, a press shows only that section, and the h and l keys step between sections', async ($, on) => {
+  const ui = await openSectionedDecisions($, on, SECTIONED)
+  expect((await ui.findAll({ type: 'Text', text: /^D30 First choice$/ })).length).toBe(1)
+  expect((await ui.findAll({ type: 'Text', text: /^D31 Second choice$/ })).length).toBe(1)
+  expect(await ui.find({ key: 'sec2' })).toBeDefined()
+  expect(await shownMarkdown(ui)).not.toContain('First body.')
+  await ui.press({ key: 'sec1' })
+  expect(await shownMarkdown(ui)).toContain('Second body.')
+  expect(await shownMarkdown(ui)).not.toContain('First body.')
+  expect((await ui.find({ key: 'sec-prev' })).props.hotkey).toBe('h')
+  expect((await ui.find({ key: 'sec-next' })).props.hotkey).toBe('l')
+  expect((await ui.find({ key: 'sec-list' })).props.hotkey).toBe('i')
+  await ui.press({ key: 'sec-next' })
+  expect(await shownMarkdown(ui)).toContain('Sub body.')
+  expect(await ui.find({ key: 'sec-next' })).toBeUndefined()
+  await ui.press({ key: 'sec-prev' })
+  await ui.press({ key: 'sec-prev' })
+  expect(await shownMarkdown(ui)).toContain('## not a heading')
+  expect(await ui.find({ key: 'sec-prev' })).toBeUndefined()
+  await ui.press({ key: 'sec-list' })
+  expect(await ui.find({ key: 'sec2' })).toBeDefined()
+  expect(await shownMarkdown(ui)).not.toContain('First body.')
+  await ui.unmount()
+})
+
+test('a decisions file with one heading or none opens straight to its text', async ($, on) => {
+  const ui = await openSectionedDecisions($, on, '# Decisions\n\n## D1 Only one\n\nOnly body.')
+  expect(await ui.find({ key: 'sec0' })).toBeUndefined()
+  expect(await shownMarkdown(ui)).toContain('Only body.')
+  await ui.unmount()
+})
+
+const THEMED = [
+  '<!--LLM-CONTEXT',
+  'Status: Reference',
+  '-->',
+  '',
+  '# Concurrency',
+  '',
+  '## Delegation & Cheap-Model Agents',
+  '',
+  'Theme intro.',
+  '',
+  '### D30 — Split Mechanical Retrieval — committed — 2026-07-15',
+  '',
+  'Body 30.',
+  '',
+  '### D31 — Explore Gains Agent — committed — 2026-07-15',
+  '',
+  'Body 31.',
+  '',
+  '## Parallelism & Async Dispatch',
+  '',
+  '### D32 — Parallelism_Is_Single — committed — v1.123.9',
+  '',
+  'Body 32.',
+].join('\n')
+
+test('with third level headings only they are entries: titles lose their status tail, keep underscores, and each theme heading becomes a group', () => {
+  const entries = entriesOfText(THEMED)
+  expect(entries.map((entry) => entry.title)).toEqual(['D30 — Split Mechanical Retrieval', 'D31 — Explore Gains Agent', 'D32 — Parallelism_Is_Single'])
+  expect(entries.map((entry) => entry.tail)).toEqual(['committed — 2026-07-15', 'committed — 2026-07-15', 'committed — v1.123.9'])
+  expect(entries.map((entry) => entry.group)).toEqual(['Delegation & Cheap-Model Agents', 'Delegation & Cheap-Model Agents', 'Parallelism & Async Dispatch'])
+  const first = THEMED.slice(entries[0].from, entries[0].to)
+  expect(first).toContain('LLM-CONTEXT')
+  expect(first).toContain('Theme intro.')
+  expect(THEMED.slice(entries[2].from, entries[2].to)).toContain('## Parallelism & Async Dispatch')
+  expect(THEMED.slice(entries[1].from, entries[1].to)).not.toContain('Parallelism')
+})
+
+test('the list shows theme headings as dim rows nobody can press, counts entries only, and draws the status tail dim after the title', async ($, on) => {
+  const ui = await openSectionedDecisions($, on, THEMED)
+  const pressable = (await ui.findAll({ type: 'Button' })).filter((node: any) => /^sec\d+$/.test(String(node.props.key)))
+  expect(pressable.length).toBe(3)
+  const labels = await ui.findAll({ type: 'Text', text: /^(Delegation & Cheap-Model Agents|Parallelism & Async Dispatch)$/ })
+  expect(labels.length).toBe(2)
+  expect(labels.every((node: any) => node.props.dimColor === true)).toBe(true)
+  expect(labels.every((node: any) => node.type === 'Text')).toBe(true)
+  expect((await ui.findAll({ type: 'Button' })).filter((node: any) => String(node.props.key).startsWith('sec')).length).toBe(3)
+  expect((await ui.findAll({ type: 'Button' })).filter((node: any) => /Delegation|Parallelism & Async/.test(JSON.stringify(node))).length).toBe(0)
+  expect((await ui.findAll({ type: 'Text', text: /^3 sections$/ })).length).toBe(1)
+  const tails = await ui.findAll({ type: 'Text', text: /^ {2}committed — / })
+  expect(tails.length).toBe(3)
+  expect(tails.every((node: any) => node.props.dimColor === true)).toBe(true)
+  expect((await ui.findAll({ type: 'Text', text: /^D32 — Parallelism_Is_Single$/ })).length).toBe(1)
+  await ui.press({ key: 'sec2' })
+  expect((await ui.findAll({ type: 'Text', text: /^section 3 of 3 · D32 — Parallelism_Is_Single$/ })).length).toBe(1)
+  expect(await shownMarkdown(ui)).toContain('Body 32.')
+  expect(await shownMarkdown(ui)).not.toContain('Body 31.')
+  await ui.unmount()
+})
+
+const PICTURES_SHAPE = ['# The Mod: Pictures', '', 'Intro.', '', '## What cc-intelligent-ui is {#study}', '', 'Study.', '', '## Key Technical Decisions {#decisions}', '', '### User calls {#calls}', '', 'Calls.', '', '## Measurements {#measured}', '', 'Numbers.', '', '## Licences {#licences}', '', 'MIT.'].join('\n')
+
+const LIVE_SHAPE = ['# Live checks', '', '## Live checks by build {#checks}', '', 'Lead.', '', '### 1.398.2 shipped, unseen live. {#c1}', '', 'One.', '', '### 1.397.3 pushed {#c2}', '', 'Two.', '', '## Standing checks {#standing-checks}', '', 'Standing.', '', '## Investigations {#investigations}', '', '### Close frame {#close-frame}', '', 'Frame.'].join('\n')
+
+test('a second level heading with no third level children is an entry beside the third level ones, and one with children is a group label', () => {
+  const pictures = entriesOfText(PICTURES_SHAPE)
+  expect(pictures.map((entry) => entry.title)).toEqual(['What cc-intelligent-ui is', 'User calls', 'Measurements', 'Licences'])
+  expect(pictures.map((entry) => entry.group)).toEqual(['', 'Key Technical Decisions', '', ''])
+  expect(PICTURES_SHAPE.slice(pictures[0].from, pictures[0].to)).toContain('# The Mod: Pictures')
+  expect(PICTURES_SHAPE.slice(pictures[1].from, pictures[1].to)).toContain('## Key Technical Decisions')
+  expect(PICTURES_SHAPE.slice(pictures[2].from, pictures[2].to)).not.toContain('Calls.')
+  const live = entriesOfText(LIVE_SHAPE)
+  expect(live.map((entry) => entry.title)).toEqual(['1.398.2 shipped, unseen live.', '1.397.3 pushed', 'Standing checks', 'Close frame'])
+  expect(live.map((entry) => entry.group)).toEqual(['Live checks by build', 'Live checks by build', '', 'Investigations'])
+  expect(LIVE_SHAPE.slice(live[1].from, live[1].to)).not.toContain('Standing.')
+  expect(LIVE_SHAPE.slice(live[2].from, live[2].to)).toContain('Standing.')
+  expect(live[live.length - 1].to).toBe(LIVE_SHAPE.length)
+  expect(entriesOfText(PICTURES_SHAPE)).toBe(pictures)
+})
+
+test('a status tail is split off only after more than a bare id and only when it holds a date or a version', () => {
+  const kept = entriesOfText('## T\n\n### D35 — Superseded by D36 (Transcript Scan "Mode B" Removed)\n\nA.\n\n### D30 — Split X — committed — 2026-07-15\n\nB.\n\n### D31 — Y — accepted — v1.123.9\n\nC.\n\n### D32 — Z — committed\n\nD.')
+  expect(kept.map((entry) => entry.title)).toEqual(['D35 — Superseded by D36 (Transcript Scan "Mode B" Removed)', 'D30 — Split X', 'D31 — Y', 'D32 — Z — committed'])
+  expect(kept.map((entry) => entry.tail)).toEqual(['', 'committed — 2026-07-15', 'accepted — v1.123.9', ''])
+})
+
+test('the bottom row of a picked entry steps to the previous and next entry, with no next on the last', async ($, on) => {
+  const ui = await openSectionedDecisions($, on, SECTIONED)
+  await ui.press({ key: 'sec1' })
+  const prev = await ui.find({ key: 'sec-prev-end' })
+  const next = await ui.find({ key: 'sec-next-end' })
+  expect(prev.props.hotkey).toBeUndefined()
+  expect(next.props.hotkey).toBeUndefined()
+  expect(await ui.find({ key: 'sec-list-end' })).toBeDefined()
+  await ui.press({ key: 'sec-next-end' })
+  expect(await shownMarkdown(ui)).toContain('Sub body.')
+  expect(await ui.find({ key: 'sec-next-end' })).toBeUndefined()
+  expect(await ui.find({ key: 'sec-prev-end' })).toBeDefined()
+  await ui.press({ key: 'sec-prev-end' })
+  expect(await shownMarkdown(ui)).toContain('Second body.')
+  await ui.press({ key: 'sec-prev-end' })
+  expect(await ui.find({ key: 'sec-prev-end' })).toBeUndefined()
+  await ui.unmount()
+})
+
+test('i returns to the list with the entry just left marked and bold', async ($, on) => {
+  const ui = await openSectionedDecisions($, on, SECTIONED)
+  await ui.press({ key: 'sec1' })
+  await ui.press({ key: 'sec-list' })
+  const marked =await ui.findAll({ type: 'Text', text: /^› D31 Second choice$/ })
+  expect(marked.length).toBe(1)
+  expect(marked[0].props.bold).toBe(true)
+  expect((await ui.findAll({ type: 'Text', text: /^› / })).length).toBe(1)
+  await ui.press({ key: 'sec0' })
+  await ui.press({ key: 'sec-next' })
+  await ui.press({ key: 'sec-next' })
+  await ui.press({ key: 'sec-list' })
+  expect((await ui.findAll({ type: 'Text', text: /^› D31a Sub$/ })).length).toBe(1)
+  expect((await ui.findAll({ type: 'Text', text: /^› / })).length).toBe(1)
+  await ui.unmount()
+})
+
+test('a long title is cut before its status tail, so the D number and the tail both stay', async ($, on) => {
+  const long = '## Theme\n\n### D1 — ' + 'long title words '.repeat(12) + '— committed — 2026-07-15\n\nA.\n\n### D2 — Short — committed — 2026-07-16\n\nB.'
+  const ui = await openSectionedDecisions($, on, long)
+  expect((await ui.findAll({ type: 'Text', text: /^D1 — long title[^]{20,60}…$/ })).length).toBe(1)
+  expect((await ui.findAll({ type: 'Text', text: /^ {2}committed — 2026-07-15$/ })).length).toBe(1)
+  await ui.unmount()
+})
+
+test('a long decisions list draws only a window of its rows, with spacers for the rest', async ($, on) => {
+  const many = Array.from({ length: 200 }, (_, index) => '## E' + index + '\n\nBody ' + index + '.').join('\n\n')
+  const ui = await openSectionedDecisions($, on, many)
+  const drawn = (await ui.findAll({ type: 'Button' })).filter((node: any) => /^sec\d+$/.test(String(node.props.key)))
+  expect(drawn.length).toBeGreaterThan(0)
+  expect(drawn.length).toBeLessThan(100)
+  expect(await ui.find({ key: 'sec0' })).toBeDefined()
+  expect(await ui.find({ key: 'sec199' })).toBeUndefined()
+  expect((await ui.findAll({ type: 'Box' })).some((node: any) => node.props.key === 'w-below' && node.props.height > 100)).toBe(true)
+  await ui.unmount()
+})
+
+test('picking a section and then opening another decisions file lands on that file\'s list', async ($, on) => {
+  const ui = await openSectionedDecisions($, on, SECTIONED, '## X1 one\n\nOne body.\n\n## X2 two\n\nTwo body.')
+  await ui.press({ key: 'sec1' })
+  expect(await shownMarkdown(ui)).toContain('Second body.')
+  await ui.press({ key: 'dec-next' })
+  expect(await ui.find({ key: 'sec0' })).toBeDefined()
+  expect(await ui.find({ key: 'sec-list' })).toBeUndefined()
+  expect(await shownMarkdown(ui)).not.toContain('One body.')
+  await ui.unmount()
+})
+
+test('Back from a section leaves the file, and opening it again starts at the list', async ($, on) => {
+  const ui = await openSectionedDecisions($, on, SECTIONED)
+  await ui.press({ key: 'sec0' })
+  await ui.press({ key: 'dec-back' })
+  expect(await ui.find({ key: 'decisions-toggle' })).toBeDefined()
+  await ui.press({ key: 'dec0' })
+  expect(await ui.find({ key: 'sec0' })).toBeDefined()
+  expect(await ui.find({ key: 'sec-list' })).toBeUndefined()
+  await ui.unmount()
+})
+
+test('Cancel on a push confirm opened from the band over a picked section returns to that section', async ($, on) => {
+  const ui = await openSectionedDecisions($, on, SECTIONED)
+  await ui.press({ key: 'sec1' })
+  const band = await $.ui.mount({ ...BAND, surface: 'terminal' })
+  await band.press({ key: 'band-push' })
+  await ui.rerender?.()
+  await ui.press({ key: 'confirm-cancel' })
+  expect(await shownMarkdown(ui)).toContain('Second body.')
+  expect(await ui.find({ key: 'sec-prev' })).toBeDefined()
+  await band.unmount()
+  await ui.unmount()
+})
+
+test('the decisions hint row is dim plain buttons with visible hotkeys, and a picked section adds list, previous and next to it', async ($, on) => {
+  const ui = await openSectionedDecisions($, on, SECTIONED)
+  expect(await ui.find({ key: 'sec-list' })).toBeUndefined()
+  await ui.press({ key: 'sec1' })
+  const hotkeys: Record<string, string> = { 'sec-list': 'i', 'sec-prev': 'h', 'sec-next': 'l', 'dec-open': 'o', 'dec-condense': 'k' }
+  for (const key of Object.keys(hotkeys)) {
+    const button = await ui.find({ key })
+    expect(button.props.plain).toBe(true)
+    expect(button.props.hotkey).toBe(hotkeys[key])
+  }
+  const texts = await ui.findAll({ type: 'Text', text: /^(list|prev section|next section|editor|condense|split)$/ })
+  expect(texts.length).toBe(6)
+  expect(texts.every((node: any) => node.props.dimColor === true)).toBe(true)
+  for (const key of ['dec-back', 'dec-changes', 'dec-copy']) expect((await ui.find({ key })).props.plain).toBeFalsy()
+  expect(await ui.find({ key: 'dec-prev' })).toBeUndefined()
+  await ui.unmount()
+})
+
+test('the Desktop pinned copy of the decisions bar carries no hint keys', async ($, on) => {
+  const ui = await openSectionedDecisions($, on, SECTIONED, '', 'desktop', DESKTOP_PANE)
+  await ui.press({ key: 'sec1' })
+  await ui.unmount()
+  const down = await $.ui.mount({ ...DESKTOP_PANE, surface: 'desktop', props: { ...DESKTOP_PANE.props, scroll: { offset: 7, bodyRows: 3 } } })
+  expect(await down.find({ key: 'stk-dec-back' })).toBeDefined()
+  expect(await down.find({ key: 'stk-dec-changes' })).toBeDefined()
+  for (const key of ['stk-dec-open', 'stk-dec-condense', 'stk-dec-split', 'stk-sec-list', 'stk-sec-prev', 'stk-sec-next', 'stk-open', 'stk-refresh']) {
+    expect(await down.find({ key })).toBeUndefined()
+  }
+  await down.unmount()
+})
+
+test('a skill reference file with several second level headings opens straight to its text', async ($, on) => {
+  stubSkills(on, [], tiktokenAnswer)
+  await $.session.start({ surface: 'terminal', isInteractive: true, cwd: '/work' })
+  await $.command.run({ command: 'task-docs', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.input({ key: 'filter', text: 'b-ref' })
+  await ui.press({ key: 'f1r0b' })
+  expect(await ui.find({ key: 'sec0' })).toBeUndefined()
+  expect(await shownMarkdown(ui)).toContain('More text.')
+  await ui.unmount()
 })
 
 const ANSWER_TEXT = [

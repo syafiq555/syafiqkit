@@ -31,7 +31,7 @@ How skills in this plugin get created, scoped against their siblings, and verifi
 | `casual-message` (#29) | ✅ Written, registered, resolves by name |
 | `continue-session` (#30) | ✅ Written, registered, resolves by name |
 | Reciprocal carve-outs | ✅ `gchat-format`, `tackle` both updated (`tackle` later deleted, 1.474.0) |
-| `unblock` (1.474.0) | ✅ Written, registered, routed from the top of `read-summary`. Score-loop 14 → 16 → 17/20 over 3 fresh-judge rounds (cap), headless runs in simply-rozie and azlan-drive-agent; round-3 gaps fixed after. `tackle` and `plan-worklist` deleted the same release |
+| `unblock` (1.474.0) | ✅ Written, registered, routed from the top of `read-summary`. Score-loop 14 → 16 → 17/20 over 3 fresh-judge rounds (cap), headless runs in simply-rozie and azlan-drive-agent; round-3 gaps fixed after. `tackle` and `plan-worklist` deleted the same release. A bare `/syafiqkit:unblock` ran interactively in this repo on 29/11/2026: 20 docs read whole across haiku readers, decisions asked through `AskUserQuestion`, then the build list built on the yes |
 | `gchat-format` proactive row | ✅ Added (was direct-only) |
 | Trigger test | ⏸️ Blocked until a fresh session |
 | #29 / #30 closure | ✅ Closed 17/09/2026 |
@@ -93,7 +93,6 @@ How skills in this plugin get created, scoped against their siblings, and verifi
 
 ### `unblock` follow-ups
 
-- [ ] 🟡 Interactive check that decisions go through `AskUserQuestion` (headless has no such tool), and one run of a bare `/unblock` (only the routed entry was tested).
 - [ ] 🟡 Round 3 scored 17/20 before its fixes (siblings incl. out-of-git folders, agents or you never both, no tables anywhere); a fourth round would confirm 18. Rubric was kept at `/tmp/unblock-score/rubric.md` (session-local): ten criteria from the six measured failures (summary-only "done", sibling repo ignored, answered from doc not live state, wrong scope, truncated big docs, tracker not updated) plus answer shape and proportionality.
 
 ### Score-loop judges

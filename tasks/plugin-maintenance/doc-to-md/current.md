@@ -1,5 +1,5 @@
 <!--LLM-CONTEXT
-Status: 🚀 Apple Vision OCR built, reviewed, scored 19/20; ready to commit
+Status: ✅ Apple Vision OCR built, reviewed, scored 19/20; shipped in 1.478.0 (756245a on origin/master)
 Domain: plugin-maintenance / doc-to-md
 Gotchas (critical; full list in ## Gotchas below):
   - Apple Vision can drop a lone single character (a quantity of 1 in a table cell); quoted figures are checked against the page picture
@@ -144,9 +144,6 @@ Headless checks, fresh `claude -p` sessions given the user's words:
 | Two PaddleOCR runs at once froze a 24 GB Mac into swap (historical, Paddle removed) | 7 to 9 GB each | Why the engine is Vision |
 
 ## Next Steps
-
-### Blocking the release
-- [ ] 🔴 Commit this session's paths and hunks, push to `master`, plugin update
 
 ### Deferred / accepted
 - [ ] 🟡 Re-measure speed on an idle machine; the stated ranges were taken at load average about 12

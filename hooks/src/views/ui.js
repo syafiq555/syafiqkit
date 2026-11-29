@@ -42,9 +42,9 @@ export function pipeStrip(c, chips) {
   return c.Box({ key: 'pipe', flexDirection: 'row', flexShrink: 0, columnGap: 0, children })
 }
 
-export function toolStrip(c, tools) {
+export function toolStrip(c, tools, key = 'tools') {
   return c.Box({
-    key: 'tools',
+    key,
     flexDirection: 'row',
     flexWrap: 'wrap',
     columnGap: 2,

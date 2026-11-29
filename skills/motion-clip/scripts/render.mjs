@@ -62,13 +62,35 @@ const DUR = +(process.env.DUR || 20);
 const FILM = process.env.FILM || 'film.html';
 if (!FILM.endsWith('.html')) die(`FILM must name an .html file, got "${FILM}": the browser downloads any other name instead of rendering it, so copy a backup to old.html first`);
 const WORKERS = +(process.env.WORKERS || Math.max(1, Math.min(4, Math.floor(availableParallelism() / 2))));
-const PRESET = process.env.PRESET || '';
+const SAFE_ZONE = process.env.SAFE_ZONE || '';
+if (SAFE_ZONE) {
+  const sides = Object.fromEntries(SAFE_ZONE.split(',').map((pair) => pair.split(':').map((x) => x.trim())));
+  const SIDE_NAMES = ['top', 'bottom', 'left', 'right'];
+  const [top, bottom, left, right] = SIDE_NAMES.map((k) => (sides[k] === undefined ? 0 : +String(sides[k]).replace('%', '') / 100));
+  if ([top, bottom, left, right].some((x) => !(x >= 0 && x < 1)) || Object.keys(sides).some((k) => !SIDE_NAMES.includes(k))) die(`SAFE_ZONE takes percentages of the frame, like "top:14%,bottom:35%,left:6%,right:6%"; got "${SAFE_ZONE}"`);
+  if (!(top || bottom || left || right)) die(`SAFE_ZONE="${SAFE_ZONE}" marks no area, so nothing would be checked`);
+  if (process.env.PRESET && process.env.PRESET !== 'custom') die(`set PRESET or SAFE_ZONE, not both: SAFE_ZONE replaces a platform preset (got PRESET=${process.env.PRESET})`);
+  const pct = (x) => `${+(x * 100).toFixed(2)}%`;
+  ZONES.custom = {
+    label: `the margins you set (SAFE_ZONE=${SAFE_ZONE})`,
+    custom: true,
+    anyShape: true,
+    bands: [
+      top && { name: `top ${pct(top)}`, x0: 0, y0: 0, x1: 1, y1: top },
+      bottom && { name: `bottom ${pct(bottom)}`, x0: 0, y0: 1 - bottom, x1: 1, y1: 1 },
+      left && { name: `left ${pct(left)}`, x0: 0, y0: 0, x1: left, y1: 1 },
+      right && { name: `right ${pct(right)}`, x0: 1 - right, y0: 0, x1: 1, y1: 1 },
+    ].filter(Boolean),
+  };
+}
+const PRESET = process.env.PRESET || (SAFE_ZONE ? 'custom' : '');
 const APP_STORE_SIZES = ['886x1920', '1920x886', '1080x1920', '1920x1080', '750x1334', '1334x750', '1200x1600', '1600x1200', '900x1200', '1200x900'];
 const STORE_PRESETS = ['app-store', 'google-play'];
 if (PRESET && !STORE_PRESETS.includes(PRESET) && !ZONES[PRESET]) die(`PRESET must be one of ${[...STORE_PRESETS, ...Object.keys(ZONES)].join(', ')}, got "${PRESET}"`);
 const zoneScale = { x: +fullW / 1080, y: +fullH / 1920 };
-const zones = ZONES[PRESET] && Math.abs(+fullH / +fullW - 16 / 9) < 0.02
-  ? ZONES[PRESET].bands.map((b) => ({ ...b, x0: b.x0 * zoneScale.x, x1: b.x1 * zoneScale.x, y0: b.y0 * zoneScale.y, y1: b.y1 * zoneScale.y }))
+const zoneSpan = ZONES[PRESET]?.anyShape ? { x: +fullW, y: +fullH } : ZONES[PRESET] && Math.abs(+fullH / +fullW - 16 / 9) < 0.02 ? zoneScale : null;
+const zones = zoneSpan
+  ? ZONES[PRESET].bands.map((b) => ({ ...b, x0: b.x0 * zoneSpan.x, x1: b.x1 * zoneSpan.x, y0: b.y0 * zoneSpan.y, y1: b.y1 * zoneSpan.y }))
   : null;
 if (ZONES[PRESET] && !zones && ['check', 'review'].includes(mode)) console.error(`PRESET=${PRESET} describes a 9:16 screen, so its UI bands are not checked at ${fullW}x${fullH}`);
 const STATIC_MAX = process.env.STATIC_MAX === undefined || process.env.STATIC_MAX === '' ? 2 : +process.env.STATIC_MAX;
@@ -94,7 +116,7 @@ if (mode === 'verify') {
   const file = resolve(root, outArg);
   if (!existsSync(file)) die(`no such video: ${outArg}`);
   const errors = [], warnings = [], passed = [];
-  const probe = spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=codec_type,width,height,nb_frames,r_frame_rate,duration:format=duration,size', '-of', 'json', file], { encoding: 'utf8' });
+  const probe = spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=codec_type,codec_name,width,height,nb_frames,r_frame_rate,duration,channels,sample_rate,bit_rate:format=duration,size', '-of', 'json', file], { encoding: 'utf8' });
   if (probe.error) die(`could not run ffprobe: ${probe.error.message}`);
   const info = JSON.parse(probe.stdout || '{}');
   const video = (info.streams || []).find((s) => s.codec_type === 'video');
@@ -114,6 +136,28 @@ if (mode === 'verify') {
     if (Math.abs(duration - expected) > 0.15) errors.push(`the video runs ${duration.toFixed(2)} s but the film is ${expected} s (from ${from}): ${duration < expected ? 'a render or mux stopped early (a mux chained with ";" after a failed render does this)' : 'the video is longer than the film (a mux without -shortest, or a render with a different DUR)'}, or ${from} belongs to another cut (pass DUR=<seconds>)`);
     else passed.push(`length matches the film (${expected} s, from ${from})`);
   } else if (!existsSync(resolve(root, 'cues.json'))) warnings.push('no cues.json and no DUR, so the length was not compared to the film');
+  if (PRESET === 'app-store') {
+    const store = [];
+    const mb = +info.format.size / 1048576;
+    if (mb > 500) store.push(`the file is ${mb.toFixed(0)} MB; App Store Connect takes at most 500 MB`);
+    if (duration < 15 || duration > 30.15) store.push(`it runs ${duration.toFixed(2)} s; an app preview runs 15 to 30 s`);
+    const [num, den] = String(video.r_frame_rate || '0/1').split('/').map(Number);
+    const fps = den ? num / den : 0;
+    if (fps > 30.01) store.push(`it runs at ${fps.toFixed(2)} fps; an app preview runs at most 30 fps`);
+    if (video.codec_name !== 'h264') store.push(`the picture is ${video.codec_name || 'an unknown codec'}, not H.264`);
+    if (!APP_STORE_SIZES.includes(`${video.width}x${video.height}`)) store.push(`${video.width}x${video.height} is not an accepted preview size (${APP_STORE_SIZES.join(', ')})`);
+    if (!audio) store.push('there is no sound track; mux the score with the line in SKILL.md (AAC 256k, stereo, 48 kHz)');
+    else {
+      if (audio.codec_name !== 'aac') store.push(`the sound is ${audio.codec_name}, not AAC`);
+      if (+audio.channels !== 2) store.push(`the sound has ${audio.channels} channel(s); an app preview needs stereo`);
+      if (!['44100', '48000'].includes(String(audio.sample_rate))) store.push(`the sound is sampled at ${audio.sample_rate} Hz; use 44.1 or 48 kHz`);
+      const kbps = +audio.bit_rate / 1000;
+      if (kbps && kbps < 200) warnings.push(`the sound is about ${kbps.toFixed(0)} kbps; Apple asks for 256 kbps AAC (-b:a 256k)`);
+    }
+    if (store.length) errors.push(...store.map((x) => `App Store: ${x}`));
+    else passed.push(`App Store file rules: ${mb.toFixed(1)} MB, ${fps.toFixed(0)} fps, H.264${audio ? `, ${audio.codec_name} stereo ${+audio.sample_rate / 1000} kHz` : ''}`);
+  } else if (PRESET === 'google-play') passed.push('Google Play takes a YouTube link, not this file, so no file rules apply');
+  else if (!PRESET && APP_STORE_SIZES.includes(`${video.width}x${video.height}`) && !['1080x1920', '1920x1080'].includes(`${video.width}x${video.height}`)) warnings.push('no PRESET, so this file was not checked against the App Store rules: for a store upload run it again with PRESET=app-store');
   const yavgName = `verify-yavg-${process.pid}.txt`;
   const yavgFile = join(tmpdir(), yavgName);
   const scan = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', file,
@@ -475,10 +519,10 @@ try {
         a.box = Object.fromEntries(['x0', 'y0', 'x1', 'y1'].map((k) => [k, Math.round(a.box[k])]));
       }
       if (zoneHits.length) {
-        errors.push(`${zoneHits.length} piece${zoneHits.length > 1 ? 's' : ''} of text ${zoneHits.length > 1 ? 'sit' : 'sits'} under ${ZONES[PRESET].label} UI, where the app's own buttons and caption cover them:`);
+        errors.push(`${zoneHits.length} piece${zoneHits.length > 1 ? 's' : ''} of text ${zoneHits.length > 1 ? 'sit' : 'sits'} ${ZONES[PRESET].custom ? `inside ${ZONES[PRESET].label}` : `under ${ZONES[PRESET].label} UI, where the app's own buttons and caption cover them`}:`);
         for (const z of zoneHits.slice(0, 8)) errors.push(`  "${z.text.slice(0, 50)}" at ${z.t.toFixed(1)} s, in the ${z.band} (y ${z.box.y0} to ${z.box.y1}, x ${z.box.x0} to ${z.box.x1}): move it, e.g. subtitles: { y } or the caption's row position`);
         if (zoneHits.length > 8) errors.push(`  ${zoneHits.length - 8} more`);
-      } else if (byText.size) passed.push(`all ${byText.size} pieces of text clear ${ZONES[PRESET].label} UI`);
+      } else if (byText.size) passed.push(`all ${byText.size} pieces of text clear ${ZONES[PRESET].label}${ZONES[PRESET].custom ? '' : ' UI'}`);
       else warnings.push(`no drawn text was seen, so ${PRESET}'s UI bands were not checked (does the film draw text with fillText?)`);
     }
     flat.sort((a, b) => a - b);
@@ -635,17 +679,20 @@ try {
     const target = resolve(root, outArg || `out/review_${w}x${h}.html`);
     await mkdir(dirname(target), { recursive: true });
     const name = root.split(sep).pop();
-    await writeFile(target, reviewPage({ title: `${name} (${w}x${h})`, subtitle: `${items.length} beats, ${beats.duration} s. Type a note under any frame, then Copy change list and paste it back.`, frame: { w: +w, h: +h }, items, notes, zones, zonesLabel: zones ? `${ZONES[PRESET].label.split(' (')[0]} UI areas` : undefined }));
+    await writeFile(target, reviewPage({ title: `${name} (${w}x${h})`, subtitle: `${items.length} beats, ${beats.duration} s. Type a note under any frame, then Copy change list and paste it back.`, frame: { w: +w, h: +h }, items, notes, zones, zonesLabel: zones ? (ZONES[PRESET].custom ? 'Your margins' : `${ZONES[PRESET].label.split(' (')[0]} UI areas`) : undefined }));
     console.log(`review page: ${target}`);
   } else if (mode === 'stills') {
-    await mkdir(join(root, 'out/stills'), { recursive: true });
-    const stale = (await readdir(join(root, 'out/stills'))).filter((f) => f.startsWith(`${w}x${h}_`) && f.endsWith('.png'));
-    await Promise.all(stale.map((f) => unlink(join(root, 'out/stills', f))));
+    const storyName = process.env.STORY ? process.env.STORY.replace(/^\.?[\\/]+/, '').replace(/\.[^.\\/]+$/, '').replace(/[\\/]+/g, '-').replace(/[^A-Za-z0-9._-]/g, '-').replace(/^\.+$/, '') : '';
+    const stillsDir = join(root, 'out/stills', storyName && storyName !== 'story' ? storyName : '');
+    await mkdir(stillsDir, { recursive: true });
+    const stale = (await readdir(stillsDir)).filter((f) => f.startsWith(`${w}x${h}_`) && f.endsWith('.png'));
+    await Promise.all(stale.map((f) => unlink(join(stillsDir, f))));
     if (stale.length) console.error(`cleared ${stale.length} older ${w}x${h} stills, so a contact sheet shows this run only`);
     for (const t of stillTimes) {
       await page.evaluate((t) => window.seek(t), t);
-      await canvas.screenshot({ path: join(root, `out/stills/${w}x${h}_${t.toFixed(2).padStart(5, '0')}.png`) });
+      await canvas.screenshot({ path: join(stillsDir, `${w}x${h}_${t.toFixed(2).padStart(5, '0')}.png`) });
     }
+    console.log(`stills: ${stillsDir.slice(root.length + 1)}/`);
   } else {
     const target = resolve(root, out);
     await mkdir(dirname(target), { recursive: true });

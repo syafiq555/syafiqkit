@@ -1,6 +1,7 @@
 import { DESKTOP_TONE } from '../core/constants.js'
 import { state } from '../core/state.js'
-import { closePane, loadDoc, submitPrompt } from '../docs/reader.js'
+import { childFilesOf } from '../core/format.js'
+import { closePane, loadDoc, readDecision, submitPrompt } from '../docs/reader.js'
 import { CHANGE_VIEWS, watchChanges } from '../git/controller.js'
 import { isDesktop } from './ui.js'
 
@@ -11,7 +12,13 @@ async function cancelConfirm($, c, confirm) {
     state.docBack = confirm.docBack || null
     if (confirm.back === 'decision' && confirm.decisionOpen) {
       state.decisionOpen = confirm.decisionOpen
+      state.decisionSection = typeof confirm.decisionSection === 'number' ? confirm.decisionSection : -1
       state.view = 'decision'
+      const file = childFilesOf(confirm.backDoc).find((item) => item.path === confirm.decisionOpen)
+      if (file) {
+        c.redraw()
+        state.decisionTexts[file.path] = await readDecision($, file)
+      }
     }
     return c.redraw()
   }
