@@ -1,4 +1,5 @@
 import { hostUiResolve } from '../core/api.js'
+import { childFilesOf } from '../core/format.js'
 import { invalidatePane, resetPaneScroll, state } from '../core/state.js'
 import { loadDoc, readDecision, submitPrompt } from '../docs/reader.js'
 
@@ -19,7 +20,7 @@ export function paneContext($, e) {
   }
 
   const openDecision = async (index) => {
-    const file = state.current ? (state.current.decisions || [])[index] : null
+    const file = childFilesOf(state.current)[index]
     if (!file) return
     state.decisionOpen = file.path
     state.view = 'decision'
@@ -29,6 +30,12 @@ export function paneContext($, e) {
       state.decisionTexts[file.path] = await readDecision($, file)
       redraw()
     }
+  }
+
+  const openChild = async (doc, path) => {
+    await open(doc)
+    const index = childFilesOf(doc).findIndex((file) => file.path === path)
+    if (index >= 0) await openDecision(index)
   }
 
   const sendNow = (title, text, reopen) => {
@@ -41,5 +48,5 @@ export function paneContext($, e) {
     redraw()
   }
 
-  return { e, ...atoms, redraw, goto, open, openDecision, sendNow, bindField }
+  return { e, ...atoms, redraw, goto, open, openDecision, openChild, sendNow, bindField }
 }

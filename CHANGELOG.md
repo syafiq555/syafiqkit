@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.506.0
+
+**`/task-docs` shows each skill against the limits that matter: tokens kept after compaction, and description length.**
+- Update with `claude plugin update syafiqkit@syafiqkit`, then `/reload-plugins` or a new session.
+- Mod, docs list: each skill row reads `4998/5k`, its token count against the 5,000 tokens of a skill that stay loaded after compaction. Counts come from tiktoken (`cl100k_base`, the tokenizer the plugin's guidance names). Without a `python3` that has tiktoken, rows show a `~` estimate and the legend says how to get exact counts (`pip3 install tiktoken`). An estimate never marks a skill as over, since it errs both ways by up to 15%.
+- New call: on each `/task-docs` open the mod runs `python3 -c` (or `python`, `/usr/bin/python3`, `/opt/homebrew/bin/python3`, `/usr/local/bin/python3`) with a short tiktoken script, the skill and reference paths on stdin. It reads those files only, is cached by file size and time, times out after 30 s, and rests 10 minutes after a failure.
+- A skill whose `description` plus `when_to_use` reaches 80% of the 1,536-character cap says so in its row (`description 1,491/1,536`, or `d 1491/1536` in a narrow pane). A skill over either limit is yellow, counts in "over the size limit", and names about where the cut falls (`cut near "5. Review and render"`).
+- `⇅ Order` switches the skills between A to Z and closest to a limit first. Each skill's `references/*.md` files list under it, folded behind one `Reference files (N)` toggle; the filter finds them by file or skill name.
+- A skill's page shows both limits on two lines and a REFERENCES fold with each file's size; a reference opens with Prev/Next and without the task-doc Condense and Split buttons. Edit a skill while its page is open and the count turns into an estimate until the pane is reopened.
+- `motion-clip` and `refresh-instructions` were over the 5,000-token line (5,300 and 5,149); both were refreshed to 4,597 and 4,230 tokens with no step changed, the detail moved into their reference files.
+- `refresh-instructions` now says never to name the token budget in a pass prompt: told "under 5,000", agents stop just under it, one edit from over.
+
 ## 1.505.4
 
 **`/motion-clip` now has a working recipe for captions and stickers on a video someone already shot.**

@@ -1,5 +1,16 @@
 import { hostEnvGet, hostProcessRun } from './api.js'
-import { CLAUDE_MD_MAX_BYTES, CLAUDE_MD_MAX_LINES, DECISION_MAX_BYTES, OUTLINE_STALE_SLACK_MS, RECENT_AGE_DAYS, TASK_DOC_MAX_LINES } from './constants.js'
+import {
+  CLAUDE_MD_MAX_BYTES,
+  CLAUDE_MD_MAX_LINES,
+  DECISION_MAX_BYTES,
+  NEAR_LIMIT_SHARE,
+  OUTLINE_STALE_SLACK_MS,
+  RECENT_AGE_DAYS,
+  SKILL_BYTES_PER_TOKEN,
+  SKILL_DESC_MAX_CHARS,
+  SKILL_MAX_TOKENS,
+  TASK_DOC_MAX_LINES,
+} from './constants.js'
 
 export function parentOf(path) {
   const cut = path.lastIndexOf('/')
@@ -139,6 +150,94 @@ export function isInstructionFile(doc) {
   return doc.group === 'CLAUDE.md chain'
 }
 
+export function isSkill(doc) {
+  return Boolean(doc) && doc.group === 'Skills' && doc.scope === 'skill'
+}
+
+export function isReference(doc) {
+  return Boolean(doc) && doc.scope === 'reference' && Boolean(doc.parent)
+}
+
+export function childFilesOf(doc) {
+  return (doc && (doc.references || doc.decisions)) || []
+}
+
+export function tokenCount(file) {
+  return typeof file.tokens === 'number' ? file.tokens : Math.round((file.size || 0) / SKILL_BYTES_PER_TOKEN)
+}
+
+export function isTokenCountExact(file) {
+  return typeof file.tokens === 'number'
+}
+
+export function shortTokens(count) {
+  if (count < 1000) return String(count)
+  return (count < 10000 ? (count / 1000).toFixed(1) : String(Math.round(count / 1000))) + 'k'
+}
+
+export function fileTokens(file) {
+  return (isTokenCountExact(file) ? '' : '~') + shortTokens(tokenCount(file)) + ' tokens'
+}
+
+export function isSkillOverTokens(doc) {
+  return isSkill(doc) && isTokenCountExact(doc) && tokenCount(doc) > SKILL_MAX_TOKENS
+}
+
+export function isTokensNear(doc) {
+  return isSkill(doc) && tokenCount(doc) >= SKILL_MAX_TOKENS * NEAR_LIMIT_SHARE
+}
+
+export function limitShare(doc) {
+  return Math.max(tokenCount(doc) / SKILL_MAX_TOKENS, (doc.descChars || 0) / SKILL_DESC_MAX_CHARS)
+}
+
+export function isSkillOverDescription(doc) {
+  return isSkill(doc) && (doc.descChars || 0) > SKILL_DESC_MAX_CHARS
+}
+
+export function isDescriptionNear(doc) {
+  return isSkill(doc) && (doc.descChars || 0) >= SKILL_DESC_MAX_CHARS * NEAR_LIMIT_SHARE
+}
+
+export function outlineOfText(text) {
+  const source = String(text || '')
+  const front = source.match(/^﻿?---[ \t]*\r?\n[\s\S]*?\r?\n---[ \t]*(?:\r?\n|$)/)
+  const headings = []
+  let offset = front ? front[0].length : 0
+  let fence = ''
+  for (const line of source.slice(offset).split('\n')) {
+    const marker = line.match(/^\s{0,3}(`{3,}|~{3,})(.*)$/)
+    if (marker && !fence) fence = marker[1]
+    else if (marker && fence && marker[1][0] === fence[0] && marker[1].length >= fence.length && !marker[2].trim()) fence = ''
+    else if (!fence) {
+      const heading = line.match(/^#{1,6}[ \t]+(.+?)\s*(?:\{#[^}]*\})?\s*$/)
+      if (heading) headings.push([offset, heading[1]])
+    }
+    offset += line.length + 1
+  }
+  return { length: source.length, headings }
+}
+
+export function cutHeadingOf(outline, tokens) {
+  if (!outline || !tokens) return ''
+  const at = Math.floor((outline.length * SKILL_MAX_TOKENS) / tokens)
+  const before = outline.headings.filter(([offset]) => offset < at)
+  return before.length ? before[before.length - 1][1] : ''
+}
+
+export function cutNote(doc) {
+  const heading = cutHeadingOf(doc.outline, tokenCount(doc))
+  return heading ? 'cut near "' + heading + '"' : 'cut after compaction'
+}
+
+export function shortDescriptionNote(doc) {
+  return 'd ' + (doc.descChars || 0) + '/' + SKILL_DESC_MAX_CHARS
+}
+
+export function descriptionNote(doc) {
+  return 'description ' + (doc.descChars || 0).toLocaleString('en-US') + '/' + SKILL_DESC_MAX_CHARS.toLocaleString('en-US')
+}
+
 export function isOversizedDecision(file) {
   return (file.size || 0) > DECISION_MAX_BYTES && !/-outline\.md$/.test(file.name || '')
 }
@@ -162,6 +261,7 @@ export function decisionSizeNote(doc, file) {
 }
 
 export function isHeavy(doc) {
+  if (isSkill(doc)) return isSkillOverTokens(doc) || isSkillOverDescription(doc)
   if (doc.group === 'Task docs' && flaggedDecisions(doc).length) return true
   if (typeof doc.lines !== 'number') return false
   if (isInstructionFile(doc)) return doc.lines > CLAUDE_MD_MAX_LINES || (doc.size || 0) > CLAUDE_MD_MAX_BYTES
@@ -186,6 +286,8 @@ export function heavyNote(doc) {
   const big = flaggedDecisions(doc).sort((a, b) => (b.size || 0) - (a.size || 0))
   const staleOutlines = big.filter((file) => hasOutline(doc, file)).length
   const parts = []
+  if (isSkillOverTokens(doc)) parts.push(cutNote(doc))
+  if (isSkillOverDescription(doc)) parts.push(descriptionNote(doc) + ', cut in list')
   if (big.length) parts.push(big.length > 1 ? big.length + ' decisions, max ' + kb(big[0].size) : 'decisions ' + kb(big[0].size))
   if (staleOutlines) parts.push(big.length > 1 ? staleOutlines + ' outline stale' : 'outline stale')
   if (typeof doc.lines === 'number' && doc.group === 'Task docs' && doc.lines > TASK_DOC_MAX_LINES) parts.push(doc.lines + ' lines')
@@ -194,6 +296,7 @@ export function heavyNote(doc) {
 }
 
 export function heaviness(doc) {
+  if (isSkill(doc)) return tokenCount(doc) * SKILL_BYTES_PER_TOKEN
   return isInstructionFile(doc)
     ? doc.size || 0
     : flaggedDecisions(doc).reduce((sum, file) => sum + (file.size || 0), 0) + (doc.lines || 0)

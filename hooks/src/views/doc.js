@@ -1,5 +1,5 @@
-import { DOC_PARSE_CACHE, DOC_TEXT_CHUNK_LINES, ITEM_CAP_ROWS, META_DESCRIPTION_ROWS, TYPESET_WIDTH_STEP } from '../core/constants.js'
-import { condenseFileRequest, decisionNeedsAction, decisionSizeNote, hasOutline, isInstructionFile, kb, refreshRequest, shrinkRequest, splitRequest, wrapWords } from '../core/format.js'
+import { DOC_PARSE_CACHE, DOC_TEXT_CHUNK_LINES, ITEM_CAP_ROWS, META_DESCRIPTION_ROWS, SKILL_MAX_TOKENS, TIKTOKEN_INSTALL, TYPESET_WIDTH_STEP } from '../core/constants.js'
+import { childFilesOf, condenseFileRequest, cutHeadingOf, decisionNeedsAction, decisionSizeNote, descriptionNote, fileTokens, hasOutline, isInstructionFile, isSkill, isSkillOverDescription, isSkillOverTokens, isTokenCountExact, kb, outlineOfText, tokenCount, refreshRequest, shrinkRequest, splitRequest, wrapWords } from '../core/format.js'
 import { scrollPaneToTop, state } from '../core/state.js'
 import { copyDocFile, openInEditor } from '../docs/export.js'
 import { fitImage, hashOf, svgPicture } from '../docs/images.js'
@@ -297,8 +297,12 @@ export function docView($, c) {
       ]
     : []
 
-  const decisionFiles = state.current.decisions || []
+  const skill = isSkill(state.current)
+  const decisionFiles = childFilesOf(state.current)
   const decisionBytes = decisionFiles.reduce((sum, file) => sum + (file.size || 0), 0)
+  const childTotal = skill
+    ? fileTokens({ size: decisionBytes, tokens: decisionFiles.every(isTokenCountExact) ? decisionFiles.reduce((sum, file) => sum + file.tokens, 0) : undefined })
+    : kb(decisionBytes)
   const decisionsBlock = decisionFiles.length
     ? [
         entry(
@@ -307,10 +311,10 @@ export function docView($, c) {
             key: 'decisions-toggle',
             label:
               (state.showDecisions ? '▾' : '▸') +
-              ' DECISIONS (' +
+              (skill ? ' REFERENCES (' : ' DECISIONS (') +
               decisionFiles.length +
               (decisionFiles.length === 1 ? ' file, ' : ' files, ') +
-              kb(decisionBytes) +
+              childTotal +
               ')',
             plain: true,
             onPress: () => {
@@ -325,13 +329,14 @@ export function docView($, c) {
                 1,
                 Button({
                   key: 'dec' + index,
-                  label:
-                    (decisionNeedsAction(state.current, file) ? '   ⚠ ' : '     ') +
-                    file.name.replace(/\.md$/, '') +
-                    '  ' +
-                    kb(file.size) +
-                    (decisionSizeNote(state.current, file) ? ' (' + decisionSizeNote(state.current, file) + ')' : '') +
-                    '  ›',
+                  label: skill
+                    ? '     ' + file.name.replace(/\.md$/, '') + '  ' + fileTokens(file) + '  ›'
+                    : (decisionNeedsAction(state.current, file) ? '   ⚠ ' : '     ') +
+                      file.name.replace(/\.md$/, '') +
+                      '  ' +
+                      kb(file.size) +
+                      (decisionSizeNote(state.current, file) ? ' (' + decisionSizeNote(state.current, file) + ')' : '') +
+                      '  ›',
                   plain: true,
                   onPress: () => openDecision(index),
                 }),
@@ -436,23 +441,57 @@ export function docView($, c) {
         columnGap: 2,
         children: [
           Text({ bold: true, wrap: 'truncate-start', children: state.current.label }),
-          Text({ dimColor: true, children: kb(state.current.size) }),
+          ...(skill ? [] : [Text({ dimColor: true, children: kb(state.current.size) })]),
           Text({ dimColor: true, children: state.changedAt ? 'changed ' + state.changedAt : 'live' }),
         ],
       }),
-      state.status ? Text({ dimColor: true, wrap: 'truncate-end', children: state.status }) : Text({ children: ' ' }),
+      skill
+        ? Box({ key: 'skill-limits', flexDirection: 'column', children: skillLimits(c, state.current, state.raw) })
+        : state.status
+          ? Text({ dimColor: true, wrap: 'truncate-end', children: state.status })
+          : Text({ children: ' ' }),
       state.error
         ? Text({ color: 'red', children: state.error })
-        : Box({ flexDirection: 'column', children: bodyOf(c, content, DOC_TOP_ROWS) }),
+        : Box({ flexDirection: 'column', children: bodyOf(c, content, DOC_TOP_ROWS + (skill && typeof state.current.descChars === 'number' ? 1 : 0)) }),
       Text({ children: ' ' }),
       actions(false),
     ],
   })
 }
 
+export function tokenLimitText(doc, raw) {
+  const tokens = tokenCount(doc)
+  const figure = tokens.toLocaleString('en-US') + ' / ' + SKILL_MAX_TOKENS.toLocaleString('en-US') + ' tokens'
+  if (!isTokenCountExact(doc)) return 'about ' + figure + (state.tokenCounter ? ', recounted when the pane is reopened' : ', estimated: ' + TIKTOKEN_INSTALL + ' for exact')
+  if (!isSkillOverTokens(doc)) return figure
+  const heading = cutHeadingOf(outlineOfText(raw), tokens)
+  return figure + ': the last ' + (tokens - SKILL_MAX_TOKENS).toLocaleString('en-US') + ' are cut after compaction' + (heading ? ', from about "' + heading + '"' : '')
+}
+
+export function skillLimits(c, doc, raw) {
+  const { Text } = c
+  const overTokens = isSkillOverTokens(doc)
+  const overDescription = isSkillOverDescription(doc)
+  return [
+    Text({ key: 'skill-tokens', color: overTokens ? 'yellow' : undefined, dimColor: !overTokens, wrap: 'truncate-end', children: tokenLimitText(doc, raw) }),
+    ...(typeof doc.descChars === 'number'
+      ? [
+          Text({
+            key: 'skill-desc',
+            color: overDescription ? 'yellow' : undefined,
+            dimColor: !overDescription,
+            wrap: 'truncate-end',
+            children: descriptionNote(doc) + ' chars' + (overDescription ? ', cut in the skill list' : ''),
+          }),
+        ]
+      : []),
+  ]
+}
+
 export function decisionView($, c) {
   const { e, Box, Text, Button, goto, openDecision, sendNow } = c
-  const files = state.current.decisions || []
+  const files = childFilesOf(state.current)
+  const skill = isSkill(state.current)
   const index = files.findIndex((file) => file.path === state.decisionOpen)
   if (index < 0) return docView($, c)
   const file = files[index]
@@ -494,14 +533,18 @@ export function decisionView($, c) {
           ...liveOnly(prefix, { hotkey: 'o' }),
           onPress: () => openInEditor($, file.path),
         }),
-        Button({
-          key: prefix + 'dec-condense',
-          label: 'Condense',
-          ...liveOnly(prefix, { hotkey: 'k' }),
-          onPress: () =>
-            sendNow('Condense ' + file.name, condenseFileRequest(state.current, file), state.current),
-        }),
-        ...(hasOutline(state.current, file)
+        ...(skill
+          ? []
+          : [
+              Button({
+                key: prefix + 'dec-condense',
+                label: 'Condense',
+                ...liveOnly(prefix, { hotkey: 'k' }),
+                onPress: () =>
+                  sendNow('Condense ' + file.name, condenseFileRequest(state.current, file), state.current),
+              }),
+            ]),
+        ...(skill || hasOutline(state.current, file)
           ? []
           : [
               Button({
@@ -532,8 +575,10 @@ export function decisionView($, c) {
         columnGap: 2,
         children: [
           Text({ bold: true, wrap: 'truncate-start', children: state.current.label + ' › ' + file.name.replace(/\.md$/, '') }),
-          Text({ dimColor: true, children: kb(file.size) + ' · ' + (index + 1) + ' of ' + files.length }),
-          ...(decisionNeedsAction(state.current, file)
+          Text({ dimColor: true, children: (skill ? fileTokens(file) : kb(file.size)) + ' · ' + (index + 1) + ' of ' + files.length }),
+          ...(skill
+            ? []
+            : decisionNeedsAction(state.current, file)
             ? [Text({ key: 'dec-over', color: 'yellow', children: '⚠ ' + decisionSizeNote(state.current, file) })]
             : decisionSizeNote(state.current, file)
               ? [Text({ key: 'dec-over', dimColor: true, children: decisionSizeNote(state.current, file) })]

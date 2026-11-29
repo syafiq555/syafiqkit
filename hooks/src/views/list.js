@@ -1,9 +1,9 @@
-import { DESKTOP_STRIP_ROWS, GROUPS, LIST_FOLD_FROM, LIST_TOP_ROWS, NAME_WIDTH, NARROW_COLUMNS } from '../core/constants.js'
-import { clip, clipMiddle, docAgeOf, docLabel, heavyNote, isHeavy, shortName } from '../core/format.js'
+import { DESKTOP_STRIP_ROWS, GROUPS, LIST_FOLD_FROM, LIST_TOP_ROWS, NAME_WIDTH, NARROW_COLUMNS, SKILL_DESC_MAX_CHARS, SKILL_MAX_TOKENS, TIKTOKEN_INSTALL } from '../core/constants.js'
+import { clip, clipMiddle, descriptionNote, docAgeOf, docLabel, heavyNote, isDescriptionNear, isHeavy, isReference, isSkill, isSkillOverDescription, isSkillOverTokens, isTokenCountExact, limitShare, shortDescriptionNote, shortName, wrapWords } from '../core/format.js'
 import { scrollPaneToTop, state } from '../core/state.js'
 import { heavyDocs, recentDocs } from '../docs/discovery.js'
 import { paneColumns } from './changes.js'
-import { desktopDocRow, docGauge, windowedRows } from './desktop.js'
+import { desktopDocRow, docGauge, openRow, referenceRows, windowedRows } from './desktop.js'
 import { chip, isDesktop, liveOnly, strip, textMeter } from './ui.js'
 
 const AGE_WIDTH = 4
@@ -12,11 +12,13 @@ const MARK_WIDTH = 1
 const GAUGE_WIDTH = 6
 const COLUMN_GAP = 2
 const MIN_TAIL_WIDTH = 8
+const MIN_MEASURED_TAIL_WIDTH = 5
+const DESKTOP_LEGEND_COLUMNS = 40
 const MIN_NAME_WIDTH = 8
 
 export function docRow(c, doc, key, withScope, indent, fullAge) {
   if (isDesktop(c.e)) return desktopDocRow(c, doc, key, withScope, indent, fullAge)
-  const { Box, Text, Button, open } = c
+  const { Box, Text, Button } = c
   const heavy = isHeavy(doc)
   const pad = indent ? '  ' : ''
   const columns = paneColumns(c.e)
@@ -32,10 +34,18 @@ export function docRow(c, doc, key, withScope, indent, fullAge) {
   const bar = !gauge.near ? ' '.repeat(GAUGE_WIDTH) : gauge.over ? textMeter(1, 1, GAUGE_WIDTH - 1) + '▲' : textMeter(gauge.value, gauge.max, GAUGE_WIDTH)
   const age = shortAge(docAgeOf(state.now, doc.mtime, fullAge))
   const mark = statusMark(doc.status)
-  const fixedWidth = pad.length + nameWidth + MARK_WIDTH + (narrow ? 0 : FIGURE_WIDTH + GAUGE_WIDTH + AGE_WIDTH)
-  const tailRoom = columns - fixedWidth - (narrow ? 2 : 5) * COLUMN_GAP
-  const tail =
-    tailRoom < MIN_TAIL_WIDTH
+  const measured = isSkill(doc) || isReference(doc)
+  const showFigure = !narrow || measured
+  const showMark = !measured
+  const showAge = !narrow && !measured
+  const cellCount = 2 + (showFigure ? 1 : 0) + (narrow ? 0 : 1) + (showAge ? 1 : 0) + (showMark ? 1 : 0)
+  const fixedWidth = pad.length + nameWidth + (showMark ? MARK_WIDTH : 0) + (showFigure ? FIGURE_WIDTH : 0) + (narrow ? 0 : GAUGE_WIDTH) + (showAge ? AGE_WIDTH : 0)
+  const tailRoom = columns - fixedWidth - (cellCount - 1) * COLUMN_GAP
+  const tail = measured
+    ? tailRoom < MIN_MEASURED_TAIL_WIDTH
+      ? ''
+      : measuredTail(doc, tailRoom, withScope, age)
+    : tailRoom < MIN_TAIL_WIDTH
       ? ''
       : [withScope && doc.source ? doc.source : '', withScope && !folded ? doc.scope : '', doc.hub && !indent ? 'main doc' : '', heavy ? heavyNote(doc) : '', plainStatus(doc.status)].filter(Boolean).join('  ')
   const cell = (suffix, width, child) => Box({ key: key + suffix + 'c', width, flexShrink: 0, children: [child] })
@@ -44,15 +54,11 @@ export function docRow(c, doc, key, withScope, indent, fullAge) {
     flexDirection: 'row',
     columnGap: COLUMN_GAP,
     children: [
-      cell('b', pad.length + nameWidth, Button({ key: key + 'b', label: pad + label.padEnd(nameWidth), plain: true, onPress: () => open(doc) })),
-      ...(narrow
-        ? []
-        : [
-            cell('a', FIGURE_WIDTH, Text({ key: key + 'a', dimColor: !gauge.near, color: over, wrap: 'truncate-end', children: figure })),
-            cell('g', GAUGE_WIDTH, Text({ key: key + 'g', color: over, wrap: 'truncate-end', children: bar })),
-            cell('w', AGE_WIDTH, Text({ key: key + 'w', dimColor: true, wrap: 'truncate-end', children: age.padStart(AGE_WIDTH) })),
-          ]),
-      cell('s', MARK_WIDTH, Text({ key: key + 's', color: mark.color, dimColor: !mark.color, children: mark.glyph })),
+      cell('b', pad.length + nameWidth, Button({ key: key + 'b', label: pad + label.padEnd(nameWidth), plain: true, onPress: () => openRow(c, doc) })),
+      ...(showFigure ? [cell('a', FIGURE_WIDTH, Text({ key: key + 'a', dimColor: !gauge.near, color: over, wrap: 'truncate-end', children: figure }))] : []),
+      ...(narrow ? [] : [cell('g', GAUGE_WIDTH, Text({ key: key + 'g', color: over, wrap: 'truncate-end', children: bar }))]),
+      ...(showAge ? [cell('w', AGE_WIDTH, Text({ key: key + 'w', dimColor: true, wrap: 'truncate-end', children: age.padStart(AGE_WIDTH) }))] : []),
+      ...(showMark ? [cell('s', MARK_WIDTH, Text({ key: key + 's', color: mark.color, dimColor: !mark.color, children: mark.glyph }))] : []),
       Box({
         key: key + 'mc',
         flexGrow: 1,
@@ -64,8 +70,44 @@ export function docRow(c, doc, key, withScope, indent, fullAge) {
   })
 }
 
+export function referencesShown() {
+  return state.collapsed['refs:Skills'] === false
+}
+
+function nearDescriptionNote(doc) {
+  return isDescriptionNear(doc) && !isSkillOverDescription(doc) ? descriptionNote(doc) : ''
+}
+
+export function skillNote(doc) {
+  if (!isSkill(doc)) return ''
+  const parts = [nearDescriptionNote(doc)]
+  const references = (doc.references || []).length
+  if (references && !referencesShown()) parts.push(references + (references === 1 ? ' reference' : ' references'))
+  return parts.filter(Boolean).join('  ')
+}
+
+export function measuredTail(doc, room, withScope, age) {
+  const heavy = isHeavy(doc) ? heavyNote(doc) : ''
+  const near = nearDescriptionNote(doc)
+  const cut = isSkillOverTokens(doc)
+  const description = isDescriptionNear(doc) ? (isSkillOverDescription(doc) ? '⚠ ' : '') + (cut ? 'd ' + doc.descChars : shortDescriptionNote(doc)) : ''
+  const short = [cut ? '⚠ cut' : '', description].filter(Boolean).join('  ')
+  const scope = withScope ? (isReference(doc) ? doc.parent.label : doc.scope) : ''
+  const choices = [
+    [scope, heavy, skillNote(doc), age],
+    [scope, heavy, skillNote(doc)],
+    [heavy, near],
+    [short, age],
+    [short],
+  ].map((parts) => parts.filter(Boolean).join('  '))
+  return choices.find((text) => text && text.length <= room) || (heavy || near ? short : age)
+}
+
 function docRowsFor(c, docs, prefix) {
-  return docs.map((doc) => docRow(c, doc, prefix + state.docs.indexOf(doc), true, false, true))
+  return docs.map((doc, index) => {
+    const at = state.docs.indexOf(doc.parent || doc)
+    return docRow(c, doc, prefix + at + (doc.parent ? 'r' + index : ''), true, false, true)
+  })
 }
 
 const STATUS_MARKS = [
@@ -213,8 +255,8 @@ export function listView($, c) {
   state.stickyTop = (prefix) => Box({ key: prefix + 'list-pin', flexDirection: 'column', children: [topRow(prefix), ...sessionRow(prefix), filterField(prefix)] })
   const rows = [topRow(''), ...sessionRow(''), filterField('')]
   if (needle) {
-    const matches = state.docs
-      .filter((doc) => (doc.label + ' ' + doc.group + ' ' + (doc.scope || '') + ' ' + (doc.source || '')).toLowerCase().includes(needle))
+    const matches = [...state.docs, ...state.docs.filter(isSkill).flatMap(referenceRows)]
+      .filter((doc) => (doc.label + ' ' + doc.group + ' ' + (doc.scope || '') + ' ' + (doc.source || '') + ' ' + (doc.parent ? doc.parent.label : '')).toLowerCase().includes(needle))
       .slice(0, 40)
     rows.push(header('h-match', 'MATCHES (' + matches.length + ')'))
     rows.push(...docRowsFor(c, matches, 'f'))
@@ -222,7 +264,7 @@ export function listView($, c) {
     return Box({ flexDirection: 'column', children: rows })
   }
   const heavy = heavyDocs()
-  const counting = Boolean(state.docsLoading)
+  const counting = Boolean(state.docsLoading) || state.tokensCounting
   const heavyCount = heavy.length + (counting ? '…' : '')
   if (state.heavyOnly) {
     rows.push(header('h-heavy', 'DOCS OVER THE SIZE LIMIT (' + heavyCount + ')'))
@@ -353,6 +395,54 @@ export function listView($, c) {
     const rest = inGroup.filter((doc) => !recent.includes(doc))
     if (!rest.length) return
     const title = group === 'Skills' ? 'SYAFIQKIT SKILLS (' + inGroup.length + ')' : group.toUpperCase() + (rest[0].source ? ' · ' + rest[0].source : '')
+    const pushSkills = () => {
+      const total = rest.reduce((sum, doc) => sum + (doc.references || []).length, 0)
+      const shown = referencesShown()
+      const estimated = rest.some((doc) => !isTokenCountExact(doc))
+      const estimateNote = !estimated
+        ? ''
+        : state.docsLoading || state.tokensCounting || state.tokenCounter === null
+          ? ' · counting…'
+          : state.tokenCounter === ''
+            ? ' · ~ estimated, ' + TIKTOKEN_INSTALL + ' for exact'
+            : ' · ~ estimated'
+      const tokenLimit = SKILL_MAX_TOKENS / 1000 + 'k'
+      const legend = 'N/' + tokenLimit + ': tokens of the ' + tokenLimit + ' kept after compaction · d: description chars of ' + SKILL_DESC_MAX_CHARS.toLocaleString('en-US') + ' · references have no limit' + estimateNote
+      wrapWords(legend, Math.max(MIN_NAME_WIDTH, desktop ? DESKTOP_LEGEND_COLUMNS : paneColumns(c.e) - 1)).forEach((line, index) =>
+        push(Text({ key: 'skills-legend' + index, dimColor: true, wrap: 'truncate-end', children: line })),
+      )
+      const byHeadroom = state.skillOrder === 'headroom'
+      push(
+        Button({
+          key: 'skills-sort',
+          label: '⇅ Order: ' + (byHeadroom ? 'closest to a limit first' : 'A to Z'),
+          plain: true,
+          onPress: () => {
+            state.skillOrder = byHeadroom ? 'name' : 'headroom'
+            redraw()
+          },
+        }),
+      )
+      const ordered = byHeadroom ? [...rest].sort((a, b) => limitShare(b) - limitShare(a)) : rest
+      if (total) {
+        push(
+          Button({
+            key: 'refs-toggle',
+            label: (shown ? '▾ ' : '▸ ') + 'Reference files (' + total + ')',
+            plain: true,
+            onPress: () => {
+              state.collapsed['refs:Skills'] = shown
+              redraw()
+            },
+          }),
+        )
+      }
+      ordered.forEach((doc) => {
+        const at = state.docs.indexOf(doc)
+        push(docRow(c, doc, 'd' + at, false))
+        if (shown) referenceRows(doc).forEach((reference, index) => push(docRow(c, reference, 'd' + at + 'r' + index, false, true)))
+      })
+    }
     if (desktop && group === 'Skills') {
       const open = isOpen('grp:Skills', true)
       const fold = () => {
@@ -360,10 +450,14 @@ export function listView($, c) {
         redraw()
       }
       pushHeader(foldHeader('h-' + group, title, open, fold))
-      if (open) rest.forEach((doc) => push(docRow(c, doc, 'd' + state.docs.indexOf(doc), false)))
+      if (open) pushSkills()
       return
     }
     pushHeader(header('h-' + group, title))
+    if (group === 'Skills') {
+      pushSkills()
+      return
+    }
     if (group !== 'CLAUDE.md chain') {
       rest.forEach((doc) => push(docRow(c, doc, 'd' + state.docs.indexOf(doc), false)))
       return

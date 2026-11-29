@@ -1,7 +1,21 @@
-import { hostFsExists, hostFsList, hostFsRead, hostFsStat, hostPluginRoot, hostSessionCwd } from '../core/api.js'
-import { MAX_ENTRIES, MEASURE_FROM_BYTES, META_RACY_SLACK_MS, META_READ_LIMIT, NESTED_SCAN_DEPTH, NESTED_SCAN_FOLDERS, NESTED_SCAN_SKIP, RECENT_COUNT } from '../core/constants.js'
-import { heaviness, homeOf, isDirectory, isHeavy, isHubText, isInstructionFile, parentOf, statusLineOf, summaryOf } from '../core/format.js'
-import { state } from '../core/state.js'
+import { hostFsExists, hostFsList, hostFsRead, hostFsStat, hostPluginRoot, hostProcessRun, hostSessionCwd } from '../core/api.js'
+import {
+  MAX_ENTRIES,
+  MEASURE_FROM_BYTES,
+  META_RACY_SLACK_MS,
+  META_READ_LIMIT,
+  NESTED_SCAN_DEPTH,
+  NESTED_SCAN_FOLDERS,
+  NESTED_SCAN_SKIP,
+  PYTHON_CANDIDATES,
+  RECENT_COUNT,
+  TOKEN_COUNT_PY,
+  TOKEN_COUNT_RETRY_MS,
+  TOKEN_COUNT_TIMEOUT_MS,
+} from '../core/constants.js'
+import { heaviness, homeOf, isDirectory, isHeavy, isHubText, isInstructionFile, isSkill, outlineOfText, parentOf, statusLineOf, summaryOf } from '../core/format.js'
+import { invalidatePane, state } from '../core/state.js'
+import { splitFrontmatter } from './markdown.js'
 
 export async function safeList($, dir) {
   try {
@@ -205,16 +219,25 @@ export async function findMarkdownIn($, group, dir) {
     }))
 }
 
+export async function findReferences($, dir) {
+  const entries = await safeList($, dir + '/references')
+  return entries
+    .filter((entry) => entry.kind === 'file' && entry.name.endsWith('.md'))
+    .map((entry) => ({ name: entry.name, path: dir + '/references/' + entry.name, size: entry.size, mtime: entry.mtimeMs }))
+    .sort((a, b) => a.name.localeCompare(b.name))
+}
+
 export async function findSkills($) {
   const root = hostPluginRoot($)
   if (!root) return []
   const folders = (await safeList($, root + '/skills')).filter((entry) => isDirectory(entry) && !entry.name.startsWith('_'))
   const found = await Promise.all(
     folders.map(async (folder) => {
-      const path = root + '/skills/' + folder.name + '/SKILL.md'
+      const dir = root + '/skills/' + folder.name
+      const path = dir + '/SKILL.md'
       try {
-        const stat = await hostFsStat($, path)
-        return { group: 'Skills', label: folder.name, name: folder.name, scope: 'skill', path, size: stat.size, mtime: stat.mtimeMs }
+        const [stat, references] = await Promise.all([hostFsStat($, path), findReferences($, dir)])
+        return { group: 'Skills', label: folder.name, name: folder.name, scope: 'skill', path, size: stat.size, mtime: stat.mtimeMs, references }
       } catch {
         return null
       }
@@ -248,11 +271,17 @@ export function isTaskDoc(doc) {
 }
 
 export function wantsLines(doc) {
-  return (doc.size || 0) >= MEASURE_FROM_BYTES || isInstructionFile(doc)
+  return !isSkill(doc) && ((doc.size || 0) >= MEASURE_FROM_BYTES || isInstructionFile(doc))
 }
 
 export function wantsMeta(doc) {
-  return isTaskDoc(doc) || wantsLines(doc)
+  return isTaskDoc(doc) || isSkill(doc) || wantsLines(doc)
+}
+
+export function descriptionChars(text) {
+  return splitFrontmatter(text)
+    .meta.filter((item) => item.key === 'description' || item.key === 'when_to_use')
+    .reduce((sum, item) => sum + item.value.length, 0)
 }
 
 export function metaOfText(doc, text) {
@@ -260,10 +289,16 @@ export function metaOfText(doc, text) {
     lines: wantsLines(doc) ? text.split('\n').length : undefined,
     hub: isTaskDoc(doc) ? isHubText(text) : undefined,
     status: isTaskDoc(doc) ? summaryOf(statusLineOf(text)) : undefined,
+    descChars: isSkill(doc) ? descriptionChars(text) : undefined,
+    outline: isSkill(doc) ? outlineOfText(text) : undefined,
   }
 }
 
 export function applyMeta(doc, meta) {
+  if (isSkill(doc)) {
+    doc.descChars = meta.descChars
+    doc.outline = meta.outline
+  }
   if (wantsLines(doc)) doc.lines = meta.lines
   if (isTaskDoc(doc)) {
     doc.hub = meta.hub
@@ -283,6 +318,7 @@ export function applyCachedMeta(docs) {
     const hit = cachedMetaOf(doc)
     if (hit) applyMeta(doc, hit)
   }
+  for (const file of tokenTargets(docs)) applyTokens(file, cachedTokensOf(file))
 }
 
 export async function readMetaOf($, doc, now) {
@@ -319,6 +355,86 @@ export async function fillDocMeta($, docs, now, isStale, onProgress) {
   }
   await Promise.all(Array.from({ length: Math.min(META_READ_LIMIT, toRead.length) }, worker))
   return { read: toRead.length, cached }
+}
+
+export const tokenCache = new Map()
+
+export function tokenTargets(docs) {
+  return docs.filter(isSkill).flatMap((doc) => [doc, ...(doc.references || [])])
+}
+
+function cachedTokensOf(file) {
+  const hit = tokenCache.get(file.path)
+  return hit && hit.mtime === file.mtime && hit.size === file.size ? hit.tokens : undefined
+}
+
+function applyTokens(file, tokens) {
+  if (typeof tokens === 'number') file.tokens = tokens
+}
+
+export function parseTokenCounts(stdout) {
+  const counts = new Map()
+  for (const line of String(stdout || '').split('\n')) {
+    const cut = line.lastIndexOf('\t')
+    const count = Number(line.slice(cut + 1))
+    if (cut > 0 && Number.isInteger(count)) counts.set(line.slice(0, cut), count)
+  }
+  return counts
+}
+
+async function runTokenCounter($, candidate, paths) {
+  try {
+    const ran = await hostProcessRun($, [candidate, '-c', TOKEN_COUNT_PY], { stdin: paths.join('\n') + '\n', timeoutMs: TOKEN_COUNT_TIMEOUT_MS })
+    return ran.exitCode === 0 ? parseTokenCounts(ran.stdout) : null
+  } catch {
+    return null
+  }
+}
+
+export function tokenCounterResting(now) {
+  return state.tokenCounter === '' && now - state.tokenCounterFailedAt < TOKEN_COUNT_RETRY_MS
+}
+
+export async function countTokens($, docs, now, isStale) {
+  const files = tokenTargets(docs)
+  const missing = []
+  for (const file of files) {
+    const hit = cachedTokensOf(file)
+    if (hit === undefined) missing.push(file)
+    else applyTokens(file, hit)
+  }
+  const cached = files.length - missing.length
+  const skipped = { tried: false, counted: 0, cached }
+  if (!missing.length || tokenCounterResting(now) || isStale()) return skipped
+  const paths = missing.map((file) => file.path)
+  const candidates = state.tokenCounter ? [state.tokenCounter] : PYTHON_CANDIDATES
+  let counts = null
+  const run = { at: now }
+  state.tokensCounting = run
+  invalidatePane($)
+  try {
+    for (const candidate of candidates) {
+      if (isStale()) return skipped
+      counts = await runTokenCounter($, candidate, paths)
+      if (counts) {
+        state.tokenCounter = candidate
+        break
+      }
+    }
+  } finally {
+    if (state.tokensCounting === run) state.tokensCounting = null
+  }
+  if (!counts) {
+    state.tokenCounter = ''
+    state.tokenCounterFailedAt = now
+    return { tried: true, counted: 0, cached }
+  }
+  for (const file of missing) {
+    const count = counts.has(file.path) ? counts.get(file.path) : null
+    applyTokens(file, count)
+    tokenCache.set(file.path, { mtime: file.mtime, size: file.size, tokens: count })
+  }
+  return { tried: true, counted: counts.size, cached }
 }
 
 export function heavyDocs() {

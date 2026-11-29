@@ -1,5 +1,5 @@
-import { CLAUDE_MD_MAX_BYTES, CLAUDE_MD_MAX_LINES, DESKTOP_DRAW_CHARS, DESKTOP_MAP_CELLS, DESKTOP_MAP_ROWS, DESKTOP_PAGE_BAR_ROWS, DESKTOP_STRIP_ROWS, DESKTOP_TONE, DESKTOP_WRAP_CHARS, MEDIA_ROW_PX, NEAR_LIMIT_SHARE, SPACER_MAX_ROWS, STICKY_COVER_ROWS, TASK_DOC_MAX_LINES, WINDOW_ROWS } from '../core/constants.js'
-import { docAgeOf, docLabel, flaggedDecisions, hasOutline, isInstructionFile, kb } from '../core/format.js'
+import { CLAUDE_MD_MAX_BYTES, CLAUDE_MD_MAX_LINES, DESKTOP_DRAW_CHARS, DESKTOP_MAP_CELLS, DESKTOP_MAP_ROWS, DESKTOP_PAGE_BAR_ROWS, DESKTOP_STRIP_ROWS, DESKTOP_TONE, DESKTOP_WRAP_CHARS, MEDIA_ROW_PX, NEAR_LIMIT_SHARE, SKILL_MAX_TOKENS, SPACER_MAX_ROWS, STICKY_COVER_ROWS, TASK_DOC_MAX_LINES, WINDOW_ROWS } from '../core/constants.js'
+import { descriptionNote, docAgeOf, docLabel, flaggedDecisions, hasOutline, isDescriptionNear, isInstructionFile, isReference, isSkill, isSkillOverDescription, isSkillOverTokens, isTokenCountExact, isTokensNear, kb, shortTokens, tokenCount } from '../core/format.js'
 import { invalidatePane, state } from '../core/state.js'
 import { ensureSlice, openInViewer, saveGallery, sliceGeometry, slicesWanted } from '../docs/gallery.js'
 import { svgPicture } from '../docs/images.js'
@@ -631,7 +631,24 @@ export function desktopChangeFileView($, c) {
   })
 }
 
+export function openRow(c, doc) {
+  return doc.parent ? c.openChild(doc.parent, doc.path) : c.open(doc)
+}
+
+export function referenceRows(skill) {
+  return (skill.references || []).map((file) => ({ ...file, group: skill.group, scope: 'reference', label: file.name, name: '↳ ' + file.name.replace(/\.md$/, ''), parent: skill }))
+}
+
+export function skillGauge(doc) {
+  const tokens = tokenCount(doc)
+  const mark = isTokenCountExact(doc) ? '' : '~'
+  if (!isSkill(doc)) return { value: tokens, max: 0, label: mark + shortTokens(tokens), near: false, over: false }
+  const limit = Math.round(SKILL_MAX_TOKENS / 1000) + 'k'
+  return { value: Math.min(tokens, SKILL_MAX_TOKENS), max: SKILL_MAX_TOKENS, label: mark + (tokens < 10000 ? String(tokens) : shortTokens(tokens)) + '/' + limit, near: isTokensNear(doc), over: isSkillOverTokens(doc) }
+}
+
 export function docGauge(doc) {
+  if (isSkill(doc) || isReference(doc)) return skillGauge(doc)
   const size = doc.size || 0
   const instruction = isInstructionFile(doc)
   const limited = instruction || doc.group === 'Task docs'
@@ -650,7 +667,7 @@ export function docGauge(doc) {
 }
 
 export function desktopDocRow(c, doc, key, withScope, indent, fullAge) {
-  const { Box, Text, Button, open } = c
+  const { Box, Text, Button } = c
   const gauge = docGauge(doc)
   const flagged = flaggedDecisions(doc)
   return Box({
@@ -668,7 +685,7 @@ export function desktopDocRow(c, doc, key, withScope, indent, fullAge) {
         flexShrink: 1,
         minWidth: 10,
         overflow: 'hidden',
-        children: [Button({ key: key + 'b', label: docLabel(doc, indent ? 22 : 24), plain: true, onPress: () => open(doc) })],
+        children: [Button({ key: key + 'b', label: docLabel(doc, indent ? 22 : 24), plain: true, onPress: () => openRow(c, doc) })],
       }),
       Box({
         key: key + 'l',
@@ -693,6 +710,10 @@ export function desktopDocRow(c, doc, key, withScope, indent, fullAge) {
           ...(doc.hub ? [chip(c, key + 'hub', 'main doc', 'muted')] : []),
           ...(flagged.length
             ? [chip(c, key + 'dc', flagged.every((file) => hasOutline(doc, file)) ? '⚠ outline stale' : '⚠ decisions', 'warn')]
+            : []),
+          ...(isSkillOverTokens(doc) ? [chip(c, key + 'tk', '⚠ cut after compaction', 'warn')] : []),
+          ...(isDescriptionNear(doc)
+            ? [chip(c, key + 'ds', (isSkillOverDescription(doc) ? '⚠ ' : '') + descriptionNote(doc), isSkillOverDescription(doc) ? 'warn' : 'muted')]
             : []),
           ...(withScope && doc.source ? [Text({ key: key + 'src', dimColor: true, wrap: 'truncate-end', children: doc.source })] : []),
           ...(withScope && doc.scope ? [Text({ key: key + 's', dimColor: true, wrap: 'truncate-end', children: doc.scope })] : []),

@@ -3,7 +3,7 @@ import { META_REDRAW_EVERY, VERBS } from '../core/constants.js'
 import { messageOf } from '../core/format.js'
 import { modLog } from '../core/log.js'
 import { invalidatePane, openPaneWindow, state } from '../core/state.js'
-import { applyCachedMeta, discover, fillDocMeta } from '../docs/discovery.js'
+import { applyCachedMeta, countTokens, discover, fillDocMeta } from '../docs/discovery.js'
 import { loadDoc, stopWatch, submitPrompt } from '../docs/reader.js'
 
 export async function openPane($, view, fromBand = false) {
@@ -76,6 +76,10 @@ export async function loadDocs($, view, run) {
   invalidatePane($)
   const finished = await hostClockNow($)
   modLog($, 'docs listed: ' + docs.length + ' docs, discover ' + (listedAt - started) + 'ms, meta ' + (finished - listedAt) + 'ms (' + tally.read + ' read, ' + tally.cached + ' cached)')
+  const tokens = await countTokens($, docs, finished, stale)
+  if (stale()) return
+  invalidatePane($)
+  if (tokens.tried) modLog($, 'skill tokens: ' + (state.tokenCounter ? tokens.counted + ' counted with tiktoken (' + state.tokenCounter + '), ' + tokens.cached + ' cached' : 'estimated, no python3 with tiktoken'))
 }
 
 export function verbOf(label) {

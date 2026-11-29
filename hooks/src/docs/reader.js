@@ -1,10 +1,11 @@
 import { hostClockEvery, hostClockNow, hostFsRead, hostPromptSubmit, hostUiClose, hostUiToast } from '../core/api.js'
 import { PANE, POLL_MS } from '../core/constants.js'
-import { messageOf, statusLineOf } from '../core/format.js'
+import { isSkill, messageOf, statusLineOf } from '../core/format.js'
 import { modLog } from '../core/log.js'
 import { invalidatePane, redrawBandAfterClose, state } from '../core/state.js'
 import { noteSubmit, noteSubmitFailed } from '../git/wrapup.js'
 import { wantDiagrams } from './diagrams.js'
+import { descriptionChars } from './discovery.js'
 import { docText, segments, splitFrontmatter } from './markdown.js'
 
 export async function readDecision($, file) {
@@ -37,6 +38,11 @@ export async function refresh($) {
       state.text = docText(raw)
       state.meta = splitFrontmatter(raw).meta
       state.status = statusLineOf(raw)
+      if (isSkill(state.current)) {
+        state.current.descChars = descriptionChars(raw)
+        state.current.size = new TextEncoder().encode(raw).length
+        state.current.tokens = undefined
+      }
       const stamp = new Date(await hostClockNow($)).toLocaleTimeString()
       if (!state.current || state.current.path !== path) return
       state.changedAt = stamp
@@ -122,7 +128,7 @@ export async function loadDoc($, doc) {
   state.view = 'doc'
   state.selected = []
   state.showDone = false
-  state.showDecisions = false
+  state.showDecisions = isSkill(doc)
   state.showMeta = false
   state.decisionOpen = ''
   state.decisionTexts = {}

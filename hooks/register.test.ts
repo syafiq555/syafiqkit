@@ -1101,6 +1101,137 @@ test('the docs list shows the plugin skills, each opening its SKILL.md', async (
   await ui.unmount()
 })
 
+const skillDir = (name: string, mtimeMs = 999_000) => ({ name, kind: 'directory', size: 0, mtimeMs, isLink: false })
+const skillFile = (name: string, size: number) => ({ name, kind: 'file', size, mtimeMs: 999_000, isLink: false })
+const skillText = (descChars: number, body = 'Body.') => '---\nname: x\ndescription: ' + 'd'.repeat(descChars) + '\n---\n\n# Skill\n\n' + body + '\n\n## Tail notes {#tail}\n\nEnd.\n'
+
+const stubSkills = (on: any, runs: any[], answer: (argv: string[], stdin: string) => any) => {
+  stubSession(on, [], [], [], ['fs.list'])
+  on('fs.list', (_$: any, e: any) => {
+    if (e.path.endsWith('/skills')) return { value: [skillDir('uiux'), skillDir('commit')] }
+    if (e.path.endsWith('/uiux/references')) return { value: [skillFile('b-ref.md', 5000), skillFile('a-ref.md', 4000), skillFile('notes.txt', 10)] }
+    return { value: [] }
+  })
+  on('fs.stat', (_$: any, e: any) => ({ value: { kind: 'file', size: e.path.includes('/uiux/') ? 23000 : 100, mtimeMs: 999_000, isLink: false } }))
+  on('fs.read', (_$: any, e: any) => ({ value: e.path.endsWith('uiux/SKILL.md') ? skillText(1600, 'word '.repeat(2000)) : e.path.endsWith('commit/SKILL.md') ? skillText(1300) : '# Ref\n\nText.\n' }))
+  on('process.run', (_$: any, e: any) => {
+    const argv = e.argv ?? []
+    if (String(argv[2] || '').includes('tiktoken')) runs.push(e)
+    return { value: answer(argv, (e.init && e.init.stdin) || '') }
+  })
+  stubRender(on)
+}
+
+const tiktokenAnswer = (argv: string[], stdin: string) =>
+  String(argv[2] || '').includes('tiktoken')
+    ? {
+        exitCode: 0,
+        stdout: stdin
+          .split('\n')
+          .filter((path) => path && !path.endsWith('commit/SKILL.md'))
+          .map((path) => path + '\t' + (path.endsWith('uiux/SKILL.md') ? 5300 : path.endsWith('a-ref.md') ? 900 : 1200))
+          .join('\n'),
+        stderr: '',
+      }
+    : { exitCode: 1, stdout: '', stderr: '' }
+
+test('skills show tokens against the 5k limit, description length near or over its cap, and their reference files', async ($, on) => {
+  const runs: any[] = []
+  stubSkills(on, runs, tiktokenAnswer)
+  await $.session.start({ surface: 'terminal', isInteractive: true, cwd: '/work' })
+  await $.command.run({ command: 'task-docs', args: '' })
+
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  expect(runs.length).toBe(1)
+  expect(runs[0].argv[0]).toBe('python3')
+  expect(await ui.find({ type: 'Text', text: /^\s*5300\/5k$/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /^\s*~22\/5k$/ })).toBeDefined()
+  expect(await ui.find({ type: "Text", text: /^⚠ cut near "Skill" · description 1,600\/1,536, cut in list/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /description 1,300\/1,536/ })).toBeDefined()
+  expect(await ui.find({ text: /⚠ 1 over the size limit/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /^N\/5k: tokens of the 5k kept after compaction · d: description chars of 1,536/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /~ estimated$/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /pip3 install/ })).toBeUndefined()
+  const skillOrder = async () =>
+    (await ui.findAll({ type: 'Button' })).map((node: any) => node.props.key ?? node.key).filter((key: any) => /^d\d+b$/.test(String(key)))
+  expect((await ui.find({ key: 'skills-sort' }))?.props.label).toBe('⇅ Order: A to Z')
+  expect(await skillOrder()).toEqual(['d0b', 'd1b'])
+  await ui.press({ key: 'skills-sort' })
+  expect((await ui.find({ key: 'skills-sort' }))?.props.label).toBe('⇅ Order: closest to a limit first')
+  expect(await skillOrder()).toEqual(['d1b', 'd0b'])
+  await ui.press({ key: 'skills-sort' })
+
+  expect((await ui.find({ key: 'refs-toggle' }))?.props.label).toBe('▸ Reference files (2)')
+  expect(await ui.find({ key: 'd1r0b' })).toBeUndefined()
+  expect(await ui.find({ type: 'Text', text: /2 references/ })).toBeDefined()
+  await ui.press({ key: 'refs-toggle' })
+  expect((await ui.find({ key: 'refs-toggle' }))?.props.label).toBe('▾ Reference files (2)')
+  expect((await ui.find({ key: 'd1r0b' }))?.props.label).toMatch(/↳ a-ref/)
+  expect((await ui.find({ key: 'd1r1b' }))?.props.label).toMatch(/↳ b-ref/)
+  expect(await ui.find({ type: 'Text', text: /^\s*1\.2k$/ })).toBeDefined()
+  expect(await ui.find({ text: /notes/ })).toBeUndefined()
+
+  await ui.press({ key: 'd1r1b' })
+  expect(await ui.find({ type: 'Text', text: /uiux › b-ref/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /1\.2k tokens · 2 of 2/ })).toBeDefined()
+  expect(await ui.find({ key: 'dec-condense' })).toBeUndefined()
+  expect(await ui.find({ key: 'dec-split' })).toBeUndefined()
+  await ui.press({ key: 'dec-prev' })
+  expect(await ui.find({ type: 'Text', text: /uiux › a-ref/ })).toBeDefined()
+
+  await ui.press({ key: 'dec-back' })
+  expect((await ui.find({ key: 'decisions-toggle' }))?.props.label).toBe('▾ REFERENCES (2 files, 2.1k tokens)')
+  expect(await ui.find({ type: 'Text', text: /^5,300 \/ 5,000 tokens: the last 300 are cut after compaction, from about "Skill"$/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /^description 1,600\/1,536 chars, cut in the skill list$/ })).toBeDefined()
+  await ui.unmount()
+
+  const narrow = await $.ui.mount({ ...PANE, props: { ...PANE.props, bodyColumns: 36 }, surface: 'terminal' })
+  await narrow.press({ key: 'back' })
+  expect(await narrow.find({ type: 'Text', text: /^\s*5300\/5k$/ })).toBeDefined()
+  expect(await narrow.find({ type: 'Text', text: /^⚠ cut  ⚠ d 1600(  now)?$/ })).toBeDefined()
+  expect(await narrow.find({ type: 'Text', text: /^d 1300\/1536(  now)?$/ })).toBeDefined()
+  await narrow.unmount()
+
+  await $.command.run({ command: 'task-docs', args: '' })
+  expect(runs.length).toBe(1)
+})
+
+test('with no python3 that has tiktoken, skills show a marked estimate and the counter is not retried', async ($, on) => {
+  const runs: any[] = []
+  stubSkills(on, runs, () => ({ exitCode: 1, stdout: '', stderr: "ModuleNotFoundError: No module named 'tiktoken'" }))
+  await $.session.start({ surface: 'terminal', isInteractive: true, cwd: '/work' })
+  await $.command.run({ command: 'task-docs', args: '' })
+
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  expect(await ui.find({ type: 'Text', text: /^\s*~5157\/5k$/ })).toBeDefined()
+  await ui.press({ key: 'refs-toggle' })
+  expect(await ui.find({ type: 'Text', text: /^\s*~1\.1k$/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /~ estimated, pip3 install tiktoken for exact$/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /cut after compaction/ })).toBeUndefined()
+  await ui.press({ key: 'd1b' })
+  expect(await ui.find({ type: 'Text', text: /^about 5,157 \/ 5,000 tokens, estimated: pip3 install tiktoken for exact$/ })).toBeDefined()
+  expect((await ui.find({ key: 'decisions-toggle' }))?.props.label).toBe('▾ REFERENCES (2 files, ~2.0k tokens)')
+  await ui.unmount()
+
+  const tried = runs.length
+  expect(tried).toBe(5)
+  await $.command.run({ command: 'task-docs', args: '' })
+  expect(runs.length).toBe(tried)
+})
+
+test('the filter finds a reference file by its own name or its skill', async ($, on) => {
+  stubSkills(on, [], tiktokenAnswer)
+  await $.session.start({ surface: 'terminal', isInteractive: true, cwd: '/work' })
+  await $.command.run({ command: 'task-docs', args: '' })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  await ui.input({ key: 'filter', text: 'b-ref' })
+  expect((await ui.find({ key: 'f1r0b' }))?.props.label).toMatch(/↳ b-ref/)
+  expect(await ui.find({ type: 'Text', text: /^uiux/ })).toBeDefined()
+  await ui.press({ key: 'f1r0b' })
+  expect(await ui.find({ type: 'Text', text: /uiux › b-ref/ })).toBeDefined()
+  await ui.unmount()
+})
+
 const DIFF_TEXT = [
   'diff --git a/a.md b/a.md',
   'index 1..2 100644',

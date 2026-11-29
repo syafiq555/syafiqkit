@@ -18,6 +18,21 @@ export const DECISION_MAX_BYTES = 40 * 1024
 export const OUTLINE_STALE_SLACK_MS = 10 * 60 * 1000
 export const CLAUDE_MD_MAX_LINES = 200
 export const CLAUDE_MD_MAX_BYTES = 40000
+export const SKILL_MAX_TOKENS = 5000
+export const SKILL_DESC_MAX_CHARS = 1536
+export const SKILL_BYTES_PER_TOKEN = 4.46
+export const TOKEN_COUNT_TIMEOUT_MS = 30000
+export const TOKEN_COUNT_RETRY_MS = 10 * 60 * 1000
+export const TIKTOKEN_INSTALL = 'pip3 install tiktoken'
+export const PYTHON_CANDIDATES = ['python3', 'python', '/usr/bin/python3', '/opt/homebrew/bin/python3', '/usr/local/bin/python3']
+export const TOKEN_COUNT_PY = [
+  'import sys, tiktoken',
+  'enc = tiktoken.get_encoding("cl100k_base")',
+  'for path in sys.stdin.read().split("\\n"):',
+  '    if not path: continue',
+  '    try: print(path + "\\t" + str(len(enc.encode(open(path, encoding="utf-8").read(), disallowed_special=()))))',
+  '    except Exception: pass',
+].join('\n')
 export const NESTED_SCAN_DEPTH = 4
 export const NESTED_SCAN_FOLDERS = 400
 export const NESTED_SCAN_SKIP = ['node_modules', 'vendor', 'dist', 'build', 'storage', 'tasks', '.git', '.next', '.venv']
