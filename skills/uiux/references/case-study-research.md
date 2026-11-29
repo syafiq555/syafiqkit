@@ -40,3 +40,15 @@ Open with the case studies: one row per live product, the same cells across rows
 Start from `app-kit/library/ux-patterns.json`: renowned-UX pages captured at 390 and 1280 px, each tagged by `mechanisms` (scroll-story, sticky-stage, product-reveal, variant-picker, buy-column, brand-story, founder-note, collection-grid, pricing-compare, feature-tour, onboarding, social-proof) with `steal` moves. Filter it by the mechanism your screen needs, then capture fresh, since pages change. Append what a run verifies to the library.
 
 Products renowned for their UX in other domains, the list for the "outside your domain" leg (at least two per run, beside the domain's best): Apple, Aesop, Airbnb, Stripe, Linear, Our Place.
+
+## Galleries and component sources
+
+Free sources worth a look before designing a control or a motion from nothing (checked 29/11/2026):
+
+| Source | What it holds | Use it for |
+|---|---|---|
+| 60fps.design | Interactions from top iOS apps, recorded and broken down frame by frame (Apps, Motion, Snippets) | How a real app moves or lays out a mobile pattern: a sheet, a card stack, an onboarding step. A case study for the live-products leg |
+| uiverse.io | Community HTML/CSS and Tailwind elements: buttons, loaders, toggles, checkboxes, cards (MIT, `github.com/uiverse-io/galaxy`) | One element's look or micro-interaction. Blocks plain fetches (403), so capture it or read the GitHub repo |
+| ui.watermelon.sh | Free open-source React and Tailwind components and blocks, installed with `npx shadcn@latest add https://registry.watermelon.sh/r/<name>.json` | A shadcn project needing a ready block (dashboard, accordion, gallery) |
+
+They are sources of ideas, never code to paste as is. A copied snippet carries raw colours, sizes and timings, so rebuild it through the project's own tokens and atoms (a new named variant where an atom lacks it), and send its motion through the Emil skills' values.

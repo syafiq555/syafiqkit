@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.510.1
+
+**`/uiux` now knows three free design galleries to look at before designing a control or an animation from nothing.**
+- Update with `claude plugin update syafiqkit@syafiqkit`.
+- 60fps.design (how top iOS apps move, frame by frame), uiverse.io (buttons, loaders, toggles in HTML/CSS) and Watermelon UI (shadcn components you install with one `npx shadcn` line).
+- They are for ideas: a copied snippet is rebuilt with your project's own colours, sizes and components, not pasted in.
+
 ## 1.510.0
 
 **Skills fire more reliably on their own: every skill description is now short enough that Claude sees all of them, instead of about half showing as a bare name.**
