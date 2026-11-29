@@ -1,4 +1,5 @@
 import os
+import shutil
 import re
 import subprocess
 import sys
@@ -88,16 +89,17 @@ def report(path, text, count):
 def summary(checked, flagged, uncertain, exact, unread=0):
     if not checked:
         return "No SKILL.md changed in this release."
-    if flagged:
-        parts = [f"{flagged} skill(s) over a limit."]
-    elif unread:
-        parts = [f"No skill read was over a limit, but {unread} could not be read and were not checked."]
-    else:
-        parts = ["No skill over a limit."]
+    parts = []
     if not exact:
-        parts.append("Token counts are estimates (~) because tiktoken is not installed for this python3 (pip3 install tiktoken)")
-        if uncertain:
-            parts.append(f"{uncertain} skill(s) may be over and need an exact count before release.")
+        parts.append("Install tiktoken for exact counts (pip3 install tiktoken): no python3 here has it, so token counts are estimates (~).")
+    if flagged:
+        parts.append(f"{flagged} skill(s) over a limit.")
+    elif unread:
+        parts.append(f"No skill read was over a limit, but {unread} could not be read and were not checked.")
+    else:
+        parts.append("No skill over a limit.")
+    if not exact and uncertain:
+        parts.append(f"{uncertain} skill(s) may be over and need an exact count before release.")
     return " ".join(parts)
 
 
@@ -145,5 +147,45 @@ def run(arguments):
     main(arguments)
 
 
+PYTHON_CANDIDATES = ("python3", "/usr/bin/python3", "/opt/homebrew/bin/python3", "/usr/local/bin/python3", "python")
+REEXEC_FLAG = "SKILL_LIMITS_REEXEC"
+
+
+def has_tiktoken():
+    try:
+        import tiktoken
+
+        return True
+    except Exception:
+        return False
+
+
+def python_with_tiktoken():
+    probed = set()
+    for candidate in PYTHON_CANDIDATES:
+        path = shutil.which(candidate) or (candidate if os.path.isabs(candidate) and os.path.exists(candidate) else None)
+        if not path or os.path.realpath(path) in probed:
+            continue
+        probed.add(os.path.realpath(path))
+        try:
+            if subprocess.run([path, "-c", "import tiktoken"], capture_output=True, timeout=10).returncode == 0:
+                return path
+        except (OSError, subprocess.TimeoutExpired):
+            continue
+    return None
+
+
+def run_under(other, arguments):
+    try:
+        return subprocess.run([other, os.path.abspath(__file__), *arguments], env={**os.environ, REEXEC_FLAG: "1"}).returncode
+    except OSError:
+        return None
+
+
 if __name__ == "__main__":
+    if not has_tiktoken() and not os.environ.get(REEXEC_FLAG):
+        other = python_with_tiktoken()
+        code = run_under(other, sys.argv[1:]) if other else None
+        if code is not None:
+            sys.exit(code)
     run(sys.argv[1:])

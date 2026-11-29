@@ -77,3 +77,23 @@ A follow-up fix pushed to the deploy branch in the same session owes Steps 4b an
 ## Step 4b: CI failure loop
 
 A rerun is for a fault outside the change: a runner fault, a network blip, a flaky test in untouched code whose earlier runs on this branch pass; name it in the report. A failure the change caused is fixed in this run through the Prerequisites review gate and `/commit`, Step 4a runs again on its own SHA, and Step 5 is re-read against the fixed payload (a posted release note is edited, not reposted). A deploy-step SSH timeout goes to `ci-ssh-deploy-timeout`; a job refused for billing gets no rerun.
+
+## Step 5 item 7: Answering a Chat ask
+
+Search the recent Chat spaces for the pasted text of the ask before choosing a destination. Answer it where it was asked, in the sender's voice through `casual-message`; the project's release space follows.
+
+## Step 5 item 8: Posting to the space and captures
+
+Preview with the Chat send tool in this run and show the user its line and the full text. Its permission prompt is the one confirmation, so no `AskUserQuestion` comes before it. A note about a changed screen then gets its captures as a thread reply under the post, in the same run, previewed like the post. Which captures are safe to send, each opened first, is in `ship-deploy-verification.md` § Release Captures; a capture is never rendered at ship time to fill the gap.
+
+## Step 5 item 9: Tracker card state
+
+A posted release-note card is a record: set it to the list's done status and read the status back. Update this release's entry rather than duplicating it.
+
+## Step 5 item 10: Closing tracker cards
+
+Read `git log <pre-push-SHA>..<pushed-SHA> --format=%B` for `Task:` lines; most ships have none. Flip each named card only once Prod Verify passed, since a card closed on a staging-only deploy tells the requester it is live. Read each card's status back. Leave a parent or project card open when only one child shipped. A card named only in conversation is invisible here.
+
+## Step 5 item 11: Re-reading the row
+
+When the user asked to fix a client tracker row or a tester's Fail, only that row reaches the reporter; the post and card reach the team. Once the deploy is verified where it landed, re-read the row first (someone may have written since), then add one line on what they can now do and where it is live (staging only, or production), and set the status.

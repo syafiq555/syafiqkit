@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.508.1
+
+**The `/ship` skill-size check now finds tiktoken wherever it is installed, and the `/task-docs` cut line lands exactly in skills that contain comments.**
+- Update with `claude plugin update syafiqkit@syafiqkit`, then `/reload-plugins` or a new session.
+- `/ship`'s skill check: when the `python3` it runs under lacks tiktoken, it looks for one that has it (`python3`, `python`, `/usr/bin/python3`, `/opt/homebrew/bin/python3`, `/usr/local/bin/python3`) and counts there, so exact counts no longer depend on which Python comes first. When none has it, the result opens with how to install it.
+- `/task-docs` cut line: in a skill with HTML comments it no longer lands early (only comments before the cut are taken out of the position, and a comment the cut falls inside puts the line before that comment).
+- `ship` has more room for its next edit (about 4,800 of 5,000 tokens): the procedure for answering a Chat ask, posting the note and captures, tracker cards, a client's sheet row and the work log moved into its reference file, with each rule still stated at its step.
+
 ## 1.508.0
 
 **`/ship` now warns when a release includes a skill too big for Claude to keep after compaction, and `/task-docs` marks the spot where such a skill gets cut.**

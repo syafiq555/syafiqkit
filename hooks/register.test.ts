@@ -1,5 +1,5 @@
 import { expect, test } from 'claude-code/testing'
-import { cutLineAt, withCutLine } from './src/core/format.js'
+import { cutLineAt, shownOffset, withCutLine } from './src/core/format.js'
 import { parseTokenCounts } from './src/docs/discovery.js'
 
 const PANE = {
@@ -1244,6 +1244,16 @@ test('the cut line lands at a paragraph break outside code fences, at or before 
   expect(exactAfterFence.indexOf('Cut line')).toBeGreaterThan(exactAfterFence.lastIndexOf('```'))
   const exactBeforeFence = withCutLine(fenced, fenced, { ...doc(6000), cutAt: fenced.indexOf('Second') + 3 })
   expect(exactBeforeFence.indexOf('Cut line')).toBeLessThan(exactBeforeFence.indexOf('Second'))
+  const withComments = '---\nname: x\n---\n<!-- early -->\nFirst.\n\nSecond.\n\n<!-- a long comment after the cut that must not pull the line earlier -->\nThird.\n'
+  const shown = withComments.replace(/^---[\s\S]*?---\n/, '').replace(/<!--[\s\S]*?-->\n?/g, '')
+  const rawCut = withComments.indexOf('Second') + 2
+  expect(shownOffset(withComments, rawCut)).toBe(shown.indexOf('Second') + 2)
+  expect(cutLineAt(shown, withComments, 6000, rawCut)).toBe(shown.indexOf('Second') - 1)
+  expect(cutLineAt(shown, withComments, 6000, withComments.length + 50)).toBe(-1)
+  const insideComment = withComments.indexOf('a long comment') + 5
+  expect(shownOffset(withComments, insideComment)).toBe(shown.indexOf('Third'))
+  const notFrontmatter = '---\nplain text, not a key\n---\nBody.\n'
+  expect(shownOffset(notFrontmatter, notFrontmatter.indexOf('Body'))).toBe(notFrontmatter.indexOf('Body'))
   const counts = parseTokenCounts('/a/SKILL.md\t5300\t19736\n/b/SKILL.md\t2966\t-1\n/c/old.md\t120\n')
   expect(counts.get('/a/SKILL.md')).toEqual({ tokens: 5300, cutAt: 19736 })
   expect(counts.get('/b/SKILL.md')).toEqual({ tokens: 2966, cutAt: undefined })

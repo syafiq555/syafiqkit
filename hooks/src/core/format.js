@@ -3,6 +3,7 @@ import {
   CLAUDE_MD_MAX_BYTES,
   CLAUDE_MD_MAX_LINES,
   DECISION_MAX_BYTES,
+  MAX_CHARS,
   NEAR_LIMIT_SHARE,
   OUTLINE_STALE_SLACK_MS,
   RECENT_AGE_DAYS,
@@ -201,7 +202,7 @@ export function isDescriptionNear(doc) {
 
 export function outlineOfText(text) {
   const source = String(text || '')
-  const front = source.match(/^﻿?---[ \t]*\r?\n[\s\S]*?\r?\n---[ \t]*(?:\r?\n|$)/)
+  const front = source.match(/^\uFEFF?---[ \t]*\r?\n[\s\S]*?\r?\n---[ \t]*(?:\r?\n|$)/)
   const headings = []
   let offset = front ? front[0].length : 0
   let fence = ''
@@ -236,9 +237,24 @@ export function cutHeadingOf(outline, tokens, cutAt) {
   return before.length ? before[before.length - 1][1] : ''
 }
 
+export function shownOffset(source, rawAt) {
+  const front = source.match(/^\uFEFF?---[ \t]*\r?\n[\s\S]*?\r?\n---[ \t]*(?:\r?\n|$)/)
+  const firstLine = front ? (front[0].split(/\r?\n/).slice(1).find((line) => line.trim()) || '') : ''
+  const start = front && /^[A-Za-z_][\w-]*:/.test(firstLine) ? front[0].length : 0
+  let removed = start
+  for (const comment of source.slice(start).matchAll(/<!--[\s\S]*?-->\n?/g)) {
+    const begins = start + comment.index
+    if (begins >= rawAt) break
+    if (begins + comment[0].length > rawAt) return begins - removed
+    removed += comment[0].length
+  }
+  return rawAt - removed
+}
+
 export function cutLineAt(text, raw, tokens, cutAt) {
   const source = String(raw || '')
-  const at = cutOffsetOf(source.length, tokens, cutAt) - (source.length - text.length)
+  const at = shownOffset(source, cutOffsetOf(source.length, tokens, cutAt))
+  if (at > Math.min(text.length, MAX_CHARS)) return -1
   let offset = 0
   let fence = ''
   let lastBreak = -1
