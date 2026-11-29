@@ -4,7 +4,7 @@ Pass the motion task as the argument (bare, most of them only greet): `emil-desi
 
 A case with a ready recipe is built from it rather than designed again: a refused submit such as a wrong password (a shake beside the error text), an accordion opening to its natural height, a light/dark switch without a colour flash, and the rest of the list in `emil-animate`'s `RECIPES.md`. Open that file before writing the motion.
 
-For how a real app moves the same thing, look at 60fps.design (top iOS apps' interactions recorded frame by frame) before choosing; other galleries are in `case-study-research.md` § Galleries and component sources.
+For how a real app moves the same thing, look at 60fps.design (top iOS apps' interactions recorded frame by frame) before choosing, then build the idea with the Emil skills' values, never the recording's timings; other galleries are in `case-study-research.md` § Galleries and component sources.
 
 ## Cases nobody calls motion
 

@@ -8,8 +8,8 @@ Start from the situation, in a sentence: what repeats, what qualifies for two pl
 
 Split by source kind, one haiku per kind, so the two never fetch the same pages:
 
-1. **Live products where the situation occurs (mandatory)**: their own pages read as a visitor, plus release notes, changelogs and help pages that say what happens (moves out of the list, shows in both). Pick the products the user's market actually uses. Research about the subject (the client's own brand, the user's own app) never fills this leg.
-2. **Component libraries and research bodies**: a component's demos, markup and props (`defaultExpanded`, a group-header slot) show collapse defaults and where a row flag sits; Baymard, Nielsen Norman Group and W3C/WCAG give numbers.
+1. **Live products where the situation occurs (mandatory)**: their own pages read as a visitor, plus release notes, changelogs and help pages that say what happens (moves out of the list, shows in both). Pick the products the user's market actually uses. Research about the subject (the client's own brand, the user's own app) never fills this leg. A mobile pattern or a motion also gets 60fps.design (§ Galleries and component sources), captured, not fetched.
+2. **Component libraries and research bodies**: a component's demos, markup and props (`defaultExpanded`, a group-header slot) show collapse defaults and where a row flag sits; Baymard, Nielsen Norman Group and W3C/WCAG give numbers. A single control (button, toggle, loader) or a ready block also gets uiverse.io and Watermelon UI (§ Galleries and component sources); the agent returns what it saw and the URL, never code.
 
 **For a look or a page layout, the live-products leg is captured, not fetched.** Shops, marketplaces and admin tools build their pages in the browser, so an agent's text fetch returns a title and every layout cell (cards per row, add-button shape, section variety) comes back "could not retrieve". Run `scripts/capture-references.mjs` yourself on the products (`--product` opens a product page from a home URL), open every shot, and fill those cells from the pictures; the agents keep the help pages, changelogs and design write-ups. 22/11/2026: two of three research agents on a grocery storefront returned no layout facts until the pages were captured.
 
@@ -47,8 +47,8 @@ Free sources worth a look before designing a control or a motion from nothing (c
 
 | Source | What it holds | Use it for |
 |---|---|---|
-| 60fps.design | Interactions from top iOS apps, recorded and broken down frame by frame (Apps, Motion, Snippets) | How a real app moves or lays out a mobile pattern: a sheet, a card stack, an onboarding step. A case study for the live-products leg |
+| 60fps.design | Interactions from top iOS apps, recorded and broken down frame by frame (Apps, Motion, Snippets) | How a real app moves or lays out a mobile pattern: a sheet, a card stack, an onboarding step. A case study for the live-products leg. Each interaction is an `.mp4`, so a text fetch gets names, not motion: capture it with `scripts/capture-references.mjs` or download the clip |
 | uiverse.io | Community HTML/CSS and Tailwind elements: buttons, loaders, toggles, checkboxes, cards (MIT, `github.com/uiverse-io/galaxy`) | One element's look or micro-interaction. Blocks plain fetches (403), so capture it or read the GitHub repo |
-| ui.watermelon.sh | Free open-source React and Tailwind components and blocks, installed with `npx shadcn@latest add https://registry.watermelon.sh/r/<name>.json` | A shadcn project needing a ready block (dashboard, accordion, gallery) |
+| ui.watermelon.sh | Free open-source React and Tailwind components and blocks, installed with `npx shadcn@latest add https://registry.watermelon.sh/r/<name>.json` | A shadcn project needing a ready block (an accordion, a gallery). Installing writes the block into the repo with its own raw classes, so it counts as pasted code until the rule below has run on it |
 
 They are sources of ideas, never code to paste as is. A copied snippet carries raw colours, sizes and timings, so rebuild it through the project's own tokens and atoms (a new named variant where an atom lacks it), and send its motion through the Emil skills' values.

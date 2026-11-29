@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.510.2
+
+**`/uiux` research now actually sends its agents to the three design galleries added in 1.510.1, and keeps their code out of your project.**
+- Update with `claude plugin update syafiqkit@syafiqkit`.
+- A research run on a mobile pattern or an animation looks at 60fps.design; one on a single button, toggle or loader, or a ready block, looks at uiverse.io and Watermelon UI. Agents bring back what they saw and the link, never code.
+- 60fps.design clips are videos, so they are captured or downloaded rather than read as text.
+- Installing a Watermelon block with `npx shadcn` counts as pasted code: it gets rebuilt with your project's own colours, sizes and components before it ships.
+
 ## 1.510.1
 
 **`/uiux` now knows three free design galleries to look at before designing a control or an animation from nothing.**
