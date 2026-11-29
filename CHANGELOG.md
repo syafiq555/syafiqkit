@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.507.0
+
+**`continue-session` writes one `read-summary` line, even when the next work spans several task docs.**
+- Update with `claude plugin update syafiqkit@syafiqkit`, then `/reload-plugins` or a new session.
+- The paste invokes `read-summary` on the doc holding the first step and names the other docs by path inside `Next:`, beside the step each owns. `read-summary` opens those paths in the same pass, so a stack of one line per doc ran the skill several times for nothing (29/11/2026: a six-doc paste was called out as unneeded).
+
 ## 1.506.0
 
 **`/task-docs` shows each skill against the limits that matter: tokens kept after compaction, and description length.**
