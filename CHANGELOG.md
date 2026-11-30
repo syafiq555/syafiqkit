@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.510.10
+
+**A design pass can now show screens that only a multi-step journey reaches.**
+- `uiux`: when a screen sits behind sign-up, a pick step or a pre-filled form, the pass captures it from a throwaway copy of the feature's own end-to-end test with screenshots added at each state, instead of reporting it unseen.
+
 ## 1.510.9
 
 **Telling a client how something will run now reads as a plain explanation, not a list of choices.**
