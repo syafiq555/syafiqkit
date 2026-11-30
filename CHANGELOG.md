@@ -1,14 +1,19 @@
 # Changelog
 
+## 1.510.8
+
+**Old syafiqkit copies should stop piling up on your disk, and you can now check whether the clean-up ran.**
+- Update with `claude plugin update syafiqkit@syafiqkit`, then start a fresh session (not a resumed one): only a fresh start runs the clean-up.
+- Each plugin update leaves a full copy of the old version (about 290 MB). The clean-up at session start likely could not keep up, since it deleted copies one at a time within a 30-second limit: one Mac had 53 old copies, and deleting them freed about 7 GB.
+- Old copies are now moved aside at once and deleted in the background. You will still see about 10 recent copies (around 3 GB): those are kept on purpose, with the one you are running.
+- A session left open for over a day can lose its skills when its version is cleared; restart it.
+- `~/.claude/plugins/data/syafiqkit-syafiqkit/prune.log` gets a line for every run, every copy cleared, and any copies an earlier run failed to finish. No file after a fresh start means the clean-up did not run there.
+- `/reclaim-disk` now counts the copies and reads that log instead of trusting the clean-up. It also knows two more big items, each with a check to run first: the unpacked Cowork disk in Claude Desktop (about 10 GB, safe only while its 1.5 GB packed copy is beside it) and a local MySQL's binary logs (tens of GB on a dev machine; check the server is local and copies to no other server).
+- Not yet tried on Windows.
+
 ## 1.510.7
 
-**Old syafiqkit copies are cleared again, instead of piling up for gigabytes.**
-- Update with `claude plugin update syafiqkit@syafiqkit`. The first new session after updating starts the cleanup; nothing else to do.
-- Each plugin update leaves a full copy of the old version on disk (about 290 MB each). The clean-up at session start was meant to remove them, but it deleted them one at a time within a 30-second limit, so a backlog never cleared: one machine had 53 old copies, about 17 GB.
-- Old copies are now moved aside at once and deleted in the background, so session start stays fast however many have built up. The newest 10 copies and the one you are running are still kept.
-- Each run is noted in `~/.claude/plugins/data/syafiqkit-syafiqkit/prune.log`, so you can see whether it ran.
-- `/reclaim-disk` now checks that log and counts the copies itself, rather than assuming the clean-up worked.
-- `/reclaim-disk` also knows two more big, safe items: the 10 GB unpacked Cowork disk in Claude Desktop (a copy of a 1.5 GB file beside it, so nothing of yours is lost) and a local MySQL's binary logs, which can reach tens of GB on a dev machine and are never needed there.
+**Old syafiqkit copies are cleared in the background at session start.** Superseded by 1.510.8, which corrects this entry: read that one.
 
 ## 1.510.6
 
