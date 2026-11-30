@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.510.14
+
+**The rule to research a question about how the product behaves now lives in one place, and every skill that writes or defers a question points to it from that spot.**
+- `_shared/references/decision-first-output.md` § Earning the decision holds the whole rule: what counts as a behaviour question, the research pass, spec and quotation first, the skip cases, deferred questions, and one Tell. It is checked at the moment an option is written or a question is held back.
+- `done` (Step 1 and the Output's question rule), `done/references/reviewer-questions.md`, `read-summary` and `unblock` keep only what is specific to them, plus a one-line pointer naming when to read it. Before, five slightly different copies each carried part of the rule and none sat where questions were deferred.
+- Wording follows Anthropic's prompting guide: the reason is given, no forceful wording. No hook or automatic check, at the user's request (not every question needs research).
+
 ## 1.510.13
 
 **Questions about how the product should behave come with their research, including ones saved for later, and questions that don't need research are spared it.**
