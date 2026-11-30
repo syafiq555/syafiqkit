@@ -130,6 +130,12 @@ Backs: a client ask written as a statement is still an ask (SKILL.md § Speaking
 
 Measured 27/11/2026: a reply ending "once your team fixes them on their side, we'll update" needed rewording to "Will your team be able to …?".
 
+## How-it-runs update {#how-it-runs}
+
+Backs: telling a client how something will run is not a question (SKILL.md § Speaking for the sender).
+
+Measured 30/11/2026: an update to a client's IT lead on how the month-end commission run, a new agent's upline and an agent move work ended each of the three points with an alternative ("We suggest keeping it this way, or we can make it run on its own"), under the heading "Steps that are done by hand today". The sender rejected both ("seems like not nice which u prefer", "i dont want the done by hand, looks like a bit weird") and wanted "for tomorrow, this is how it runs; if you expect it differently, let us know and we can change it", with the user-manual sections named.
+
 ## Unfenced draft {#fence-unfenced}
 
 Backs: the draft goes in one fence so the sender gets a copy button (SKILL.md, the fence paragraph near the end).

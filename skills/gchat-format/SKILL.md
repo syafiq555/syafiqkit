@@ -16,7 +16,7 @@ The draft encodes where the sender sits in the thread's power structure. Wrong s
 
 Common case: a vendor or support engineer answering into a **customer's** internal thread, where the sender is a guest. State what the product does and what was found, leave the decision with them, and offer rather than direct where a fix touches their data or tenant. Reversed, it reads as the vendor running their operations.
 
-When the readers are the client, `casual-message` § Speaking for the sender and § Replying to their message hold in a document too: each question carries the sender's suggestion so "ok" answers it, with wording varied across questions ("Will you be able to …?" only for what they must do). The team's build state stays out: work they paid for is described by when it applies, never as built or "switched on". An internal release note to the sender's own team keeps its build detail.
+When the readers are the client, `casual-message` § Speaking for the sender and § Replying to their message hold in a document too: each question carries the sender's suggestion so "ok" answers it, with wording varied across questions ("Will you be able to …?" only for what they must do), while a how-it-runs update states how it runs with one "let us know if you expect it differently" and no choice per point. The team's build state stays out: work they paid for is described by when it applies, never as built or "switched on". An internal release note to the sender's own team keeps its build detail.
 
 Ask who the participants are before drafting, not after a rejected draft. A draft that tells a named person on the other side what to do, or closes out their conversation, has the standing wrong.
 

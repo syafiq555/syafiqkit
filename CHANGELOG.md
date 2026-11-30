@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.510.9
+
+**Telling a client how something will run now reads as a plain explanation, not a list of choices.**
+- `casual-message`: an update on how a process will work (a month-end run, who an agent lands under) states how it runs, ends with one "if you expect any of it differently, just let us know and we can change it", and names the user-manual section that already explains it. It no longer ends each point with "or we can…" / "which do you prefer", and avoids labels like "done by hand".
+- `gchat-format`: the same distinction for posts to a client's space.
+
 ## 1.510.8
 
 **Old syafiqkit copies should stop piling up on your disk, and you can now check whether the clean-up ran.**
