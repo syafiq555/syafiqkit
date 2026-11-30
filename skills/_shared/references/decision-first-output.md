@@ -72,7 +72,7 @@ Skip it for a question about code shape, a screen state the design pass owns, or
 
 Holding a question back defers the question, not its research: the pass starts in the run that found it, because a question asked later from memory arrives with nothing attached (01/12/2026: two reviewer questions named as "second round" came back "research them first"). Later rounds in the run follow the same rule.
 
-**Tell: an option gives your recommendation with no spec quote, researched example or quotation line behind it, or says the spec is silent after one row; or it reuses a sibling's rule or repeats a reviewer's claim without naming who set it or opening the file that decides it; or your reply names a question for later with no research running for it.**
+**Tell: an option gives your recommendation with no spec quote, researched example or quotation line behind it, recommends a researched default with no line from the signed quotation or contract, or says the spec is silent after one row; or it reuses a sibling's rule or repeats a reviewer's claim without naming who set it or opening the file that decides it; or your reply names a question for later with no research running for it.**
 
 Two things follow from this. A question that survives measurement is worth `AskUserQuestion` even mid-task, because the answer changes what you build next. And a question that does *not* survive it — the population is zero, or the cost is trivially one-sided — should be decided and mentioned in the summary, not escalated.
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.510.15
+
+**Two gaps from the 1.510.14 merge closed.**
+- The research rule's Tell again catches a recommended default that cites competitors but no line from the signed quotation or contract.
+- `unblock`'s "Needs your decision" points to the research rule for every behaviour or outside-fact question, not only in projects whose instructions say to answer from the spec.
+
 ## 1.510.14
 
 **The rule to research a question about how the product behaves now lives in one place, and every skill that writes or defers a question points to it from that spot.**
