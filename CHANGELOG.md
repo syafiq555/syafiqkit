@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.510.12
+
+**A sign-up or apply step is checked as an app screen, not graded as a landing page.**
+- `uiux`: the design checks pick the landing-page checker only for marketing pages; a step people reach signed out (sign-up, login, invite, apply, payment) takes the app-screen inspector, since the landing-page rules buried its real findings under 28 to 39 failures.
+- `done`: the design review names those signed-out steps as app screens too.
+
 ## 1.510.11
 
 **"What's left" lists stop asking you to settle something you already settled with a teammate.**
