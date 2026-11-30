@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.510.5
+
+**You can hand `/weekly-report` a meeting's notes now and have it remember them for the real report later.**
+- Update with `claude plugin update syafiqkit@syafiqkit`.
+- Say you only want it aware ("no need report yet"), and it sends nothing. It saves who owns what, what was decided and what is still open beside your report sources.
+- The next report run reads those saved notes together with last week's report, so nothing from the meeting gets lost.
+- Before crediting a meeting's action items to you, it asks which speaker you were, since meeting notes often put the wrong name on a speaker.
+
 ## 1.510.4
 
 **Asking Claude to send a result to someone now sends the result itself, not a retelling of it.**
