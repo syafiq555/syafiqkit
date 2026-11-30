@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.510.13
+
+**Questions about how the product should behave come with their research, including ones saved for later, and questions that don't need research are spared it.**
+- The research rule now names its skip cases: a question about code shape, a screen state the design pass owns, or one a spec row already settles goes out with that row instead of an outside-research pass.
+- A question held for a later round has its research started in the same run. `/done`'s Output and `unblock`'s "next round" list both say so where the questions are written. Before, both let a question be put off with nothing attached, and it was later asked bare (the fourth recurrence of this rule; the user preferred a wording and placement fix to an automatic check).
+
 ## 1.510.12
 
 **A sign-up or apply step is checked as an app screen, not graded as a landing page.**

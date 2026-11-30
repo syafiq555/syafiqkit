@@ -71,7 +71,7 @@ After the groups, two short tails, each headed with its count:
 
 ## After the answer {#handoff}
 
-Ask the open decisions first: one `AskUserQuestion` with the four that hold up the most can-do items, and the rest named in the reply as next round. Then offer to build the "I can build" list, through `AskUserQuestion`. "Let's finish all unblocking" is that yes given up front: skip the offer, but still ask the decisions.
+Ask the open decisions first: one `AskUserQuestion` with the four that hold up the most can-do items, and the rest named in the reply as next round, each product-behaviour one with its research already dispatched (📖 `../_shared/references/decision-first-output.md`, the research paragraph). Then offer to build the "I can build" list, through `AskUserQuestion`. "Let's finish all unblocking" is that yes given up front: skip the offer, but still ask the decisions.
 
 On yes, build it here: run `read-summary`'s per-item research pass first (one `haiku` agent per item, 📖 `../read-summary/SKILL.md` § After Reading Docs, Task description), fold the decisions in, build, then wrap up with `done`. A stale line the build itself touches is fixed by that wrap-up like any doc the work changed; the others stay as reported.
 
