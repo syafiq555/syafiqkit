@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.510.6
+
+**`/refresh-instructions`' secret check now tells a common word from a real leaked secret.**
+- Update with `claude plugin update syafiqkit@syafiqkit`.
+- When a refresh splits a file holding passwords into new files, every flagged token now says how it was picked (after a word like "password", from a login table, or just a word in backticks) and how often it appears.
+- An ordinary word flagged in every new file no longer looks the same as a password that moved. A real secret still fails the check.
+
 ## 1.510.5
 
 **You can hand `/weekly-report` a meeting's notes now and have it remember them for the real report later.**

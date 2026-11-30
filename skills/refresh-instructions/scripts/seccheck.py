@@ -76,6 +76,23 @@ def candidates(text):
     return [pair for pair in dict.fromkeys(found) if len(pair[1].strip()) >= 4]
 
 
+def kind_of(token, line, number, table_rows):
+    """Which rule picked the token, so a caller can tell a generic match from a credential."""
+    if any(m.group(1).strip() == token for m in AFTER_KEYWORD.finditer(line)):
+        return "after a credential keyword"
+    if number in table_rows:
+        return "credential table cell"
+    if token in set(mixed_tokens(line)):
+        return "letters+digits token"
+    return "backticked table cell"
+
+
+def describe(token, number, lines, table_rows, spread=None):
+    uses = sum(1 for line in lines if present(token, line))
+    where = f"{kind_of(token, lines[number - 1], number, table_rows)}, on {uses} source line(s)"
+    return where + (f", new in {spread} tracked file(s)" if spread else "")
+
+
 def mask_line(line, number, table_rows):
     line = AFTER_KEYWORD.sub(lambda m: m.group(0).replace(m.group(1), "[MASK]"), line)
     if number in table_rows:
@@ -151,9 +168,15 @@ def main(argv):
               f"new in tracked files {len(leaked)} ({already} already in the committed copy, not a new leak)")
         for number, value in secretish:
             shown = f"{value[:3]}… len {len(value)}" if len(value) >= 12 else "short token"
-            print(f"  missing, line {number} <{shown}>: {mask_line(lines[number - 1], number, table_rows)[:160]}")
-        for number, _value, path in leaked:
-            print(f"  LEAKED into {path}, from line {number}: {mask_line(lines[number - 1], number, table_rows)[:160]}")
+            print(f"  missing, line {number} <{shown}; {describe(value, number, lines, table_rows)}>: "
+                  f"{mask_line(lines[number - 1], number, table_rows)[:160]}")
+        spread = {}
+        for number, value, _path in leaked:
+            spread[(number, value)] = spread.get((number, value), 0) + 1
+        for number, value, path in leaked:
+            print(f"  LEAKED into {path}, from line {number} "
+                  f"<{describe(value, number, lines, table_rows, spread[(number, value)])}>: "
+                  f"{mask_line(lines[number - 1], number, table_rows)[:160]}")
         sys.exit(1 if leaked else 0)
     else:
         sys.exit(__doc__)
