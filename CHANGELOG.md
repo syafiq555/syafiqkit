@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.510.11
+
+**"What's left" lists stop asking you to settle something you already settled with a teammate.**
+- `unblock`: an item that turns on one person (who takes a card, a handover, an answer owed) is also checked in your DM with that person, and when two docs disagree on its state the later one wins before it is listed.
+- `unblock`: a question the spec already answers becomes something to build, not a decision for you (carried from an earlier session's unreleased edit).
+- `read-summary`: "where does work stand" reads the DM with anyone an item turns on, beside the team space.
+
 ## 1.510.10
 
 **A design pass can now show screens that only a multi-step journey reaches.**
