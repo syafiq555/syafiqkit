@@ -1,9 +1,9 @@
 ---
 name: motion-clip
 description: >
-  Make a short designed promo, launch, explainer or reel video for a product or brand from its real
-  screens and photos, as vertical, square and widescreen MP4s with a music bed. Triggers: "make a
-  launch clip", "promo video", "add music to the video". Not for editing existing footage or test-run
+  Make or re-record a short designed promo, explainer or walkthrough video for a product from its
+  real screens and photos, as MP4s with music or a voice-over. Triggers: "make a launch clip", "promo
+  video", "re-record the clip", "improve the video". Not for editing existing footage or test-run
   recordings (setup-playwright).
 ---
 
@@ -30,6 +30,8 @@ Confirm `node -v`, `ffmpeg -version`, `python3 -c "import numpy"`, and a folder 
 A voice-over, spoken captions or a depth background need the local tools, installed for only the parts the brief names: 📖 `references/voice-captions-backgrounds.md#local-tools` (install and disk cost; the setup prints the Python path, `PY` below).
 
 ## 1. Brief before pixels
+
+A request to refresh, re-record or improve an existing clip starts here too, not with a patch to its capture script: what the viewer should take away, sound (silent, music, voice), length and devices go to the user in one `AskUserQuestion` before research, since each answer reshapes the story (01/12/2026: a refresh patched by hand was redone once the user asked for intent, research and design passes).
 
 Make a clip folder outside any product repo with `docs/brief.md`: who is watching, the one idea to leave with, the feeling, visual rules (brand colours, fonts, what's banned, and any opening or closing card the user's own instructions require on files sent outside the team, which then go in the story table as beats rather than as options), a timed story table, and an "open" list. Twenty seconds is about five beats: a hook in a few large words, the product by 3 s, two or three real actions or images of what it does, one number, then logo and call to action.
 

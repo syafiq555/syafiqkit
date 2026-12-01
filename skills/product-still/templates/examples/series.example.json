@@ -16,7 +16,13 @@
     { "name": "03_payouts", "chip": "3 · Payouts", "title": "Seller money,\npending to paid",
       "desktop": { "src": "shots/desktop/03_payouts.png", "crop": [560, 150, 1700, 940] },
       "lift": { "crop": [2230, 160, 560, 270] },
-      "phone": "shots/phone/03_payouts.png" }
+      "phone": "shots/phone/03_payouts.png" },
+    { "name": "04_parcels", "chip": "4 · Checkout", "title": "Dry and frozen,\npacked apart",
+      "desktop": { "src": "shots/desktop/04_checkout.png", "crop": [190, 330, 1650, 1240] },
+      "callouts": [{ "crop": [215, 695, 330, 95] }, { "crop": [215, 1375, 330, 95] }] },
+    { "name": "05_order", "chip": "5 · Order placed", "title": "Each seller's\npart",
+      "stack": [{ "src": "shots/desktop/05_order_full.png", "crop": [770, 356, 1240, 184] },
+                { "src": "shots/desktop/05_order_full.png", "crop": [770, 970, 1240, 1230] }] }
   ],
   "pages": [
     { "name": "90_ask", "title": "Next, from\nthe client", "list": ["Payment gateway", "API access", "Rate card"],

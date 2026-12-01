@@ -36,6 +36,8 @@ A whole screen shown at two-thirds of a 9:16 frame leaves its UI unreadable on a
 
 A film played in a room while someone presents (a pitch, tender or keynote) reads best as full-frame `photos` with a `focus` and `zoom` push-in per screen and short labels. Side by side in 16:9, the screen takes half the frame and the camera zoom is damped, so UI text is unreadable from the back of a room. Keep a `rows` subject above the caption band: a strong `scrim`, and a `focus` that puts the subject in the upper 60% of the frame.
 
+A composed still (claim text beside the screens, built with `product-still`) carries its title inside the picture, because the engine draws `captions` before `photos`, so a caption sits under a full-frame photo and never shows. The push then crops whatever lies at the frame's edge: anchor it at the left with `focus: [1 / (2 * zoom), fy]` and keep the screens inside `1 / zoom` of the width, so a left-hand title cannot leave the frame, and pick `fy` per beat so the top row survives. End each photo about 0.25 s before the next one's `from` on a page of the same colour: overlapping them overprints the two baked titles for half a second (01/12/2026).
+
 ## Personal photo films {#photo-film}
 
 An anniversary, birthday or family film is a run of full-frame `photos` with `frame: 'none'`, no screens and an optional `stat` ("3 / tahun kita") before the `lockup`. The brief's "could it belong to someone else" answer is the captions: each names a real moment of theirs, from the person's own words.

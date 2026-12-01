@@ -26,6 +26,13 @@ const fit = (crop, maxW, maxH) => Math.min(maxW, Math.round(maxH * crop[2] / cro
 
 // Widescreen 1920x1080: text column on the left (x 172, where the film's subtitles also start), pictures on the right.
 const WIDE = { w: 1920, h: 1080, textX: 172, textW: 500, phone: { x: 1452, y: 60, w: 400 }, desk: { x: 690, maxW: 730, maxH: 760 }, solo: { x: 690, w: 1150, h: 800, y: 80 } };
+// pushZoom: the film pushes each still in up to this zoom, anchored at the left edge, so pictures stay inside 1920 / zoom.
+if (S.pushZoom) {
+  const right = Math.floor(WIDE.w / S.pushZoom) - 60;
+  WIDE.phone = { x: right - 400, y: 60, w: 400 };
+  WIDE.desk = { x: 690, maxW: right - 400 - 30 - 690, maxH: 760 };
+  WIDE.solo = { x: 880, w: right - 880, h: 820, y: 60 };
+}
 // Vertical 1080x1920: text on top, one phone or desktop card below, the bottom ~15% left clear for subtitles.
 const TALL = { w: 1080, h: 1920, textX: 64, textW: 952, cardY: 420, phoneW: 560, deskMaxW: 1000, deskMaxH: 1150 };
 
@@ -49,11 +56,24 @@ function beatWide(b) {
     const w = fit(b.desktop.crop, WIDE.desk.maxW, WIDE.desk.maxH);
     cards.push({ src: rel(b.desktop.src), crop: b.desktop.crop, x: WIDE.desk.x, y: P.y + (phoneH - hOf(b.desktop.crop, w)) / 2, w, radius: 22 });
     cards.push(phoneCard);
+  } else if (b.stack) {
+    const D = WIDE.solo, gap = 24;
+    const scale = Math.min(1, (D.h - gap * (b.stack.length - 1)) / b.stack.reduce((s, c) => s + hOf(c.crop, D.w), 0));
+    let y = D.y;
+    for (const c of b.stack) {
+      const w = Math.round(D.w * scale);
+      cards.push({ src: rel(c.src), crop: c.crop, x: D.x, y, w, radius: 20 });
+      y += hOf(c.crop, w) + gap;
+    }
   } else if (b.desktop) {
     const D = WIDE.solo, w = fit(b.desktop.crop, D.w, D.h), h = hOf(b.desktop.crop, w), y = D.y + Math.max(0, (D.h - h) / 2);
     cards.push({ src: rel(b.desktop.src), crop: b.desktop.crop, x: D.x + (D.w - w) / 2, y, w, radius: 22 });
     if (b.lift) cards.push({ src: rel(b.lift.src || b.desktop.src), crop: b.lift.crop, x: WIDE.w - 50 - 520, y: 40, w: 520, radius: 18, lift: true });
   }
+  (b.callouts || []).forEach((c, i) => {
+    const w = 540, h = hOf(c.crop, w);
+    cards.push({ src: rel(c.src || b.desktop?.src), crop: c.crop, x: WIDE.textX, y: 520 + i * (h + 36), w, radius: 16, lift: true });
+  });
   return { width: WIDE.w, height: WIDE.h, glows: S.glow ? [{ x: 1150, y: -300, w: 1100, h: 700, color: S.glow }] : [], cards, texts, chips };
 }
 

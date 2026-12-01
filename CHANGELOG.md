@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.510.17
+
+**`motion-clip` handles re-recording a clip and composed-still films.**
+- The description fires on "re-record the clip" and "improve the video", and Step 1 asks the viewer's takeaway, sound, length and devices before research when an existing clip is refreshed.
+- Room presentations: titles baked into composed stills (captions draw under full-frame photos), a left-anchored push so they cannot crop, and photos ending before the next opens so baked titles never overprint.
+- Subtitles: in square and widescreen the pill caps at about 44% of the width, so `width` goes with `size`.
+- Readability lens: measure at the same offset into each beat, since a push-in reads as layout drift otherwise.
+- `product-still`'s `series.mjs` gains `pushZoom` (pictures stay inside a left-anchored push), `callouts` (magnified rows in the text column, clear of the screenshot's figures) and `stack` (crops of one full-page capture top to bottom), with examples in `series.example.json`.
+
 ## 1.510.16
 
 **Release-note screenshots use the project's demo seed, not test-fixture data.**

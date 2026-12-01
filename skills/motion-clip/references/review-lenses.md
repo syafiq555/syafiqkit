@@ -14,7 +14,7 @@ A builder agent running this skill cannot spawn the lens agents, so its own look
 
 ## Readability {#readability}
 - Is the hook readable in the first two seconds, at the size someone sees it on a phone?
-- Is text inside the pictures legible at that size, not just the captions?
+- Is text inside the pictures legible at that size, not just the captions? Measure sizes and positions at the same offset into each beat: a push-in scales the whole frame, so two beats measured at different moments read as layout drift that no fix can close.
 - Does every caption stand out against what's behind it, including a moving or generated background?
 - Does `render.mjs check` list text that is on screen too briefly, or a caption shrinking to clear the picture? Fix those first; the sheet can't show time.
 - Does the camera hold still while a caption or a screen is being read? A push or slide during the read makes both the caption and the UI hard to follow; move between beats, not inside one. A client who calls the clip hard to read usually means this (2026-10-27: a storefront clip was redone with a voice-over and 3.5 to 5 s still holds per screen).
