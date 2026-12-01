@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.510.26
+
+**`/casual-message` re-asks a question the reader misread.**
+- When someone's answer doesn't fit the question (asked for an author name, they named the brand's persona), the reply now asks again in plain words with a screenshot of what the question is about, instead of arguing against their answer.
+
 ## 1.510.25
 
 **`/casual-message` tags the person who must answer in a Chat space.**
