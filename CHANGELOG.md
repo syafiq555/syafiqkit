@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.510.35
+
+**The skill-description test tool is easier to find and safer to run.**
+- `/update-plugin` and `/skill-creator` now point to `trigger-ab.sh` at the moment you edit a description, and `/skill-creator`'s testing guide is a four-step recipe: write cases, make the "before" copy, run, read the result. It states the cost (one model call per case, copy and run; the 60 samples on two copies are 360).
+- The tool now works on Linux, accepts a relative folder such as `.`, reports runs that crashed or timed out instead of counting them as plain misses, warns when no `timeout` command is installed, and cleans up after itself.
+- Plugin maintainers: a version bump is read fresh from the files just before it, since a parallel release can already hold the number you remember.
+
 ## 1.510.34
 
 **Scheduled watchers can no longer read secret files.**

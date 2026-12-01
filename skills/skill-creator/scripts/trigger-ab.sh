@@ -7,23 +7,28 @@
 #
 # cases.tsv: one case per line, tab-separated: id <TAB> expected-skill <TAB> request text.
 # expected-skill is the bare skill name (no plugin prefix); write "none" when no skill should fire.
+# Lines starting with # are skipped.
 # Each arm is a plugin directory (a git worktree at the old commit, a copy of the working tree).
-# The installed copy of the plugin is switched off for every run, so only the arm's copy loads.
+# The installed copy of the plugin is switched off for every run, so only the arm's copy loads,
+# and the skill listing is held at the default 1% of context so a raised personal budget can't flatter a wording.
 # Runs happen in an empty temporary folder with Bash, Edit, Write and NotebookEdit disallowed.
+# Cost: one model call per case, arm and run.
 
 set -euo pipefail
+
+need() { [ $# -ge 2 ] && [ -n "$2" ] || { echo "$1 needs a value" >&2; exit 2; }; }
 
 prompts="" model="sonnet" runs=3 jobs=6 installed="" out=""
 arms=()
 while [ $# -gt 0 ]; do
   case "$1" in
-    --prompts) prompts="$2"; shift 2 ;;
-    --arm) arms+=("$2"); shift 2 ;;
-    --model) model="$2"; shift 2 ;;
-    --runs) runs="$2"; shift 2 ;;
-    --jobs) jobs="$2"; shift 2 ;;
-    --installed) installed="$2"; shift 2 ;;
-    --out) out="$2"; shift 2 ;;
+    --prompts) need "$@"; prompts="$2"; shift 2 ;;
+    --arm) need "$@"; arms+=("$2"); shift 2 ;;
+    --model) need "$@"; model="$2"; shift 2 ;;
+    --runs) need "$@"; runs="$2"; shift 2 ;;
+    --jobs) need "$@"; jobs="$2"; shift 2 ;;
+    --installed) need "$@"; installed="$2"; shift 2 ;;
+    --out) need "$@"; out="$2"; shift 2 ;;
     *) echo "unknown argument: $1" >&2; exit 2 ;;
   esac
 done
@@ -31,27 +36,39 @@ done
 [ "${#arms[@]}" -ge 1 ] || { echo "at least one --arm name=dir required" >&2; exit 2; }
 command -v claude >/dev/null || { echo "claude CLI not on PATH" >&2; exit 2; }
 
-first_dir="${arms[0]#*=}"
+resolved=()
+for a in "${arms[@]}"; do
+  dir="${a#*=}"
+  [ -f "$dir/.claude-plugin/plugin.json" ] || { echo "arm $a: no .claude-plugin/plugin.json in $dir" >&2; exit 2; }
+  resolved+=("${a%%=*}=$(cd "$dir" && pwd)")
+done
+arms=("${resolved[@]}")
+
 if [ -z "$installed" ]; then
-  name=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['name'])" "$first_dir/.claude-plugin/plugin.json")
+  name=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['name'])" "${arms[0]#*=}/.claude-plugin/plugin.json")
   installed="$name@$name"
 fi
 settings=$(python3 -c "import json,sys;print(json.dumps({'enabledPlugins':{sys.argv[1]:False},'skillListingBudgetFraction':0.01}))" "$installed")
 
-out="${out:-$(mktemp -d -t trigger-ab)}"
+tmp="${TMPDIR:-/tmp}"
+out="${out:-$(mktemp -d "$tmp/trigger-ab.XXXXXX")}"
 mkdir -p "$out"
-work=$(mktemp -d -t trigger-ab-cwd)
-to=$(command -v timeout || command -v gtimeout || true)
+work=$(mktemp -d "$tmp/trigger-ab-cwd.XXXXXX")
+trap 'rm -rf "$work"' EXIT
+timeout_cmd=$(command -v timeout || command -v gtimeout || true)
+[ -n "$timeout_cmd" ] || echo "warning: no timeout or gtimeout on PATH, a hung run will block" >&2
 results="$out/results.tsv"
 : > "$results"
 
 run_one() {
-  local arm="$1" dir="$2" id="$3" rep="$4" text="$5" got
-  got=$(cd "$work" && ${to:+$to 240} claude -p "$text" --model "$model" --max-turns 3 \
+  local arm="$1" dir="$2" id="$3" rep="$4" text="$5" stream got
+  stream=$(cd "$work" && ${timeout_cmd:+"$timeout_cmd" 240} claude -p "$text" --model "$model" --max-turns 3 \
       --plugin-dir "$dir" --settings "$settings" \
       --disallowedTools "Bash Edit Write NotebookEdit" \
-      --output-format stream-json --verbose 2>/dev/null | python3 -c '
+      --output-format stream-json --verbose 2>/dev/null) || true
+  got=$(printf '%s\n' "$stream" | python3 -c '
 import json, sys
+finished = False
 for line in sys.stdin:
     try: d = json.loads(line)
     except ValueError: continue
@@ -59,14 +76,16 @@ for line in sys.stdin:
         for c in d["message"].get("content", []):
             if c.get("type") == "tool_use" and c.get("name") == "Skill":
                 print(c["input"].get("skill", "?").split(":")[-1]); sys.exit()
-print("none")') || got="error"
+    if d.get("type") == "result":
+        finished = True
+print("none" if finished else "error")')
   printf '%s\t%s\t%s\t%s\n' "$arm" "$id" "$rep" "$got" >> "$results"
 }
 export -f run_one
-export work model settings results to
+export work model settings results timeout_cmd
 
-while IFS=$'\t' read -r id expected text; do
-  [ -z "${id:-}" ] && continue
+while IFS=$'\t' read -r id expected text || [ -n "${id:-}" ]; do
+  case "${id:-}" in ""|\#*) continue ;; esac
   for a in "${arms[@]}"; do
     for rep in $(seq 1 "$runs"); do
       printf '%s\0%s\0%s\0%s\0%s\0' "${a%%=*}" "${a#*=}" "$id" "$rep" "$text"
@@ -80,30 +99,33 @@ from collections import defaultdict
 expected = {}
 for line in open(sys.argv[1]):
     parts = line.rstrip("\n").split("\t")
-    if len(parts) >= 3:
+    if len(parts) >= 3 and not parts[0].startswith("#"):
         expected[parts[0]] = parts[1]
 got = defaultdict(list)
 arms = []
 for line in open(sys.argv[2]):
-    arm, case, rep, skill = line.rstrip("\n").split("\t")
+    arm, case, _, skill = line.rstrip("\n").split("\t")
     got[(arm, case)].append(skill)
     if arm not in arms:
         arms.append(arm)
 totals = {a: [0, 0] for a in arms}
+errors = 0
 for case in expected:
     cells = []
     differs = False
     for a in arms:
         picks = got.get((a, case), [])
         ok = sum(p == expected[case] for p in picks)
+        errors += picks.count("error")
         totals[a][0] += ok
         totals[a][1] += len(picks)
-        wrong = sorted(set(p for p in picks if p != expected[case]))
+        wrong = sorted({p for p in picks if p != expected[case]})
         cells.append(f"{a} {ok}/{len(picks)}" + (f" ({','.join(wrong)})" if wrong else ""))
-        differs = differs or ok != len(picks)
+        differs = differs or not picks or ok != len(picks)
     if differs:
         print(f"{case:>5}  {expected[case]:<24} " + " | ".join(cells))
 print("totals: " + ", ".join(f"{a} {t[0]}/{t[1]}" for a, t in totals.items()))
+if errors:
+    print(f"{errors} runs ended without a result (crash, sign-in or timeout); they count as misses above")
 PY
 echo "raw results: $results"
-rm -rf "$work"

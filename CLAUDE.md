@@ -329,7 +329,7 @@ Version lives in two files and must match:
 | `.claude-plugin/plugin.json` | `"version"` |
 | `.claude-plugin/marketplace.json` | `plugins[0].version` |
 
-Re-read both before editing: working copies may disagree from an uncommitted bump. Take the highest value claimed, and re-number an uncommitted entry that a later commit overtook, since `ship` scopes its release note from the last shipped version (2026-10-20: a 1.406.3 entry sat under a pushed 1.406.4). Bump and CHANGELOG entry are one atomic change; if the entry isn't ready, leave the version at baseline. Parallel agents each re-read before bumping. Run the plugin update from Commands once after all changes land, not mid-batch.
+Re-read both before editing: working copies may disagree from an uncommitted bump. Take the highest value claimed, and re-number an uncommitted entry that a later commit overtook, since `ship` scopes its release note from the last shipped version (2026-10-20: a 1.406.3 entry sat under a pushed 1.406.4). Bump and CHANGELOG entry are one atomic change; if the entry isn't ready, leave the version at baseline. Parallel agents each re-read before bumping. A bump from a remembered number fails silently: `sed` finds nothing to replace, and a read-back of the new number passes on a peer session's bump (01/12/2026: a parallel release took 1.510.32, and a second commit went out under it with no CHANGELOG entry). **Tell: your bump command names the old version from memory rather than from a read made just before it.** Run the plugin update from Commands once after all changes land, not mid-batch.
 
 ### Release Notes {#release-notes}
 
