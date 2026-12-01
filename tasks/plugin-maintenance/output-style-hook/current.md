@@ -5,7 +5,7 @@ Gotchas (critical; full list in ## Critical Gotchas below):
   - The hook is one inline shell-form line with no script file: no off-switch, and the payload must stay under the 10,000-char hook-output cap
   - Adherence cannot be judged from inside the session that read the ruleset; judge from outside transcripts
 Related: ../agent-architecture/current.md (sibling feature: how agents are defined and dispatched), ../external-guidance/current.md (sibling feature: grading outside guidance against local evidence), ../../../hooks/RULESET.md (the injected payload), ../mod/current.md (sibling: the mod now shares `hooks/hooks.json` with this hook; older-client behaviour of the `modules` key is unverified)
-Last updated: 2026-11-27 (both hooks to shell form for Windows, issue #37)
+Last updated: 2026-11-30 (prune hook: rename plus detached rm, prune.log, 1.510.7 and 1.510.8)
 -->
 
 # Plugin Maintenance: Output-Style Hook Summary

@@ -2,8 +2,8 @@
 name: gchat-format
 description: >
   Convert Markdown or plain text into Google Chat formatting for a document posted to a space:
-  release notes, changelogs, status updates. Use for "format this for Google Chat", "post this
-  in Chat", "make this Chat-friendly". A message to a named person is casual-message.
+  release notes, changelogs, status updates. Use for "update to the group", "send to team", "post
+  this in Chat", "format this for Google Chat". A message to a named person is casual-message.
 ---
 
 # Google Chat Formatter
@@ -34,7 +34,7 @@ A bare invocation on your own last answer (steps, an explanation) is a message t
 
 **An "update group" or "update the team" ask is a document, not that reply.** It names the group, not a person whose message is being answered: a new top-level post with a bold title line, bold section labels and `- ` items, shaped like the sender's earlier update posts there, even when the topic grew from an older thread. Post inside the thread only when the user says reply (20/11/2026: a lowercase thread reply was refused at send, references/incidents.md#update-group-in-thread). **Tell: the ask names the group, and your draft is lowercase prose aimed at a thread.**
 
-**"Send X to someone" about a result the session produced (an advisory answer, a review, a report) sends the result itself, not a summary of it.** Convert only its syntax, keep its wording, sections, labels and caveats, and put a one-line casual intro in the sender's voice above it (`casual-message`). A paraphrase reads as the sender's own opinion and drops the evidence labels and owners the reader needs to act on. A result past the send limit is handed over in a fence for the user to paste, not split into a run of sends (29/11/2026: a summarised advisory answer was refused with "put in the result, not paraphrase", then "put here ill send my self"). **Tell: the user named a result to send and your draft is shorter than it and in your words.**
+**"Send X to someone" about a result the session produced (an advisory answer, a review, a report) sends the result itself, not a summary of it.** Convert only its syntax, keep its wording, sections, labels and caveats, and put a one-line casual intro in the sender's voice above it (`casual-message`). A paraphrase reads as the sender's own opinion and drops the evidence labels and owners the reader needs to act on. A result past the send limit (1000 characters in the gchat tool) is handed over in a fence for the user to paste, not split into a run of sends unless they ask for that (29/11/2026: a summarised advisory answer was refused with "put in the result, not paraphrase", then "put here ill send my self"). **Tell: the user named a result to send and your draft is shorter than it and in your words.**
 
 **Any post, edit or reply that names a file (a deck, doc, sheet or recording) carries its link, when its readers are meant to open it.** "Shared with the company" does not make a file findable. Take the id from the task doc, the upload result or the owner's link; failing those, search Drive and match on the id, or ask the sender, never build a URL by hand. Check it opens for the readers the way `casual-message` § Speaking for the sender does, and ask before widening sharing. In a client post, internal files (a costing, a build reference, a task doc) are not linked: link a client copy or say it is available on request (26/11/2026: a checkpoint post named a deck with no link, references/incidents.md#file-link-client-post). **Tell: the draft mentions a file and holds no URL.**
 

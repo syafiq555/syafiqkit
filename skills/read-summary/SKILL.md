@@ -2,8 +2,8 @@
 name: read-summary
 description: >
   Read the task docs and project CLAUDE.md before answering, investigating or implementing, so
-  recorded decisions and gotchas come first. Triggers: "let's continue", "do the next steps", a bug
-  report, a deploy question, a task doc path. Not for a project-wide "what's blocked" (unblock).
+  recorded decisions and gotchas come first. Triggers: "let's continue", "do the next steps", "check the
+  latest chat on this project", a bug report, a deploy question, a task doc path. Not for a project-wide "what's blocked" (unblock).
 ---
 
 # Read Summary

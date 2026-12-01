@@ -9,15 +9,17 @@ if [ -n "$CLAUDE_PLUGIN_DATA" ] && /bin/mkdir -p "$CLAUDE_PLUGIN_DATA" 2>/dev/nu
   if [ -f "$log" ]; then
     /usr/bin/tail -n 300 "$log" > "$log.tmp" 2>/dev/null && /bin/mv -f "$log.tmp" "$log"
   fi
-  printf '%s run %s\n' "$(/bin/date '+%Y-%m-%d %H:%M:%S')" "${plugin_root##*/}" >> "$log"
 fi
+note() {
+  [ -n "$log" ] || return 0
+  printf '%s %s\n' "$(/bin/date '+%Y-%m-%d %H:%M:%S')" "$1" >> "$log"
+}
+note "run ${plugin_root##*/}"
 
 case "$versions_dir" in
   */plugins/cache/syafiqkit/syafiqkit)
-    if [ -n "$log" ]; then
-      set -- "$versions_dir"/.pruning-*
-      [ -e "$1" ] && printf '%s   leftover %s from an earlier run\n' "$(/bin/date '+%Y-%m-%d %H:%M:%S')" "$#" >> "$log"
-    fi
+    set -- "$versions_dir"/.pruning-*
+    [ -e "$1" ] && note "  leftover $# from an earlier run"
     {
       /bin/ls -1t "$versions_dir"/*/.orphaned_at 2>/dev/null | /usr/bin/tail -n +11 |
         while IFS= read -r marker; do
@@ -32,8 +34,8 @@ case "$versions_dir" in
         esac
         old_version=$(/usr/bin/dirname "$marker")
         [ "$old_version" != "$plugin_root" ] || continue
-        if /bin/mv -- "$old_version" "$versions_dir/.pruning-${old_version##*/}-$$" 2>/dev/null && [ -n "$log" ]; then
-          printf '%s   retired %s\n' "$(/bin/date '+%Y-%m-%d %H:%M:%S')" "${old_version##*/}" >> "$log"
+        if /bin/mv -- "$old_version" "$versions_dir/.pruning-${old_version##*/}-$$" 2>/dev/null; then
+          note "  retired ${old_version##*/}"
         fi
       done
     set -- "$versions_dir"/.pruning-*

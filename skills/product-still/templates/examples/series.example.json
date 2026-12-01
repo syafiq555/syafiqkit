@@ -7,6 +7,7 @@
   "chipBg": "#DDEBDF",
   "glow": "#DDEBDF",
   "phoneSize": [1170, 2532],
+  "pushZoom": 1.1,
   "beats": [
     { "name": "01_product", "chip": "1 · Shopping", "title": "Add to cart\nor buy now",
       "desktop": { "src": "shots/desktop/01_product.png", "crop": [1680, 370, 1010, 1020] },

@@ -2,8 +2,8 @@
 name: score-loop
 description: >
   Score work against a fixed rubric out of N, fix the gaps, re-score with a fresh independent judge,
-  and repeat until the stop rule is met. Triggers: "score it out of 20", "keep going until it's good",
-  "loop until 80%". Not a one-off review (done or uiux).
+  and repeat until the stop rule is met. Triggers: "use score loop", "score it out of 20", "keep going
+  until it's good", "loop until 80%". Not a one-off review (done or uiux).
 ---
 
 # Score loop

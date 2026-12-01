@@ -13,6 +13,21 @@ if (!configPath) {
   process.exit(1);
 }
 const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
+const missing = [];
+for (const key of ['title', 'subtitle', 'notes']) {
+  for (const variant of ['desktop', 'phone']) {
+    if (!Array.isArray(config[key]?.[variant])) missing.push(`${key}.${variant}`);
+  }
+}
+if (!Array.isArray(config.chart?.rows)) missing.push('chart.rows');
+if (!(config.chart?.max > 0)) missing.push('chart.max');
+if (missing.length) {
+  console.error(`config is missing or has the wrong type for: ${missing.join(', ')} (title, subtitle and notes each need a list of lines under "desktop" and "phone")`);
+  process.exit(1);
+}
+for (const r of config.chart.rows) {
+  if (r.value > config.chart.max) console.warn(`warning: "${r.name}" is ${r.value}, above chart.max ${config.chart.max}; its bar and value label will run past the plot`);
+}
 const baseDir = path.dirname(path.resolve(configPath));
 const resolveFrom = (p) => (path.isAbsolute(p) ? p : path.join(baseDir, p));
 const OUT = resolveFrom(config.out ?? '.');
@@ -38,7 +53,7 @@ const MARK = brand.markSvg ? fs.readFileSync(resolveFrom(brand.markSvg), 'utf8')
 const markViewBox = MARK?.match(/viewBox="([^"]+)"/)?.[1] ?? '0 0 100 100';
 const markPaths = MARK ? MARK.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>[\s\S]*$/, '') : '';
 
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const format = (value) => {
   const f = config.chart.format ?? { type: 'number' };
   if (f.type === 'percent') return `${Math.round(value * 100)}%`;
@@ -190,11 +205,25 @@ for (const variantName of Object.keys(VARIANTS)) {
   const file = path.join(OUT, `${config.name}-${variantName}.html`);
   fs.writeFileSync(file, html);
   const tab = await browser.newPage({ deviceScaleFactor: 2, viewport: { width: VARIANTS[variantName].W, height } });
+  let stylesheetFailed = false;
+  if (brand.fontsHref) {
+    tab.on('requestfailed', (request) => {
+      if (request.url() === brand.fontsHref) stylesheetFailed = true;
+    });
+    tab.on('response', (response) => {
+      if (response.url() === brand.fontsHref && !response.ok()) stylesheetFailed = true;
+    });
+  }
   await tab.goto(pathToFileURL(file).href, { waitUntil: 'networkidle' });
   await tab.evaluate(() => document.fonts.ready);
   const families = [brand.titleFont, brand.bodyFont];
-  const loaded = await tab.evaluate((names) => names.every((n) => document.fonts.check(`16px '${n}'`)), families);
-  if (!loaded) console.warn(`warning: ${families.join(' / ')} not confirmed loaded for ${file}; check the PNG for a fallback font`);
+  const loaded = await tab.evaluate(
+    ({ names, remote }) =>
+      names.every((n) => document.fonts.check(`16px '${n}'`)) &&
+      (!remote || names.every((n) => [...document.fonts].some((f) => f.status === 'loaded' && f.family.replace(/["']/g, '') === n))),
+    { names: families, remote: Boolean(brand.fontsHref) },
+  );
+  if (stylesheetFailed || !loaded) console.warn(`warning: ${families.join(' / ')} not confirmed loaded for ${file}${stylesheetFailed ? ' (the fonts stylesheet request failed)' : ''}; check the PNG for a fallback font`);
   await tab.locator('body > svg').screenshot({ path: file.replace(/\.html$/, '.png') });
   await tab.close();
   console.log(file.replace(/\.html$/, '.png'));

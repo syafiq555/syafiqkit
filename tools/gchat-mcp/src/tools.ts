@@ -348,7 +348,7 @@ export function registerTools(
       .max(MAX_SEND_CHARS, `Over ${MAX_SEND_CHARS} characters, too long to read in the phone permission prompt: split it into several messages, each previewed and sent on its own`)
       .default('')
       .describe(`Message text, up to ${MAX_SEND_CHARS} characters (split anything longer into several messages, in order); may be empty when files are attached. ${MENTIONS_NOTE}`),
-    files: z.array(z.string()).max(MAX_SEND_FILES).optional().describe(`Absolute paths of local files to attach (up to ${MAX_SEND_FILES}, each up to 50 MB)`),
+    files: z.array(z.string()).max(MAX_SEND_FILES).optional().describe(`Absolute paths of local files to attach (up to ${MAX_SEND_FILES}, each up to 50 MB). Several files in one message must all be images or videos; any other file goes alone`),
     thread: z.string().optional().describe('Reply inside this thread (spaces/…/threads/…, from messages_list). A reply that cannot land in the thread fails rather than posting to the whole space'),
   }
 

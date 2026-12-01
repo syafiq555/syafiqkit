@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.510.23
+
+**Skills fire on more of the words people really type.** Run `claude plugin update syafiqkit@syafiqkit`, then start a new session (descriptions load at session start).
+- `/score-loop` fires on "use score loop"; `/gchat-format` on "update to the group" and "send to team"; `/read-summary` on "check the latest chat on this project"; `/update-plugin` on "update plugin".
+- `/motion-clip` fires on "add music" again and `/product-still` on "transparent version" again; both were lost in earlier description rewrites.
+- `/skill-creator` and `/update-plugin` now write trigger phrases any user would type, never one person's project or team names.
+
+**`/product-still` bar charts fail loudly instead of quietly.**
+- Rows are drawn in the order you give them; the 1.510.21 note called the chart "sorted", but the script never sorted. Order rows largest first, pooled groups last.
+- A missing `desktop` or `phone` line list now stops with one plain message naming the key, and a value above `chart.max` warns before it runs off the plot.
+- The fonts warning now also fires when the fonts stylesheet itself fails to load (offline, blocked), which the 1.510.21 check missed.
+- A title with a double quote no longer breaks the picture's label. `series.example.json` now shows `pushZoom`.
+
+**Smaller fixes.**
+- Google Chat: the send tool's file list says up front that several files must all be images or videos. Reconnect the gchat server (`/mcp`) or restart to pick it up.
+- `/gchat-format`: a result over 1,000 characters is handed to you to paste, unless you ask for it sent in parts.
+- `/headless-watch`: the "replies reach Claude" line detects any Telegram Channels session, not this bot's in particular; the skill now says so.
+- `/weekly-report`: last week's baseline is the newest file named only by a date, never a `notes-` file.
+
 ## 1.510.22
 
 **`casual-message` drafts no longer open by agreeing with the asker by name.**

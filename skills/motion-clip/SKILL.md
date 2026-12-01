@@ -3,8 +3,8 @@ name: motion-clip
 description: >
   Make or re-record a short designed promo, explainer or walkthrough video for a product from its
   real screens and photos, as MP4s with music or a voice-over. Triggers: "make a launch clip", "promo
-  video", "re-record the clip", "improve the video". Not for editing existing footage or test-run
-  recordings (setup-playwright).
+  video", "re-record the clip", "improve the video", "add music". Not for editing existing footage or
+  test-run recordings (setup-playwright).
 ---
 
 # Motion clip
