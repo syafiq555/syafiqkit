@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.510.40
+
+**`/unblock` checks the code before it lists something to build or asks you to decide.**
+- A task doc line can be stale the day it was written, so git, the tracker and chat all pass it. Each "I can build" and "Needs your decision" row is now grepped for the feature's switch, class or screen text first; a hit lists it as "looks done, doc still says open" instead of a build or a question.
+
 ## 1.510.39
 
 **`/carousel-builder` can show a slide or film still inside the real TikTok app.**
