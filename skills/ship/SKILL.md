@@ -2,8 +2,9 @@
 name: ship
 description: >
   Ship code to production: commit, changelog, push, verify the CI/CD deploy, write the release note and
-  close the tracker cards the commits name. Triggers: "ship it", "deploy", "push to prod". Assumes /done
-  or /quick-done has already run.
+  close the tracker cards the commits name. Use whenever finished code must reach the live site, even if
+  they never say "ship". Phrases: "ship it", "deploy", "push to prod". Assumes /done or /quick-done has
+  already run.
 ---
 
 # Ship

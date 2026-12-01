@@ -1,9 +1,10 @@
 ---
 name: doc-to-md
 description: >
-  Convert a Word, PDF, Excel, scan or photo of a document into Markdown so it can be read, grepped and diffed
-  in git. Scans are read by on-machine OCR. Use for "convert to md", "OCR this", "what changed between these two
-  versions". Markdown to PDF is md-to-pdf.
+  Convert a Word, PDF, Excel, scan or photo to Markdown so git can grep and diff it. Scans use on-machine
+  OCR. Use whenever a document must be searched or compared across versions, even if no one says convert.
+  Phrases: "convert to md", "OCR this", "what changed between these two versions". Markdown to PDF is
+  md-to-pdf.
 ---
 
 # Document to Markdown

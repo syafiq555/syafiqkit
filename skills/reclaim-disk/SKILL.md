@@ -1,9 +1,7 @@
 ---
 name: reclaim-disk
 description: >
-  Free space on this Mac: measure what is using the disk, show a plan of caches and build output that
-  rebuild themselves, and clear only what the user confirms. Triggers: "disk is full", "free up
-  space", "what's eating my disk". Not for shrinking docs or a server's disk.
+  Free space on this Mac: measure what uses disk, plan caches and build output that rebuild, clear only what they confirm. Use whenever the Mac is low on room or someone asks what takes it, even if they never say "disk". Phrases: "disk is full", "free up space", "what's eating my disk". Not for docs or a server's disk.
 ---
 
 # Reclaim Disk

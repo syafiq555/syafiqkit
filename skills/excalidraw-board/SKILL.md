@@ -1,10 +1,10 @@
 ---
 name: excalidraw-board
 description: >
-  Turn a task doc, backlog or tracker of open questions into a black-and-white Excalidraw board
-  for a team discussion: now, gated and waiting columns, GATE cards, a PARKED table, a decisions
-  strip. Also reads back a board already drawn. Use for "excalidraw", "whiteboard", "board for
-  the meeting". Charts are dataviz.
+  Turn a task doc or open-question list into a black-and-white Excalidraw board for a team
+  discussion, or read back a drawn one. Use whenever a team must argue over open items or a
+  marked-up board comes back, even if nobody names a tool. Phrases: "excalidraw", "whiteboard",
+  "board for the meeting". Charts are dataviz.
 ---
 
 # Excalidraw discussion board

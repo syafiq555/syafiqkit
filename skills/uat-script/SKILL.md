@@ -1,10 +1,10 @@
 ---
 name: uat-script
 description: >
-  Build or update a client UAT script: test scenarios per role, rendered to an Excel workbook with
-  status dropdowns, a summary and a defects tab, each check quoting the screen's own words. Fires on
-  "prepare UAT", "UAT pack", "clean up the uat script". Not a tracker (setup-tracker) or watching
-  testers (watch-sheets).
+  Build or update a client UAT script: per-role checks in an Excel workbook with status dropdowns
+  and a defects tab. Use whenever a client must sign off a build, even if they never say UAT.
+  Phrases: "prepare UAT", "UAT pack", "clean up the uat script". Not a tracker (setup-tracker) or
+  watching testers (watch-sheets).
 ---
 
 # UAT script

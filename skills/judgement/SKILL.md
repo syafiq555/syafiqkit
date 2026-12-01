@@ -1,9 +1,10 @@
 ---
 name: judgement
 description: >
-  Decide whether a mid-task finding is yours or the user's call, and make the question answerable
-  before asking it. Use before "should I fold this in", "is this in scope", "do you want me to also
-  fix", or before staying silent on a real finding.
+  Decide whether a mid-task finding is yours or the user's call, and make questions answerable
+  first. Use whenever a real finding sits beside the request and you're unsure whether to fix,
+  ask or stay quiet, even unasked about scope. Phrases: "should I fold this in", "is this
+  in scope", "do you want me to also fix".
 ---
 
 # Judgement

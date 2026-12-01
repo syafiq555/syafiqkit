@@ -1,9 +1,10 @@
 ---
 name: emil-remove-animations
 description: >
-  Remove animations an interface doesn't need: motion on keyboard actions, high-frequency
-  surfaces, functional data, decoration with no purpose. Only subtracts, never adds or retunes
-  motion. Use when the app "feels slow", "has too much animation", or the user asks what to cut.
+  Remove animations an interface doesn't need: motion on keyboard actions, high-frequency surfaces,
+  decoration with no purpose. Only subtracts, never adds or retunes motion. Use whenever an app feels slow or
+  busy, or someone asks what to cut, even if no one says animation. Phrases: "feels slow", "has too much
+  animation".
 ---
 
 # Removing Animations

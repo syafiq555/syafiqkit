@@ -1,9 +1,10 @@
 ---
 name: merge-task-docs
 description: >
-  Find related task docs (one domain, a keyword, or a pair from sweep-doc-overlaps), merge them into one
-  document, delete the sources and fix every back-reference. Use for "merge these docs", "consolidate task docs", "these docs
-  overlap", or when a task-summary update shows content already lives in another doc.
+  Merge related current.md task docs (a domain, keyword or sweep-doc-overlaps pair) into one,
+  delete sources, fix back-references. Use whenever docs repeat a subsystem or task-summary
+  finds content elsewhere, even if only overlap is described. Phrases: "merge these
+  docs", "consolidate task docs", "these docs overlap".
 ---
 
 # Merge Task Docs

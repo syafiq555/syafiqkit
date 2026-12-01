@@ -1,10 +1,10 @@
 ---
 name: design-handoff
 description: >
-  Write a brief for someone else to design a screen: an external designer, a Claude Design project, a
-  contractor. Use for "give me the prompt", "brief for the designer", "business side only", and when about to
-  volunteer a layout or component list for work someone else owns. Withholds layout decisions; designing it
-  yourself is uiux.
+  Write a brief for someone else to design a screen: a designer, Claude Design, a contractor. Use whenever
+  someone else owns a screen and you are tempted to suggest a layout, even if no one says brief. Phrases:
+  "give me the prompt", "brief for the designer", "business side only". Withholds layout; designing it is
+  uiux.
 ---
 
 # Design Handoff

@@ -1,9 +1,9 @@
 ---
 name: setup-tools
 description: >
-  Set up syafiqkit's Google Sheets, Google Chat, Gmail and remote SSH tools on this machine, each with
-  its own Google Cloud project and sign-in, until a real read works. Triggers: "set up the Google
-  Sheets tool", "the gchat server won't connect", "I want the remote command".
+  Set up syafiqkit's Google Sheets, Google Chat, Gmail and remote SSH tools, each with its own Google
+  Cloud project and sign-in, until a read works. Use whenever one is missing or will not connect,
+  even if unnamed. Phrases: "set up the Google Sheets tool", "the gchat server won't connect", "I want the remote command".
 ---
 
 # Set Up syafiqkit's Tools

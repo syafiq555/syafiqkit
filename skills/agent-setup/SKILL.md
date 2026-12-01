@@ -1,9 +1,10 @@
 ---
 name: agent-setup
 description: >
-  Create or refresh a project's .claude/agents files (code-reviewer, product-reviewer, others) from the
-  agent templates, Bootstrap pattern. Use for "setup project agents", "create code reviewer", "update agent
-  prompts", or an agent that misfires or has fallen behind its template. Not a one-line wording tweak.
+  Create or refresh .claude/agents files (code-reviewer, product-reviewer, others) from templates.
+  Use whenever a project's agents need setup or one misfires, even if they never say "agent".
+  Phrases: "setup project agents", "create code reviewer", "update agent prompts". Not a one-line
+  wording tweak.
 ---
 
 # Project Agent Setup

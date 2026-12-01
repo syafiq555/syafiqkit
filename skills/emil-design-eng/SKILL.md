@@ -1,9 +1,10 @@
 ---
 name: emil-design-eng
 description: >
-  Apply Emil Kowalski's component-polish rules: press and hover states, popover origin, tooltip
-  timing, transitions vs keyframes, clip-path, drag details. Use when building or reviewing a component's
-  interactions and no narrower skill fits. General design requests start at uiux.
+  Apply Emil Kowalski's component-polish rules: press and hover states, popover origin, tooltip timing,
+  transitions vs keyframes, clip-path, drag details. Use whenever someone builds or reviews a component's
+  interactions and no narrower skill fits, even if they never say polish. General design requests start at
+  uiux.
 ---
 
 # Design Engineering

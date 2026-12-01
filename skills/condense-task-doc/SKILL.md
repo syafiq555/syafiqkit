@@ -1,9 +1,9 @@
 ---
 name: condense-task-doc
 description: >
-  Condense a bloated task doc (current.md or decisions/*.md) into table rows: strip commit hashes and verification
-  numbers, remove facts repeated across sections and sibling files, trim Quick Start. Use for "condense this",
-  "shrink this doc", "trim the task doc". CLAUDE.md goes to condense-claude-md.
+  Condense a task doc (current.md or decisions/*.md) into table rows, cutting repeats, commit hashes
+  and verification numbers. Use whenever a task doc grows long or repeats itself, even if they never
+  say "condense". Phrases: "condense this", "shrink this doc", "trim the task doc". CLAUDE.md: condense-claude-md.
 ---
 
 # Condense Task Doc

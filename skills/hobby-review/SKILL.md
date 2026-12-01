@@ -1,9 +1,10 @@
 ---
 name: hobby-review
 description: >
-  Socratic debrief of a finished hobby item (book, anime, game, show) against its taste rubric in
-  current.md: passed and failed axes plus new taste signals. Use when the user says "I finished X",
-  "I watched or read or played X", or wants to share the experience.
+  Socratic debrief of a finished book, anime, game or show against its taste rubric in current.md:
+  passed and failed axes and new taste signals. Use whenever they finished, dropped or played
+  a hobby item and wants to talk it over, even if just the title is named.
+  Phrases: "I finished X", "I watched or read or played X".
 ---
 
 # Hobby Review — Socratic Debrief

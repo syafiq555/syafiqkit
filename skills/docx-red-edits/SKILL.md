@@ -1,9 +1,9 @@
 ---
 name: docx-red-edits
 description: >
-  Edit someone else's Word file with your changes in red (new words red, deleted lines red strikethrough), their
-  formatting untouched, saved as a new version beside theirs. Use for "mark our changes in red", "show changes in
-  red text", "redline it in red". Word's own Track Changes is the docx skill.
+  Edit someone else's Word file with your changes in red, formatting untouched, saved as a new version beside
+  theirs. Use whenever a reviewer marks changes in red, even if they never say redline. Phrases: "mark our
+  changes in red", "show changes in red text", "redline it in red". Word's Track Changes is the docx skill.
 ---
 
 # Red edits in someone else's Word file

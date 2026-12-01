@@ -1,8 +1,9 @@
 ---
 name: commit-invoice-generator
 description: >
-  Turn git commit history into invoice line items: billable service descriptions with estimated hours. Use for
-  "invoice", "billable hours", "time log", or billing for development work.
+  Turn git commit history into invoice line items: billable service descriptions with estimated hours. Use
+  whenever development work needs billing from commits or a time log, even if they never say "invoice".
+  Phrases: "invoice", "billable hours", "time log".
 ---
 
 # Commit Invoice Generator

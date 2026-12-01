@@ -1,9 +1,10 @@
 ---
 name: claude-server-token
 description: >
-  Give a server-side Claude agent a one-year claude setup-token instead of a login file that expires, or renew it,
-  even from the owner's phone. Use for "credentials expired", "OAuth session expired", a 401 from a server, "the
-  agent keeps logging out". Not /login on this Mac, not API keys.
+  Give a server Claude agent a one-year setup-token in place of an expiring login file, or renew it.
+  Use whenever a server's Claude login lapses or it returns a 401, even if they never say "token".
+  Phrases: "credentials expired", "OAuth session expired", "the agent keeps logging out". Not /login
+  on this Mac, not API keys.
 ---
 
 # Claude Server Token

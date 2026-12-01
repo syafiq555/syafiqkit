@@ -1,9 +1,9 @@
 ---
 name: emil-animate
 description: >
-  Build an animation from scratch: decide whether it should animate, its purpose, tool, properties, curve,
-  duration, interruption and exit, then write it. Use for "animate this", "add motion", "make it feel alive",
-  "build a transition". Critiquing existing motion goes to emil-review-animations.
+  Build an animation: decide if it should move, then set purpose, curve, duration and exit. Use whenever a
+  new element or transition needs motion, even if no one says animate. Phrases: "animate this", "add motion",
+  "make it feel alive", "build a transition". Critiquing existing motion goes to emil-review-animations.
 ---
 
 # Building Animations

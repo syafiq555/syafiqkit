@@ -1,9 +1,10 @@
 ---
 name: continue-session
 description: >
-  Write a copy-paste prompt that starts a fresh session where this one stopped: task doc path, next goal,
-  uncommitted state. Use for "continuation prompt", "handoff prompt", "carry this over", "I'm running out of
-  context", or work deferred at session end. Writes the prompt only. A brief for a designer is design-handoff.
+  Write a copy-paste prompt for a fresh session: task doc path, next goal, uncommitted state. Use
+  whenever work is deferred at session end or context runs low, even unasked. Phrases:
+  "continuation prompt", "handoff prompt", "carry this over", "I'm running out of context".
+  Not a designer's brief: design-handoff.
 ---
 
 # Continue Session

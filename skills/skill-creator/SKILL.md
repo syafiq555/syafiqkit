@@ -1,9 +1,10 @@
 ---
 name: skill-creator
 description: >
-  Create a new skill: draft its SKILL.md, place it in the right folder, register it in the skill
-  tables and check its trigger fires. Fires on "create a skill", "make a skill for X", "turn this
-  into a skill", "I keep doing X manually". Editing an existing skill is update-plugin's job.
+  Create a skill: draft SKILL.md, file it, register it in the skill tables and check
+  its trigger fires. Use whenever a repeated procedure should become a skill, even if unnamed. Phrases:
+  "create a skill", "make a skill for X", "turn this into a skill", "I keep doing X manually". Editing
+  one is update-plugin's job.
 ---
 
 # Skill Creator

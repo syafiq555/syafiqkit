@@ -1,10 +1,10 @@
 ---
 name: emil-mobile-native
 description: >
-  Make a web app feel installed on a phone: sticky hover, tap flashes, the 100vh bug, inputs
-  that zoom, laggy taps, pull-to-refresh hijacking scroll, content under the notch. Use for
-  "works in Chrome but feels wrong on my phone", PWAs, bottom sheets, full-screen layouts.
-  Motion itself is emil-animate.
+  Make a web app feel native on phones: sticky hover, tap flashes, 100vh bug, zooming inputs, laggy taps,
+  pull-to-refresh, content under the notch. Use whenever a web app works on desktop but feels wrong on
+  phones, even if no one says mobile. Phrases: "works in Chrome but feels wrong on my phone". Motion is
+  emil-animate.
 ---
 
 # Feeling Native On Mobile

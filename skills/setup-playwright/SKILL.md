@@ -1,9 +1,9 @@
 ---
 name: setup-playwright
 description: >
-  Set up or harden a Playwright E2E suite: first-time config, auth storage state and first spec, or
-  fixing a flaky one that times out as workers rise or races between specs. Triggers: "set up
-  playwright", "our e2e tests are flaky", "specs pass alone but fail together".
+  Set up or harden a Playwright E2E suite: config, auth storage state, first spec, or flaky specs that
+  race or time out as workers rise. Use whenever tests pass on one machine and fail elsewhere, even if
+  unnamed. Phrases: "set up playwright", "our e2e tests are flaky", "specs pass alone but fail together".
 ---
 
 # Set Up / Harden a Playwright E2E Suite

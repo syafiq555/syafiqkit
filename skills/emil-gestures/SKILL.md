@@ -2,8 +2,8 @@
 name: emil-gestures
 description: >
   Drag, swipe and sheet interactions that track the finger 1:1 and stay interruptible: drawers,
-  swipe-to-dismiss, drag-to-reorder, pull-to-refresh, hold-to-confirm. Use when a gesture lags,
-  jumps on release, or can't be caught mid-animation. Also "doesn't follow my finger".
+  swipe-to-dismiss, drag-to-reorder, pull-to-refresh, hold-to-confirm. Use whenever a gesture lags, jumps on
+  release, or can't be caught mid-animation, even if they never say gesture. Phrases: "doesn't follow my finger".
 ---
 
 # Gesture-Driven UI

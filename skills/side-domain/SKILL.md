@@ -1,10 +1,10 @@
 ---
 name: side-domain
 description: >
-  Put a personal side project on its own subdomain of the owner's umbrella domain on the VPS,
-  redirect the temporary address, and move uploads to R2 only when the app stores photos. Fires
-  on "put it on auraa.stream", "move it off sslip.io", "move the photos to R2". Not for client or
-  employer apps with their own deploy docs.
+  Put a side project on auraa.stream, redirect the old host, and move uploads
+  to R2 when the app stores them. Use whenever a side project needs a real address or its photos off
+  the server, even if unnamed. Phrases: "put it on auraa.stream", "move it off sslip.io", "move the photos
+  to R2". Not client or employer apps.
 ---
 
 # Side Domain

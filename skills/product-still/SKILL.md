@@ -1,10 +1,7 @@
 ---
 name: product-still
 description: >
-  Make a designed still image from the product's real screens: a how-it-works step picture, feature
-  illustration, hero composite, OG card or branded bar chart from data, with desktop and phone sizes.
-  Triggers: "update the images on our website", "feature image", "phone version", "transparent version". Not for video
-  (motion-clip).
+  Make a still from real product screens: step pictures, feature art, OG cards or charts, desktop and phone sizes. Use whenever someone needs a product picture, even if they never say "image". Phrases: "update the images on our website", "feature image", "phone version", "transparent version". Not for video (motion-clip).
 ---
 
 # Product still

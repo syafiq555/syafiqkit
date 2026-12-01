@@ -1,10 +1,7 @@
 ---
 name: posthog-replay-frames
 description: >
-  Find what one real user did and saw in PostHog: their raw events, then screenshots of the shared
-  replay at the moments that matter. Triggers: "check the replay", "where did they get stuck", a
-  us.posthog.com/shared link, or a PostHog AI session summary to check first. Not for a product-wide
-  funnel audit.
+  Find what one user did and saw in PostHog: events, then replay screenshots at key moments. Use whenever someone asks what one person saw or where they got stuck, even if they paste only a summary. Phrases: "check the replay", "where did they get stuck", a us.posthog.com/shared link. Not for a product-wide funnel audit.
 ---
 
 # PostHog Replay Frames

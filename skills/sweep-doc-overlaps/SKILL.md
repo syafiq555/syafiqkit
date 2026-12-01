@@ -1,9 +1,10 @@
 ---
 name: sweep-doc-overlaps
 description: >
-  Scan every tasks/ domain for task docs that overlap across domains and list the merge candidates
-  for merge-task-docs. Discovery only: it never edits or deletes docs. Fires on "check for similar
-  docs across domains", "is anything duplicated across domains", "sweep all task docs for merges".
+  List task docs that overlap across tasks/ domains as merge candidates for
+  merge-task-docs. Discovery only, never edits or deletes. Use whenever task docs may
+  repeat each other, even if unnamed. Phrases: "check for similar docs across domains", "is anything
+  duplicated across domains", "sweep all task docs for merges".
 ---
 
 # Sweep Doc Overlaps

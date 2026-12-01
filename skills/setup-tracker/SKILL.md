@@ -1,9 +1,10 @@
 ---
 name: setup-tracker
 description: >
-  Set up or restructure a shared tracker spreadsheet in Google Sheets for client asks, change requests,
-  issues and what each side owes the other, for one project or a master view. Triggers: "set up a
-  tracker", "issue log", "client can't tell what's waiting on them". Not for UAT scripts (uat-script).
+  Set up or restructure a shared Google Sheets tracker for client asks, change requests, issues and
+  what each side owes. Use whenever a client cannot tell
+  what is waiting on them, even if unnamed. Phrases: "set up a tracker", "issue log", "client can't tell
+  what's waiting on them". Not UAT scripts (uat-script).
 ---
 
 # Set up a tracker

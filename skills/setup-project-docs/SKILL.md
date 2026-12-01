@@ -1,9 +1,10 @@
 ---
 name: setup-project-docs
 description: >
-  Establish a project's core doc set (PRD, ARCHITECTURE, ARCHITECTURE-ESSENTIALS, CLAUDE.md and
-  AGENTS.md) for a new project or an existing codebase with no docs. Triggers: "set up the docs", "we
-  need a PRD", "onboard this codebase". Not for one gotcha in CLAUDE.md (update-claude-docs).
+  Establish core docs (PRD, ARCHITECTURE, ARCHITECTURE-ESSENTIALS, CLAUDE.md, AGENTS.md)
+  for a codebase with none. Use whenever agents guess scope or rules because nothing is written
+  down, even if unnamed. Phrases: "set up the docs", "we need a PRD", "onboard this codebase". Not one
+  CLAUDE.md gotcha (update-claude-docs).
 ---
 
 # Set Up Project Docs

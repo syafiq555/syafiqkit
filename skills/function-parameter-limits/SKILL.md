@@ -2,8 +2,9 @@
 name: function-parameter-limits
 description: >
   Enforce the parameter-count rule: 0 ideal, 1-2 fine, 3 means wrap arguments into an object,
-  4+ means the function does too much. Use before adding a 4th positional argument or a second
-  boolean, or for "too many parameters", "parameter object", "max-params".
+  4+ means the function does too much. Use whenever a function gets a fourth positional argument or
+  a second boolean, even if nobody calls it a parameter problem. Phrases: "too many parameters",
+  "parameter object", "max-params".
 ---
 
 # Function Parameter Limits

@@ -1,9 +1,10 @@
 ---
 name: ci-ssh-deploy-timeout
 description: >
-  Diagnose a CI deploy that intermittently cannot reach its server over SSH ("i/o timeout", "Connection timed
-  out", "deploy keeps timing out", "passes on re-run"). Rules out firewall and fail2ban, then adds connect-retry.
-  Check before adding an IP allowlist, usually the wrong fix.
+  Diagnose a CI deploy's intermittent SSH connect failure, then add connect-retry. Use whenever a
+  deploy fails at connect but passes on re-run, even if they never say SSH.
+  Phrases: "i/o timeout", "Connection timed out", "deploy keeps timing out", "passes on re-run".
+  Check before an IP allowlist, usually wrong.
 ---
 
 # CI SSH Deploy Timeout — Diagnose & Fix

@@ -1,9 +1,7 @@
 ---
 name: refresh-instructions
 description: >
-  Full three-pass refresh of a living doc (CLAUDE.md, task doc set, skill or agent file, README,
-  runbook): restructure, condense, then unhobble, each checked before the next. Triggers: "refresh the
-  instructions", "tidy this doc in one go". One pass only: run that skill directly.
+  Three-pass refresh of a doc (CLAUDE.md, task docs, skill, README, runbook): restructure, condense, unhobble, checked between passes. Use whenever an instruction file needs tidying, even if they never say "refresh". Phrases: "refresh the instructions", "tidy this doc in one go". One pass only: run that skill directly.
 ---
 
 # Refresh Instructions

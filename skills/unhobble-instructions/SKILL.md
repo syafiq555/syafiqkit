@@ -1,10 +1,10 @@
 ---
 name: unhobble-instructions
 description: >
-  Rewrite an instruction file (SKILL.md, agent, CLAUDE.md, command, reference) as a whole: reorder
-  rules to where they apply, fold rigid steps into judgement, keep every fact a model cannot derive.
-  Fires on "unhobble X", "is this skill overconstrained", "this file has too many rules". Plain
-  trimming is condense-claude-md.
+  Rewrite an instruction file (SKILL.md, agent, CLAUDE.md, reference): rules moved to where they
+  apply, rigid steps made judgement. Use whenever a file grows rigid, even if it reads like a
+  manual. Phrases: "unhobble X", "is this skill overconstrained", "this file has too many rules".
+  Plain trimming is condense-claude-md.
 ---
 
 # Unhobble Instructions

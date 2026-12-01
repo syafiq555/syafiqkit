@@ -1,10 +1,10 @@
 ---
 name: understanding-guide
 description: >
-  Turn a large body of text the user must understand (research reports, a spec set, legal drafts, a
-  long transcript) into an offline question-and-answer page with short answers and checked sources.
-  Fires on "too long to read", "help me understand these", "I can't read all that". Not a meeting deck
-  (explainer-deck).
+  Turn long material (reports, specs, legal drafts, transcripts) into an offline Q&A page with
+  checked sources. Use whenever someone must grasp it, even if they only say they are lost.
+  Phrases: "too long to read", "help me understand these", "I can't read all that". Not a meeting
+  deck (explainer-deck).
 ---
 
 # Understanding guide

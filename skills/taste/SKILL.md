@@ -1,10 +1,10 @@
 ---
 name: taste
 description: >
-  Build, redesign or polish a public-facing page (company site, landing page, portfolio, shop,
-  one-pager) so it stops looking generic, boring or AI-made. Fires on "make it premium", "make it
-  wow", "this looks generic". App screens and a marketplace storefront of rails and grids go to uiux;
-  a named impeccable request goes to impeccable.
+  Build, redesign or polish a public page (site, landing page, shop) so it stops looking generic or
+  AI-made. Use whenever a page looks generic or boring, even if unnamed. Phrases: "make it
+  premium", "make it wow", "this looks generic". App screens and storefronts go to uiux;
+  a named impeccable request to impeccable.
 hooks:
   Stop:
     - hooks:

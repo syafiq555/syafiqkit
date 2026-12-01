@@ -1,10 +1,10 @@
 ---
 name: weekly-report
 description: >
-  Gather the user's part of the weekly report their lead sends the boss across projects, carry last
-  week's items forward, and draft it in Chat format for the lead. Fires on "weekly update for KL",
-  "what do we report to HL", "what do I feed KL this week", "run the weekly report". Watching a tracker
-  is watch-sheets.
+  Gather the user's share of a lead's report across projects, carry last week over, draft for
+  Chat. Use whenever a week goes up to a lead, even if only asked what to feed in. Phrases:
+  "weekly update for KL", "what do we report to HL", "what do I feed KL this week", "run the weekly
+  report". Tracker watching: watch-sheets.
 ---
 
 # Weekly report

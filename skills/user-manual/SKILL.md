@@ -1,10 +1,10 @@
 ---
 name: user-manual
 description: >
-  Write or extend an end-user manual for a small system from what users actually do: steps,
-  screenshots from the E2E suite, Word or PDF editions. Fires on "write a user manual", "buat guide",
-  "we need a guide for the staff". A guide served inside an app goes to help-centre; a marketing image
-  goes to product-still.
+  Write or extend a small system's user manual: steps, E2E screenshots, Word or PDF editions. Use
+  whenever people need written steps, even if they only ask for a guide. Phrases: "write a user
+  manual", "buat guide", "we need a guide for the staff". In-app guides go to help-centre, marketing
+  images to product-still.
 ---
 
 # User Manual

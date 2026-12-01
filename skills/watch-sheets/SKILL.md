@@ -1,10 +1,10 @@
 ---
 name: watch-sheets
 description: >
-  Keep checking shared Google Sheets other people write in (client tracker, UAT workbooks) on a
-  repeat, and alert only when it is the user's turn. Fires on "check the tracker", "watch the tracker",
-  "stop watching the tracker", "alert me when the client replies", "tell me if a tester marks Fail". Building a tracker is
-  setup-tracker.
+  Keep checking shared Google Sheets and alert only on the user's turn. Use whenever a sheet needs
+  watching, even if only a wait is named. Phrases: "check the tracker", "watch the tracker", "stop
+  watching the tracker", "alert me when the client replies", "tell me if a tester marks Fail". New
+  trackers go to setup-tracker.
 ---
 
 # Watch Sheets

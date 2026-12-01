@@ -1,9 +1,10 @@
 ---
 name: update-plugin
 description: >
-  Patch syafiqkit's own skill files from this session's learnings: a misfire, a wrong step, a workaround,
-  or a build other projects should reuse. Fires on "update plugin", any edit under syafiqkit from any repo, "fix the skill trigger",
-  "capture this for the skill", "make this reusable". A brand-new skill goes to skill-creator.
+  Patch syafiqkit's skill files from session learnings: a misfire, wrong step, workaround or
+  reusable build. Use whenever a skill misfired or any syafiqkit edit, from any repo. Phrases:
+  "update plugin", "fix the skill trigger", "capture this for the skill", "make this reusable". A
+  brand-new skill goes to skill-creator.
 ---
 
 # Update Plugin — Capture Session Learnings into Skill Files

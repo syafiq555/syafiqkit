@@ -1,9 +1,10 @@
 ---
 name: carousel-builder
 description: >
-  Build a TikTok or Instagram photo carousel (1080x1350 or 1080x1920 JPEG slides) from HTML with brand fonts and
-  real screenshots, then measure safe zones, text size, contrast and banned words. Use for "make a carousel",
-  "carousel post", "photo slides", "check the safe zone". One still is product-still.
+  Build TikTok or Instagram slides from HTML, then measure safe zones, text size, contrast and banned
+  words. Use whenever a multi-slide social post needs building or checking, even if they never say
+  "carousel". Phrases: "make a carousel", "carousel post", "photo slides", "check the safe zone". One
+  still is product-still.
 ---
 
 # Carousel builder

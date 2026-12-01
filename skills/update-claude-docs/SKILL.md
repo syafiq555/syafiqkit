@@ -1,9 +1,10 @@
 ---
 name: update-claude-docs
 description: >
-  Create, rewrite or condense CLAUDE.md files and their companions, or capture a reusable gotcha or
-  pattern into them. Fires on "capture this into CLAUDE.md", "add this gotcha to the docs", "make
-  CLAUDE.md follow best practice". Task docs go to task-summary.
+  Create, rewrite or condense CLAUDE.md files and companions, or capture a reusable gotcha into
+  them. Use whenever someone wants a lesson remembered by every future session, even if they say "remember this". Phrases: "capture
+  this into CLAUDE.md", "add this gotcha to the docs", "make CLAUDE.md follow best practice". Task
+  docs go to task-summary.
 ---
 
 # Update CLAUDE.md

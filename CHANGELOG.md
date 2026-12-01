@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.510.30
+
+**Every skill now says when to use it, not only what people type.** Start a new session to pick it up.
+- All 67 listed skills follow the new description style: what the skill does, then the situations it is for ("whenever someone wants a lesson remembered by every future session"), then the phrases people really type. Every phrase the old descriptions had is still there.
+- Tested on 40 everyday requests across 40 skills, three runs each: 117 of 120 went to the right skill, against 116 with the old wording, and all 20 earlier test requests still route right. "Remember this gotcha for future sessions" now goes to `/update-claude-docs` every time; before, it went to Claude's built-in memory.
+- `/impeccable` still runs only when you ask for it by name.
+
 ## 1.510.29
 
 **Five skills now fire on more ways of asking: `/casual-message`, `/gchat-format`, `/read-summary`, `/unblock` and `/uiux`.**

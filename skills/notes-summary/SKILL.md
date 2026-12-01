@@ -1,9 +1,7 @@
 ---
 name: notes-summary
 description: >
-  Keep a private journal of non-code conversations (boss, teammate or client feedback, career,
-  strategy, vendor calls) under ~/.claude/notes/. Log or recall a talk: "log this", "save this convo",
-  "what did we decide about X". Not for feature work.
+  Keep a private journal of non-code talks (boss or client feedback, career, vendor calls) under ~/.claude/notes/. Use whenever someone recounts a talk or decision that is theirs alone, even if they never say "journal". Phrases: "log this", "save this convo", "what did we decide about X". Not for feature work.
 ---
 
 # Notes Summary

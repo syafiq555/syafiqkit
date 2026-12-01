@@ -1,9 +1,9 @@
 ---
 name: emil-choreograph
 description: >
-  Coordinate several elements that animate together (stagger, hero entrance, view swap, multi-step flow) so the
-  group reads as one motion. Use for "stagger", "one after another", "feels mechanical", "too much going on",
-  "feels slow to open". One element's motion is emil-animate.
+  Coordinate elements animating together (stagger, hero entrance, view swap, multi-step flow). Use whenever
+  items moving on one event feel off, even if no one says timing. Phrases: "stagger", "one after another",
+  "feels mechanical", "too much going on", "feels slow to open". One element's motion is emil-animate.
 ---
 
 # Choreographing Motion

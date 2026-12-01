@@ -2,8 +2,9 @@
 name: help-centre
 description: >
   Build an in-app help centre for a big system, or turn a user manual into one: a book per reader
-  role, server-side search, a "Help for this screen" link on each covered screen. Use for "help
-  centre", "in-app help", "bring the manual into the system". A small manual is user-manual.
+  role, a help link per screen. Use whenever a manual outgrows one reader, even if only a
+  manual problem is described. Phrases: "help centre", "in-app help", "bring the manual into the
+  system". A small manual is user-manual.
 ---
 
 # Help centre

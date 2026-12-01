@@ -1,9 +1,10 @@
 ---
 name: haiku
 description: >
-  Run a task or named skill on haiku agents in parallel, then verify the result before reporting
-  it. Use for "use haiku to research X", "spin up N haikus", "haiku this", or brute-force work
-  over many rows, files or commits. Choosing which skill to run is not its job.
+  Run a task or skill on parallel haiku agents, or split rows, files or commits across them,
+  then verify before reporting. Use whenever work is too big for one agent to read carefully,
+  even if they never name a model. Phrases: "use haiku to research X", "spin up N haikus",
+  "haiku this". Picking a skill is not its job.
 ---
 
 # Dispatch to haiku

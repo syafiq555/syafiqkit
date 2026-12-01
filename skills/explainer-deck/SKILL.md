@@ -1,10 +1,10 @@
 ---
 name: explainer-deck
 description: >
-  Build a Google Slides or .pptx explainer deck for a live meeting: how a system, process or
-  contract works, each mechanism drawn beside a worked example and checked against its source.
-  Also a team plan or sprint kick-off deck. Use for "make a deck to explain X", "make the deck
-  more visual". A page read alone is understanding-guide.
+  Build a Google Slides or .pptx explainer deck: each mechanism beside one worked example,
+  checked against source. Use whenever someone must explain how a system, process or contract
+  works, even unasked for slides. Phrases: "make a deck to explain X", "make the deck more
+  visual". A page read alone is understanding-guide.
 ---
 
 # Explainer deck

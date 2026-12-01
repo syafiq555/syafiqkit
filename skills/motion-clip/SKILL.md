@@ -1,10 +1,7 @@
 ---
 name: motion-clip
 description: >
-  Make or re-record a short designed promo, explainer or walkthrough video for a product from its
-  real screens and photos, as MP4s with music or a voice-over. Triggers: "make a launch clip", "promo
-  video", "re-record the clip", "improve the video", "add music". Not for editing existing footage or
-  test-run recordings (setup-playwright).
+  Make or re-record a promo or explainer film from real screens, as MP4s with music or voiceover. Use whenever someone wants a film, even if they never say "video". Phrases: "make a launch clip", "promo video", "improve the video", "re-record the clip", "add music". Not for editing footage or test runs (setup-playwright).
 ---
 
 # Motion clip
@@ -116,7 +113,7 @@ node render.mjs check 1080 1920
 
 It fails, with the times named, on any frame that depends on more than `t`, and on 2 s or more where nothing moves; its other warnings and the exit code are in 📖 `references/review-lenses.md#check-warnings`. A pass says the film is consistent, not good; the sheet judges that.
 
-**A film for TikTok, Reels or Shorts is checked with that platform's preset** (`PRESET=tiktok`, `instagram-reels` or `youtube-shorts` on `check` and `review`; any other shape or margin, a 4:5 post included, takes `SAFE_ZONE="top:14%,bottom:35%"` instead), which fails text under the app's own caption, tabs or buttons, naming the line, time and band. Fix it in the story (`subtitles: { y }`, a caption's position), never by dropping the preset.
+**A film for TikTok, Reels or Shorts is checked with that platform's preset** (`PRESET=tiktok`, `instagram-reels` or `youtube-shorts` on `check` and `review`; any other shape or margin, a 4:5 post included, takes `SAFE_ZONE="top:14%,bottom:35%"` instead), which fails text under the app's own caption, tabs or buttons, naming the line, time and band. Fix it in the story (`subtitles: { y }`, a caption's position), never by dropping the preset. The preset passes screens that run into the bottom band (a screen is a picture), so enlarging a screen there is allowed, but the subtitle pill then lands on its text: end the screen above the pill slot or keep the pill on blank page, show one cue at a time, and keep each on screen at least 0.8 s. A ring goes round one line big enough to read (28 px cap or more on the 1080 frame) with a gap around it, never round a block whose labels are small. Several builders rendering on one machine take a render slot each (`mkdir /tmp/<project>-render-slot-1`, else `-2`, and `rmdir` only the slot they made, when the render ends).
 Then render one still per beat and tile them into a contact sheet (a run with `STORY=<file>` prints its own stills folder; glob that one):
 
 ```

@@ -1,9 +1,9 @@
 ---
 name: condense-claude-md
 description: >
-  Shrink a bloated CLAUDE.md: strip verbose WHY columns, discoverable content and redundant tables. Use for
-  "condense", "shrink", "trim" or "make CLAUDE.md shorter", or a file over ~200 lines or ~40KB. Removes excess
-  only; it does not add content.
+  Shrink a bloated CLAUDE.md: strip verbose WHY columns, discoverable content and redundant tables. Use
+  whenever a CLAUDE file has grown past about 200 lines or 40KB, even if they never say "condense".
+  Phrases: "condense", "shrink", "trim", "make CLAUDE.md shorter". Removes excess only; it does not add content.
 ---
 
 # Condense CLAUDE.md

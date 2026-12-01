@@ -1,9 +1,9 @@
 ---
 name: emil-review-animations
 description: >
-  Review animation and motion code against a strict craft bar. Flags by default; approval is
-  earned. Use when motion was added or changed and needs a verdict, e.g. "review the motion" or
-  "is this animation right".
+  Review animation and motion code against a strict craft bar. Flags by default; approval is earned. Use
+  whenever motion was added or changed and needs a verdict, even if they never say review. Phrases: "review
+  the motion", "is this animation right".
 ---
 
 # Reviewing Animations

@@ -1,9 +1,7 @@
 ---
 name: patch-advisory
 description: >
-  Answer a security advisory across the servers you can reach: read the CVE, find each host running
-  the software, judge real exposure, patch what you own and verify. Triggers: a pasted CVE id, "are
-  we affected by", "patch if got any nginx". Not for repo dependency advisories (ship).
+  Answer a CVE across reachable servers: find each host running it, judge exposure, patch what you own, verify. Use whenever someone pastes a CVE id or asks if servers have a known bug, even if they never say "advisory". Phrases: "are we affected by", "patch if got any nginx". Not for repo dependency advisories (ship).
 ---
 
 # Patch Advisory

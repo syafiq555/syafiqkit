@@ -1,10 +1,10 @@
 ---
 name: headless-watch
 description: >
-  Run a read-only check on a schedule with Claude closed, on this Mac's logins, alerting the phone
-  (Telegram or ntfy) only when something needs them. Use for "check every 10 minutes during work
-  hours", "alert me on Telegram, otherwise stay quiet", a crontab line calling claude -p, or "stop the
-  watcher".
+  Run a read-only check on a timer with Claude closed, alerting Telegram or ntfy if needed.
+  Use whenever a check must run unattended, even if only timing is given. Phrases: "check every
+  10 minutes during work hours", "alert me on Telegram, otherwise stay quiet", "stop the watcher".
+  Also a crontab line calling claude -p.
 ---
 
 # Headless Watch

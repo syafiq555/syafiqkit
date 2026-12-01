@@ -2,8 +2,8 @@
 name: brainstorming
 description: >
   Explore intent and requirements before building something new or architectural, while what to build
-  is still open. Use for "brainstorming", "design exploration", or "how should we build". A screen whose
-  purpose is settled goes to uiux. Blocks implementation until a direction is approved.
+  is open. Use whenever someone is unsure what to build or how, even if they never say "brainstorm".
+  Phrases: "brainstorming", "design exploration", "how should we build". A settled screen goes to uiux.
 ---
 
 # Brainstorming Ideas Into Designs

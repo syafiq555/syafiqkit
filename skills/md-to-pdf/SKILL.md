@@ -1,8 +1,9 @@
 ---
 name: md-to-pdf
 description: >
-  Convert Markdown into a shareable PDF with rendered Mermaid diagrams and bar or line trend charts.
-  Use for "export to PDF", "make a PDF", "generate PDF", or a chart or diagram inside a report.
+  Convert a Markdown report into a shareable PDF with Mermaid diagrams and bar or line trend
+  charts. Use whenever a document must go out as a PDF, or figures would read better as a chart,
+  even if they only ask to share it. Phrases: "export to PDF", "make a PDF", "generate PDF".
   PDF to Markdown is doc-to-md.
 ---
 

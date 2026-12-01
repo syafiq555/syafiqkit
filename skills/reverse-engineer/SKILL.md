@@ -1,9 +1,7 @@
 ---
 name: reverse-engineer
 description: >
-  Study a web app the client already uses, logged in as them, read-only through REA and DevTools, and
-  rebuild its mechanism in our app via a task doc a reviewer verifies. Triggers: "reverse engineer X",
-  "the same as <app> my client uses". Not for decompiling a binary or designing screens (uiux).
+  Study a web app the client uses, logged in as them, read-only via REA and DevTools, then rebuild its mechanism. Use whenever we must match a client's tool, even if they never say "reverse engineer". Phrases: "reverse engineer X", "the same as X my client uses". Not for decompiling a binary or designing screens (uiux).
 ---
 
 # Reverse engineer a client's tool
