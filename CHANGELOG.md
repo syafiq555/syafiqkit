@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.510.39
+
+**`/carousel-builder` can show a slide or film still inside the real TikTok app.**
+- `scripts/in-app.py` puts a 1080x1920 frame into your own TikTok feed screenshot, greys what TikTok covers, outlines the clear area and labels Tabs, Our words, Buttons and Caption, with the post's caption cut the way TikTok cuts it. `--plain` gives the post in the app with no markings.
+- Use it to show a team why words sit high and the bottom stays empty, and to catch what the safe-zone checks pass: on a tall phone TikTok crops about 5% from each side, so text inside a full-width screenshot can land under the buttons. `/motion-clip` points to it for film stills.
+- It needs `numpy` and Pillow 10.1 or newer (`python3 -m pip install --user numpy "pillow>=10.1"`).
+
 ## 1.510.38
 
 **Fixes from a review of everything since 1.510.23.** Run `claude plugin update syafiqkit@syafiqkit`.
