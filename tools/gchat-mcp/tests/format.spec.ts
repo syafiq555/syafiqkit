@@ -70,7 +70,22 @@ describe('search matching', () => {
 test('deleted, card-only and quoting messages say so', () => {
   expect(messageLine({ createTime: '2026-11-13T02:30:00Z', deletionMetadata: {} }, 'A')).toContain('A: (deleted)')
   expect(messageLine({ createTime: '2026-11-13T02:30:00Z', cardsV2: [{ card: { header: { title: 'Deploy passed' } } }] }, 'Bot')).toContain('Bot: (card: Deploy passed)')
-  expect(messageLine({ createTime: '2026-11-13T02:30:00Z', text: 'yes', quotedMessageMetadata: { name: 'm' } }, 'A')).toContain('A (quoting an earlier message): yes')
+  expect(messageLine({ createTime: '2026-11-13T02:30:00Z', text: 'yes', quotedMessageMetadata: {} }, 'A')).toContain('A (quoting an earlier message): yes')
+  expect(messageLine({ createTime: '2026-11-13T02:30:00Z', text: 'yes', quotedMessageMetadata: { name: 'spaces/A/messages/q' } }, 'A')).toContain('A (quoting spaces/A/messages/q): yes')
+})
+
+test('a quote names the quoted message and a short snippet of it', () => {
+  const long = 'Setup walkthrough, now 6 short posts.\nThe 2 to 3 minute walkthrough is split into 6 posts'
+  const line = messageLine(
+    { createTime: '2026-11-13T02:30:00Z', text: 'manual track?', quotedMessageMetadata: { name: 'spaces/A/messages/q', quotedMessageSnapshot: { text: long } } },
+    'Hong',
+  )
+  expect(line).toContain('Hong (quoting "Setup walkthrough, now 6 short posts. The 2 to 3 minute walk…" · spaces/A/messages/q): manual track?')
+  const filesOnly = messageLine(
+    { createTime: '2026-11-13T02:30:00Z', text: 'this one?', quotedMessageMetadata: { name: 'spaces/A/messages/f', quotedMessageSnapshot: { attachments: [{ contentName: 'film.mp4' }] } } },
+    'Hong',
+  )
+  expect(filesOnly).toContain('Hong (quoting files: film.mp4 · spaces/A/messages/f): this one?')
 })
 
 test('message line carries time, sender, files and thread', () => {

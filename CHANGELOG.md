@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.510.41
+
+**Google Chat shows which message a reply quotes.**
+- A quoting reply in `messages_list` now reads `(quoting "<first 60 characters>" · spaces/…/messages/…)` instead of `(quoting an earlier message)`, from the API's `quotedMessageSnapshot`. A comment on one of ten posts in a thread no longer has to be matched to its post by guessing from the words.
+
+**Wording options get researched before you are asked to pick.**
+- Options for a marketing hook, a headline, a label or an email line now get the same short research pass as a product-behaviour question (how strong brands word that moment, with a link per claim). `/score-loop` points there when a gap rewords what customers read.
+
 ## 1.510.40
 
 **`/unblock` checks the code before it lists something to build or asks you to decide.**

@@ -101,9 +101,22 @@ export interface ChatMessage {
   thread?: { name?: string }
   threadReply?: boolean
   attachment?: Attachment[]
-  quotedMessageMetadata?: { name?: string }
+  quotedMessageMetadata?: { name?: string; quotedMessageSnapshot?: { text?: string; attachments?: Attachment[] } }
   deletionMetadata?: unknown
   cardsV2?: { card?: { header?: { title?: string } } }[]
+}
+
+const QUOTE_SNIPPET_CHARS = 60
+
+function quoteNote(q: NonNullable<ChatMessage['quotedMessageMetadata']>): string {
+  const text = (q.quotedMessageSnapshot?.text ?? '').replace(/\s+/g, ' ').trim()
+  const files = (q.quotedMessageSnapshot?.attachments ?? []).map((a) => a.contentName).filter(Boolean)
+  const snippet = text
+    ? `"${text.length > QUOTE_SNIPPET_CHARS ? `${text.slice(0, QUOTE_SNIPPET_CHARS)}…` : text}"`
+    : files.length
+      ? `files: ${files.join(', ')}`
+      : ''
+  return ` (quoting ${[snippet, q.name].filter(Boolean).join(' · ') || 'an earlier message'})`
 }
 
 function body(m: ChatMessage, hasFiles: boolean): string {
@@ -117,7 +130,7 @@ function body(m: ChatMessage, hasFiles: boolean): string {
 
 export function messageLine(m: ChatMessage, who: string): string {
   const files = (m.attachment ?? []).map((a) => a.contentName).filter(Boolean)
-  const head = `[${localTime(m.createTime)}] ${who}${m.threadReply ? ' (in thread)' : ''}${m.quotedMessageMetadata ? ' (quoting an earlier message)' : ''}: ${body(m, files.length > 0)}`
+  const head = `[${localTime(m.createTime)}] ${who}${m.threadReply ? ' (in thread)' : ''}${m.quotedMessageMetadata ? quoteNote(m.quotedMessageMetadata) : ''}: ${body(m, files.length > 0)}`
   const tail = [files.length ? `files: ${files.join(', ')}` : '', m.name ? `message: ${m.name}` : '', `thread: ${m.thread?.name ?? '-'}`]
     .filter(Boolean)
     .join(' · ')
