@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.510.33
+
+**`/skill-creator` can now test a skill description change before it ships.**
+- `skills/skill-creator/scripts/trigger-ab.sh` runs a set of everyday requests against two copies of the plugin (say, before and after your edit), three times each, and shows which requests reached the wrong skill in each copy. A starter set of 60 requests comes with it; adding your own past wordings makes it better.
+- `/read-summary` fires again on deploy and production questions ("can check the run on production ?"). The description rewrite had dropped that, and a casual-English and Malay test caught it.
+
 ## 1.510.32
 
 **`/motion-clip` films gain twelve optional story keys from a month of TikTok films: a wordmark end card, chat bubbles, a calendar card, a hook card, cuts and one-subtitle-at-a-time.**
