@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.510.27
+
+**A multi-point post to a Chat space is drafted as a formatted update, not a casual message.**
+- A new post to a space with several separate points (a status, figures, an ask, a reminder) now goes through `/gchat-format` with bold headings and bullets, even when the ask was "tell the team" rather than "update group". Before, a four-paragraph heads-up came out as casual prose with no hierarchy. `/casual-message`, `/gchat-format` and the Chat server's drafting instructions all say the same.
+
 ## 1.510.26
 
 **`/casual-message` re-asks a question the reader misread.**
