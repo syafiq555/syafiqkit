@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.510.16
+
+**Release-note screenshots use the project's demo seed, not test-fixture data.**
+- `ship`'s Release Captures no longer accepts "test data": worker ids, generated codes, far-future dates or a dev badge read as test to the team, so the capture is retaken on the demo seed, then cleaned and reseeded.
+
 ## 1.510.15
 
 **Two gaps from the 1.510.14 merge closed.**
