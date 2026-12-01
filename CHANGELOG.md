@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.510.25
+
+**`/casual-message` tags the person who must answer in a Chat space.**
+- A nudge or question to one person in a shared space now opens with `@Full Name`, so the send tool turns it into a real mention that notifies them. A bare "Name," at the start notified nobody. The rule lived only in a reference file opened for team posts, so a plain nudge never reached it.
+
 ## 1.510.24
 
 **`/score-loop` adds a business review on work you will publish.**
