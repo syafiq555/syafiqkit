@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.510.28
+
+**New and edited skill descriptions say when to use the skill, not only what people type.**
+- `/skill-creator` and `/update-plugin` now write a description as: what the skill does, then the situations it serves in the user's terms ("whenever someone wants X, even if they don't say X"), then one to three phrases people really type. A list of quoted phrases only matched the wordings someone had collected; a situation also catches a request worded differently. This follows Anthropic's own guidance on skill descriptions, which warns that Claude tends to under-use skills.
+- Trigger testing now includes one request that shares no word with the description, and a way to compare two wordings: about 20 prompts, three runs each.
+- Existing descriptions are unchanged until such a comparison shows the new style fires better.
+
 ## 1.510.27
 
 **A multi-point post to a Chat space is drafted as a formatted update, not a casual message.**
