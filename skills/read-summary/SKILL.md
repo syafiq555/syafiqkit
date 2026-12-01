@@ -1,7 +1,7 @@
 ---
 name: read-summary
 description: >
-  Read the task docs and project CLAUDE.md before answering or building, so recorded decisions come first. Use whenever someone resumes work, reports a bug, asks how something in the project works or where one item stands, or names a task doc. Phrases: "let's continue", "check the latest chat on this project". Project-wide "what's left" is unblock.
+  Read the task docs and project CLAUDE.md before answering or building. Use whenever someone resumes work, reports a bug, asks a deploy or production question, how something works or where one item stands, or names a task doc. Phrases: "let's continue", "check the latest chat on this project". Project-wide "what's left" is unblock.
 ---
 
 # Read Summary

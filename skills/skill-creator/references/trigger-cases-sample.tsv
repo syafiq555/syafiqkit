@@ -1,0 +1,60 @@
+e1	casual-message	the client asked if the commission report is ready, what do i tell him
+e2	casual-message	help me answer my manager's whatsapp about tomorrow's demo, keep it short
+e3	casual-message	can u write something to Sam saying the promo page is live now
+e4	gchat-format	let the whole project space know what we released today: price off promo, campaign times, and the cart message
+e5	gchat-format	post the weekly progress for the marketplace in our chat group, 4 items done and 2 waiting on the client
+e6	gchat-format	share the changelog with the team in google chat
+e7	read-summary	the payout export is showing the wrong bank name, look into it
+e8	read-summary	how does the late sale cutoff work again
+e9	read-summary	pick up where we left off on the refund page
+e10	read-summary	tasks/billing/invoices/current.md
+e11	unblock	what can i work on today that isn't waiting on the client
+e12	unblock	anything left for me to build on the marketplace?
+e13	unblock	which items are stuck and which ones can i do myself
+e14	uiux	the seller dashboard feels cluttered, can we make it nicer
+e15	uiux	users say the checkout page is confusing
+e16	uiux	the order list on mobile is hard to read, fix it
+e17	taste	make our company landing page look premium
+e18	casual-message	reply in the thread to Alex: yes the 18th is correct
+e19	design-handoff	write the prompt for our designer to redesign the profile page
+e20	read-summary	what's the status of the payment gateway go-live item
+s1	commit	save my staged changes to git with a good message
+s2	done	ok i think we're finished with this feature, wrap everything up properly
+s3	quick-done	tiny typo fix only, do the light wrap up
+s4	ship	this is ready, get it out to production
+s5	continue-session	my context is almost full, give me something to paste into a new session
+s6	doc-to-md	turn this scanned contract pdf into something i can grep
+s7	md-to-pdf	make a pdf of this markdown report with the diagrams rendered
+s8	docx-red-edits	put our changes into my boss's word file in red so he can see them
+s9	explainer-deck	i need slides to walk the client through how the payout cycle works
+s10	understanding-guide	these 6 research reports are way too much for me to read, help me get through them
+s11	excalidraw-board	draw our open questions as a whiteboard for tomorrow's discussion
+s12	score-loop	keep improving the landing copy until a fresh judge gives it at least 18 out of 20
+s13	haiku	spin up a bunch of cheap agents to check every row in the register
+s14	taste	our portfolio site looks like every other AI-made template, make it stand out
+s15	impeccable	run impeccable critique on the pricing page
+s16	emil-animate	the modal just pops in, give it a proper entrance
+s17	emil-remove-animations	the app feels sluggish because everything slides around, what should we cut
+s18	emil-gestures	the bottom sheet doesn't follow my finger when i drag it
+s19	emil-mobile-native	on my phone the buttons stay highlighted after i tap them and the page zooms when i type
+s20	design-handoff	write up what the screen needs so our freelance designer can design it
+s21	brainstorming	we want a referral programme but no idea how it should work yet, lets explore
+s22	task-summary	record what we decided today in the task doc
+s23	update-claude-docs	remember this gotcha about the docker mysql host for future sessions
+s24	update-plugin	the skill fired at the wrong time, fix it in the plugin
+s25	skill-creator	i keep doing this deploy checklist by hand, make it reusable as a skill
+s26	condense-task-doc	this current.md is massive, trim it down
+s27	setup-tracker	the client keeps losing track of what they owe us, build a shared sheet for it
+s28	watch-sheets	ping me when the client writes something new on the tracker
+s29	uat-script	prepare test scenarios for the client to sign off the new module
+s30	user-manual	the staff need a step by step guide with screenshots for the new system
+s31	weekly-report	what do i send my lead for this week's report
+s32	pull-db	i want production data on my local machine to debug this
+s33	reclaim-disk	my mac says the disk is almost full
+s34	patch-advisory	is our server affected by this new openssl CVE
+s35	posthog-replay-frames	find out where this one customer got stuck in posthog
+s36	headless-watch	every 10 minutes check if the site is down and only tell me on telegram if it is
+s37	judgement	i found another bug while fixing this one, should i fold it in
+s38	notes-summary	log what my boss said about my promotion in our 1:1
+s39	sign-pdf	put my signature on this form and initial each page
+s40	motion-clip	make a 30 second promo video from our app screens with music
