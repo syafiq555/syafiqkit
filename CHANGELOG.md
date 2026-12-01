@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.510.21
+
+**`product-still` makes branded bar charts from data.**
+- `scripts/bar-chart.mjs` turns one JSON config into a sorted single-series bar chart in the brand's fonts, colours and logo, with a highlighted focus row and note, a dashed reference line and source notes, as a 1200 px desktop and a 1080 x 1350 phone PNG. It refuses a phone layout that overflows and warns when the brand fonts did not load. Example config in `templates/examples/bar-chart.example.json`.
+- Step 1 says what makes such a chart hold up: a title the bars alone prove, per-unit ratios checked like for like, thin groups named in the notes, pooled groups last.
+- `render.cjs` and the new script fall back to the installed Chrome when Playwright's own browser is not downloaded.
+
 ## 1.510.20
 
 **`headless-watch` alerts say whether a reply reaches Claude.**

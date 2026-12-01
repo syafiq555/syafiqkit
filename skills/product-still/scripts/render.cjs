@@ -16,7 +16,10 @@ const [html, out, w, h, transparent] = process.argv.slice(2);
 if (!html || !out || !w || !h) { console.error('usage: node render.cjs <html> <out.png> <width> <height> [1]'); process.exit(1); }
 const isTransparent = transparent === '1';
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch().catch((error) => {
+    if (!/Executable doesn't exist/.test(String(error))) throw error;
+    return chromium.launch({ channel: 'chrome' });
+  });
   const page = await browser.newPage({ viewport: { width: +w, height: +h }, deviceScaleFactor: 2 });
   const missing = [], errors = [];
   page.on('requestfailed', (r) => missing.push(r.url()));

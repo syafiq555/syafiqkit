@@ -75,7 +75,7 @@ These skills accept explicit user command:
 | `sign-pdf` | Sign and date a PDF form with the user's own signature image, after they confirm it; writes a copy, never sends. Certificate signing and form filling are not it |
 | `excalidraw-board` | Task doc or worklist → black-and-white Excalidraw board. Charts are `dataviz` |
 | `motion-clip` | Designed launch, promo or explainer video as code, storyboard and sound approved first. Test-run recordings are `setup-playwright` |
-| `product-still` | Designed still from real captured screens, rendered to PNG with phone and transparent variants. Video is `motion-clip` |
+| `product-still` | Designed still from real captured screens, or a branded bar chart from data (`scripts/bar-chart.mjs`), rendered to PNG with phone and transparent variants. Video is `motion-clip` |
 | `carousel-builder` | TikTok or Instagram photo carousel as HTML slides rendered to JPEG, with measured safe-zone, cap-height, clipping, font and copy checks that fail the build. One image is `product-still` |
 | `setup-tracker` | Shared tracker sheet for a project or master, built from a JSON config. UAT scripts and huddles are out of scope |
 | `watch-sheets` | One check of shared sheets on a repeating loop; `AskUserQuestion` only when it is our turn. Building a tracker is `setup-tracker` |

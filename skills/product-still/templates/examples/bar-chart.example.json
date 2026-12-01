@@ -1,0 +1,35 @@
+{
+  "name": "coffee-share",
+  "out": "out",
+  "brand": {
+    "primary": "#1F4E79",
+    "focus": "#3B78B5",
+    "dark": "#0E2238",
+    "muted": "#4D6378",
+    "highlight": "#E6EEF6",
+    "hairline": "#D8E2EC",
+    "titleFont": "DM Serif Display",
+    "bodyFont": "DM Sans",
+    "fontsHref": "https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600&family=DM+Serif+Display&display=block",
+    "kicker": "EXAMPLE INSIGHTS",
+    "wordmark": "Example",
+    "markSvg": null
+  },
+  "title": { "desktop": ["Town C drinks by far the least coffee"], "phone": ["Town C drinks by far", "the least coffee"] },
+  "subtitle": { "desktop": ["Share of each town's drinks that are coffee"], "phone": ["Share of each town's drinks", "that are coffee"] },
+  "chart": {
+    "max": 0.8,
+    "format": { "type": "percent" },
+    "reference": { "value": 0.41, "label": "All towns 41%" },
+    "rows": [
+      { "name": "Town A", "count": "120 cafes", "value": 0.58 },
+      { "name": "Town B", "count": "95 cafes", "value": 0.44 },
+      { "name": "Town C", "count": "40 cafes", "value": 0.12, "focus": true, "note": "Nearly half are tea (46%)" },
+      { "name": "Other towns", "count": "60 cafes", "value": 0.39 }
+    ]
+  },
+  "notes": {
+    "desktop": ["Source: made-up example data, December 2026. Each cafe counts once.", "Towns with fewer than 30 cafes are grouped as \"Other towns\"."],
+    "phone": ["Source: made-up example data, Dec 2026.", "Each cafe counts once.", "Towns under 30 cafes grouped as \"Other towns\"."]
+  }
+}
