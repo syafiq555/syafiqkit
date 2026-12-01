@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.510.19
+
+**`product-still` keeps a small logo sharp.**
+- Step 1 checks the logo's pixel size against its 2x render size. With only a small raster, it looks for a vector, then redraws the mark as an SVG measured against the raster (alpha-mask grid, then a pixel-difference check) instead of shrinking or upscaling it, and says auto-tracing works only from a large source.
+
 ## 1.510.18
 
 **Google Chat sends stop failing on mixed attachments.**
