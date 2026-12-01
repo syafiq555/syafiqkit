@@ -1,9 +1,7 @@
 ---
 name: gchat-format
 description: >
-  Convert Markdown or plain text into Google Chat formatting for a document posted to a space:
-  release notes, changelogs, status updates. Use for "update to the group", "send to team", "post
-  this in Chat", "format this for Google Chat". A message to a named person is casual-message.
+  Format a document posted to a Google Chat space: release notes, changelogs, status updates. Use whenever a whole team or group should hear several things at once (what shipped, figures, asks), even if they say "tell the team" rather than "update". Phrases: "update to the group", "post this in Chat". One reply to a person is casual-message.
 ---
 
 # Google Chat Formatter

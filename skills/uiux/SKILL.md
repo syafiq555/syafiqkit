@@ -1,10 +1,7 @@
 ---
 name: uiux
 description: >
-  Design judgement for UI and UX work: polish, redesign, critique a screen with no edits, research how
-  other apps solve it, pre-launch site check. Fires on a screenshot with "can improve this" or "why does
-  it look like this", "use design skills", "this looks boring". Landing pages go to taste; a brief for
-  another designer to design-handoff.
+  Design judgement for app screens: polish, redesign, critique, research other apps, pre-launch check. Use whenever someone finds a screen ugly, cluttered, confusing or hard to read and wants it fixed, even if they never say "design". Phrases: "use design skills", "this looks boring". Landing pages go to taste; a designer's brief to design-handoff.
 ---
 
 # Apply Design Judgement

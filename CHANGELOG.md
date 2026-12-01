@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.510.29
+
+**Five skills now fire on more ways of asking: `/casual-message`, `/gchat-format`, `/read-summary`, `/unblock` and `/uiux`.**
+- Each description now says when to use the skill ("whenever someone reports a bug", "whenever a screen is cluttered or hard to read and they want it fixed"), not only the phrases people type.
+- Tested on 20 everyday requests, three runs each: 57 of 60 went to the right skill, up from 51 with the old wording. A bug report and "what's the status of X" used to go to no skill and now open the project's docs first.
+- `/update-plugin` now says to keep the concrete things a skill acts on (a WhatsApp reply, a team thread) beside the "when to use" line, since cutting them made two requests miss in the test.
+
 ## 1.510.28
 
 **New and edited skill descriptions say when to use the skill, not only what people type.**

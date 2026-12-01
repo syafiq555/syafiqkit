@@ -1,9 +1,7 @@
 ---
 name: unblock
 description: >
-  List what you can build now, what is waiting on someone and what needs a decision, across every open
-  item in a project's task docs, checked against git, tracker and chat; then build the can-do items on a
-  go. Fires on "what's unblocking", "any development I can do", "what else left", "what's next?".
+  List what can be built now, what waits on others and what needs a decision, across a project's open items, checked against git, tracker, chat; then build the can-do items. Use whenever someone wants to know what is left or what to pick up next across a project. Phrases: "any development I can do", "what's next?". One item's status is read-summary.
 ---
 
 # Unblock

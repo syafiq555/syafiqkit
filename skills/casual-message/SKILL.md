@@ -1,9 +1,7 @@
 ---
 name: casual-message
 description: >
-  Write a short message in the sender's own voice to a named person or small group: a WhatsApp reply, a Chat
-  DM, a reply on a team thread. Use for "reply to X", "tell Y that...", "what should we reply", "make it
-  sound like me". A post to a space with several points (status, figures, an ask) is gchat-format.
+  Write a short message in the sender's own voice to a person or small group: a WhatsApp reply, a Chat DM, a reply on a team thread. Use whenever someone wants to answer, nudge or tell someone, even if they never say "message". Phrases: "reply to X", "what should we reply", "make it sound like me". A multi-point post to a space is gchat-format.
 ---
 
 # Casual Message

@@ -1,9 +1,7 @@
 ---
 name: read-summary
 description: >
-  Read the task docs and project CLAUDE.md before answering, investigating or implementing, so
-  recorded decisions and gotchas come first. Triggers: "let's continue", "do the next steps", "check the
-  latest chat on this project", a bug report, a deploy question, a task doc path. Not for a project-wide "what's blocked" (unblock).
+  Read the task docs and project CLAUDE.md before answering or building, so recorded decisions come first. Use whenever someone resumes work, reports a bug, asks how something in the project works or where one item stands, or names a task doc. Phrases: "let's continue", "check the latest chat on this project". Project-wide "what's left" is unblock.
 ---
 
 # Read Summary
