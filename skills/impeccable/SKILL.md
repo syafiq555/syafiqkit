@@ -2,8 +2,8 @@
 name: impeccable
 description: >
   Design director's toolkit for any frontend or native screen: critique, polish, bolder, quieter,
-  audit and other commands. Use only when the user asks for impeccable or one of its commands by
-  name. Phrases: "use design skills". Runs beside uiux and taste. A public page's look goes to
+  audit and other commands. Use only when the user names impeccable or one of its commands, or
+  says "use design skills" (then beside uiux and taste). A public page's look goes to
   taste; an app screen to uiux.
 version: 4.10.0
 license: Apache 2.0

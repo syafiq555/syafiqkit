@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.510.31
+
+**Review fixes to the new skill descriptions.**
+- `/impeccable` now says plainly that it runs when you name it or one of its commands, or say "use design skills" (beside `/uiux` and `/taste`), instead of a "by name only" line that contradicted its own phrase.
+- Shorter, clearer wording on `/commit`, `/commit-invoice-generator`, `/quick-done`, `/setup-tools`, `/judgement` and `/update-plugin`.
+- Small trims to the description-writing rules in `/update-plugin` and `/skill-creator`.
+
 ## 1.510.30
 
 **Every skill now says when to use it, not only what people type.** Start a new session to pick it up.

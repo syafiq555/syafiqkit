@@ -8,8 +8,8 @@ Related:
   - ../agent-architecture/current.md (sibling feature — dispatch and delegation; issue #27 closed from here)
   - ../doc-condensation/current.md (sibling feature — the pointer-defers-a-rule finding behind the deferred `skill-creator` item)
   - ../motion-clip/current.md (a skill created 2026-10-15 from one real run, then generalised after review)
-  - decisions/skill-listing-budget.md (descriptions sized to the 1% listing budget, 1.510.0)
-Last updated: 29/11/2026
+  - decisions/skill-listing-budget.md (descriptions sized to the 1% listing budget, 1.510.0; intent-style descriptions after an A/B test, 1.510.28 to 1.510.30)
+Last updated: 01/12/2026
 -->
 
 # Plugin Maintenance — Skill Authoring
@@ -70,7 +70,7 @@ How skills in this plugin get created, scoped against their siblings, and verifi
 
 **`casual-message` bans bullets that organise the sender's points, not bullets the recipient answers (#36, 23/11/2026).** The blanket "no bullet structure" joined four options into one comma-and-"atau" sentence the colleague couldn't answer point by point. Three or more alternatives answered item by item keep `- ` bullets (`* ` in Chat's composer, numbers in a client group); two options, and lists of what the sender did, steps or offers, stay prose. The threshold is three because two options read naturally inline ("pdf ke excel?"), and the tell includes back-to-back "... ke?" questions since that is the natural Malay shape and has no commas. Headless controls (status reply, steps, what-I-did, two options) all stayed prose.
 
-**Descriptions are budgeted as a set, not per skill (29/11/2026).** Claude Code's listing holds about 1% of the context window; the per-skill 1,536 cap never binds first. So each description stays at most 350 characters with the user's own trigger phrases, the plugin's total stays near 20,000, and hiding (`disable-model-invocation`) is reserved for entries nothing calls and the user asked to hide. Rubric, test harness and results: 📖 `decisions/skill-listing-budget.md`.
+**Descriptions are budgeted as a set, not per skill (29/11/2026).** Claude Code's listing holds about 1% of the context window; the per-skill 1,536 cap never binds first. So each description stays at most 350 characters, the plugin's total stays under 22,000 (21,166 at 1.510.30), and since 01/12/2026 each reads as what it does, the situations it serves as the user's intent ("whenever someone wants X, even if..."), then the user's own distinctive phrases (A/B: 116 vs 117 of 120 on 40 skills, 51 vs 57 of 60 on the five most confused), and hiding (`disable-model-invocation`) is reserved for entries nothing calls and the user asked to hide. Rubric, test harness and results: 📖 `decisions/skill-listing-budget.md`.
 
 ## Gotchas
 

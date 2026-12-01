@@ -2,7 +2,7 @@
 name: commit
 description: >
   Create git commits from staged changes, in single repos or multi-repo projects. Use whenever staged work is
-  ready to be recorded in git, even if they never say "commit". Phrases: "commit", "commit this", "commit
+  ready to be recorded in git. Phrases: "commit", "commit this", "commit
   staged changes". Pushes only on "commit and push" or "/commit push"; a plain commit never pushes.
 ---
 
