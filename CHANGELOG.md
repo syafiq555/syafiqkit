@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.510.32
+
+**`/motion-clip` films gain twelve optional story keys from a month of TikTok films: a wordmark end card, chat bubbles, a calendar card, a hook card, cuts and one-subtitle-at-a-time.**
+- New keys: `lockup.wordmark` (a wide logo at its own shape, no tile) and `lockup.lines`, `bubbles`, `calendar`, `hookPanel` and `hookLayout`, `screens[].hideStatus` and `via: 'cut'`, `subtitles.hide` and `subtitles.single` (one line at a time, short cues merged), caption `y` and `scale`, spotlight `fixedLine` and `dimColor`, and tap `size`. Listed in `references/premium-motion.md` § Story options from past films.
+- A story that uses none of them renders the same frames as before (12 stills compared byte for byte).
+- Rules that landed in 1.510.30 without a note: `/score-loop` settles before round 1 which screen text a size check covers (only text a ring or the voice points at, measured on the capital letter), judges a mid-transition frame once it settles, and sends a claim missing from the allowed list back to be checked against its source instead of scoring it false. `/motion-clip` keeps subtitles off an enlarged screen, one cue at a time and at least 0.8 s each, rings one large line, and gives parallel renders on one machine a slot each.
+
 ## 1.510.31
 
 **Review fixes to the new skill descriptions.**

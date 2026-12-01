@@ -354,9 +354,10 @@ function deviceGeometry() {
   return { screenW, screenH, w: screenW, h: screenH, topH, outerRadius: radius, screenRadius: radius };
 }
 
-function statusBar(x, y, w, h, fill) {
+function statusBar(x, y, w, h, fill, hidden) {
   g.fillStyle = fill;
   g.fillRect(x, y, w, h);
+  if (hidden) return;
   g.fillStyle = C.ink;
   g.font = font(h * 0.36, false);
   g.textAlign = 'left';
@@ -408,6 +409,7 @@ function screenAt(t) {
   const cur = list[i];
   if (i === 0) return [{ screen: cur, dx: 0, a: 1 }];
   const prev = list[i - 1];
+  if (cur.via === 'cut') return [{ screen: cur, dx: 0, a: 1 }];
   if (cur.via === 'fade') return [{ screen: prev, dx: 0, a: 1 }, { screen: cur, dx: 0, a: clamp((t - cur.from) / 0.18) }];
   const p = snappy(t - cur.from);
   return [{ screen: prev, dx: -0.3 * p, a: 1, dim: p }, { screen: cur, dx: 1 - p, a: 1, shadow: true }];
@@ -577,7 +579,7 @@ function drawDeviceFlat(t) {
       g.fillStyle = rgba(C.ink, 0.12);
       g.fillRect(x - geo.screenW * 0.03, sy, geo.screenW * 0.03, geo.screenH);
     }
-    if (STORY.frame === 'phone') statusBar(x, sy, geo.screenW, geo.topH, color(layer.screen.status || 'page'));
+    if (STORY.frame === 'phone') statusBar(x, sy, geo.screenW, geo.topH, color(layer.screen.status || 'page'), layer.screen.hideStatus);
     if (STORY.frame === 'browser') browserBar(x, sy, geo.screenW, geo.topH);
     const picture = img[layer.screen.name];
     if (picture) drawCover(picture, x, sy + geo.topH, geo.screenW, imgH);
@@ -627,16 +629,17 @@ function drawDeviceFlat(t) {
     const px = sx + fx * geo.screenW, py = sy + geo.topH + fy * imgH;
     const press = t >= tap.at ? 1 - snappy(t - tap.at - 0.12) : snappy(t - tap.show);
     const pressing = t >= tap.at && t < tap.at + 0.12;
-    const r = geo.screenW * pointer * (pressing ? 0.82 : 1) * clamp(press + (t >= tap.at ? 0.0001 : 0));
+    const ps = pointer * (tap.size ?? 1);
+    const r = geo.screenW * ps * (pressing ? 0.82 : 1) * clamp(press + (t >= tap.at ? 0.0001 : 0));
     g.fillStyle = rgba(C.ink, 0.28);
     g.strokeStyle = 'rgba(255,255,255,0.9)';
-    g.lineWidth = geo.screenW * pointer * (0.006 / 0.065);
+    g.lineWidth = geo.screenW * ps * (0.006 / 0.065);
     g.beginPath(); g.arc(px, py, Math.max(0, r), 0, Math.PI * 2); g.fill(); g.stroke();
     if (t >= tap.at) {
       const q = clamp((t - tap.at) / 0.45);
       g.strokeStyle = `rgba(255,255,255,${0.8 * (1 - q)})`;
-      g.lineWidth = geo.screenW * pointer * (0.008 / 0.065);
-      g.beginPath(); g.arc(px, py, geo.screenW * pointer * (1 + (0.12 / 0.065) * q), 0, Math.PI * 2); g.stroke();
+      g.lineWidth = geo.screenW * ps * (0.008 / 0.065);
+      g.beginPath(); g.arc(px, py, geo.screenW * ps * (1 + (0.12 / 0.065) * q), 0, Math.PI * 2); g.stroke();
     }
   }
   g.restore();
@@ -661,7 +664,7 @@ function spotlight(t, x, y, w, h) {
     g.beginPath();
     g.rect(x - w, y - h, w * 3, h * 3);
     roundRectPath(rx, ry, rw, rh, r);
-    g.fillStyle = rgba(shade(), (s.dim ?? (STORY.frame === 'browser' ? 0.4 : 0.55)) * a);
+    g.fillStyle = rgba(s.dimColor ? color(s.dimColor) : shade(), (s.dim ?? (STORY.frame === 'browser' ? 0.4 : 0.55)) * a);
     g.fill('evenodd');
     const picture = img[screenAt(t).slice(-1)[0].screen.name];
     const lift = 1 + (s.lift ?? 0.05) * a;
@@ -684,7 +687,7 @@ function spotlight(t, x, y, w, h) {
       g.drawImage(picture, c.sx + (rx - x) * c.k, c.sy + (ry - y) * c.ky, rw * c.k, rh * c.ky, -rw / 2, -rh / 2, rw, rh);
       g.restore();
       g.strokeStyle = rgba(C.accent, 0.9 * a);
-      g.lineWidth = w * 0.006;
+      g.lineWidth = s.fixedLine ? 3.5 * W / 1080 / ((L.vertical ? camera(t).z : 1) * lift) : w * 0.006;
       card();
       g.stroke();
     }
@@ -707,7 +710,7 @@ function cursorArrow(x, y, size, press) {
 }
 
 function captions(t) {
-  for (const c of STORY.captions) lines(c.rows, c.in, c.out, t, L.cap, L.capY, { caption: [c.in, c.out] });
+  for (const c of STORY.captions) lines(c.rows, c.in, c.out, t, c.scale == null ? L.cap : L.cap * c.scale, c.y == null ? L.capY : H * c.y, { caption: [c.in, c.out] });
 }
 
 function counters(t) {
@@ -736,11 +739,163 @@ function counters(t) {
 }
 
 function hook(t) {
-  const size = L.hook;
-  const cy = H * (L.vertical ? 0.44 : 0.46);
-  const x = L.vertical ? W / 2 : L.textX;
-  const opts = { maxWidth: L.vertical ? W * 0.9 : W - 2 * L.textX };
-  STORY.hook.forEach((h, i) => revealLine(h.text, x, cy + i * size * 1.15, size, color(h.color || 'ink'), h.in, h.out, t, opts));
+  const hl = STORY.hookLayout || {};
+  const size = L.hook * (hl.size ?? 1);
+  const cy = H * (hl.y ?? (L.vertical ? 0.44 : 0.46));
+  const x = hl.x != null ? W * hl.x : L.vertical ? W / 2 : L.textX;
+  const opts = { maxWidth: L.vertical ? W * (hl.maxW ?? 0.9) : W - 2 * L.textX };
+  const graded = STORY.hook.some((h) => h.scale != null || h.gap != null);
+  const rowY = [];
+  STORY.hook.forEach((h, i) => rowY.push(!graded ? cy + i * size * 1.15 : i === 0 ? cy : rowY[i - 1] + size * (h.scale ?? 1) * 1.15 + (h.gap ?? 0)));
+  const hp = STORY.hookPanel;
+  if (hp && STORY.hook.length) {
+    const t0 = Math.min(...STORY.hook.map((h) => h.in)), t1 = Math.max(...STORY.hook.map((h) => h.out));
+    const a = Math.min(1, clamp((t - t0) / 0.3 + 1)) * (1 - easeIn((t - t1) / 0.3));
+    if (a > 0) {
+      const first = STORY.hook[0], last = STORY.hook[STORY.hook.length - 1];
+      const top = cy - size * (first.scale ?? 1) * 1.15, bottom = rowY[rowY.length - 1] + size * (last.scale ?? 1) * 0.55;
+      const pw = W * (hp.w ?? 0.92);
+      g.save();
+      g.fillStyle = rgba(color(hp.fill || 'page'), (hp.alpha ?? 0.97) * a);
+      roundRect((L.vertical ? x : W / 2) - pw / 2, top, pw, bottom - top, size * (hp.radius ?? 0.4));
+      g.fill();
+      if (hp.line) { g.strokeStyle = rgba(color(hp.line), a); g.lineWidth = (hp.lineWidth ?? 4) * W / 1080; g.stroke(); }
+      g.restore();
+    }
+  }
+  const push = hl.amount ? 1 + hl.amount * clamp((t + 1) / (hl.span ?? 3.5)) : 1;
+  g.save();
+  if (push !== 1) { g.translate(x, cy); g.scale(push, push); g.translate(-x, -cy); }
+  STORY.hook.forEach((h, i) => revealLine(h.text, x, rowY[i], size * (h.scale ?? 1), color(h.color || 'ink'), h.in, h.out, t, opts));
+  g.restore();
+}
+
+function bubbles(t) {
+  const b = STORY.bubbles;
+  if (!b) return;
+  const size = (b.size ?? 54) * W / 1080;
+  b.items.forEach((item) => {
+    const enter = playful(t - item.in);
+    const leave = item.out == null ? 0 : easeIn((t - item.out) / 0.25);
+    if (enter <= 0 || leave >= 1) return;
+    const right = (item.align ?? b.align) === 'right';
+    g.save();
+    g.font = font(size, false);
+    const padX = size * 0.7, padY = size * 0.5;
+    const w = g.measureText(item.text).width + padX * 2, h = size + padY * 2;
+    const x = W * (item.x ?? b.x ?? (right ? 0.91 : 0.09)), y = H * item.y;
+    const s = Math.min(1.06, enter) * (1 - leave * 0.1);
+    g.globalAlpha = Math.min(1, enter * 2) * (1 - leave);
+    g.translate(x, y + h / 2);
+    g.scale(s, s);
+    g.translate(0, -h / 2);
+    const left = right ? -w : 0;
+    g.shadowColor = 'rgba(0,0,0,0.35)'; g.shadowBlur = size * 0.3; g.shadowOffsetY = size * 0.08;
+    g.fillStyle = color(item.fill || b.fill || 'surface');
+    g.beginPath();
+    roundRectPath(left, 0, w, h, size * 0.7);
+    g.fill();
+    g.shadowColor = 'transparent';
+    g.fillStyle = color(item.color || b.color || 'ink');
+    g.textAlign = 'left';
+    g.textBaseline = 'middle';
+    g.fillText(item.text, left + padX, h / 2 + size * 0.04);
+    g.restore();
+  });
+}
+
+function cardPanel(x0, y0, w, h, a) {
+  const k = W / 1080;
+  g.save();
+  g.globalAlpha = a;
+  g.shadowColor = rgba(C.ink, 0.12);
+  g.shadowBlur = 40 * k;
+  g.shadowOffsetY = 12 * k;
+  g.fillStyle = C.surface;
+  roundRect(x0, y0, w, h, 48 * k);
+  g.fill();
+  g.shadowColor = 'transparent';
+  g.strokeStyle = C.line;
+  g.lineWidth = 4 * k;
+  roundRect(x0, y0, w, h, 48 * k);
+  g.stroke();
+  g.restore();
+}
+
+function cardAlpha(t, from, to) {
+  if (t < from - 0.05 || t > to + 0.4) return 0;
+  return Math.max(0, Math.min(smooth(t - from), 1 - easeIn((t - to) / 0.3)));
+}
+
+function calendarCard(t) {
+  const c = STORY.calendar;
+  if (!c) return;
+  const k = W / 1080;
+  const days = c.days ?? 30, offset = c.offset ?? 0, rowH = (c.rowH ?? 96) * k;
+  const rows = Math.ceil((offset + days) / 7);
+  const y0 = H * (c.y0 ?? 0.13);
+  const y1 = c.y1 != null ? H * c.y1 : y0 + 262 * k + (rows - 1) * rowH + 144 * k;
+  const a = cardAlpha(t, c.from, c.to);
+  if (a <= 0) return;
+  const mid = (y0 + y1) / 2, push = 1 + 0.03 * clamp((t - c.from) / (c.to - c.from));
+  g.save();
+  g.translate(W / 2, mid);
+  g.scale(push, push);
+  g.translate(-W / 2, -mid);
+  const w = W * (c.w ?? 0.88), x0 = W / 2 - w / 2;
+  cardPanel(x0, y0, w, y1 - y0, a);
+  const cell = (w - 80 * k) / 7, gx = x0 + 40 * k;
+  if (c.title) revealLine(c.title, W / 2, y0 + 100 * k, 66 * k, C.ink, c.from + 0.1, c.to, t, { align: 'center' });
+  g.save();
+  g.globalAlpha = a;
+  g.textAlign = 'center';
+  g.textBaseline = 'alphabetic';
+  g.font = font(46 * k, false);
+  g.fillStyle = C.inkMuted;
+  (c.weekdays || ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']).forEach((d, i) => g.fillText(d, gx + cell * (i + 0.5), y0 + 178 * k));
+  g.font = font(46 * k, true);
+  for (let d = 1; d <= days; d++) {
+    const slot = offset + d - 1, col = slot % 7, row = Math.floor(slot / 7);
+    const cx = gx + cell * (col + 0.5), by = y0 + 262 * k + row * rowH;
+    if (d === c.circle) {
+      const p = Math.max(0, Math.min(1.1, playful(t - (c.circleIn ?? c.from + 0.6))));
+      if (p > 0) {
+        g.save();
+        g.translate(cx, by - 16 * k);
+        g.scale(p, p);
+        g.beginPath();
+        g.arc(0, 0, cell * 0.29, 0, Math.PI * 2);
+        g.fillStyle = C.accentSoft;
+        g.fill();
+        g.lineWidth = 7 * k;
+        g.strokeStyle = C.accent;
+        g.stroke();
+        g.restore();
+      }
+      g.fillStyle = C.accent;
+    } else g.fillStyle = C.inkMuted;
+    g.fillText(String(d), cx, by);
+  }
+  g.restore();
+  const lp = c.label ? Math.min(1.05, playful(t - (c.labelIn ?? c.from + 1.2))) : 0;
+  if (lp > 0) {
+    const size = 48 * k;
+    g.save();
+    g.globalAlpha = a;
+    g.font = font(size, true);
+    const pw = g.measureText(c.label).width + size * 1.6, ph = size * 1.9;
+    g.translate(W / 2 + (c.labelDx ?? 0) * k, y1 - 78 * k);
+    g.scale(lp, lp);
+    g.fillStyle = C.accent;
+    roundRect(-pw / 2, -ph / 2, pw, ph, ph / 2);
+    g.fill();
+    g.fillStyle = C.surface;
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.fillText(c.label, 0, size * 0.04);
+    g.restore();
+  }
+  g.restore();
 }
 
 function numberScene(t) {
@@ -805,7 +960,11 @@ function lockup(t) {
   if (!lk) return;
   const p = playful(t - lk.at);
   if (p <= 0) return;
-  const size = L.vertical ? W * 0.3 : H * 0.3;
+  const wordmark = lk.wordmark && img.logo;
+  const lkScale = lk.scale ?? 1;
+  const logoW = wordmark ? Math.min(W * 0.9, (L.vertical ? W : H) * 0.62 * lkScale * (lk.logoScale ?? 1)) : 0;
+  const logoH = wordmark ? logoW * img.logo.naturalHeight / img.logo.naturalWidth : 0;
+  const size = wordmark ? logoH : (L.vertical ? W * 0.3 : H * 0.3) * lkScale;
   const cx = W / 2, cy = H * (lk.cy ?? (L.vertical ? 0.42 : 0.38));
   const drift = 1 + (lk.drift ?? 0.03) * Math.max(0, t - lk.at) / Math.max(1, STORY.duration - lk.at);
   g.save();
@@ -816,16 +975,30 @@ function lockup(t) {
     g.save();
     g.translate(cx, cy);
     g.scale(p, p);
-    g.globalCompositeOperation = STORY.logoBlend || 'multiply';
-    g.drawImage(img.logo, -size / 2, -size / 2, size, size);
+    g.globalCompositeOperation = wordmark ? 'source-over' : (STORY.logoBlend || 'multiply');
+    if (wordmark) g.drawImage(img.logo, -logoW / 2, -logoH / 2, logoW, logoH);
+    else g.drawImage(img.logo, -size / 2, -size / 2, size, size);
     g.restore();
   }
-  const word = L.vertical ? W * 0.11 : H * 0.11;
+  const word = (L.vertical ? W * 0.11 : H * 0.11) * lkScale;
   const opts = { align: 'center', maxWidth: W * 0.9 };
-  revealLine(lk.name, cx, cy + size * 0.42 + word * 0.6, word, C.ink, lk.at + 0.3, null, t, opts);
-  if (lk.line) {
-    revealLine(lk.line, cx, cy + size * 0.42 + word * (1.23 + 0.32 * (lk.lineScale || 1)), word * 0.32 * (lk.lineScale || 1), color(lk.lineColor || 'inkMuted'), lk.at + (lk.lineDelay ?? 0.6), null, t,
-      { ...opts, heading: false });
+  if (!wordmark && !lk.lines) {
+    revealLine(lk.name, cx, cy + size * 0.42 + word * 0.6, word, C.ink, lk.at + 0.3, null, t, opts);
+    if (lk.line) {
+      revealLine(lk.line, cx, cy + size * 0.42 + word * (1.23 + 0.32 * (lk.lineScale || 1)), word * 0.32 * (lk.lineScale || 1), color(lk.lineColor || 'inkMuted'), lk.at + (lk.lineDelay ?? 0.6), null, t,
+        { ...opts, heading: false });
+    }
+  } else {
+    const base = wordmark ? cy + logoH / 2 + word * 0.05 : cy + size * 0.42 + word * 0.6;
+    if (!wordmark) revealLine(lk.name, cx, base, word, C.ink, lk.at + 0.3, null, t, opts);
+    let y = base + word * 0.63;
+    (lk.lines || (lk.line ? [lk.line] : [])).forEach((entry, i) => {
+      const text = typeof entry === 'string' ? entry : entry.text;
+      const lineSize = word * 0.32 * (typeof entry === 'string' ? (lk.lines ? 1 : (lk.lineScale || 1)) : (entry.scale ?? 1));
+      y += i === 0 ? lineSize : lineSize * 1.4;
+      revealLine(text, cx, y, lineSize, color((typeof entry === 'object' && entry.color) || lk.lineColor || 'inkMuted'), lk.at + (lk.lineDelay ?? 0.6) + i * 0.12, null, t,
+        { ...opts, heading: false });
+    });
   }
   g.restore();
 }
@@ -1075,13 +1248,35 @@ function subtitleGroups(words, per) {
   return groups;
 }
 
+function activeLine(t) {
+  let li = -1;
+  spoken.forEach((w, i) => { if (w.length && t >= w[0].start - 0.05) li = i; });
+  return li;
+}
+
+function mergeShort(groups, minSpan) {
+  const out = [];
+  for (let i = 0; i < groups.length; i++) {
+    let cur = groups[i];
+    while (i + 1 < groups.length && groups[i + 1][0].start - cur[0].start < minSpan && cur.length + groups[i + 1].length <= 4) { cur = cur.concat(groups[i + 1]); i++; }
+    out.push(cur);
+  }
+  if (out.length > 1) {
+    const last = out[out.length - 1], prev = out[out.length - 2];
+    if (last[last.length - 1].end + 0.4 - last[0].start < minSpan && prev.length + last.length <= 5) { out.pop(); out[out.length - 1] = prev.concat(last); }
+  }
+  return out;
+}
+
 function subtitles(t) {
   const s = STORY.subtitles;
   if (!s || !spoken.length || (s.until != null && t > s.until)) return;
+  if ((s.hide || []).some(([a, b]) => t >= a && t < b)) return;
   const per = s.words || 3;
-  for (const words of spoken) {
+  const shown = s.single ? [spoken[activeLine(t)]].filter(Boolean) : spoken;
+  for (const words of shown) {
     if (!words.length || t < words[0].start - 0.05 || t > words[words.length - 1].end + 0.4) continue;
-    const groups = subtitleGroups(words, per);
+    const groups = s.single ? mergeShort(subtitleGroups(words, per), s.mergeUnder ?? 0.8) : subtitleGroups(words, per);
     let k = 0;
     while (k + 1 < groups.length && t >= groups[k + 1][0].start - 0.05) k++;
     const group = groups[k];
@@ -1221,7 +1416,7 @@ function motionAt(t) {
   const d = 1 / 60;
   const a = camera(t), b = camera(t + d);
   let m = Math.abs(a.z - b.z) * 2 + Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
-  for (const s of STORY.screens.slice(1)) if (s.via !== 'fade' && t > s.from && t < s.from + 0.6) m += Math.abs(snappy(t + d - s.from) - snappy(t - s.from));
+  for (const s of STORY.screens.slice(1)) if (s.via !== 'fade' && s.via !== 'cut' && t > s.from && t < s.from + 0.6) m += Math.abs(snappy(t + d - s.from) - snappy(t - s.from));
   m += Math.abs(smooth(t + d - STORY.device.enter) - smooth(t - STORY.device.enter));
   m += Math.abs(easeIn((t + d - STORY.device.leave) / 0.45) - easeIn((t - STORY.device.leave) / 0.45));
   for (const p of STORY.photos) if (t > p.from && t < p.from + 0.8) m += Math.abs(spring(t + d - p.from, 120, 22) - spring(t - p.from, 120, 22));
@@ -2263,12 +2458,14 @@ function drawFrame(t) {
   backdrops(t);
   opening(t);
   hook(t);
+  bubbles(t);
   drawDevice(t);
   captions(t);
   counters(t);
   photos(t);
   numberScene(t);
   statScene(t);
+  calendarCard(t);
   products(t);
   explainer(t);
   mascot(t);
@@ -2309,7 +2506,7 @@ function draw(t) {
 
 function buildCues() {
   const s = STORY, m = s.music, d = s.device;
-  const pushes = s.screens.filter((x, i) => i > 0 && x.via !== 'fade').map((x) => ({ at: x.from - 0.05, length: 0.35, rising: true, gain: 0.07, pan: 0.4 }));
+  const pushes = s.screens.filter((x, i) => i > 0 && x.via !== 'fade' && x.via !== 'cut').map((x) => ({ at: x.from - 0.05, length: 0.35, rising: true, gain: 0.07, pan: 0.4 }));
   const cues = {
     bpm: m.bpm, mood: m.mood, duration: s.duration, groove: m.groove, hats_from: m.hatsFrom, intro_bell: m.introBell,
     taps: s.screens.length ? s.taps.map((x) => x.at) : [],

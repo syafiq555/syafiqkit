@@ -17,6 +17,26 @@ The moves split by whether they help a viewer follow the screen or only dress th
 | `photos: [{ file, from, to, rows, focus, zoom, origin, drift, scrim, accent }]` | context | A full-frame photo opens from a card at `origin`, drifts (`zoom` from-to, `focus` point), and with `rows` carries white captions over a dark scrim. One spanning 0 to `device.enter` replaces the hook |
 | `products: { from, to, files, y, every }` | context | Packshots on white cards pop in one by one, usually under the lockup |
 
+## Story options from past films {#story-options}
+
+Ported from the Autorentic TikTok films' own copies of the engine (weeks 2 to 4). Each key is optional, and a story that omits it renders the same frames as before. Positions written `x` and `y` are fractions of the frame, and sizes scale with the frame width, so they hold at every output size.
+
+| Field | What it does |
+|---|---|
+| `lockup: { wordmark: true, logoScale, scale }` | Draws a wide logo at its own aspect ratio with a plain blend (no tile, no `logoBlend`) and drops the `name` line. `logoScale` sizes the logo (1 is 62% of the frame width in 9:16), `scale` sizes the whole lockup |
+| `lockup: { lines: ['text', { text, scale, color }] }` | Several small lines under the logo, each optionally smaller or tinted; they enter 0.12 s apart. `line`, `lineScale` and `lineColor` still work when `lines` is absent |
+| `bubbles: { size, x, fill, color, align, items: [{ text, in, out, y, x, align, fill, color }] }` | Chat message bubbles that pop in at `in` and leave at `out`. `y` and `x` are fractions of the frame; `align: 'right'` anchors the bubble's right edge (a reply from the other side). Drawn behind the device |
+| `screens: [{ hideStatus: true }]` | A phone screen keeps its status band colour but loses the clock and battery (a screenshot that already carries its own) |
+| `screens: [{ via: 'cut' }]` | An instant cut to the screen: no push, fade or whoosh |
+| `subtitles: { hide: [[from, to], ...] }` | Time windows with no subtitle, for a caption or card that owns the bottom of the frame |
+| `subtitles: { single: true, mergeUnder }` | Shows one spoken line at a time (the latest to start) instead of every line still inside its tail, and merges groups starting under `mergeUnder` seconds (0.8) apart into one cue of up to four words, so a fast clause is not flashed as three one-word cues. `check` measures the unmerged groups, so it may still warn about a cue this merges |
+| `captions: [{ y, scale }]` | A caption at its own height (`y`, fraction of the frame) and size (`scale`, a multiple of the caption size) |
+| `calendar: { from, to, title, weekdays, offset, days, circle, circleIn, label, labelIn, labelDx, y0, y1, rowH, w }` | A month card on a white panel: `offset` is the weekday column of day 1 (0 is the first weekday), `circle` the day ringed from `circleIn`, `label` a pill that pops in from `labelIn`. `y0` and `y1` are fractions of the frame height (`y1` fits the rows when omitted) |
+| `hookPanel: { w, alpha, fill, radius, line, lineWidth }` | A rounded card behind the hook (`fill` and `line` are colour names; the card runs from the first hook line's `in` to the last `out`) |
+| `hookLayout: { x, y, size, maxW, amount, span }` | Moves the hook (`x`, `y` fractions; `size` a multiple; `maxW` the vertical width fraction) and adds a slow push-in (`amount`, such as 0.07, over `span` seconds, 3.5 by default). A hook line may also carry `scale` and `gap` (extra pixels before it) |
+| `spotlights: [{ fixedLine: true, dimColor }]` | `fixedLine` keeps the outline of the lifted target the same thickness whatever the camera zoom and `lift` (otherwise it grows with both); `dimColor` is the colour name of the dim layer (default is the page shade) |
+| `taps: [{ size }]` | A multiple of the pointer's size for one tap (1 by default) |
+
 ## Getting the rectangles {#rectangles}
 
 A spotlight `rect` is in fractions of the screenshot. Overlay a grid on the shot (`ffmpeg -i shot.png -vf "scale=390:844,drawgrid=w=39:h=84.4:t=1:c=red@0.5"`, ten cells each way) and read the target off it, or record the element's box in the capture spec as `taps.json` already does. Check every spotlight on a still: a rect a row off lights up the wrong control and reads as confident.
