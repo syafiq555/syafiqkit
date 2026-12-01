@@ -180,7 +180,7 @@ record_failure() {
   echo "$n" > "$JOB/fails"
   log "FAIL ($n in a row): $reason${detail:+ | $detail}"
   if [ "$n" -eq "$FAIL_ALERT_AFTER" ]; then
-    send "The watcher itself is failing ($n runs in a row): $reason. Details in $JOB/run.log" || true
+    send "The watcher itself is failing ($n runs in a row): $reason. Details in $JOB/run.log. $(reply_hint)" || true
   fi
 }
 
@@ -294,6 +294,14 @@ do_run() {
   after_success
 }
 
+reply_hint() {
+  if [ "$ALERT" = "telegram" ] && pgrep -f 'claude.*channels.*plugin:telegram' >/dev/null 2>&1; then
+    echo "A Claude Telegram session is open right now, so replies here reach it."
+  else
+    echo "Replies here go unread. For status, ask Claude on the Mac (watcher.sh report $NAME)."
+  fi
+}
+
 after_success() {
   local n today
   n=$(cat "$JOB/fails" 2>/dev/null || echo 0)
@@ -303,7 +311,7 @@ after_success() {
   rm -f "$JOB/fails"
   today=$(date +%F)
   if [ "$HEARTBEAT" = "daily" ] && [ "$(cat "$JOB/heartbeat" 2>/dev/null)" != "$today" ]; then
-    send "Watching today, first check OK at $(date +%H:%M). Silence after this means nothing needed you. To stop: ask Claude to stop the $NAME watcher, or run: bash ~/.claude/watchers/bin/watcher.sh uninstall $NAME" && echo "$today" > "$JOB/heartbeat"
+    send "Watching today, first check OK at $(date +%H:%M). Silence after this means nothing needed you. $(reply_hint) Stop command: bash ~/.claude/watchers/bin/watcher.sh uninstall $NAME" && echo "$today" > "$JOB/heartbeat"
   fi
   return 0
 }
@@ -334,7 +342,7 @@ do_report() {
   msg=$(jq -r '.structured_output.message // empty' "$out")
   cost=$(jq -r '.total_cost_usd // 0' "$out")
   [ -n "$msg" ] || die "the summary came back empty; see $out"
-  if send "Status: $msg"; then log "report sent (\$$cost)"; echo "sent"
+  if send "Status: $msg $(reply_hint)"; then log "report sent (\$$cost)"; echo "sent"
   else echo "send failed; see $JOB/run.log" >&2; exit 1; fi
 }
 
@@ -405,7 +413,7 @@ case "$cmd" in
     touch "$JOB/.force"
     if launchctl kickstart -k "gui/$(id -u)/$LABEL"; then echo "started $LABEL now; see $JOB/run.log"
     else rm -f "$JOB/.force"; echo "not started: is $LABEL installed? (watcher.sh install $NAME)" >&2; exit 1; fi ;;
-  test-alert) send "Test alert: this is where the watcher's alerts will arrive." && echo "sent" || { echo "send failed; see $JOB/run.log"; exit 1; } ;;
+  test-alert) send "Test alert: this is where the watcher's alerts will arrive. $(reply_hint)" && echo "sent" || { echo "send failed; see $JOB/run.log"; exit 1; } ;;
   report) do_report ;;
   status) printf 'scheduled: %s\nfailures: %s\nunsent alert held: %s\n' "$(launchctl print "gui/$(id -u)/$LABEL" >/dev/null 2>&1 && echo yes || echo no)" "$(cat "$JOB/fails" 2>/dev/null || echo 0)" "$([ -s "$JOB/unsent.txt" ] && echo yes || echo no)"; tail -5 "$JOB/run.log" 2>/dev/null ;;
   *) die "unknown command $cmd" ;;

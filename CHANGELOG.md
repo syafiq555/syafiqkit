@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.510.20
+
+**`headless-watch` alerts say whether a reply reaches Claude.**
+- The test alert, the morning message, failure alerts and `report` add one line: replies reach Claude while a Telegram Channels session is open, otherwise they go unread and status is `watcher.sh report <name>` on the Mac. The setup step tells the user the alert chat is one-way, since the bot looks like a conversation.
+
 ## 1.510.19
 
 **`product-still` keeps a small logo sharp.**
