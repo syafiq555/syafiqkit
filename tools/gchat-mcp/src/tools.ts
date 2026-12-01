@@ -355,6 +355,10 @@ export function registerTools(
   const prepare = async ({ space, text: body, files: paths, thread }: z.infer<z.ZodObject<typeof sendInput>>) => {
     const attachments = (paths ?? []).map(checkSendFile)
     if (!body.trim() && !attachments.length) throw new Error('Give text, files, or both. Nothing was sent.')
+    const notMedia = attachments.filter((f) => !/^(image|video)\//.test(f.contentType))
+    if (attachments.length > 1 && notMedia.length) {
+      throw new Error(`Google Chat sends several files in one message only when every one is an image or video, and ${notMedia.map((f) => f.name).join(', ')} is not. Send each such file in a message of its own, then the images and videos together. Nothing was sent.`)
+    }
     const s = await chat.resolveSpace(space)
     if (thread && !thread.startsWith(`${s.name}/threads/`)) throw new Error(`Thread ${thread} is not in ${s.name}. Nothing was sent.`)
     const label = await chat.label(s)

@@ -16,9 +16,11 @@ function files() {
   const dir = mkdtempSync(join(tmpdir(), 'gchat-send-'))
   const shot = join(dir, 'shot.png')
   const pdf = join(dir, 'quote.pdf')
+  const clip = join(dir, 'clip.mp4')
   writeFileSync(shot, new Uint8Array(2048))
   writeFileSync(pdf, 'pdf bytes')
-  return { dir, shot, pdf }
+  writeFileSync(clip, new Uint8Array(4096))
+  return { dir, shot, pdf, clip }
 }
 
 async function connect() {
@@ -52,23 +54,36 @@ async function connect() {
 
 describe('sending files', () => {
   test('the preview names each file and size, and uploads nothing', async () => {
-    const { shot, pdf } = files()
+    const { shot, clip } = files()
     const { call, uploads } = await connect()
-    const { text } = await call('message_send_preview', { space: 'spaces/AAA', text: 'Here you go', files: [shot, pdf] })
-    expect(text.split('\n')[0]).toContain('With 2 files: shot.png (2 KB), quote.pdf (9 B).')
+    const { text } = await call('message_send_preview', { space: 'spaces/AAA', text: 'Here you go', files: [shot, clip] })
+    expect(text.split('\n')[0]).toContain('With 2 files: shot.png (2 KB), clip.mp4 (4 KB).')
     expect(uploads).toEqual([])
   })
 
   test('message_send uploads each file, then posts them with the text', async () => {
-    const { shot, pdf } = files()
+    const { shot, clip } = files()
     const { call, uploads, sent } = await connect()
-    const { text } = await call('message_send', { recipient: 'Autorentic', space: 'spaces/AAA', text: 'Here you go', files: [shot, pdf], afterMessage: AFTER })
+    const { text } = await call('message_send', { recipient: 'Autorentic', space: 'spaces/AAA', text: 'Here you go', files: [shot, clip], afterMessage: AFTER })
     expect(text).toContain('Sent to Autorentic (spaces/AAA) with 2 files')
     expect(uploads).toEqual([
       { space: 'spaces/AAA', filename: 'shot.png', bytes: 2048, contentType: 'image/png' },
-      { space: 'spaces/AAA', filename: 'quote.pdf', bytes: 9, contentType: 'application/pdf' },
+      { space: 'spaces/AAA', filename: 'clip.mp4', bytes: 4096, contentType: 'video/mp4' },
     ])
-    expect(sent).toEqual([{ text: 'Here you go', refs: [{ resourceName: 'ref-shot.png' }, { resourceName: 'ref-quote.pdf' }] }])
+    expect(sent).toEqual([{ text: 'Here you go', refs: [{ resourceName: 'ref-shot.png' }, { resourceName: 'ref-clip.mp4' }] }])
+  })
+
+  test('several files with one that is not an image or video are refused by preview and send, before any upload', async () => {
+    const { shot, pdf } = files()
+    const { call, uploads, sent } = await connect()
+    for (const [name, extra] of [['message_send_preview', {}], ['message_send', { recipient: 'Autorentic', afterMessage: AFTER }]] as const) {
+      const res = await call(name, { space: 'spaces/AAA', text: 'Here you go', files: [shot, pdf], ...extra })
+      expect(res.isError).toBe(true)
+      expect(res.text).toContain('quote.pdf is not. Send each such file in a message of its own')
+    }
+    expect((await call('message_send_preview', { space: 'spaces/AAA', text: 'Here you go', files: [pdf] })).isError).toBe(false)
+    expect(uploads).toEqual([])
+    expect(sent).toEqual([])
   })
 
   test('files alone are allowed', async () => {

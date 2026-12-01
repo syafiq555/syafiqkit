@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.510.18
+
+**Google Chat sends stop failing on mixed attachments.**
+- `message_send_preview` and `message_send` refuse several files in one message unless every one is an image or video, naming the file to send on its own, before anything uploads. Google answered such a send with a 400 after the preview had passed it, so the one permission prompt was spent on a send that could not work.
+
 ## 1.510.17
 
 **`motion-clip` handles re-recording a clip and composed-still films.**
