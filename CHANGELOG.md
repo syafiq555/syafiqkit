@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.510.22
+
+**`casual-message` drafts no longer open by agreeing with the asker by name.**
+- A reply that confirms someone's point now opens on the finding ("The data is there."), not "Yes <name>," or "You're right <name>": the same slip as an opener narrating the sender's checks.
+
 ## 1.510.21
 
 **`product-still` makes branded bar charts from data.**

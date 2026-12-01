@@ -36,6 +36,8 @@ Measured 18/11/2026: a scope posted for a colleague to paste into a quotation ca
 
 Measured 20/11/2026: across several replies in one thread, the openers narrating the sender's checks made recipients call them automated ("nampak cliche", "balas semua auto"), even when they had asked for the check.
 
+Measured 01/12/2026: a thread reply confirming a manager's hunch opened "Yes <manager's name>, the data is there." and came back "no yes <name> lol"; it went out as "The data is there."
+
 ## Names the session coined {#coined-names}
 
 Backs: names the session coined don't travel; a past meeting is named by what happened in it, and a tracker row by what it asks (SKILL.md § What this produces).
