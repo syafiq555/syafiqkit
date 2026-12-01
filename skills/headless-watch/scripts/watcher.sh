@@ -75,7 +75,7 @@ send() {
   esac
 }
 
-DENIED_TOOLS="Skill,Agent,Edit,Write,NotebookEdit,Bash(git * --output*),Bash(git *--output=*)"
+DENIED_TOOLS="Skill,Agent,Edit,Write,NotebookEdit,Bash(git * --output*),Bash(git *--output=*),Read(~/.claude/channels/**),Read(~/.config/**),Read(~/.ssh/**),Read(**/.env*)"
 
 skill_file() {
   local name=${SKILL##*:} plugin="" dir

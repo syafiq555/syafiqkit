@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.510.34
+
+**Scheduled watchers can no longer read secret files.**
+- `/headless-watch` runs now block reads of `~/.claude/channels`, `~/.config`, `~/.ssh` and any `.env` file. A watcher reads text other people write (a client's sheet, a chat), so a planted line could otherwise make it read a bot token or a Google sign-in token and send it in the alert.
+- Checked with dummy files: `Read` and `Grep` both refuse the blocked paths, ordinary files still read, and a live tracker watcher ran clean with the new rules. Run `install <name>` once per job to pick up the script.
+
 ## 1.510.33
 
 **`/skill-creator` can now test a skill description change before it ships.**
