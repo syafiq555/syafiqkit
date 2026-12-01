@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.510.24
+
+**`/score-loop` adds a business review on work you will publish.**
+- An article, social post, video or client deck now gets your business-advisory skill (such as a private `business-council`, where installed) in round 1's batch, beside the design critique. Rubric judges score the work as made; the business view catches an audience that doesn't pay, a platform feature that no longer applies, or your own publishing rules. Machines without such a skill skip it silently.
+
 ## 1.510.23
 
 **Skills fire on more of the words people really type.** Run `claude plugin update syafiqkit@syafiqkit`, then start a new session (descriptions load at session start).
