@@ -10,7 +10,7 @@ To choose between two wordings of a description, run the same set of about 20 re
 
 1. Cases: a tab-separated file of `id`, expected skill (bare name, or `none`), request. `references/trigger-cases-sample.tsv` holds 60 for syafiqkit's own skills; another plugin writes its own in the same shape. Add the user's own wordings from `~/.claude/history.jsonl` (its `display` field), which beat invented ones.
 2. Arms: `git worktree add --detach /tmp/old HEAD` for the wording before your edit, and the working tree for after.
-3. Run: `scripts/trigger-ab.sh --prompts cases.tsv --arm old=/tmp/old --arm new=$PWD --runs 3` (default model sonnet; pass `--model` for each tier the skill must fire on). It costs one model call per case, arm and run: the 60 samples on two arms are 360, so trim to about 20 cases for a quick check.
+3. Run from the plugin checkout (the recipe needs a git checkout of the plugin you are editing, not an installed copy): `${CLAUDE_SKILL_DIR}/scripts/trigger-ab.sh --prompts cases.tsv --arm old=/tmp/old --arm new=$PWD --runs 3` (default model sonnet; pass `--model` for each tier the skill must fire on). It costs one model call per case, arm and run: the 60 samples on two arms are 360, so trim to about 20 cases for a quick check.
 4. Read: it prints each case some arm missed (`old 1/3 (none)` means one right, the others reached no skill) and a total per arm. Keep the wording with the higher total, then fix the cases it still misses; a case both arms miss is the request's wording, not yours. `--plugin-dir` already replaces an installed plugin of the same name (checked 01/12/2026), and the script also switches the installed copy off as a safeguard.
 
 ## Test the near-miss

@@ -24,12 +24,12 @@ Plays a scripted click-through and records it through Chrome's screencast, then 
 
 ```
 node check-render.mjs <url | file.html> [--out DIR] [--widths 375,768,1280] [--scheme light|dark|both]
-                      [--storage-state auth.json] [--selector css] [--allow id,id] [--json]
+                      [--storage-state auth.json] [--selector css] [--steps steps.json] [--allow id,id] [--json]
 ```
 
-Renders the page at each width (default 320, 375, 768, 1280) in each colour scheme (default both when the page has a dark theme, else light), writes a top-of-page and a full-page PNG per run plus `report.json` to `--out` (default `uiux-check/<timestamp>/` in the OS temp folder, so nothing lands in the repo), prints a table, the screenshot paths and a closing PASS/FAIL line that also counts WARNs not in `--allow` and names their ids. Exit 1 when a FAIL is not in `--allow` (a WARN never fails), 2 on a usage or load error, or when any width/scheme run errored partway (the verdict then says the check was incomplete). An HTTP 4xx/5xx response prints a warning, since an error page would otherwise pass. `--json` prints the full report instead of the table.
+Renders the page at each width (default 320, 375, 768, 1280) in each colour scheme (default both when the page has a dark theme, else light), writes a top-of-page and a full-page PNG per run plus `report.json` to `--out` (default `uiux-check/<timestamp>/` in the OS temp folder, so nothing lands in the repo), prints a table, the screenshot paths and a closing PASS/FAIL line that also counts WARNs not in `--allow` and names their ids. Exit 1 when a FAIL is not in `--allow` (a WARN never fails), 2 on a usage or load error, a bad `--steps` file or a step that failed, or when any width/scheme run errored partway (the verdict then says the check was incomplete). An HTTP 4xx/5xx response prints a warning, since an error page would otherwise pass. `--json` prints the full report instead of the table.
 
-`--storage-state` signs in from a Playwright storage-state file (the login an e2e suite saves). `--selector` limits the element checks to that subtree; document-level checks still run. Herd's "Edit with Herd" pill is hidden before measuring.
+`--storage-state` signs in from a Playwright storage-state file (the login an e2e suite saves). `--selector` limits the element checks to that subtree; document-level checks still run. `--steps` takes the same step file as `record-clickthrough.mjs` (shared through `lib/steps.mjs`) and runs it after load and before measuring, so a state reached by clicks (a modal opened from a row, a nested confirm, a typed search) is what gets measured; pair it with `--selector '[role=dialog]'` to measure only the open dialog. A step whose target is not found stops the steps, measures the state before it and exits 2. `clickLabel` matches the start of a control's text, so "View" also matches "Viewing as": use a longer label or a `click` selector. Herd's "Edit with Herd" pill is hidden before measuring.
 
 | id | level | what it means |
 |---|---|---|

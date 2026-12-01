@@ -2,7 +2,11 @@
 // check-render: measure a rendered screen (app or public page) for the visible defects a screenshot read misses.
 //
 //   node check-render.mjs <url | file.html> [--out DIR] [--widths 375,768,1280] [--scheme light|dark|both]
-//                         [--storage-state auth.json] [--selector css] [--allow id,id] [--json]
+//                         [--storage-state auth.json] [--selector css] [--steps steps.json] [--allow id,id] [--json]
+//
+// --steps runs record-clickthrough's step list (click, clickLabel, wait, scroll, type, press) after load and
+// before measuring, so a state behind clicks (an open modal, a nested confirm, a typed search) is what gets
+// measured; pair it with --selector '[role=dialog]' to measure only that dialog.
 //
 // Widths default to 320,375,768,1280. Scheme defaults to both when the page has a dark theme, else light.
 // Exit code 1 when any FAIL is not in --allow, else 0 (2 for a usage or load error). Node 22+, no npm.
@@ -12,6 +16,7 @@ import { tmpdir } from 'node:os';
 import { pathToFileURL } from 'node:url';
 import { Browser, sleep } from '../app-kit/scripts/lib/cdp.mjs';
 import { defects, darkSupport, HIDE_DEV_OVERLAYS_CSS, CLICK_HOOK } from '../app-kit/scripts/lib/defects.mjs';
+import { runStep } from './lib/steps.mjs';
 
 const args = process.argv.slice(2);
 const flag = (name, def) => { const i = args.indexOf('--' + name); if (i === -1) return def; const v = args[i + 1]; args.splice(i, 2); return v; };
@@ -23,10 +28,11 @@ const widths = flag('widths', '320,375,768,1280').split(',').map(Number).filter(
 const schemeArg = flag('scheme', 'both');
 const storagePath = flag('storage-state', '');
 const selector = flag('selector', '');
+const stepsPath = flag('steps', '');
 const allow = flag('allow', '').split(',').map((s) => s.trim()).filter(Boolean);
 const target = args[0];
 if (!target || target.startsWith('--') || !widths.length || !['light', 'dark', 'both'].includes(schemeArg)) {
-  console.error('usage: node check-render.mjs <url | file.html> [--out DIR] [--widths 375,768,1280] [--scheme light|dark|both] [--storage-state file] [--selector css] [--allow id,id] [--json]');
+  console.error('usage: node check-render.mjs <url | file.html> [--out DIR] [--widths 375,768,1280] [--scheme light|dark|both] [--storage-state file] [--selector css] [--steps steps.json] [--allow id,id] [--json]');
   process.exit(2);
 }
 let url = target;
@@ -34,6 +40,10 @@ if (!/^(https?|file):/i.test(target)) {
   if (!existsSync(resolve(target))) { console.error('No such file: ' + resolve(target)); process.exit(2); }
   url = pathToFileURL(resolve(target)).href;
 }
+if (stepsPath && !existsSync(stepsPath)) { console.error('No such steps file: ' + stepsPath); process.exit(2); }
+let steps = [];
+try { steps = stepsPath ? JSON.parse(readFileSync(stepsPath, 'utf8')) : []; } catch (e) { console.error(`Steps file ${stepsPath} is not valid JSON: ${e.message}`); process.exit(2); }
+if (!Array.isArray(steps)) { console.error(`Steps file ${stepsPath} must hold a JSON array of steps.`); process.exit(2); }
 const HEIGHT = { 320: 568, 375: 812, 390: 844, 414: 896, 768: 1024, 1024: 768, 1280: 800, 1440: 900 };
 const CAP = 30;
 
@@ -66,6 +76,12 @@ async function run(width, scheme) {
     if (loginRe.test(finalUrl) && !loginRe.test(url)) { console.error(`Redirected to a sign-in page (${finalUrl}) at ${width}/${scheme}: this measured the login screen. Pass --storage-state <saved login> for this host.`); loadError = loadError || new Error('redirected to sign-in: ' + finalUrl); }
     if (dark === null) dark = await page.eval(darkSupport).catch(() => ({}));
     if (scheme === 'dark' && dark.classBased && !dark.media) await page.eval(`document.documentElement.classList.add('dark'); document.documentElement.setAttribute('data-theme', 'dark'); document.documentElement.setAttribute('data-bs-theme', 'dark');`).catch(() => {});
+    let stepError = null;
+    for (const step of steps) {
+      const err = await runStep(page, step, { width, pauseMs: 400 });
+      if (err) { stepError = `step ${JSON.stringify(step)}: ${err}`; console.error(`Step ${JSON.stringify(step)} at ${width}/${scheme}: ${err}. Measured the state before it.`); break; }
+    }
+    if (steps.length) await sleep(700);
     // walk the page so lazy images and scroll reveals have fired before measuring
     const total = await page.eval('Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0)').catch(() => height);
     for (let y = height; y < Math.min(total, height * 14); y += height) { await page.eval(`window.scrollTo(0, ${y})`).catch(() => {}); await sleep(120); }
@@ -97,7 +113,7 @@ async function run(width, scheme) {
     for (const f of found) { (counts[f.id] ||= { FAIL: 0, WARN: 0 })[f.level]++; f.width = width; f.scheme = scheme; }
     const shown = [], per = {};
     for (const f of found) { per[f.id + f.level] = (per[f.id + f.level] || 0) + 1; if (per[f.id + f.level] <= CAP) shown.push(f); }
-    runs.push({ width, scheme, title, url: finalUrl, status, pageHeight, screenshots: { top, full, blur8: blur[8], blur20: blur[20] }, counts, findings: shown, omitted: found.length - shown.length, consoleErrors: page.consoleErrors.length });
+    runs.push({ width, scheme, title, url: finalUrl, status, pageHeight, screenshots: { top, full, blur8: blur[8], blur20: blur[20] }, counts, findings: shown, omitted: found.length - shown.length, consoleErrors: page.consoleErrors.length, ...(stepError && { stepError }) });
   } catch (e) {
     if (!runs.length) loadError = e;
     runs.push({ width, scheme, error: String(e.message || e), findings: [], counts: {} });
@@ -117,7 +133,8 @@ if (loadError) { console.error('Could not load ' + url + ': ' + loadError.messag
 const all = runs.flatMap((r) => r.findings);
 const failing = all.filter((f) => f.level === 'FAIL' && !allow.includes(f.id));
 const errored = runs.filter((r) => r.error);
-const exitCode = failing.length ? 1 : errored.length ? 2 : 0;
+const stepFailed = runs.filter((r) => r.stepError);
+const exitCode = stepFailed.length ? 2 : failing.length ? 1 : errored.length ? 2 : 0;
 const report = { url, at: new Date().toISOString(), outDir, widths, schemes: [...new Set(runs.map((r) => r.scheme))], darkTheme: dark, allow, selector: selector || null, exit: exitCode, runs };
 writeFileSync(join(outDir, 'report.json'), JSON.stringify(report, null, 2));
 
@@ -144,6 +161,7 @@ else {
   const warns = all.filter((f) => f.level === 'WARN' && !allow.includes(f.id));
   const warnNote = warns.length ? `; ${warns.length} WARN to fix or name as exemptions (ids: ${[...new Set(warns.map((f) => f.id))].join(', ')})` : '';
   const errNote = errored.length ? `; INCOMPLETE: ${errored.length} run(s) errored (${errored.map((r) => r.width + '/' + r.scheme).join(', ')}), so those widths were not checked` : '';
-  console.log((failing.length ? `FAIL: ${failing.length} finding(s) not allowed (ids: ${[...new Set(failing.map((f) => f.id))].join(', ')})` : errored.length ? 'NOT CHECKED IN FULL: 0 FAIL in the runs that completed' : 'PASS: 0 FAIL' + (allow.length ? ' (allowed: ' + allow.join(', ') + ')' : '')) + errNote + warnNote);
+  const stepNote = stepFailed.length ? `STEPS FAILED at ${stepFailed.map((r) => r.width + '/' + r.scheme).join(', ')} (${stepFailed[0].stepError}), so those runs measured the state before the failed step; ` : '';
+  console.log(stepNote + (failing.length ? `FAIL: ${failing.length} finding(s) not allowed (ids: ${[...new Set(failing.map((f) => f.id))].join(', ')})` : errored.length || stepFailed.length ? 'NOT CHECKED IN FULL: 0 FAIL in what was measured' : 'PASS: 0 FAIL' + (allow.length ? ' (allowed: ' + allow.join(', ') + ')' : '')) + errNote + warnNote);
 }
 process.exit(exitCode);

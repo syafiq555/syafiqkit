@@ -54,7 +54,7 @@ The engine already holds:
 
 Number beat: `stat` and `number` scenes, 📖 `references/premium-motion.md#number-examples`. `backdrops` (slow push-in behind everything; `depth: true` needs `$PY depth.py <picture>`): 📖 `references/voice-captions-backgrounds.md#backdrops`. A news-style teaching film uses `explainer` instead of a device: 📖 `references/premium-motion.md#explainer` (its 9:16 safe-zone line before the first draft). When a device beside captions reads as basic, 📖 `references/premium-motion.md#which-move` before using any extra move (some help a viewer follow the screen, others only decorate); before/after effort counters and the logo blend are in `#counters` and `#logo-blend` there.
 
-`screens`, `number`, `stat`, `success`, `taps`, `music`, `voice`, `subtitles`, `backdrops` and `lockup` are optional; a film without `lockup` ends with no logo, which the brief should mean on purpose.
+`screens`, `number`, `stat`, `success`, `taps`, `music`, `voice`, `subtitles`, `backdrops` and `lockup` are optional; a film without `lockup` ends with no logo, which the brief should mean on purpose. Chat bubbles, a calendar card, a hook card, a wordmark end card, cuts and one-subtitle-at-a-time are further optional keys: 📖 `references/premium-motion.md#story-options`.
 
 **Frame 0 is the thumbnail.** Feeds show it before anyone presses play, so give the first hook line an `in` below 0 to be complete at t = 0 (why: 📖 `references/review-lenses.md#render-pitfalls`; `check` warns on a flat frame 0). A client's logo above the hook, a studio's credit and its end card are in 📖 `references/premium-motion.md#studio-credit`.
 

@@ -12,6 +12,7 @@
 <script>
 const params = new URLSearchParams(location.search);
 const W = +(params.get('w') || 1080), H = +(params.get('h') || 1920);
+const K = W / 1080;
 const canvas = document.getElementById('c');
 canvas.width = W; canvas.height = H;
 const main = canvas.getContext('2d');
@@ -402,6 +403,10 @@ function placeholder(x, y, w, h, name) {
   g.fillText(`missing: ${name}`, x + w / 2, y + h / 2, w * 0.9);
 }
 
+function isPushScreen(s) {
+  return s.via !== 'fade' && s.via !== 'cut';
+}
+
 function screenAt(t) {
   const list = STORY.screens;
   let i = 0;
@@ -687,7 +692,7 @@ function spotlight(t, x, y, w, h) {
       g.drawImage(picture, c.sx + (rx - x) * c.k, c.sy + (ry - y) * c.ky, rw * c.k, rh * c.ky, -rw / 2, -rh / 2, rw, rh);
       g.restore();
       g.strokeStyle = rgba(C.accent, 0.9 * a);
-      g.lineWidth = s.fixedLine ? 3.5 * W / 1080 / ((L.vertical ? camera(t).z : 1) * lift) : w * 0.006;
+      g.lineWidth = s.fixedLine ? 3.5 * K / ((L.vertical ? camera(t).z : 1 + (camera(t).z - 1) * sideZoom()) * lift) : w * 0.006;
       card();
       g.stroke();
     }
@@ -710,7 +715,7 @@ function cursorArrow(x, y, size, press) {
 }
 
 function captions(t) {
-  for (const c of STORY.captions) lines(c.rows, c.in, c.out, t, c.scale == null ? L.cap : L.cap * c.scale, c.y == null ? L.capY : H * c.y, { caption: [c.in, c.out] });
+  for (const c of STORY.captions) lines(c.rows, c.in, c.out, t, L.cap * (c.scale ?? 1), c.y == null ? L.capY : H * c.y, { caption: [c.in, c.out] });
 }
 
 function counters(t) {
@@ -746,10 +751,10 @@ function hook(t) {
   const opts = { maxWidth: L.vertical ? W * (hl.maxW ?? 0.9) : W - 2 * L.textX };
   const graded = STORY.hook.some((h) => h.scale != null || h.gap != null);
   const rowY = [];
-  STORY.hook.forEach((h, i) => rowY.push(!graded ? cy + i * size * 1.15 : i === 0 ? cy : rowY[i - 1] + size * (h.scale ?? 1) * 1.15 + (h.gap ?? 0)));
+  STORY.hook.forEach((h, i) => rowY.push(!graded ? cy + i * size * 1.15 : i === 0 ? cy : rowY[i - 1] + size * (h.scale ?? 1) * 1.15 + (h.gap ?? 0) * K));
   const hp = STORY.hookPanel;
   if (hp && STORY.hook.length) {
-    const t0 = Math.min(...STORY.hook.map((h) => h.in)), t1 = Math.max(...STORY.hook.map((h) => h.out));
+    const t0 = Math.min(...STORY.hook.map((h) => h.in)), t1 = Math.max(...STORY.hook.map((h) => h.out ?? STORY.duration));
     const a = Math.min(1, clamp((t - t0) / 0.3 + 1)) * (1 - easeIn((t - t1) / 0.3));
     if (a > 0) {
       const first = STORY.hook[0], last = STORY.hook[STORY.hook.length - 1];
@@ -759,7 +764,7 @@ function hook(t) {
       g.fillStyle = rgba(color(hp.fill || 'page'), (hp.alpha ?? 0.97) * a);
       roundRect((L.vertical ? x : W / 2) - pw / 2, top, pw, bottom - top, size * (hp.radius ?? 0.4));
       g.fill();
-      if (hp.line) { g.strokeStyle = rgba(color(hp.line), a); g.lineWidth = (hp.lineWidth ?? 4) * W / 1080; g.stroke(); }
+      if (hp.line) { g.strokeStyle = rgba(color(hp.line), a); g.lineWidth = (hp.lineWidth ?? 4) * K; g.stroke(); }
       g.restore();
     }
   }
@@ -773,7 +778,7 @@ function hook(t) {
 function bubbles(t) {
   const b = STORY.bubbles;
   if (!b) return;
-  const size = (b.size ?? 54) * W / 1080;
+  const size = (b.size ?? 54) * K;
   b.items.forEach((item) => {
     const enter = playful(t - item.in);
     const leave = item.out == null ? 0 : easeIn((t - item.out) / 0.25);
@@ -784,7 +789,7 @@ function bubbles(t) {
     const padX = size * 0.7, padY = size * 0.5;
     const w = g.measureText(item.text).width + padX * 2, h = size + padY * 2;
     const x = W * (item.x ?? b.x ?? (right ? 0.91 : 0.09)), y = H * item.y;
-    const s = Math.min(1.06, enter) * (1 - leave * 0.1);
+    const s = (0.9 + 0.1 * Math.min(1.06, enter)) * (1 - leave * 0.1);
     g.globalAlpha = Math.min(1, enter * 2) * (1 - leave);
     g.translate(x, y + h / 2);
     g.scale(s, s);
@@ -804,8 +809,7 @@ function bubbles(t) {
   });
 }
 
-function cardPanel(x0, y0, w, h, a) {
-  const k = W / 1080;
+function cardPanel(x0, y0, w, h, a, k) {
   g.save();
   g.globalAlpha = a;
   g.shadowColor = rgba(C.ink, 0.12);
@@ -830,7 +834,7 @@ function cardAlpha(t, from, to) {
 function calendarCard(t) {
   const c = STORY.calendar;
   if (!c) return;
-  const k = W / 1080;
+  const k = Math.min(W, H * 9 / 16) / 1080;
   const days = c.days ?? 30, offset = c.offset ?? 0, rowH = (c.rowH ?? 96) * k;
   const rows = Math.ceil((offset + days) / 7);
   const y0 = H * (c.y0 ?? 0.13);
@@ -842,8 +846,8 @@ function calendarCard(t) {
   g.translate(W / 2, mid);
   g.scale(push, push);
   g.translate(-W / 2, -mid);
-  const w = W * (c.w ?? 0.88), x0 = W / 2 - w / 2;
-  cardPanel(x0, y0, w, y1 - y0, a);
+  const w = 1080 * k * (c.w ?? 0.88), x0 = W / 2 - w / 2;
+  cardPanel(x0, y0, w, y1 - y0, a, k);
   const cell = (w - 80 * k) / 7, gx = x0 + 40 * k;
   if (c.title) revealLine(c.title, W / 2, y0 + 100 * k, 66 * k, C.ink, c.from + 0.1, c.to, t, { align: 'center' });
   g.save();
@@ -861,8 +865,9 @@ function calendarCard(t) {
       const p = Math.max(0, Math.min(1.1, playful(t - (c.circleIn ?? c.from + 0.6))));
       if (p > 0) {
         g.save();
+        g.globalAlpha = a * clamp(p);
         g.translate(cx, by - 16 * k);
-        g.scale(p, p);
+        g.scale(0.85 + 0.15 * p, 0.85 + 0.15 * p);
         g.beginPath();
         g.arc(0, 0, cell * 0.29, 0, Math.PI * 2);
         g.fillStyle = C.accentSoft;
@@ -881,11 +886,11 @@ function calendarCard(t) {
   if (lp > 0) {
     const size = 48 * k;
     g.save();
-    g.globalAlpha = a;
+    g.globalAlpha = a * clamp(lp);
     g.font = font(size, true);
     const pw = g.measureText(c.label).width + size * 1.6, ph = size * 1.9;
     g.translate(W / 2 + (c.labelDx ?? 0) * k, y1 - 78 * k);
-    g.scale(lp, lp);
+    g.scale(0.9 + 0.1 * lp, 0.9 + 0.1 * lp);
     g.fillStyle = C.accent;
     roundRect(-pw / 2, -ph / 2, pw, ph, ph / 2);
     g.fill();
@@ -1263,7 +1268,7 @@ function mergeShort(groups, minSpan) {
   }
   if (out.length > 1) {
     const last = out[out.length - 1], prev = out[out.length - 2];
-    if (last[last.length - 1].end + 0.4 - last[0].start < minSpan && prev.length + last.length <= 5) { out.pop(); out[out.length - 1] = prev.concat(last); }
+    if (last[last.length - 1].end + 0.4 - last[0].start < minSpan && prev.length + last.length <= 4) { out.pop(); out[out.length - 1] = prev.concat(last); }
   }
   return out;
 }
@@ -1416,7 +1421,7 @@ function motionAt(t) {
   const d = 1 / 60;
   const a = camera(t), b = camera(t + d);
   let m = Math.abs(a.z - b.z) * 2 + Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
-  for (const s of STORY.screens.slice(1)) if (s.via !== 'fade' && s.via !== 'cut' && t > s.from && t < s.from + 0.6) m += Math.abs(snappy(t + d - s.from) - snappy(t - s.from));
+  for (const s of STORY.screens.slice(1)) if (isPushScreen(s) && t > s.from && t < s.from + 0.6) m += Math.abs(snappy(t + d - s.from) - snappy(t - s.from));
   m += Math.abs(smooth(t + d - STORY.device.enter) - smooth(t - STORY.device.enter));
   m += Math.abs(easeIn((t + d - STORY.device.leave) / 0.45) - easeIn((t - STORY.device.leave) / 0.45));
   for (const p of STORY.photos) if (t > p.from && t < p.from + 0.8) m += Math.abs(spring(t + d - p.from, 120, 22) - spring(t - p.from, 120, 22));
@@ -2506,7 +2511,7 @@ function draw(t) {
 
 function buildCues() {
   const s = STORY, m = s.music, d = s.device;
-  const pushes = s.screens.filter((x, i) => i > 0 && x.via !== 'fade' && x.via !== 'cut').map((x) => ({ at: x.from - 0.05, length: 0.35, rising: true, gain: 0.07, pan: 0.4 }));
+  const pushes = s.screens.filter((x, i) => i > 0 && isPushScreen(x)).map((x) => ({ at: x.from - 0.05, length: 0.35, rising: true, gain: 0.07, pan: 0.4 }));
   const cues = {
     bpm: m.bpm, mood: m.mood, duration: s.duration, groove: m.groove, hats_from: m.hatsFrom, intro_bell: m.introBell,
     taps: s.screens.length ? s.taps.map((x) => x.at) : [],

@@ -101,6 +101,8 @@ How skills in this plugin get created, scoped against their siblings, and verifi
 
 - [ ] 🟡 The mod's `/task-docs` still marks a description against 1,536 (`hooks/src/core/constants.js` `SKILL_DESC_MAX_CHARS`, used in `format.js`); the working limit is now 350. A mod change needs its own score loop (CLAUDE.md § Testing Changes); owner of that display: `tasks/plugin-maintenance/mod/`.
 - [ ] 🟡 Watch the first commits under the new pre-commit block (listed total over 22,000 fails); `skill-limits.py --total` measures 18,993 at 1.510.0.
+- [ ] 🟠 Restore the trigger phrases the 1.510.30 rewrite dropped, after a `trigger-ab.sh` run on exactly those requests (Syafiq's call, 01/12/2026: restore after an A/B, not untested). Dropped, against `8c9e49f`: `unblock` "what's unblocking", "what's blocked", "what else left"; `uiux` "a screenshot with 'can improve this' or 'why does it look like this'"; `read-summary` "do the next steps"; `gchat-format` "send to team", "format this for Google Chat", "convert Markdown or plain text"; `casual-message` "tell Y that…"; `taste` "a marketplace storefront of rails and grids" (now "shop" sits in `taste` and "storefronts" in `uiux`, so "make our shop page premium" matches both). The CLAUDE.md proactive rows for `unblock` and `uiux` still name the old phrases. Budget: listing at 21,001 of 22,000.
+- [ ] 🟡 `score-loop/SKILL.md` is 5,140 of 5,000 tokens since its 1.510.24 business-review sentence: move a rare branch to `references/`. `weekly-report`'s description still names "KL" and "HL", against the no-names rule for descriptions.
 
 ### `unblock` follow-ups
 

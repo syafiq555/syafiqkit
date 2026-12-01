@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.510.38
+
+**Fixes from a review of everything since 1.510.23.** Run `claude plugin update syafiqkit@syafiqkit`.
+- `/headless-watch`: the secret-file block stops Claude's own file tools, but not a shell command such as `tail` or `cat`. A watcher that reads text other people write should not allow those commands, and the example job file no longer does. Run `install <name>` on any job that allows them.
+- `/motion-clip` now points from its main page to the optional chat bubbles, calendar card, hook card, wordmark end card, cuts and one-subtitle-at-a-time keys, so a session asked for them finds them.
+- `/uiux` step 4 shows what a `--steps` file looks like.
+- `/skill-creator`'s description test recipe says it needs a git checkout of the plugin you are editing, and gives the script's full path.
+- The 1.510.30 note said every old trigger phrase survived the description rewrite. A few did not ("what's blocked" for `/unblock`, a screenshot with "why does it look like this" for `/uiux`); that claim is removed.
+
+## 1.510.37
+
+**`/uiux` can now measure a screen you only reach by clicking, such as a modal.**
+- `check-render.mjs --steps steps.json` runs the same step list `record-clickthrough.mjs` takes (`click`, `clickLabel`, `wait`, `scroll`, `type`, `press`) after the page loads and before measuring. Pair it with `--selector '[role=dialog]'` to measure only the open dialog. A step whose target is missing skips the remaining steps, still measures and reports the state before it, says so in the closing line and exits 2; a steps file that is not a JSON array also exits 2.
+- Both scripts now share one step runner, `scripts/lib/steps.mjs`; `record-clickthrough.mjs` behaves as before (re-run on a filter panel, same timeline and contact sheet).
+- `/uiux` step 4 points at `--steps` for a state behind clicks instead of a hand-written capture script.
+
+## 1.510.36
+
+**`/motion-clip`'s new story keys behave the same in square and landscape films, and the pop-ins no longer start from nothing.**
+- `calendar` keeps its 9:16 card width in square and landscape frames instead of running off the sides; `spotlights.fixedLine` stays a thin line there too when the camera zooms; `hook[].gap` scales with the frame width.
+- `hookPanel` works when a hook line has no `out` (it then runs to the film's end).
+- Chat bubbles, the calendar's ringed day and its label pop in from 85 to 90% size with a fade, not from zero.
+- `subtitles.single` merges a short last cue into at most four words, as the reference says. The `bubbles`, `calendar` and `hookPanel` rows in `references/premium-motion.md` now list their defaults.
+- A story that uses none of these keys renders the same frames as before: 8 stills (portrait and landscape) compared byte for byte, and `check` prints the same report.
+
 ## 1.510.35
 
 **The skill-description test tool is easier to find and safer to run.**
@@ -36,8 +61,7 @@
 ## 1.510.30
 
 **Every skill now says when to use it, not only what people type.** Start a new session to pick it up.
-- All 67 listed skills follow the new description style: what the skill does, then the situations it is for ("whenever someone wants a lesson remembered by every future session"), then the phrases people really type. Every phrase the old descriptions had is still there.
-- Tested on 40 everyday requests across 40 skills, three runs each: 117 of 120 went to the right skill, against 116 with the old wording, and all 20 earlier test requests still route right. "Remember this gotcha for future sessions" now goes to `/update-claude-docs` every time; before, it went to Claude's built-in memory.
+- All 67 listed skills follow the new description style: what the skill does, then the situations it is for ("whenever someone wants a lesson remembered by every future session"), then the phrases people really type.- Tested on 40 everyday requests across 40 skills, three runs each: 117 of 120 went to the right skill, against 116 with the old wording, and all 20 earlier test requests still route right. "Remember this gotcha for future sessions" now goes to `/update-claude-docs` every time; before, it went to Claude's built-in memory.
 - `/impeccable` still runs only when you ask for it by name.
 
 ## 1.510.29
@@ -72,7 +96,7 @@
 ## 1.510.24
 
 **`/score-loop` adds a business review on work you will publish.**
-- An article, social post, video or client deck now gets your business-advisory skill (such as a private `business-council`, where installed) in round 1's batch, beside the design critique. Rubric judges score the work as made; the business view catches an audience that doesn't pay, a platform feature that no longer applies, or your own publishing rules. Machines without such a skill skip it silently.
+- An article, social post, video or client deck now gets your business-advisory skill, where one is installed, in round 1's batch, beside the design critique. Rubric judges score the work as made; the business view catches an audience that doesn't pay, a platform feature that no longer applies, or your own publishing rules. Machines without such a skill skip it silently.
 
 ## 1.510.23
 
