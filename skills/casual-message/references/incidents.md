@@ -149,3 +149,35 @@ Measured 16/11/2026: an unfenced WhatsApp draft came back "cant it be something 
 Backs: the draft ends the turn (SKILL.md, the last paragraph).
 
 Measured 2026-10-08: a WhatsApp reply was drafted and `/done` was invoked in the same reply, and the sender had to ask "where the msg?".
+
+## Heads-up framed as a team message {#heads-up-as-message}
+
+Backs: "Tell" in § What separates this from `gchat-format`: a space draft with several topics and no heading is a document.
+
+Measured 01/12/2026: a four-paragraph heads-up framed as a "team message" was refused as "hard to read, no hierarchy, it's not conversational".
+
+## Mention by display name {#mention-display-name}
+
+Backs: the person who must answer is addressed as `@Full Name` in a shared Chat space (§ What this produces).
+
+Measured 01/12/2026: a nudge addressed by a bare name came back "Use mention instead by name", since only the exact display name becomes a mention that notifies them.
+
+## Answer past the question {#answer-past-question}
+
+Backs: an answer that does not fit the question means the question was unclear, so re-ask with the thing attached (§ Replying to their message).
+
+Measured 01/12/2026: asked "Dourr Team or a name?", the boss answered with the brand persona's name; the reply drafted to argue against it was refused, "he didnt understand what was my questions".
+
+## Worked wording for varied suggestions {#suggestion-forms}
+
+Backs: a suggestion varies its wording, and the question form reserved for things the client must do themselves (§ Speaking for the sender).
+
+Forms that vary the question on each line: "We suggest X. Ok with you?", "Shall we keep …?", "Is it ok if we …?", "Happy for … to stay as today?".
+
+Why "Will you be able to …?" is kept for the client's own action: asking someone to predict their own action nudges them to follow through, though the effect is small (Wood et al. 2015, 116 tests, d = 0.24, https://pmc.ncbi.nlm.nih.gov/articles/PMC4931712).
+
+## Worked wording for a client statement that needs no question {#statement-ask-forms}
+
+Backs: the courteous forms of a client ask, and the case where the client already said they will act (§ Speaking for the sender).
+
+Courteous forms: "Will your team be able to …?", "Could you …?". Not applying: the client already said they will fix it, so "thanks, we'll update once they're in" stays a statement.

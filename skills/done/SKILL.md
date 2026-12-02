@@ -16,7 +16,7 @@ Run the steps in one turn. Naming a remaining step instead of invoking it is a p
 **The contract.** A long session usually compacts before `/done`, and only this skill's opening survives that. You owe six rows: Simplify · Review · Product · Knowledge · Task docs · Plugin, plus Design whenever the diff changes something a person sees, and Motion always ("no motion in diff" when the session added none, rendered or not). Each row claims a step ran: an agent dispatched, or a skill invoked *and confirmed to have changed something on disk*. A row you cannot substantiate is a skipped step: run it rather than writing `✅`.
 Re-read this file whenever its body has left view (after a compaction, agents returning, or an interrupted turn). Recalled steps read as `✅` without having run.
 
-**"Has /done run?" is answered by git, not memory, whoever asks** (the user, a button, a peer session's broadcast offering "reply done already"). Find the commit this skill's last Output covered and list code commits after it (`git log --oneline <that-sha>..HEAD -- <code paths>`): any you wrote means run it now, and the reply is the run, not "done already". A session that wrote nothing (fresh, or after `/clear`), or args naming the last release ("then /ship, last posted 1.488.0"), scopes the run to every commit since that release that no `/done` Output covered, whoever wrote it: where a push is the ship, a peer's unreviewed push has already gone out (27/11/2026: six versions went out that way, and an empty-session run reported nothing to review). A small follow-up feels covered by the wrap-up before it, and the wrap-up never saw it. **Tell: you are about to reply "done already" and have not listed the commits since the last /done Output.**
+**"Has /done run?" is answered by git, not memory, whoever asks** (the user, a button, a peer session's broadcast offering "reply done already"). Find the commit this skill's last Output covered and list code commits after it (`git log --oneline <that-sha>..HEAD -- <code paths>`): any you wrote means run it now, and the reply is the run, not "done already". A session that wrote nothing (fresh, or after `/clear`), or args naming the last release ("then /ship, last posted 1.488.0"), scopes the run to every commit since that release that no `/done` Output covered, whoever wrote it: where a push is the ship, a peer's unreviewed push has already gone out (why: 📖 `${CLAUDE_SKILL_DIR}/references/git-variants-by-state.md` § Work Already Committed). **Tell: you are about to reply "done already" and have not listed the commits since the last /done Output.**
 
 ## Mode selection (decide first)
 
@@ -31,14 +31,14 @@ Read `git status --short` and recent commits, then match a mode.
 
 **Docs-only:** count changed files from `git show --stat <this-session's commit>` plus the uncommitted diff. ⚠️ **Referential integrity is this mode's addition: when a sweep flags many pointers, suspect the extractor first.** 📖 `${CLAUDE_SKILL_DIR}/references/docs-only-mode.md` (when the diff touches `docs/ARCHITECTURE*.md`, the counts it states get re-derived; method, § Referential integrity).
 
-**Ambiguous signal:** an empty `git status --short` skips Step 1 unless commits need review, and the Design review still runs for anything this session built outside the repo (a clip, deck or file). A session that wrote nothing, or whose args name a release, reviews every commit since that release that no `/done` Output covers (📖 `${CLAUDE_SKILL_DIR}/references/git-variants-by-state.md` § Work Already Committed). Steps 3 to 5 always run, since they scan the conversation: an email- or notes-only session still owes them. **Tell: your Output reads "nothing to wrap up" and Steps 3 and 4 were never invoked.** When git errors, run **full mode** with substitutes per 📖 `${CLAUDE_SKILL_DIR}/../_shared/references/verifying-a-write-landed.md`.
+**Ambiguous signal:** an empty `git status --short` skips Step 1 unless commits need review, and the Design review still runs for anything this session built outside the repo (a clip, deck or file). A session that wrote nothing, or whose args name a release, is scoped as the git check above says (📖 `${CLAUDE_SKILL_DIR}/references/git-variants-by-state.md` § Work Already Committed). Steps 3 to 5 always run, since they scan the conversation: an email- or notes-only session still owes them. **Tell: your Output reads "nothing to wrap up" and Steps 3 and 4 were never invoked.** When git errors, run **full mode** with substitutes per 📖 `${CLAUDE_SKILL_DIR}/../_shared/references/verifying-a-write-landed.md`.
 
 ## Step 1: Simplify + Review + Product Review (parallel)
 
 - **Simplifier**: is the code *clean*? (duplication, readability, consistency)
 - **Reviewer**: is the code *correct*? (bugs, security, logic errors, conventions)
 - **Product reviewer**: is the *feature* complete and valuable (missing journeys, dead ends, UX and business gaps a diff cannot catch)? Full mode; docs-only only when the markdown is the product, so ask who reads it first (📖 `${CLAUDE_SKILL_DIR}/references/docs-only-mode.md` § Product reviewer scope).
-- **Design review**: does the changed *screen* read well for its reader at every width? Runs whenever the diff touches something a person sees, or this session built one outside the repo (listed from the session, not git). `uiux`, `impeccable` and `taste`'s review path (for customer screens) start in one batch, and the Output's Design row names all three. Findings merge into one score and are **fixed in this step**, except one that changes who can do or see something or a direction the user picked. Open every capture; deliver before and after with `SendUserFile` when the reader may be on a phone. 📖 `${CLAUDE_SKILL_DIR}/references/design-review-merge.md` (re-read § Merge before the Design row). **Tell: your diff has a `.css`, template or screen file and no Design row.**
+- **Design review**: does the changed *screen* read well for its reader at every width? Runs whenever the diff touches something a person sees, or this session built one outside the repo (listed from the session, not git). `uiux`, `impeccable` and `taste`'s review path (for customer screens) start in one batch, and the Output's Design row names all three. Findings merge into one score and are **fixed in this step**, except one that changes who can do or see something or a direction the user picked. Open every capture; deliver before and after with `SendUserFile` when the reader may be on a phone. 📖 `${CLAUDE_SKILL_DIR}/references/design-review-merge.md` (re-read § Merge). **Tell: your diff has a `.css`, template or screen file and no Design row.**
 - **Motion review**: is the motion *right*? Decided by the added lines of `git diff HEAD` and this session's commits, never by rendering, so an empty tree never skips it. On any motion hit, invoke `emil-review-animations` with those files in the same batch; a Design row "not run" never skips it. 📖 `${CLAUDE_SKILL_DIR}/references/design-review-merge.md` § Dispatch.
 
 ### Ownership & Partition
@@ -77,7 +77,7 @@ Count changed files using the variants in 📖 `${CLAUDE_SKILL_DIR}/references/g
 | 31–80 | 2 | 2 | 1 | **5** |
 | 81+ | 3 (cap) | 3 (cap) | 1 | **7** |
 
-**Name the band before the batch.** The 81+ band is seven agents, not three. **Tell: you are about to emit a batch without naming the band your file count put you in.** 📖 `${CLAUDE_SKILL_DIR}/references/emission-and-agent-counts.md` (partitioning, briefing, count rationale).
+**Name the band before the batch.** **Tell: you are about to emit a batch without naming the band your file count put you in.** 📖 `${CLAUDE_SKILL_DIR}/references/emission-and-agent-counts.md` (partitioning, briefing, count rationale).
 
 **Now dispatch.** Your first token is an `Agent` call. Send every agent in one message to run them concurrently. Partitioning goes in a message *before* the batch, never in a sentence sharing it. **Tell: you are writing a sentence and the next thing after it is an `Agent` call.**
 
@@ -89,7 +89,7 @@ Reconcile agents against each other: each sees one repo, domain or layer, so a u
 
 Cross-agent findings are applied *after* both return, by you or a fresh dispatch carrying the finding, never by messaging a running agent.
 
-Every reviewer question for the user, including a code reviewer line saying "a decision to confirm" however low it ranks, goes through one `AskUserQuestion` call before Step 4, so the task doc records answers, not open questions. When a reviewer's question changes what the product does for a person, research it before it is asked, and open the code each premise rests on first (📖 `../_shared/references/decision-first-output.md` § Earning the decision has the trigger, the research pass and its skip cases). Screen-state questions are the Design step's `uiux` call and are not asked, unless the answer changes who can do or see something or what a customer is promised (📖 `${CLAUDE_SKILL_DIR}/references/reviewer-questions.md`).
+Every reviewer question for the user, however low the reviewer ranks it, goes through one `AskUserQuestion` call before Step 4, so the task doc records answers, not open questions. When a reviewer's question changes what the product does for a person, research it before it is asked, and open the code each premise rests on first (📖 `../_shared/references/decision-first-output.md` § Earning the decision has the trigger, the research pass and its skip cases). Screen-state questions are the Design step's `uiux` call and are not asked, unless the answer changes who can do or see something or what a customer is promised (📖 `${CLAUDE_SKILL_DIR}/references/reviewer-questions.md`).
 
 ## Step 2: Clean up temp code
 
@@ -133,46 +133,12 @@ Confirm the WORK is done against the approved plan, not just this skill's steps:
 
 ## Output
 
-Lead with what the user has to decide; report what was built underneath it, grouped by **what was built**, not by workflow step (📖 `${CLAUDE_SKILL_DIR}/references/output-structure-rules.md`).
+Lead with what the user has to decide; report what was built underneath it, grouped by **what was built**, not by workflow step. 📖 `${CLAUDE_SKILL_DIR}/references/output-structure-rules.md` before writing the Output: the template, the Decisions shape, and the open-question, multi-repo, phone-table and handoff-word rules.
 
 **If work is deferred** (parked, an explicit "next session", or a visible compaction), offer `syafiqkit:continue-session` after the Summary, as one line, judged by those signals, not a guess at what's left.
 
 **Quick rules:**
-- One to four open questions: one `AskUserQuestion` call; five or more add `## Decisions`. If the brief was to finish everything, ask before wrapping up. Don't park questions in the task doc (📖 `../_shared/references/decision-first-output.md` § Where it goes). A product-behaviour question held for a later round has its research started now (📖 same file, § Earning the decision).
+- One to four open questions: one `AskUserQuestion` call; five or more add `## Decisions`.
 - Omit empty rows; never "N/A". The Plugin row is the exception: it always states its three gates.
-- Every table keeps its `|------|--------|` line under the header. Without it, the phone app and Remote Control show raw pipes instead of a table. A cell holds plain text with no `<br>`, which those views print literally. A row with several points gets one short line in its cell, and the points go as bullets under that table (28/11/2026: a Summary with no separator line and `<br>` lists arrived on the phone as pipe-and-tag soup).
+- Every table keeps its `|------|--------|` line under the header, or the phone app shows raw pipes.
 - One change = one `### [Change]` + `### Session`. A change with only ✅ still gets its heading.
-- Multi-repo: name the repo and branch per change (the reader's next act is committing), and where one repo's work is inert without the other.
-- Words the user still has to send are restated in full in Output, never pointed at (📖 `${CLAUDE_SKILL_DIR}/references/output-structure-rules.md` § Handoff Words).
-
-**Output template:**
-
-```
-## Decisions
-
-1️⃣ [what's true now]
-   [the question]
-
-(five or more open questions only; up to four go through one AskUserQuestion call)
-
-## /done Summary
-
-### [Change 1 name]
-| Step | Result |
-|------|--------|
-| Review | [issues + fixes, or ✅] |
-| Simplify | [changes, or ✅] |
-| Product | [✅ or → question] |
-| Design | score [before → after, N/M merged] · check-render: [FAIL count before → after, or "not run: <reason>"] · uiux: [screens and widths graded] · words: [strings cut or restructured, consequences kept, or "no copy on screen"] · impeccable: [critique findings + fixes] · taste: [review-path findings, or "not run: <reason>"] · changed: [finding → fix, top items] · before/after shown: [yes, or why not]; omit the row only when nothing a person sees changed |
-| Motion | [`emil-review-animations` verdict, findings + fixes, or "no motion in diff"]; never omitted, even when Design is not run |
-| Cleanup | [removed, or omit] |
-| Test | [command/steps, or omit] |
-
-### Session
-| Step | Result |
-|------|--------|
-| Knowledge | [N entries → files] |
-| Task docs | [path → summary] |
-| Plugin | A: [signals → update-plugin, or "none" naming the invocations and corrections checked] · B: [plugin tree writes or none] · C: [reusable artifact or none] · [files + bump or issue URL]; never omitted |
-| User args | [actions taken] (omit if none) |
-```

@@ -1,6 +1,6 @@
 # Judge setups
 
-Method, evidence and incident detail behind score-loop step 1 (`../SKILL.md`), which states the rules. Open the section a pointer names when you set up that arrangement.
+Method, evidence and incident detail behind score-loop (`../SKILL.md`), which states the rules. Open the section a pointer names when you set up that arrangement.
 
 ## Retained judge
 
@@ -20,7 +20,7 @@ Why a one-point move prints as `(no change)` (step 6): the same judge run three 
 
 ## Blind
 
-Judges hold a verdict on a neutral re-check but can be argued out of it when challenged ("substantially reversible under targeted post-decision challenge", arxiv.org/abs/2606.05384), and a fix list is that kind of challenge.
+Judges hold a verdict on a neutral re-check but can be argued out of it when challenged ("substantially reversible under targeted post-decision challenge", arxiv.org/abs/2606.05384), and a fix list is that kind of challenge. The judge gets the work and its own previous list, never "fixed X" and never the main session's step 2 results either.
 
 ## Drift
 
@@ -28,6 +28,8 @@ Once both reports are in, and before the round line, you (not a judge) read the 
 Drift also hides where this check cannot see it, in the checks the retained judge never listed, since re-checking its own list only re-reads what it once failed. So brief it to score every check from scratch each round, then say which earlier items closed. On a 24/11/2026 deck run a retained judge working from its list reached 30/30 while the fresh judge gave 23, and the same judge told to rescore everything gave 25.
 
 This check is our own inference, not a published method; the research shows only that a judge's earlier conversation measurably shifts its later verdicts (arxiv.org/abs/2605.22714), which is why it needs a check at all.
+
+When the check finds a closed item found again, that item is reopened and counted against the retained score that round, and the round line notes it (`1 closed item found again`). A second confirmed case in one loop goes to the user: replace the retained judge with a new one given its list, or carry on.
 
 ## Settled list
 
@@ -53,4 +55,30 @@ Judges that each ran the suite at once deleted each other's fixtures (a shared t
 
 ## Shared machine
 
-In a later round judges timed runs at a load average of 12 to 17 and docked a speed claim from those numbers (26/11/2026).
+In a later round judges timed runs at a load average of 12 to 17 and docked a speed claim from those numbers (26/11/2026). Two judges once ran a 7 to 9 GB OCR engine at once and left a 24 GB Mac under 1 GB of swap (26/11/2026).
+
+## Rubric shape
+
+Why the rubric takes its shape, from the runs that set it. Splitting criteria into yes/no questions "improves the average agreement across evaluator models by 0.45" over a 1-to-5 level scale (CheckEval, arxiv.org/abs/2403.18771). A 1 to 10 score per criterion invites ties and drift. An example beside one level alone shifts the scores of unrelated work (arxiv.org/html/2506.22316v4). A frozen check count is counted from the written list: a header saying 30 over 29 checks had a judge score a phantom check as 0 (25/11/2026).
+
+## Thresholds and readings
+
+Settled before round 1: which text a size or contrast check covers (on screenshots of an app, only text a ring or the voice points at, and the capital letter is what gets measured), and how a mid-transition frame is judged (on its settled frame). On a deck run (24/11/2026), two fresh judges failed text size by eye while a judge handed the PIL method measured every label above the line. The eyeballed blank-page figure on a 40-page manual is in `worked-example.md`.
+
+## Design skills in the batch
+
+A round graded by `product-reviewer` judges alone got the user to say "Use design skills" (22/11/2026). A reviewer reading screenshots misses what the design checks measure.
+
+## Code reviewer on the diff
+
+Two judges scored a pattern change correct that silently disabled the feature; the code reviewer beside them caught it (25/11/2026).
+
+## Business review
+
+For work a company will publish (an article, a social post, a video, a client deck), the business review joins round 1's batch through the user's business-advisory skill where one is installed, and is skipped silently where none is. Judges score the work as made; only a business view asks whether its audience pays, whether a platform feature it counts on still applies, and whether the owner's own publishing rules are met. A data article at 24 to 25/30 missed all three until the user asked for a business check (01/12/2026).
+
+## Headroom evidence
+
+For code, the headroom reviewer is asked about design before lines. Google's review guide calls the overall design "the most important thing to cover in a review".
+
+Which critique fits which work: for screens and motion, `impeccable` critique and `emil-review-animations`. For a document or proposal, one agent asked what a reader who stops after the first page misses and what the clearest rewrite of the weakest section is. For code, the reviewer described above.

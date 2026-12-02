@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.510.44
+
+**`/score-loop`, `/casual-message` and `/done` stay whole after a long session.**
+- After a conversation is compacted, Claude Code re-reads only the first part of each skill. These three had grown past it, so their closing rules (score-loop's stopping rules, casual-message's formatting rules, `/done`'s output rules) could silently stop applying in a long session. Each now fits, with the rules that must fire at a step kept in place and long incident stories and example wording moved to the skill's reference files.
+- Behaviour is meant to be the same. `/done`'s Output template now lives in its reference file, and `/score-loop` states its stopping rules near the top.
+- Update with `claude plugin update syafiqkit@syafiqkit`; nothing to regenerate.
+
 ## 1.510.43
 
 **The Sheets quota retry now gives up after about 30 seconds, and follows Google's own wait.**

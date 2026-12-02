@@ -31,3 +31,17 @@ A colleague's run (reported 05/11/2026) on a 40-page user manual PDF. Judge pers
 A 12-round Autorentic design run (21/11/2026), scored out of 40. Fresh-only judges sat at 29–30 for seven rounds and reversed each other's asks: a button moved up, then down; "(optional)" labels removed, then asked back. The orchestrator kept a "settled across rounds" list by hand for each fresh brief.
 
 **The pair.** With a retained judge beside one fresh judge, the retained line went 31, 33, 35, 37, 38 while fresh judges stayed near 31 by finding new small points. The mean, about 34.5, understated progress, which is why the skill now reports the two lines separately. The project's generated `product-reviewer` had no `ToolSearch` or `SendMessage`, so it could not message fixes mid-review; the `agent-setup` template now grants both.
+
+# Incident notes behind the rules
+
+- **Plateau option (20/11/2026).** Fresh judges sat at 14 to 15/20 for four rounds. A research pass, with the project's design critique run in parallel, found the next real fixes, so it is offered beside switch, extend and stop.
+- **Retained line converged first (21/11/2026).** It was the judge most likely to have grown lenient, so the band needs both judges in the same round.
+- **Round 1 with two fresh judges (25/11/2026).** Both round-1 judges of a storefront run scored 18/20; round 2's retained judge then found a regression at 16.7.
+- **Retained list not written down (29/11/2026).** Round 4's list was never saved, so round 5 restarted on two fresh judges. Save the list in the task doc each round.
+- **Look picked by rule (19/11/2026).** Three foundation rounds on a look chosen by rule, and the user said "not polish". Settle the look from rendered screens before round 1.
+- **Conventions added late (01/12/2026).** Four rounds of a 21-post loop failed claims that the website and help guides stated, and one judge measured lowercase letters as capitals for two rounds. Settle the allowed-facts rule before round 1.
+- **Headroom on a TikTok explainer (28/11/2026).** Three judge rounds took it to 18 to 19/20 by fixing contrast, crops and wording. Every change the user valued came from his own prompts: a better look, livelier motion, diagrams that show the mechanism instead of icons that decorate it.
+- **Caption rewrites as text (29/11/2026).** Six rewrites offered as text came back "show me first"; one side-by-side render on the real frame settled them.
+- **Complaint mid-loop (27/11/2026).** Drawn previews were offered and came back "use design skills instead"; the rendered directions settled it in one pick. A login holding one queue showed a lone half-width tile, a capture-fixture artefact, which is why a state is judged on real data before building against it.
+- **Builder told to run the loop (26/11/2026).** One builder kept a single judge of its own, another could not dispatch one, and the main session ran the loop on their screenshots. Builders capture and report; this session dispatches the judges.
+- **Judge total not summed (22/11/2026).** A judge wrote 20/20 over criterion lines that summed to 19. Add the lines up before recording a score.
