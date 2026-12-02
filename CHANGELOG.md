@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.510.46
+
+**`/explainer-deck` can put the sender's logo on every slide, not only the dark ones.**
+- New spec field `logo_on_light`: a dark logo at the top right of every content slide, with the progress strip narrowed to make room. Set it with `logo_on_dark` when a client deck must carry your branding on every slide.
+- `/casual-message`: a comma after `@Full Name` when the next word is capitalised, or the send tool reads it as part of the name.
+- Update with `claude plugin update syafiqkit@syafiqkit`; nothing to regenerate.
+
 ## 1.510.45
 
 **`/done` keeps the shape of its closing report in view after a long session.**

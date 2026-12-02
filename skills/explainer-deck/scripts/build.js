@@ -318,6 +318,7 @@ slides.forEach((s, i) => {
 if (tracker) tracker.forEach((t, i) => words(t, 2, `tracker ${i + 1}`));
 
 if (spec.logo_on_dark != null && (typeof spec.logo_on_dark !== 'string' || !pngSize(path.resolve(specDir, spec.logo_on_dark)))) bad('spec', `logo_on_dark "${spec.logo_on_dark}" is not a PNG beside the spec`);
+if (spec.logo_on_light != null && (typeof spec.logo_on_light !== 'string' || !pngSize(path.resolve(specDir, spec.logo_on_light)))) bad('spec', `logo_on_light "${spec.logo_on_light}" is not a PNG beside the spec`);
 if (usesJourney && !lucideDir) bad('spec', 'journey slides need lucide-static and @resvg/resvg-js: npm install --prefix ~/.cache/explainer-deck lucide-static @resvg/resvg-js');
 if (errors.length) {
   console.error([...new Set(errors)].join('\n'));
@@ -384,9 +385,18 @@ const notes = (slide, lines) => {
   const out = (lines || []).map((l) => (forClient ? clientNote(l) : l)).filter((l) => l.length > 0);
   if (out.length) slide.addNotes(out.join('\n'));
 };
+const lightLogo = (() => {
+  if (!spec.logo_on_light) return null;
+  const file = path.resolve(specDir, spec.logo_on_light), dim = pngSize(file), h = 0.3;
+  return { file, h, w: h * dim.w / dim.h };
+})();
+function lightLogoOn(slide) {
+  if (lightLogo) slide.addImage({ path: lightLogo.file, x: W - M - lightLogo.w, y: 0.3, w: lightLogo.w, h: lightLogo.h });
+}
 function strip(slide, current) {
   if (!tracker) return;
-  const gap = 0.12, w = (CW - (tracker.length - 1) * gap) / tracker.length;
+  const room = lightLogo ? CW - lightLogo.w - 0.35 : CW;
+  const gap = 0.12, w = (room - (tracker.length - 1) * gap) / tracker.length;
   tracker.forEach((name, i) => {
     const on = i + 1 === current, done = current && i + 1 < current;
     const x = M + i * (w + gap);
@@ -521,7 +531,7 @@ let sectionNo = 0;
 for (const s of slides) {
   const slide = pres.addSlide();
   base(slide);
-  if (!FULL.has(s.type)) strip(slide, s.section);
+  if (!FULL.has(s.type)) { strip(slide, s.section); lightLogoOn(slide); }
   if (s.type === 'section') sectionNo += 1;
   LAYOUT[s.type](slide, s, sectionNo);
   if (FULL.has(s.type) && spec.logo_on_dark) {

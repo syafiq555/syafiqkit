@@ -20,6 +20,7 @@ One JSON file. Paths inside it are relative to the spec. Word limits are enforce
 | `notes_for` | `"client"` builds the speaker notes for an outside audience: presenter cues ("Stress:", "Raise row 7:", "Say out loud", "do not give a number on the day") are cut and the fact after them kept; a line that was only a cue is dropped. Omit for the team's own copy |
 | `presenter_cues` | Extra regex strings cut from notes when `notes_for` is `"client"`, for cue words the defaults miss |
 | `logo_on_dark` | Optional PNG path (relative to the spec): a white logo drawn 0.4 in tall at the top right of every `title`, `section` and `hero` slide, so a client deck carries the sender's branding on its dark slides |
+| `logo_on_light` | Optional PNG path (relative to the spec): a dark logo drawn 0.3 in tall at the top right of every other slide, with the progress strip narrowed to make room. Set both logo fields when the sender's branding must be on every slide (a client deck) |
 | `theme` | Colour token overrides: `ground surface sunk ink soft accent onAccent ours oursInk open openBg font` (hex without `#`) |
 
 ## Slide types

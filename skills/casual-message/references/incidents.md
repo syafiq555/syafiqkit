@@ -162,6 +162,8 @@ Backs: the person who must answer is addressed as `@Full Name` in a shared Chat 
 
 Measured 01/12/2026: a nudge addressed by a bare name came back "Use mention instead by name", since only the exact display name becomes a mention that notifies them.
 
+Measured 02/12/2026: a post opening "@<three-word name> V asked in the group..." came back from the send preview as "not tagged (no member by that exact name)": a capitalised word after the mention is read as part of the name, and a name typed with more words than the member's is never tagged. A comma after the name fixed it.
+
 ## Answer past the question {#answer-past-question}
 
 Backs: an answer that does not fit the question means the question was unclear, so re-ask with the thing attached (§ Replying to their message).
