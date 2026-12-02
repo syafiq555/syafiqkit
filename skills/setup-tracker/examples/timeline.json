@@ -7,8 +7,8 @@
   "tab": "Timeline",
   "hidden": true,
   "title": "Acme timeline",
-  "subtitle": "Dates follow the signed quote and assume Acme's launch content arrives by 15 March; if it arrives later, launch may move, with your agreement. Questions update from the Asks tab.",
-  "weeks": {"start": "2027-03-01", "count": 16},
+  "subtitle": "Dates follow the signed quote and assume Acme's launch content arrives by 27 November; if it arrives later, launch may move, with your agreement. Questions update from the Asks tab.",
+  "weeks": {"start": "2026-10-26", "count": 16},
   "parties": [
     {"name": "Studio", "colour": "6B9EDB"},
     {"name": "Acme", "colour": "FABC73"},
@@ -16,21 +16,20 @@
     {"name": "Holiday", "colour": "CCCCCC"}
   ],
   "milestones": [
-    {"item": "Launch content: product list, photos, prices", "who": "Acme", "start": "2027-03-01", "end": "2027-03-15"},
-    {"item": "Build and test environment", "who": "Studio", "start": "2027-03-01", "end": "2027-04-16"},
-    {"item": "Ready for your testing", "who": "Studio", "start": "2027-04-16"},
-    {"item": "Your testing (UAT)", "who": "Acme", "start": "2027-04-19", "end": "2027-04-30"},
-    {"item": "Public holiday", "who": "Holiday", "start": "2027-05-01"},
-    {"item": "Go-live", "who": "Both", "start": "2027-05-10"}
+    {"item": "Launch content: product list, photos, prices", "who": "Acme", "start": "2026-11-02", "end": "2026-11-27"},
+    {"item": "Build and test environment", "who": "Studio", "start": "2026-11-02", "end": "2026-12-18"},
+    {"item": "Ready for your testing", "who": "Studio", "start": "2026-12-18"},
+    {"item": "Year-end break", "who": "Holiday", "start": "2026-12-24", "end": "2027-01-01"},
+    {"item": "Your testing (UAT)", "who": "Acme", "start": "2027-01-04", "end": "2027-01-15"},
+    {"item": "Go-live", "who": "Both", "start": "2027-01-25"}
   ],
   "owners": [
-    {"name": "Marketing", "capacity": 20},
-    {"name": "Finance", "capacity": 15},
-    {"name": "Operations", "capacity": 15}
+    {"name": "Priya", "capacity": 25},
+    {"name": "Sam", "capacity": 25}
   ],
   "needed_for": {
-    "default": "Go-live (10/05)",
-    "rows": {"1": "Launch content (15/03)", "2": "Launch content (15/03)", "9": "After launch"}
+    "default": "Go-live (25/01)",
+    "rows": {"1": "Ready for testing (18/12)", "2": "Launch content (27/11)", "3": "Go-live (25/01)"}
   },
-  "labels": {"section": "Open questions by team (click + on the left to open)", "count_row": "All teams: answers due each week"}
+  "labels": {"section": "Open asks by person (click + on the left to open)", "count_row": "Everyone: answers due each week"}
 }

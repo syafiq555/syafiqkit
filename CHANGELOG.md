@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.512.1
+
+**`/setup-tracker` timeline tab: a failed rebuild no longer loses the working tab.**
+- `build_timeline.py --replace` builds under "<tab> (new)" and swaps only once everything has been written. On failure it removes the half-built tab, and the old one is untouched.
+- The config is checked up front with plain messages: missing keys, dates not written YYYY-MM-DD, a start week that isn't a Monday, more than four parties, row numbers that aren't numbers. A refused sign-in says so, as `build_tracker.py` does.
+- `examples/timeline.json` now lines up with `examples/client-asks.json`: it groups by "Next action by", with dates around the sample rows.
+- `references/timeline-tab.md` says how to choose the owner column, capacity and "Needed for" labels, and how to preview while hidden. The `--replace` paragraph in SKILL.md warns that a tracker rebuild breaks the timeline tab.
+- Update with `claude plugin update syafiqkit@syafiqkit`; nothing to regenerate.
+
 ## 1.512.0
 
 **`/setup-tracker` can add a Gantt timeline tab to a client tracker.**
