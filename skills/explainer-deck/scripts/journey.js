@@ -8,14 +8,14 @@ module.exports = function makeJourney(ctx) {
     auto: ['Automatic', T.soft],
   })[x.where];
 
-  function momentCard(slide, m, num, x, y, w, h, ink, size) {
+  function momentCard(slide, m, num, x, y, w, h, ink, size, hideTag) {
     const amber = !!m.when, off = m.where === 'outside' || m.where === 'email';
     const [tag, tagColor] = place(m);
     const runs = [];
     if (m.when) runs.push({ text: m.when, options: { fontSize: size - 1, bold: true, color: T.open, breakLine: true } });
     runs.push({ text: `${num}  `, options: { bold: true, color: T.accent } });
-    runs.push({ text: m.label, options: { bold: true, color: T.ink, breakLine: true } });
-    runs.push({ text: tag, options: { fontSize: size - 1.5, bold: true, color: tagColor, breakLine: !!m.eg } });
+    runs.push({ text: m.label, options: { bold: true, color: T.ink, breakLine: !hideTag || !!m.eg } });
+    if (!hideTag) runs.push({ text: tag, options: { fontSize: size - 1.5, bold: true, color: tagColor, breakLine: !!m.eg } });
     if (m.eg) runs.push({ text: m.eg, options: { fontSize: size - 1, italic: true, color: T.soft } });
     slide.addText(runs, txt({
       x, y, w, h, fontSize: size, valign: 'middle', align: 'center', margin: [5, 6, 5, 6],
@@ -31,13 +31,14 @@ module.exports = function makeJourney(ctx) {
     const [fill, ink] = party(j.actor);
     const forked = alts.length > 0;
     const iconD = forked ? 0.6 : 0.7, iconY = y + 0.02, cardY = iconY + iconD + 0.1, cardH = forked ? 1.05 : Math.min(1.3, 0.3 + 0.24 * Math.max(...mains.map((m) => 2 + (m.eg ? 1 : 0) + (m.when ? 1 : 0) + (m.label.length > 26 ? 1 : 0))));
-    const size = n >= 6 ? 11 : forked ? 11.5 : 12.5;
+    const oneScreen = j.moments.every((m) => m.where === 'screen' && m.screen === j.moments[0].screen);
+    const size = n >= 6 ? 11 : forked && !oneScreen ? 11.5 : 12.5;
     slide.addShape(pres.shapes.LINE, { x: at(0) + cw / 2, y: iconY + iconD / 2, w: at(n - 1) - at(0), h: 0, line: { color: ink, width: 2 } });
     mains.forEach((m, i) => {
       const cx = at(i), ic = iconD * 0.6;
       slide.addShape(pres.shapes.OVAL, { x: cx + cw / 2 - iconD / 2, y: iconY, w: iconD, h: iconD, fill: { color: fill }, line: { color: ink, width: 1.5 } });
       slide.addImage({ path: icon(m.icon, ink), x: cx + cw / 2 - ic / 2, y: iconY + iconD / 2 - ic / 2, w: ic, h: ic });
-      momentCard(slide, m, String(i + 1), cx, cardY, cw, cardH, ink, size);
+      momentCard(slide, m, String(i + 1), cx, cardY, cw, cardH, ink, size, oneScreen);
     });
     let lineY = cardY + cardH + 0.22;
     if (forked) {
@@ -45,7 +46,7 @@ module.exports = function makeJourney(ctx) {
       alts.forEach((m) => {
         const i = m.under - 1;
         slide.addShape(pres.shapes.LINE, { x: at(i) + cw / 2, y: cardY + cardH, w: 0, h: 0.18, line: { color: T.open, width: 1.25, dashType: 'dash', endArrowType: 'triangle' } });
-        momentCard(slide, m, `${m.under}b`, at(i), altY, cw, altH, ink, size - 1);
+        momentCard(slide, m, `${m.under}b`, at(i), altY, cw, altH, ink, size - 1, oneScreen);
       });
       lineY = altY + altH + 0.18;
     }

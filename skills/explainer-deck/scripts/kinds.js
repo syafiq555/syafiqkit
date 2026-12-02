@@ -29,7 +29,7 @@ module.exports = function makeKinds(ctx) {
     const at = (i) => x + i * (bw + gap);
     v.steps.forEach((s, i) => {
       const a = party(s.actor);
-      slide.addText(s.actor, txt({ x: at(i), y: rowY - 0.3, w: bw, h: 0.26, fontSize: fit(s.actor, bw, 0.26, 9.5, 7.5), bold: true, color: a[1], align: 'center' }));
+      slide.addText(s.actor, txt({ x: at(i), y: rowY - 0.34, w: bw, h: 0.3, fontSize: fit(s.actor, bw, 0.3, 12, 9.5), bold: true, color: a[1], align: 'center' }));
       box(slide, { runs: [{ text: `${i + 1}  `, options: { bold: true, color: T.accent } }, { text: s.label, options: { bold: true, color: T.ink } }], x: at(i), y: rowY, w: bw, h: bh, fill: a[0], line: a[1], fontSize: fit(`${i + 1}  ${s.label}`, bw - 0.2, bh - 0.1, 12.5, 9) });
       if (s.note) slide.addText(s.note, txt({ x: at(i), y: rowY + bh + 0.08, w: bw, h: 0.75, fontSize: fit(s.note, bw, 0.75, 12, 9.5), color: T.soft, align: 'center' }));
       if (i < n - 1) arrow(slide, at(i) + bw + 0.03, rowY + bh / 2, at(i + 1) - 0.03, rowY + bh / 2);

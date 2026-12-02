@@ -1,5 +1,12 @@
 # Changelog
 
+## ..1
+
+**`/explainer-deck`: a journey on one screen stops repeating it, and flow actor labels are readable.**
+- When every moment in a journey happens on the same screen, the cards drop their repeated "Screen: ..." line (name the screen once in the goal or sub).
+- Flow step actor labels start at 12 pt (were 9.5 pt, under 12 px in Google's render).
+- Update with `claude plugin update syafiqkit@syafiqkit`; nothing to regenerate.
+
 ## 1.510.50
 
 **`/explainer-deck`: compare boxes can fill the slide, and the smallest captions are bigger.**
