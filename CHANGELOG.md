@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.514.1
+
+**`/motion-clip` review fixes for 1.514.0: the card-size question can't be dropped, and covers handle more logos.**
+- `/motion-clip`: the storyboard step now says to paste the board whole and put its **Ask** line (a title card coming out smaller) to the user as its own question, and the same for a `check` card warning later, so the answer (`cardSize: 'shared'` or shorter copy) lands in the story. The Ask appears in `node render.mjs board`; `check` warns about the same card.
+- `/motion-clip`: on the end screen, a logo with less than a sixth of its box empty below the artwork moves the name down to clear it. A logo with a white border baked in keeps its old look in the film but shows the border on the cover, so export logos as transparent PNGs.
+- `/motion-clip`: `cover.mjs` warns when a logo is not a PNG or JPEG (its height is guessed and can overlap the headline). For a JPG screen, a `shot` size you set in the story wins over the file's own size (phone photos can store their rotation separately).
+- `/update-plugin`: a patch that changes what a skill does now gets its score loop named before the first edit whether or not you are in plan mode, and a change to how something looks also runs the design skills. Before, the rule sat inside the plan-mode sentence, so direct edits skipped it.
+- Update with `claude plugin update syafiqkit@syafiqkit`; nothing to re-render.
+
 ## 1.514.0
 
 **`/motion-clip` asks before title cards change size, and a solid app icon looks like an app icon on the end screen and cover.**

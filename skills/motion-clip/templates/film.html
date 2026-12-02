@@ -916,10 +916,12 @@ function cardBase(c) {
   return Math.min(W, H) * 0.075 * (c.size ?? 1);
 }
 
+const cardRowText = (row) => (Array.isArray(row) ? row[0] : row);
+
 function cardWidest(c) {
   g.save();
   g.font = font(cardBase(c));
-  const widest = Math.max(...c.rows.map((row) => g.measureText(Array.isArray(row) ? row[0] : row).width));
+  const widest = Math.max(...c.rows.map((row) => g.measureText(cardRowText(row)).width));
   g.restore();
   return widest;
 }
@@ -939,7 +941,7 @@ function cardSizeFor(c) {
   return cardBase(c) * sharedCardShrink;
 }
 
-window.cardShrinks = () => STORY.cards.map((c) => ({ from: Number(c.from), size: Number(c.size ?? 1), text: c.rows.map((row) => (Array.isArray(row) ? row[0] : row)).join(' '), shrink: cardShrink(c) }));
+window.cardShrinks = () => STORY.cards.map((c) => ({ from: Number(c.from), size: Number(c.size ?? 1), text: c.rows.map(cardRowText).join(' '), shrink: cardShrink(c) }));
 
 function cards(t) {
   for (const c of STORY.cards) {

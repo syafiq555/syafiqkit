@@ -44,6 +44,7 @@ const loadStory = (width, height) => {
 const jpegSize = (b) => {
   let i = 2;
   while (i + 9 < b.length && b[i] === 0xff) {
+    while (b[i + 1] === 0xff && i + 10 < b.length) i++;
     const marker = b[i + 1], length = b.readUInt16BE(i + 2);
     if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) return { w: b.readUInt16BE(i + 7), h: b.readUInt16BE(i + 5), type: 'image/jpeg' };
     i += 2 + length;
@@ -95,7 +96,9 @@ const screenFor = (story) => {
   const file = entry.file || `assets/screens/${name}.png`;
   readable(file, `screen "${name}"`);
   if (/(^|[\\/])placeholder[\\/]/.test(file) || /(^|[\\/])placeholder[\\/]/.test(story.logo || '')) warnOnce('cover: the cover still uses the starter\'s placeholder screen or logo; swap in yours (story logo, screens or photos, and cover.words)');
-  const size = imageSize(path.resolve(file)) || (story.shot ? { w: story.shot.w, h: story.shot.h } : null);
+  const measured = imageSize(path.resolve(file));
+  const stated = story.shot ? { w: story.shot.w, h: story.shot.h } : null;
+  const size = measured?.type === 'image/png' ? measured : stated || measured;
   if (!size) fail(`screen "${name}" is not a PNG or JPEG and the story has no shot size: ${file}`);
   return { file, size };
 };
@@ -119,6 +122,7 @@ const buildPage = (shape, story) => {
   if (story.logo) readable(story.logo, 'logo');
   else warnOnce('cover: the story has no logo, so the covers carry none');
   const logoSize = story.logo ? imageSize(path.resolve(story.logo)) : null;
+  if (story.logo && !logoSize) warnOnce(`cover: the logo is not a PNG or JPEG, so its height is guessed and it may overlap the headline; export it as a transparent PNG: ${story.logo}`);
   const { file: screenFile, size: shot } = screenFor(story);
   const faces = fontFaces(story);
   const heading = faces.find((x) => x.slot === 'heading');
