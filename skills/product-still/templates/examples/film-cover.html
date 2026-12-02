@@ -8,8 +8,8 @@ const FORMATS = {
 const f = FORMATS[(location.pathname.match(/(16x9|9x16|1x1)/) || ['16x9'])[0]];
 window.STILL = {
   width: f.width, height: f.height,
-  background: '#f4f8f7',
-  glows: [{ x: f.width * 0.15, y: f.height * 0.25, w: f.width * 0.7, h: f.height * 0.6, color: '#cfeee8' }],
+  background: 'linear-gradient(180deg, #f4f8f7 40%, color-mix(in srgb, #cfeee8 85%, #f4f8f7) 100%)',
+  glows: [],
   accent: '#00b8a6', ink: '#1e524d', inkDeep: '#003b35',
   font: "'Manrope', 'Avenir Next', system-ui, sans-serif",
   images: [{ src: 'logo.png', x: (f.width - f.logoW) / 2, y: f.logoY, w: f.logoW }],
@@ -51,7 +51,7 @@ body{position:relative;overflow:hidden;font-family:var(--font)}
     const slices = c.slices || [{ src: c.src, crop: c.crop }];
     const bar = c.browserBar ? 26 : 0;
     const card = el('div', 'card' + (c.lift ? ' lift' : ''), { left: c.x + 'px', top: c.y + 'px', width: c.w + 'px', borderRadius: (c.radius ?? 18) + 'px' });
-    if (c.lift) card.style.boxShadow = '0 0 0 5px color-mix(in srgb,var(--accent) 18%,transparent), 0 14px 28px -8px color-mix(in srgb,var(--inkDeep) 45%,transparent)';
+    if (c.lift) card.style.boxShadow = '0 0 0 10px #15181d, 0 0 0 11px #3a3f47, 0 30px 60px -18px color-mix(in srgb,var(--inkDeep) 40%,transparent)';
     if (bar) { const b = el('div', 'bar'); b.innerHTML = '<i></i><i></i><i></i>'; card.appendChild(b); }
     let h = bar;
     for (const s of slices) {
