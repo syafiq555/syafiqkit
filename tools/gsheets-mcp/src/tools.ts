@@ -463,7 +463,7 @@ export function registerTools(server: McpServer, g: Google): void {
     'cell_replace_text',
     {
       description:
-        'Replace one exact piece of text inside a cell (for example your own earlier reply in a shared tracker) without touching anyone else\'s text colours. find must occur exactly once in the cell, so copy it from cells_read_rich; the replacement gets an explicit colour, black by default, and the text after it keeps the colour it had. Same refusals as cell_append_line (hidden merged cell, a Drive file chip this sign-in cannot open, formula or number); find may not cover a chip. Reads the cell back and reports the result.',
+        'Replace one exact piece of text inside a cell (for example your own earlier reply in a shared tracker) without touching anyone else\'s text colours. find must occur exactly once in the cell, so copy it from cells_read_rich; the replacement gets an explicit colour, black by default, and the text after it keeps the colour it had, so to reword a whole one-colour cell pass its whole text as find. Same refusals as cell_append_line (hidden merged cell, a Drive file chip this sign-in cannot open, formula or number); find may not cover a chip. Reads the cell back and reports the result.',
       inputSchema: {
         spreadsheetId: id,
         cell: z.string().describe('One cell with its sheet name, e.g. Tracker!F34'),

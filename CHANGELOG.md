@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.510.42
+
+**Google Sheets waits out the per-minute quota instead of failing.**
+- Sheets allows 60 read requests a minute per user, and `cell_replace_text` reads each cell before and after its write, so about a dozen replaces sent at once used to come back `429 Quota exceeded` on one of them with nothing written. Every gsheets call now waits and tries again on a 429 (2, 4, 8, 16 then 32 seconds, plus up to a second of jitter, about a minute in all, as Google's limits page advises), and only reports the 429 if the quota is still full after that. A refused request was never applied, so the retry cannot write twice.
+- `cell_replace_text`'s description now says to pass a cell's whole text as `find` when rewording a whole one-colour cell; a partial `find` leaves the untouched tail as a separate run.
+- Update with `claude plugin update syafiqkit@syafiqkit`, then `/mcp reconnect gsheets` so the running server picks it up.
+
 ## 1.510.41
 
 **Google Chat shows which message a reply quotes.**

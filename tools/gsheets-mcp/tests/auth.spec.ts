@@ -49,6 +49,26 @@ describe('Google.call', () => {
     expect(seen).toEqual(['Bearer t1', 'Bearer t2'])
   })
 
+  test('waits and retries when the per-minute quota answers 429', async () => {
+    const source = new TokenSource(tokenServer().fetcher, Date.now, creds, refresh)
+    let calls = 0
+    const waits: number[] = []
+    const api = async () => (++calls < 3 ? new Response('{"error":{"message":"Quota exceeded"}}', { status: 429 }) : new Response('{"ok":true}'))
+    const g = new Google(source, api, async (ms) => { waits.push(ms) })
+    expect(await g.call('POST', 'https://example.test', { body: {} })).toEqual({ ok: true })
+    expect(calls).toBe(3)
+    expect(waits.length).toBe(2)
+    expect(waits[1]!).toBeGreaterThan(waits[0]!)
+  })
+
+  test('gives up with the quota error after the last backoff', async () => {
+    const source = new TokenSource(tokenServer().fetcher, Date.now, creds, refresh)
+    let calls = 0
+    const g = new Google(source, async () => { calls++; return new Response('{"error":{"message":"Quota exceeded"}}', { status: 429 }) }, async () => {})
+    await expect(g.call('GET', 'https://example.test')).rejects.toThrow('Google API 429: Quota exceeded')
+    expect(calls).toBe(6)
+  })
+
   test('surfaces Google error messages', async () => {
     const source = new TokenSource(tokenServer().fetcher, Date.now, creds, refresh)
     const g = new Google(source, async () => new Response('{"error":{"message":"Unable to parse range"}}', { status: 400 }))

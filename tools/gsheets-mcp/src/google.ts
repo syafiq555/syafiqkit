@@ -6,6 +6,9 @@ export const DRIVE_UPLOAD = 'https://www.googleapis.com/upload/drive/v3/files'
 export const SLIDES = 'https://slides.googleapis.com/v1/presentations'
 
 type Fetch = (input: string, init?: RequestInit) => Promise<Response>
+type Sleep = (ms: number) => Promise<void>
+
+const QUOTA_BACKOFF_MS = [2_000, 4_000, 8_000, 16_000, 32_000]
 
 export interface CallOptions {
   body?: unknown
@@ -17,6 +20,7 @@ export class Google {
   constructor(
     private readonly tokens: TokenSource,
     private readonly fetcher: Fetch = fetch,
+    private readonly sleep: Sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
   ) {}
 
   async call(method: string, url: string, opts: CallOptions = {}): Promise<any> {
@@ -43,6 +47,16 @@ export class Google {
   }
 
   private async sendRetrying(method: string, url: string, opts: CallOptions): Promise<Response> {
+    let res = await this.sendAuthorised(method, url, opts)
+    for (const wait of QUOTA_BACKOFF_MS) {
+      if (res.status !== 429) break
+      await this.sleep(wait + Math.floor(Math.random() * 1_000))
+      res = await this.sendAuthorised(method, url, opts)
+    }
+    return res
+  }
+
+  private async sendAuthorised(method: string, url: string, opts: CallOptions): Promise<Response> {
     const res = await this.send(method, url, opts, false)
     return res.status === 401 ? this.send(method, url, opts, true) : res
   }
