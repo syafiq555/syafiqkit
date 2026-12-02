@@ -31,7 +31,7 @@ module.exports = function makeKinds(ctx) {
       const a = party(s.actor);
       slide.addText(s.actor, txt({ x: at(i), y: rowY - 0.3, w: bw, h: 0.26, fontSize: fit(s.actor, bw, 0.26, 9.5, 7.5), bold: true, color: a[1], align: 'center' }));
       box(slide, { runs: [{ text: `${i + 1}  `, options: { bold: true, color: T.accent } }, { text: s.label, options: { bold: true, color: T.ink } }], x: at(i), y: rowY, w: bw, h: bh, fill: a[0], line: a[1], fontSize: fit(`${i + 1}  ${s.label}`, bw - 0.2, bh - 0.1, 12.5, 9) });
-      if (s.note) slide.addText(s.note, txt({ x: at(i), y: rowY + bh + 0.08, w: bw, h: 0.75, fontSize: fit(s.note, bw, 0.75, 9.5, 7.5), color: T.soft, align: 'center' }));
+      if (s.note) slide.addText(s.note, txt({ x: at(i), y: rowY + bh + 0.08, w: bw, h: 0.75, fontSize: fit(s.note, bw, 0.75, 12, 9.5), color: T.soft, align: 'center' }));
       if (i < n - 1) arrow(slide, at(i) + bw + 0.03, rowY + bh / 2, at(i + 1) - 0.03, rowY + bh / 2);
     });
     if (!v.branch) return;
@@ -43,8 +43,8 @@ module.exports = function makeKinds(ctx) {
       const bx = firstX + j * (bw + gap);
       box(slide, { runs: [{ text: s.label, options: { bold: true, color: T.open } }], x: bx, y: by, w: bw, h: 0.85, fill: T.openBg, line: T.open, fontSize: fit(s.label, bw - 0.2, 0.75, 11.5, 8.5), dash: true });
       const room = x + w - bx - bw - 0.1;
-      if (s.note && j === b.steps.length - 1 && room >= 1.3) slide.addText(s.note, txt({ x: bx + bw + 0.08, y: by, w: Math.min(2.4, room), h: 0.85, fontSize: 9, color: T.soft, valign: 'middle' }));
-      else if (s.note) slide.addText(s.note, txt({ x: bx, y: by + 0.88, w: bw, h: 0.42, fontSize: 8.5, color: T.soft, align: 'center' }));
+      if (s.note && j === b.steps.length - 1 && room >= 1.3) slide.addText(s.note, txt({ x: bx + bw + 0.08, y: by, w: Math.min(2.4, room), h: 0.85, fontSize: 10.5, color: T.soft, valign: 'middle' }));
+      else if (s.note) slide.addText(s.note, txt({ x: bx, y: by + 0.88, w: bw, h: 0.42, fontSize: 10, color: T.soft, align: 'center' }));
       if (j > 0) arrow(slide, bx - gap + 0.03, by + 0.42, bx - 0.03, by + 0.42, T.open);
     });
   }
@@ -69,14 +69,15 @@ module.exports = function makeKinds(ctx) {
 
   function compare(slide, v, x, y, w, h) {
     const cw = (w - 0.3) / 2;
-    h = Math.min(h, 1.45 + Math.max(...['left', 'right'].map((k) => v[k].lines.reduce((a, l) => a + Math.ceil(l.length / 46) * 0.3 + 0.12, 0))));
+    if (!v.fill) h = Math.min(h, 1.45 + Math.max(...['left', 'right'].map((k) => v[k].lines.reduce((a, l) => a + Math.ceil(l.length / 46) * 0.3 + 0.12, 0))));
+    const lineMax = v.fill ? 22 : 17;
     ['left', 'right'].forEach((side, i) => {
       const c = v[side], t = TONE[c.tone], cx = x + i * (cw + 0.3);
       slide.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: cx, y, w: cw, h, fill: { color: T.surface }, line: { color: t[1], width: 1.5 }, rectRadius: 0.08 });
       const cap = c.caption ?? t[2];
       if (cap) slide.addText(cap, txt({ x: cx + 0.2, y: y + 0.15, w: cw - 0.4, h: 0.3, fontSize: 11.5, bold: true, color: t[1] }));
       slide.addText(c.heading, txt({ x: cx + 0.2, y: y + 0.45, w: cw - 0.4, h: 0.6, fontSize: fit(c.heading, cw - 0.4, 0.6, 17, 12), bold: true, color: T.ink }));
-      slide.addText(c.lines.map((l, j) => ({ text: l, options: { bullet: true, breakLine: j < c.lines.length - 1, paraSpaceAfter: 8 } })), txt({ x: cx + 0.2, y: y + 1.15, w: cw - 0.4, h: h - 1.3, fontSize: fit(c.lines, cw - 0.7, h - 1.3, 17, 11), color: T.ink }));
+      slide.addText(c.lines.map((l, j) => ({ text: l, options: { bullet: true, breakLine: j < c.lines.length - 1, paraSpaceAfter: 8 } })), txt({ x: cx + 0.2, y: y + 1.15, w: cw - 0.4, h: h - 1.3, fontSize: fit(c.lines, cw - 0.7, h - 1.3, lineMax, 11), color: T.ink }));
     });
   }
 

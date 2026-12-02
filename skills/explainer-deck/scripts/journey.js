@@ -12,7 +12,7 @@ module.exports = function makeJourney(ctx) {
     const amber = !!m.when, off = m.where === 'outside' || m.where === 'email';
     const [tag, tagColor] = place(m);
     const runs = [];
-    if (m.when) runs.push({ text: m.when, options: { fontSize: size - 2, bold: true, color: T.open, breakLine: true } });
+    if (m.when) runs.push({ text: m.when, options: { fontSize: size - 1, bold: true, color: T.open, breakLine: true } });
     runs.push({ text: `${num}  `, options: { bold: true, color: T.accent } });
     runs.push({ text: m.label, options: { bold: true, color: T.ink, breakLine: true } });
     runs.push({ text: tag, options: { fontSize: size - 1.5, bold: true, color: tagColor, breakLine: !!m.eg } });

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.510.50
+
+**`/explainer-deck`: compare boxes can fill the slide, and the smallest captions are bigger.**
+- `fill: true` on a `compare` stretches both boxes to the picture area with larger text, so a slide without an example box no longer ends halfway down.
+- Flow step notes and a journey's "If ..." line were drawn at 7.5 to 9.5 pt, under 12 px in Google's render; they now start at 10 to 12 pt.
+- Update with `claude plugin update syafiqkit@syafiqkit`; nothing to regenerate.
+
 ## 1.510.49
 
 **`/haiku` can check a source that was only pasted into the chat.**
