@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.510.52
+
+**`/pull-db`'s staging refresh flushes the object cache straight after the load, so no setting write is silently skipped.**
+- `staging-refresh.md`: the cache flush moves from the end of step 5 to right after the load (a cached old value made an app command skip its write while the database kept production's value), and switches are read back with direct SQL. The `nc` listener runs inside `sudo -S sh -c` so sudo still gets its password, both ends compare `sha256sum`, the dump is deleted after the load, `.maintenance` gets its literal future-timestamp line, and the skill's personal-data check runs first. Trimmed about 4% otherwise.
+- README and CLAUDE.md now list pull-db for a staging refresh from production as well as a pull to local dev.
+- Update with `claude plugin update syafiqkit@syafiqkit`; nothing to regenerate.
+
 ## 1.510.51
 
 **`/explainer-deck`: a journey on one screen stops repeating it, and flow actor labels are readable.**

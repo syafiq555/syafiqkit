@@ -94,7 +94,7 @@ Four skills can rewrite a CLAUDE.md, so pick by what you want: `/condense-claude
 | `/update-plugin` | Scan the session for plugin learnings and patch the affected skill files — the plugin equivalent of update-claude-docs |
 | `/ship` | End-to-end ship: commit → changelog → push → CI verify → release note |
 | `/side-domain` | Put a side project on its own subdomain of your umbrella domain (Docker and Traefik on your VPS), permanently redirect the temporary address it had, and move uploaded files to Cloudflare R2 only when the app keeps any. You click in Cloudflare; it does the server, the app settings and every check. `/ship` runs it when a side project goes live on a temporary address |
-| `/pull-db` | Transfer MySQL/MariaDB DB from remote server to local dev |
+| `/pull-db` | Transfer MySQL/MariaDB DB from remote server to local dev, or refresh a staging server from production |
 | `/reclaim-disk` | Free disk space on a developer's Mac: measure first, show a plan, clear the caches and build output you confirm, run an app's own temp cleanup, ask item by item before anything personal |
 | `/patch-advisory` | Answer a security advisory across your servers: probe every host and container read-only, judge which are really exposed (version, the precondition, reachability), patch or mitigate the ones you own with a rollback copy, verify the running process, record it and reply where it was asked |
 | `/commit-invoice-generator` | Generate invoice line items from git commits |

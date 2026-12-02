@@ -94,7 +94,7 @@ These skills accept explicit user command:
 | `gchat-format` | Document posted to a Chat thread. A message to a named person is `casual-message` |
 | `casual-message` | Casual 1:1 message in the sender's own voice. A document for Chat is `gchat-format` |
 | `continue-session` | Copy-paste prompt that starts a fresh session: task doc path, next goal, uncommitted state |
-| `pull-db` | MySQL/MariaDB transfer from a remote server to local dev |
+| `pull-db` | MySQL/MariaDB transfer from a remote server to local dev, or a staging refresh from production |
 | `reclaim-disk` | Free disk on a developer's Mac: measure, one plan, confirmed caches cleared |
 | `patch-advisory` | Security advisory across servers: probe every host, judge real exposure, patch what the user owns, verify, report where asked. Repo dependency advisories are a code change through `ship` |
 | `notes-summary` | Personal session journal in `~/.claude/notes/`; powers `read-notes`/`update-notes` |
