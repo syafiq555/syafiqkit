@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.510.48
+
+**`/explainer-deck`: a compare side or panel can carry its own caption.**
+- `caption` (max 4 words, or `""` for none) replaces the tone's fixed caption, so a box listing what the client dropped no longer reads "The alternative" as if it were still an option.
+- Update with `claude plugin update syafiqkit@syafiqkit`; nothing to regenerate.
+
 ## 1.510.47
 
 **`/pull-db` can refresh a staging server from production without breaking staging.**

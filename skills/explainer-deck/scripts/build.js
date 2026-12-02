@@ -90,6 +90,7 @@ function checkVisual(v, where) {
       const c = v[side] || {};
       words(c.heading, 6, `${where} ${side} heading`);
       if (!TONES.has(c.tone)) bad(where, `${side} tone must be now, other, warn or same`);
+      if (c.caption) words(c.caption, 4, `${where} ${side} caption`);
       for (const l of count(c.lines, 2, 5, `${where} ${side}`, 'lines')) words(l, 12, `${where} ${side} line`);
     }
   } else if (k === 'waterfall') {
@@ -116,6 +117,7 @@ function checkVisual(v, where) {
     for (const p of v.panels || []) {
       words(p.heading, 6, `${where} panel heading`);
       if (!TONES.has(p.tone)) bad(where, 'panel tone must be now, other, warn or same');
+      if (p.caption) words(p.caption, 4, `${where} panel caption`);
       for (const g of count(p.groups, 1, 4, where, 'groups per panel')) {
         words(g.label, 6, `${where} group`);
         if (g.tag) words(g.tag, 4, `${where} tag`);

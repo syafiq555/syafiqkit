@@ -73,7 +73,8 @@ module.exports = function makeKinds(ctx) {
     ['left', 'right'].forEach((side, i) => {
       const c = v[side], t = TONE[c.tone], cx = x + i * (cw + 0.3);
       slide.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: cx, y, w: cw, h, fill: { color: T.surface }, line: { color: t[1], width: 1.5 }, rectRadius: 0.08 });
-      if (t[2]) slide.addText(t[2], txt({ x: cx + 0.2, y: y + 0.15, w: cw - 0.4, h: 0.3, fontSize: 11.5, bold: true, color: t[1] }));
+      const cap = c.caption ?? t[2];
+      if (cap) slide.addText(cap, txt({ x: cx + 0.2, y: y + 0.15, w: cw - 0.4, h: 0.3, fontSize: 11.5, bold: true, color: t[1] }));
       slide.addText(c.heading, txt({ x: cx + 0.2, y: y + 0.45, w: cw - 0.4, h: 0.6, fontSize: fit(c.heading, cw - 0.4, 0.6, 17, 12), bold: true, color: T.ink }));
       slide.addText(c.lines.map((l, j) => ({ text: l, options: { bullet: true, breakLine: j < c.lines.length - 1, paraSpaceAfter: 8 } })), txt({ x: cx + 0.2, y: y + 1.15, w: cw - 0.4, h: h - 1.3, fontSize: fit(c.lines, cw - 0.7, h - 1.3, 17, 11), color: T.ink }));
     });
@@ -174,7 +175,8 @@ module.exports = function makeKinds(ctx) {
     v.panels.forEach((p, i) => {
       const t = TONE[p.tone], px = x + i * (pw + 0.3);
       slide.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: px, y, w: pw, h, fill: { color: T.surface }, line: { color: t[1], width: 1.5 }, rectRadius: 0.08 });
-      if (t[2]) slide.addText(t[2], txt({ x: px + 0.18, y: y + 0.12, w: pw - 0.36, h: 0.26, fontSize: 9.5, bold: true, color: t[1] }));
+      const cap = p.caption ?? t[2];
+      if (cap) slide.addText(cap, txt({ x: px + 0.18, y: y + 0.12, w: pw - 0.36, h: 0.26, fontSize: 9.5, bold: true, color: t[1] }));
       slide.addText(p.heading, txt({ x: px + 0.18, y: y + 0.38, w: pw - 0.36, h: 0.4, fontSize: fit(p.heading, pw - 0.36, 0.4, 15, 11), bold: true, color: T.ink, valign: 'middle' }));
       const top = y + 0.9, gap = 0.14, n = p.groups.length, gh = Math.min(1.25, (h - 1.0 - gap * (n - 1)) / n);
       p.groups.forEach((g, j) => {
