@@ -21,7 +21,8 @@ const muted = S.muted || '#5a5a55';
 const chipBg = S.chipBg || '#e6efe8';
 const [PW, PH] = S.phoneSize || [1170, 2532];
 const label = S.label || '';
-const centred = S.layout === 'centre';
+if (S.layout != null && !['left', 'centre', 'center'].includes(S.layout)) throw new Error(`layout must be "left" or "centre", got "${S.layout}"`);
+const centred = S.layout === 'centre' || S.layout === 'center';
 const hOf = (crop, w) => Math.round(w * crop[3] / crop[2]);
 const fit = (crop, maxW, maxH) => Math.min(maxW, Math.round(maxH * crop[2] / crop[3]));
 

@@ -1,6 +1,7 @@
 // node render.cjs <html> <out.png> <width> <height> [transparent: 1]
 // PLAYWRIGHT_DIR: a project root whose node_modules has playwright or @playwright/test.
 const path = require('path');
+const { readFileSync } = require('fs');
 const { pathToFileURL } = require('url');
 const searchPaths = [process.env.PLAYWRIGHT_DIR, process.cwd(), __dirname].filter(Boolean);
 const resolvePw = () => {
@@ -15,7 +16,7 @@ const { chromium } = require(pw);
 const [html, out, w, h, transparent] = process.argv.slice(2);
 if (!html || !out || !w || !h) { console.error('usage: node render.cjs <html> <out.png> <width> <height> [1]'); process.exit(1); }
 const isTransparent = transparent === '1';
-const uses3d = /^\s*"?device3d"?\s*:/m.test(require('fs').readFileSync(html, 'utf8'));
+const uses3d = /^\s*"?device3d"?\s*:/m.test(readFileSync(html, 'utf8'));
 const launchArgs = uses3d ? ['--allow-file-access-from-files', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] : [];
 (async () => {
   const browser = await chromium.launch({ args: launchArgs }).catch((error) => {

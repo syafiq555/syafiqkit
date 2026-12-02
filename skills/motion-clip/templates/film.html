@@ -111,7 +111,7 @@ function start() {
     if (c.via != null && !['cut', 'fade', 'wipe'].includes(c.via)) throw new Error(`STORY.cards[${i}].via must be cut, fade or wipe, got "${c.via}"`);
   });
   if (STORY.subtitles === true) STORY.subtitles = {};
-  STORY.explainer =STORY.explainer || [];
+  STORY.explainer = STORY.explainer || [];
   if (STORY.explainerMotion === 'type') EXIT = 0.05;
   STORY.explainer.forEach((e, i) => {
     if (!e || !String(e.headline || '').trim() || !Number.isFinite(Number(e.at)) || !(Number(e.out) > Number(e.at))) throw new Error(`STORY.explainer[${i}] needs a headline, and numeric at and out with out after at`);
@@ -128,7 +128,7 @@ function start() {
   STORY.cards.forEach((c) => {
     rgbOf(color(c.bg || 'ink'));
     rgbOf(color(c.color || 'surface'));
-    c.rows.forEach((row) => { if (Array.isArray(row)) rgbOf(color(row[1] || 'ink')); });
+    c.rows.forEach((row) => { if (Array.isArray(row)) rgbOf(color(row[1] || c.color || 'surface')); });
   });
   L = layout();
   document.body.style.background = C.page;
@@ -273,6 +273,10 @@ function column(t0, t1) {
 let frameT = 0;
 function noteText(text, left, right, centre, region) {
   if (Array.isArray(window.__textBoxes)) window.__textBoxes.push({ text, left, right, centre, from: region ? region[0] : null, to: region ? region[1] : null, t: frameT });
+}
+
+function noteInColumn(text, left, right, box) {
+  noteText(text, left, right, box.colX, [box.colX - box.w / 2, box.colX + box.w / 2]);
 }
 
 const shrunkLines = new Set();
@@ -635,7 +639,7 @@ function drawDevice3d(t) {
     const tilt = tiltAt(t);
     const cy = L.cy + (1 - enter) * H * 0.9 + leave * H;
     rig.position.set((L.cx + pose.x * W - (region.x + region.w / 2)) / unit, -(cy + pose.y * H - (region.y + region.h / 2)) / unit, pose.z);
-    rig.rotation.set(pose.rotX + tilt.x, pose.rotY - tilt.y,-((1 - enter) * 0.08 - leave * 0.05));
+    rig.rotation.set(pose.rotX + tilt.x, pose.rotY - tilt.y, -((1 - enter) * 0.08 - leave * 0.05));
     rig.scale.setScalar(L.vertical ? cam.z : 1 + (cam.z - 1) * pan);
     holder.position.set(-(cam.x - 0.5) * geo.screenW * pan / unit, (cam.y - 0.5) * geo.screenH * pan / unit, 0);
     const cg = content.getContext('2d');
@@ -894,18 +898,17 @@ function captions(t) {
   }
 }
 
-const CARD_FADE = 0.25;
-const CARD_WIPE = 0.35;
+const CARD_SPAN = { cut: 0, fade: 0.25, wipe: 0.35 };
 
 function cards(t) {
   for (const c of STORY.cards) {
     const via = c.via || 'cut';
-    const span = via === 'fade' ? CARD_FADE : via === 'wipe' ? CARD_WIPE : 0;
+    const span = CARD_SPAN[via];
     const from = Number(c.from), to = Number(c.to);
     if (t < from || t >= to + span) continue;
     let alpha = 1, shift = 0;
     if (via === 'fade') alpha = clamp((t - from) / span) * (1 - clamp((t - to) / span));
-    if (via === 'wipe') shift = Math.max(0, 1 - snappy(t - from)) * W - easeOutCubic((t - to) / span) * W;
+    if (via === 'wipe') shift = Math.max(0, 1 - snappy(t - from)) * W - easeInOut((t - to) / span) * W;
     if (alpha <= 0) continue;
     if (Math.abs(shift) < 1.5) shift = 0;
     const base = Math.min(W, H) * 0.075 * (c.size ?? 1);
@@ -922,8 +925,12 @@ function cards(t) {
     g.translate(shift, 0);
     g.fillStyle = color(c.bg || 'ink');
     g.fillRect(-1, -1, W + 2, H + 2);
+    const push = 1 + 0.04 * clamp((t - from) / (to - from + span));
+    g.translate(W / 2, H / 2);
+    g.scale(push, push);
+    g.translate(-W / 2, -H / 2);
     c.rows.forEach((row, i) => {
-      const [text, fill] = Array.isArray(row) ? row : [row, c.color || 'surface'];
+      const [text, fill] = Array.isArray(row) ? [row[0], row[1] || c.color || 'surface'] : [row, c.color || 'surface'];
       revealLine(text, W / 2, firstY + i * lead, size, color(fill), from + 0.1 + i * 0.08, null, t, { align: 'center', maxWidth: fit });
     });
     g.restore();
@@ -963,7 +970,7 @@ function hook(t) {
   const overDevice = STORY.screens.length && STORY.hook.some((h) => (h.out ?? STORY.duration) > STORY.device.enter);
   let region = centred() && !L.vertical ? (overDevice ? column() : [L.textX, W - L.textX]) : null;
   if (region && hl.x != null) region = region.map((edge) => edge + W * hl.x - (region[0] + region[1]) / 2);
-  const x =region ? (region[0] + region[1]) / 2 : hl.x != null ? W * hl.x : L.vertical ? W / 2 : L.textX;
+  const x = region ? (region[0] + region[1]) / 2 : hl.x != null ? W * hl.x : L.vertical ? W / 2 : L.textX;
   const opts = region ? { region } : { maxWidth: L.vertical ? W * (hl.maxW ?? 0.9) : W - 2 * L.textX };
   const graded = STORY.hook.some((h) => h.scale != null || h.gap != null);
   const rowY = [];
@@ -1822,7 +1829,7 @@ function explainerHeadline(s, box, t) {
     g.font = font(size);
     const rowW = centred() ? row.reduce((sum, w) => sum + g.measureText(w).width, 0) + wrap.space * (row.length - 1) : 0;
     const x0 = centred() ? box.colX - rowW / 2 : box.x;
-    if (centred() && t >= start && fade > 0) noteText(row.join(' '), x0, x0 + rowW, box.colX, [box.colX - box.w / 2, box.colX + box.w / 2]);
+    if (centred() && t >= start && fade > 0) noteInColumn(row.join(' '), x0, x0 + rowW, box);
     let x = x0;
     for (const w of row) {
       const clean = w.toLowerCase().replace(/[.,!?:;]+$/, '');
@@ -1948,7 +1955,7 @@ function kickerLine(s, box, t) {
   const kx = centred() ? box.colX + spacing / 2 : box.x;
   if (centred()) {
     const half = g.measureText(String(s.kicker).toUpperCase()).width / 2;
-    noteText(String(s.kicker), kx - half, kx + half - spacing, box.colX, [box.colX - box.w / 2, box.colX + box.w / 2]);
+    noteInColumn(String(s.kicker), kx - half, kx + half - spacing, box);
   }
   g.fillText(String(s.kicker).toUpperCase(), kx, box.kickerY + (1 - clamp(p)) * size * 0.6);
   g.restore();
@@ -2484,7 +2491,7 @@ function buildShare(b, box, top, t, s) {
   const p = smooth(t - b.at);
   if (p <= 0 || fade <= 0) return;
   const w = W * (b.width ?? 0.611), x0 = buildLeft(box, w);
-  const share =clamp(Number(b.value) / Number(b.max));
+  const share = clamp(Number(b.value) / Number(b.max));
   const big = box.head * (b.bigSize || 2.3);
   g.save();
   g.globalAlpha = fade;
@@ -2574,7 +2581,7 @@ function buildQuote(b, box, top, t, s) {
   const p = smooth(t - b.at);
   if (p <= 0 || fade <= 0) return;
   const w = W * (b.width ?? 0.611), x0 = buildLeft(box, w);
-  const pad =box.row * 0.6;
+  const pad = box.row * 0.6;
   const size = box.row * (b.size ?? 0.92);
   const lineH = size * 1.28;
   const inner = w - pad * 2;
@@ -2731,7 +2738,7 @@ function explainerScene(s, i, box, t) {
       g.fillStyle = color(s.sourceColor || 'inkMuted');
       if (centred()) {
         const half = Math.min(g.measureText(s.source).width, box.buildW) / 2;
-        noteText(s.source, box.colX - half, box.colX + half, box.colX, [box.colX - box.w / 2, box.colX + box.w / 2]);
+        noteInColumn(s.source, box.colX - half, box.colX + half, box);
       }
       g.fillText(s.source, centred() ? box.colX : box.x, (b.bottom ? H * b.bottom : box.bottom) + box.row * 0.6, box.buildW);
       g.restore();

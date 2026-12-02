@@ -146,6 +146,12 @@ function glassSheen(THREE, w, h, r) {
   return new THREE.Mesh(plateGeometry(THREE, w, h, r), new THREE.MeshBasicMaterial({ map: tex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
 }
 
+function screenPlate(THREE, aspect, sw, sh, r) {
+  const { tex, setScreen } = screenSetter(THREE, aspect);
+  const screenMesh = new THREE.Mesh(plateGeometry(THREE, sw, sh, r), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }));
+  return { screenMesh, sheen: glassSheen(THREE, sw, sh, r), setScreen };
+}
+
 function centre(THREE, content) {
   const box = new THREE.Box3().setFromObject(content), c = box.getCenter(new THREE.Vector3());
   content.position.sub(c);
@@ -168,12 +174,9 @@ function buildPhone(THREE, { screenAspect, body, radius }) {
   const glass = new THREE.Mesh(plateGeometry(THREE, W - 0.012, H - 0.012, r - 0.006), glassMat);
   glass.position.z = front + 0.0006;
   content.add(glass);
-  const { tex, setScreen } = screenSetter(THREE, screenAspect);
-  const screenMat = new THREE.MeshBasicMaterial({ map: tex, toneMapped: false });
-  const screenMesh = new THREE.Mesh(plateGeometry(THREE, sw, sh, Math.max(r - bezel, 0.01)), screenMat);
+  const { screenMesh, sheen, setScreen } = screenPlate(THREE, screenAspect, sw, sh, Math.max(r - bezel, 0.01));
   screenMesh.position.z = front + 0.0012;
   content.add(screenMesh);
-  const sheen = glassSheen(THREE, sw, sh, Math.max(r - bezel, 0.01));
   sheen.position.z = front + 0.0024;
   content.add(sheen);
   const island = new THREE.Mesh(plateGeometry(THREE, sw * 0.27, 0.052, 0.026), new THREE.MeshBasicMaterial({ color: '#020304' }));
@@ -211,7 +214,6 @@ function buildLaptop(THREE, { screenAspect, body, radius }) {
   const deckGeo = slabGeometry(THREE, lw, baseDepth, r, baseT, bevel);
   deckGeo.rotateX(-Math.PI / 2);
   const deck = new THREE.Mesh(deckGeo, alu);
-  deck.position.set(0, 0, 0);
   content.add(deck);
   const deckTop = baseT / 2 + bevel;
   const well = new THREE.Mesh(plateGeometry(THREE, lw * 0.9, baseDepth * 0.5, 0.02), new THREE.MeshStandardMaterial({ color: aluminium.clone().multiplyScalar(0.55), metalness: 0.6, roughness: 0.5 }));
@@ -228,11 +230,9 @@ function buildLaptop(THREE, { screenAspect, body, radius }) {
   const bezelMesh = new THREE.Mesh(plateGeometry(THREE, lw - 0.01, lh - 0.01, r - 0.004), new THREE.MeshStandardMaterial({ color: '#05070a', metalness: 0.1, roughness: 0.18 }));
   bezelMesh.position.set(0, lh / 2, front + 0.0006);
   lid.add(bezelMesh);
-  const { tex, setScreen } = screenSetter(THREE, screenAspect);
-  const screenMesh = new THREE.Mesh(plateGeometry(THREE, sw, sh, 0.012), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }));
+  const { screenMesh, sheen, setScreen } = screenPlate(THREE, screenAspect, sw, sh, 0.012);
   screenMesh.position.set(0, bottom + sh / 2, front + 0.0012);
   lid.add(screenMesh);
-  const sheen = glassSheen(THREE, sw, sh, 0.012);
   sheen.position.set(0, bottom + sh / 2, front + 0.0024);
   lid.add(sheen);
   const cam = new THREE.Mesh(new THREE.CircleGeometry(0.008, 16), new THREE.MeshBasicMaterial({ color: '#12161c' }));

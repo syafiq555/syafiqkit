@@ -512,18 +512,19 @@ try {
           lines++;
           const off = (b.left + b.right) / 2 - b.centre;
           const spill = b.from == null ? 0 : Math.max(b.from - b.left, b.right - b.to);
-          const key = `${b.text}:${off > slack || off < -slack ? 'off' : 'spill'}`;
+          const miss = Math.abs(off);
+          const key = `${b.text}:${miss > slack ? 'off' : 'spill'}`;
           if (reported.has(key)) continue;
-          if (Math.abs(off) > slack) {
+          if (miss > slack) {
             reported.add(key);
-            warnings.push(`WARNING centred text "${String(b.text).slice(0, 40)}" at ${t.toFixed(1)} s sits ${Math.abs(off).toFixed(0)} px (${(Math.abs(off) / +w * 100).toFixed(1)}% of the width) ${off < 0 ? 'left' : 'right'} of the centre of its area: a line drawn left-aligned or at a fixed x in an align: 'center' film`);
+            warnings.push(`WARNING centred text "${String(b.text).slice(0, 40)}" at ${t.toFixed(1)} s sits ${miss.toFixed(0)} px (${(miss / +w * 100).toFixed(1)}% of the width) ${off < 0 ? 'left' : 'right'} of the centre of its area: a line drawn left-aligned or at a fixed x in an align: 'center' film`);
           } else if (spill > slack) {
             reported.add(key);
             warnings.push(`WARNING centred text "${String(b.text).slice(0, 40)}" at ${t.toFixed(1)} s runs ${spill.toFixed(0)} px outside its area (the column beside the picture, or the frame margin): shorten it or split it into rows`);
           }
         }
       }
-      if (![...reported].length) passed.push(`${lines} lines of centred text sit on the centre of their area`);
+      if (!reported.size) passed.push(`${lines} lines of centred text sit on the centre of their area`);
     }
     const zoneHits = [];
     if (zones) {

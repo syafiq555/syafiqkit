@@ -1,5 +1,5 @@
 <!--LLM-CONTEXT
-Status: 🔄 approval gates, local voice, word captions, depth backdrops, then reading-time/first-seconds/store checks and a four-lens review, all shipped in 1.406.17 (pushed 0da7044, 2026-10-21); OpenFilm rework dropped; HyperFrames trial 2026-10-22: own engine kept, parallel render shipped in 1.407.4 (D-hyperframes-trial)
+Status: 🔄 1.511.0 (02/12/2026): opt-in centred text, Three.js scenes, title cards, product-still covers and 3D heroes; earlier: approval gates, local voice, word captions, depth backdrops, then reading-time/first-seconds/store checks and a four-lens review, all shipped in 1.406.17 (pushed 0da7044, 2026-10-21); OpenFilm rework dropped; HyperFrames trial 2026-10-22: own engine kept, parallel render shipped in 1.407.4 (D-hyperframes-trial)
 Domain: plugin-maintenance / motion-clip skill
 Gotchas (critical; full list in ## Critical Gotchas below):
   - A trigger test only means something in a session started after the skill was written
@@ -50,6 +50,10 @@ Came from a third-party PDF playbook ("the prompt is 10%, the harness is 90%": a
 - `skills/motion-clip/references/voice-captions-backgrounds.md`: setup, voices, subtitles, images and backdrops in detail, moved out of SKILL.md for the token budget.
 - `skills/motion-clip/references/capture-real-ui.md`: the Flutter golden-test capture.
 - `skills/motion-clip/references/review-lenses.md`, `store-presets.md`, `real-track.md`: the four review lenses, the App Store and Google Play rules behind `PRESET`, and cutting a licensed track to the film (D-text-store-checks).
+- `skills/_shared/vendor/three/` (three r187 `three.module.js` + `three.core.js`, unmodified, with LICENSE and a sha256 README) and `skills/_shared/scripts/device3d.js` (`createStage`, `createDevice`, `poseAt`, `createSlab`; no imports, THREE passed in): the 3D shared by `film.html` (`three: true`) and product-still's `still.html` (`device3d` key).
+- `skills/motion-clip/templates/examples/three-demo.story.js`: 15 s phone film using `align`, `three`, `device3d`, `cards` and `lockup.three`; it names the Autorentic clip's screens, logo and fonts.
+- `skills/motion-clip/references/premium-motion.md` `#centring`, `#three-d`, `#title-cards`; `references/deliver.md#cover`; `references/store-presets.md#store-screenshots`.
+- `skills/product-still/templates/examples/film-cover.html` (the file name picks 16x9, 9x16 or 1x1) and `hero-3d.html`.
 - `skills/setup-playwright/SKILL.md`: recording section points promo-video requests here.
 
 ---
@@ -245,6 +249,9 @@ Chosen by the user on 2026-10-23, after watching both clips ("seems like no chan
 - [ ] 🔴 Trigger test in a session started after the upgrades ship ("make a launch clip for X" without the skill name)
 
 ### Next build
+- [ ] 🟡 TikTok-safe centring: a centred 9:16 explainer centres inside the frame minus TikTok's button column (x 780 to 960 below y 840) instead of dropping `align`; chosen by Syafiq 02/12/2026
+- [ ] 🟡 A second starter in the launch-film rhythm (title card, product close-up, title card, with sound) that runs on placeholder assets; chosen by Syafiq 02/12/2026
+- [ ] 🟡 One-command cover: render a film's covers from its story (hook, colours, logo, a screen) with no hand-edited `STILL`; chosen by Syafiq 02/12/2026
 - [ ] 🟡 `references/overlay-on-footage.md` (1.505.4) is a recipe, not a script: the next overlay job writes its own renderer from it. If a second job comes, lift the video-zikry engine into `skills/motion-clip/scripts/` as a tested script
 - [ ] 🟡 Read the Neuron cost of one Klein 4B still in the Cloudflare dashboard (first `image.mjs` run worked 2026-10-21)
 - [ ] 🟡 Read Mixkit's music licence in a browser before any Mixkit track goes into a published film
