@@ -2,9 +2,9 @@
 name: setup-tracker
 description: >
   Set up or restructure a shared Google Sheets tracker for client asks, change requests, issues and
-  what each side owes. Use whenever a client cannot tell
-  what is waiting on them, even if unnamed. Phrases: "set up a tracker", "issue log", "client can't tell
-  what's waiting on them". Not UAT scripts (uat-script).
+  what each side owes, plus a Gantt timeline tab. Use whenever a client cannot tell what is waiting on
+  them, even if unnamed. Phrases: "set up a tracker", "issue log", "put a gantt chart in the tracker".
+  Not UAT scripts (uat-script).
 ---
 
 # Set up a tracker
@@ -63,6 +63,10 @@ The build signs in with the plugin's `gsheets-mcp` sign-in, so the sheet lands i
 Use made-up sample rows that cover every status, so the colours and counts can be checked, then build the real one with `--no-samples` (or delete the sample rows) before anyone else sees it. A client who opens a sheet full of strangers' names and fake bugs stops trusting it. `--no-samples` drops every seeded row, so when the real tracker starts with genuine rows (questions the client already answered, kept closed for the record, plus the one open ask), put those in `sample_rows` and build without the flag. Once others type in it, the live sheet is the record and the config only seeded it: a rebuild drops their rows. Where the file lands and who shares it: 📖 `references/sign-in.md`. `--into` behaviour: 📖 `references/build-details.md`.
 
 `"table": false` builds a plain sheet instead of a Table (📖 `references/build-details.md`). 📖 `references/sheets-api-gotchas.md` before changing the script or building by hand: it lists the traps that silently produce a wrong-looking sheet, and why converting to a Table and back loses rows.
+
+## A timeline (Gantt) tab
+
+When the client asks for a Gantt chart or a schedule in the tracker, `scripts/build_timeline.py timeline.json --into <spreadsheetId>` adds one tab (`examples/timeline.json` is a worked config). The project milestones sit on top as weekly bars coloured by who acts. Below them is one collapsed row per owner (a department, say), counting the answers due each week, and each question opens to a diamond in its due week and the milestone it is needed for. All of it is formulas over the tracker tab, so it needs no upkeep, except that a tracker `--replace` breaks it and it must be rebuilt after one. It is built hidden, since milestone dates in the client's sheet commit you to them: unhide it once the person who owns dates agrees them. Every "Needed for" label must claim no more than the signed scope does. 📖 `references/timeline-tab.md` before building one or changing the script (why a summary beats a row-per-question Gantt for a client, the label rule, previewing a hidden tab, what breaks).
 
 ## Check it
 

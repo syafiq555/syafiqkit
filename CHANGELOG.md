@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.512.0
+
+**`/setup-tracker` can add a Gantt timeline tab to a client tracker.**
+- `/setup-tracker`: `scripts/build_timeline.py timeline.json --into <spreadsheetId>` adds a Timeline tab.
+  - The project milestones sit on top as weekly bars coloured by who acts.
+  - Below them is one collapsed row per owner (a department, say) with the answers due each week. Each open question has a diamond in its due week (red once past due, blue when it is your turn) and the milestone it is needed for.
+  - It is all formulas over the tracker tab, so new rows, closures and date changes appear by themselves. It is built hidden, so the dates can be agreed before the client sees them.
+  - `examples/timeline.json` is a worked config. `references/timeline-tab.md` covers why a summary suits a client better than a row-per-question Gantt, why a "Needed for" label must claim no more than the signed scope, how to preview a hidden tab, and what breaks.
+  - A `build_tracker.py --replace` breaks the tab, so rebuild it after one.
+- Update with `claude plugin update syafiqkit@syafiqkit`; nothing to regenerate.
+
 ## 1.511.0
 
 **`/motion-clip` films keep their text on one centre line, and can use 3D devices and title cards; `/product-still` makes covers and 3D hero images.**

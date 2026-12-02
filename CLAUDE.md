@@ -127,7 +127,7 @@ These skills accept explicit user command:
 | `motion-clip` | Asked for a launch clip, promo, explainer or reel, or to add music to one, without naming the skill |
 | `product-still` | Website or marketing images built from the product's screens are outdated or wanted ("update the images on our site", "feature image", "transparent version", "phone version"), without naming the skill |
 | `carousel-builder` | Asked for a carousel, photo slides, a swipe or slide post, or to check a slide set's safe zone or text size, without naming the skill |
-| `setup-tracker` | A tracker sheet is asked for or complained about ("set up a tracker", "issue log", "the remarks column is too long", "client can't tell what's waiting on them"), or a tracker screenshot arrives. Not a per-person weekly huddle or timesheet |
+| `setup-tracker` | A tracker sheet is asked for or complained about ("set up a tracker", "issue log", "the remarks column is too long", "client can't tell what's waiting on them", "put a gantt chart in the tracker"), or a tracker screenshot arrives. Not a per-person weekly huddle or timesheet |
 | `watch-sheets` | Asked to keep checking or monitor a tracker or UAT sheet ("check the tracker every 10m", "alert me when the client replies"), or a `/loop` prompt that checks one |
 | `weekly-report` | Asked what to report or feed the lead this week ("weekly update for KL", "what do we report to HL"), or a boss's message asking for a summary report of all projects |
 | `headless-watch` | A check should run on a schedule with Claude closed ("every 10 minutes during work hours", "alert me on Telegram, otherwise stay quiet"), or a pasted crontab line calling `claude -p` |

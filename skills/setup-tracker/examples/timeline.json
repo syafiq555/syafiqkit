@@ -1,0 +1,36 @@
+{
+  "tracker_tab": "Asks",
+  "first_row": 4,
+  "columns": {"no": "A", "question": "B", "owner": "E", "status": "D", "needed": "F"},
+  "closed_statuses": ["Closed", "Not proceeding"],
+  "us_statuses": ["With Studio"],
+  "tab": "Timeline",
+  "hidden": true,
+  "title": "Acme timeline",
+  "subtitle": "Dates follow the signed quote and assume Acme's launch content arrives by 15 March; if it arrives later, launch may move, with your agreement. Questions update from the Asks tab.",
+  "weeks": {"start": "2027-03-01", "count": 16},
+  "parties": [
+    {"name": "Studio", "colour": "6B9EDB"},
+    {"name": "Acme", "colour": "FABC73"},
+    {"name": "Both", "colour": "6BBA7A"},
+    {"name": "Holiday", "colour": "CCCCCC"}
+  ],
+  "milestones": [
+    {"item": "Launch content: product list, photos, prices", "who": "Acme", "start": "2027-03-01", "end": "2027-03-15"},
+    {"item": "Build and test environment", "who": "Studio", "start": "2027-03-01", "end": "2027-04-16"},
+    {"item": "Ready for your testing", "who": "Studio", "start": "2027-04-16"},
+    {"item": "Your testing (UAT)", "who": "Acme", "start": "2027-04-19", "end": "2027-04-30"},
+    {"item": "Public holiday", "who": "Holiday", "start": "2027-05-01"},
+    {"item": "Go-live", "who": "Both", "start": "2027-05-10"}
+  ],
+  "owners": [
+    {"name": "Marketing", "capacity": 20},
+    {"name": "Finance", "capacity": 15},
+    {"name": "Operations", "capacity": 15}
+  ],
+  "needed_for": {
+    "default": "Go-live (10/05)",
+    "rows": {"1": "Launch content (15/03)", "2": "Launch content (15/03)", "9": "After launch"}
+  },
+  "labels": {"section": "Open questions by team (click + on the left to open)", "count_row": "All teams: answers due each week"}
+}
