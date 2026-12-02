@@ -1,9 +1,12 @@
 <!--LLM-CONTEXT
 Status: Reference
 Domain: plugin-maintenance/agent-architecture/reader-behaviour-and-method
-Gotchas (critical — full list in each ADR's Consequences): none carried over from the parent header; see each ADR's Consequences.
+Gotchas (critical):
+- Only done's exit gate enforces decision-first output; everywhere else it is a standing rule read once, so drift back to question-last is expected.
+- An erroring git command is a fourth state, not empty: a non-git project must not fall into ops-only mode, which skips every review agent and reports a clean done.
+- Unhobbling deleted facts that every report called cleanup, and string checks on the rewritten templates passed a broken agent, so verify by definition.
 Related: ../current.md (feature index), ../../doc-condensation/current.md, ../../madr-structure/current.md, verification-checklists.md and drift-gates-and-modes.md (sibling theme files split out of verification-rigor.md)
-Last updated: 2026-10-12 · split out of verification-rigor.md; D-emission-shape-reanchor, D-decision-first-output, D-non-git-projects-error-they-dont-return-empty, D-verify-by-definition-not-by-string moved word for word
+Last updated: 2026-12-03 (header gotcha lines added from the records' Consequences) · split out of verification-rigor.md on 2026-10-12; D-emission-shape-reanchor, D-decision-first-output, D-non-git-projects-error-they-dont-return-empty, D-verify-by-definition-not-by-string moved word for word
 -->
 
 # Agent Architecture: How Readers Behave, Edge Cases, and Verification Method

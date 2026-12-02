@@ -66,7 +66,7 @@ External partners: GitHub (distribution); optional plugins `code-simplifier`, `f
 | Release gate | `.githooks/pre-commit` | Version drift, ruleset size, staged `.DS_Store`, duplicate decision ids; armed per clone |
 | Release log | `CHANGELOG.md` | One entry per version, written with the bump |
 
-Skill families and which skills spawn which are in `CLAUDE.md` (invocation-pattern tables and Sub-skills). `ls skills` is the authoritative list.
+Skill families and which skills spawn which are in `.claude-companions/shared/CLAUDE-skills-registry.md` (invocation-pattern tables and Sub-skills). `ls skills` is the authoritative list.
 
 ## 6. Runtime view {#runtime}
 
@@ -130,7 +130,7 @@ Skill families and which skills spawn which are in `CLAUDE.md` (invocation-patte
 
 ## 13. Plugin design history {#plugin-history}
 
-The repo's `CLAUDE.md` states each plugin rule as a rule. This section keeps the incident and mechanism behind it, so a reader who doubts a rule can find why it is shaped that way. Each `📖` pointer in `CLAUDE.md` names the subsection here.
+The repo's `CLAUDE.md` states each plugin rule as a rule. This section keeps the incident and mechanism behind it, so a reader who doubts a rule can find why it is shaped that way. Pointers in `CLAUDE.md` and `.claude-companions/shared/CLAUDE-mechanics.md` lead here.
 
 ### Design Constraints {#history-design-constraints}
 
@@ -163,3 +163,10 @@ The repo's `CLAUDE.md` states each plugin rule as a rule. This section keeps the
 - **Drift example.** An unhobbling run rewrites the template's prose while a live fix moves a guard in the generated file, so a wholesale copy either way discards the other's improvement.
 - **Guard stripped as prohibition.** A density or `unhobble-instructions` pass reads a YAML guard as prohibition-shaped and strips it with the sentence explaining it.
 - **Effort error.** A spawn error `effort 'xhigh'/'max' not supported` is worth diffing against the template before blaming the environment.
+
+### Version Bumping {#history-version-bumping}
+
+- **Stale entry under a newer release.** 2026-10-20: a 1.406.3 CHANGELOG entry sat under a pushed 1.406.4, and since `ship` scopes its release note from the last shipped version, the range would have skipped it. Re-number an uncommitted entry that a later commit overtook.
+- **Remembered number.** 01/12/2026: a parallel release took 1.510.32, and a second commit went out under it with no CHANGELOG entry. A `sed` on the remembered old number found nothing, and a read-back of the new number passed on the peer's bump.
+- **Drift recurrence.** The two manifests drifted ten times, each caught by a reader, before `.githooks/pre-commit` blocked it.
+- **Decision-id collisions.** Two duplicate `### D12`-style ids under `tasks/` were renumbered by hand before the pre-commit gate checked for duplicates.

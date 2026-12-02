@@ -53,7 +53,7 @@ This repo has one root `CLAUDE.md` — no backend/frontend split. Always read it
 - A skill's `allowed-tools:` read as a restriction — it only pre-approves, so every tool stays callable whether listed or not and a skill that spawns agents needs no `Agent` entry. `disallowed-tools:` is the field that removes a tool. An agent file is the mirror case: there `tools:` genuinely is an allowlist, `disallowedTools` (camelCase) resolves first, and omitting `tools:` inherits everything
 - A rule/table duplicated verbatim across 3+ SKILL.md files with no `_shared/references/` extraction (CLAUDE.md's explicit DRY threshold)
 - `disable-model-invocation` added without the user explicitly asking (CLAUDE.md says the user dislikes it)
-- A new skill/command added to only ONE of the two Skills tables (CLAUDE.md's own + `README.md`'s) — they drift independently
+- A new skill/command added to only ONE of the two Skills registries (`.claude-companions/shared/CLAUDE-skills-registry.md` + `README.md`'s): they drift independently
 - Version bump missing on either `.claude-plugin/plugin.json` or `.claude-plugin/marketplace.json` (must always move together)
 - A command whose entire body is "go run skill X" not converted to a skill itself (CLAUDE.md's explicit conversion rule)
 
@@ -66,7 +66,7 @@ This repo has one root `CLAUDE.md` — no backend/frontend split. Always read it
 | # | Area | What to check |
 |---|------|---------------|
 | 1 | Version bump | Both `plugin.json` and `marketplace.json` bumped together — CLAUDE.md flags this as a common silent miss |
-| 2 | Two Skills tables | CLAUDE.md's `## Skills` table AND `README.md`'s `## Skills` table both updated for any new skill/command |
+| 2 | Two Skills registries | The tables in `.claude-companions/shared/CLAUDE-skills-registry.md` AND `README.md`'s `## Skills` table both updated for any new skill/command |
 | 3 | `allowed-tools:` read as a restriction | A skill's unlisted tool is still callable — the field only pre-approves. An agent's `tools:` is the opposite: a real allowlist, with `disallowedTools` resolved first |
 | 4 | Dangling skill reference | Any `Skill: syafiqkit:<name>` or prose reference to a skill/command that doesn't exist under `skills/*/SKILL.md` or `commands/*.md` |
 | 5 | Stale line-number cross-refs | A doc citing a specific line number in another file — line numbers drift on any edit above them; should be symbol/path only |

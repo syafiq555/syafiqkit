@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.514.2
+
+**Shorter instruction docs, and a warning for `remote` uploads on a Mac.**
+- `remote --sync` and `remote --scp` without `--to`: on macOS the files can land in a wrong nested folder under the app path while the command still reports success. Pass `--to` until this is fixed. The `remote` README says the same.
+- `/update-plugin` and `/skill-creator` now register a skill in `.claude-companions/shared/CLAUDE-skills-registry.md`, where the skill tables moved from `CLAUDE.md`.
+- The `remote` tool's own docs and the plugin's internal docs were restructured and condensed.
+- Update with `claude plugin update syafiqkit@syafiqkit`; nothing to regenerate.
+
 ## 1.514.1
 
 **`/motion-clip` review fixes for 1.514.0: the card-size question can't be dropped, and covers handle more logos.**

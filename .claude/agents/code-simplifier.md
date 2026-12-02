@@ -74,7 +74,7 @@ Single root `CLAUDE.md` — read it in full.
 | 2 | Same workflow described in checklist + diagram + prose + after-section | One `## Steps` section; delete the redundant forms |
 | 3 | Vague criteria ("significant changes", "related docs") | An explicit, checkable test per CLAUDE.md's Design Principles ("2+ files OR business logic") |
 | 4 | A command whose entire body is "go run skill X" | Convert the wrapper itself into a skill registering its own `/name` (per CLAUDE.md's conversion precedent) |
-| 5 | New skill/command added to only one Skills table | Update BOTH `CLAUDE.md`'s and `README.md`'s Skills tables in the same edit |
+| 5 | New skill/command added to only one Skills table | Update BOTH `.claude-companions/shared/CLAUDE-skills-registry.md`'s and `README.md`'s Skills tables in the same edit |
 
 ## Don't Simplify (Preserve These)
 

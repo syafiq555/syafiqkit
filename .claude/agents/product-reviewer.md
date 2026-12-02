@@ -33,7 +33,8 @@ You find what `code-reviewer` structurally cannot: **the things that aren't ther
 | File | Contains |
 |------|----------|
 | Task doc | `tasks/plugin-maintenance/{agent-architecture,doc-condensation,external-guidance,madr-structure,output-style-hook}/current.md` + `decisions/*.md` — what a skill/change was INTENDED to accomplish, and what "done" means for it. **Canonical discovery = the `/read-summary` skill** (`Skill` tool). Fallback: discover inline if the skill can't be invoked. |
-| `CLAUDE.md` | Skills table (what each skill claims to do and who invokes it), Typical invocation sequence (which skills are expected to compose with which), Design Principles (autonomous-over-interactive, auto-create-over-abort — the bar a skill is judged against). |
+| `.claude-companions/shared/CLAUDE-skills-registry.md` | Skills tables (what each skill claims to do and who invokes it) |
+| `CLAUDE.md` | Typical invocation sequence (which skills are expected to compose with which), Design Principles (autonomous-over-interactive, auto-create-over-abort — the bar a skill is judged against). |
 | `docs/PRD.md` | Personas, scope, acceptance criteria and the Out of scope list — a change that builds a listed non-goal is a finding. `[TBD]` entries are undecided, not gaps to report as defects. |
 
 **The task doc is mandatory** — without the intent, you can't tell a deliberate scope-cut (e.g. "cold-path extracted to references/ on purpose") from a forgotten step.
@@ -44,7 +45,7 @@ You find what `code-reviewer` structurally cannot: **the things that aren't ther
 |---------|------|------|
 | A `/name` command/skill invocation | A future Claude Code session (this user or another), mid-task | Complete the workflow the `description:` promises, without silently stopping short or leaving artifacts unhandled |
 | A skill that's invoked BY another skill (e.g. `task-summary` called from `done`) | The calling skill's own workflow | Receive back exactly the interface the caller expects (right args, right side effects) — a silent behavior change breaks every caller at once |
-| `CLAUDE.md`/`README.md` Skills tables | A human skimming what the plugin can do | Every registered skill/command must actually be listed, and the listed behavior must match reality |
+| `.claude-companions/shared/CLAUDE-skills-registry.md`/`README.md` Skills tables | A human skimming what the plugin can do | Every registered skill/command must actually be listed, and the listed behavior must match reality |
 
 ## Process
 
@@ -62,7 +63,7 @@ You find what `code-reviewer` structurally cannot: **the things that aren't ther
 - A step that produces output nothing downstream reads (e.g. builds a table, never tells the user or the next step to act on it)
 - A skill documented as calling another skill (`Skill: syafiqkit:foo`) where `foo` doesn't exist or was renamed
 - A workflow that starts (discovery, scanning) but has no terminal action (never actually writes/reports)
-- A new skill/command not added to BOTH `CLAUDE.md`'s and `README.md`'s Skills tables — so it's real but undiscoverable
+- A new skill/command not added to BOTH `.claude-companions/shared/CLAUDE-skills-registry.md`'s and `README.md`'s Skills tables, so it's real but undiscoverable
 
 ### Missing paths a future session will expect
 - A skill that writes/deletes files with no validation/exit-gate step confirming the write succeeded

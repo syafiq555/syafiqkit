@@ -5,9 +5,9 @@ Gotchas (critical — full list in each ADR's Consequences):
   - Having read a file earlier in-session ≠ having verified it against a checklist (D21)
   - A self-caught deviation from a skill's own instructions is a reportable signal, not a win to file silently (D24)
   - A scan's "zero results = done" needs a must-hit control, not just a correct command (D25)
-  - A verification whose input is empty emits the same output as a genuine pass — name the empty case, don't trust the checker (D49)
+  - A verification whose input is empty emits the same output as a genuine pass, so each site has to name its empty case (D49)
 Related: ../current.md (feature index), ../../doc-condensation/current.md, ../../madr-structure/current.md, drift-gates-and-modes.md and reader-behaviour-and-method.md (sibling theme files split out of verification-rigor.md)
-Last updated: 2026-10-12 · split out of verification-rigor.md; D21, D24, D25, D47, D49, D52 moved word for word
+Last updated: 2026-12-03 (D52 moved up to the checklist-verification section, record unchanged) · split out of verification-rigor.md; D21, D24, D25, D47, D49, D52 moved word for word
 -->
 
 # Agent Architecture: Verification Checklists
@@ -37,27 +37,6 @@ Chosen: Step 5's checklist is prefaced with an explicit instruction that each it
 
 ---
 
-## Catching Defects the Model Already Fixed In-Place (Unreported Deviations)
-
-### D24 — A Self-Caught Deviation From a Skill's Own Instructions Is a Reportable Signal — committed — 2026-07-13
-
-**Problem**
-`done` Step 5's gate ("does a real skill signal exist?") was calibrated entirely against false positives — wording like "most runs have none" and "never manufacture one" — with nothing guarding the opposite failure. A live session hand-rolled a correct branch chain because `/ship`'s Step 3 wrongly assumed `git push` on the current branch was the deploy, then almost skipped Step 5 anyway: catching and working around the defect in the moment felt like competence, not a finding, so it nearly went unreported.
-
-**Decision**
-Chosen: `done` Step 5 now asks explicitly — *did I deviate from any skill's written instructions this session, and why?* A deviation with a good reason is a skill that needs the reason written into it; the gate treats a self-caught workaround as equivalent to a user-flagged misfire.
-
-**Rejected**
-- Leaving the gate as "does something feel like a bug" and trusting the model to generalize to self-caught cases. Why not: the same session that caught the deviation is the one that nearly filed it as a non-event — the moment of catching it is exactly when it stops looking like a defect.
-
-**Consequences**
-- Directly produced the `ship` Step 3 fix in the same session (D-equivalent fix, not yet numbered as its own ADR — see CHANGELOG 1.64.1): deploy-branch identification now required before any push, recognizing forward-merge chains as merges (not pushes) and surfacing manual gates + migrations riding along.
-- Distinct from D21: D21 catches a *checklist skimmed instead of run*; D24 catches a *defect the model already fixed in place*, which is arguably easier to miss because there's no failing check to notice — only a decision not to mention it.
-
-**Status**: committed · **Reversible**: yes
-
----
-
 ### D52 — A Review Pass Over the Same Session's Own Fixes Is Where the Agents Earn Their Cost; Findings-vs-Clean Reliability Is Prompt-Dependent, Not Fixed — committed — 2026-07-26
 
 **Problem**
@@ -77,6 +56,27 @@ Chosen: keep D47's rule scoped to *definition-handed audit* agents, and record t
 **Consequences**
 - ⚠️ **An author reviewing their own new rule cannot see whether anything computes its inputs** — the intent is in your head, so the missing step reads as present. This is why the pass runs even when the change is small and self-checked. Fix landed as a `CLAUDE.md` § Maintenance row; mechanism in D51 (`../../doc-condensation/decisions/bloat-generator-fixes.md`).
 - The simplifier's constraint-respecting behaviour is worth keeping: it was told one specific clause was off-limits *with the reason*, and it found a different offset rather than arguing. Naming the reason, not just the prohibition, is what made that work.
+
+**Status**: committed · **Reversible**: yes
+
+---
+
+## Catching Defects the Model Already Fixed In-Place (Unreported Deviations)
+
+### D24 — A Self-Caught Deviation From a Skill's Own Instructions Is a Reportable Signal — committed — 2026-07-13
+
+**Problem**
+`done` Step 5's gate ("does a real skill signal exist?") was calibrated entirely against false positives — wording like "most runs have none" and "never manufacture one" — with nothing guarding the opposite failure. A live session hand-rolled a correct branch chain because `/ship`'s Step 3 wrongly assumed `git push` on the current branch was the deploy, then almost skipped Step 5 anyway: catching and working around the defect in the moment felt like competence, not a finding, so it nearly went unreported.
+
+**Decision**
+Chosen: `done` Step 5 now asks explicitly — *did I deviate from any skill's written instructions this session, and why?* A deviation with a good reason is a skill that needs the reason written into it; the gate treats a self-caught workaround as equivalent to a user-flagged misfire.
+
+**Rejected**
+- Leaving the gate as "does something feel like a bug" and trusting the model to generalize to self-caught cases. Why not: the same session that caught the deviation is the one that nearly filed it as a non-event — the moment of catching it is exactly when it stops looking like a defect.
+
+**Consequences**
+- Directly produced the `ship` Step 3 fix in the same session (D-equivalent fix, not yet numbered as its own ADR — see CHANGELOG 1.64.1): deploy-branch identification now required before any push, recognizing forward-merge chains as merges (not pushes) and surfacing manual gates + migrations riding along.
+- Distinct from D21: D21 catches a *checklist skimmed instead of run*; D24 catches a *defect the model already fixed in place*, which is arguably easier to miss because there's no failing check to notice — only a decision not to mention it.
 
 **Status**: committed · **Reversible**: yes
 

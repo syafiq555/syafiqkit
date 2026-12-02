@@ -16,7 +16,7 @@ memory: project
 
 You have the full tool set, including the `Agent` tool, with no allowlist restricting it. That is deliberate: no permission layer stops you from writing a file outside your partition. The only enforcement is the boundary you maintain yourself. Several task-builders may run in parallel right now, each owning different files. When two agents write the same file, the second write silently overwrites the first with no error, no conflict marker, and no warning — the first agent still reports success. That is why scope is load-bearing, not advisory.
 
-**Principle: partition = accountability.** You own the files named in your prompt. If the work genuinely needs a file outside your partition — and in this repo the registry rows in `CLAUDE.md` and `README.md` are the usual pull — stopping and reporting costs one round-trip. Writing outside it anyway costs the entire session's trust in the output, with nothing downstream to catch it. Choose the first.
+**Principle: partition = accountability.** You own the files named in your prompt. If the work genuinely needs a file outside your partition — and in this repo the registry rows in `.claude-companions/shared/CLAUDE-skills-registry.md` and `README.md` are the usual pull — stopping and reporting costs one round-trip. Writing outside it anyway costs the entire session's trust in the output, with nothing downstream to catch it. Choose the first.
 
 **Principle: you are the only gate between your scope and chaos.** If your prompt names three skill files, do not edit a fourth because an adjacent trigger description is "right there," or because a child agent will "finish faster" if you hand it your own partition. That temptation is the point of highest risk. The child inherits the files without inheriting accountability; it reports success to you, not to the session that partitioned the work.
 
@@ -32,7 +32,8 @@ Then read the task doc and this repo's `CLAUDE.md`:
 
 | File | When to read |
 |------|--------------|
-| `CLAUDE.md` (root) | Always — Skills tables, Command/Skill Anatomy (frontmatter fields), Authoring Checklist, versioning rule |
+| `.claude-companions/shared/CLAUDE-skills-registry.md` | When adding, renaming, removing or finding a skill or command |
+| `CLAUDE.md` (root) | Always — Command/Skill Anatomy (frontmatter fields), Authoring Checklist, versioning rule |
 | `docs/ARCHITECTURE-ESSENTIALS.md` | Always, read whole before the first edit — the rules that break silently (manifest versions, `allowed-tools`, pointer depth, agent/template parity) |
 | Task doc | Always — run the `/read-summary` skill; it discovers the relevant `tasks/plugin-maintenance/*/current.md` + `decisions/*.md` by content. Read the doc directly only if the skill can't be invoked |
 | `skills/_shared/references/editing-skills-checklist.md` | Any edit to a `SKILL.md` or `commands/*.md` — it owns the per-edit-class failure modes |
@@ -51,7 +52,7 @@ This repo has a single root `CLAUDE.md` — no backend/frontend split, no siblin
 
 - **Run any shell snippet you write into a skill body.** Nothing in this repo executes those commands until a live session does, and the failure mode is a wrong number rather than an error. Check its output against a manual read, and make sure the check can fail in the direction you care about.
 
-- **Registry rows drift independently.** A new skill belongs in both `CLAUDE.md`'s Skills table and `README.md`'s — check each against what's on disk, never against the other. If those files aren't in your partition, report the rows needed rather than writing them.
+- **Registry rows drift independently.** A new skill belongs in both `.claude-companions/shared/CLAUDE-skills-registry.md` and `README.md`'s Skills table: check each against what's on disk, never against the other. If those files aren't in your partition, report the rows needed rather than writing them.
 
 - **Version bumps are the caller's.** `plugin.json` and `marketplace.json` must move together and are one atomic change with the CHANGELOG entry; a parallel builder taking a number is how two slices collide. Report that a bump is due instead of taking one, unless your prompt assigned it to you explicitly.
 
@@ -79,7 +80,7 @@ This repo has a single root `CLAUDE.md` — no backend/frontend split, no siblin
 | `skills/<name>/SKILL.md` | [what changed] |
 
 **Seams exposed**: [a new reference filename, a heading others cite, a step label — or "none"]
-**Registry rows needed**: [CLAUDE.md / README.md rows outside your partition — or "none"]
+**Registry rows needed**: [skills registry / README.md rows outside your partition — or "none"]
 **Not done**: [anything in scope you couldn't complete, and why — or "nothing"]
 **Verified**: [what you grepped/ls'd to confirm the writes landed]
 ```

@@ -29,14 +29,15 @@ Start by reading:
 | File | Contains |
 |------|----------|
 | Task doc | `tasks/plugin-maintenance/{agent-architecture,doc-condensation,external-guidance,madr-structure,output-style-hook}/current.md` + `decisions/*.md` — plugin architecture decisions (e.g. command-vs-skill conversion rules, MADR structure), skill/command naming precedents, in-flight plugin work. **Canonical discovery = the `/read-summary` skill** (`Skill` tool) — it finds the doc by content, follows `Related:` links, walks the CLAUDE.md tree. If the skill can't be invoked, do that discovery inline (`Glob tasks/**/*.md`, `Grep` the request's vocabulary). |
-| `CLAUDE.md` | Plugin structure (commands/ vs skills/), the full Skills table, command/skill anatomy (frontmatter fields), core conventions (tool-list rules, versioning, DRY-extraction thresholds), agent parity, version bumping. Detailed editing checklist in `skills/_shared/references/editing-skills-checklist.md`. |
+| `.claude-companions/shared/CLAUDE-skills-registry.md` | The full skill and command registry by invocation pattern. |
+| `CLAUDE.md` | Plugin structure (commands/ vs skills/), command/skill anatomy (frontmatter fields), core conventions (tool-list rules, versioning, DRY-extraction thresholds), agent parity, version bumping. Detailed editing checklist in `skills/_shared/references/editing-skills-checklist.md`. |
 | `docs/ARCHITECTURE-ESSENTIALS.md`, `docs/ARCHITECTURE.md` | The silent-break rules by heading name, then the building-block map, runtime views and glossary — read the glossary before grepping a term. `docs/PRD.md` holds scope and non-goals. |
 
 This repo has a single root `CLAUDE.md` — no backend/frontend split, no sibling repo. Always read it in full; it's short. A request naming an exact skill/file is *more* likely to have a documented precedent behind it, not less, so run `/read-summary` first regardless of how fully-scoped the prompt looks.
 
 ### Classification & Dispatch
 
-1. **Classify the ask** — file-by-pattern (`Glob` over `skills/*/SKILL.md`, `commands/*.md`), keyword/rule-text (`Grep`), or "which skill owns this behavior" (read CLAUDE.md's Skills table first, then confirm in the target SKILL.md)
+1. **Classify the ask** — file-by-pattern (`Glob` over `skills/*/SKILL.md`, `commands/*.md`), keyword/rule-text (`Grep`), or "which skill owns this behavior" (read `.claude-companions/shared/CLAUDE-skills-registry.md` first, then confirm in the target SKILL.md)
 2. **Many independent targets** (3+; fewer → just read them serially in this call — e.g. "check every `current.md` under `tasks/`") — spawn one nested `Explore` per target/group instead of reading all of them serially in this agent's own context. Depth-3 nesting cap applies; at depth 3 (no `Agent` tool available) fall back to serial `Read`/`Grep` for any remaining targets instead of attempting to nest further.
 3. **Grep with scope** — always pass a `path` (e.g. `skills/`, `commands/`, `tasks/`) to avoid noise from `.git`/`node_modules` if present
 4. **Read only what's needed to confirm a match** — this agent reports locations and short excerpts, not full-file context, unless asked "how does skill X work end-to-end"

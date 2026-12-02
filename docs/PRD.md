@@ -29,7 +29,7 @@ Why now: [TBD — no statement of why the plugin was opened to colleagues beyond
 
 ## Scope — what it does today {#scope}
 
-[SOURCED] Skills and commands are listed in `README.md` and grouped by invocation pattern in `CLAUDE.md`. By job:
+[SOURCED] Skills and commands are listed in `README.md` and grouped by invocation pattern in `.claude-companions/shared/CLAUDE-skills-registry.md`. By job:
 
 | Job | What exists | Status |
 |---|---|---|

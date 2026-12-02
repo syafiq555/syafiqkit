@@ -3,11 +3,11 @@ Status: Reference
 Domain: plugin-maintenance/agent-architecture/drift-gates-and-modes
 Gotchas (critical — full list in each ADR's Consequences):
   - A confirmation gate that defaults ON forces the caller to pre-empt it every invocation (D28)
-  - Drift checks must cover addition (missing agent), not just modification (D38)
-  - Widening a threshold table needs every downstream decision point checked, not just the table (D39)
+  - A drift check that compares only existing agents misses a template with no generated copy at all, so addition needs its own check (D38)
+  - A threshold table's boundaries can be restated at each decision point that reads it, and widening the table alone leaves those copies stale (D39)
   - `/done` docs-only runs the full agent trio (not just a referential check); the prose-vs-executable sub-gate is gone (D58, supersedes D52's 1.127.0 gate)
 Related: ../current.md (feature index), ../../doc-condensation/current.md, ../../madr-structure/current.md, verification-checklists.md and reader-behaviour-and-method.md (sibling theme files split out of verification-rigor.md)
-Last updated: 2026-10-12 · split out of verification-rigor.md; D28, D38, D39, D48, D58, D-parity-drift-is-bidirectional moved word for word
+Last updated: 2026-12-03 · split out of verification-rigor.md; D28, D38, D39, D48, D58, D-parity-drift-is-bidirectional moved word for word; unheaded duplicate of D47 removed (headed copy is in verification-checklists.md)
 -->
 
 # Agent Architecture: Drift Detection, Gates, and Modes
@@ -141,27 +141,6 @@ Chosen: docs-only now runs the full agent trio (like full mode) PLUS the docs-sp
 - One fewer mode-selection judgment call: any all-doc diff runs the same agents regardless of whether the markdown is "executable."
 
 **Status**: committed · **Reversible**: yes · **Supersedes** the 1.127.0 prose-vs-executable gate (D52's rejected option)
-
-**Problem**
-D24 and D49 each left an audit row open: whether any skill besides `done`/`ship` carried the self-caught-deviation blind spot, and whether any carried the empty-input-pass shape. Both were unexamined across the other 19 substantive skills, and neither is visible without reading each file against the definition — no grep expresses either shape.
-
-**Decision**
-Chosen: audit all 19 in one pass (both shapes per file, since one read covers both), delegated to four `Explore` agents partitioned by FILE so no two could contradict each other on the same line, each reading this ADR file directly rather than a paraphrase. Results:
-- **D24: clean.** The shape requires a *reporting* gate — a step deciding what to tell the user about problems. `done` Step 5 is the only one in the plugin; `update-plugin` is the near-equivalent and already names deviation in its Step 1 signal table. Constraint tables (`brainstorming`'s HARD-GATE, `gchat-format`'s completeness check) decide what to do next, not what to report, and are not the shape.
-- **D49: two confirmed, both fixed.** `sweep-doc-overlaps` Step 4 terminated on zero merge candidates with no control, and because Step 2 delegates every verdict to batch agents, one mis-scoped batch contributes zeroes that compile into `"N pairs checked, correctly separated"` — a line the user reads as verified. Now gated on three checks (inventory reconciliation, a reasoned `keep separate` returned, one pair spot-checked inline). `md-to-pdf` Step 1 branched on a bare `grep -c` whose `0` is identical for no-diagrams, unreadable path, and a NUL-byte binary skip; gained a `grep -c ''` control and the `grep -a` recovery.
-- Left alone: `hobby-review` Step 5's unverified "after the conversation naturally reaches the 3 gates" — real but soft guidance, and it writes nothing.
-
-**Rejected**
-- Partitioning the agents by defect shape instead of by file. Why not: two agents would each read all 19 files for double the cost, and neither would hold the other's context on a shared line.
-- Accepting the agents' findings as reported. Why not: 3 of 4 filed findings that did not survive re-verification against the file — one quoted the very line disproving its own claim (`condense-task-doc` step 6 already carries "zero deletions means this step wasn't done"). An agent handed a defect definition treats the definition's absence as its own failure. Their *clean* verdicts were the reliable half, because the prompt required each to enumerate which steps were checked rather than assert "clean".
-
-**Consequences**
-- Both `## Next Steps` audit rows are answered and removed.
-- `sweep-doc-overlaps` inherits the must-hit control `merge-task-docs` has carried since D25 — the discovery front-end deciding whether the merge runs at all never got it, only the skill with the destructive step did. A shared-mechanism fix should have swept both then.
-- Generalizes the delegation lesson to a global `~/.claude/CLAUDE.md` agent-bootstrap row: an audit agent's findings need per-finding verbatim quotes plus your own re-verification; its clean verdicts need enumerated scope.
-- Folded into unreleased 1.123.27 rather than minting a version — same D49 theme as that entry's existing content.
-
-**Status**: committed · **Reversible**: yes
 
 ---
 

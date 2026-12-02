@@ -44,7 +44,7 @@ Capture gaps, not presence of working code. Trigger misfires, wrong steps, missi
 | Rule was missing, or a keyword trap has no home | Relevant skill's rules section | The principle, with a concrete example |
 | Rule was PRESENT and broke anyway | Step 1a diagnosis | Usually a route or instrument change, not re-wording |
 | Reusable work built inside a project that no skill or plugin tool carries (a generic generator or checker, a procedure found by trial and error, an API call hand-rolled with a minted token) | A new skill via `skill-creator`, an existing skill's body, or a new or extended plugin MCP server (when the reusable part is reaching an outside system: an API, a Google file, a vendor portal) | Recommend one and ask before building; the session that built it is the cheapest time to lift it out |
-| New skill created this session | `CLAUDE.md` and `README.md` registries | Entry with trigger and purpose |
+| New skill created this session | The plugin's `.claude-companions/shared/CLAUDE-skills-registry.md` and `README.md` | Entry with trigger and purpose |
 | Existing skill changed meaningfully | CHANGELOG + `Last updated` note | What the change enables |
 | Architecture or composition decision | `plugin-maintenance/current.md` decisions | Decision and rationale |
 | Skill or reference reads bloated | This file (after this session) | Tightening pass — see Step 4 |
@@ -75,7 +75,7 @@ Verify your diagnosis by opening the file: a plausible story about why a rule di
 | `skills/<name>/SKILL.md` → `description:` | Trigger was wrong or missed |
 | `skills/<name>/SKILL.md` → body | Workflow step, rule, or gotcha was wrong/missing |
 | `tasks/plugin-maintenance/{agent-architecture,doc-condensation,external-guidance,madr-structure,output-style-hook,skill-authoring,project-docs}/current.md` | Architecture or composition decision; `external-guidance` owns verdicts on outside advice, `project-docs` owns the repo's own `docs/` set |
-| `CLAUDE.md` + `README.md` skill tables | A skill was added to the registry — both hand-maintained; `CLAUDE.md` splits by how a skill fires, so one that auto-fires needs its proactive row too |
+| `.claude-companions/shared/CLAUDE-skills-registry.md` + `README.md` skill tables | A skill was added, renamed or removed: both hand-maintained; the registry file splits by how a skill fires, so one that auto-fires needs its proactive row too |
 | `CHANGELOG.md` | A skill changed meaningfully |
 | `skills/agent-setup/templates/<agent>.template.md` + every generated copy | A behavioral fix to an agent that has a template |
 
@@ -136,7 +136,7 @@ Apply the most targeted edit for the kind of change:
 - **Workflow rule** — goes into the most relevant existing section; don't spin up a new section for one rule. State the general principle, not a retelling. A marker (`⚠️`, bold, `**Tell:**`) belongs only when the risk is silent or irreversible. These files ship publicly, so examples must generalize to the mechanism's layer, not name exact paths users can't run. Per 📖 **`../_shared/references/consumer-portability.md`**.
 - **A rule moved out of a reference and inlined** — place it where that skill acts, not where it explains. A skill with both a rules list and numbered steps will have readers walk the steps and never return to the list.
 - **Architecture decision** — append to `decisions/*.md` as `Decision | Rationale`, and make the rationale explain why.
-- **New skill in the registries** — `README.md` and both of `CLAUDE.md`'s invocation tables. A wrong-table filing reads as registered and no sweep surfaces it.
+- **New skill in the registries**: `README.md` and the invocation tables in `.claude-companions/shared/CLAUDE-skills-registry.md`. A wrong-table filing reads as registered and no sweep surfaces it.
 
 ## Step 6 — Before calling it done
 

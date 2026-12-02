@@ -70,7 +70,7 @@ Walk through every section and classify each entry, using the table for your bra
 - **Reference tables** that cross-reference multiple concepts (Command/Skill Anatomy, tool restrictions per skill type)
 - **Gotcha rows** with ✅ fixes — even resolved issues document the constraint that prevents regression
 - **❌/✅ convention pairs** — the most scannable form of guidance this repo already uses throughout
-- **The two-Skills-tables-must-stay-in-sync warning** — high recurrence risk, explicitly called out in this repo's own Maintenance section
+- **The two-Skills-tables-must-stay-in-sync warning** (`.claude-companions/shared/CLAUDE-skills-registry.md` and `README.md`): high recurrence risk, stated in CLAUDE.md's Skills section
 - **The two tool-field namespaces** — a skill's `allowed-tools:` only pre-approves, an agent's `tools:` genuinely restricts, and `disallowed-tools`/`disallowedTools` differ in spelling by surface
 - **Version Bumping table** — both file paths, exact field names
 
@@ -88,7 +88,7 @@ Walk through every section and classify each entry, using the table for your bra
 | **Cross-reference table** — combines info from multiple sources (e.g. Command/Skill Anatomy) | Keep |
 | **Quick-reference mapping** — command→skill routing, frontmatter field→purpose | Keep |
 | **Gotcha with ✅ fix** — documents non-obvious behavior | Keep (the fix IS the constraint) |
-| **Skills table row for a skill that no longer exists** | Verify with `Glob skills/*/SKILL.md`, delete if the skill was removed |
+| **Skills registry row (`CLAUDE-skills-registry.md`) for a skill that no longer exists** | Verify with `Glob skills/*/SKILL.md`, delete if the skill was removed |
 | **Implementation doc** — explains how a skill works internally rather than what to avoid | Delete or trim to a pointer |
 | **"Verified/working" note** | Delete |
 | **Stale reference** — a skill/file path that no longer exists, a resolved architecture question | Verify with Glob/Grep, delete if stale |

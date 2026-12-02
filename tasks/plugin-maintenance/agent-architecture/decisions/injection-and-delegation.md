@@ -7,7 +7,7 @@ Gotchas (critical — full list in each ADR's Consequences):
   - Correct wiring to invoke a sibling skill doesn't guarantee the model calls it (D15)
   - Prohibitions fail; role-based scoping succeeds (D60, D-explore-write-is-granted-scoped-by-role)
 Related: ../current.md (feature index), ../../doc-condensation/current.md, ../../madr-structure/current.md
-Last updated: 2026-09-12
+Last updated: 2026-12-03 (section intros trimmed to context; records unchanged)
 -->
 
 # Agent Architecture — Prompt Injection & Sibling-Skill Delegation
@@ -16,7 +16,7 @@ How generated project agents get project conventions, and how they call sibling 
 
 ## Section 1: Prompt Injection & Inheritance
 
-When agents spawn, they start without project context. D1 establishes the foundational approach: bake conventions into agent prompts via explicit injection.
+When agents spawn, they start without project context.
 
 ---
 
@@ -51,7 +51,7 @@ Chosen: bake conventions into agent system prompts via injection markers, genera
 
 ## Section 2: Sibling-Skill Delegation
 
-The core principle: never inline a sibling skill's procedure. This principle extends from orchestrators (D4) through agent wiring (D14), through expanding agent coverage (D29), through new artifact types (D43). Each decision applies the same rule at a different layer.
+The core principle: never inline a sibling skill's procedure. Each decision below applies it at a different layer.
 
 ---
 
@@ -138,7 +138,7 @@ Chosen: branch the agent on artifact type. New Step 0.5 detects CLAUDE.md vs tas
 
 ## Section 3: Wiring Insufficiency & Explicit Counter-Instructions
 
-Delegation via `Skill` tool + naming is necessary but not sufficient. D15 identifies why: correct wiring doesn't guarantee an agent will invoke a skill when it should.
+Delegation via `Skill` tool + naming is necessary but not sufficient.
 
 ---
 
@@ -162,7 +162,7 @@ Only `Explore`/`Plan` needed this fix — `code-reviewer`/`code-simplifier`/`pro
 
 ## Section 4: Tool Grants, Prohibition Failure, & Role-Based Scoping
 
-When a tool grant needs boundary, guards (disallowedTools) are a mechanical layer that fails against the real problem: the harness's framing reaches the wrong reader. D60 identifies this failure; D-explore-write-is-granted-scoped-by-role establishes the solution.
+When a tool grant needs a boundary, a guard (`disallowedTools`) is the mechanical option, and it fails against the real problem: the harness's framing reaches the wrong reader, so the guard blocks the call and not the intent.
 
 ---
 
