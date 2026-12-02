@@ -1,5 +1,5 @@
 <!--LLM-CONTEXT
-Status: 🔄 1.511.0 (02/12/2026): opt-in centred text, Three.js scenes, title cards, product-still covers and 3D heroes; earlier: approval gates, local voice, word captions, depth backdrops, then reading-time/first-seconds/store checks and a four-lens review, all shipped in 1.406.17 (pushed 0da7044, 2026-10-21); OpenFilm rework dropped; HyperFrames trial 2026-10-22: own engine kept, parallel render shipped in 1.407.4 (D-hyperframes-trial)
+Status: 🔄 1.511.0 shipped 02/12/2026 (origin/master at fcdc20da, read back through the GitHub API): opt-in centred text, Three.js scenes, title cards, product-still covers and 3D heroes; earlier: approval gates, local voice, word captions, depth backdrops, then reading-time/first-seconds/store checks and a four-lens review, all shipped in 1.406.17 (pushed 0da7044, 2026-10-21); OpenFilm rework dropped; HyperFrames trial 2026-10-22: own engine kept, parallel render shipped in 1.407.4 (D-hyperframes-trial)
 Domain: plugin-maintenance / motion-clip skill
 Gotchas (critical; full list in ## Critical Gotchas below):
   - A trigger test only means something in a session started after the skill was written
