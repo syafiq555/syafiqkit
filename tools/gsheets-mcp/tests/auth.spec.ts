@@ -58,7 +58,37 @@ describe('Google.call', () => {
     expect(await g.call('POST', 'https://example.test', { body: {} })).toEqual({ ok: true })
     expect(calls).toBe(3)
     expect(waits.length).toBe(2)
-    expect(waits[1]!).toBeGreaterThan(waits[0]!)
+    expect(waits[0]!).toBeGreaterThanOrEqual(1_000)
+    expect(waits[0]!).toBeLessThan(2_000)
+    expect(waits[1]!).toBeGreaterThanOrEqual(2_000)
+    expect(waits[1]!).toBeLessThan(3_000)
+  })
+
+  test('honours Retry-After when it asks for longer than the backoff', async () => {
+    const source = new TokenSource(tokenServer().fetcher, Date.now, creds, refresh)
+    let calls = 0
+    const waits: number[] = []
+    const api = async () => (++calls < 2 ? new Response('{}', { status: 429, headers: { 'Retry-After': '5' } }) : new Response('{"ok":true}'))
+    const g = new Google(source, api, async (ms) => { waits.push(ms) })
+    expect(await g.call('GET', 'https://example.test')).toEqual({ ok: true })
+    expect(waits[0]!).toBeGreaterThanOrEqual(5_000)
+    expect(waits[0]!).toBeLessThan(6_000)
+  })
+
+  test('refreshes the token when a 401 follows a 429', async () => {
+    const server = tokenServer()
+    const source = new TokenSource(server.fetcher, Date.now, creds, refresh)
+    const seen: Array<[string, number]> = []
+    let calls = 0
+    const api = async (_url: string, init?: RequestInit) => {
+      const auth = (init?.headers as Record<string, string>).Authorization!
+      const status = ++calls === 1 ? 429 : auth === 'Bearer t1' ? 401 : 200
+      seen.push([auth, status])
+      return new Response(status === 200 ? '{"ok":true}' : '{}', { status })
+    }
+    const g = new Google(source, api, async () => {})
+    expect(await g.call('GET', 'https://example.test')).toEqual({ ok: true })
+    expect(seen).toEqual([['Bearer t1', 429], ['Bearer t1', 401], ['Bearer t2', 200]])
   })
 
   test('gives up with the quota error after the last backoff', async () => {

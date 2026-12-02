@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.510.43
+
+**The Sheets quota retry now gives up after about 30 seconds, and follows Google's own wait.**
+- 1.510.42's retry could wait about 70 seconds in the worst case, longer than some clients wait for a tool, so a write could land after you had been told it failed. Retries now run 1, 2, 4, 8 then 16 seconds (plus up to a second of jitter each), and use Google's `Retry-After` wait when it asks for longer (up to 16 seconds). A 429 that still comes back after that means the minute's quota stayed full: wait a minute and send that cell again.
+- A 401 between retries still refreshes the sign-in once (now tested).
+- Update with `claude plugin update syafiqkit@syafiqkit`, then `/mcp reconnect gsheets`.
+
 ## 1.510.42
 
 **Google Sheets waits out the per-minute quota instead of failing.**

@@ -8,7 +8,8 @@ export const SLIDES = 'https://slides.googleapis.com/v1/presentations'
 type Fetch = (input: string, init?: RequestInit) => Promise<Response>
 type Sleep = (ms: number) => Promise<void>
 
-const QUOTA_BACKOFF_MS = [2_000, 4_000, 8_000, 16_000, 32_000]
+const QUOTA_BACKOFF_MS = [1_000, 2_000, 4_000, 8_000, 16_000]
+const MAX_RETRY_AFTER_MS = 16_000
 
 export interface CallOptions {
   body?: unknown
@@ -50,7 +51,8 @@ export class Google {
     let res = await this.sendAuthorised(method, url, opts)
     for (const wait of QUOTA_BACKOFF_MS) {
       if (res.status !== 429) break
-      await this.sleep(wait + Math.floor(Math.random() * 1_000))
+      const retryAfter = Math.min(Number(res.headers.get('retry-after')) * 1_000 || 0, MAX_RETRY_AFTER_MS)
+      await this.sleep(Math.max(wait, retryAfter) + Math.floor(Math.random() * 1_000))
       res = await this.sendAuthorised(method, url, opts)
     }
     return res
