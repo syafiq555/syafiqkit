@@ -46,7 +46,7 @@ When modifying a skill, before landing the change, verify:
 
 ### Skill Feels Bloated
 
-Run `update-plugin`'s Step 4 density checklist before a from-scratch audit. Look for stacked warnings, worked anecdotes, cold-path extraction. If a skill was condensed before, check whether this is an arrival-rate problem rather than raw density — re-condensing has regressed both times it was tried. Extract cold paths to `references/` and apply Step 3a's replace-or-route gate; a B/L ratio barely moving after extraction means rules are irreducible, not under-cut.
+Run `update-plugin`'s Step 4 density checklist before a from-scratch audit. Look for stacked warnings, worked anecdotes, cold-path extraction. If a skill was condensed before, check whether this is an arrival-rate problem rather than raw density: re-condensing has regressed both times it was tried. Extract cold paths to `references/` and ask that step's question of each new rule (what could it replace, or where could it move); a B/L ratio barely moving after extraction means rules are irreducible, not under-cut.
 
 ### Adding a New Skill with Routing
 
@@ -76,7 +76,7 @@ Agent template/generated file parity is non-negotiable: editing `.claude/agents/
 
 The skill registry lives in two hand-maintained places: the tables in this plugin's `.claude-companions/shared/CLAUDE-skills-registry.md` and `README.md`'s. Adding to one without the other is the common miss, and the worse failure is silent rot in tables nobody edited: three skills were absent from the plugin's `CLAUDE.md` table, where the registry then lived, for months while present in README. Never trust them by eye. The directories under `skills/` are the only source of truth, so build the list from disk and check each name appears in both tables, ignoring `_shared` which is a reference folder rather than a skill.
 
-Whatever way you extract the registered names, **confirm the extraction found roughly the number of skills this plugin has** before believing a clean result. Any approach that keys on the registry file's section headings or table shape stops matching the moment someone splits a table or renames a heading, and what it then reports is zero rows missing — indistinguishable from a healthy registry. That has already happened here once. A near-empty extraction on a thirty-skill plugin means the extraction broke, not that the registry is clean.
+Whatever way you extract the registered names, **confirm the extraction found roughly the number of skills this plugin has** before believing a clean result. Any approach that keys on the registry file's section headings or table shape stops matching the moment someone splits a table or renames a heading, and what it then reports is zero rows missing, which is indistinguishable from a healthy registry. That has already happened here once. A near-empty extraction on a thirty-skill plugin means the extraction broke, not that the registry is clean.
 
 Scope and naming: a name that stops matching its scope is renamed in the same change, since a stale name under-fires forever. A command whose body becomes "run skill X" migrates to a skill. Never add `disable-model-invocation` without a user request; it kills auto-suggestion.
 
@@ -175,7 +175,6 @@ The measured cases behind the authoring rules, one subsection per topic: what we
 
 ### Placing a rule or extracting shared machinery {#incidents-placement}
 
-- **Path depth.** `../` from `skills/<name>/SKILL.md`, `../../` from `skills/<name>/references/*.md`. A wrong depth never 404s at authoring time; see Pointer depth in the Review Checklist above.
 - **Delivery.** "Cite the owner rather than duplicating" is right about duplication and wrong about delivery. That a hop past the skill body lands well under half the time is a judgement, not a dated measurement (see Pointer citations in the Review Checklist above, which also names the two-hop shape to avoid: a reference citing another reference).
 - **Host read.** `read-summary` runs at the start of most sessions and ships to consumers, the furthest-reaching host. A wrap-up skill reaches only sessions that invoke it, and this repo's `CLAUDE.md` never loads in a consumer's session. Nothing re-injects a standing rule mid-session, so say where it is best-effort.
 

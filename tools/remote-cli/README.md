@@ -15,9 +15,9 @@ remote                             # pick a server interactively
 
 Quote the command. `remote prod ls -l` reads `-l` as `remote`'s own flag and lists the servers; `remote prod "ls -l"` runs it.
 
-Uploads skip any `.git`, `node_modules`, `vendor`, `.env` and `.DS_Store` found inside what you send. `--exclude` adds more patterns, and `--flags` replaces rsync's default flags but not this list. Uploading a `.env` file on its own sends nothing, even though `remote` still prints `Sent`. To send such a file, pipe it over stdin instead: `remote prod "cat > /var/www/app/.env" < .env`. This overwrites the file on the server, so use the exact server id and check the result.
+Uploads skip any `.git`, `node_modules`, `vendor`, `.env` and `.DS_Store` found inside what you send. `--exclude` adds more patterns, and `--flags` replaces rsync's default flags but not this list. Uploading one of those files on its own is refused. To send such a file, pipe it over stdin instead: `remote prod "cat > /var/www/app/.env" < .env`. This overwrites the file on the server, so use the exact server id and check the result.
 
-Without `--to`, a relative path lands at the same relative path under `appPath` (a leading `./` or `../` is dropped). An `--exclude` pattern that contains a slash is matched from inside the folder you send.
+Without `--to`, a relative path lands at the same relative path under `appPath` (a leading `./` or `../` is dropped). A path that goes through an excluded name, such as `./vendor`, needs `--to`. An `--exclude` pattern that contains a slash is matched from inside the folder you send.
 
 ## Setup
 

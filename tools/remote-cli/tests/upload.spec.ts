@@ -7,11 +7,13 @@ import { runCli, writeFixtureConfig, REPO_ROOT, type CliCase } from "./helpers.t
 const WORK = join(tmpdir(), "remote-cli-tests");
 const FILE = join(WORK, "payload.txt");
 const DIR = join(WORK, "bundle");
+const ENV_FILE = join(WORK, ".env");
 
 beforeAll(() => {
   writeFixtureConfig();
   mkdirSync(join(DIR, "sub"), { recursive: true });
   writeFileSync(FILE, "payload\n");
+  writeFileSync(ENV_FILE, "KEY=fixture\n");
   writeFileSync(join(DIR, "a.txt"), "a\n");
 });
 
@@ -198,6 +200,81 @@ describe("rsync command construction", () => {
       args: ["--sync", "testbox", DIR, "--to", "releases/bundle", "--flags", "-avzR", "--dry-run"],
       expect: ["rsync -avz "],
       reject: ["-avzR"],
+    },
+    {
+      name: "a digit-fused R passed through --flags is dropped",
+      args: ["--sync", "testbox", "./package.json", "--flags", "-4avR --relative", "--dry-run"],
+      expect: ["rsync -4av "],
+      reject: ["-4avR", "--relative"],
+    },
+    {
+      name: "a file matching a default exclude is refused instead of creating a folder",
+      args: ["--scp", "testbox", ENV_FILE, "--to", ".env", "--dry-run"],
+      expect: ["excluded from uploads"],
+      fails: true,
+    },
+    {
+      name: "a file matching --exclude is refused",
+      args: ["--scp", "testbox", "./package.json", "--exclude", "*.json", "--dry-run"],
+      expect: ["excluded from uploads"],
+      fails: true,
+    },
+    {
+      name: "a mirrored path through an excluded folder is refused without --to",
+      args: ["--sync", "testbox", "./node_modules", "--dry-run"],
+      expect: ["excluded from uploads"],
+      fails: true,
+    },
+    {
+      name: "an excluded folder is sent when --to names the destination",
+      args: ["--sync", "testbox", "./node_modules", "--to", "deps", "--dry-run"],
+      expect: ["@192.0.2.1:/var/www/app/deps"],
+    },
+    {
+      name: "a file path ending in a slash is refused",
+      args: ["--scp", "testbox", "./package.json/", "--dry-run"],
+      expect: ["cannot end with a slash"],
+      fails: true,
+    },
+    {
+      name: "a file path ending in /. is refused",
+      args: ["--scp", "testbox", "./package.json/.", "--dry-run"],
+      expect: ["cannot end with a slash"],
+      fails: true,
+    },
+    {
+      name: "an exclude passed through --flags also refuses the file",
+      args: ["--scp", "testbox", "./package.json", "--flags", "-avz --exclude=package.json", "--dry-run"],
+      expect: ["excluded from uploads"],
+      fails: true,
+    },
+    {
+      name: "an --include passed through --flags leaves the decision to rsync",
+      args: ["--scp", "testbox", ENV_FILE, "--to", ".env", "--flags", "-avz --include=.env", "--dry-run"],
+      expect: ["Would run:"],
+    },
+    {
+      name: "brace patterns are literal, as rsync reads them",
+      args: ["--scp", "testbox", "./package.json", "--exclude", "{package,other}.json", "--dry-run"],
+      expect: ["Would run:"],
+    },
+    {
+      name: "the refusal gives a pipe command with the destination filled in",
+      args: ["--scp", "testbox", ENV_FILE, "--to", "shared/.env", "--dry-run"],
+      expect: [`"cat > /var/www/app/shared/.env" < "${ENV_FILE}"`],
+      fails: true,
+    },
+    {
+      name: "the excluded-folder refusal gives the --to that would send it",
+      args: ["--sync", "testbox", "./node_modules", "--dry-run"],
+      expect: ['--to "node_modules"'],
+      fails: true,
+    },
+    {
+      name: "an unrelated --include in --flags does not lift the refusal",
+      args: ["--scp", "testbox", ENV_FILE, "--to", ".env", "--flags", "-avz --include=*.php", "--dry-run"],
+      expect: ["excluded from uploads"],
+      fails: true,
     },
     {
       name: "a directory source gets a trailing slash so contents are not nested",

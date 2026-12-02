@@ -1,5 +1,5 @@
 <!--LLM-CONTEXT
-Status: ✅ Phases 1-2 done — one rsync executor; --scp is an alias of --sync. Phase 3 closed by deletion
+Status: ✅ One rsync executor; --scp is an alias of --sync. Mirrored uploads fixed on macOS and excluded sources refused (D8, D9), 03/12/2026
 Domain: scp-upload
 Gotchas (critical — full list in ## Critical Gotchas below):
   - A spawned ssh inherits no ssh2 timeout — only ConnectTimeout bounds an unreachable host
@@ -7,22 +7,22 @@ Gotchas (critical — full list in ## Critical Gotchas below):
   - A reject: needle that can never appear passes while asserting nothing
   - Tests silently poison the real ~/.ssh/known_hosts without REMOTE_CLI_KNOWN_HOSTS
 Related: tasks/ssh/session-lifetime/current.md, tasks/stdin-forwarding/current.md, tasks/stdout-capture/current.md
-Last updated: 2026-07-30
+Last updated: 2026-12-03
 -->
 
 # remote-cli — SCP/Sync Upload
 
 ## Quick Start (read this first in next session)
 
-**Where we are**: all three phases done. `src/scp/` is deleted — one rsync executor serves both `--sync` and `--scp`, which differ only in a byte count. 40 tests, ~6s.
+**Where we are**: one rsync executor serves both `--sync` and `--scp`, which differ only in a byte count. Uploads without `--to` land at the mirrored path on macOS again (D8), and uploads rsync would silently skip are refused (D9).
 
 **Immediate next actions (in order)**:
-1. Nothing is in flight. Open items are the two coverage gaps in Next Steps (signal-kill cover, `known_hosts` isolation) — both 🟡/🟢.
-2. Before touching upload code, read D6 and D7 below: `--scp` must stay an alias, and `--dry-run` must stay offline.
+1. Nothing is in flight. Open items are in Next Steps.
+2. Before touching upload code, read D6 to D9 below: `--scp` stays an alias, `--dry-run` stays offline, and no upload relies on `--relative`.
 
 **Key facts for cold start**:
-- `bun test` (40 cases, ~6s) and `bun run typecheck`.
-- An absolute local path **requires** `--to`; relative paths still mirror under `appPath`.
+- `bun test` and `bun run typecheck`. Prove a path change with a live spec: offline specs only assert the command string.
+- An absolute local path **requires** `--to`; relative paths mirror under `appPath`.
 - Success = `Sent <path> (<size>) -> user@host:<path>` for a file; a directory omits the size.
 - `--dry-run` never connects on either command — it echoes `Would run: …` and returns.
 
@@ -43,7 +43,9 @@ Current flow — one connection does mkdir and transfer:
 flowchart LR
     A[--scp/--sync server path] --> B[validateLocalPath]
     B --> C[resolveDestination<br/>--to / absolute / relative]
-    C --> D{dryRun?}
+    C --> S{assertSendable}
+    S -->|excluded or file slash| X[LocalPathError]
+    S -->|ok| D{dryRun?}
     D -->|yes| E[echo Would run, exit 0<br/>never connects]
     D -->|no| F[spawn rsync<br/>--rsync-path=mkdir -p dir && rsync]
     F --> G{exit 0?}
@@ -72,15 +74,15 @@ flowchart LR
 
 ## Files
 
-- `src/sync/executor.ts` — the only upload path: `buildRsyncArgs` relative-vs-explicit branch, `buildMkdirChain()`, `stripRelativeFlag()`, `buildExplicitPaths()`, the `dryRun` early return
+- `src/sync/executor.ts`: the only upload path: `assertSendable()`, `matchingExclude()`, `buildMkdirChain()`, `stripRelativeFlag()`, `buildTransferPaths()`, the `dryRun` early return
 - `src/utils/scp-dest.ts` — `resolveDestination()`, `formatBytes()`, `sentSize()`
 - `src/cli/parser.ts` — `parseSyncArgs(args, i, singleFile)` serving both spellings, `readFlagValue()`, `isMissingValue()`, `ALL_FLAGS`
 - `src/utils/ssh-keepalive.ts` — keepalive constants, `SSH_CONNECT_TIMEOUT_SEC`, `hostKeyOptionsString()` (D5)
 - `src/config/paths.ts` — `REMOTE_CLI_CONFIG_DIR` override
 - `tests/helpers.ts` — `writeFixtureConfig()`, `writeLiveFixtureConfig()`, `spawnCli()`, `runCli()`, `runCliLive()`, `CliCase`
 - `tests/live-sshd.ts` — `startLiveSshd()` / `stopLiveSshd()` / `sshdAvailable()`; generates keys + `sshd_config` into gitignored `tests/fixtures/live/`
-- `tests/upload.spec.ts` — 31 offline table-driven cases
-- `tests/live-upload.spec.ts` — 9 real-transfer cases
+- `tests/upload.spec.ts`: offline table-driven cases
+- `tests/live-upload.spec.ts`: real-transfer cases
 
 ---
 
@@ -197,12 +199,40 @@ Offline suite runs in ~6s, fully offline. `--sync --dry-run` no longer verifies 
 
 **Status**: committed · **Reversible**: yes
 
+### D8: Never mirror with `--relative` (03/12/2026)
+
+**Problem**
+Mirrored uploads used `-R` with a `/./` marker. macOS openrsync ignores the marker, so files landed at `appPath/<full local path>` while `Sent` named the intended path, exit 0.
+
+**Decision**
+Both forms send the absolute source to the destination `resolveDestination()` computes, with the mkdir chain. `-R`/`--relative` is stripped even from `--flags`.
+
+**Rejected**
+Keeping `-R` with a cwd-relative source: it keeps a second path-building mode, and a `../` source already resolved wrongly under the marker.
+
+**Consequences**
+Excludes with a slash are relative to the folder sent. Naming a folder sends its contents.
+
+**Status**: committed · **Reversible**: yes
+
+### D9: Refuse what rsync would silently skip (03/12/2026)
+
+**Problem**
+With a full destination path, an excluded file source made openrsync exit 0 and leave an empty folder under the file's name (`.env/`).
+
+**Decision**
+`assertSendable()` refuses a file matching an exclude (defaults, `--exclude`, or `--exclude` inside `--flags`; skipped when `--flags` has `--include`), a file path ending in `/` or `/.`, and without `--to` a path through a default-excluded name. The message gives the command or `--to` that would send it.
+
+**Status**: committed · **Reversible**: yes
+
 ---
 
 ## Bugs Fixed
 
 | Bug | Root cause | Fix |
 |-----|-----------|-----|
+| Uploads without `--to` landed in a nested copy of the local path on macOS | openrsync ignores the `/./` marker; offline specs asserted only the command | D8, plus live specs |
+| An excluded file source left an empty folder on the server | Full destination path plus a skipped source | D9 |
 | Every real `--scp` transfer hung forever, no output, no exit | → see Critical Gotchas G1 | Drain both channels; the code it lived in is now deleted |
 | An upload to an unreachable host stalled with no output | → see Critical Gotchas G5 | `-o ConnectTimeout` in `hostKeyOptionsString()` |
 | The live suite appended a host key to the real `~/.ssh/known_hosts` on every run | → see Critical Gotchas G4. The suite passed only because of that pollution — every test failed in isolation | `REMOTE_CLI_KNOWN_HOSTS` (D5) |
@@ -228,7 +258,7 @@ Offline suite runs in ~6s, fully offline. `--sync --dry-run` no longer verifies 
 ### CLI / transfers
 | Issue | Rule |
 |-------|------|
-| Dropping `-R` is string surgery | `DEFAULT_RSYNC_FLAGS = "-avzR --progress"` fuses `R` into a string, and `--flags` replaces it wholesale — so `stripRelativeFlag()` edits the resolved string rather than skipping a `push()`. |
+| `-R` can return through `--flags` | `--flags` replaces the default string wholesale and `R` can be fused (`-4avR`), so `stripRelativeFlag()` edits the resolved flags. |
 | rsync nests a directory one level too deep | `src` vs `src/` decides nesting vs contents. Verify with local `rsync -n` between two temp dirs — no SSH needed. |
 | `--mkpath` unavailable on macOS | macOS 15+ ships openrsync, not GNU rsync. Chain the mkdir into rsync's remote command via `--rsync-path` instead (`buildMkdirChain()`). |
 | G4 — A live test poisons the real `~/.ssh/known_hosts` | The CLI's `StrictHostKeyChecking=accept-new` writes the fixture's per-run host key into the developer's own file, so the next run fails verification. Redirecting `HOME` cannot prevent it — OpenSSH resolves `~` via `getpwuid()`. Set `REMOTE_CLI_KNOWN_HOSTS`; `runCliLive` does. |
@@ -243,7 +273,7 @@ Offline suite runs in ~6s, fully offline. `--sync --dry-run` no longer verifies 
 
 ## Testing
 
-`bun test` — 40 cases, ~6s. Offline cases are one row in `tests/upload.spec.ts`'s `CliCase[]` table; live cases go in `tests/live-upload.spec.ts` and get their runner from the `live()` wrapper.
+`bun test`. Offline cases are one row in `tests/upload.spec.ts`'s `CliCase[]` table; live cases go in `tests/live-upload.spec.ts` and get their runner from the `live()` wrapper.
 
 The live suite boots an unprivileged `sshd` on a loopback high port (`tests/live-sshd.ts`), so it needs no server and no admin rights. Where `sshd` is unavailable it reports `skip`, never `pass`.
 
@@ -256,17 +286,15 @@ Verification performed:
 
 ## Last Session
 
-- Built Phase 2: `src/scp/` deleted, `--scp` routed through `executeSync` as an alias with `singleFile`, directories allowed, mkdir folded into rsync via `--rsync-path`.
-- Found the approved plan's blind spot before building: routing `--scp` into `executeSync` would have made 13 offline dry-run cases network-bound at 4s each. `spawnRsync` already echoed client-side, so returning before the spawn was free — suite went 20.94s → ~6s (D7).
-- Found and fixed a regression the refactor introduced: a spawned `ssh` inherits no ssh2 timeout, so an unreachable host stalled indefinitely where the ssh2 path had failed in ~1s. `ConnectTimeout` bounds it at 30s (G5).
-- Two `reject:` assertions were vacuous — one inherited (`-P ` under rsync), one I wrote while fixing the first (G6).
-- An `Explore` agent's inventory was materially wrong (claimed 21 test cases needing rewrite; the real figure was 16 scp cases, 5 needing change). Reading the file settled it before planning off the report.
+- 03/12/2026: shipped D8 (1.514.4), then D9 after review. Read-only check of the configured servers found no stray `Users`, `private` or `Volumes` folder on the 16 reachable ones.
 
 ---
 
 ## Next Steps
 
-All three phases of `~/.claude/plans/coverage-gaps-transient-badger.md` are done. What remains:
+### Follow-ups from the 03/12/2026 fix
+- [ ] 🟢 `mrcount-staging`, `autorentic-cloudways`, `autorentic-staging-cloudways` and `autorentic-tooluse` timed out, so they are unchecked for a stray `Users` folder under `appPath` (the Cloudways three are retired per their config names)
+- [ ] 🟢 `./` or `../` alone as the source is still rejected as unsafe characters (older than D8)
 
 ### Coverage gaps
 - [ ] 🟡 Signal-kill rejection has no automated cover, and the diagnosis is open: `spawnRsync`'s `code === null` branch fires for a TERMed child when probed directly, yet killing the real child yielded exit 1 with no signal message across four probe variants. Re-attempt against the rsync implementation.

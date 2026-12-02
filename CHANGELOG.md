@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.514.5
+
+**`remote` refuses uploads that would send nothing, and says how to send them.**
+- `remote --scp` or `--sync` of an excluded file (such as `.env`) now stops with an error that gives the pipe command. Before, it could report success and leave an empty folder with the file's name on the server; if you see such a folder, remove it by hand.
+- A path through an excluded name (such as `./vendor/...`) needs `--to`; the error prints the value. With `--to`, naming a folder such as `vendor` or `.git` sends its contents and overwrites the server copy, so try `--dry-run` first.
+- A file path ending in `/` is refused, and `-R` is dropped from `--flags` even when fused with a digit.
+- An `--exclude` with a slash is matched from inside the folder you send: with source `./src`, write `/tmp`, not `src/tmp`.
+- Checking for stray folders from the 1.514.4 Mac bug, on each server in `remote --list`: `remote <server> "ls -d <app path>/Users <app path>/Volumes <app path>/private"`. "No such file" means clean. If one is the stray copy of your source, re-upload, then delete it; it may be publicly readable if the app path is a web folder.
+- Update with `claude plugin update syafiqkit@syafiqkit`; if `remote` then reports a missing module, run `bun install` in the plugin's `tools/remote-cli`.
+
 ## 1.514.4
 
 **`remote` uploads without `--to` land in the right folder again.**

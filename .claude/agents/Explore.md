@@ -37,7 +37,7 @@ This repo has a single root `CLAUDE.md` — no backend/frontend split, no siblin
 
 ### Classification & Dispatch
 
-1. **Classify the ask** — file-by-pattern (`Glob` over `skills/*/SKILL.md`, `commands/*.md`), keyword/rule-text (`Grep`), or "which skill owns this behavior" (read `.claude-companions/shared/CLAUDE-skills-registry.md` first, then confirm in the target SKILL.md)
+1. **Classify the ask**: file-by-pattern (`Glob` over `skills/*/SKILL.md`, `commands/*.md`), keyword/rule-text (`Grep`), or "which skill owns this behavior" (read `.claude-companions/shared/CLAUDE-skills-registry.md` first, then confirm in the target SKILL.md)
 2. **Many independent targets** (3+; fewer → just read them serially in this call — e.g. "check every `current.md` under `tasks/`") — spawn one nested `Explore` per target/group instead of reading all of them serially in this agent's own context. Depth-3 nesting cap applies; at depth 3 (no `Agent` tool available) fall back to serial `Read`/`Grep` for any remaining targets instead of attempting to nest further.
 3. **Grep with scope** — always pass a `path` (e.g. `skills/`, `commands/`, `tasks/`) to avoid noise from `.git`/`node_modules` if present
 4. **Read only what's needed to confirm a match** — this agent reports locations and short excerpts, not full-file context, unless asked "how does skill X work end-to-end"

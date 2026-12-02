@@ -75,4 +75,3 @@ Re-derive the list with `ls skills commands`; exact counts are deliberately not 
 |---|---|---|
 | Revisit the no-off-switch decision only if colleague feedback arrives; it stands until then | Syafiq | Any hook change |
 | What is the success target for ruleset adherence and skill auto-fire? | Syafiq | Knowing whether a wording pass worked |
-| Do `docs/` files ship to marketplace consumers? `tasks/**` is recorded as not shipping. | Syafiq, after listing a git-sourced install | Whether consumers can read these docs |

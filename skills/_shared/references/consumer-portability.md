@@ -4,11 +4,11 @@ Cold path. Read before writing a skill step that names a path, probes the plugin
 
 The plugin's author works in a git checkout on macOS. Most people running these skills do neither. Every assumption below has already produced a defect.
 
-## Paths: the plugin's own tree is unreachable from an install
+## Paths: what an install holds, and what a step may depend on
 
 | Assumption | Reality |
 |---|---|
-| "The whole repo ships" | **`tasks/` does not ship.** Verify by listing a **git-sourced** install, never by reading `marketplace.json`'s `source` field. On the author's machine the marketplace is a `directory` source (`known_marketplaces.json`), so its cache is a copy of the working tree: it holds `tasks/` and even uncommitted files, and proves nothing about what a colleague receives |
+| "It ships, so a step can rely on it" | **`tasks/` ships with a GitHub install (measured 29/11/2026 from a clean config), but nothing keeps it current for a consumer's project**, so no step may depend on it. Check what ships by listing a **git-sourced** install, never by reading `marketplace.json`'s `source` field. On the author's machine the marketplace is a `directory` source (`known_marketplaces.json`), so its cache is a copy of the working tree: it holds even uncommitted files and proves nothing about what a colleague receives |
 | `~/.claude/plugins/<name>/` | Installs are **version-scoped**: `plugins/cache/<marketplace>/<plugin>/<version>/`. Any literal path is stale on the user's next update |
 | `~` resolves | Not on native Windows (`%USERPROFILE%`). A `~/.claude` shared with WSL stores paths broken on the other side ([#36575](https://github.com/anthropics/claude-code/issues/36575), closed as not-planned) |
 
@@ -16,7 +16,7 @@ The plugin's author works in a git checkout on macOS. Most people running these 
 
 That gives a skill a portable, unambiguous way to name **its own bundled files** — `${CLAUDE_SKILL_DIR}/references/foo.md` is correct on any machine, at any install version, and needs no guess about the working directory. Prefer it over a relative path for any pointer a reader must actually open, since a relative path silently depends on where the session happens to be.
 
-It does not reach anything that was never shipped. `tasks/` is still absent from an install, so a variable in front of that path resolves to a directory that isn't there — the failure just moves from ambiguous to definite. For non-shipped content, state the step as source-checkout-only, or route the write through the skill owning the ownership gate (`update-plugin`). A read-target degrades quietly; a **write**-target has no safe default, so the session stops and asks the user mid-skill.
+It does not make a file useful to a consumer. A variable in front of a `tasks/` path resolves to this plugin's own history, not the consumer's project, and a file only the author's checkout holds is not there at all. For such content, state the step as source-checkout-only, or route the write through the skill owning the ownership gate (`update-plugin`). A read-target degrades quietly; a **write**-target has no safe default, so the session stops and asks the user mid-skill.
 
 ⚠️ Anything asserting these variables don't work in markdown is pre-2026-08-17 and wrong. The reverse belief is expensive: it argues against the one mechanism that makes a bundled pointer reliable.
 
@@ -50,4 +50,4 @@ Generalise the example to the layer the mechanism actually lives at, not the lay
 
 ## Tell
 
-You are writing a skill step and about to pick between an absolute and a relative path — when the answer is that the file is unreachable, and the step needs a different shape. Or: the command in your example is one you ran this session, and you have not asked whether a stranger has it.
+You are writing a skill step and about to pick between an absolute and a relative path, when the answer is that the file is no use from an install, and the step needs a different shape. Or: the command in your example is one you ran this session, and you have not asked whether a stranger has it.

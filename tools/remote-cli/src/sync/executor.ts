@@ -1,6 +1,6 @@
 import { spawn } from "child_process";
 import { existsSync, statSync } from "fs";
-import { dirname, resolve } from "path";
+import { basename, dirname, resolve } from "path";
 import type { ConnectionInfo, JumpHost } from "../types.ts";
 import {
   colors,
@@ -41,6 +41,7 @@ export async function executeSync(
   const remotePath = resolveDestination(options.localPath, options.to, connInfo.appPath);
   const absLocalPath = resolve(process.cwd(), options.localPath);
   const dirSource = isDirectory(absLocalPath);
+  assertSendable(options, { remotePath, absLocalPath, dirSource });
   const sshCommand = buildSSHCommand(connInfo);
   const rsyncArgs = buildRsyncArgs(connInfo, options, sshCommand, { remotePath, absLocalPath, dirSource });
 
@@ -64,7 +65,7 @@ export async function executeSync(
     ? await spawnRsync("sshpass", ["-e", "rsync", ...rsyncArgs], connInfo.config.password)
     : await spawnRsync("rsync", rsyncArgs);
 
-  const dest = `${connInfo.config.username}@${connInfo.config.host}:${remotePath}`;
+  const dest = remoteTarget(connInfo, remotePath);
 
   if (exitCode === 0) {
     const size = options.singleFile && !dirSource ? ` (${sentSize(absLocalPath)})` : "";
@@ -98,6 +99,50 @@ function validateLocalPath(localPath: string): void {
   if (!existsSync(resolved)) {
     throw new LocalPathError(localPath, "Path does not exist");
   }
+}
+
+/**
+ * @throws LocalPathError when the upload would send nothing, or would send a
+ *         tree the default excludes keep back without the caller naming a destination
+ */
+function assertSendable(options: SyncOptions, destination: Destination): void {
+  const { localPath, to } = options;
+  const { remotePath, absLocalPath, dirSource } = destination;
+
+  if (!dirSource) {
+    if (/\/\.?$/.test(localPath)) {
+      throw new LocalPathError(localPath, "A file path cannot end with a slash");
+    }
+    const name = basename(absLocalPath);
+    const pattern = matchingExclude(name, options);
+    if (pattern) {
+      const remedy = DEFAULT_EXCLUDES.includes(pattern)
+        ? `To send it anyway, pipe it (this overwrites the remote file): remote <server> "cat > ${remotePath}" < "${localPath}"`
+        : `Remove the exclude "${pattern}" to send it`;
+      throw new LocalPathError(localPath, `"${name}" is excluded from uploads (${pattern}). ${remedy}`);
+    }
+  }
+
+  const excludedPart = localPath.split("/").find((part) => DEFAULT_EXCLUDES.includes(part));
+  if (to === undefined && excludedPart) {
+    throw new LocalPathError(
+      localPath,
+      `Path goes through "${excludedPart}", which is excluded from uploads. To send it to the same place, add --to "${localPath.replace(/^\.\.?\//, "")}"`
+    );
+  }
+}
+
+/** The exclude that would make rsync skip a lone file; none when an --include in the flags matches it. */
+function matchingExclude(name: string, options: SyncOptions): string | undefined {
+  const flags = options.rsyncFlags ?? "";
+  const fromFlags = (kind: string) =>
+    [...flags.matchAll(new RegExp(`--${kind}[= ](\\S+)`, "g"))].map((match) => match[1] ?? "");
+  const matches = (pattern: string) =>
+    !pattern.startsWith("!") && new Bun.Glob(pattern.replace(/^\//, "").replace(/[{}]/g, "\\$&")).match(name);
+
+  if (fromFlags("include").some(matches)) return undefined;
+
+  return [...DEFAULT_EXCLUDES, ...options.excludes, ...fromFlags("exclude")].find(matches);
 }
 
 function sshBaseParts(keyPath: string | undefined, port: number): string[] {
@@ -157,7 +202,6 @@ function buildRsyncArgs(
   const flags = options.rsyncFlags || DEFAULT_RSYNC_FLAGS;
   const args = flags
     .split(/\s+/)
-    .filter(Boolean)
     .map(stripRelativeFlag)
     .filter(Boolean);
 
@@ -200,7 +244,7 @@ function buildMkdirChain(remoteDir: string): string {
 /** Drop --relative from a flag token (fused or standalone). */
 function stripRelativeFlag(flag: string): string {
   if (flag === "--relative" || flag === "-R") return "";
-  if (/^-[a-zA-Z]+$/.test(flag)) {
+  if (/^-[a-zA-Z0-9]+$/.test(flag)) {
     const stripped = flag.replace(/R/g, "");
     return stripped === "-" ? "" : stripped;
   }
@@ -225,8 +269,12 @@ function buildTransferPaths(
 
   return {
     source: `${toPosixPath(absLocalPath)}${suffix}`,
-    dest: `${connInfo.config.username}@${connInfo.config.host}:${remotePath}`,
+    dest: remoteTarget(connInfo, remotePath),
   };
+}
+
+function remoteTarget(connInfo: ConnectionInfo, remotePath: string): string {
+  return `${connInfo.config.username}@${connInfo.config.host}:${remotePath}`;
 }
 
 function spawnRsync(cmd: string, args: string[], password?: string): Promise<number> {

@@ -51,7 +51,7 @@ The tool was Syafiq's own; moving it into the plugin made it public and reachabl
 ## Next Steps
 
 - [ ] 🟠 Host-key checking for `remote <server> "cmd"` and `--get`: ssh2 `connect()` sets no `hostVerifier`, so a network attacker could read a password login and the output. Trust-on-first-use against `known_hosts` would match the rsync path. Documented as a gap in README and CHANGELOG meanwhile
-- [ ] 🟡 `~/.ssh/config` parsing ignores `Host a b` aliases after the first, `Host *` defaults, `Include`, and an alias without `HostName`
+- [ ] 🟡 `~/.ssh/config` parsing ignores `Host a b` aliases after the first, `Host *` defaults and `Include`
 - [ ] 🟡 `secrets.json` chmod failure is swallowed; the config folder is not created 0700; `servers.json` is not mode-checked
 - [ ] 🟡 `CONFIG_PATH` is double-quoted into the `--edit` shell command, so a `REMOTE_CLI_CONFIG_DIR` containing `"` or `$` breaks it
 - [ ] 🟡 Windows is unsupported (sh wrapper, `~/.local/bin`); stated as macOS and Linux

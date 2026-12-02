@@ -119,17 +119,20 @@ describe("live transfer", () => {
     expect(existsSync(join(s.remoteRoot, "src", "sync", "sync"))).toBe(false);
   });
 
-  live("a ../ source without --to sends that file, not a namesake under the cwd", (s) => {
+  live("a ../ source without --to sends that file, not a namesake under the cwd", (s, run) => {
     const sibling = join(REPO_ROOT, "..", "remote-cli-parent-probe.txt");
+    const namesake = join(REPO_ROOT, "remote-cli-parent-probe.txt");
     writeFileSync(sibling, "from-parent\n");
+    writeFileSync(namesake, "from-cwd\n");
 
     try {
-      const { code } = runCliLive(s.knownHostsPath, LIVE_TIMEOUT_MS, "--scp", SERVER_ID, "../remote-cli-parent-probe.txt");
+      const { code } = run("--scp", SERVER_ID, "../remote-cli-parent-probe.txt");
 
       expect(code).toBe(0);
       expect(readFileSync(join(s.remoteRoot, "remote-cli-parent-probe.txt"), "utf-8")).toBe("from-parent\n");
     } finally {
       rmSync(sibling, { force: true });
+      rmSync(namesake, { force: true });
     }
   });
 

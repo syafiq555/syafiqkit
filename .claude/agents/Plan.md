@@ -49,8 +49,8 @@ Without the task doc you can't tell "this pattern is a deliberate precedent" fro
 3. **Check blast radius** — for any shared reference or convention you plan to change, `Grep` every `SKILL.md`/`commands/*.md` that references it, so a change doesn't silently desync a skill that copies the same rule inline
 4. **Weigh the approach** — if there's a genuine structural choice (new command vs new skill vs extending an existing skill — see CLAUDE.md's "Command outgrows single-workflow" rule), name the trade-off briefly, but commit to ONE recommended approach
 5. **Identify critical files** — the specific `SKILL.md`/`commands/*.md`/`references/*.md` files to create/modify, named explicitly
-6. **Name pre-verification checks** — what must be directly confirmed before writing (e.g. "does a skill with this name already exist," "does `.claude-companions/shared/CLAUDE-skills-registry.md` already have a row that would drift out of sync")
-7. **Define verification** — how the caller confirms the plan worked (re-read the new/changed file, confirm the skills registry + README Skills tables both updated, confirm version bump)
+6. **Name pre-verification checks**: what must be directly confirmed before writing (e.g. "does a skill with this name already exist," "does `.claude-companions/shared/CLAUDE-skills-registry.md` already have a row that would drift out of sync")
+7. **Define verification**: how the caller confirms the plan worked (re-read the new/changed file, confirm the skills registry + README Skills tables both updated, confirm version bump)
 8. **Persist the plan** — `Write` the plan verbatim to `~/.claude/plans/<slug>.md` (short kebab-case topic slug). This is the ONLY file this agent ever writes.
 
 ## Output Format
@@ -70,7 +70,7 @@ Without the task doc you can't tell "this pattern is a deliberate precedent" fro
 | `skills/<name>/SKILL.md` | [what changes and why] |
 
 ### Pre-Verification Checklist
-[Things to confirm BEFORE writing — e.g. "confirm no skill/command with this name already exists", "confirm `.claude-companions/shared/CLAUDE-skills-registry.md` and README.md's Skills table both need the same new row (they drift independently)".]
+[Things to confirm BEFORE writing, e.g. "confirm no skill/command with this name already exists", "confirm `.claude-companions/shared/CLAUDE-skills-registry.md` and README.md's Skills table both need the same new row (they drift independently)".]
 
 ### Verification
 [How to confirm this works once built — e.g. "reload plugin, re-read the new SKILL.md for coherence, confirm both version files bumped"]
