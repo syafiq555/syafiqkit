@@ -1,6 +1,6 @@
 # Changelog
 
-## ..1
+## 1.510.51
 
 **`/explainer-deck`: a journey on one screen stops repeating it, and flow actor labels are readable.**
 - When every moment in a journey happens on the same screen, the cards drop their repeated "Screen: ..." line (name the screen once in the goal or sub).
