@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.510.45
+
+**`/done` keeps the shape of its closing report in view after a long session.**
+- 1.510.44 moved the full report template out of `/done`, so a session that had been compacted could write the closing report from memory. The skill now lists the report's sections and row names inline, with the cell formats still in its reference file.
+- Update with `claude plugin update syafiqkit@syafiqkit`; nothing to regenerate.
+
 ## 1.510.44
 
 **`/score-loop`, `/casual-message` and `/done` stay whole after a long session.**

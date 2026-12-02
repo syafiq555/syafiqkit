@@ -142,3 +142,4 @@ Lead with what the user has to decide; report what was built underneath it, grou
 - Omit empty rows; never "N/A". The Plugin row is the exception: it always states its three gates.
 - Every table keeps its `|------|--------|` line under the header, or the phone app shows raw pipes.
 - One change = one `### [Change]` + `### Session`. A change with only ✅ still gets its heading.
+- Skeleton (cell formats in the reference): `## Decisions` only for five or more questions, then `## /done Summary`. Each `### [Change]` carries a `| Step | Result |` table with rows Review, Simplify, Product, Design, Motion, Cleanup, Test. `### Session` carries Knowledge, Task docs, Plugin (gates A, B, C) and User args.
