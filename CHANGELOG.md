@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.510.47
+
+**`/pull-db` can refresh a staging server from production without breaking staging.**
+- New reference `staging-refresh.md`: compare both boxes first, list the test logins and seeded records the test scripts need, install a mail stop as a file before real customers' rows arrive, stream the dump server to server, put staging's own settings back by natural key, flush the object cache before any user lookup, re-add test data with id offsets, and verify by reading back.
+- The description now also fires on "copy production to staging".
+- Update with `claude plugin update syafiqkit@syafiqkit`; nothing to regenerate.
+
 ## 1.510.46
 
 **`/explainer-deck` can put the sender's logo on every slide, not only the dark ones.**
