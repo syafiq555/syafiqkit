@@ -12,7 +12,7 @@ Measured 2026-09-03: release 1.225.0 removed the token-diff verification step an
 
 ## What to do instead
 
-Grep the corpus for the **practice in its own vocabulary** — what the step told people to *do* — not for the files the entry lists. A retracted step is usually described in several wordings, so search the action rather than the label: the command it told you to run, the artifact it told you to produce, the check it told you to perform.
+Grep the corpus for the **practice in its own vocabulary**: what the step told people to *do*, not the files the entry lists. A retracted step is usually described in several wordings, so search the action rather than the label: the command it told you to run, the artifact it told you to produce, the check it told you to perform.
 
 Treat a surviving prescription as in scope even where it predates the retraction. Age is not evidence that a site is exempt; it usually means the site is where the practice originally came from.
 

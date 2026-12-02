@@ -2,7 +2,7 @@
 
 When routing a patch to a skill file, check whether other skills already handle the mechanism before deciding the fix is local-only.
 
-**Core rule:** `grep -rn` the mechanism's **nouns** across `skills/`, not the rule's own wording. Read each hit to understand whether it handles the same concern. Mechanics that work in opposite directions on one artifact are the pairing that matters most and the one a same-direction search misses — a rule about where content should land has a counterpart deciding what gets evicted, so fixing one while leaving the other intact is undone on that skill's next run.
+**Core rule:** `grep -rn` the mechanism's **nouns** across `skills/`, not the rule's own wording. Read each hit to understand whether it handles the same concern. Mechanics that work in opposite directions on one artifact are the pairing that matters most, and a same-direction search misses it. A rule about where content should land has a counterpart deciding what gets evicted, so fixing one while leaving the other intact is undone on that skill's next run.
 
 **Blind spot in vocabulary search:** Searching the mechanism's terminology finds skills that *talk about* a thing, but not sibling primitives that answer a neighbouring question off the same underlying command. A reference generalised to handle one failing command can sit beside another whose whole mechanism is that same command, and a search for the first's nouns never surfaces the second. When you find a match, also ask which *other* primitives the same steps cite — if two references are named a few lines apart in the skills you're patching, they likely share the assumption you just fixed. Verify by running the broken condition against each, not by reading their descriptions alone.
 

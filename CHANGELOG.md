@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.514.3
+
+**`/update-plugin` is shorter, so its whole body now survives a long session.**
+- `/update-plugin`: the instructions were over the size Claude Code re-attaches after compacting a conversation, which cut off the end of the report format. They now fit, with rarer cases moved to reference files read when they apply. The steps are unchanged.
+- Update with `claude plugin update syafiqkit@syafiqkit`; nothing to regenerate.
+
 ## 1.514.2
 
 **Shorter instruction docs, and a warning for `remote` uploads on a Mac.**

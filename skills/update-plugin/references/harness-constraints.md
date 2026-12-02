@@ -1,26 +1,20 @@
 # How the Harness Actually Reads Skills
 
-Four facts about the Claude Code harness decide whether a patch reaches a session. None is derivable from the file itself, and each has a silent failure mode.
-
-## The body enters context once, never re-read
-
-Invoking a skill drops its rendered text into the session as a single message that persists for the duration; Claude Code does not re-open the file on later turns. A rule meant to hold across multiple steps must read as a standing instruction — "check X before each write" carries across; "now check X" fires once and is gone after the first action.
-
-Corollary: sharpening wording on an existing rule is worth more than adding a sibling rule, since a re-read never happens to catch what a session skimmed on the first pass.
+Four harness facts decide whether a patch reaches a session. None is derivable from the file itself, and each fails silently.
 
 ## After compaction, only the first 5,000 tokens survive
 
-Once a skill is invoked, Claude re-attaches only its first 5,000 tokens on subsequent turns in the same session — anything past that boundary silently stops existing while the skill still reports as invoked.
+After a skill is invoked, Claude re-attaches only its first 5,000 tokens on later turns of the same session. Anything past that boundary silently stops existing while the skill still reports as invoked.
 
-⚠️ **Count tokens with a tokenizer; `bytes ÷ 4` is not a token count and on this corpus it manufactures breaches.** That divisor was prescribed here until 2026-09-12. This corpus averages **4.46 bytes per token** (`cl100k_base`), so the divisor over-reports by about **12%** — and more on denser files, which is the trap: `unhobble-instructions` runs 4.70 bytes/token and over-reported by 17%, so a ratio derived from one file generalises badly to the next. Measured across all 38 skills on 2026-09-12: **none exceeded 5,000 real tokens**, while the estimate flagged three (by 2026-09-29 five skills were genuinely over as they grew, so re-measure rather than trusting this count) — `haiku` at 5,566 against 4,837 real, `agent-setup` at 5,283 against 4,655, and `agent-setup` sat recorded as "marginally over" in a task doc on that basis. The error runs one way only, which is what makes it expensive: an inflated figure presents as a breach to fix rather than as a ruler to doubt, so the response is a real extraction pass against an imaginary overage, and the pass reports success either way.
+**Count tokens with a tokenizer; `bytes ÷ 4` is not a token count and on this corpus it manufactures breaches.**
 
 ```
 python3 -c "import tiktoken,sys; print(len(tiktoken.get_encoding('cl100k_base').encode(open(sys.argv[1]).read())))" <file>
 ```
 
-The mod's `/task-docs` list shows this count on every skill row (`4998/5k`, with `~` when it fell back to an estimate because no `python3` with tiktoken was found), so a glance there replaces running it skill by skill; run the command above to check one file. The per-file ratio varies, so the estimate errs both ways here: `motion-clip` estimated 4,676 and counted 5,300 (29/11/2026).
+The mod's `/task-docs` list shows this count for every skill (`4998/5k`; a `~` marks a fallback estimate, used when no `python3` with tiktoken is found), so a glance there replaces running it per skill. Run the command above to check one file, and always before trusting a `~` figure, which can read low as well as high.
 
-Bytes remain the right unit for prose density and for before/after deltas within one file. They are not the unit the ceiling is stated in, and converting between them is where the wrong number enters.
+Bytes suit prose density and before/after deltas within one file. The ceiling is stated in tokens, and converting between the two is where the wrong number enters.
 
 Two consequences follow:
 
@@ -28,22 +22,30 @@ Two consequences follow:
 
 **An oversized skill costs its neighbours.** Re-attached skills share a 25,000-token budget filled most-recently-invoked first. Once that budget exhausts, older skills drop *entirely*. A session invoking five skills has room for roughly one at ceiling; trimming an oversized skill restores context for every neighbour, which justifies the edit even when that skill's own tail seems expendable.
 
-## `allowed-tools` pre-approves, never restricts
-
-The `allowed-tools` field waives permission prompts but does not prevent tool use — every tool stays callable whether listed or absent. Only `disallowed-tools` removes a tool. An unlisted tool appears blocked but isn't.
+Evidence for the divisor warning: the divisor was prescribed here until 2026-09-12. This corpus averages **4.46 bytes per token** (`cl100k_base`), so the divisor over-reports by about **12%**, more on denser files: `unhobble-instructions` runs 4.70 and over-reported by 17%, so a ratio from one file generalises badly to the next. Measured across all 38 skills on 2026-09-12, **none exceeded 5,000 real tokens**, while the estimate flagged three, among them `haiku` at 5,566 against 4,837 real and `agent-setup` at 5,283 against 4,655, and `agent-setup` sat recorded as "marginally over" in a task doc on that basis. By 2026-09-29 five skills were genuinely over as they grew, so re-measure rather than trust a count. What makes the error expensive is that an inflated figure presents as a breach to fix rather than a ruler to doubt, so the response is a real extraction pass against an imaginary overage, and the pass reports success either way. The per-file ratio varies, so the 4.46 estimate errs both ways: `motion-clip` estimated 4,676 at bytes ÷ 4.46 and counted 5,300 (29/11/2026).
 
 ## The description is the complete trigger surface
 
-The frontmatter `description:` field (capped at 1,536 characters including `when_to_use`) is matched against what users actually say — it is the entire routing surface. It should name the situations the skill serves as the user's intent, the words users employ where those are distinctive, the artifacts they mention, and edge cases that distinguish this skill from neighbours. Anthropic's own guidance asks for "what the Skill does and specific triggers/contexts for when to use it" (platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) and warns that Claude tends to "undertrigger", so a description should say to use the skill whenever the user wants that outcome "even if they don't explicitly ask" for it by name (github.com/anthropics/skills, `skill-creator`). A phrase list matches only the wordings collected; an intent clause covers the rest. No source, and none of this plugin's trigger rounds, has measured one style against the other.
+The frontmatter `description:` (capped at 1,536 characters including `when_to_use`) is matched against what users say, so it is the entire routing surface. Name the user's intent, the words users actually use where distinctive, the artifacts they mention, and the edge cases that separate this skill from its neighbours. Anthropic's guidance asks for "what the Skill does and specific triggers/contexts for when to use it" (platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) and warns that Claude tends to "undertrigger", so a description should say to use the skill whenever the user wants that outcome "even if they don't explicitly ask" for it by name (github.com/anthropics/skills, `skill-creator`). A phrase list matches only the wordings collected; an intent clause covers the rest. No source, and none of this plugin's trigger rounds, has measured one style against the other.
 
 **All descriptions share one listing budget, and the per-skill cap is not the binding limit.** Claude Code caps the whole listing at `skillListingBudgetFraction` of the context window (default `0.01`: about 10k tokens on a 1M window, 2k on 200K). Over it, every name stays but the least-invoked skills lose their descriptions, so Claude "can still invoke those skills but is less likely to choose one on its own" (code.claude.com/docs/en/settings-reference.md#skilllistingbudgetfraction; code.claude.com/docs/en/skills.md § Skill descriptions are cut short). On 29/11/2026 the plugin's descriptions totalled 61,393 characters, and 31 proactive-table skills showed as bare names; cutting each to 350 or fewer brought it to about 20,000. Hold both: each description at most 350 characters, and the plugin's total under 22,000 (about 19,000 after the cut). Measure from the checkout root with `python3 skills/ship/scripts/skill-limits.py --total`, the one method every check uses: `/ship` prints the same line after its per-skill check, and this repo's pre-commit hook runs it on the staged files with `--staged --strict` and blocks a commit over 22,000.
 
-A skill with `disable-model-invocation: true` leaves the listing entirely (typing `/name` still works), which suits only a skill nothing calls and nobody expects to fire on its own, and needs the user's request (decision record: `tasks/plugin-maintenance/skill-authoring/decisions/skill-listing-budget.md`).
+`disable-model-invocation: true` removes a skill from the listing entirely (`/name` still works). Use it only for a skill nothing calls and nobody expects to fire on its own, and only on the user's request (decision record: `tasks/plugin-maintenance/skill-authoring/decisions/skill-listing-budget.md`).
 
-The description carries routing vocabulary, not enforcement logic: a boundary clause belongs here as the one phrase that routes a near-miss to another skill, while the reasoning behind that boundary lives in the body (which is not read until AFTER the skill has already fired). A description accumulating multiple negations (`Do NOT use for…`) usually stopped triggering better and merely grew longer — the body's constraint already expresses what those clauses try to enforce.
+The description carries routing vocabulary, not enforcement logic. A boundary clause belongs there as the one phrase that routes a near-miss to another skill; the reasoning behind the boundary lives in the body, which is not read until after the skill has fired. Stacked negations (`Do NOT use for…`) usually did not improve triggering. They only lengthened the description, since the body's constraint already expresses what they try to enforce.
+
+## `allowed-tools` pre-approves, never restricts
+
+The `allowed-tools` field waives permission prompts but does not prevent tool use: every tool stays callable whether listed or absent. Only `disallowed-tools` removes a tool. An unlisted tool appears blocked but isn't.
+
+## The body enters context once, never re-read
+
+Invoking a skill drops its rendered text into the session as a single message that persists for the duration; Claude Code does not re-open the file on later turns. A rule meant to hold across multiple steps must read as a standing instruction: "check X before each write" carries across; "now check X" fires once and is gone after the first action.
+
+Corollary: sharpening wording on an existing rule is worth more than adding a sibling rule, since a re-read never happens to catch what a session skimmed on the first pass.
 
 ## Match constraint shape to operation fragility
 
-Where several approaches are valid and context decides the right one, prose stating the mechanism lets a reader handle cases the session didn't anticipate. Where an operation is fragile or has to produce identical results every time, an exact command, path, or literal value is the deliverable — dissolving it into prose destroys precision, since a paragraph has nowhere to place a port number without becoming a table again.
+Where several approaches are valid and context decides the right one, prose stating the mechanism lets a reader handle cases the session didn't anticipate. Where an operation is fragile or has to produce identical results every time, an exact command, path, or literal value is the deliverable: dissolving it into prose destroys precision, since a paragraph has nowhere to place a port number without becoming a table again.
 
 The failure runs both ways. Converting a mechanism to judgment produces readers who handle new cases; converting a procedure to judgment produces readers who guess and fail silently.
