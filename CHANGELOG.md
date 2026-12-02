@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.510.49
+
+**`/haiku` can check a source that was only pasted into the chat.**
+- A transcript, email or report that exists only in the conversation is saved from the session's own log into a temp folder, so each agent reads its own line range instead of the brief retyping it.
+- Update with `claude plugin update syafiqkit@syafiqkit`; nothing to regenerate.
+
 ## 1.510.48
 
 **`/explainer-deck`: a compare side or panel can carry its own caption.**
