@@ -375,7 +375,7 @@ try {
     await page.goto(`http://127.0.0.1:${port}/${FILM}?w=${w}&h=${h}${story}${draft ? '&draft=1' : ''}`);
     let readyTimer;
     await Promise.race([
-      page.evaluate(() => window.ready).catch((e) => die(`the film did not start: ${pageErrors[0] || String(e.message).split('\n')[0]}`)),
+      page.evaluate(() => window.ready).catch((e) => { if (pageErrors.length) die(`the film did not start: ${pageErrors[0]}`); throw e; }),
       new Promise((_, no) => { readyTimer = setTimeout(() => no(new Error('the film was not ready after 60 s: check the story file and the page errors above')), 60000); }),
     ]).finally(() => clearTimeout(readyTimer));
     return page;

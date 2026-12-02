@@ -265,6 +265,7 @@ function layout() {
 const centred = () => STORY.align === 'center';
 const TIKTOK_SAFE = { centre: 450 / 1080, width: 660 / 1080 };
 const tiktokCentred = () => centred() && L.vertical && STORY.safeZone === 'tiktok';
+const centreX = () => (tiktokCentred() ? W * TIKTOK_SAFE.centre : W / 2);
 const safeRegion = () => [W * (TIKTOK_SAFE.centre - TIKTOK_SAFE.width / 2), W * (TIKTOK_SAFE.centre + TIKTOK_SAFE.width / 2)];
 const colCentre = () => (L.vertical || !STORY.screens.length ? W / 2 : L.colX);
 
@@ -694,7 +695,7 @@ function drawSlab(rigged, t, lk, p) {
     rigged.slab.group.rotation.y = -0.6 * (1 - p);
     rigged.slab.setSweep((t - lk.at - 0.3) / 1.0);
     const out = rigged.stage.render();
-    const cx = tiktokCentred() ? W * TIKTOK_SAFE.centre : W / 2, cy = H * (lk.cy ?? (L.vertical ? 0.42 : 0.38));
+    const cx = centreX(), cy = H * (lk.cy ?? (L.vertical ? 0.42 : 0.38));
     g.save();
     g.translate(cx, cy);
     g.scale(p, p);
@@ -898,7 +899,8 @@ function captions(t) {
   for (const c of STORY.captions) {
     const opts = { caption: [c.in, c.out] };
     if (centred() && !L.vertical) opts.region = column(c.in, c.out);
-    lines(c.rows, c.in, c.out, t, L.cap * (c.scale ?? 1), c.y == null ? L.capY : H * c.y, opts);
+    else if (tiktokCentred()) opts.region = safeRegion();
+    lines(c.rows, c.in, c.out, t, L.cap * (c.scale ?? 1), c.y != null ? H * c.y : tiktokCentred() ? H * 0.18 : L.capY, opts);
   }
 }
 
@@ -917,7 +919,7 @@ function cards(t) {
     if (Math.abs(shift) < 1.5) shift = 0;
     const base = Math.min(W, H) * 0.075 * (c.size ?? 1);
     const fit = tiktokCentred() ? W * TIKTOK_SAFE.width * 0.9 : W * 0.84;
-    const cardX = tiktokCentred() ? W * TIKTOK_SAFE.centre : W / 2;
+    const cardX = centreX();
     g.save();
     g.font = font(base);
     const widest = Math.max(...c.rows.map((row) => g.measureText(Array.isArray(row) ? row[0] : row).width));
@@ -987,7 +989,7 @@ function hook(t) {
     if (a > 0) {
       const first = STORY.hook[0], last = STORY.hook[STORY.hook.length - 1];
       const top = cy - size * (first.scale ?? 1) * 1.15, bottom = rowY[rowY.length - 1] + size * (last.scale ?? 1) * 0.55;
-      const pw = W * (hp.w ?? 0.92);
+      const pw = tiktokCentred() ? Math.min(W * (hp.w ?? 0.92), W * TIKTOK_SAFE.width) : W * (hp.w ?? 0.92);
       g.save();
       g.fillStyle = rgba(color(hp.fill || 'page'), (hp.alpha ?? 0.97) * a);
       roundRect((L.vertical ? x : W / 2) - pw / 2, top, pw, bottom - top, size * (hp.radius ?? 0.4));
@@ -1198,7 +1200,7 @@ function lockup(t) {
   const logoW = wordmark ? Math.min(W * 0.9, (L.vertical ? W : H) * 0.62 * lkScale * (lk.logoScale ?? 1)) : 0;
   const logoH = wordmark ? logoW * img.logo.naturalHeight / img.logo.naturalWidth : 0;
   const size = wordmark ? logoH : (L.vertical ? W * 0.3 : H * 0.3) * lkScale;
-  const cx = tiktokCentred() ? W * TIKTOK_SAFE.centre : W / 2, cy = H * (lk.cy ?? (L.vertical ? 0.42 : 0.38));
+  const cx = centreX(), cy = H * (lk.cy ?? (L.vertical ? 0.42 : 0.38));
   const drift = 1 + (lk.drift ?? 0.03) * Math.max(0, t - lk.at) / Math.max(1, STORY.duration - lk.at);
   g.save();
   g.translate(cx, cy);
@@ -1600,7 +1602,7 @@ function subtitles(t) {
     const scale = total > fit ? fit / total : 1;
     const y = H * (s.y ?? (L.vertical ? (STORY.frame === 'phone' ? 0.94 : 0.8) : 0.72));
     const pop = 0.94 + 0.06 * snappy(t - group[0].start + 0.05);
-    const aim = s.x != null ? W * s.x : tiktokCentred() ? W * TIKTOK_SAFE.centre : colCentre();
+    const aim = s.x != null ? W * s.x : tiktokCentred() ? centreX() : colCentre();
     const pillX = centred() ? aim : L.vertical ? W * (s.x ?? 0.5) : L.textX + padX * scale + total * scale / 2;
     if (centred()) noteText(group.map((w) => w.text).join(' '), pillX - (total / 2 + padX) * scale, pillX + (total / 2 + padX) * scale, aim, null);
     g.translate(pillX, y);

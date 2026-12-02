@@ -54,6 +54,8 @@ Came from a third-party PDF playbook ("the prompt is 10%, the harness is 90%": a
 - `skills/motion-clip/templates/examples/three-demo.story.js`: 15 s phone film using `align`, `three`, `device3d`, `cards` and `lockup.three`; it names the Autorentic clip's screens, logo and fonts.
 - `skills/motion-clip/references/premium-motion.md` `#centring`, `#three-d`, `#title-cards`; `references/deliver.md#cover`; `references/store-presets.md#store-screenshots`.
 - `skills/product-still/templates/examples/film-cover.html` (the file name picks 16x9, 9x16 or 1x1) and `hero-3d.html`.
+- `skills/motion-clip/scripts/cover.mjs`: covers in three shapes from a story, run in place from the clip folder (it reaches product-still's `film-cover.html` and `render.cjs` through its own location).
+- `skills/motion-clip/templates/launch.story.js` and `templates/placeholder/` (`screen-1.png`, `screen-2.png`, `logo.png`): the launch-film starter and the placeholders it runs on.
 - `skills/setup-playwright/SKILL.md`: recording section points promo-video requests here.
 
 ---

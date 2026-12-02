@@ -57,8 +57,10 @@ const hookLines = (story) => {
     const lines = [].concat(cover.words).flatMap((w) => String(w).split('\n')).filter(Boolean);
     return lines.map((text) => ({ text, color: ink }));
   }
-  const hook = (story.hook || []).filter((h) => h.text);
-  if (!hook.length) fail('no hook lines in the story and no cover.words to use');
+  let hook = (story.hook || []).filter((h) => h.text);
+  const firstCard = Array.isArray(story.cards) && story.cards[0];
+  if (!hook.length && firstCard?.rows) hook = firstCard.rows.map((r) => (Array.isArray(r) ? { text: r[0], color: r[1] } : { text: r }));
+  if (!hook.length) fail('no hook lines, no title card and no cover.words in the story to use');
   const all = hook.map((h) => ({ text: h.text, color: colorOf(story, h.color, ink) }));
   if (wordCount(all.map((l) => l.text)) <= MAX_WORDS) return all;
   warnOnce(`cover: the hook runs past ${MAX_WORDS} words, so the cover uses only its first line ("${all[0].text}"); set cover.words to choose`);
@@ -75,6 +77,7 @@ const screenFor = (story) => {
   const name = entry.name || entry.file;
   const file = entry.file || `assets/screens/${name}.png`;
   readable(file, `screen "${name}"`);
+  if (/(^|[\\/])placeholder[\\/]/.test(file) || /(^|[\\/])placeholder[\\/]/.test(story.logo || '')) warnOnce('cover: the cover still uses the starter\'s placeholder screen or logo; swap in yours (story logo, screens or photos, and cover.words)');
   const size = pngSize(path.resolve(file)) || (story.shot ? { w: story.shot.w, h: story.shot.h } : null);
   if (!size) fail(`screen "${name}" is not a PNG and the story has no shot size: ${file}`);
   return { file, size };
@@ -84,8 +87,8 @@ const fontFaces = (story) => {
   const faces = [];
   for (const slot of ['heading', 'body']) {
     const f = story.fonts?.[slot];
-    if (!f?.file) continue;
-    readable(f.file, `${slot} font file`);
+    if (!f?.family) continue;
+    if (f.file) readable(f.file, `${slot} font file`);
     faces.push({ slot, family: f.family, weight: f.weight || 600, file: f.file });
   }
   return faces;
@@ -131,7 +134,7 @@ const buildPage = (shape, story) => {
     badge: null,
   };
 
-  const faceCss = faces.map((x) => `@font-face{font-family:'${x.family}';src:url('${x.file}');font-weight:${x.weight}}`).join('');
+  const faceCss = faces.filter((x) => x.file).map((x) => `@font-face{font-family:'${x.family}';src:url('${x.file}');font-weight:${x.weight}}`).join('');
   const fitBlock = `await document.fonts.ready;
   {
     const els = [...document.querySelectorAll('.t')], fit = S.fit;
@@ -152,7 +155,7 @@ const buildPage = (shape, story) => {
   if (headEnd < 0 || !template.includes(readyTail) || !template.includes('</style>')) fail('film-cover.html changed shape: cannot generate a cover from it');
   let html = `<!doctype html><html><head><meta charset="utf-8">\n<script>window.STILL = ${JSON.stringify(still)};</script>` + template.slice(headEnd + '</script>'.length);
   html = html.replace(readyTail, () => fitBlock).replace('</style>', () => `${faceCss}\n</style>`);
-  return { html, f };
+  return html;
 };
 
 mkdirSync('out', { recursive: true });
@@ -160,7 +163,7 @@ try {
   for (const shape of Object.keys(FORMATS)) {
     const f = FORMATS[shape];
     const story = loadStory(f.width, f.height);
-    const { html } = buildPage(shape, story);
+    const html = buildPage(shape, story);
     const tempHtml = `.cover-${shape}.html`;
     writeFileSync(tempHtml, html);
     tempFiles.push(tempHtml);
