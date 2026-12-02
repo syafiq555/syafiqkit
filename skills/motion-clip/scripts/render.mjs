@@ -116,7 +116,7 @@ if (mode === 'verify') {
   const file = resolve(root, outArg);
   if (!existsSync(file)) die(`no such video: ${outArg}`);
   const errors = [], warnings = [], passed = [];
-  const probe = spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=codec_type,codec_name,width,height,nb_frames,r_frame_rate,duration,channels,sample_rate,bit_rate:format=duration,size', '-of', 'json', file], { encoding: 'utf8' });
+  const probe = spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=codec_type,codec_name,width,height,nb_frames,r_frame_rate,duration,channels,sample_rate,bit_rate,pix_fmt,color_space:format=duration,size', '-of', 'json', file], { encoding: 'utf8' });
   if (probe.error) die(`could not run ffprobe: ${probe.error.message}`);
   const info = JSON.parse(probe.stdout || '{}');
   const video = (info.streams || []).find((s) => s.codec_type === 'video');
@@ -126,6 +126,9 @@ if (mode === 'verify') {
   if (!(duration > 0)) die(`ffprobe could not read the length of ${outArg}: the file is damaged or not finished writing`);
   if (`${video.width}x${video.height}` !== `${fullW}x${fullH}`) errors.push(`the video is ${video.width}x${video.height}, not the ${fullW}x${fullH} asked for`);
   else passed.push(`${video.width}x${video.height}, ${duration.toFixed(2)} s, ${(+info.format.size / 1048576).toFixed(1)} MB`);
+  if (video.pix_fmt && video.pix_fmt !== 'yuv420p') warnings.push(`the picture is ${video.pix_fmt}, not yuv420p: QuickTime, phones and most feeds only play yuv420p H.264, so mux or re-encode with -pix_fmt yuv420p`);
+  if (video.color_space !== 'bt709') warnings.push(`the picture is tagged ${video.color_space || 'with no colour space'}, not BT.709: players guess, and the brand colours can shift; render.mjs tags BT.709, so a re-encode or mux without the tags dropped them`);
+  else if (video.pix_fmt === 'yuv420p') passed.push('yuv420p, tagged BT.709');
   let expected = process.env.DUR ? +process.env.DUR : null;
   const from = process.env.DUR ? 'DUR' : 'cues.json';
   if (expected == null && existsSync(resolve(root, 'cues.json'))) {
@@ -199,6 +202,32 @@ if (mode === 'verify') {
   if (!yavg.length) warnings.push('frame brightness not measured, so single-frame flashes were not checked');
   else if (flashes.length) errors.push(`${flashes.length} single-frame flash${flashes.length > 1 ? 'es' : ''} at ${flashes.slice(0, 6).map((t) => t.toFixed(2)).join(', ')} s: one frame much brighter or darker than both neighbours is a draw glitch, not motion`);
   else passed.push(`no single-frame flashes across ${yavg.length} frames`);
+  const sampleAt = [0.12, 0.37, 0.62, 0.88].map((p) => +(p * duration).toFixed(2));
+  const flatFrames = [];
+  const unread = [];
+  for (const at of sampleAt) {
+    const frame = spawnSync('ffmpeg', ['-hide_banner', '-v', 'error', '-ss', String(at), '-i', file, '-frames:v', '1', '-vf', 'signalstats,metadata=print:file=-', '-f', 'null', '-'], { encoding: 'utf8' });
+    const low = Number(/YMIN=(\d+)/.exec(frame.stdout || '')?.[1]), high = Number(/YMAX=(\d+)/.exec(frame.stdout || '')?.[1]);
+    if (!Number.isFinite(low) || !Number.isFinite(high)) unread.push(at);
+    else if (high - low <= 6) flatFrames.push(at);
+  }
+  if (unread.length) warnings.push(`no frame could be read at ${unread.join(', ')} s, so those spots were not checked for a flat picture`);
+  if (flatFrames.length) warnings.push(`the frame at ${flatFrames.join(', ')} s is one flat colour, not black: nothing was drawn there, or a layer failed to load`);
+  else if (!unread.length) passed.push(`frames sampled at ${sampleAt.join(', ')} s all show a picture`);
+  const storyFile = resolve(root, process.env.STORY || 'story.js');
+  if (existsSync(storyFile)) {
+    const source = await readFile(storyFile, 'utf8');
+    if (/\bsubtitles\s*:\s*(true|\{)|\.subtitles\s*=\s*(true|\{)/.test(source)) {
+      const wordsPath = (/subtitles\s*:\s*\{[^}]*\bfile\s*:\s*['"]([^'"]+)['"]/.exec(source) || [])[1] || 'assets/voice/words.json';
+      let spokenLines = null;
+      try { spokenLines = JSON.parse(await readFile(resolve(root, wordsPath), 'utf8')); } catch {}
+      const spokenWords = Array.isArray(spokenLines) ? spokenLines.flatMap((l) => l.words || []) : [];
+      if (!spokenWords.length) warnings.push(`the story turns subtitles on but ${wordsPath} is missing or empty, so the video has no captions: run voice.mjs, then words.py, and render again`);
+      else if (Math.max(...spokenWords.map((x) => +x.end || 0)) > duration + 0.2) warnings.push(`${wordsPath} has words ending after the video does, so the last captions were cut off: it belongs to a longer cut`);
+      else if (!audio) warnings.push('the story has subtitles but the video has no sound track, so captions show for a voice nobody hears: mux the voice in');
+      else passed.push(`subtitles: ${spokenWords.length} timed words in ${wordsPath}, inside the video's length`);
+    }
+  }
   if (!audio) (existsSync(resolve(root, process.env.AUDIO || 'score.wav')) ? warnings : passed).push('no sound track: mux score.wav in (section 5) unless this is the silent version');
   else {
     const silences = [];
@@ -289,6 +318,7 @@ function onScreenText() {
   const items = [];
   s.hook.forEach((x) => { if (x.out != null) items.push({ what: 'hook', text: String(x.text), from: +x.in, to: +x.out }); });
   s.captions.forEach((c) => { if (c.out != null) items.push({ what: 'caption', text: plain(c.rows), from: +c.in, to: +c.out }); });
+  (s.cards || []).forEach((c) => items.push({ what: 'card', text: plain(c.rows), from: +c.from + 0.1, to: +c.to, cardWords: plain(c.rows).split(/\s+/).filter(Boolean).length }));
   (s.explainer || []).forEach((e) => items.push({ what: 'explainer', text: `${e.kicker ? `${e.kicker} ` : ''}${e.headline}`, from: +e.at, to: +e.out }));
   s.photos.forEach((p) => { if (p.rows) items.push({ what: 'photo caption', text: plain(p.rows), from: +p.from + 0.35, to: +p.to }); });
   const per = s.subtitles ? s.subtitles.words || 3 : 0;
@@ -302,7 +332,7 @@ function onScreenText() {
   const pace = spoken.filter((words) => words.length > 1).map((words) => ({
     text: words.map((x) => x.text).join(' '), from: words[0].start, perSecond: words.length / (words[words.length - 1].end - words[0].start),
   }));
-  const all = [...s.hook.map((x) => x.text), ...s.captions.map((c) => plain(c.rows)), ...(s.explainer || []).map((e) => `${e.kicker || ''} ${e.headline} ${e.source || ''}`), ...s.voice.map((v) => v.text),
+  const all = [...s.hook.map((x) => x.text), ...s.captions.map((c) => plain(c.rows)), ...(s.cards || []).map((c) => plain(c.rows)), ...(s.explainer || []).map((e) => `${e.kicker || ''} ${e.headline} ${e.source || ''}`), ...s.voice.map((v) => v.text),
     s.lockup ? `${s.lockup.name || ''} ${s.lockup.line || ''}` : '', s.stat ? `${s.stat.prefix || ''}${s.stat.value}${s.stat.suffix || ''} ${s.stat.label || ''}` : ''].join('\n');
   return { items, pace, all, backdrops: s.backdrops.length, device: s.screens.length ? { enter: +s.device.enter, leave: +s.device.leave } : null };
 }
@@ -327,7 +357,7 @@ const port = server.address().port;
 let browser;
 let ff;
 try {
-  browser = await chromium.launch();
+  browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
   const pageErrors = [];
   const filmWarnings = [];
   const workerWarnings = [];
@@ -419,17 +449,19 @@ try {
     });
     const flat = [];
     const drawnText = new Map();
+    const placedText = new Map();
     const pass = async (order, scan) => {
       const shots = new Map();
       for (const t of order) {
-        const boxes = await page.evaluate(async ({ t, record }) => {
+        const seen = await page.evaluate(async ({ t, record, placed }) => {
           if (record) window.__textLog = [];
           await window.seek(t);
           const log = window.__textLog;
           window.__textLog = null;
-          return log;
-        }, { t, record: scan && !!zones });
-        if (boxes) drawnText.set(t, boxes);
+          return { log, placed: placed ? window.__textBoxes || null : null };
+        }, { t, record: scan && !!zones, placed: scan });
+        if (seen.log) drawnText.set(t, seen.log);
+        if (seen.placed && seen.placed.length) placedText.set(t, seen.placed);
         shots.set(t, createHash('sha256').update(await canvas.screenshot()).digest('hex'));
         if (scan && t >= 0.5 && await flatNow()) flat.push(t);
       }
@@ -470,6 +502,28 @@ try {
       still.sort((x, y) => x[0] - y[0]);
       if (still.length) errors.push(`nothing moves from ${still.slice(0, 5).map(([a, b]) => `${a.toFixed(1)} to ${b.toFixed(1)} s`).join(', ')} (sampled every 0.5 s): a feed viewer reads a held frame as a stalled video, so give that stretch a slow drift (a camera keyframe, ambient light, or the end card's own motion); STATIC_MAX=0 turns this off`);
       else passed.push(`something moves at least every ${STATIC_MAX} s`);
+    }
+    if (placedText.size) {
+      const slack = 0.01 * +w;
+      const reported = new Set();
+      let lines = 0;
+      for (const t of [...placedText.keys()].sort((a, b) => a - b)) {
+        for (const b of placedText.get(t)) {
+          lines++;
+          const off = (b.left + b.right) / 2 - b.centre;
+          const spill = b.from == null ? 0 : Math.max(b.from - b.left, b.right - b.to);
+          const key = `${b.text}:${off > slack || off < -slack ? 'off' : 'spill'}`;
+          if (reported.has(key)) continue;
+          if (Math.abs(off) > slack) {
+            reported.add(key);
+            warnings.push(`WARNING centred text "${String(b.text).slice(0, 40)}" at ${t.toFixed(1)} s sits ${Math.abs(off).toFixed(0)} px (${(Math.abs(off) / +w * 100).toFixed(1)}% of the width) ${off < 0 ? 'left' : 'right'} of the centre of its area: a line drawn left-aligned or at a fixed x in an align: 'center' film`);
+          } else if (spill > slack) {
+            reported.add(key);
+            warnings.push(`WARNING centred text "${String(b.text).slice(0, 40)}" at ${t.toFixed(1)} s runs ${spill.toFixed(0)} px outside its area (the column beside the picture, or the frame margin): shorten it or split it into rows`);
+          }
+        }
+      }
+      if (![...reported].length) passed.push(`${lines} lines of centred text sit on the centre of their area`);
     }
     const zoneHits = [];
     if (zones) {
@@ -570,6 +624,7 @@ try {
       warnings.push(`${x.what} "${x.text}" is on screen ${shown.toFixed(2)} s from ${x.from.toFixed(2)} s, ${fast ? `${(x.text.length / shown).toFixed(0)} characters a second against a limit of 20` : `under the ${x.what === 'subtitle' ? '5/6 s' : '5/6 s and 0.3 s a word'} needed to read it`}: ${fix}`);
     }
     if (brief.length > 6) warnings.push(`${brief.length - 6} more pieces of text are too short to read`);
+    for (const x of text.items.filter((i) => i.what === 'card' && i.cardWords > 8)) warnings.push(`card "${x.text}" at ${(x.from - 0.1).toFixed(2)} s has ${x.cardWords} words: a full-frame card reads at a glance with 8 or fewer, so cut words or split it into two cards`);
     if (text.items.length && !brief.length) passed.push(`all ${text.items.length} pieces of text stay up long enough to read`);
     if (!text.pace.length) {
       for (const v of voice.filter((v) => existsSync(resolve(root, v.file)))) {

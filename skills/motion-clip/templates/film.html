@@ -68,6 +68,7 @@ function start() {
   STORY.frame = STORY.frame || 'phone';
   if (!['phone', 'browser', 'none'].includes(STORY.frame)) throw new Error(`STORY.frame must be "phone", "browser" or "none", got "${STORY.frame}"`);
   STORY.duration = STORY.duration || 20;
+  if (STORY.align != null && !['left', 'center'].includes(STORY.align)) throw new Error(`STORY.align must be "left" or "center", got "${STORY.align}"`);
   STORY.device = { enter: 2, leave: STORY.duration - 5, ...(STORY.device || STORY.phone) };
   if (STORY.logoBlend) {
     probe.globalCompositeOperation = STORY.logoBlend;
@@ -102,8 +103,15 @@ function start() {
       throw new Error(`STORY.backdrops[${i}] needs a name or file, and numeric from and to with to after from`);
     }
   });
+  STORY.cards = STORY.cards || [];
+  STORY.cards.forEach((c, i) => {
+    if (!c || !Number.isFinite(Number(c.from)) || !Number.isFinite(Number(c.to)) || Number(c.to) <= Number(c.from) || !Array.isArray(c.rows) || !c.rows.length) {
+      throw new Error(`STORY.cards[${i}] needs numeric from and to with to after from, and rows as a list of strings or [text, colour] pairs`);
+    }
+    if (c.via != null && !['cut', 'fade', 'wipe'].includes(c.via)) throw new Error(`STORY.cards[${i}].via must be cut, fade or wipe, got "${c.via}"`);
+  });
   if (STORY.subtitles === true) STORY.subtitles = {};
-  STORY.explainer = STORY.explainer || [];
+  STORY.explainer =STORY.explainer || [];
   if (STORY.explainerMotion === 'type') EXIT = 0.05;
   STORY.explainer.forEach((e, i) => {
     if (!e || !String(e.headline || '').trim() || !Number.isFinite(Number(e.at)) || !(Number(e.out) > Number(e.at))) throw new Error(`STORY.explainer[${i}] needs a headline, and numeric at and out with out after at`);
@@ -117,6 +125,11 @@ function start() {
     highlight: '#2F6FEB', surface: '#FFFFFF', line: '#D9D9D6', bezel: '#111111', danger: '#E5484D', ...STORY.colors,
   };
   Object.values(C).forEach(rgbOf);
+  STORY.cards.forEach((c) => {
+    rgbOf(color(c.bg || 'ink'));
+    rgbOf(color(c.color || 'surface'));
+    c.rows.forEach((row) => { if (Array.isArray(row)) rgbOf(color(row[1] || 'ink')); });
+  });
   L = layout();
   document.body.style.background = C.page;
   window.cues = buildCues();
@@ -140,7 +153,7 @@ function start() {
   if (STORY.outro?.font) loads.push(loadFont(STORY.outro.font));
   STORY.explainer.forEach((e, i) => { if (e.build && e.build.kind === 'picture') loads.push(load(`explainer${i}`, e.build.file)); if (e.then && e.then.kind === 'picture') loads.push(load(`explainer${i}b`, e.then.file)); });
   if (STORY.subtitles) loads.push(loadWords(STORY.subtitles.file || 'assets/voice/words.json'));
-  return Promise.all(loads).then(() => { resolveShot(); if (STORY.explainer.length) window.cues = buildCues(); draw(0); });
+  return Promise.all(loads).then(setupThree).then(() => { resolveShot(); if (STORY.explainer.length) window.cues = buildCues(); draw(0); });
 }
 
 function backdropFile(b) {
@@ -238,13 +251,28 @@ const playful = (x) => spring(x, 130, 18);
 function layout() {
   const vertical = W / H < 0.8;
   if (vertical) {
-    return { vertical, align: 'center', textX: W / 2, capY: H * 0.105, cap: W * 0.074, hook: W * 0.15,
+    return { vertical, align: 'center', textX: W / 2, colX: W / 2, capY: H * 0.105, cap: W * 0.074, hook: W * 0.15,
       phoneH: H * 0.66, cx: W / 2, cy: H * 0.6, boxW: W * 0.92, boxH: H * 0.62 };
   }
   const square = W / H < 1.2;
-  return { vertical, align: 'left', textX: W * (square ? 0.07 : 0.09), capY: H * 0.42, cap: square ? W * 0.046 : H * 0.068,
+  const textX = W * (square ? 0.07 : 0.09);
+  return { vertical, align: STORY.align === 'center' ? 'center' : 'left', textX, capY: H * 0.42, cap: square ? W * 0.046 : H * 0.068,
     hook: square ? W * 0.1 : H * 0.15, phoneH: H * 0.84, cx: W * (square ? 0.75 : 0.72), cy: H * 0.53,
-    boxW: W * (square ? 0.46 : 0.5), boxH: H * 0.84, pictureX: W * 0.46 };
+    boxW: W * (square ? 0.46 : 0.5), boxH: H * 0.84, pictureX: W * 0.46, colR: W * 0.43, colX: (textX + W * 0.43) / 2 };
+}
+
+const centred = () => STORY.align === 'center';
+const colCentre = () => (L.vertical || !STORY.screens.length ? W / 2 : L.colX);
+
+function column(t0, t1) {
+  if (!STORY.screens.length) return [L.textX, W - L.textX];
+  const half = Math.min(L.colX - W * 0.04, (t0 == null ? L.pictureX : pictureLeft(t0, t1)) - W * 0.03 - L.colX);
+  return [L.colX - half, L.colX + half];
+}
+
+let frameT = 0;
+function noteText(text, left, right, centre, region) {
+  if (Array.isArray(window.__textBoxes)) window.__textBoxes.push({ text, left, right, centre, from: region ? region[0] : null, to: region ? region[1] : null, t: frameT });
 }
 
 const shrunkLines = new Set();
@@ -285,11 +313,13 @@ function revealLine(text, x, y, size, fill, t0, t1, t, opts = {}) {
   if (enter <= 0 || leave >= 1) return;
   g.save();
   g.font = font(size, opts.heading !== false);
-  g.textAlign = opts.align || L.align;
+  const region = opts.region;
+  g.textAlign = region ? 'center' : opts.align || L.align;
   g.textBaseline = 'alphabetic';
+  if (region) x = (region[0] + region[1]) / 2;
   let m = g.measureText(text);
   const [w0, w1] = opts.caption || [t0, t1];
-  const fit = opts.maxWidth ?? (L.vertical ? W * 0.9 : pictureLeft(w0, w1) - L.textX - W * 0.03);
+  const fit = opts.maxWidth ?? (region ? region[1] - region[0] : L.vertical ? W * 0.9 : pictureLeft(w0, w1) - L.textX - W * 0.03);
   if (m.width > fit) {
     const ratio = fit / m.width;
     const besidePicture = opts.caption && opts.maxWidth == null && !L.vertical && STORY.screens.length > 0;
@@ -302,6 +332,7 @@ function revealLine(text, x, y, size, fill, t0, t1, t, opts = {}) {
     m = g.measureText(text);
   }
   const left = g.textAlign === 'center' ? x - m.width / 2 : x;
+  if (centred() && (region || g.textAlign === 'center')) noteText(text, left, left + m.width, region ? (region[0] + region[1]) / 2 : x, region);
   g.beginPath();
   g.rect(left - size, y - size * 1.05, m.width + size * 2, size * 1.35);
   g.clip();
@@ -532,7 +563,145 @@ function tiltRenderer() {
   return tiltGL;
 }
 
+let three3d = null;
+
+async function setupThree() {
+  if (!STORY.three) {
+    if (STORY.device3d || (STORY.lockup && STORY.lockup.three)) console.warn('three: device3d or lockup.three is set but three: true is not, so the film draws without 3D');
+    return;
+  }
+  try {
+    const [THREE, D3] = await Promise.all([import('./three.module.js'), import('./device3d.js')]);
+    three3d = { THREE, D3 };
+  } catch (e) {
+    console.warn(`three: could not load three.module.js and device3d.js beside film.html (${e.message}), so the film draws without 3D`);
+  }
+}
+
+const threeFailed = new Set();
+
+function failThree(what, e) {
+  threeFailed.add(what);
+  console.warn(`three: ${what} failed (${e && e.message ? e.message : e}), so it draws without 3D`);
+}
+
+const threeOn = (what) => three3d && !threeFailed.has(what);
+
+let deviceRig = null;
+
+function deviceRegion() {
+  if (L.vertical) {
+    const y = Math.round(H * 0.2);
+    return { x: 0, y, w: W, h: H - y };
+  }
+  const x = Math.round(L.pictureX);
+  return { x, y: 0, w: W - x, h: H };
+}
+
+function buildDeviceRig() {
+  const { THREE, D3 } = three3d;
+  const opts = STORY.device3d || {};
+  const geo = deviceGeometry();
+  const region = deviceRegion();
+  const stage = D3.createStage(THREE, { width: region.w, height: region.h, supersample: opts.supersample ?? 2, transparent: true });
+  const model = opts.model || (STORY.frame === 'phone' ? 'phone' : 'laptop');
+  const device = D3.createDevice(THREE, { model, screenAspect: geo.screenW / geo.screenH, body: color(opts.body || 'bezel') });
+  device.screenMesh.geometry.computeBoundingBox();
+  const box = device.screenMesh.geometry.boundingBox;
+  const unit = region.h / 2;
+  device.group.scale.setScalar(geo.screenW / (unit * (box.max.x - box.min.x)));
+  const holder = new THREE.Group();
+  holder.add(device.group);
+  const rig = new THREE.Group();
+  rig.rotation.order = 'YXZ';
+  rig.add(holder);
+  stage.scene.add(rig);
+  const content = document.createElement('canvas');
+  content.width = Math.min(2048, Math.round(geo.screenW * 3));
+  content.height = Math.round(content.width * geo.screenH / geo.screenW);
+  return { stage, device, holder, rig, content, unit, region, geo };
+}
+
+function drawDevice3d(t) {
+  const enter = smooth(t - STORY.device.enter);
+  const leave = easeIn((t - STORY.device.leave) / 0.45);
+  if (enter <= 0 || leave >= 1) return true;
+  try {
+    deviceRig = deviceRig || buildDeviceRig();
+    const { stage, device, holder, rig, content, unit, region, geo } = deviceRig;
+    const cam = camera(t);
+    const pan = L.vertical ? 1 : sideZoom();
+    const pose = three3d.D3.poseAt((STORY.device3d && STORY.device3d.keys) || [], t);
+    const tilt = tiltAt(t);
+    const cy = L.cy + (1 - enter) * H * 0.9 + leave * H;
+    rig.position.set((L.cx + pose.x * W - (region.x + region.w / 2)) / unit, -(cy + pose.y * H - (region.y + region.h / 2)) / unit, pose.z);
+    rig.rotation.set(pose.rotX + tilt.x, pose.rotY - tilt.y,-((1 - enter) * 0.08 - leave * 0.05));
+    rig.scale.setScalar(L.vertical ? cam.z : 1 + (cam.z - 1) * pan);
+    holder.position.set(-(cam.x - 0.5) * geo.screenW * pan / unit, (cam.y - 0.5) * geo.screenH * pan / unit, 0);
+    const cg = content.getContext('2d');
+    cg.setTransform(1, 0, 0, 1, 0, 0);
+    cg.clearRect(0, 0, content.width, content.height);
+    const k = content.width / geo.screenW;
+    cg.setTransform(k, 0, 0, k, content.width / 2, content.height / 2);
+    const keep = g;
+    g = cg;
+    try { drawScreen(t, geo); } finally { g = keep; }
+    device.setScreen(content);
+    const out = stage.render();
+    g.save();
+    g.shadowColor = rgba(C.ink, 0.18);
+    g.shadowBlur = geo.h * 0.05;
+    g.shadowOffsetY = geo.h * 0.02;
+    g.drawImage(out, region.x, region.y, region.w, region.h);
+    g.restore();
+    return true;
+  } catch (e) {
+    failThree('device', e);
+    return false;
+  }
+}
+
+let slabRig = null;
+
+function slabFor(lk, wordmark, logoW, logoH, size) {
+  try {
+    if (!slabRig) {
+      const { THREE, D3 } = three3d;
+      const h = wordmark ? logoH / 0.78 : size / 0.78;
+      const aspect = wordmark ? logoW / logoH : 1;
+      const stage = D3.createStage(THREE, { width: Math.ceil(h * aspect * 2), height: Math.ceil(h * 2), supersample: 2, transparent: true });
+      const slab = D3.createSlab(THREE, { image: img.logo, aspect, depth: lk.slabDepth ?? 0.08, radius: lk.slabRadius ?? 0.14, body: color(lk.slabColor || 'surface') });
+      stage.scene.add(slab.group);
+      slabRig = { stage, slab, h, w: h * aspect };
+    }
+    return slabRig;
+  } catch (e) {
+    failThree('logo', e);
+    return null;
+  }
+}
+
+function drawSlab(rigged, t, lk, p) {
+  try {
+    rigged.slab.group.rotation.y = -0.6 * (1 - p);
+    rigged.slab.setSweep((t - lk.at - 0.3) / 1.0);
+    const out = rigged.stage.render();
+    const cx = W / 2, cy = H * (lk.cy ?? (L.vertical ? 0.42 : 0.38));
+    g.save();
+    g.translate(cx, cy);
+    g.scale(p, p);
+    g.shadowColor = rgba(C.ink, 0.2);
+    g.shadowBlur = rigged.h * 0.08;
+    g.shadowOffsetY = rigged.h * 0.04;
+    g.drawImage(out, -rigged.w, -rigged.h, rigged.w * 2, rigged.h * 2);
+    g.restore();
+  } catch (e) {
+    failThree('logo', e);
+  }
+}
+
 function drawDevice(t) {
+  if (threeOn('device') && STORY.screens.length && (STORY.device3d || STORY.tilt) && drawDevice3d(t)) return;
   const angle = tiltAt(t);
   const tilted = Math.abs(angle.y) > 0.002 || Math.abs(angle.x) > 0.002;
   const warp = tilted && tiltRenderer();
@@ -571,7 +740,11 @@ function drawDeviceFlat(t) {
   roundRect(-geo.w / 2, -geo.h / 2, geo.w, geo.h, geo.outerRadius);
   g.fill();
   g.shadowColor = 'transparent';
+  drawScreen(t, geo);
+  g.restore();
+}
 
+function drawScreen(t, geo) {
   const sx = -geo.screenW / 2, sy = -geo.screenH / 2;
   const imgH = geo.screenH - geo.topH;
   g.save();
@@ -648,7 +821,6 @@ function drawDeviceFlat(t) {
     }
   }
   g.restore();
-  g.restore();
 }
 
 function spotlightLevel(s, t) {
@@ -715,7 +887,47 @@ function cursorArrow(x, y, size, press) {
 }
 
 function captions(t) {
-  for (const c of STORY.captions) lines(c.rows, c.in, c.out, t, L.cap * (c.scale ?? 1), c.y == null ? L.capY : H * c.y, { caption: [c.in, c.out] });
+  for (const c of STORY.captions) {
+    const opts = { caption: [c.in, c.out] };
+    if (centred() && !L.vertical) opts.region = column(c.in, c.out);
+    lines(c.rows, c.in, c.out, t, L.cap * (c.scale ?? 1), c.y == null ? L.capY : H * c.y, opts);
+  }
+}
+
+const CARD_FADE = 0.25;
+const CARD_WIPE = 0.35;
+
+function cards(t) {
+  for (const c of STORY.cards) {
+    const via = c.via || 'cut';
+    const span = via === 'fade' ? CARD_FADE : via === 'wipe' ? CARD_WIPE : 0;
+    const from = Number(c.from), to = Number(c.to);
+    if (t < from || t >= to + span) continue;
+    let alpha = 1, shift = 0;
+    if (via === 'fade') alpha = clamp((t - from) / span) * (1 - clamp((t - to) / span));
+    if (via === 'wipe') shift = Math.max(0, 1 - snappy(t - from)) * W - easeOutCubic((t - to) / span) * W;
+    if (alpha <= 0) continue;
+    if (Math.abs(shift) < 1.5) shift = 0;
+    const base = Math.min(W, H) * 0.075 * (c.size ?? 1);
+    const fit = W * 0.84;
+    g.save();
+    g.font = font(base);
+    const widest = Math.max(...c.rows.map((row) => g.measureText(Array.isArray(row) ? row[0] : row).width));
+    g.restore();
+    const size = widest > fit ? base * fit / widest : base;
+    const lead = size * 1.12;
+    const firstY = H / 2 - (c.rows.length - 1) * lead / 2 + size * 0.36;
+    g.save();
+    g.globalAlpha = alpha;
+    g.translate(shift, 0);
+    g.fillStyle = color(c.bg || 'ink');
+    g.fillRect(-1, -1, W + 2, H + 2);
+    c.rows.forEach((row, i) => {
+      const [text, fill] = Array.isArray(row) ? row : [row, c.color || 'surface'];
+      revealLine(text, W / 2, firstY + i * lead, size, color(fill), from + 0.1 + i * 0.08, null, t, { align: 'center', maxWidth: fit });
+    });
+    g.restore();
+  }
 }
 
 function counters(t) {
@@ -730,7 +942,8 @@ function counters(t) {
     g.save();
     g.font = font(size, true);
     const w = g.measureText(text).width + size * 1.6, h = size * 1.75;
-    const x = L.vertical ? W / 2 : L.textX + w / 2, y = (k.y ?? (L.vertical ? 0.215 : 0.6)) * H;
+    const x = L.vertical ? W / 2 : centred() ? colCentre() : L.textX + w / 2, y = (k.y ?? (L.vertical ? 0.215 : 0.6)) * H;
+    if (centred()) noteText(text, x - w / 2, x + w / 2, colCentre(), L.vertical ? null : column());
     const s = (0.92 + 0.08 * clamp(enter)) * (1 + 0.06 * pop);
     g.globalAlpha = clamp(enter) * (1 - leave);
     g.translate(x, y); g.scale(s, s);
@@ -747,8 +960,11 @@ function hook(t) {
   const hl = STORY.hookLayout || {};
   const size = L.hook * (hl.size ?? 1);
   const cy = H * (hl.y ?? (L.vertical ? 0.44 : 0.46));
-  const x = hl.x != null ? W * hl.x : L.vertical ? W / 2 : L.textX;
-  const opts = { maxWidth: L.vertical ? W * (hl.maxW ?? 0.9) : W - 2 * L.textX };
+  const overDevice = STORY.screens.length && STORY.hook.some((h) => (h.out ?? STORY.duration) > STORY.device.enter);
+  let region = centred() && !L.vertical ? (overDevice ? column() : [L.textX, W - L.textX]) : null;
+  if (region && hl.x != null) region = region.map((edge) => edge + W * hl.x - (region[0] + region[1]) / 2);
+  const x =region ? (region[0] + region[1]) / 2 : hl.x != null ? W * hl.x : L.vertical ? W / 2 : L.textX;
+  const opts = region ? { region } : { maxWidth: L.vertical ? W * (hl.maxW ?? 0.9) : W - 2 * L.textX };
   const graded = STORY.hook.some((h) => h.scale != null || h.gap != null);
   const rowY = [];
   STORY.hook.forEach((h, i) => rowY.push(!graded ? cy + i * size * 1.15 : i === 0 ? cy : rowY[i - 1] + size * (h.scale ?? 1) * 1.15 + (h.gap ?? 0) * K));
@@ -953,7 +1169,7 @@ function numberScene(t) {
   }
   const tx = L.vertical ? W / 2 : L.textX;
   let ty = L.vertical ? H * 0.22 : L.capY;
-  const opts = { align: L.vertical ? 'center' : 'left' };
+  const opts = centred() && !L.vertical ? { region: [L.textX, L.colR] } : { align: L.vertical ? 'center' : 'left' };
   n.lines.forEach((line, i) => {
     if (i > 0) ty += L.cap * 1.45;
     revealLine(line.text, tx, ty, L.cap * (line.scale || 1), color(line.color || 'ink'), line.in, line.out, t, opts);
@@ -976,7 +1192,13 @@ function lockup(t) {
   g.translate(cx, cy);
   g.scale(drift, drift);
   g.translate(-cx, -cy);
-  if (img.logo) {
+  const word = (L.vertical ? W * 0.11 : H * 0.11) * lkScale;
+  const slab = lk.three && img.logo && threeOn('logo') ? slabFor(lk, wordmark, logoW, logoH, size) : null;
+  let drop = 0;
+  if (slab) {
+    drawSlab(slab, t, lk, p);
+    drop = wordmark ? (slab.h - logoH) / 2 : slab.h / 2 + word * 0.95 - (size * 0.42 + word * 0.6);
+  } else if (img.logo) {
     g.save();
     g.translate(cx, cy);
     g.scale(p, p);
@@ -985,16 +1207,15 @@ function lockup(t) {
     else g.drawImage(img.logo, -size / 2, -size / 2, size, size);
     g.restore();
   }
-  const word = (L.vertical ? W * 0.11 : H * 0.11) * lkScale;
   const opts = { align: 'center', maxWidth: W * 0.9 };
   if (!wordmark && !lk.lines) {
-    revealLine(lk.name, cx, cy + size * 0.42 + word * 0.6, word, C.ink, lk.at + 0.3, null, t, opts);
+    revealLine(lk.name, cx, cy + size * 0.42 + word * 0.6 + drop, word, C.ink, lk.at + 0.3, null, t, opts);
     if (lk.line) {
-      revealLine(lk.line, cx, cy + size * 0.42 + word * (1.23 + 0.32 * (lk.lineScale || 1)), word * 0.32 * (lk.lineScale || 1), color(lk.lineColor || 'inkMuted'), lk.at + (lk.lineDelay ?? 0.6), null, t,
+      revealLine(lk.line, cx, cy + size * 0.42 + word * (1.23 + 0.32 * (lk.lineScale || 1)) + drop, word * 0.32 * (lk.lineScale || 1), color(lk.lineColor || 'inkMuted'), lk.at + (lk.lineDelay ?? 0.6), null, t,
         { ...opts, heading: false });
     }
   } else {
-    const base = wordmark ? cy + logoH / 2 + word * 0.05 : cy + size * 0.42 + word * 0.6;
+    const base = (wordmark ? cy + logoH / 2 + word * 0.05 : cy + size * 0.42 + word * 0.6) + drop;
     if (!wordmark) revealLine(lk.name, cx, base, word, C.ink, lk.at + 0.3, null, t, opts);
     let y = base + word * 0.63;
     (lk.lines || (lk.line ? [lk.line] : [])).forEach((entry, i) => {
@@ -1017,10 +1238,12 @@ function opening(t) {
   const size = L.hook;
   const cy = H * (L.vertical ? 0.44 : 0.46);
   const bottom = cy - size * 0.8 - size * 0.55;
-  const maxW = L.vertical ? W * 0.62 : Math.min(W * 0.42, size * 3.6);
+  const region = centred() && !L.vertical ? (STORY.screens.length ? column() : [L.textX, W - L.textX]) : null;
+  const maxW = L.vertical ? W * 0.62 : Math.min(W * 0.42, size * 3.6, region ? region[1] - region[0] : Infinity);
   const w = Math.min(maxW, Math.max(0, bottom - H * 0.06) * pic.naturalWidth / pic.naturalHeight);
   const h = w * pic.naturalHeight / pic.naturalWidth;
-  const x = L.vertical ? W / 2 - w / 2 : L.textX - w * 0.012;
+  const x = L.vertical ? W / 2 - w / 2 : region ? (region[0] + region[1]) / 2 - w / 2 : L.textX - w * 0.012;
+  if (centred()) noteText('opening logo', x, x + w, region ? (region[0] + region[1]) / 2 : W / 2, region);
   const y = bottom - h;
   g.save();
   g.globalAlpha = 1 - leave;
@@ -1145,9 +1368,75 @@ function statScene(t) {
     { ...opts, heading: false });
 }
 
+function threeDepthRenderer() {
+  const { THREE, D3 } = three3d;
+  const stage = D3.createStage(THREE, { width: W, height: H, supersample: 1, transparent: false });
+  const uniforms = {
+    picture: { value: null }, depth: { value: null },
+    cover: { value: new THREE.Vector2() }, offset: { value: new THREE.Vector2() }, pan: { value: new THREE.Vector2() }, zoom: { value: 1 },
+  };
+  const material = new THREE.ShaderMaterial({
+    uniforms,
+    depthTest: false,
+    depthWrite: false,
+    vertexShader: `
+      varying vec2 vUv;
+      void main() { vUv = vec2(position.x * 0.5 + 0.5, 0.5 - position.y * 0.5); gl_Position = vec4(position.xy, 0.0, 1.0); }`,
+    fragmentShader: `
+      precision highp float;
+      varying vec2 vUv;
+      uniform sampler2D picture, depth;
+      uniform vec2 cover, offset, pan;
+      uniform float zoom;
+      void main() {
+        vec2 base = 0.5 + (vUv - 0.5) * cover / zoom + pan;
+        vec2 q = base;
+        for (int i = 0; i < 8; i++) q = base - offset * (texture2D(depth, q).r - 0.5);
+        gl_FragColor = texture2D(picture, clamp(q, 0.001, 0.999));
+      }`,
+  });
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material);
+  mesh.frustumCulled = false;
+  stage.scene.add(mesh);
+  const textures = new Map();
+  const texture = (picture) => {
+    if (!textures.has(picture)) {
+      const tx = new THREE.Texture(picture);
+      tx.flipY = false;
+      tx.generateMipmaps = false;
+      tx.minFilter = THREE.LinearFilter;
+      tx.magFilter = THREE.LinearFilter;
+      tx.needsUpdate = true;
+      textures.set(picture, tx);
+    }
+    return textures.get(picture);
+  };
+  return (picture, depthMap, view) => {
+    uniforms.picture.value = texture(picture);
+    uniforms.depth.value = texture(depthMap);
+    uniforms.cover.value.set(view.cover[0], view.cover[1]);
+    uniforms.offset.value.set(view.offset[0], view.offset[1]);
+    uniforms.pan.value.set(view.pan[0], view.pan[1]);
+    uniforms.zoom.value = view.zoom;
+    return stage.render();
+  };
+}
+
 let depthGL = null;
 function depthRenderer() {
   if (depthGL !== null) return depthGL;
+  if (threeOn('depth')) {
+    try {
+      const viaThree = threeDepthRenderer();
+      return (depthGL = (picture, depthMap, view) => {
+        try { return viaThree(picture, depthMap, view); } catch (e) {
+          failThree('depth', e);
+          depthGL = null;
+          return depthRenderer()(picture, depthMap, view);
+        }
+      });
+    } catch (e) { failThree('depth', e); }
+  }
   const surface = document.createElement('canvas');
   surface.width = W; surface.height = H;
   const gl = surface.getContext('webgl', { preserveDrawingBuffer: true, premultipliedAlpha: false });
@@ -1294,11 +1583,15 @@ function subtitles(t) {
     const widths = group.map((w) => g.measureText(w.text).width);
     let total = widths.reduce((x, y) => x + y, 0) + space * (group.length - 1);
     const padX = size * 0.45, padY = size * 0.3;
-    const fit = (s.width ? W * s.width : (L.vertical ? W * 0.86 : W * 0.44 - L.textX)) - padX * 2;
+    const beside = centred() && !L.vertical && STORY.screens.length;
+    const fit = (s.width ? W * s.width : (L.vertical ? W * 0.86 : centred() && !beside ? W * 0.7 : W * 0.44 - L.textX)) - padX * 2;
     const scale = total > fit ? fit / total : 1;
     const y = H * (s.y ?? (L.vertical ? (STORY.frame === 'phone' ? 0.94 : 0.8) : 0.72));
     const pop = 0.94 + 0.06 * snappy(t - group[0].start + 0.05);
-    g.translate(L.vertical ? W * (s.x ?? 0.5) : L.textX + padX * scale + total * scale / 2, y);
+    const aim = s.x != null ? W * s.x : colCentre();
+    const pillX = centred() ? aim : L.vertical ? W * (s.x ?? 0.5) : L.textX + padX * scale + total * scale / 2;
+    if (centred()) noteText(group.map((w) => w.text).join(' '), pillX - (total / 2 + padX) * scale, pillX + (total / 2 + padX) * scale, aim, null);
+    g.translate(pillX, y);
     g.scale(scale * pop, scale * pop);
     g.fillStyle = rgba(color(s.background || 'ink'), s.backgroundAlpha ?? 0.94);
     roundRect(-total / 2 - padX, -size / 2 - padY, total + padX * 2, size + padY * 2, size * 0.35);
@@ -1374,9 +1667,9 @@ function photos(t) {
     if (p.rows) {
       const size = L.vertical ? W * 0.085 : H * 0.085;
       const startY = H * (L.vertical ? 0.8 : 0.76);
+      const place = centred() && !L.vertical ? { region: [W * 0.1, W * 0.9] } : { x: L.vertical ? W / 2 : W * 0.07, align: L.vertical ? 'center' : 'left', maxWidth: W * (L.vertical ? 0.9 : 0.8) };
       lines(p.rows, from + 0.35, to, t, size, startY, {
-        x: L.vertical ? W / 2 : W * 0.07, align: L.vertical ? 'center' : 'left', shadow: true,
-        maxWidth: W * (L.vertical ? 0.9 : 0.8), fill: (f) => (f === 'accent' ? (p.accent || 'highlight') : '#FFFFFF'),
+        ...place, shadow: true, fill: (f) => (f === 'accent' ? (p.accent || 'highlight') : '#FFFFFF'),
       });
     }
   });
@@ -1478,11 +1771,20 @@ function explainerBox() {
   if (L.vertical) {
     const e = STORY.explainerLayout || {};
     return { x: W * 0.115, w: W * 0.77, buildW: W * 0.6, kickerY: H * 0.17, headY: H * 0.235,
-      head: W * 0.1, top: H * 0.33, bottom: H * (e.bottom ?? 0.56), row: W * (e.row ?? 0.056) };
+      head: W * 0.1, top: H * 0.33, bottom: H * (e.bottom ?? 0.56), row: W * (e.row ?? 0.056), colX: W / 2,
+      ...(centred() ? { buildCX: W / 2 } : {}) };
   }
   const x = L.textX;
   return { x, w: W * 0.42, buildW: W * 0.4, kickerY: H * 0.2, headY: H * 0.3, head: L.cap * 1.3,
-    top: H * 0.22, bottom: H * 0.86, row: L.cap * 0.62, buildX: W * 0.52 };
+    top: H * 0.22, bottom: H * 0.86, row: L.cap * 0.62, buildX: W * 0.52, colX: x + W * 0.21 };
+}
+
+function buildLeft(box, w) {
+  return centred() ? box.colX - w / 2 : box.x;
+}
+
+function buildStart(box, w) {
+  return box.buildCX != null ? box.buildCX - w / 2 : box.buildX ?? box.x;
 }
 
 function wrapWords(words, size, maxW) {
@@ -1514,11 +1816,14 @@ function explainerHeadline(s, box, t) {
   const total = words.join(' ').length;
   const typeEnd = sync ? sync[sync.length - 1] + words[words.length - 1].length / cps : start + total / cps;
   const fade = exitFade(t, s.out);
-  let i = 0, lastEnd = 0, lastW = 0, chars = 0;
+  let i = 0, lastEnd = 0, lastW = 0, chars = 0, lastLeft = box.x;
   wrap.rows.forEach((row, r) => {
     const y = box.headY + (size - box.head) * 0.85 + r * size * 1.08;
-    let x = box.x;
     g.font = font(size);
+    const rowW = centred() ? row.reduce((sum, w) => sum + g.measureText(w).width, 0) + wrap.space * (row.length - 1) : 0;
+    const x0 = centred() ? box.colX - rowW / 2 : box.x;
+    if (centred() && t >= start && fade > 0) noteText(row.join(' '), x0, x0 + rowW, box.colX, [box.colX - box.w / 2, box.colX + box.w / 2]);
+    let x = x0;
     for (const w of row) {
       const clean = w.toLowerCase().replace(/[.,!?:;]+$/, '');
       const marked = marks.includes(clean);
@@ -1567,7 +1872,8 @@ function explainerHeadline(s, box, t) {
       i++;
     }
     lastEnd = y;
-    lastW = x - wrap.space - box.x;
+    lastW = x - wrap.space - x0;
+    lastLeft = x0;
   });
   const barAt = motion === 'type' ? typeEnd + 0.05 : start + words.length * step + 0.05;
   const grow = smooth(t - barAt);
@@ -1576,7 +1882,7 @@ function explainerHeadline(s, box, t) {
     g.globalAlpha = fade;
     g.fillStyle = color(s.accent || 'highlight');
     const bh = Math.max(4, size * 0.075);
-    g.fillRect(box.x, lastEnd + size * 0.2, lastW * clamp(grow, 0, 1.04), bh);
+    g.fillRect(lastLeft, lastEnd + size * 0.2, lastW * clamp(grow, 0, 1.04), bh);
     g.restore();
   }
   return { bottom: lastEnd + size * 0.2, ready: barAt };
@@ -1636,9 +1942,15 @@ function kickerLine(s, box, t) {
     g.font = font(size * box.w / kw);
     g.letterSpacing = `${(size * 0.16 * box.w / kw).toFixed(1)}px`;
   }
-  g.textAlign = 'left';
+  g.textAlign = centred() ? 'center' : 'left';
   g.fillStyle = color(s.kickerColor || 'inkMuted');
-  g.fillText(String(s.kicker).toUpperCase(), box.x, box.kickerY + (1 - clamp(p)) * size * 0.6);
+  const spacing = parseFloat(g.letterSpacing) || 0;
+  const kx = centred() ? box.colX + spacing / 2 : box.x;
+  if (centred()) {
+    const half = g.measureText(String(s.kicker).toUpperCase()).width / 2;
+    noteText(String(s.kicker), kx - half, kx + half - spacing, box.colX, [box.colX - box.w / 2, box.colX + box.w / 2]);
+  }
+  g.fillText(String(s.kicker).toUpperCase(), kx, box.kickerY + (1 - clamp(p)) * size * 0.6);
   g.restore();
 }
 
@@ -1648,7 +1960,7 @@ function buildRows(b, box, top, t, s) {
   const rowH = size * (b.kind === 'cards' ? 2.6 : 2.2);
   const gap = size * 0.45;
   const fade = exitFade(t, s.out);
-  const x0 = box.buildX ?? box.x;
+  const x0 = buildStart(box, box.buildW);
   items.forEach((it, i) => {
     const at = b.at + i * (b.every ?? 0.45);
     const p = snappy(t - at);
@@ -1703,7 +2015,7 @@ function buildBar(b, box, top, t, s) {
   const p = snappy(t - b.at);
   if (p <= 0 || fade <= 0) return;
   const size = box.row;
-  const x0 = box.buildX ?? box.x, w = box.buildW;
+  const w = box.buildW, x0 = buildStart(box, w);
   const barH = size * 1.6;
   g.save();
   g.globalAlpha = clamp(p) * fade;
@@ -1742,7 +2054,7 @@ function buildIcon(b, box, top, t, s) {
   const p = snappy(t - b.at);
   if (p <= 0 || fade <= 0) return;
   const size = (box.bottom - top) * (b.size || 0.62);
-  const x0 = (box.buildX ?? box.x) + (b.align === 'center' ? (box.buildW - size) / 2 : 0);
+  const x0 = buildStart(box, box.buildW) + (b.align === 'center' ? (box.buildW - size) / 2 : 0);
   const y0 = top + (box.bottom - top - size) * 0.35;
   g.save();
   g.globalAlpha = clamp(p) * fade;
@@ -1816,7 +2128,7 @@ function buildDots(b, box, top, t, s) {
   if (fade <= 0) return;
   const n = b.count || 10, cols = b.cols || 5;
   const rows = Math.ceil(n / cols);
-  const x0 = box.buildX ?? box.x, w = b.wide ? box.w : box.buildW;
+  const w = b.wide ? box.w : box.buildW, x0 = buildStart(box, w);
   const cell = Math.min(w / cols, (box.bottom - top) / rows);
   const r = cell * (b.bare ? 0.48 : 0.36);
   g.save();
@@ -1864,7 +2176,7 @@ function buildFlow(b, box, top, t, s) {
   if (fade <= 0) return;
   const nodes = b.nodes || [];
   const n = nodes.length;
-  const x0 = box.buildX ?? box.x, w = b.width ? W * b.width : b.wide ? box.w : box.buildW;
+  const w = b.width ? W * b.width : b.wide ? box.w : box.buildW, x0 = buildStart(box, w);
   const cellW = w / n;
   const r = Math.min(cellW * (b.radius ?? 0.32), box.row * (b.maxR ?? 1.6));
   const cy = top + r * 1.15 - box.row * (b.lift || 0);
@@ -2054,7 +2366,7 @@ function buildPicture(b, box, top, t, s, key) {
   const fade = exitFade(t, s.out);
   const p = smooth(t - b.at);
   if (p <= 0 || fade <= 0) return;
-  const x0 = box.buildX ?? box.x, w = b.wide ? box.w : box.buildW;
+  const w = b.wide ? box.w : box.buildW, x0 = buildStart(box, w);
   const h = Math.min((b.bottom ? H * b.bottom : box.bottom) - top, w * (b.ratio || 1.15));
   const y = top + (1 - p) * h * 0.12;
   g.save();
@@ -2106,21 +2418,22 @@ function buildStamp(b, box, top, t, s) {
   const fade = exitFade(t, s.out);
   const p = smooth(t - b.at);
   if (p <= 0 || fade <= 0) return;
-  const x0 = box.x, w = b.width ? W * b.width : box.w;
+  const w = b.width ? W * b.width : box.w, x0 = buildLeft(box, w);
   const labelSize = box.row * 0.95;
   g.save();
   g.globalAlpha = clamp(p) * fade;
-  g.textAlign = 'left';
+  g.textAlign = centred() ? 'center' : 'left';
+  const tx = centred() ? x0 + w / 2 : x0;
   g.fillStyle = color(b.labelColor || 'inkMuted');
   g.font = font(labelSize, false);
   const ly = top + labelSize;
-  if (b.label) g.fillText(b.label, x0, ly + (1 - clamp(p)) * labelSize * 0.4, w);
+  if (b.label) g.fillText(b.label, tx, ly + (1 - clamp(p)) * labelSize * 0.4, w);
   const size = fitFont(b.value, box.head * (b.size || 1.6), w);
   const vy = ly + size * 1.05;
   const counting = b.countFrom != null ? Math.round(lerp(b.countFrom, b.countTo, easeInOut((t - b.at) / (b.countFor ?? 0.9)))) : null;
   const text = counting != null ? `${b.prefix ?? 'RM'}${counting.toLocaleString('en-MY')}${b.suffix ?? ''}` : b.value;
   g.fillStyle = color(b.color || 'ink');
-  g.fillText(text, x0, vy);
+  g.fillText(text, tx, vy);
   g.restore();
   const st = t - (b.stampAt ?? b.at + 1);
   if (st <= 0) return;
@@ -2170,8 +2483,8 @@ function buildShare(b, box, top, t, s) {
   const fade = exitFade(t, s.out);
   const p = smooth(t - b.at);
   if (p <= 0 || fade <= 0) return;
-  const x0 = box.x, w = W * (b.width ?? 0.611);
-  const share = clamp(Number(b.value) / Number(b.max));
+  const w = W * (b.width ?? 0.611), x0 = buildLeft(box, w);
+  const share =clamp(Number(b.value) / Number(b.max));
   const big = box.head * (b.bigSize || 2.3);
   g.save();
   g.globalAlpha = fade;
@@ -2260,8 +2573,8 @@ function buildQuote(b, box, top, t, s) {
   const fade = exitFade(t, s.out);
   const p = smooth(t - b.at);
   if (p <= 0 || fade <= 0) return;
-  const x0 = box.x, w = W * (b.width ?? 0.611);
-  const pad = box.row * 0.6;
+  const w = W * (b.width ?? 0.611), x0 = buildLeft(box, w);
+  const pad =box.row * 0.6;
   const size = box.row * (b.size ?? 0.92);
   const lineH = size * 1.28;
   const inner = w - pad * 2;
@@ -2346,7 +2659,7 @@ function buildAt(s, b) {
   return b.at;
 }
 
-function explainerLogo(t) {
+function explainerLogo(t, box) {
   const e = STORY.explainerLogo;
   if (!e || !img.logo) return;
   const live = STORY.explainer.some((s) => t >= s.at - 0.2 && t <= s.out + EXIT);
@@ -2354,13 +2667,13 @@ function explainerLogo(t) {
   const size = (L.vertical ? W : H) * (e.size || 0.085);
   g.save();
   g.globalAlpha = e.alpha ?? 0.9;
-  g.drawImage(img.logo, L.vertical ? W * 0.115 : L.textX, H * (e.y ?? 0.07), size, size);
+  g.drawImage(img.logo, centred() ? box.colX - size / 2 : L.vertical ? W * 0.115 : L.textX, H * (e.y ?? 0.07), size, size);
   g.restore();
 }
 
 function explainer(t) {
   const box = explainerBox();
-  explainerLogo(t);
+  explainerLogo(t, box);
   STORY.explainer.forEach((s, i) => {
     if (t < s.at - 0.01 || t > s.out + EXIT) return;
     g.save();
@@ -2414,9 +2727,13 @@ function explainerScene(s, i, box, t) {
       g.save();
       g.globalAlpha = p * fade;
       g.font = font(box.row * 0.72, false);
-      g.textAlign = 'left';
+      g.textAlign = centred() ? 'center' : 'left';
       g.fillStyle = color(s.sourceColor || 'inkMuted');
-      g.fillText(s.source, box.x, (b.bottom ? H * b.bottom : box.bottom) + box.row * 0.6, box.buildW);
+      if (centred()) {
+        const half = Math.min(g.measureText(s.source).width, box.buildW) / 2;
+        noteText(s.source, box.colX - half, box.colX + half, box.colX, [box.colX - box.w / 2, box.colX + box.w / 2]);
+      }
+      g.fillText(s.source, centred() ? box.colX : box.x, (b.bottom ? H * b.bottom : box.bottom) + box.row * 0.6, box.buildW);
       g.restore();
     }
   }
@@ -2455,6 +2772,7 @@ function explainerCues(s) {
 }
 
 function drawFrame(t) {
+  frameT = t;
   g.setTransform(1, 0, 0, 1, 0, 0);
   g.filter = 'none';
   g.fillStyle = C.page;
@@ -2477,10 +2795,12 @@ function drawFrame(t) {
   lockup(t);
   credit(t);
   outro(t);
+  cards(t);
   subtitles(t);
 }
 
 function draw(t) {
+  if (centred()) window.__textBoxes = [];
   const mb = STORY.motionBlur;
   const samples = mb ? (mb.samples ?? 8) : 1;
   if (samples > 1 && motionAt(t) > (mb.threshold ?? 0.004)) {
@@ -2526,6 +2846,7 @@ function buildCues() {
     ] : [],
     ending: s.lockup ? s.lockup.at : undefined,
   };
+  for (const c of s.cards) cues.whooshes.push({ at: Math.max(0, Number(c.from) - 0.1), length: 0.3, rising: true, gain: 0.05, pan: 0.15 });
   if (s.outro) {
     cues.whooshes.push({ at: s.outro.at - 0.15, length: 0.55, rising: true, gain: 0.09 });
     cues.chimes.push({ at: s.outro.at + 0.45, note: 84, gain: 0.08, length: 1.4 });

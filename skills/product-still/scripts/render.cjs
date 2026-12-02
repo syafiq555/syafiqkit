@@ -15,10 +15,12 @@ const { chromium } = require(pw);
 const [html, out, w, h, transparent] = process.argv.slice(2);
 if (!html || !out || !w || !h) { console.error('usage: node render.cjs <html> <out.png> <width> <height> [1]'); process.exit(1); }
 const isTransparent = transparent === '1';
+const uses3d = /^\s*"?device3d"?\s*:/m.test(require('fs').readFileSync(html, 'utf8'));
+const launchArgs = uses3d ? ['--allow-file-access-from-files', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] : [];
 (async () => {
-  const browser = await chromium.launch().catch((error) => {
+  const browser = await chromium.launch({ args: launchArgs }).catch((error) => {
     if (!/Executable doesn't exist/.test(String(error))) throw error;
-    return chromium.launch({ channel: 'chrome' });
+    return chromium.launch({ channel: 'chrome', args: launchArgs });
   });
   const page = await browser.newPage({ viewport: { width: +w, height: +h }, deviceScaleFactor: 2 });
   const missing = [], errors = [];
@@ -30,6 +32,10 @@ const isTransparent = transparent === '1';
     .then((r) => r.jsonValue()).catch(() => 'timeout');
   if (state === 'error') errors.push(await page.evaluate(() => document.body.dataset.error));
   if (state === 'timeout') errors.push('the page never finished building (15 s)');
+  if (state !== 'error' && state !== 'timeout' && await page.evaluate(() => !!(window.STILL && window.STILL.device3d))) {
+    await page.waitForFunction(() => document.body.dataset.device3d === 'done', null, { timeout: 30000 })
+      .catch(() => errors.push('the 3D device never finished drawing (30 s)'));
+  }
   await page.evaluate(() => document.fonts.ready);
   await page.evaluate(() => Promise.all([...document.images].map((i) => i.complete || new Promise((r) => { i.onload = i.onerror = r; }))));
   const { broken, placeholders, size } = await page.evaluate(() => ({

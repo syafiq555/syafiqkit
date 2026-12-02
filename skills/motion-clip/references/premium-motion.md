@@ -15,6 +15,7 @@ The moves split by whether they help a viewer follow the screen or only dress th
 | `tilt: { enter, leave, x }` | no, decoration | The device swings in and out in 3D (WebGL perspective; radians, default 0.55 / -0.45 / 0.18). Entry and exit only, because a tilted screen is unreadable mid-step |
 | `ambient: { alpha, colors }` | no, decoration | Slow brand-colour gradients drift behind everything instead of a flat page |
 | `photos: [{ file, from, to, rows, focus, zoom, origin, drift, scrim, accent }]` | context | A full-frame photo opens from a card at `origin`, drifts (`zoom` from-to, `focus` point), and with `rows` carries white captions over a dark scrim. One spanning 0 to `device.enter` replaces the hook |
+| `cards: [{ from, to, rows, bg, via }]` | yes, carries the claim | Full-frame centred words on one colour between product close-ups, the way launch films set text (`#title-cards`) |
 | `products: { from, to, files, y, every }` | context | Packshots on white cards pop in one by one, usually under the lockup |
 
 ## Story options from past films {#story-options}
@@ -122,4 +123,35 @@ For a teaching film shaped like a news explainer (one fact per screen, no device
 
 Sound comes with it: `cues` gets a click per headline word and per checklist row, a whoosh per screen, and `build.alert: true` lays a two-tone alert sting on the diagram's key moment (`stampWord` and `alertWord` put one on a spoken word) (`clicks` and `alerts` in `score.py`).
 
-In 9:16 everything left-aligns to x 124, and diagram text stays inside the left 60%, because TikTok's buttons cover x 780 to 960 below y 840; subtitles then take `{ x: 0.41, width: 0.6 }` to clear the same column, and `lockup.cy` lifts the end logo above it. A voice-led explainer retimes faster from the recorded lines than by hand: lay the lines back to back, start each screen 0.1 s before its line, and end it 0.1 s before the next.
+Without `align: 'center'`, the 9:16 explainer left-aligns to x 124 and keeps diagram text inside the left 60%, because TikTok's buttons cover x 780 to 960 below y 840; subtitles then take `{ x: 0.41, width: 0.6 }` to clear the same column, and `lockup.cy` lifts the end logo above it. With `align: 'center'` the headline and diagram centre on the frame and run into that column, so a TikTok explainer leaves `align` out or passes `PRESET=tiktok node render.mjs check`. A voice-led explainer retimes faster from the recorded lines than by hand: lay the lines back to back, start each screen 0.1 s before its line, and end it 0.1 s before the next.
+
+## Title cards {#title-cards}
+
+`cards: [{ from, to, rows, bg, color, size, via }]` fills the frame with two to eight centred words on one colour, cut between close-ups of the product. Real launch films do this instead of setting text beside a device: Linear, Notion, Raycast and Arc (frames read 02/12/2026) alternate a card ("Find answers from all your apps", "Arc is on Windows") with a full-frame crop of the screen, and none puts words beside a phone. Use it when a device beside captions reads as basic, or in 16:9, where the side column leaves the words small.
+
+- `rows` work like caption rows (`['Pay all three', ['in one tap.', 'highlight']]`); `bg` and `color` are colour names (default `ink` on `surface`); `size` multiplies the default; `via` is `cut` (default), `fade` or `wipe`.
+- A card covers everything except subtitles, so the voice keeps its line. Between cards, push the camera in hard on one part of the screen (`camera` keyframes, or full-frame `photos` with `focus` and `zoom`), so each product beat is a close-up, not a whole screen.
+- One colour for every card, or one per section at most; Notion's blue, red and yellow blocks each hold a whole section. `check` warns on a card over eight words and on one too short to read.
+
+## Centred text {#centring}
+
+`align: 'center'` (top level) centres every line on the space it owns. The starter story sets it; a story without it keeps the old left-aligned side layouts byte for byte, so films already sent are untouched.
+
+- **Square and wide:** captions, counters, number lines, the opening logo and the subtitle pill share one centre: the middle of the text column left of the picture. The hook centres on the frame, or on the column while a hook line is still up after `device.enter`. With no `screens`, everything centres on the frame.
+- **Subtitles** centre on the column when the story has `screens`, else on the frame; `subtitles.x` moves them in every layout.
+- **Photo rows** and **explainer** headlines and diagrams centre on the frame (9:16) or their column. Photo rows centre on the frame while a story with `screens` keeps the pill on the column, so where both appear, hide subtitles over the rows (`subtitles: { hide: [[from, to]] }`). Stat, lockup and outro were already centred; chat bubbles keep their sides.
+- **Baked titles do not follow.** A composed still carries its title in its pixels: build the stills with `product-still`'s `series.mjs` `layout: 'centre'` so they match, since a centred subtitle under a left-aligned still title reads as two alignments. In 16:9 those titles centre on x 422 of 1920, so give the film `subtitles: { x: 0.22 }` and the pill sits under them; in 9:16 both already centre on the frame.
+- `check` prints a WARNING naming the time and line for any centred line more than 1% of the width off its area's centre or outside it, and `ok N lines` when all sit right (a line off reads `WARNING centred text "Pay them all" at 6.5 s sits 41 px (3.8% of the width) left of the centre of its area`). A typed headline lays out its finished centred row and types into it, so the text never slides sideways; judge it once typed. Bar and chart labels keep their chart anchors (labels at the bar start, values at its end) while the block centres. It guards the engine, not your copy: a long line still shrinks to fit, so split it.
+
+## Three.js scenes {#three-d}
+
+`three: true` loads three.js (r187, MIT) for new films; old films never load it. Copy `../../_shared/vendor/three/three.module.js`, `three.core.js` and `../../_shared/scripts/device3d.js` beside `film.html` (the server reads only the clip folder). If they are missing or WebGL fails, the console warns and each part falls back on its own to the 2D device, the WebGL tilt and the WebGL depth backdrop; `render.mjs` stops a parallel render whose pages disagree.
+
+| Field | What it does |
+|---|---|
+| `device3d: { model, keys: [{ at, rotY, rotX, z, x, y }], supersample, body }` | A modelled phone (`model: 'phone'`) or laptop (`'laptop'`) with the real screen (pushes, taps and spotlights included) as its glass. `rotY`/`rotX` in radians, `x`/`y` fractions of the frame, `z` toward the camera; eased between keys, held before the first and after the last, and each key is a rest (the device stops there), so a drift that should keep moving gets two keys only. Turn only between beats (entry, exit, a pause), never while a tap, push or caption enters: two moves at once and the viewer follows neither, and a turned screen is harder to read. A drift under 0.1 rad across the film adds depth without competing |
+| `tilt` with `three: true` | The entry and exit swing go through the 3D device, so there is no jump when it settles |
+| `backdrops: [{ depth: true }]` with `three: true` | The same depth push, drawn by three.js (near-identical to the WebGL path, about 89 dB PSNR) |
+| `lockup: { three: true, slabColor, slabDepth, slabRadius }` | The logo on a rounded slab that turns in on the `playful` spring with one light sweep |
+
+Deterministic: every value comes from `t`, so `check`'s shuffled passes and `WORKERS=4` renders match. A 3D frame costs about 0.3 s at 1080x1920. `templates/examples/three-demo.story.js` uses all four (it expects the Autorentic clip's screens, logo and fonts, so swap in your own names). A website hero or OG card of the same device is `product-still`'s `device3d` key.

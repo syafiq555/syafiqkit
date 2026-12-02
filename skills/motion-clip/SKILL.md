@@ -38,11 +38,11 @@ The five beats are a starting shape; followed blindly they make every film look 
 
 **Research before the story.** An agent fetches a URL per claim on how strong teams make this kind of film; without web access, it uses examples it knows and says so. The brief notes what it borrowed. A room-presented film and a client walkthrough watched on a phone use full-frame `photos`, not a device beside captions: 📖 `references/premium-motion.md#room-presentation` and `#walkthrough` (capture widths).
 
-**A store listing clip** follows its store's rules from the brief on, not a social clip's (📖 `references/store-presets.md`: the presets for `check`, `video` and `verify`, including the App Store 886x1920 render command).
+**A store listing clip** follows its store's rules from the brief on, not a social clip's (📖 `references/store-presets.md`: the presets for `check`, `video` and `verify`, including the App Store 886x1920 render command; screenshot sizes in `#store-screenshots`).
 
 ## 2. Write the story
 
-Copy `templates/film.html`, `templates/story.js`, `scripts/render.mjs`, `scripts/score.py`, `../_shared/scripts/review-page.mjs` (and whichever of `voice.mjs`, `kokoro_tts.py`, `words.py`, `image.mjs`, `depth.py` the brief needs) into the clip folder, with `assets/` beside them. Copy pictures in (📖 `references/review-lenses.md#render-pitfalls`: the server serves only the clip folder).
+Copy `templates/film.html`, `templates/story.js`, `scripts/render.mjs`, `scripts/score.py`, `../_shared/scripts/review-page.mjs` (and whichever of `voice.mjs`, `kokoro_tts.py`, `words.py`, `image.mjs`, `depth.py` the brief needs, plus for `three: true` `../_shared/vendor/three/three.module.js`, `three.core.js` and `../_shared/scripts/device3d.js`) into the clip folder, with `assets/` beside them. Copy pictures in (📖 `references/review-lenses.md#render-pitfalls`: the server serves only the clip folder).
 
 `film.html` is the engine and is not edited per film. Everything about one film lives in `story.js`: frame, colours, fonts (a `file` per brand font, or none for a system font), logo, picture size, when each picture shows and how it enters (`via: 'push'` or `'fade'`), taps, camera keyframes, captions, number scene and closing lockup. The starter is a 15-second browser film with placeholder words; `templates/examples/autorentic.story.js` is a finished 20-second phone film for timing and camera work. An uncaptured picture draws as a "missing" card, so the story can be blocked out first. Wrap a story built by code first (📖 `references/review-lenses.md#render-pitfalls`).
 
@@ -51,6 +51,9 @@ The engine already holds:
 - **Time is the only input.** Every value comes from `t`; no timers, no state carried between frames, no unseeded random.
 - **Springs, not easing curves.** Closed-form springs (`snappy`, `smooth`, `playful`) give weight. Text slides up inside a mask, never fades in.
 - **A camera that pushes into the picture, one timeline in three layouts.** Zoom to the part the caption is about; 9:16, 1:1 and 16:9 are re-composed, not cropped (📖 `references/premium-motion.md#camera-size`: readable sizes, side-by-side text, the 80% shrink warning).
+- **Text on one centre line.** `align: 'center'` (set in the starter; keep it) centres captions, hook and subtitles on the space each owns, and `check` warns on any line off it (📖 `references/premium-motion.md#centring`). Composed stills need `series.mjs` `layout: 'centre'` to match. Exception: a TikTok explainer drops `align`, since centred diagrams reach the button column (`#explainer`).
+
+A modelled 3D phone or laptop carrying the real screen, or a 3D logo: `three: true`, 📖 `references/premium-motion.md#three-d`. Full-frame word cards between product close-ups, the way launch films set text: `cards`, `#title-cards`.
 
 Number beat: `stat` and `number` scenes, 📖 `references/premium-motion.md#number-examples`. `backdrops` (slow push-in behind everything; `depth: true` needs `$PY depth.py <picture>`): 📖 `references/voice-captions-backgrounds.md#backdrops`. A news-style teaching film uses `explainer` instead of a device: 📖 `references/premium-motion.md#explainer` (its 9:16 safe-zone line before the first draft). When a device beside captions reads as basic, 📖 `references/premium-motion.md#which-move` before using any extra move (some help a viewer follow the screen, others only decorate); before/after effort counters and the logo blend are in `#counters` and `#logo-blend` there.
 
@@ -151,4 +154,4 @@ Then run `node render.mjs verify 1080 1920 out/clip_9x16_music.mp4` on each muxe
 
 ## 6. Deliver
 
-Send the MP4s and the contact sheet, keep the silent versions beside the ones with music, and make a share copy of each one under 30 MB, since the file-send tool refuses anything over 30 MiB (📖 `references/deliver.md#share-copy` for the encode command). Then write a clip-folder README with the capture and render commands (with a voice: provider, voice and model, never the key). List what needs a person: the call to action, the music if the generated one isn't good enough, a listen to the voice, any generated background, and any demo names marketing wants changed.
+Send the MP4s, the contact sheet and a cover per shape for platforms that take a custom thumbnail (📖 `references/deliver.md#cover`), keep the silent versions beside the ones with music, and make a share copy of each one under 30 MB, since the file-send tool refuses anything over 30 MiB (📖 `references/deliver.md#share-copy` for the encode command). Then write a clip-folder README with the capture and render commands (with a voice: provider, voice and model, never the key). List what needs a person: the call to action, the music if the generated one isn't good enough, a listen to the voice, any generated background, and any demo names marketing wants changed.

@@ -33,3 +33,38 @@ From Play Console help (support.google.com/googleplay/android-developer/answer/9
 ```
 PRESET=google-play node render.mjs check 1920 1080
 ```
+
+## App Store and Google Play screenshots {#store-screenshots}
+
+Read from the vendor pages on 02/12/2026 (both URLs returned 200). Stores change these figures: re-read the page before a submission, and treat anything below as the state on that date. Screenshots made with `product-still` or `device3d` follow the same sizes.
+
+### App Store screenshots {#app-store-screenshots}
+
+Each figure below is tagged [Apple], meaning Apple's screenshot specifications page: [Apple]: https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/
+
+- **Count and format**: at least one and up to 10 screenshots per device size, `.jpeg`, `.jpg` or `.png`. "Images can't include alpha channels or transparencies", so a transparent still must be flattened onto a background first. [Apple]
+- **Required sizes**: "At least one screenshot for iPhone with Dynamic Island (medium display)", and for an app that supports iPadOS "at least one screenshot for iPad 13-inch display". [Apple]
+- **Scaling**: if the interface is consistent across device sizes and localizations, only the highest required resolution is needed and App Store Connect scales it down. [Apple]
+- **iPhone with Dynamic Island (medium display)**, the required iPhone set: 1179 x 2556 or 1206 x 2622 pixels portrait (2556 x 1179 or 2622 x 1206 landscape). [Apple]
+- **iPhone with Dynamic Island (large display)**: 1260 x 2736, 1290 x 2796 or 1320 x 2868 pixels portrait (landscape is the reverse). If not provided, scaled Face ID (large display) screenshots are used. [Apple]
+- **iPhone with Face ID (large display)**: 1284 x 2778 or 1242 x 2688 pixels portrait. The page marks it "Required if app runs on iPhone and screenshots for iPhone with Dynamic Island (large display) aren't provided". [Apple]
+- **iPhone with Face ID (medium display)**: 1170 x 2532, 1125 x 2436 or 1080 x 2340 pixels portrait. A 1170 x 2532 capture matches this size, not the Dynamic Island size above. [Apple]
+- **iPad 13" display**, the required iPad set: 2064 x 2752 or 2048 x 2732 pixels portrait (2752 x 2064 or 2732 x 2048 landscape). [Apple]
+- **Older and other sizes** (iPhone with Home Button large, medium, 4" and 3.5" displays, iPhone Duo, iPad 12.9", 11", 10.5" and 9.7", Mac, Apple TV, Apple Vision Pro, Apple Watch): not copied here, read the same page. [Apple]
+
+### Google Play screenshots {#google-play-screenshots}
+
+Each figure below is tagged [Play], meaning Google's "Add preview assets to showcase your app" page: [Play]: https://support.google.com/googleplay/android-developer/answer/9866151
+
+- **Phones**: "Upload between 2 and 8 phone screenshots (PNG or JPEG, up to 8 MB each, with each side between 320 px and 3,840 px)". 9:16 portrait, 16:9 landscape or both. [Play]
+- **Format rules for every device type**: "JPEG or 24-bit PNG (no alpha)", minimum dimension 320 px, maximum 3840 px, and for standard phone and tablet screenshots the longer side "can't be more than 2.3 times as long as the minimum dimension". [Play]
+- **Publishing minimum**: "a minimum of two screenshots across different device types". [Play]
+- **Large screens (Chromebook and tablets)**: at least 4 screenshots, each side between 1,080 and 7,680 px, 9:16 portrait or 16:9 landscape. [Play]
+- **Foldables**: 3 to 8 screenshots, each side between 960 px and 3,840 px, including at least one 1:1 unfolded inner-screen shot. [Play]
+- **Wear OS and watch faces**: 1:1, at least 384 x 384 px, interface only, no device frames, extra text or backgrounds. [Play]
+- **Android XR**: 4 to 8 screenshots, 8:5 aspect ratio, PNG or JPEG up to 8 MB. Android Automotive OS (at least 2 portrait at 800 x 1,280 px and 2 landscape at 1,024 x 768 px when provided), Android TV (at least one) and the rest: read the same page. [Play]
+- **Eligibility for recommendation surfaces**: for apps at least four screenshots of 1080 px minimum, 16:9 landscape (minimum 1920 x 1080) or 9:16 portrait (minimum 1080 x 1920). [Play]
+- **Content**: captured footage of the app itself; taglines "should not take up more than 20% of the image"; no ranking, awards, testimonials, price or promotion wording ("Best", "#1", "Top", "New", "Discount", "Sale"); no call to action ("Download now"); no stretched, blurry or rotated images; a clean notification bar. Stylized shots that split the UI across several images are allowed, but "prioritize UI in the first three screenshots". [Play]
+- **Device frames**: the page forbids them only in the Wear OS and watch face rules and says nothing against them for phones (not stated either way, so not a confirmed permission). Whatever the frame, the screen pixels inside it stay real. [Play]
+
+Not verified: Apple's separate best-practices page for screenshots (linked from the specifications page) and Google's "Capture app screenshots for Google Play" page, which were not opened.

@@ -1,6 +1,7 @@
 window.STORY = {
   duration: 15,
   frame: 'browser',
+  align: 'center',
   colors: { page: '#F7F7F5', ink: '#1B1B1B', inkMuted: '#555555', accent: '#2F6FEB', accentSoft: '#DCE7FC', highlight: '#2F6FEB' },
   fonts: {
     heading: { family: 'Helvetica Neue', weight: 800 },

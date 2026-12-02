@@ -22,6 +22,9 @@ window.STILL = {
   images: [ /* { src: 'logo.png', x: 56, y: 40, w: 240, blend: 'multiply' } a plain picture with no card frame; multiply drops a logo's white box on a light background */ ],
   numbers: [ /* { n: 1, x: 710, y: 107, size: 44 } */ ],
   connectors: [ /* { d: 'M922 129 C990 140 1000 190 1000 246', dotEnd: true } */ ],
+  // device3d: { model: 'phone', src: 'shots/home.png', crop: [0, 0, 1170, 2532], x: 760, y: 80, w: 560, h: 900, pose: { rotX: 6, rotY: -24, z: 0 } },
+  //   a real screen on a 3D phone or laptop ('laptop'); an array draws several. Copy three.module.js, three.core.js and device3d.js
+  //   (skills/_shared/vendor/three/, skills/_shared/scripts/) beside this file, or set device3dDir. Needs render.cjs; scale: 1.1 enlarges, body: '#111418' recolours.
   badge: { x: 1200, y: 28, size: 220, icon: 'house' },   // null to omit; icon is 'house' or an SVG path in a 290x260 box centred on 160,135
   texts: [ /* { text: 'Record a payment', x: 56, y: 140, size: 74, weight: 700, w: 700, align: 'left', color: '#1f2a37', family: 'inherit' } */ ],
   chips: [ /* { text: 'Before', x: 56, y: 64, bg: '#e5e9ef', color: '#3c4756', size: 30 } */ ],
@@ -83,6 +86,40 @@ body{position:relative;overflow:hidden;font-family:var(--font)}
     body.appendChild(img);
   }
 
+  const loadImage = (src) => new Promise((ok, fail) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => fail(new Error('image not found: ' + src)); i.src = src; });
+  const drawDevice = async (d) => {
+    const dir = (S.device3dDir || '.').replace(/\/$/, '');
+    const [THREE, lib] = await Promise.all([import(dir + '/three.module.js'), import(dir + '/device3d.js')]);
+    const shot = await loadImage(d.src);
+    let source = shot, aspect = shot.naturalWidth / shot.naturalHeight;
+    if (d.crop) {
+      const [sx, sy, sw, sh] = d.crop, c = document.createElement('canvas');
+      c.width = sw; c.height = sh;
+      c.getContext('2d').drawImage(shot, sx, sy, sw, sh, 0, 0, sw, sh);
+      source = c; aspect = sw / sh;
+    }
+    const dpr = window.devicePixelRatio || 1, pw = Math.round(d.w * dpr), ph = Math.round(d.h * dpr);
+    const stage = lib.createStage(THREE, { width: pw, height: ph, supersample: Math.max(1, Math.min(2, 4096 / Math.max(pw, ph))), transparent: true });
+    const device = lib.createDevice(THREE, { model: d.model || 'phone', screenAspect: aspect, body: d.body });
+    device.setScreen(source);
+    const size = new THREE.Box3().setFromObject(device.group).getSize(new THREE.Vector3());
+    device.group.scale.setScalar(0.84 * Math.min(2 / size.y, 2 * (pw / ph) / size.x) * (d.scale || 1));
+    const pose = d.pose || {}, rad = Math.PI / 180;
+    device.group.position.set(pose.x || 0, pose.y || 0, pose.z || 0);
+    device.group.rotation.set((pose.rotX || 0) * rad, (pose.rotY || 0) * rad, 0);
+    stage.scene.add(device.group);
+    const flat = el('canvas', '', { position: 'absolute', left: d.x + 'px', top: d.y + 'px', width: d.w + 'px', height: d.h + 'px' });
+    flat.width = pw; flat.height = ph;
+    const ctx = flat.getContext('2d');
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(stage.render(), 0, 0, pw, ph);
+    if (S.background !== 'transparent' && d.shadow !== false) flat.style.filter = 'drop-shadow(0 26px 30px color-mix(in srgb,var(--inkDeep) 30%,transparent))';
+    body.appendChild(flat);
+    stage.renderer.dispose();
+  };
+  for (const d of [].concat(S.device3d || [])) await drawDevice(d);
+  if (S.device3d) body.dataset.device3d = 'done';
+
   const NS = 'http://www.w3.org/2000/svg';
   if (S.badge) {
     const { x, y, size: sz } = S.badge, cx = 160, cy = 135, R = 128, a0 = 192, a1 = 262;
@@ -122,7 +159,7 @@ body{position:relative;overflow:hidden;font-family:var(--font)}
     const sz = m.size || 44, n = el('div', 'n', { left: m.x + 'px', top: m.y + 'px', width: sz + 'px', height: sz + 'px', fontSize: sz * 0.45 + 'px', background: S.ink });
     n.textContent = m.n; body.appendChild(n);
   }
-  for (const c of S.chips || []) { const e = el('div', 'chip', { left: c.x + 'px', top: c.y + 'px', background: c.bg, color: c.color, fontSize: (c.size || 30) + 'px' }); e.textContent = c.text; body.appendChild(e); }
+  for (const c of S.chips || []) { const e = el('div', 'chip', { left: c.x + 'px', top: c.y + 'px', background: c.bg, color: c.color, fontSize: (c.size || 30) + 'px' }); if (c.align === 'center') e.style.transform = 'translateX(-50%)'; e.textContent = c.text; body.appendChild(e); }
   for (const x of S.texts || []) { const e = el('div', 't', { left: x.x + 'px', top: x.y + 'px', width: (x.w || S.width) + 'px', fontSize: x.size + 'px', fontWeight: x.weight || 600, color: x.color || S.inkDeep, textAlign: x.align || 'left', fontFamily: x.family || 'inherit' }); e.textContent = x.text; body.appendChild(e); }
   await document.fonts.ready;
   document.body.dataset.ready = '1';

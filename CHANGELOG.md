@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.511.0
+
+**`/motion-clip` films keep their text on one centre line, and can use 3D devices and title cards; `/product-still` makes covers and 3D hero images.**
+- `/motion-clip`: new films are centred. The starter story now sets `align: 'center'`, so captions, the hook and the subtitle pill sit on one centre line in square and wide cuts, and photo captions and explainer diagrams centre on the frame. `check` names any line that sits off centre. Films you already made render exactly as before unless you add `align: 'center'` to their story. A TikTok explainer leaves it out, because centred diagrams run into TikTok's buttons.
+- `/motion-clip`: `three: true` turns on a modelled 3D phone or laptop carrying your real screen (`device3d`), a 3D logo at the end (`lockup: { three: true }`), and 3D for the tilt and depth backgrounds. Copy the three files the skill names into the clip folder. If 3D can't load, the film falls back to the flat version and says so.
+- `/motion-clip`: `cards` adds full-frame title cards (two to eight centred words on one colour, cut, fade or wipe) between product close-ups, the way launch films from Linear, Notion and Raycast set their text.
+- `/motion-clip`: `verify` also checks the colour format, the colour tag, four sampled frames and the subtitle file. Each film can be delivered with a cover per shape.
+- `/product-still`: `film-cover.html` makes a film's cover in 16:9, 9:16 and 1:1, and the `device3d` key puts a real screenshot on a 3D phone or laptop for website heroes and link cards (`hero-3d.html` example). `series.mjs` takes `layout: 'centre'` to match a centred film. App Store and Google Play screenshot sizes are listed with their sources.
+- Update with `claude plugin update syafiqkit@syafiqkit`; nothing to regenerate.
+
 ## 1.510.54
 
 **`/score-loop` keeps a judge pair comparable; `/explainer-deck` reaches Google Slides without the Sheets tool.**

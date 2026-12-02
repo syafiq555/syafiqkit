@@ -21,6 +21,7 @@ const muted = S.muted || '#5a5a55';
 const chipBg = S.chipBg || '#e6efe8';
 const [PW, PH] = S.phoneSize || [1170, 2532];
 const label = S.label || '';
+const centred = S.layout === 'centre';
 const hOf = (crop, w) => Math.round(w * crop[3] / crop[2]);
 const fit = (crop, maxW, maxH) => Math.min(maxW, Math.round(maxH * crop[2] / crop[3]));
 
@@ -38,10 +39,11 @@ const TALL = { w: 1080, h: 1920, textX: 64, textW: 952, cardY: 420, phoneW: 560,
 
 function head(item, texts, chips, wide) {
   const L = wide ? WIDE : TALL, x = L.textX;
-  if (label) texts.push({ text: label, x, y: wide ? 92 : 86, size: wide ? 30 : 36, weight: 500, w: L.textW, color: muted });
-  if (item.chip) chips.push({ text: item.chip, x, y: wide ? 160 : 150, bg: chipBg, color: look.accent, size: wide ? 30 : 32 });
-  texts.push({ text: wide ? item.title : item.title.replace(/\n/g, ' '), x, y: wide ? 240 : 230, size: wide ? 54 : 60, weight: 700, w: L.textW, color: look.ink });
-  if (item.body) texts.push({ text: item.body, x, y: wide ? 420 : 400, size: wide ? 34 : 40, weight: 500, w: L.textW, color: look.ink });
+  const mid = centred ? { align: 'center' } : {}, chipMid = centred ? { x: x + L.textW / 2, align: 'center' } : {};
+  if (label) texts.push({ text: label, x, y: wide ? 92 : 86, size: wide ? 30 : 36, weight: 500, w: L.textW, color: muted, ...mid });
+  if (item.chip) chips.push({ text: item.chip, x, y: wide ? 160 : 150, bg: chipBg, color: look.accent, size: wide ? 30 : 32, ...chipMid });
+  texts.push({ text: wide ? item.title : item.title.replace(/\n/g, ' '), x, y: wide ? 240 : 230, size: wide ? 54 : 60, weight: 700, w: L.textW, color: look.ink, ...mid });
+  if (item.body) texts.push({ text: item.body, x, y: wide ? 420 : 400, size: wide ? 34 : 40, weight: 500, w: L.textW, color: look.ink, ...mid });
 }
 
 function beatWide(b) {
