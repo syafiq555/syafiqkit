@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.510.54
+
+**`/score-loop` keeps a judge pair comparable; `/explainer-deck` reaches Google Slides without the Sheets tool.**
+- `/score-loop`: a size floor now says whether it means font size or glyph height (read both ways, the same slide scored 1 and 2 in alternate rounds), and the retained and fresh judges get the same source list word for word, with a new baseline when one is added.
+- `/explainer-deck`: without the Google Sheets tool in a project, the same sign-in can upload, update, export and share the deck through Drive's API; a picture too small on a `screen` slide can go full width as an `image` visual.
+- `/explainer-deck` script: a flow branch note shrinks to fit its box, alternative cards on a one-screen journey stay a step smaller, and `caption` and `fill` are validated.
+- Update with `claude plugin update syafiqkit@syafiqkit`; nothing to regenerate.
+
 ## 1.510.53
 
 **`/explainer-deck`: a journey with nothing behind the scenes drops the "Out of sight" line.**

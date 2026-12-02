@@ -15,7 +15,7 @@ With syafiqkit's `gsheets` MCP:
 3. Sharing: once the user has said who should see it, `drive_file_share` with that id (`type` anyone, domain or user; `role` reader by default). It answers with who can now open the file. Sharing survives every `drive_file_update`.
 4. The sign-in writes only through `drive.file` (its `drive.readonly` scope can read others' files, not change them), so it can update only files it created. A deck someone else made can't be updated this way; upload a new one.
 
-Without the MCP, upload the .pptx by hand and open it with Google Slides. Check the render the same way.
+Without the MCP in this project, the same sign-in's refresh token (the server's config folder, `client.json` and `refresh.json`) can drive Drive REST from one `python3 -I` process, never printing the token: a multipart upload with metadata `mimeType: application/vnd.google-apps.presentation` converts the .pptx; a multipart `PATCH` to `upload/drive/v3/files/<id>` updates the same file; `files/<id>/export?mimeType=application/pdf` fetches Google's render; a `POST` to `files/<id>/permissions` (`{"type":"anyone","role":"reader"}`) shares it. Otherwise upload the .pptx by hand and open it with Google Slides. Check the render the same way.
 
 ## Checking what Google drew
 

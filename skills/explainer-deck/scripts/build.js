@@ -86,11 +86,12 @@ function checkVisual(v, where) {
     for (const g of count(v.to, 2, 4, where, 'groups')) { words(g.label, 6, `${where} group`); if (g.tag) words(g.tag, 4, `${where} tag`); }
     for (const g of [v.from, ...(v.to || [])]) items(count(g.items, 1, 6, where, 'items per box'), where);
   } else if (k === 'compare') {
+    if (v.fill !== undefined && typeof v.fill !== 'boolean') bad(where, 'compare fill must be true or false');
     for (const side of ['left', 'right']) {
       const c = v[side] || {};
       words(c.heading, 6, `${where} ${side} heading`);
       if (!TONES.has(c.tone)) bad(where, `${side} tone must be now, other, warn or same`);
-      if (c.caption) words(c.caption, 4, `${where} ${side} caption`);
+      if (c.caption !== undefined && c.caption !== '') words(c.caption, 4, `${where} ${side} caption`);
       for (const l of count(c.lines, 2, 5, `${where} ${side}`, 'lines')) words(l, 12, `${where} ${side} line`);
     }
   } else if (k === 'waterfall') {
@@ -117,7 +118,7 @@ function checkVisual(v, where) {
     for (const p of v.panels || []) {
       words(p.heading, 6, `${where} panel heading`);
       if (!TONES.has(p.tone)) bad(where, 'panel tone must be now, other, warn or same');
-      if (p.caption) words(p.caption, 4, `${where} panel caption`);
+      if (p.caption !== undefined && p.caption !== '') words(p.caption, 4, `${where} panel caption`);
       for (const g of count(p.groups, 1, 4, where, 'groups per panel')) {
         words(g.label, 6, `${where} group`);
         if (g.tag) words(g.tag, 4, `${where} tag`);

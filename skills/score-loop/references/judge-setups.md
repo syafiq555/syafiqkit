@@ -10,7 +10,7 @@ The trade-off, for the one line that goes to the user: a retained judge is less 
 
 ## The pair
 
-The retained one measures progress against its own list; the fresh one finds what nobody looked at yet. The pair earns its place through two separate contexts, not two models. The jury result often quoted for judge panels (Verga et al., arxiv.org/abs/2404.18796) drew its judges from "three disparate model families". No source tests a panel of Claude tiers, so extra judges on other tiers should not be expected to add the same gain. On the 12-round design run (21/11/2026, `worked-example.md`), the retained judge kept climbing while fresh-only judges had stalled.
+The retained one measures progress against its own list; the fresh one finds what nobody looked at yet. Both briefs carry the same source list, word for word: on 02/12/2026 only the fresh brief named the signed estimate, so the retained judge docked an in-scope line as a new promise. A source added mid-loop goes to both briefs, and that round is a new baseline. The pair earns its place through two separate contexts, not two models. The jury result often quoted for judge panels (Verga et al., arxiv.org/abs/2404.18796) drew its judges from "three disparate model families". No source tests a panel of Claude tiers, so extra judges on other tiers should not be expected to add the same gain. On the 12-round design run (21/11/2026, `worked-example.md`), the retained judge kept climbing while fresh-only judges had stalled.
 
 ## Reporting
 
@@ -63,7 +63,7 @@ Why the rubric takes its shape, from the runs that set it. Splitting criteria in
 
 ## Thresholds and readings
 
-Settled before round 1: which text a size or contrast check covers (on screenshots of an app, only text a ring or the voice points at, and the capital letter is what gets measured), and how a mid-transition frame is judged (on its settled frame). On a deck run (24/11/2026), two fresh judges failed text size by eye while a judge handed the PIL method measured every label above the line. The eyeballed blank-page figure on a 40-page manual is in `worked-example.md`.
+Settled before round 1: which text a size or contrast check covers (on screenshots of an app, only text a ring or the voice points at, and the capital letter is what gets measured), how a mid-transition frame is judged (on its settled frame), and what a size floor measures: font size and glyph ink height differ by about a third, so "12 px tall" read both ways scored the same slide 1 and 2 in alternate rounds (02/12/2026). On a deck run (24/11/2026), two fresh judges failed text size by eye while a judge handed the PIL method measured every label above the line. The eyeballed blank-page figure on a 40-page manual is in `worked-example.md`.
 
 ## Design skills in the batch
 

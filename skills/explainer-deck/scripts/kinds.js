@@ -44,7 +44,7 @@ module.exports = function makeKinds(ctx) {
       box(slide, { runs: [{ text: s.label, options: { bold: true, color: T.open } }], x: bx, y: by, w: bw, h: 0.85, fill: T.openBg, line: T.open, fontSize: fit(s.label, bw - 0.2, 0.75, 11.5, 8.5), dash: true });
       const room = x + w - bx - bw - 0.1;
       if (s.note && j === b.steps.length - 1 && room >= 1.3) slide.addText(s.note, txt({ x: bx + bw + 0.08, y: by, w: Math.min(2.4, room), h: 0.85, fontSize: 10.5, color: T.soft, valign: 'middle' }));
-      else if (s.note) slide.addText(s.note, txt({ x: bx, y: by + 0.88, w: bw, h: 0.42, fontSize: 10, color: T.soft, align: 'center' }));
+      else if (s.note) slide.addText(s.note, txt({ x: bx, y: by + 0.88, w: bw, h: 0.42, fontSize: fit(s.note, bw, 0.42, 10, 8.5), color: T.soft, align: 'center' }));
       if (j > 0) arrow(slide, bx - gap + 0.03, by + 0.42, bx - 0.03, by + 0.42, T.open);
     });
   }

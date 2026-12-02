@@ -46,7 +46,7 @@ module.exports = function makeJourney(ctx) {
       alts.forEach((m) => {
         const i = m.under - 1;
         slide.addShape(pres.shapes.LINE, { x: at(i) + cw / 2, y: cardY + cardH, w: 0, h: 0.18, line: { color: T.open, width: 1.25, dashType: 'dash', endArrowType: 'triangle' } });
-        momentCard(slide, m, `${m.under}b`, at(i), altY, cw, altH, ink, size - 1, oneScreen);
+        momentCard(slide, m, `${m.under}b`, at(i), altY, cw, altH, ink, size - (oneScreen ? 1.5 : 1), oneScreen);
       });
       lineY = altY + altH + 0.18;
     }
