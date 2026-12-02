@@ -102,6 +102,37 @@ describe("live transfer", () => {
     expect(readFileSync(join(s.remoteRoot, "synced", "a.txt"), "utf-8")).toBe("a\n");
   });
 
+  live("a relative file without --to lands at the same relative path under appPath", (s, run) => {
+    const { code } = run("--scp", SERVER_ID, "./src/utils/scp-dest.ts");
+
+    expect(code).toBe(0);
+    expect(readFileSync(join(s.remoteRoot, "src", "utils", "scp-dest.ts"), "utf-8")).toBe(
+      readFileSync(join(REPO_ROOT, "src", "utils", "scp-dest.ts"), "utf-8")
+    );
+  });
+
+  live("a relative directory without --to is mirrored under appPath", (s, run) => {
+    const { code } = run("--sync", SERVER_ID, "./src/sync");
+
+    expect(code).toBe(0);
+    expect(existsSync(join(s.remoteRoot, "src", "sync", "executor.ts"))).toBe(true);
+    expect(existsSync(join(s.remoteRoot, "src", "sync", "sync"))).toBe(false);
+  });
+
+  live("a ../ source without --to sends that file, not a namesake under the cwd", (s) => {
+    const sibling = join(REPO_ROOT, "..", "remote-cli-parent-probe.txt");
+    writeFileSync(sibling, "from-parent\n");
+
+    try {
+      const { code } = runCliLive(s.knownHostsPath, LIVE_TIMEOUT_MS, "--scp", SERVER_ID, "../remote-cli-parent-probe.txt");
+
+      expect(code).toBe(0);
+      expect(readFileSync(join(s.remoteRoot, "remote-cli-parent-probe.txt"), "utf-8")).toBe("from-parent\n");
+    } finally {
+      rmSync(sibling, { force: true });
+    }
+  });
+
   live("the real known_hosts is never written", (s, run) => {
     run("--scp", SERVER_ID, FILE, "--to", "kh/payload.txt");
 

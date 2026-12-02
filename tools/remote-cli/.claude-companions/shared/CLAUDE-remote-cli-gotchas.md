@@ -50,13 +50,12 @@ Indexed by error or symptom. Use when a `remote` invocation fails. Supported pla
 
 | Error/Symptom | Issue | Fix |
 |---------------|-------|-----|
-| rsync flattens directory structure | Without `-R`, rsync only preserves last path component | Use `--relative` with `.` marker: `/cwd/./relative/path` (GNU rsync form; see the next row) |
-| An upload without `--to` prints `Sent ... -> appPath/<relative path>` but the file lands at `appPath/<full local path>` | **Open defect**: macOS openrsync ignores the `/./` marker that `buildRelativePaths` (`src/sync/executor.ts`) relies on. Reproduced 03/12/2026 through the CLI against the loopback test `sshd` (exit 0); GNU rsync not tested. The offline specs assert only the command string | Upload with `--to <remote-path>`. The code fix is to stop relying on the marker |
-| Dropping `-R` for an explicit destination doesn't work | `DEFAULT_RSYNC_FLAGS = "-avzR --progress"` fuses `R` into a flag **string**, and `--flags` replaces it wholesale | String surgery on the resolved flags (`stripRelativeFlag`), not skipping a `push()` |
+| An upload lands at `appPath/<full local path>` while `Sent` names the intended path | macOS openrsync ignores the `/./` marker of `--relative` mirroring (reproduced 03/12/2026 against the loopback test `sshd`, exit 0). The offline specs assert only the command string, so they passed | Never rely on `--relative`: resolve the destination and send the absolute source to it (`buildTransferPaths`). Prove path changes with a live spec |
+| `-R` comes back through `--flags` | `--flags` replaces the default flag **string** wholesale, and `R` can be fused into a token | String surgery on the resolved flags (`stripRelativeFlag`) |
 | A directory lands one level too deep (`releases/build/build/`) | rsync's `src` vs `src/` decides nesting vs contents | Append `/` for a directory source. Verify with local `rsync -n` between two temp dirs; no SSH needed |
 | `--mkpath` not recognised on macOS | macOS 15+ ships **openrsync**, not GNU rsync | Don't rely on `--mkpath`; chain the mkdir into rsync's remote command via `--rsync-path` (`buildMkdirChain()`) |
 | `Upload failed (rsync exit N)` with a hint about status 127 | Exit 127 from the child means the server has no `rsync`; any other status means the transfer may be missing or incomplete, as the message says. "Sent" prints only on exit 0 | Exit 127: install rsync on the server, or use scp through the SSH alias |
-| A `vendor/`, `.env` or `.DS_Store` file never arrives, or `Sent` prints with nothing sent | `executeSync` always excludes `.git`, `node_modules`, `vendor`, `.env` and `.DS_Store` (`DEFAULT_EXCLUDES`, `src/sync/executor.ts`); `--exclude` adds to them and `--flags` does not clear them. An explicit file source named `.env` is skipped by rsync (`skipping excluded file`) and rsync exits 0, so the CLI prints `Sent` though nothing was sent (rsync part reproduced with local openrsync 03/12/2026; CLI line from reading `src/sync/executor.ts`). A directory given with `--to` whose own name is `vendor` has its contents sent, since excludes are relative to the transfer root (reproduced locally). The mirrored relative form skips a `.env` source | Intended for the excluded set. Send such a file through the stdin pipe instead: `remote <server> "cat > <remote-path>" < <file>`. Do not trust `Sent` for an excluded `.env` source |
+| A `vendor/`, `.env` or `.DS_Store` file never arrives, or `Sent` prints with nothing sent | `executeSync` always excludes `.git`, `node_modules`, `vendor`, `.env` and `.DS_Store` (`DEFAULT_EXCLUDES`, `src/sync/executor.ts`); `--exclude` adds to them and `--flags` does not clear them. An explicit file source named `.env` is skipped by rsync (`skipping excluded file`) and rsync exits 0, so the CLI prints `Sent` though nothing was sent (rsync part reproduced with local openrsync 03/12/2026; CLI line from reading `src/sync/executor.ts`). A directory source whose own name is `vendor` has its contents sent, with or without `--to`, since excludes are relative to the transfer root (reproduced locally) | Intended for the excluded set. Send such a file through the stdin pipe instead: `remote <server> "cat > <remote-path>" < <file>`. Do not trust `Sent` for an excluded `.env` source |
 
 ---
 
@@ -88,8 +87,6 @@ Extract with 7-Zip (two-step: .zst → .tar → contents), copy `usr/bin/*` to `
 | Error/Symptom | Issue | Fix |
 |---|---|---|
 | `remote <server> ls -l` prints the server list instead of running | `parseArgs` checks `--help`/`-h`, `--list`/`-l` and `--edit`/`-e` anywhere in argv, so an unquoted flag the remote command owns is taken as the CLI's own | Quote the command: `remote <server> "ls -l"` |
-| `--help` says `--flags` overrides `-avz --progress` | The help text is stale; the real default is `-avzR --progress` (`DEFAULT_RSYNC_FLAGS`, `src/sync/executor.ts`). Reported, not fixed | Read `DEFAULT_RSYNC_FLAGS` for the truth |
-
 ## Testing {#testing}
 
 | Error/Symptom | Issue | Fix |

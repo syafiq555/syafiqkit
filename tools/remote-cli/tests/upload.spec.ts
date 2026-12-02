@@ -179,9 +179,9 @@ describe("--scp construction", () => {
       expect: ['--rsync-path=mkdir -p "/var/www/app/releases/bundle" && rsync'],
     },
     {
-      name: "a mirrored destination adds no mkdir chain",
-      args: ["--scp", "testbox", "./package.json", "--dry-run"],
-      reject: ["--rsync-path"],
+      name: "a mirrored destination creates its remote parent too",
+      args: ["--scp", "testbox", "./src/types.ts", "--dry-run"],
+      expect: ['--rsync-path=mkdir -p "/var/www/app/src" && rsync', "@192.0.2.1:/var/www/app/src/types.ts"],
     },
   ]);
 });
@@ -189,13 +189,13 @@ describe("--scp construction", () => {
 describe("rsync command construction", () => {
   runCases([
     {
-      name: "a relative source keeps --relative and the '.' marker",
+      name: "a relative source is sent to its mirrored path without --relative",
       args: ["--sync", "testbox", "./src", "--dry-run"],
-      expect: ["rsync -avzR", `${REPO_ROOT}/./src`, "@192.0.2.1:/var/www/app"],
+      expect: ["rsync -avz ", `${REPO_ROOT}/src/ `, "@192.0.2.1:/var/www/app/src"],
     },
     {
-      name: "an explicit destination drops the fused R from -avzR",
-      args: ["--sync", "testbox", DIR, "--to", "releases/bundle", "--dry-run"],
+      name: "a fused R passed through --flags is dropped",
+      args: ["--sync", "testbox", DIR, "--to", "releases/bundle", "--flags", "-avzR", "--dry-run"],
       expect: ["rsync -avz "],
       reject: ["-avzR"],
     },

@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.514.4
+
+**`remote` uploads without `--to` land in the right folder again.**
+- `remote --sync` and `remote --scp` without `--to`: on macOS, files went into a wrong nested folder under the app path while the command reported success. `./src/app.js` now lands at `<app path>/src/app.js`. If you uploaded this way from a Mac, check the server for a stray folder tree under the app path (it starts with your local `/Users/...` path) and that the real files are up to date.
+- A `../file` source without `--to` now sends that file.
+- An `--exclude` pattern containing a slash is now matched from inside the folder you send.
+- The `--to` warning from 1.514.2 no longer applies.
+- Update with `claude plugin update syafiqkit@syafiqkit`. If `remote` runs from the marketplace clone, the update brings the fix.
+
 ## 1.514.3
 
 **`/update-plugin` is shorter, so its whole body now survives a long session.**

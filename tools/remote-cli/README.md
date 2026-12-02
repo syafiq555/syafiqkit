@@ -17,7 +17,7 @@ Quote the command. `remote prod ls -l` reads `-l` as `remote`'s own flag and lis
 
 Uploads skip any `.git`, `node_modules`, `vendor`, `.env` and `.DS_Store` found inside what you send. `--exclude` adds more patterns, and `--flags` replaces rsync's default flags but not this list. Uploading a `.env` file on its own sends nothing, even though `remote` still prints `Sent`. To send such a file, pipe it over stdin instead: `remote prod "cat > /var/www/app/.env" < .env`. This overwrites the file on the server, so use the exact server id and check the result.
 
-On macOS, always upload with `--to <remote-path>`. Without it the files currently land in the wrong folder (under `appPath` followed by your full local path) even though `remote` prints `Sent` with the expected path.
+Without `--to`, a relative path lands at the same relative path under `appPath` (a leading `./` or `../` is dropped). An `--exclude` pattern that contains a slash is matched from inside the folder you send.
 
 ## Setup
 

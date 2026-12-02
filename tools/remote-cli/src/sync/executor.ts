@@ -1,6 +1,6 @@
 import { spawn } from "child_process";
 import { existsSync, statSync } from "fs";
-import { dirname, isAbsolute, resolve } from "path";
+import { dirname, resolve } from "path";
 import type { ConnectionInfo, JumpHost } from "../types.ts";
 import {
   colors,
@@ -15,7 +15,7 @@ import {
 } from "../utils/index.ts";
 import { RsyncError, LocalPathError, PathValidationError } from "../errors.ts";
 
-const DEFAULT_RSYNC_FLAGS = "-avzR --progress";
+const DEFAULT_RSYNC_FLAGS = "-avz --progress";
 const DEFAULT_EXCLUDES = [".git", "node_modules", "vendor", ".env", ".DS_Store"];
 
 export interface SyncOptions {
@@ -154,22 +154,18 @@ function buildRsyncArgs(
   destination: Destination
 ): string[] {
   const { remotePath, dirSource } = destination;
-  const explicitDest = isAbsolute(options.localPath) || options.to !== undefined;
   const flags = options.rsyncFlags || DEFAULT_RSYNC_FLAGS;
   const args = flags
     .split(/\s+/)
     .filter(Boolean)
-    .map((flag) => (explicitDest ? stripRelativeFlag(flag) : flag))
+    .map(stripRelativeFlag)
     .filter(Boolean);
 
   if (options.dryRun) {
     args.push("-n");
   }
 
-  if (explicitDest) {
-    args.push(buildMkdirChain(dirSource ? remotePath : dirname(remotePath)));
-  }
-
+  args.push(buildMkdirChain(dirSource ? remotePath : dirname(remotePath)));
   args.push("-e", sshCommand);
 
   for (const exclude of DEFAULT_EXCLUDES) {
@@ -179,9 +175,7 @@ function buildRsyncArgs(
     args.push("--exclude", exclude);
   }
 
-  const { source, dest } = explicitDest
-    ? buildExplicitPaths(connInfo, destination)
-    : buildRelativePaths(connInfo, options);
+  const { source, dest } = buildTransferPaths(connInfo, destination);
 
   args.push(source, dest);
 
@@ -221,7 +215,7 @@ function isDirectory(absLocalPath: string): boolean {
   }
 }
 
-function buildExplicitPaths(
+function buildTransferPaths(
   connInfo: ConnectionInfo,
   destination: Destination
 ): { source: string; dest: string } {
@@ -232,19 +226,6 @@ function buildExplicitPaths(
   return {
     source: `${toPosixPath(absLocalPath)}${suffix}`,
     dest: `${connInfo.config.username}@${connInfo.config.host}:${remotePath}`,
-  };
-}
-
-function buildRelativePaths(
-  connInfo: ConnectionInfo,
-  options: SyncOptions
-): { source: string; dest: string } {
-  // rsync "." marker for --relative: /absolute/base/./relative/path
-  const relativePart = options.localPath.replace(/^\.\.?\//, "");
-
-  return {
-    source: `${toPosixPath(process.cwd())}/./${relativePart}`,
-    dest: `${connInfo.config.username}@${connInfo.config.host}:${connInfo.appPath}`,
   };
 }
 
