@@ -50,6 +50,7 @@ module.exports = function makeJourney(ctx) {
       });
       lineY = altY + altH + 0.18;
     }
+    if (!(j.behind || []).length) return;
     slide.addShape(pres.shapes.LINE, { x, y: lineY, w, h: 0, line: { color: T.soft, width: 1, dashType: 'dash' } });
     const by = lineY + 0.3, bh = bottom - by;
     const groups = {};

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.510.53
+
+**`/explainer-deck`: a journey with nothing behind the scenes drops the "Out of sight" line.**
+- A journey with no `behind` cards no longer draws an empty dashed line and label under the moments.
+- Update with `claude plugin update syafiqkit@syafiqkit`; nothing to regenerate.
+
 ## 1.510.52
 
 **`/pull-db`'s staging refresh flushes the object cache straight after the load, so no setting write is silently skipped.**
