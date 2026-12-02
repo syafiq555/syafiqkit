@@ -42,6 +42,21 @@ body{position:relative;overflow:hidden;font-family:var(--font)}
   Object.assign(body.style, { width: S.width + 'px', height: S.height + 'px', background: S.background });
   for (const [k, v] of [['--ink', S.ink], ['--inkDeep', S.inkDeep], ['--accent', S.accent], ['--font', S.font || 'system-ui, sans-serif']]) body.style.setProperty(k, v);
   const el = (tag, cls, css) => { const e = document.createElement(tag); if (cls) e.className = cls; Object.assign(e.style, css || {}); return e; };
+  const ICON_SCALE = 0.72, ICON_CORNER = 0.2237;
+  const solidSquare = (img, whiteIsMargin) => {
+    if (Math.abs(img.naturalWidth / img.naturalHeight - 1) > 0.05) return false;
+    try {
+      const n = 64, edge = 3, mid = Math.round(n * 0.3), span = Math.round(n * 0.4);
+      const c = document.createElement('canvas'); c.width = c.height = n;
+      const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0, n, n);
+      const shows = (x, y, w, h) => {
+        const p = g.getImageData(x, y, w, h).data;
+        for (let i = 0; i < p.length; i += 4) if (p[i + 3] > 128 && !(whiteIsMargin && p[i] > 240 && p[i + 1] > 240 && p[i + 2] > 240)) return true;
+        return false;
+      };
+      return shows(mid, 0, span, edge) && shows(mid, n - edge, span, edge) && shows(0, mid, edge, span) && shows(n - edge, mid, edge, span);
+    } catch (e) { console.warn('cover: could not read the logo to check for a solid icon', e); return false; }
+  };
   const naturalWidth = (src) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i.naturalWidth); i.onerror = () => ok(0); i.src = src; });
 
   if (S.background !== 'transparent') for (const g of S.glows || [])
@@ -71,6 +86,10 @@ body{position:relative;overflow:hidden;font-family:var(--font)}
   for (const im of S.images || []) {
     const img = el('img', '', { position: 'absolute', left: im.x + 'px', top: im.y + 'px', width: im.w + 'px', mixBlendMode: im.blend || 'normal' });
     await new Promise((ok, fail) => { img.onload = ok; img.onerror = () => fail(new Error('image not found: ' + im.src)); img.src = im.src; });
+    if (im.icon && solidSquare(img, im.icon === 'whiteIsMargin')) {
+      const side = im.w * ICON_SCALE;
+      Object.assign(img.style, { width: side + 'px', left: im.x + (im.w - side) / 2 + 'px', top: im.y + im.w - side + 'px', borderRadius: side * ICON_CORNER + 'px' });
+    }
     body.appendChild(img);
   }
 

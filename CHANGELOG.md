@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.514.0
+
+**`/motion-clip` asks before title cards change size, and a solid app icon looks like an app icon on the end screen and cover.**
+- `/motion-clip`: each title card shrinks its own long line to fit, so one card can come out smaller than the rest. When one does (15% or more), the storyboard from `node render.mjs board` now prints an **Ask** line to put to the person the film is for, and `check` warns. If they want the cards to match, add `cardSize: 'shared'` to the story: every card takes one shrink and a card you set larger with `size` stays larger. Leave it out and cards behave as before.
+- `/motion-clip`: a logo exported as a full square app icon (the way Apple and Google Play ask for one) no longer runs into the product name on the end screen. It is found automatically, drawn at a size balanced against the name and given a phone's rounded corners. Any other logo whose artwork reaches down into the name pushes the name below it.
+- `/motion-clip`: `cover.mjs` gives a solid square icon the same corners and size, and a JPG logo or screen no longer overlaps the cover's headline.
+- A logo that fails to load for the icon check now shows as a `check` warning, and a card `size` that is not a number stops the render with one line naming it.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Films and covers whose logo has transparent space around it render exactly as before. Re-render a film or cover only if its logo is a solid square or a JPG.
+
 ## 1.513.0
 
 **`/motion-clip` films can be centred on TikTok too, start from a launch-film starter, and get their covers in one command.**

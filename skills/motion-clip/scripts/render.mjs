@@ -294,6 +294,19 @@ const TEXT_HOOK = () => {
   }
 };
 
+function unevenCards() {
+  if (window.STORY.cardSize === 'shared' || !window.cardShrinks) return null;
+  const cards = window.cardShrinks();
+  let worst = null;
+  for (const c of cards) {
+    const peers = cards.filter((p) => p.size === c.size);
+    if (peers.length < 2) continue;
+    const smaller = Math.round((1 - c.shrink / Math.max(...peers.map((p) => p.shrink))) * 100);
+    if (smaller >= 15 && (!worst || smaller > worst.smaller)) worst = { ...c, smaller };
+  }
+  return worst;
+}
+
 function productMoment() {
   const s = window.STORY;
   const name = s.lockup && String(s.lockup.name || '').trim().toLowerCase();
@@ -410,9 +423,11 @@ try {
     });
     const cell = (x) => String(x).replace(/\|/g, '/').replace(/\n/g, ' ');
     const product = productLine(await page.evaluate(productMoment), PRESET === 'google-play' ? 10 : 3);
+    const uneven = await page.evaluate(unevenCards);
     const md = [
       `# Storyboard (${rows.duration} s${rows.subtitles ? ', spoken words shown as captions' : ''})`, '',
       `${product.late ? '**Late:** ' : ''}${product.line[0].toUpperCase()}${product.line.slice(1)}.`, '',
+      ...(uneven ? [`**Ask:** the card "${uneven.text}" comes out ${uneven.smaller}% smaller than another card of the same size because its line is longer. Shorten that line, or make every card the same size (\`cardSize: 'shared'\`, which shrinks the others to match)?`, ''] : []),
       '| Time (s) | Beat | What the viewer sees or hears |', '|---|---|---|',
       ...rows.rows.map((r) => `| ${r.map(cell).join(' | ')} |`), '',
     ].join('\n');
@@ -625,6 +640,10 @@ try {
       warnings.push(`${x.what} "${x.text}" is on screen ${shown.toFixed(2)} s from ${x.from.toFixed(2)} s, ${fast ? `${(x.text.length / shown).toFixed(0)} characters a second against a limit of 20` : `under the ${x.what === 'subtitle' ? '5/6 s' : '5/6 s and 0.3 s a word'} needed to read it`}: ${fix}`);
     }
     if (brief.length > 6) warnings.push(`${brief.length - 6} more pieces of text are too short to read`);
+    const probeFailed = await page.evaluate(() => window.logoProbeFailed);
+    if (probeFailed) warnings.push(`the logo could not be read (${probeFailed}), so the end screen skipped the solid-icon check and draws the logo as before: serve the film from its own folder through render.mjs`);
+    const uneven = await page.evaluate(unevenCards);
+    if (uneven) warnings.push(`card "${uneven.text}" at ${uneven.from.toFixed(2)} s renders ${uneven.smaller}% smaller than another card of the same size, because its longest line had to shrink to fit: shorten or split that line, or, if the user wants every card the same size, set cardSize: 'shared'`);
     for (const x of text.items.filter((i) => i.what === 'card' && i.cardWords > 8)) warnings.push(`card "${x.text}" at ${(x.from - 0.1).toFixed(2)} s has ${x.cardWords} words: a full-frame card reads at a glance with 8 or fewer, so cut words or split it into two cards`);
     if (text.items.length && !brief.length) passed.push(`all ${text.items.length} pieces of text stay up long enough to read`);
     if (!text.pace.length) {

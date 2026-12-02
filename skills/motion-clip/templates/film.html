@@ -110,7 +110,9 @@ function start() {
       throw new Error(`STORY.cards[${i}] needs numeric from and to with to after from, and rows as a list of strings or [text, colour] pairs`);
     }
     if (c.via != null && !['cut', 'fade', 'wipe'].includes(c.via)) throw new Error(`STORY.cards[${i}].via must be cut, fade or wipe, got "${c.via}"`);
+    if (c.size != null && !(Number(c.size) > 0)) throw new Error(`STORY.cards[${i}].size must be a number above 0, got "${c.size}"`);
   });
+  if (STORY.cardSize != null && !['each', 'shared'].includes(STORY.cardSize)) throw new Error(`STORY.cardSize must be each or shared, got "${STORY.cardSize}"`);
   if (STORY.subtitles === true) STORY.subtitles = {};
   STORY.explainer = STORY.explainer || [];
   if (STORY.explainerMotion === 'type') EXIT = 0.05;
@@ -906,6 +908,39 @@ function captions(t) {
 
 const CARD_SPAN = { cut: 0, fade: 0.25, wipe: 0.35 };
 
+function cardFit() {
+  return tiktokCentred() ? W * TIKTOK_SAFE.width * 0.9 : W * 0.84;
+}
+
+function cardBase(c) {
+  return Math.min(W, H) * 0.075 * (c.size ?? 1);
+}
+
+function cardWidest(c) {
+  g.save();
+  g.font = font(cardBase(c));
+  const widest = Math.max(...c.rows.map((row) => g.measureText(Array.isArray(row) ? row[0] : row).width));
+  g.restore();
+  return widest;
+}
+
+function cardShrink(c) {
+  const widest = cardWidest(c), fit = cardFit();
+  return widest > fit ? fit / widest : 1;
+}
+
+let sharedCardShrink = null;
+function cardSizeFor(c) {
+  if (STORY.cardSize !== 'shared') {
+    const base = cardBase(c), widest = cardWidest(c), fit = cardFit();
+    return widest > fit ? base * fit / widest : base;
+  }
+  sharedCardShrink ??= Math.min(...STORY.cards.map(cardShrink));
+  return cardBase(c) * sharedCardShrink;
+}
+
+window.cardShrinks = () => STORY.cards.map((c) => ({ from: Number(c.from), size: Number(c.size ?? 1), text: c.rows.map((row) => (Array.isArray(row) ? row[0] : row)).join(' '), shrink: cardShrink(c) }));
+
 function cards(t) {
   for (const c of STORY.cards) {
     const via = c.via || 'cut';
@@ -917,14 +952,9 @@ function cards(t) {
     if (via === 'wipe') shift = Math.max(0, 1 - snappy(t - from)) * W - easeInOut((t - to) / span) * W;
     if (alpha <= 0) continue;
     if (Math.abs(shift) < 1.5) shift = 0;
-    const base = Math.min(W, H) * 0.075 * (c.size ?? 1);
-    const fit = tiktokCentred() ? W * TIKTOK_SAFE.width * 0.9 : W * 0.84;
+    const fit = cardFit();
     const cardX = centreX();
-    g.save();
-    g.font = font(base);
-    const widest = Math.max(...c.rows.map((row) => g.measureText(Array.isArray(row) ? row[0] : row).width));
-    g.restore();
-    const size = widest > fit ? base * fit / widest : base;
+    const size = cardSizeFor(c);
     const lead = size * 1.12;
     const firstY = H / 2 - (c.rows.length - 1) * lead / 2 + size * 0.36;
     g.save();
@@ -1190,6 +1220,39 @@ function numberScene(t) {
   });
 }
 
+const ICON_SCALE = 0.72, ICON_CORNER = 0.2237, ICON_GAP = 0.28;
+let logoArt = null;
+function logoShape() {
+  if (logoArt) return logoArt;
+  logoArt = { square: false, bottom: 0 };
+  try {
+    const n = 64, edge = 3, mid = Math.round(n * 0.3), span = Math.round(n * 0.4);
+    const probe = document.createElement('canvas');
+    probe.width = probe.height = n;
+    const pg = probe.getContext('2d', { willReadFrequently: true });
+    pg.drawImage(img.logo, 0, 0, n, n);
+    const px = pg.getImageData(0, 0, n, n).data;
+    const whiteVanishes = (STORY.logoBlend || 'multiply') === 'multiply';
+    const shows = (x, y) => {
+      const i = (y * n + x) * 4;
+      const nearWhite = px[i] > 240 && px[i + 1] > 240 && px[i + 2] > 240;
+      return px[i + 3] > 128 && !(whiteVanishes && nearWhite);
+    };
+    const any = (x0, y0, w, h) => {
+      for (let y = y0; y < y0 + h; y++) for (let x = x0; x < x0 + w; x++) if (shows(x, y)) return true;
+      return false;
+    };
+    let bottom = 0;
+    for (let y = n - 1; y >= 0 && !bottom; y--) if (any(0, y, n, 1)) bottom = (y + 1) / n;
+    const square = any(mid, n - edge, span, edge) && any(mid, 0, span, edge) && any(0, mid, edge, span) && any(n - edge, mid, edge, span);
+    logoArt = { square, bottom };
+  } catch (e) {
+    console.warn('lockup: could not read the logo to check for a solid icon', e);
+    window.logoProbeFailed = String(e.message || e);
+  }
+  return logoArt;
+}
+
 function lockup(t) {
   const lk = STORY.lockup;
   if (!lk) return;
@@ -1213,12 +1276,26 @@ function lockup(t) {
     drawSlab(slab, t, lk, p);
     drop = wordmark ? (slab.h - logoH) / 2 : slab.h / 2 + word * 0.95 - (size * 0.42 + word * 0.6);
   } else if (img.logo) {
+    const art = wordmark ? { square: false, bottom: 0 } : logoShape();
+    const nameAt = size * 0.42 + word * 0.6;
+    const capTop = nameAt - word * 0.72;
+    const icon = size * ICON_SCALE;
+    const artBottom = (art.bottom - 0.5) * size;
+    if (art.square) drop = icon / 2 + icon * ICON_GAP + word * 0.72 - nameAt;
+    else if (artBottom > capTop - size * 0.04) drop = artBottom + size * ICON_GAP * 0.5 - capTop;
     g.save();
     g.translate(cx, cy);
     g.scale(p, p);
-    g.globalCompositeOperation = wordmark ? 'source-over' : (STORY.logoBlend || 'multiply');
-    if (wordmark) g.drawImage(img.logo, -logoW / 2, -logoH / 2, logoW, logoH);
-    else g.drawImage(img.logo, -size / 2, -size / 2, size, size);
+    if (art.square) {
+      g.beginPath();
+      g.roundRect(-icon / 2, -icon / 2, icon, icon, icon * ICON_CORNER);
+      g.clip();
+      g.drawImage(img.logo, -icon / 2, -icon / 2, icon, icon);
+    } else {
+      g.globalCompositeOperation = wordmark ? 'source-over' : (STORY.logoBlend || 'multiply');
+      if (wordmark) g.drawImage(img.logo, -logoW / 2, -logoH / 2, logoW, logoH);
+      else g.drawImage(img.logo, -size / 2, -size / 2, size, size);
+    }
     g.restore();
   }
   const opts = { align: 'center', maxWidth: tiktokCentred() ? W * TIKTOK_SAFE.width * 0.94 : W * 0.9 };

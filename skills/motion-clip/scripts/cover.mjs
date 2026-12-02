@@ -41,10 +41,27 @@ const loadStory = (width, height) => {
   return window.STORY;
 };
 
-const pngSize = (file) => {
+const jpegSize = (b) => {
+  let i = 2;
+  while (i + 9 < b.length && b[i] === 0xff) {
+    const marker = b[i + 1], length = b.readUInt16BE(i + 2);
+    if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) return { w: b.readUInt16BE(i + 7), h: b.readUInt16BE(i + 5), type: 'image/jpeg' };
+    i += 2 + length;
+  }
+  return null;
+};
+
+const imageSize = (file) => {
   const b = readFileSync(file);
+  if (b.length > 4 && b[0] === 0xff && b[1] === 0xd8) return jpegSize(b);
   if (b.length < 24 || b.readUInt32BE(0) !== 0x89504e47) return null;
-  return { w: b.readUInt32BE(16), h: b.readUInt32BE(20) };
+  return { w: b.readUInt32BE(16), h: b.readUInt32BE(20), type: 'image/png' };
+};
+
+const logoImage = (story, logoSize, square) => {
+  if (!square) return { src: story.logo };
+  const inline = `data:${logoSize.type};base64,${readFileSync(path.resolve(story.logo)).toString('base64')}`;
+  return { src: inline, icon: (story.logoBlend || 'multiply') === 'multiply' ? 'whiteIsMargin' : 'solid' };
 };
 
 const colorOf = (story, key, fallback) => story.colors?.[key] || (/^(#|rgb|hsl)/i.test(key || '') ? key : fallback);
@@ -78,8 +95,8 @@ const screenFor = (story) => {
   const file = entry.file || `assets/screens/${name}.png`;
   readable(file, `screen "${name}"`);
   if (/(^|[\\/])placeholder[\\/]/.test(file) || /(^|[\\/])placeholder[\\/]/.test(story.logo || '')) warnOnce('cover: the cover still uses the starter\'s placeholder screen or logo; swap in yours (story logo, screens or photos, and cover.words)');
-  const size = pngSize(path.resolve(file)) || (story.shot ? { w: story.shot.w, h: story.shot.h } : null);
-  if (!size) fail(`screen "${name}" is not a PNG and the story has no shot size: ${file}`);
+  const size = imageSize(path.resolve(file)) || (story.shot ? { w: story.shot.w, h: story.shot.h } : null);
+  if (!size) fail(`screen "${name}" is not a PNG or JPEG and the story has no shot size: ${file}`);
   return { file, size };
 };
 
@@ -101,7 +118,7 @@ const buildPage = (shape, story) => {
   if (words > MAX_WORDS) warnOnce(`cover: the hook is ${words} words (more than ${MAX_WORDS}); set cover.words in story.js to a shorter form`);
   if (story.logo) readable(story.logo, 'logo');
   else warnOnce('cover: the story has no logo, so the covers carry none');
-  const logoSize = story.logo ? pngSize(path.resolve(story.logo)) : null;
+  const logoSize = story.logo ? imageSize(path.resolve(story.logo)) : null;
   const { file: screenFile, size: shot } = screenFor(story);
   const faces = fontFaces(story);
   const heading = faces.find((x) => x.slot === 'heading');
@@ -127,7 +144,7 @@ const buildPage = (shape, story) => {
     background: `linear-gradient(180deg, ${page} 40%, color-mix(in srgb, ${glow} 85%, ${page}) 100%)`,
     glows: [],
     accent, ink, inkDeep: ink, font,
-    images: story.logo ? [{ src: story.logo, x: (f.width - logoW) / 2, y: logoY, w: logoW }] : [],
+    images: story.logo ? [{ ...logoImage(story, logoSize, squareLogo), x: (f.width - logoW) / 2, y: logoY, w: logoW }] : [],
     cards: [{ src: screenFile, crop: [0, 0, shot.w, shot.h], x: phoneX, y: Math.max(f.phoneY + (shape === '16x9' ? 24 : 0), titleY + lines.length * f.titleSize * 1.15 + f.height * 0.03), w: phoneW, radius: f.radius, lift: true }],
     texts: lines.map((l, i) => ({ text: l.text, x: 0, y: titleY + i * f.titleSize * 1.15, size: f.titleSize, weight: heading?.weight || 800, w: f.width, align: 'center', color: l.color })),
     fit: { size: f.titleSize, maxW, y: titleY },
