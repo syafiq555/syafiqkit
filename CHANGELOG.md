@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.518.2
+
+**`/score-loop` with a retained and a fresh judge ends when the retained judge reaches the band and the fresh one is within 3 points.**
+- Before, both had to reach the band in the same round. On a six-round screen run the retained judges sat at 18 to 19 from round 4 while each fresh judge, opening pages the retained one never saw, scored 2 to 6 under and peaked at 16, so the loop could only end at its cap.
+- The fresh judge still guards against a lenient retained one: a gap over 3 points is printed on the round line and keeps the loop going, and its findings, checked against the source, join the next build. The drift check (a closed item found again reopens) is unchanged.
+- Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.518.1
 
 **`/gchat-format` splits a post whose findings reach two teams.**
