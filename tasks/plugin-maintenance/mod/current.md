@@ -16,7 +16,7 @@ Last updated: 2026-11-29 (row 48 skill limits, 1.506.0 pushed as abc2aba, not ye
 **Where we are**: The mod is a Claude Code mod inside the main plugin: a band above the prompt, a `/task-docs` reader, a `/changes` source-control view, an image gallery, an Enhance button, Typst-rendered task docs, pictures under Claude's terminal answers, and each image Claude reads drawn under its Read row (row 44).
 
 **Immediate next actions (in order)**:
-- **First: `/ship` 1.514.6** (line count, and every skill that writes a CLAUDE.md reports one over its limit; scored 19/20, `/done` reviewed 03/12/2026; not committed). Re-read both version files first. See § 1.514.6 scoring below.
+- **1.514.6 shipped 03/12/2026 as 602570db** (`git ls-remote origin master` matched; installed copy synced and compared file by file). Line count and over-limit CLAUDE.md warnings, scored 19/20; not yet seen live: open `/task-docs` in a new session and check a known 200-line `CLAUDE.md` reads 200, not 201. § 1.514.6 scoring below.
 000000. Row 48 (skill limits, 1.506.0): live check in iTerm2 (§ Next Steps → Verify, row 48), with Row 47's check in the same sitting.
 0000000. 1.509.0 (doc-reader follow-ups, pushed 29/11/2026 as 85e2323, `git ls-remote origin master` matched, each scored 19/20 by a fresh judge, `decisions/score-loop-doc-reader-followups.md`): live check in iTerm2 and a Desktop **New** session. Open a skill page (one dim `model · allowed-tools` line under the first sentence); see the dim hint row under Back, Changes and Copy, with `o:`, `t:`, `r:`, `k:` prefixes showing; open `agent-architecture/decisions/concurrency-and-delegation.md` (themes as dim labels, entries with a dim status tail), press an entry, step with `h` and `l`, return with `i` (the left entry is marked `›`, but the list does not scroll to it). Keys are `h`, `l`, `i` because the host refuses `[` and `]` as hotkeys.
 00000. Row 47 (doc reader, 1.505.2): live check in iTerm2 and a Desktop **New** session (§ Next Steps → Verify, row 47); a fix found there ships as a new version.
@@ -55,7 +55,7 @@ Last updated: 2026-11-29 (row 48 skill limits, 1.506.0 pushed as abc2aba, not ye
 
 ---
 
-### 1.514.6 scoring (done, ready to ship)
+### 1.514.6 scoring (shipped as 602570db)
 
 Change: `countLines` (`hooks/src/docs/discovery.js`) makes `/task-docs` line counts match `wc -l` (the list read one line high); `skills/refresh-instructions/SKILL.md` step 9 re-measures every file after the last write and after any later release or fix, and reports a file that cannot shrink as still over with the reason. Syafiq asked for both ("Fix after release"), then for another scoring round before `/done` and `/ship`.
 
