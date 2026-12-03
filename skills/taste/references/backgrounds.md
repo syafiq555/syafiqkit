@@ -92,7 +92,11 @@ Colours from the tokens (`--ground`, `--ground-2`, `--ink`, `--tone`, `--tone-hi
 a radial with four to six stops in one hue, then grain (4 to 10%); every dark gradient gets a static
 dither; never a two-stop linear gradient as decoration (linear only as an edge fade inside a
 visual); a two-tone seam is a hard stop. Grain only inside the one effect: one tile made at load,
-never animated, never over UI, text or photographs. Recipes, all still:
+never animated, never over UI, text or photographs. Raw `feTurbulence` at these opacities is a
+haze nobody sees: an `feColorMatrix` whose alpha row is `0 0 0 9 -4` turns it into specks (on a dark
+ground make them light: each of the first three rows becomes `0 0 0 0 1`). Grain is made in code, never asked of an image model, which bakes a fine
+checker pattern into the picture (Hallmark `texture.md`, MIT; unslop `visuals.md`, CC BY 4.0).
+Recipes, all still:
 
 - **Lit studio sweep:** behind a cut-out or a UI window: an elliptical radial (50-60% x 40-50%,
   centre 35-42% down), a faint floor bounce, grain 4-6%, a soft contact shadow.

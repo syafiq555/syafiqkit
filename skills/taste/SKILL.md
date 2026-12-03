@@ -102,6 +102,9 @@ Read `copy.md`, `copy-voice.md`, `system.md`, `layout-v4.md` and `sections.md` i
 1. **Read the brief.** When the brief is a complaint (the paragraph on complaints above), run `cat <skill>/../uiux/references/composition-moves.md` first and write down the symptom, its mapped move and the section that carries it (with its `data-move` when the move staggers, crops or overlaps). Write down the kind (section 1), what is sold, who buys it, the one main
    action (the transaction: Book a room, Order a cake, Start a free trial; a place with neither:
    Get directions) and the real material: logo, screens, photographs, prices, address, hours.
+   For a layout idea from outside the template, open one or two galleries in
+   `<skill>/../uiux/references/case-study-research.md` § Page inspiration galleries and write down
+   the one move you take; palette and type still come from the deal at step 4.
    Then arm the finish gate, before any page exists:
 
    ```bash

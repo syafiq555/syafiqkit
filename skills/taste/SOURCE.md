@@ -25,6 +25,7 @@ Vendored from tasteskill 2.5.1 by Leonxlnx: https://github.com/Leonxlnx/taste-sk
   - Run step 5's build detail (hero copy, section recipes, UI paste, icon scan, moment copy, form, credits, share tile): `references/build.md` (new).
   - The three `data-move` bullets ("The marker", "What it lets through", "What still FAILs") under the complaint paragraph: `references/data-move.md`. The paragraph itself, step 6's "inside a `data-move` section it skips the edge rules ..." and house rule 4's clause stayed in `SKILL.md`.
   - Run step 6's gate detail (the `GATE:` lines, hook, waivers, `--done`) was cut to its moment-of-use rules with a pointer to `references/gate.md`, which already held it.
+- 03/12/2026: run step 1 gains a sentence pointing to `skills/uiux/references/case-study-research.md` § Page inspiration galleries for one layout move (palette and type still dealt), and `references/backgrounds.md`'s code-drawn grounds paragraph gains the speck colour matrix and "grain in code, never in an image prompt" (from Hallmark, MIT, and unslop, CC BY 4.0). Re-apply both on an upstream update.
 - Nothing else is changed.
 
 ## Dropped from the 2.1 vendoring

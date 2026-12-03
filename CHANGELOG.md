@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.515.0
+
+**Design and social-post skills catch more of what makes work look AI-made.**
+- `/uiux` lists nine more signs of a generated screen, each with the question to ask instead. They include extra-bold headings, one accented word in a heading, raw black and white, pills everywhere, identical section gaps, word-heavy screens, `transition-all`, and effects spread over the chrome. It also gives one grep to run over your own diff. A redesign now starts by naming its direction in five short lines (product, character, world, moments, signature), and "clean, modern, sleek, minimal, premium" don't count as character.
+- `/uiux` and `/taste` point to six inspiration galleries that a session can read without a browser (fontsinuse for type pairings, minimal.gallery, onepagelove, httpster, hoverstat.es, darkmodedesign). `/taste` takes one layout idea from a gallery, while palette and type are still dealt.
+- `/taste`'s grain recipe now turns noise into visible specks and says to add grain in code, never through an image prompt.
+- `/carousel-builder` now also fires for "write the copy" asks. It picks a frame by what the post does: AIDA, FAB, STAR, SCQA or PREP. A new series' word list starts with common AI-sounding words. Remove one only where your product uses it literally.
+- Credits: techniques adapted from Hallmark (MIT) and unslop by Damir Sokolovsky (CC BY 4.0).
+- Update with `claude plugin update syafiqkit@syafiqkit`. An existing carousel series keeps its own `rules.json`; copy in words from the new template if you want them.
+
 ## 1.514.10
 
 **`/ship` takes screenshots of a changed screen when the session has none, instead of posting the release note without them.**

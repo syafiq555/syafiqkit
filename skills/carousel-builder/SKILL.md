@@ -1,10 +1,10 @@
 ---
 name: carousel-builder
 description: >
-  Build TikTok or Instagram slides from HTML, then measure safe zones, text size, contrast and banned
-  words. Use whenever a multi-slide social post needs building or checking, even if they never say
-  "carousel". Phrases: "make a carousel", "carousel post", "photo slides", "check the safe zone". One
-  still is product-still.
+  Write or build TikTok or Instagram slides from HTML, then measure safe zones, text size, contrast
+  and banned words. Use whenever a multi-slide social post needs words, building or checking, even if
+  they never say "carousel". Phrases: "make a carousel", "carousel copy", "photo slides", "check the
+  safe zone". One still is product-still.
 ---
 
 # Carousel builder
@@ -24,7 +24,7 @@ The script is copied, not imported from the plugin, so a series keeps rendering 
 
 **The brand sheet is the only place raw values live.** Fill `brand.css` from the product's own theme file or design tokens; with none, read the live site's computed colours and fonts. It holds the `@import` for the web fonts (every weight the slides use, since a missing weight is faked and fails the font check), `--font-display`, `--font-body`, the `--brand-25..900` ramp, `--ink-*` neutrals, `--solid` (badges and the CTA pill) and `--shadow-rgb`. The placeholder blue reads as another company.
 
-`rules.json` holds `banned` (words or phrases the project's copy rules forbid: claims the product can't make, legal words its site doesn't use) and two switches, `dashes` and `emoji`, both on by default; turn one off only when the project's style allows it.
+`rules.json` holds `banned` (words or phrases the project's copy rules forbid: claims the product can't make, legal words its site doesn't use; the template starts it with common AI-sounding words, which a series extends, removing one only where the product uses it literally) and two switches, `dashes` and `emoji`, both on by default; turn one off only when the project's style allows it.
 
 `templates/examples/autorentic/` is a worked series: a real brand sheet, its rules, and TT-W2-02 (7 slides, Malay copy, a real app screenshot on the last slide). Read its `NOTES.md` first: its copy rules belong to that product, and the post fails one contrast check, kept so it matches what was previewed.
 
@@ -32,7 +32,7 @@ The script is copied, not imported from the plugin, so a series keeps rendering 
 
 `build.mjs` imports `build` (and optionally `slide`) from `../carousel.mjs` and passes a list of `<section class="slide">` strings. The base classes (`.bar .logo .logo-tile .count .body h1 h2 .lead .accent .num .card .row .k .v .chip .note .hint .cta .shot`) read only brand tokens and place the bar and body inside the preset's safe area, so a slide built from them starts inside the bands. Per-post size tweaks go in the `css` string; colours in inline styles use `var(--...)`, never a hex. On the 4:5 preset the body is shorter (about 1100 px), so cut a slide's content rather than shrink type below the minimum.
 
-One idea per slide, the hook on slide 1 in large type, the offer and CTA on the last. A screenshot goes in `.shot` and must be captured from the real product with demo data: the capture routes are in `../product-still/SKILL.md` §2 and 📖 `../motion-clip/references/capture-web-ui.md`. Screenshots are exempt from the text checks (they are screen, not caption); mark one `data-message` when its text is the point of the slide, and it is held to the safe zones too. Text inside `.logo`, `.logo-tile` or `[data-logo]` is exempt from contrast, as logotypes are; `data-check-skip` exempts an element from every check, for decoration that is not meant to be read.
+One idea per slide, the hook on slide 1 in large type, the offer and CTA on the last. Before writing the words, pick one frame by what the post does: sells an offer, AIDA (attention, interest, desire, action); sells a product's details, FAB (feature, advantage, benefit); proves with a real customer, STAR (situation, task, action, result); explains, SCQA (situation, complication, question, answer); argues, PREP (point, reason, example, point). A frame whose step has no real material behind it is the wrong frame. Then cut what a word list can't catch: "not just X, but Y", bold on every line, threes by reflex, a figure with no comparison, a hook that would fit a competitor. Slide mapping, sources and the rest: 📖 `references/social-frameworks.md`. A screenshot goes in `.shot` and must be captured from the real product with demo data: the capture routes are in `../product-still/SKILL.md` §2 and 📖 `../motion-clip/references/capture-web-ui.md`. Screenshots are exempt from the text checks (they are screen, not caption); mark one `data-message` when its text is the point of the slide, and it is held to the safe zones too. Text inside `.logo`, `.logo-tile` or `[data-logo]` is exempt from contrast, as logotypes are; `data-check-skip` exempts an element from every check, for decoration that is not meant to be read.
 
 ```
 PLAYWRIGHT_DIR=<a repo with playwright installed> node <post>/build.mjs [preset]

@@ -11,18 +11,40 @@ Each tell is common because it is the statistically safest answer to "make this 
 | Gradient text on a headline | Emphasis borrowed from decoration | Can weight or size carry the emphasis? |
 | Cards inside cards | Nesting to create grouping the layout could create with spacing | Would spacing and one heading group these just as well? |
 | Bounce or elastic easing | Motion added "for delight" by reflex | A short deceleration curve; does the motion tell the reader where something went? |
-| A small tracked uppercase label above every section heading | Template rhythm: every section announces itself the same way | Delete it; does the heading still work alone? Keep one only where it adds information |
+| Small text set uppercase and letter-spaced: a label above every section heading, on tags, on stat captions | Template rhythm, and the template's way of saying "this is a label" | Delete it, or read it in sentence case one step smaller; is anything lost? Keep one only where it adds information |
 | Three identical cards: icon, heading, two lines | The default answer to "list the features" | Do these items differ in importance? Show that |
 | A hero stat template (big number, small label, supporting line) repeated | Looks like data, says nothing next to it | Which one figure does the reader act on? |
 | Glow shadows, radial halos, glass on every surface | Depth used as decoration | One elevated layer, with a reason |
 | Browser defaults left in place: focus ring, text selection colour, scrollbars | The parts no mockup shows, so nobody chose them | Theme them from the same tokens as everything else |
 | Overused display faces (Inter as the only voice, or the current fashionable serif) | The model's first choice for a brief | Why this face for this audience, in one sentence? |
+| Headings at weight 800 or 900 | Loudness standing in for hierarchy | Does 400 to 500 at a larger size rank it just as clearly? |
+| One word in the heading picked out in the accent colour or a highlighter band | The second most common generated heading, after the eyebrow | Can the heading stand in one weight, one style, one colour? |
+| Raw `#000` or `#fff`, or the framework's stock palette (Tailwind indigo-500) | Nobody chose the colour; the library did | Which token from this product's own ramp goes here? |
+| Every element a full pill: search, buttons, cards, badges | One radius applied without regard to size | Radius by size, and an inner corner equal to the outer corner minus the padding |
+| Every section gap the same, or under about 120px at 1440 wide on a landing page | Spacing set once and repeated, not composed | Which break between sections is the bigger change of subject? |
+| Screens dense with words (well over about 80 words in a 900px-tall view on a landing page) | Every brief item answered instead of one idea per screen | What is the one idea this screen carries? |
+| `transition-all` or `hover:scale` on cards and buttons; width, height, top or left animated | Motion added by default, and on properties that jank | A colour or surface step on hover, a small press scale, transform and opacity only |
+| Colour, glow and effects spread over the chrome (nav, sidebar, every card) | Richness put where the reader never looks | Keep the chrome quiet; spend richness on one or two content moments |
 
 ## Using the list
 
-In a critique (`critique-mode.md`) a hit is a prompt to ask the right-hand question, not a finding by itself. In a build, check your own diff for the tells before showing it, the way you check it for raw colour values. Two or three together on one screen is the signal that nothing on it was shaped by the audience.
+In a critique (`critique-mode.md`) a hit is a prompt to ask the right-hand question, not a finding by itself. In a build, check your own diff for the tells before showing it, the way you check it for raw colour values; the mechanical ones grep: `git diff HEAD -- <frontend paths> | grep -nE '^\+.*(font-(weight: ?)?(800|900|extrabold|black)|uppercase|tracking-(wide|wider|widest)|letter-spacing|transition-all|hover:scale|#000\b|#fff\b|indigo-500|bg-clip-text|rounded-full)'`, and each hit is fixed or kept with its reason. Two or three together on one screen is the signal that nothing on it was shaped by the audience.
 
-Adapted from the anti-pattern lists in impeccable (Apache-2.0, `github.com/pbakaus/impeccable`) and taste-skill (MIT, `github.com/Leonxlnx/taste-skill`), restated in our own terms and reframed as questions.
+**Two weights of tell.** Some are never right on a shipped screen: purple-to-blue or cyan-on-dark gradients, gradient text, cards inside cards, raw `#000`/`#fff` outside the tokens. Fix those. The rest are defaults a model falls into; one may stay when the build states, in one line, why this audience or job asked for it. Three or more kept on one product is a house style, and belongs in its design doc rather than in waivers.
+
+Adapted from the anti-pattern lists in impeccable (Apache-2.0, `github.com/pbakaus/impeccable`), taste-skill (MIT, `github.com/Leonxlnx/taste-skill`), Hallmark's gates (MIT, `github.com/Nutlope/hallmark`) and unslop's signs of slop (by Damir Sokolovsky, CC BY 4.0, `github.com/heydamir/unslop`), restated in our own terms and reframed as questions.
+
+## Naming a direction before the fix {#direction}
+
+Cleaning tells off a screen leaves the template look underneath: grey page, Inter, white text, the brand colour on one button. A redesign names its direction first, in five short lines, before any pass:
+
+- **Product**: what it does and for whom, in its own nouns.
+- **Character**: two or three words for how it should feel. Clean, modern, sleek, minimal and premium do not count: they describe every template.
+- **World**: where its colours, materials and references come from (the trade, the place, the customer's day).
+- **Moments**: the one or two places where the richness goes; everything else stays quiet.
+- **Signature**: the one element someone would remember it by.
+
+The test of the five lines is the same as Swap: give them to another product and they should stop fitting. Adapted from unslop (CC BY 4.0, above).
 
 ## Stock aesthetic looks {#stock-looks}
 

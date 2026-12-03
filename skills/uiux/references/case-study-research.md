@@ -53,3 +53,27 @@ Free sources worth a look before designing a control or a motion from nothing (c
 | ui.watermelon.sh | Free open-source React and Tailwind components and blocks, installed with `npx shadcn@latest add https://registry.watermelon.sh/r/<name>.json` | A shadcn project needing a ready block (an accordion, a gallery). Installing writes raw classes into the repo, so it counts as pasted code until the rule below has run on it. The full list is `https://registry.watermelon.sh/r/registry.json` (about half are `-base` twins); its motion pieces use `motion/react` springs over hard-coded hex greys, so in a token-governed app they give the idea, not the component. Licence: `WatermelonCorp/watermelon-platform` |
 
 They are sources of ideas, never code to paste as is. A copied snippet carries raw colours, sizes and timings, so rebuild it through the project's own tokens and atoms (a new named variant where an atom lacks it), and send its motion through the Emil skills' values.
+
+More component and interaction sources (checked 03/12/2026), same rule:
+
+- **21st.dev MCP** (`github.com/21st-dev/magic-mcp`, free key at 21st.dev/mcp): search and fetch from a large React and Tailwind component library. It supplies components, not taste; its generation tools are paid.
+- **uiarc.dev**: a shadcn-installable React library with a free tier (Pro is paid). Useful for motion details on common controls: a sliding tab indicator, toasts that stack and fan out on hover.
+- **bencho.dev**: interactive blocks tagged by interaction (Press, Drag, Hover, Loading, Type, Swipe, Select). Browse by the interaction you need.
+- **Hairline** (`github.com/lucasmarkes/hairline`, MIT): line-art figures that react to the pointer. A figure that carries meaning when hovered is an alternative to decorative illustration, which reads as generated.
+
+Paid kits and asset stores (Grainient, HorizonX, uberdesigner) state no method worth lifting; skip them as research sources.
+
+## Page inspiration galleries {#galleries}
+
+For a public page's look (a landing page, a site), before choosing a direction. All six fetch with plain `curl` and carry their content in the HTML (checked 03/12/2026):
+
+| Gallery | Use it for |
+|---|---|
+| fontsinuse.com | Real type pairings in context, searchable by typeface; the strongest of the six for choosing a face |
+| minimal.gallery | Restrained sites, filterable by industry tag (`/tag/<industry>/`) |
+| onepagelove.com | Single-page sites: the landing page format itself |
+| httpster.net | Bolder, award-level layouts |
+| hoverstat.es | Unconventional and experimental sites; its HTML has links, not images, so follow them |
+| darkmodedesign.com | Dark sites only, when the brief is dark |
+
+siteinspire.com, landing.love, lapa.ninja and land-book.com block non-browser clients (403 or a bot checkpoint even with a browser user agent); capture them with `scripts/capture-references.mjs` if needed. A gallery shows what a strong page looks like, so pull the move (a type pairing, a layout idea) and never the page's code, copy or signature effect.

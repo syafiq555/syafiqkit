@@ -1,5 +1,10 @@
 {
-  "banned": [],
+  "banned": [
+    "delve", "tapestry", "testament to", "pivotal", "showcase", "vibrant", "boasts",
+    "seamless", "seamlessly", "effortless", "supercharge", "unleash", "game-changer", "game-changing",
+    "revolutionary", "revolutionize", "next-level", "cutting-edge", "world-class", "level up", "deep dive",
+    "fast-paced world"
+  ],
   "dashes": true,
   "emoji": true
 }
