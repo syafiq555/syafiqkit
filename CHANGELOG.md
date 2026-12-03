@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.516.3
+
+**`/read-summary` reads the team chat before deciding who a forwarded ask goes to.**
+- An ask the user forwards from someone else now gets the latest messages of the team's space read, listed rather than searched for the asker's word, before a reply or file is drafted for anyone.
+- Before, a client's request was answered with a note to the boss, while the team chat already showed the handoff arranged with a colleague ten minutes earlier.
+- Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.516.2
 
 **`/casual-message` checks how a recurring ask went last time before drafting it.**
