@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.516.1
+
+**`/explainer-deck` writes code-based decks in plain words for readers who don't write code.**
+- When the source is code and the audience is a manager, each picture now says what happens ("Results saved to the wrong customer"), and the file and line stay in the small source line above the heading. Code panels sit under a plain row that already says it, and the glossary keeps only the few words the room will hear.
+- Before, citing every mechanism pulled routine names, snippets and terms like "endpoint" onto the slides, and a deck for a manager came back "hard to understand". Rewritten this way it scored 17 of 20.
+- Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.516.0
 
 **`/explainer-deck` can place pictures you draw yourself, and its figure check accepts amounts like RM12.8k.**
