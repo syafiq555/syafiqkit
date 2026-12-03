@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.514.9
+
+**`/motion-clip` checks a client film's branding rule part by part, both the opening credit and the end card.**
+- Before, a film could get the studio's end card and still miss the "Prepared by" credit on its first and last screens. The person sending it then had to point out the missing logo.
+- The subtitle note now says that in a widescreen browser film the pill sits under the narrow caption column, so a wide `width` runs off the left edge (`{ words: 4, width: 0.44 }` fits).
+- Update with `claude plugin update syafiqkit@syafiqkit`; nothing to regenerate.
+
 ## 1.514.8
 
 **`/gchat-format` posts a "send to the group" message as a new post, however neatly it is formatted.**
