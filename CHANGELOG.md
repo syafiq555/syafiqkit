@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.515.1
+
+**`/uiux` shows you a redesign's direction and waits for your yes before it changes anything.**
+- When a screen is called AI-looking, boring or "not nice", the session first writes five short lines: product, character, world, moments and signature. "Clean, modern, sleek, minimal, premium" don't count as a character. It then stops until you confirm or correct them, and only after that are looks dealt and rendered. Before, the direction was a suggestion a session could skip, so a cleaned-up screen fell back to a plain template look.
+- An unattended run lists the five lines in its report and carries on.
+- Update with `claude plugin update syafiqkit@syafiqkit`; nothing to regenerate.
+
 ## 1.515.0
 
 **Design and social-post skills catch more of what makes work look AI-made.**
