@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.517.1
+
+**`/gchat-format` research posts say whose question each part answers.**
+- A research post now says, for each section, whether it answers the thread's own ask or closes an open check from an earlier post, and a legal or technical duty it names says what that duty asks in practice.
+- Before, a security research post carried a data-protection section nobody in the thread had asked for, and it read as a new worry until it said where the topic came from.
+- Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.517.0
 
 **`/product-still` builds a layout pack for another team's designers.**
