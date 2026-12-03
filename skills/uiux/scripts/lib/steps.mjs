@@ -34,6 +34,15 @@ export const FIND = ({ css, label }) => {
 // Runs one step against a cdp page. Returns null on success, or an error string.
 export async function runStep(page, step, { width, pauseMs }) {
   if (step.wait) { await sleep(step.wait); return null; }
+  if (typeof step.waitFor === 'string') {
+    const deadline = Date.now() + (step.timeout || 20000);
+    while (Date.now() < deadline) {
+      const shown = await page.eval(`(() => { const el = document.querySelector(${JSON.stringify(step.waitFor)}); if (!el) return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; })()`).catch(() => false);
+      if (shown) { await sleep(300); return null; }
+      await sleep(250);
+    }
+    return 'not shown within ' + Math.round((step.timeout || 20000) / 1000) + 's';
+  }
   if (step.scroll) { await page.wheel(step.scroll); return null; }
   if (typeof step.type === 'string') {
     for (const char of step.type) {

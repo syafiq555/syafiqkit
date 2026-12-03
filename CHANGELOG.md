@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.518.0
+
+**`/uiux`'s render check waits for a slow page to finish loading.**
+- `check-render` takes `--wait-for <selector>`, and a click-through takes a `{ "waitFor": ... }` step: the measurement starts once that part of the loaded screen is visible, up to 20 seconds.
+- Before, an app screen that fetches its data after the page loads was measured as its spinner. In one five-round design loop every reviewer had to reject and retake its first screenshots, and one wrote its own wait script.
+- `/score-loop` now puts the same wait into every reviewer's instructions for a slow page, so all reviewers grade the same loaded screen.
+- Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.517.1
 
 **`/gchat-format` research posts say whose question each part answers.**

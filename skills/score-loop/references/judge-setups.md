@@ -49,6 +49,8 @@ A screen people operate (tick boxes, steppers, toggles, a drawer, a form) is jud
 
 Grade the live page, not only a component preview, which can leave out what the page pins (that cart's preview never showed its phone pay bar, whose button later clipped at 320px).
 
+A page that loads its data after the document does gets `--wait-for <selector only the loaded screen has>` in every judge's `check-render` command (`{ "waitFor": ... }` as the first click-through step), named in the brief. Without it each judge grades or rejects spinner frames on its own, and the round's evidence differs by who waited (03/12/2026: five rounds on a slow invoice screen, every judge re-capturing and one builder writing its own wait script).
+
 ## Shared test suite
 
 Judges that each ran the suite at once deleted each other's fixtures (a shared test database or fake-storage folder), the failing set changed between runs, and a judge docked a check for a failure no fix could move (25/11/2026).

@@ -2,7 +2,11 @@
 // check-render: measure a rendered screen (app or public page) for the visible defects a screenshot read misses.
 //
 //   node check-render.mjs <url | file.html> [--out DIR] [--widths 375,768,1280] [--scheme light|dark|both]
-//                         [--storage-state auth.json] [--selector css] [--steps steps.json] [--allow id,id] [--json]
+//                         [--storage-state auth.json] [--selector css] [--steps steps.json] [--wait-for css]
+//                         [--allow id,id] [--json]
+//
+// --wait-for holds measuring until an element matching css is visible (20 s cap), for pages that load their
+// data after the document does; without it a slow app screen is measured as its spinner.
 //
 // --steps runs record-clickthrough's step list (click, clickLabel, wait, scroll, type, press) after load and
 // before measuring, so a state behind clicks (an open modal, a nested confirm, a typed search) is what gets
@@ -29,10 +33,11 @@ const schemeArg = flag('scheme', 'both');
 const storagePath = flag('storage-state', '');
 const selector = flag('selector', '');
 const stepsPath = flag('steps', '');
+const waitFor = flag('wait-for', '');
 const allow = flag('allow', '').split(',').map((s) => s.trim()).filter(Boolean);
 const target = args[0];
 if (!target || target.startsWith('--') || !widths.length || !['light', 'dark', 'both'].includes(schemeArg)) {
-  console.error('usage: node check-render.mjs <url | file.html> [--out DIR] [--widths 375,768,1280] [--scheme light|dark|both] [--storage-state file] [--selector css] [--steps steps.json] [--allow id,id] [--json]');
+  console.error('usage: node check-render.mjs <url | file.html> [--out DIR] [--widths 375,768,1280] [--scheme light|dark|both] [--storage-state file] [--selector css] [--steps steps.json] [--wait-for css] [--allow id,id] [--json]');
   process.exit(2);
 }
 let url = target;
@@ -44,6 +49,7 @@ if (stepsPath && !existsSync(stepsPath)) { console.error('No such steps file: ' 
 let steps = [];
 try { steps = stepsPath ? JSON.parse(readFileSync(stepsPath, 'utf8')) : []; } catch (e) { console.error(`Steps file ${stepsPath} is not valid JSON: ${e.message}`); process.exit(2); }
 if (!Array.isArray(steps)) { console.error(`Steps file ${stepsPath} must hold a JSON array of steps.`); process.exit(2); }
+if (waitFor) steps.unshift({ waitFor });
 const HEIGHT = { 320: 568, 375: 812, 390: 844, 414: 896, 768: 1024, 1024: 768, 1280: 800, 1440: 900 };
 const CAP = 30;
 

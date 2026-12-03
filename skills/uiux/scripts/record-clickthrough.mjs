@@ -7,6 +7,7 @@
 //   { "click": "css selector" }            click the first visible match
 //   { "clickLabel": "Select Almonds" }     click the first visible control whose accessible text or aria-label starts with this
 //   { "wait": 800 }                        pause (ms) with recording on
+//   { "waitFor": "css" }                   hold until a match is visible (20 s cap, or "timeout": ms): a slow page's data, not its spinner
 //   { "scroll": 600 }                      wheel down (negative goes up)
 //   { "type": "sel" }                      type into the focused element one key at a time (a search box, a combobox)
 //   { "press": "Escape" }                  press one key: Escape, Enter, Tab, Backspace, ArrowDown, ArrowUp
