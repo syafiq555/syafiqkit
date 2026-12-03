@@ -195,7 +195,7 @@ Source #7 (survey of eight UI/UX skills): three capabilities adopted inline with
 - [x] ~~Ship the three built items~~ — shipped in 1.371.0 with the `RULESET.md` cut; colleagues re-run `/agent-setup` for the reviewer change. Outcomes per item in `decisions/skill-survey-2026-10.md`.
 
 **From source #16**
-- [ ] `taste` has no direction stop: a "looks AI-made, fix it" ask on a single HTML page routed to `taste` and rebuilt with no five lines (headless, 03/12/2026). Whether `taste` should stop like `uiux` is Syafiq's call; `taste` is vendored, so any change is logged in its `SOURCE.md`.
+- [x] ~~`taste` has no direction stop~~: done 03/12/2026 (1.515.3, Syafiq's call). `taste` run step 1 stops for the five lines on a complaint about an existing page; a fresh build runs through. Logged in `taste/SOURCE.md`.
 - [ ] Offered, not built: turn `ai-look-tells.md`'s grep into a script `uiux` runs, and add carousel structure checks (slide 1 a hook, last slide an action).
 
 **Ceiling maintenance**

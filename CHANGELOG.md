@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.515.3
+
+**`/taste` also shows a five-line direction and waits before redoing a page you called AI-looking, boring or "not nice".**
+- Same as `/uiux`: the lines are product, character, world, moments and signature, and nothing is dealt or edited until you say yes or correct them. A new page built from a brief still runs straight through. A run nobody can answer (headless, `/goal`, scheduled) lists the lines and carries on.
+- For skill authors: a headless skill test needs `--allowedTools Skill` as well as `--add-dir`, since `acceptEdits` mode doesn't pre-approve skill calls. Without it the model answers on its own and the result looks like the skill's.
+- Update with `claude plugin update syafiqkit@syafiqkit`; nothing to regenerate.
+
 ## 1.515.2
 
 **The `/uiux` direction stop now knows what it doesn't cover, and `/carousel-builder` can write copy without building.**

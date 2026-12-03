@@ -99,7 +99,7 @@ Read `copy.md`, `copy-voice.md`, `system.md`, `layout-v4.md` and `sections.md` i
    markup and classes, the kit copied to `public/assets` and loaded there as plain files. A Next.js
    brief builds a static export (`output: 'export'`), checked on its built page (`--root out`).
 
-1. **Read the brief.** When the brief is a complaint (the paragraph on complaints above), run `cat <skill>/../uiux/references/composition-moves.md` first and write down the symptom, its mapped move and the section that carries it (with its `data-move` when the move staggers, crops or overlaps). Write down the kind (section 1), what is sold, who buys it, the one main
+1. **Read the brief.** When the brief is a complaint (the paragraph on complaints above), run `cat <skill>/../uiux/references/composition-moves.md` first and write down the symptom, its mapped move and the section that carries it (with its `data-move` when the move staggers, crops or overlaps). A complaint about an existing page (AI-looking, boring, "not nice") also gets five direction lines (product, character, world, moments, signature; `<skill>/../uiux/references/ai-look-tells.md` § Naming a direction): show them and stop for the user's yes before anything is dealt or edited. A fresh build from a brief runs straight through, and a run nobody can answer (headless, `/goal`, scheduled) states them in its report and proceeds. Write down the kind (section 1), what is sold, who buys it, the one main
    action (the transaction: Book a room, Order a cake, Start a free trial; a place with neither:
    Get directions) and the real material: logo, screens, photographs, prices, address, hours.
    For a layout idea from outside the template, open one or two galleries in
