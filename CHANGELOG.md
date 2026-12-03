@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.519.0
+
+**Condense and unhobble passes now keep who a figure belongs to and how sure a claim is.**
+- `/condense-task-doc`: a merge, a rewording or a punctuation change keeps each figure's or quote's source and every "likely", "not proven" or "untested". Before, a condense turned "J&T; Ninja Van's bands from RM13" into "J&T and Ninja Van's bands": every word survived and the figures moved to the wrong courier.
+- `/unhobble-instructions`: its verify step reads each rule it wrote against the fact behind it. A dropped hedge is fixed before the pass reports, not flagged and kept. Before, a "likely source, not proven" finding became a bold, flat instruction, and the pass's own report noticed and kept it.
+- `/refresh-instructions`: the reviewer between Pass 2 and Pass 3 also looks for a claim credited to a different source and a hedge that went missing.
+- Why the check sits at verify time: a 2026 study of LLM rewrites found a dropped qualified claim was the most common distortion (66%), and better prompting gained little (https://aclanthology.org/2026.aacl-long.223).
+- Docs refreshed with these skills before this release may hold such a shift. A word-matching grep will not find one, so read the changed lines against the snapshot.
+- Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.518.2
 
 **`/score-loop` with a retained and a fresh judge ends when the retained judge reaches the band and the fresh one is within 3 points.**

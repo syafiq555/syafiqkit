@@ -42,7 +42,9 @@ The distinction is whether the material survives the underlying test. Apply the 
 
 **A marked gap and a provenance tag are content, not staleness.** Leave alone a heading whose body is only `[TBD — no target recorded]` and inline `[SOURCED]`/`[INFERRED]`/`[TBD]` tags, both written by `setup-project-docs`. Deleting one erases the only record that the gap exists. Same reasoning as *Required sections* below (📖 `references/section-rules.md` § Marked gaps).
 
-**Duplicated facts:** If a gotcha lives in Critical Gotchas AND Quick Start AND LLM-CONTEXT, keep it once and point to it from the others. Merging two open items into one keeps the higher priority marker of the two, because the lower one silently downgrades work someone ranked urgent. Before trusting any pointer, grep the target for the fact — a pointer to missing content is worse than duplication.
+**Duplicated facts:** If a gotcha lives in Critical Gotchas AND Quick Start AND LLM-CONTEXT, keep it once and point to it from the others. Merging two open items into one keeps the higher priority marker of the two, because the lower one silently downgrades work someone ranked urgent. Before trusting any pointer, grep the target for the fact: a pointer to missing content is worse than duplication.
+
+**A merge or rewording keeps each claim's source and hedge.** Merging two items, rewording one, or changing the punctuation between them keeps whose figure or quote each was and every "likely", "not proven" or "untested": all the tokens survive while the claim moves (03/12/2026: "J&T; Ninja Van's bands from RM13" became "J&T and Ninja Van's bands").
 
 **Required sections:** Task Status, Bugs Fixed, Critical Gotchas, and Next Steps may lose every row and still keep their heading — use a pointer row (`| — | see decisions/<theme>.md |`) instead of deleting. A missing heading is invisible to later checks.
 
