@@ -62,6 +62,8 @@ Backs: a question the sender can answer never goes to the recipient (SKILL.md §
 
 Measured 25/11/2026: a message to the sender's mother asked whether her old shop listing and her books were hers, and came back "u think i don't know".
 
+Measured 03/12/2026: a DM asking a manager for a renewed certificate's password guessed where the provider "usually" sends it. The sender stopped the send: "can check back how did we resolved this last time ?". One mail search found last year's thread, where the provider's ready-for-download email carries the PIN in its step 3, and the ask became "forward me that email".
+
 ## Checking a present-tense production claim {#live-system}
 
 Backs: "it does X now" is checked against the live system, not the build (SKILL.md § Speaking for the sender).

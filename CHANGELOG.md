@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.516.2
+
+**`/casual-message` checks how a recurring ask went last time before drafting it.**
+- Asking someone for something that comes back each year (a renewed certificate's password, a yearly document) now starts with a search of your own mail and chat, so the message names the exact email or screen instead of guessing where it "usually" is.
+- Before, a draft asking for a certificate PIN guessed where the provider sends it; last year's thread showed it was step 3 of their ready-for-download email.
+- Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.516.1
 
 **`/explainer-deck` writes code-based decks in plain words for readers who don't write code.**
