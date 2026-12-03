@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.516.0
+
+**`/explainer-deck` can place pictures you draw yourself, and its figure check accepts amounts like RM12.8k.**
+- When a ladder, panels, compare or ledger picture would only restate a list, draw the idea as an HTML figure (1184 by 374 px, the full-width picture area) and render it with the new `scripts/render-figures.js`, then place it with the `image` kind. Three list-shaped slides that a presenter called hard to explain were redrawn this way and the deck went from 12 to 18 of 20.
+- Short amounts with `k` or `m` (`RM12.8k`, `RM5k`) now count as one figure and match the source whole. Before, the check read `RM12` and refused it, so a deck quoting a council's price range needed a workings file.
+- Run the install line again to add `playwright` beside the other three packages. Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.515.3
 
 **`/taste` also shows a five-line direction and waits before redoing a page you called AI-looking, boring or "not nice".**

@@ -29,7 +29,7 @@ const BADGE = { quoted: [T.oursInk, T.ours], worked: ['24561F', 'E1EFDF'], made_
 const STRIP = spec.strip_label || 'In the source';
 const WAITS = spec.waits_label || 'Waiting on';
 const CURRENCY = spec.currency || 'RM';
-const FIGURE = new RegExp(spec.figure_pattern || `${CURRENCY.replace(/[$]/g, '\\$')}[\\d,]*\\d(?:\\.\\d\\d)?|\\d+(?:\\.\\d+)?%|\\d+ (?:days?|hours?|weeks?|months?)\\b`, 'g');
+const FIGURE = new RegExp(spec.figure_pattern || `${CURRENCY.replace(/[$]/g, '\\$')}[\\d,]*\\d(?:(?:\\.\\d+)?[kKmM]\\b|\\.\\d\\d)?|\\d+(?:\\.\\d+)?%|\\d+ (?:days?|hours?|weeks?|months?)\\b`, 'g');
 const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const plain = (x) => norm(x).replace(/(\d),(?=\d{3})/g, '$1');
 const holds = (hay, f) => new RegExp(`(?<![\\w.])${esc(plain(f))}(?!\\d|\\.\\d)`).test(plain(hay));
