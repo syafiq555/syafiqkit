@@ -76,4 +76,4 @@ For a public page's look (a landing page, a site), before choosing a direction. 
 | hoverstat.es | Unconventional and experimental sites; its HTML has links, not images, so follow them |
 | darkmodedesign.com | Dark sites only, when the brief is dark |
 
-siteinspire.com, landing.love, lapa.ninja and land-book.com block non-browser clients (403 or a bot checkpoint even with a browser user agent); capture them with `scripts/capture-references.mjs` if needed. A gallery shows what a strong page looks like, so pull the move (a type pairing, a layout idea) and never the page's code, copy or signature effect.
+siteinspire.com, landing.love, lapa.ninja and land-book.com block non-browser clients (403 or a bot checkpoint even with a browser user agent); capture them with `scripts/capture-references.mjs` if needed. Same rule as above: pull the move (a type pairing, a layout idea), never the page's code, copy or signature effect.

@@ -104,7 +104,8 @@ Read `copy.md`, `copy-voice.md`, `system.md`, `layout-v4.md` and `sections.md` i
    Get directions) and the real material: logo, screens, photographs, prices, address, hours.
    For a layout idea from outside the template, open one or two galleries in
    `<skill>/../uiux/references/case-study-research.md` § Page inspiration galleries and write down
-   the one move you take; palette and type still come from the deal at step 4.
+   the one move you take, for a section after the hero, on plan line 2; the dealt hero, palette and
+   type still win (step 4), and no gallery loading means no move.
    Then arm the finish gate, before any page exists:
 
    ```bash

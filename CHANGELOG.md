@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.515.2
+
+**The `/uiux` direction stop now knows what it doesn't cover, and `/carousel-builder` can write copy without building.**
+- `/uiux` stops to show the five-line direction for a redesign, a revamp, a "not nice" or "looks AI-made" screen. A polish, a critique or a one-element fix goes straight to the change. The lines come after the app is probed, so they rest on what the screen already has, and the confirmed character and world steer the look that gets dealt. A run nobody can answer (headless, `/goal`, scheduled) lists the lines and carries on.
+- `/uiux` reads the AI-look signs while looking for problems. Its diff check now catches black and white in every spelling (`#FFFFFF`, `#000000`, with alpha) and no longer flags colours that merely start with `fff`.
+- `/taste` uses a gallery idea only for a section after the hero. The dealt hero, palette and type still win.
+- Asked only for carousel words, `/carousel-builder` skips the folder setup, writes them and offers the build after.
+- Update with `claude plugin update syafiqkit@syafiqkit`; nothing to regenerate.
+
 ## 1.515.1
 
 **`/uiux` shows you a redesign's direction and waits for your yes before it changes anything.**
@@ -10,7 +19,7 @@
 ## 1.515.0
 
 **Design and social-post skills catch more of what makes work look AI-made.**
-- `/uiux` lists nine more signs of a generated screen, each with the question to ask instead. They include extra-bold headings, one accented word in a heading, raw black and white, pills everywhere, identical section gaps, word-heavy screens, `transition-all`, and effects spread over the chrome. It also gives one grep to run over your own diff. A redesign now starts by naming its direction in five short lines (product, character, world, moments, signature), and "clean, modern, sleek, minimal, premium" don't count as character.
+- `/uiux` lists eight more signs of a generated screen, each with the question to ask instead. They include extra-bold headings, one accented word in a heading, raw black and white, pills everywhere, identical section gaps, word-heavy screens, `transition-all`, and effects spread over the chrome. It also gives one grep to run over your own diff. A redesign now starts by naming its direction in five short lines (product, character, world, moments, signature), and "clean, modern, sleek, minimal, premium" don't count as character.
 - `/uiux` and `/taste` point to six inspiration galleries that a session can read without a browser (fontsinuse for type pairings, minimal.gallery, onepagelove, httpster, hoverstat.es, darkmodedesign). `/taste` takes one layout idea from a gallery, while palette and type are still dealt.
 - `/taste`'s grain recipe now turns noise into visible specks and says to add grain in code, never through an image prompt.
 - `/carousel-builder` now also fires for "write the copy" asks. It picks a frame by what the post does: AIDA, FAB, STAR, SCQA or PREP. A new series' word list starts with common AI-sounding words. Remove one only where your product uses it literally.
