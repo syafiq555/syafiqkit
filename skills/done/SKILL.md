@@ -103,7 +103,7 @@ Remove temporary artifacts (debug UI, logging, commented-out migration code) or 
 
 Run Step 3 before Step 4: in parallel, a fact may land in both docs or neither.
 
-**Step 3, Capture Session Knowledge:** Invoke `syafiqkit:update-claude-docs` bare, or with only a hint. Args listing only code facts drop the early-session behavioural insights. Do not draft CLAUDE.md entries here: a drafted summary reads complete and gets Step 4 skipped.
+**Step 3, Capture Session Knowledge:** Invoke `syafiqkit:update-claude-docs` bare, or with only a hint. Args listing only code facts drop the early-session behavioural insights. Do not draft CLAUDE.md entries here: a drafted summary reads complete and gets Step 4 skipped. A file it reports over its limit goes into the Output's Knowledge row with both figures and `/condense-claude-md <file>`, since its own reply scrolls past.
 
 **Step 4, Update Task Docs:** Invoke `syafiqkit:task-summary` bare for a multi-domain scan (an explicit path misses related docs); if it already ran, a scoped invoke to what's NEW still counts. **A builder's or agent's doc edits are not `task-summary` having run**, so the invoke stays bare unless it already ran this session, and its args never say the agents' doc work is complete (📖 `${CLAUDE_SKILL_DIR}/references/step4-task-doc-invocation.md`). **Tell: your Step 4 args contain "already wrote", "already updated" or "scoped to what's new" and `task-summary` has not run earlier in this session.**
 

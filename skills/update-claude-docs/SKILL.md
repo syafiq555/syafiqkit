@@ -118,6 +118,10 @@ Feature-specific patterns stay in `tasks/**/current.md`; only broadly-applicable
 
 Default: skip. Agents read CLAUDE.md at runtime via Bootstrap. Only edit an agent when a false-positive repeats, a guard collapses repeatedly, a mistake happens at zero latency, the agent misbehaves, or a sibling repo entry applies. 📖 `${CLAUDE_SKILL_DIR}/references/agent-sync.md`.
 
+## 7. Measure what you wrote (every mode) {#measure}
+
+Before the reply, `wc -l -c` every `CLAUDE.md`, `CLAUDE.local.md` and companion this run wrote. One past `condense-claude-md`'s trigger (200 lines or 40 KB for a root or local file; 40 KB alone for a companion; a subfolder layer gets that skill's slack) goes in the reply as over, with both figures and `/condense-claude-md <file>` as the next step. A capture never cuts to get under and never omits the overage: a follow-up fix or release adding rules is how a freshly refreshed file goes back over. **Tell: your reply says what you added, and no line count follows it.**
+
 ---
 
 # CREATE / REWRITE / CONDENSE
@@ -130,7 +134,7 @@ Cold-path modes. All three read `references/structure.md` (hierarchy, taxonomy, 
 
 House style in `references/structure.md` applies to any CLAUDE.md this skill touches, including in someone else's repo — a restructure asked for one, and a pass that defers to how the file was already written delivers nothing. An existing file's uniformity is not evidence anyone chose it; it is what one pass produces.
 
-Inventory before touching and diff after; say in one line what you restructured. Rules only disappear via the capture filter (derivable, linter-enforced, feature-specific), never because they didn't fit the shape. 📖 `../_shared/references/adopt-vs-impose.md`
+Inventory before touching and diff after; say in one line what you restructured, then measure per § 7. Rules only disappear via the capture filter (derivable, linter-enforced, feature-specific), never because they didn't fit the shape. 📖 `../_shared/references/adopt-vs-impose.md`
 
 ## Rewrite mode: Delegation safety
 

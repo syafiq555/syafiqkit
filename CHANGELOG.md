@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.514.6
+
+**`/task-docs` shows true line counts, and skills that write a CLAUDE.md now tell you when it is over its limit.**
+- `/task-docs`: the list counted one line more than most files have, so a doc one line under its limit could still show as over.
+- `/refresh-instructions`: it now measures every file again after its last write, and after any later release or fix that touched one. A file that can't shrink without losing facts is reported as still over, with the reason.
+- `/update-claude-docs`: after writing a CLAUDE.md, `CLAUDE.local.md` or companion, it reports the file's lines and size, and says plainly when it is over (200 lines or 40 KB; a companion file only on size), with `/condense-claude-md <file>` as the next step. It never cuts your rules to get under. `/done` carries that warning into its summary.
+- `/ship`: also checks the CLAUDE.md files a release changes, and names any left over the limit in its summary. It still only warns.
+- Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session; nothing to regenerate.
+
 ## 1.514.5
 
 **`remote` refuses uploads that would send nothing, and says how to send them.**

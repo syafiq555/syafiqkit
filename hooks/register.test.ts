@@ -1,7 +1,17 @@
 import { expect, test } from 'claude-code/testing'
 import { cutLineAt, shownOffset, withCutLine } from './src/core/format.js'
 import { entriesOfText } from './src/docs/markdown.js'
-import { parseTokenCounts } from './src/docs/discovery.js'
+import { countLines, parseTokenCounts } from './src/docs/discovery.js'
+
+test('a doc line count matches wc -l and adds no line for the final newline', () => {
+  expect(countLines('a\nb\n')).toBe(2)
+  expect(countLines('a\nb')).toBe(2)
+  expect(countLines('a\n\n')).toBe(2)
+  expect(countLines('')).toBe(0)
+  expect(countLines('a\r\nb\r\n')).toBe(2)
+  expect(countLines('x\n'.repeat(300))).toBe(300)
+  expect(countLines('x\n'.repeat(300) + 'x')).toBe(301)
+})
 
 const PANE = {
   plugin: 'syafiqkit',
@@ -963,7 +973,7 @@ test('the docs list keeps a recent task doc in its folder too: folders are heade
   expect(await ui.find({ key: 'fold-auth' })).toBeDefined()
   expect(await ui.find({ key: 'show-heavy' })).toBeDefined()
   expect(await ui.find({ type: 'Text', text: /NEEDS SHRINKING/ })).toBeUndefined()
-  expect(await ui.find({ type: 'Text', text: /⚠ 402 lines/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /⚠ 401 lines/ })).toBeDefined()
   await ui.press({ key: 'fold-tenant' })
   expect(await ui.find({ key: 'd3b' })).toBeUndefined()
   expect(await ui.find({ key: 'd6b' })).toBeDefined()
@@ -1069,14 +1079,14 @@ test('the CLAUDE.md chain lists nested files and companions, skips vendored fold
   expect(await ui.find({ text: /api\/CLAUDE\.md/ })).toBeDefined()
   expect(await ui.find({ text: /node_modules/ })).toBeUndefined()
   expect(await ui.find({ text: /notes\.txt/ })).toBeUndefined()
-  expect(await ui.find({ type: 'Text', text: /300 lines/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /299 lines/ })).toBeDefined()
   await ui.unmount()
 
   const desktop = await $.ui.mount({ ...PANE, surface: 'desktop' })
   expect(await desktop.find({ text: /Nested · load when touched/ })).toBeDefined()
   expect(await desktop.find({ text: /api\/CLAUDE\.md/ })).toBeDefined()
   expect(await desktop.find({ text: /nested: api/ })).toBeUndefined()
-  expect(await desktop.find({ text: /300\/200/ })).toBeDefined()
+  expect(await desktop.find({ text: /299\/200/ })).toBeDefined()
   await desktop.unmount()
 })
 
@@ -3880,8 +3890,8 @@ test('terminal docs list marks every task doc by its status, puts blocked docs f
   expect(folderNames[0]).toBe('alpha')
   expect(folderNames[folderNames.length - 1]).toBe('beta')
   expect((await ui.findAll({ type: 'Button', text: /^crp45\/omega/ })).length).toBe(1)
-  expect((await ui.findAll({ type: 'Text', text: /^ *421 ln$/ })).length).toBe(1)
-  expect((await ui.findAll({ type: 'Text', text: /421\/300/ })).length).toBe(0)
+  expect((await ui.findAll({ type: 'Text', text: /^ *420 ln$/ })).length).toBe(1)
+  expect((await ui.findAll({ type: 'Text', text: /420\/300/ })).length).toBe(0)
   await ui.unmount()
 })
 

@@ -16,6 +16,7 @@ Last updated: 2026-11-29 (row 48 skill limits, 1.506.0 pushed as abc2aba, not ye
 **Where we are**: The mod is a Claude Code mod inside the main plugin: a band above the prompt, a `/task-docs` reader, a `/changes` source-control view, an image gallery, an Enhance button, Typst-rendered task docs, pictures under Claude's terminal answers, and each image Claude reads drawn under its Read row (row 44).
 
 **Immediate next actions (in order)**:
+- **First: `/ship` 1.514.6** (line count, and every skill that writes a CLAUDE.md reports one over its limit; scored 19/20, `/done` reviewed 03/12/2026; not committed). Re-read both version files first. See § 1.514.6 scoring below.
 000000. Row 48 (skill limits, 1.506.0): live check in iTerm2 (§ Next Steps → Verify, row 48), with Row 47's check in the same sitting.
 0000000. 1.509.0 (doc-reader follow-ups, pushed 29/11/2026 as 85e2323, `git ls-remote origin master` matched, each scored 19/20 by a fresh judge, `decisions/score-loop-doc-reader-followups.md`): live check in iTerm2 and a Desktop **New** session. Open a skill page (one dim `model · allowed-tools` line under the first sentence); see the dim hint row under Back, Changes and Copy, with `o:`, `t:`, `r:`, `k:` prefixes showing; open `agent-architecture/decisions/concurrency-and-delegation.md` (themes as dim labels, entries with a dim status tail), press an entry, step with `h` and `l`, return with `i` (the left entry is marked `›`, but the list does not scroll to it). Keys are `h`, `l`, `i` because the host refuses `[` and `]` as hotkeys.
 00000. Row 47 (doc reader, 1.505.2): live check in iTerm2 and a Desktop **New** session (§ Next Steps → Verify, row 47); a fix found there ships as a new version.
@@ -53,6 +54,24 @@ Last updated: 2026-11-29 (row 48 skill limits, 1.506.0 pushed as abc2aba, not ye
 | `decisions/pictures.md` | The cc-intelligent-ui study, what it proved about mods, the user's calls on rendered docs and answer pictures, live measurements, licences |
 
 ---
+
+### 1.514.6 scoring (done, ready to ship)
+
+Change: `countLines` (`hooks/src/docs/discovery.js`) makes `/task-docs` line counts match `wc -l` (the list read one line high); `skills/refresh-instructions/SKILL.md` step 9 re-measures every file after the last write and after any later release or fix, and reports a file that cannot shrink as still over with the reason. Syafiq asked for both ("Fix after release"), then for another scoring round before `/done` and `/ship`.
+
+**Stop rule**: out of 20, 16 or more with no blocking gap; fresh sonnet judge.
+
+**Rubric** (0/1/2 each): 1 newline-terminated count equals `wc -l`; 2 no-final-newline, empty and CRLF files; 3 flags and figures consistent with limits; 4 tests prove it; 5 no broken consumer or stale cache; 6 the step says what to measure, in which unit, and when done; 7 covers files touched by later edits; 8 no contradiction or stale citation; 9 portable, `SKILL.md` within 5,000 tokens; 10 a headless session behaves accordingly.
+
+**Round 1: 15/20, ceiling 7/10.** Lost points: 2, 6, 7, 8, 10 (1 each). Since then, unscored: step 9 rewritten (owner's measure per file type, exit for files that may stay over, later writes covered); empty file counts 0; CRLF and 300/301 tests added; 196 mod tests pass, `SKILL.md` 4,439 tokens.
+
+**Probes 03/12/2026** (sonnet, `--plugin-dir`, new step 9 vs a copy with the HEAD skill, n=1 each, fixtures in `/tmp/rp-1514`): A, a follow-up adds 62 rules to a refreshed 193-line `CLAUDE.md`: both arms reported it over (250 vs 267 lines), and both follow-ups ran `update-claude-docs`, not the refresh, so step 9 never fired. B, 130 rule lines plus a 99-line verbatim clause: new split rules out to 149 lines; old stopped at 236 citing the clause. C, a 220-line verbatim clause: new reported "Still over the line limit" with the reason; old gave bytes only, never the 242-line overage.
+
+**Round 2: 17/20 (was 15), fresh sonnet judge, ceiling 7/10.** Stop rule met, no blocking gap. Lost: 3 (task-doc unit: step 9 excludes Next Steps, `/task-docs` counts the whole file; step 9 now says so), 7 (a later edit goes through other skills), 10 (n=1, A did not separate arms). Code review: no bugs. Syafiq chose to close the after-release gap before shipping: `update-claude-docs` § 7 measures every CLAUDE.md it wrote and reports one over 200 lines or 40 KB with `/condense-claude-md`; `ship`'s limit step also measures changed CLAUDE.md files and repeats any overage in the final report (warn-only). 
+
+**Round 3: 19/20 (was 17), fresh sonnet judge, ceiling 7/10.** A re-run twice per arm: both new runs called the follow-up's 247 and 249 lines over and named `/condense-claude-md`; old runs gave one table cell, or "under your 40 KB trigger" with no line overage at all. Lost: 7 only (task docs are re-measured by refresh and `/done` step 4, not by a direct `task-summary`, `merge-task-docs` or `update-plugin`). Unbuilt headroom: one shared measure-after-write reference for every skill that writes a CLAUDE.md, task doc index or `SKILL.md`; `ship` is 4,889 of 5,000 tokens, so its next addition goes to a reference.
+
+**`/done` review fixes after round 3 (unscored, wording only):** `ship`'s CLAUDE.md check applies in every repo (it had sat inside the "repo with a root `skills/` folder" sentence), covers files in the commits being pushed, and lands in the Commit row plus Operator commentary; `update-claude-docs` § 7 holds companions to 40 KB only and subfolder layers to `condense-claude-md`'s slack; `/done` step 3 carries a reported overage into its Knowledge row. Not built: the mod showing the Next Steps share beside a task doc's count; `refresh-instructions` step 9 calls `ship/scripts/skill-limits.py` by sibling path, so renaming that folder breaks it silently.
 
 ## Overview
 

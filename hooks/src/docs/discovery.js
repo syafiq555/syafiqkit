@@ -284,9 +284,14 @@ export function descriptionChars(text) {
     .reduce((sum, item) => sum + item.value.length, 0)
 }
 
+export function countLines(text) {
+  if (!text) return 0
+  return text.split('\n').length - (text.endsWith('\n') ? 1 : 0)
+}
+
 export function metaOfText(doc, text) {
   return {
-    lines: wantsLines(doc) ? text.split('\n').length : undefined,
+    lines: wantsLines(doc) ? countLines(text) : undefined,
     hub: isTaskDoc(doc) ? isHubText(text) : undefined,
     status: isTaskDoc(doc) ? summaryOf(statusLineOf(text)) : undefined,
     descChars: isSkill(doc) ? descriptionChars(text) : undefined,

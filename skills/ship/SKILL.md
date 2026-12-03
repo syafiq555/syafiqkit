@@ -47,7 +47,7 @@ Two rules ON TOP of `/commit`, specific to ship:
 
    **Then print every version the repo declares and read them as a set; they must all match the CHANGELOG's top heading.** A printed list is the check, not recall. Take the highest value only once its CHANGELOG entry exists (📖 `references/ship-step-details.md` § Step 2: Version heading order; `references/ship-incidents.md`).
 
-   **Before `/commit`, a repo with a root `skills/` folder runs `python3 <this skill's base directory>/scripts/skill-limits.py --changed`** (the skills this release changes). The Commit row names each skill it reports OVER (past the 5,000 tokens kept after compaction, or a description past 1,536 characters), "may be over" or "long" (a listed description past 350), plus its closing skill-listing total when that says OVER, with its fix: move rare branches into `references/`, or install tiktoken for an exact count. It warns and never blocks.
+   **Before `/commit`, a repo with a root `skills/` folder runs `python3 <this skill's base directory>/scripts/skill-limits.py --changed`** (the skills this release changes). The Commit row names each skill it reports OVER (past the 5,000 tokens kept after compaction, or a description past 1,536 characters), "may be over" or "long" (a listed description past 350), plus its closing skill-listing total when that says OVER, with its fix: move rare branches into `references/`, or install tiktoken for an exact count. Every repo, `skills/` folder or not, also `wc -l -c`s each `CLAUDE.md` and `CLAUDE.local.md` in the commits this ship pushes, naming any past 200 lines or 40 KB (`condense-claude-md`'s trigger) with `/condense-claude-md <file>` as its fix. Any file still over, skill or CLAUDE.md, is named in the Commit row and again in the Operator commentary. It warns and never blocks.
 
 2. **Task-doc deploy state is verified output from Step 4, not input to it.** Write no deploy-state lines now; Step 4b writes what lands. Fix other stale content in the doc.
 
@@ -136,7 +136,7 @@ The release note is its own labelled fenced block after the table. **Operator co
 
 | Step | Status | Details |
 |------|--------|---------|
-| Commit | ✅ | [repos committed, commit hashes; skills over a limit, omitted when none] |
+| Commit | ✅ | [repos committed, commit hashes; skills or CLAUDE.md files over a limit, omitted when none] |
 | Push | ✅ | [repos pushed] |
 | CI/CD | ✅ | [deploy status per repo] |
 | Prod Verify | ✅ | [what you observed on the server: HEAD match, or the shipped behavior itself; ⚠️ not verified with what is missing, e.g. a live webhook the user still has to create] |
