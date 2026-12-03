@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.514.7
+
+**`/casual-message` attaches a picture when the message is about something the reader can see.**
+- A reply saying a sheet tab, screen or layout was added or changed now comes with a capture of it, opened first and attached to the send. Before, the draft went out as words only and the sender had to ask for the image.
+- Update with `claude plugin update syafiqkit@syafiqkit`; nothing to regenerate.
+
 ## 1.514.6
 
 **`/task-docs` shows true line counts, and skills that write a CLAUDE.md now tell you when it is over its limit.**
