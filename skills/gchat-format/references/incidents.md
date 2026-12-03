@@ -18,6 +18,8 @@ Measured 26/11/2026: such a reply drafted as casual prose came back "U didnt use
 
 Measured 20/11/2026: `/gchat-format update group` on an investigation follow-up was drafted as a lowercase casual reply in the original thread and was refused at send with "use gchat format, in main message".
 
+03/12/2026: "send to the group" for an advisory answer was drafted correctly (bold title, sections, `- ` items) but sent as replies in the older thread the topic grew from; two parts landed there before the user asked "can use new thread ?", and they had to be edited into pointers. The old Tell keyed on lowercase prose, so a well-formatted draft read as passing it; the target, not the casing, is the defect.
+
 ## Deck named without its link {#file-link-client-post}
 
 26/11/2026: a checkpoint post said the deck was "shared with the domain if anyone wants a look", and the sender stopped it: "i never gave them the link".

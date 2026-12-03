@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.514.8
+
+**`/gchat-format` posts a "send to the group" message as a new post, however neatly it is formatted.**
+- Before, it could catch only a casual lowercase reply going into an old thread. A properly headed post could still land inside the thread the topic started in, and the sender had to ask for a new thread.
+- Update with `claude plugin update syafiqkit@syafiqkit`; nothing to regenerate.
+
 ## 1.514.7
 
 **`/casual-message` attaches a picture when the message is about something the reader can see.**
