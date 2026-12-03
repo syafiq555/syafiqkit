@@ -84,7 +84,7 @@ Search the recent Chat spaces for the pasted text of the ask before choosing a d
 
 ## Step 5 item 8: Posting to the space and captures
 
-Preview with the Chat send tool in this run and show the user its line and the full text. Its permission prompt is the one confirmation, so no `AskUserQuestion` comes before it. A note about a changed screen then gets its captures as a thread reply under the post, in the same run, previewed like the post. Which captures are safe to send, each opened first, is in `ship-deploy-verification.md` § Release Captures; a capture is never rendered at ship time to fill the gap.
+Preview with the Chat send tool in this run and show the user its line and the full text. Its permission prompt is the one confirmation, so no `AskUserQuestion` comes before it. A note about a changed screen then gets its captures as a thread reply under the post, in the same run, previewed like the post. Which captures are safe to send, each opened first, is in `ship-deploy-verification.md` § Release Captures. When the session rendered none, take them at ship time per that section rather than posting without.
 
 ## Step 5 item 9: Tracker card state
 

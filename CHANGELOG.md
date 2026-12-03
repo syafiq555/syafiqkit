@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.514.10
+
+**`/ship` takes screenshots of a changed screen when the session has none, instead of posting the release note without them.**
+- Before, a note about a changed screen went out text-only whenever the session hadn't already captured it, and the sender had to ask for the image.
+- Now the shots are taken after the production check, on the project's demo or help data (never test fixtures), at desktop and phone width, with the local build refreshed first if it is older than the change. Each is opened before it goes as a thread reply.
+- Update with `claude plugin update syafiqkit@syafiqkit`; nothing to regenerate.
+
 ## 1.514.9
 
 **`/motion-clip` checks a client film's branding rule part by part, both the opening credit and the end card.**

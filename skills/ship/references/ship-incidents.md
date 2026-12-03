@@ -38,6 +38,10 @@ A release note describing a new screen in words only was posted, though the sess
 
 Every capture was withheld on the reasoning that local data is real, so no images went. The user had to ask how to send some, and four of them showed the seeded demo agency. Judge each capture by its own content.
 
+## Release note posted with no capture of the changed screen (03/12/2026)
+
+A dashboard card fix shipped and its note went out text-only, because the session had rendered no capture and the rule then said never to render one at ship time. The user asked to send it with the dashboard image. A throwaway capture spec on the help demo agency, after a local rebuild, took desktop and phone shots in under a minute. The rule now takes captures at ship time when none exist.
+
 ## Release note only on the clipboard (15/11/2026)
 
 A ship ended on "copied to your clipboard" with the team's Chat space left unposted. The user asked "U didnt post to the geoup ?" afterwards.
