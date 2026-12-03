@@ -1,0 +1,17 @@
+{
+  "baseUrl": "https://staging.example.test",
+  "httpAuth": { "userEnv": "SITE_USER", "passwordEnv": "SITE_PASSWORD" },
+  "signIn": { "path": "/login", "email": "shopper@example.test", "passwordEnv": "SHOPPER_PASSWORD" },
+  "title": "Example shop layout",
+  "subtitle": "The shopper pages as built on staging, dd/MM/yyyy. Phone at 390 px wide, desktop at 1440 px.",
+  "coverNotes": ["Products, photos and names are demo data. The sections and their order are what the system has today."],
+  "footer": "Prepared by Your Company",
+  "logo": "logo.png",
+  "accent": "#6817FF",
+  "out": "example-layout.pdf",
+  "pages": [
+    { "id": "1-home", "path": "/", "title": "Home", "images": "Homepage banner (2000 x 800 desktop, 800 x 1000 phone), product photos", "drawn": "Search, section titles, product cards, footer" },
+    { "id": "2-product", "path": "/products/demo-item", "title": "Product page", "images": "Product photos (1500 x 1500 square)", "drawn": "Price, Add to cart, seller box, related products" },
+    { "id": "3-cart", "path": "/cart", "title": "Cart", "signedIn": true, "images": "Product thumbnails only", "drawn": "Items, delivery, order summary" }
+  ]
+}

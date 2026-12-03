@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.517.0
+
+**`/product-still` builds a layout pack for another team's designers.**
+- When a client asks for "the skeleton" or layout of a built site, one config now captures each page at phone and desktop width and binds them into a branded PDF, side by side.
+- Each page is labelled with which parts are pictures their designers supply (with sizes) and which the page draws from data, so they style those parts instead of drawing finished pictures that have to be rebuilt in code.
+- Fixed menus sit where a visitor sees them, not halfway down a full-page shot.
+- Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.516.3
 
 **`/read-summary` reads the team chat before deciding who a forwarded ask goes to.**
