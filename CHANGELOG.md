@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.518.1
+
+**`/gchat-format` splits a post whose findings reach two teams.**
+- Findings about two products go out as one post per product's space, each shaped for that team's question, with a sibling product cited as evidence kept to one line.
+- Before, research covering a marketplace's payout and another product's gateway backup was drafted as one post to one space and refused at send.
+- Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.518.0
 
 **`/uiux`'s render check waits for a slow page to finish loading.**
