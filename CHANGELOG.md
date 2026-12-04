@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.521.2
+
+**Three long skills are shorter, so their last rules are no longer dropped in long sessions.**
+- `/casual-message`, `/gchat-format` and `/motion-clip` were each over the size Claude keeps after a long conversation is compacted. All three are now under it. The rules are meant to behave as before; background stories and detail used only some of the time moved into reference files.
+- `/casual-message`: the full rules for client drafts now sit in a new `references/client-messages.md`, read before drafting for a client.
+- `/motion-clip`: news-style explainer fields moved to a new `references/explainer.md`. A few wrong statements were corrected, including the voice cache: re-running without the same `VOICE_PROVIDER` replaces paid audio with the default voice.
+- `/gchat-format`: the worked example no longer breaks the skill's own dash rule.
+- Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.521.1
 
 **`/unblock` now lists your own tracker cards, not only what the docs name.**

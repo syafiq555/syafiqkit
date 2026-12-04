@@ -16,19 +16,19 @@ The engine needs only pictures and a story. Three frames cover most films:
 | `browser` | Web apps, SaaS, websites | Screens at 2880x1800 (1440x900 at 2x) |
 | `none` | Physical products, places, brand imagery, slides | Photos or images; each is cropped to fill the story's `shot` size |
 
-A personal film (anniversary, birthday, family) is `none` with full-frame `photos`: 📖 `references/premium-motion.md#photo-film` before writing the story. A film with no pictures (a logo animation, a type-only teaser) leaves out `screens` and runs on the hook, a stat and the lockup.
-
 What it does not do: character animation, scrolling a long page (capture viewport shots at several offsets and push between them), long-form teaching videos, or editing footage someone already shot. Captions, stickers or titles meant to sit on another video are not this output (every render is an opaque full frame): say so before promising a `motion-clip` result, then 📖 `references/overlay-on-footage.md` (separate renderer, ProRes and green-screen deliverables). An app not yet built is filmed from the team's design exports, labelled as a preview in the brief, never from UI Claude draws. Name the missing part rather than improvising.
 
 ## 0. Check the tools
 
 Confirm `node -v`, `ffmpeg -version`, `python3 -c "import numpy"`, and a folder where `playwright` resolves with Chromium. If none, run `npm i playwright && npx playwright install chromium` in a scratch folder (downloads Chromium), then point `PLAYWRIGHT_DIR` at it.
 
-A voice-over, spoken captions or a depth background need the local tools, installed for only the parts the brief names: 📖 `references/voice-captions-backgrounds.md#local-tools` (install and disk cost; the setup prints the Python path, `PY` below).
+A voice-over, spoken captions or a depth background need the local tools, installed for only the parts the brief names: 📖 `references/voice-captions-backgrounds.md#local-tools` (the setup prints the Python path, `PY` below).
 
 ## 1. Brief before pixels
 
-A request to refresh, re-record or improve an existing clip starts here too, not with a patch to its capture script: what the viewer should take away, sound (silent, music, voice), length and devices go to the user in one `AskUserQuestion` before research, since each answer reshapes the story (01/12/2026: a refresh patched by hand was redone once the user asked for intent, research and design passes).
+A personal film (anniversary, birthday, family) is `none` with full-frame `photos`: 📖 `references/premium-motion.md#photo-film` before writing the story. A film with no pictures (a logo animation, a type-only teaser) leaves out `screens` and runs on the hook, a stat and the lockup.
+
+A request to refresh, re-record or improve an existing clip starts here too, not with a patch to its capture script: what the viewer should take away, sound (silent, music, voice), length and devices go to the user in one `AskUserQuestion` before research, since each answer reshapes the story (01/12/2026: a hand-patched refresh had to be redone).
 
 Make a clip folder outside any product repo with `docs/brief.md`: who is watching, the one idea to leave with, the feeling, visual rules (brand colours, fonts, what's banned, and any opening or closing card the user's own instructions require on files sent outside the team, which then go in the story table as beats rather than as options; a studio branding rule usually asks for both a credit on the first and last screens and an end card, so tick each part of it against the story before the board), a timed story table, and an "open" list. Twenty seconds is about five beats: a hook in a few large words, the product by 3 s, two or three real actions or images of what it does, one number, then logo and call to action.
 
@@ -44,21 +44,15 @@ The five beats are a starting shape; followed blindly they make every film look 
 
 Copy `templates/film.html`, `templates/story.js` (or `launch.story.js` saved as `story.js`, with `placeholder/`), `scripts/render.mjs`, `scripts/score.py`, `../_shared/scripts/review-page.mjs` (and whichever of `voice.mjs`, `kokoro_tts.py`, `words.py`, `image.mjs`, `depth.py` the brief needs, plus for `three: true` `../_shared/vendor/three/three.module.js`, `three.core.js` and `../_shared/scripts/device3d.js`) into the clip folder, with `assets/` beside them. Copy pictures in (📖 `references/review-lenses.md#render-pitfalls`: the server serves only the clip folder).
 
-`film.html` is the engine and is not edited per film. Everything about one film lives in `story.js`: frame, colours, fonts (a `file` per brand font, or none for a system font), logo, picture size, when each picture shows and how it enters (`via: 'push'` or `'fade'`), taps, camera, captions, number scene and lockup. `story.js` is a 15 s browser starter, `launch.story.js` an 18 s launch film (for TikTok add `safeZone: 'tiktok'`); `templates/examples/autorentic.story.js` is a finished 20-second phone film for timing and camera work. An uncaptured picture draws as a "missing" card, so the story can be blocked out first. Wrap a story built by code first (📖 `references/review-lenses.md#render-pitfalls`).
+`film.html` is the engine and is not edited per film. Everything about one film lives in `story.js`: frame, colours, fonts (a `file` per brand font, or none for a system font), logo, picture size, when each picture shows and how it enters (`via: 'push'` or `'fade'`), taps, camera, captions, number scene and lockup. `story.js` is a 15 s browser starter, `launch.story.js` an 18 s launch film (for TikTok add `safeZone: 'tiktok'`); `templates/examples/autorentic.story.js` is a finished 20-second phone film for timing and camera work. Wrap a story built by code first (📖 `references/review-lenses.md#render-pitfalls`).
 
-The engine already holds:
+The engine already holds closed-form springs (`snappy`, `smooth`, `playful`) instead of easing curves, one camera timeline across the three shapes, centred text (`align: 'center'`; the starter sets it, keep it), 3D devices and full-frame title cards. Every value comes from `t`, so nothing may depend on timers or state between frames (`check` fails it, 📖 `references/review-lenses.md#check-warnings`). Readable camera sizes, centring, 3D fields and title cards: 📖 `references/premium-motion.md#camera-size`, `#centring`, `#three-d`, `#title-cards`.
 
-- **Time is the only input.** Every value comes from `t`; no timers, no state carried between frames, no unseeded random.
-- **Springs, not easing curves.** Closed-form springs (`snappy`, `smooth`, `playful`) give weight.
-- **A camera that pushes into the picture, one timeline in three layouts.** Zoom to the part the caption is about; 9:16, 1:1 and 16:9 are re-composed, not cropped (📖 `references/premium-motion.md#camera-size`: readable sizes, the 80% shrink warning).
-- **Text on one centre line.** `align: 'center'` (set in the starter; keep it) centres captions, hook and subtitles on the space each owns, and `check` warns on any line off it (📖 `references/premium-motion.md#centring`). Composed stills need `series.mjs` `layout: 'centre'` to match.
-A modelled 3D phone or laptop carrying the real screen, or a 3D logo: `three: true`, 📖 `references/premium-motion.md#three-d`. Full-frame word cards between close-ups, for 16:9 or when a phone beside captions looks plain: `cards`, `#title-cards`.
+Number beat: `stat` and `number` scenes, 📖 `references/premium-motion.md#number-examples`. `backdrops` (slow push-in behind everything; `depth: true` needs `$PY depth.py <picture>`): 📖 `references/voice-captions-backgrounds.md#backdrops`. A news-style teaching film uses `explainer` instead of a device: 📖 `references/explainer.md` (its 9:16 safe-zone line before the first draft). When a device beside captions reads as basic, 📖 `references/premium-motion.md#which-move` before using any extra move; before/after effort counters and the logo blend are in `#counters` and `#logo-blend` there.
 
-Number beat: `stat` and `number` scenes, 📖 `references/premium-motion.md#number-examples`. `backdrops` (slow push-in behind everything; `depth: true` needs `$PY depth.py <picture>`): 📖 `references/voice-captions-backgrounds.md#backdrops`. A news-style teaching film uses `explainer` instead of a device: 📖 `references/premium-motion.md#explainer` (its 9:16 safe-zone line before the first draft). When a device beside captions reads as basic, 📖 `references/premium-motion.md#which-move` before using any extra move; before/after effort counters and the logo blend are in `#counters` and `#logo-blend` there.
+`screens`, `number`, `stat`, `success`, `taps`, `music`, `voice`, `subtitles`, `backdrops` and `lockup` are optional; a film without `lockup` ends with no logo, which the brief should mean on purpose. Further keys (bubbles, calendars, cuts, hook panels, the wordmark end card): 📖 `references/premium-motion.md#story-options`.
 
-`screens`, `number`, `stat`, `success`, `taps`, `music`, `voice`, `subtitles`, `backdrops` and `lockup` are optional; a film without `lockup` ends with no logo, which the brief should mean on purpose. Chat bubbles, a calendar, a hook card, a wordmark end card, cuts and single subtitles are further keys: 📖 `references/premium-motion.md#story-options`.
-
-**Frame 0 is the thumbnail.** Feeds show it before anyone presses play, so give the first hook line an `in` below 0 to be complete at t = 0 (why: 📖 `references/review-lenses.md#render-pitfalls`; `check` warns on a flat frame 0). A client's logo above the hook, a studio's credit and its end card are in 📖 `references/premium-motion.md#studio-credit`.
+**Frame 0 is the thumbnail.** Give the first hook line an `in` below 0 so it is complete at t = 0 (why: 📖 `references/review-lenses.md#render-pitfalls`; `check` warns on a flat frame 0). A client's logo above the hook, a studio's credit and its end card: 📖 `references/premium-motion.md#studio-credit`.
 
 Run one stills render after copying to catch a missing logo, font or backdrop. Take the times from your own beats and clear `out/stills` between rounds or old frames mix into the sheet (📖 `references/review-lenses.md#render-pitfalls`: the `x` argument, `STORY=<path>`, watching while writing).
 
@@ -68,7 +62,7 @@ node render.mjs stills 1080 1920 x 1.4 4.5 8.5 12.5 16.6 19.9
 
 Pass the still times literally: zsh does not split a `$TIMES` variable.
 
-With a voice-over, make it right after the first story draft (steps in §4, Voice-over), and time captions and scenes to the spoken lines before the contact sheet (📖 `references/voice-captions-backgrounds.md#voice-timing`).
+**Voice-over (only when the brief asks).** Make the lines right after the first story draft: `node render.mjs cues 1080 1920 cues.json`, then `node voice.mjs cues.json`. Then time captions and scenes to the spoken lines before the contact sheet (📖 `references/voice-captions-backgrounds.md#voice-timing`). Story `voice` lines, `say` spellings and the provider rules: 📖 `references/voice-captions-backgrounds.md#voice-over`. Pass the same `VOICE_SPEED` on every run; one run without it silently re-records every line at speed 1. A paid voice runs only with `VOICE_PROVIDER` set, never from a key alone, and only after the user agrees to send the script there. With subtitles on, headline captions differ from the spoken words (📖 `references/voice-captions-backgrounds.md#subtitles`). `check` fails while a voice line has no file, and `score.py` stops on one.
 
 Block the story out before capturing, since each change after costs a full re-render: run `node render.mjs board 1080 1920` (every beat, caption, voice line and sourced number, timed), paste it whole into your reply and get the user's yes; an **Ask** line, or a `check` card warning later, is its own question, answered in the story.
 
@@ -86,11 +80,11 @@ Capturing into the product repo: check `git status` first and remove only what y
 
 ## 4. Music and sound
 
-`score.py` composes an original numpy bed (pad, bass, plucks, kick, hats) and places taps, whooshes and chimes on the story's cues (`window.cues`), so nothing needs licensing and retiming a scene moves its sound with it:
+`score.py` composes an original numpy bed and places taps, whooshes and chimes on the story's cues (`window.cues`), so nothing needs licensing and retiming a scene moves its sound with it:
 
 ```
 node render.mjs cues 1080 1920 cues.json
-node voice.mjs cues.json        # only for a story with voice lines, see below
+node voice.mjs cues.json        # voice lines only; §2's VOICE_SPEED and paid-voice rules on every run
 python3 score.py cues.json score_raw.wav
 ffmpeg -i score_raw.wav -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -y score.wav
 node render.mjs check 1080 1920
@@ -98,14 +92,15 @@ node render.mjs check 1080 1920
 
 This `check` also measures `score.wav`'s loudness; a `score.wav` left from an earlier round is measured as if current, so regenerate it each time.
 
-Run it with plain `python3`, not `python3 -I`: isolated mode drops the user site-packages where numpy lives. `music.mood` (`bright`, `calm` or `dark`) matches the brief's feeling (📖 `references/real-track.md#generated-bed`).
+Run it with plain `python3`, not `python3 -I`: isolated mode drops the user site-packages where numpy lives. `music.mood` matches the brief's feeling (📖 `references/real-track.md#generated-bed`: the three moods).
+
 **A real track** gives a genuinely different sound. Check licence and Content ID before the user downloads it (📖 `references/real-track.md`, which also covers the drop cut and the README entry).
 
 You cannot hear the result. Check what you can (the beat's start on the waveform, the loudness figure, no clipping) and say a human ear is still needed.
 
-**Voice-over (only when the brief asks).** Story `voice` lines, `say` spellings and the provider rules: 📖 `references/voice-captions-backgrounds.md#voice-over`. Pass the same `VOICE_SPEED` on every run; one run without it silently re-records every line at speed 1. A paid voice runs only with `VOICE_PROVIDER` set, never from a key alone, and only after the user agrees to send the script there. With subtitles on, headline captions differ from the spoken words (📖 `references/voice-captions-backgrounds.md#subtitles`). `check` fails while a voice line has no file, and `score.py` stops on one.
-
 ## 5. Review and render
+
+Several builders rendering on one machine take a render slot each (`mkdir /tmp/<project>-render-slot-1`, else `-2`, and `rmdir` only the slot they made, when the render ends).
 
 Start with the automatic check, once per size you will deliver:
 
@@ -113,9 +108,10 @@ Start with the automatic check, once per size you will deliver:
 node render.mjs check 1080 1920
 ```
 
-It fails, with the times named, on any frame that depends on more than `t`, and on 2 s or more where nothing moves; its other warnings and the exit code are in 📖 `references/review-lenses.md#check-warnings`. A pass says the film is consistent, not good; the sheet judges that.
+A pass says the film is consistent, not good; the sheet judges that (📖 `references/review-lenses.md#check-warnings` lists what fails and what warns).
 
-**A film for TikTok, Reels or Shorts is checked with that platform's preset** (`PRESET=tiktok`, `instagram-reels` or `youtube-shorts` on `check` and `review`; any other shape or margin, a 4:5 post included, takes `SAFE_ZONE="top:14%,bottom:35%"` instead), which fails text under the app's own caption, tabs or buttons, naming the line, time and band. Fix it in the story (on TikTok first `safeZone: 'tiktok'`, then `subtitles: { y }` or a caption's position), never by dropping the preset. The preset passes screens that run into the bottom band (a screen is a picture), so enlarging a screen there is allowed (a full-width screen's own text can still sit under the buttons on a tall phone: check a still with `../carousel-builder/scripts/in-app.py`), but the subtitle pill then lands on its text: end the screen above the pill slot or keep the pill on blank page, show one cue at a time, and keep each on screen at least 0.8 s. A ring goes round one line big enough to read (28 px cap or more on the 1080 frame) with a gap around it, never round a block whose labels are small. Several builders rendering on one machine take a render slot each (`mkdir /tmp/<project>-render-slot-1`, else `-2`, and `rmdir` only the slot they made, when the render ends).
+**A film for TikTok, Reels or Shorts is checked with that platform's preset** (`PRESET=tiktok`, `instagram-reels` or `youtube-shorts` on `check` and `review`; any other shape or margin, a 4:5 post included, takes `SAFE_ZONE` instead, 📖 `references/review-lenses.md#check-failures`). Fix a flagged line in the story (on TikTok first `safeZone: 'tiktok'`, then `subtitles: { y }` or a caption's position), never by dropping the preset. Before enlarging a screen into the bottom band or drawing a ring, 📖 `references/review-lenses.md#screens-and-rings`.
+
 Then render one still per beat and tile them into a contact sheet (a run with `STORY=<file>` prints its own stills folder; glob that one):
 
 ```
@@ -131,7 +127,7 @@ node render.mjs draft 1080 1920                     # half size, with sound and 
 PRESET=tiktok node render.mjs review 1080 1920      # after check; same PRESET as check, or none
 ```
 
-The review page (`out/review_1080x1920.html`) is what the user or client sees, apart from your four lenses (📖 `references/review-lenses.md#check-warnings` contents; `#approval-gates` why).
+The review page (`out/review_1080x1920.html`) is what the user or client sees, apart from your four lenses (📖 `references/review-lenses.md#review-page` for its contents; `#approval-gates` for why).
 
 Then render the videos (1.5 to 3 minutes each for 20 s; run them in the background, plugged in, each command prefixed with `caffeinate -dims` so neither the display nor the system idles mid-render):
 
@@ -149,7 +145,7 @@ Mux the score into each finished video, using the `score.wav` from §4:
 for f in 9x16 1x1 16x9; do ffmpeg -i out/clip_$f.mp4 -i score.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -ac 2 -ar 48000 -shortest out/clip_${f}_music.mp4; done
 ```
 
-Then run `node render.mjs verify 1080 1920 out/clip_9x16_music.mp4` on each muxed file (a store upload: with `PRESET=app-store` at its store size). It reads the finished video, not the story, so what fails and what warns is in 📖 `references/review-lenses.md#check-warnings`. It measures; a person still has to listen.
+Then run `node render.mjs verify 1080 1920 out/clip_9x16_music.mp4` on each muxed file (a store upload: with `PRESET=app-store` at its store size). What it fails and warns on is in 📖 `references/review-lenses.md#verify`. It measures; a person still has to listen.
 
 ## 6. Deliver
 

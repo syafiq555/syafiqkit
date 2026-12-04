@@ -4,7 +4,7 @@ Patterns from a colleague's real WhatsApp messages to another colleague (reporte
 
 ## Shape {#shape}
 
-The bubble, greeting, lowercase and proof defaults are the three bullets under Language in SKILL.md. A later bubble adds a follow-up ("untuk X tu kan.").
+Bubble breaks are in SKILL.md § What this produces; the answer-first, greeting, lowercase and proof defaults are the bullets under § Language. A later bubble adds a follow-up ("untuk X tu kan.").
 
 ## Spelling {#spelling}
 
@@ -36,12 +36,12 @@ One colleague's shorthand, a fallback only when the sender's own is unknown. Dro
 
 ## Code-switching {#code-switching}
 
-**The test for every word: would the sender say it to this person out loud?** Colleagues texting in Malay mix English freely, so a draft that translates everything reads as translated, even with the tech nouns kept in English. Mixed is the default, not something to wait for past messages to license; the sender's own messages override it either way.
+**The test for every word: would the sender say it to this person out loud?** Colleagues texting in Malay mix English freely, so a draft that translates everything reads as translated, even with the tech nouns kept in English. Mixed is the default without waiting for past messages to license it; the sender's own messages override it either way.
 
 - **Tech terms stay English and lowercase**: nouns (issue, standard rds, dashboard, region, cost) and the verbs that go with them (display, check, fix, deploy, update, test). "dah fix", not "dah dibaiki"; "x display", not "x dipaparkan".
 - **Whole English phrases are fine mid-sentence** where that is how it would be said ("tu yang x match tu", "nanti aku update balik").
 - **A word that stays Malay is the plainest spoken one, not the correct written one**: `sama`, not `padan`; `tengok`, not `lihat`; `buat`, not `lakukan`; `boleh`, not `dapat`. Prefixed formal verbs (`dipadankan`, `dipaparkan`, `memastikan`) are the giveaway.
-- **Everyday adverbs switch too, not only tech words**: "still kosong", not "masih kosong lagi" (`dan` between items stays Malay). A Malay phrase where every word is plain can still be the written form when a speaker would drop in the English word.
+- **Everyday adverbs switch too, not only tech words**: "still kosong", not "masih kosong lagi" (`dan` between items stays Malay). A phrase of plain Malay words can still read written where the speaker would drop in the English word.
 
 ## Registers {#registers}
 

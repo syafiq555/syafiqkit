@@ -1,6 +1,6 @@
 # App Store and Google Play videos {#store-presets}
 
-A store listing clip has rules a social clip doesn't. `PRESET=app-store` or `PRESET=google-play` on `render.mjs check` adds them to the check, and `PRESET=app-store` on `video` also encodes to Apple's spec. Every figure here was read on the store's own page on 2026-10-21; re-read the page before promising one to a client, since the stores change them.
+A store listing clip has rules a social clip doesn't. `PRESET=app-store` or `PRESET=google-play` on `render.mjs check` adds them to the check, and `PRESET=app-store` on `video` also encodes to Apple's spec. Every figure here was read on the store's own page: the video figures on 2026-10-21, the screenshot figures on 02/12/2026. Re-read the page before promising one to a client, since the stores change them.
 
 ## App Store app preview {#app-store}
 

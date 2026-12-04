@@ -1,6 +1,6 @@
 # Casual message incidents
 
-The measured stories behind rules in `SKILL.md`. Each heading names the rule it backs; the rule stays in `SKILL.md` or in `structured-messages.md`, and the story here is its evidence.
+The measured stories behind rules in `SKILL.md`, `structured-messages.md` and `client-messages.md`. Each heading names the rule it backs; the rule stays where its Backs line points, and the story here is its evidence.
 
 ## Sender's own messages set the style {#sent-messages-style}
 
@@ -46,7 +46,7 @@ Measured 23/11/2026: "21 oct" came back "reword it in a way he can flash back", 
 
 ## Shortest answer to a draft question {#shortest-answer}
 
-Backs: a colleague's question about their own draft gets the shortest answer that settles it (references/structured-messages.md#reply-to-their-message).
+Backs: a colleague's question about their own draft gets the shortest answer that settles it (structured-messages.md#reply-to-their-message).
 
 Measured 18/11/2026: "which point is this assumption for?" got a four-part mapping; the colleague replied "er" with a screenshot already laid out right, and the next draft came back "keep it much more simpler".
 
@@ -96,7 +96,7 @@ Measured 23/11/2026: a reply arguing the recipient had decided something came ba
 
 ## Thread reply length on Chat {#chat-length}
 
-Backs: a Chat send holds about 1,000 characters, so a longer draft is shown already split (references/structured-messages.md#chat-send-markdown).
+Backs: a Chat send holds about 1,000 characters, so a longer draft is shown already split (structured-messages.md#chat-send-markdown).
 
 Measured 23/11/2026: an approved three-paragraph thread reply was refused at preview for length and posted as two.
 
@@ -114,7 +114,7 @@ Measured 17/11/2026: a WhatsApp asking a client to add a webhook (an endpoint an
 
 ## Client reply explains internals {#client-reply-internals}
 
-Backs: a reply to a client reports the result, not how the system works, and the team's build state stays out of it (SKILL.md § Replying to their message).
+Backs: a reply to a client reports the result, not how the system works, and the team's build state stays out of it (client-messages.md#client-replies).
 
 Measured 24/11/2026: an account-closure "done" email lost its cancelled-bills line, "no need to explain the bill", then "Bucky can let them know", "no need mention bucky".
 
@@ -124,31 +124,31 @@ Measured 27/11/2026: "dont mention switch lol, they dont [know] we pre build it 
 
 ## Suggestion wording varies {#suggestion-wording}
 
-Backs: a question to a client carries a varied suggestion (SKILL.md § Speaking for the sender).
+Backs: a question to a client carries a varied suggestion (client-messages.md#client-writing).
 
 Measured 27/11/2026: nine "Which one is it?" questions were reworded to suggestions, then "Will it work for you if" on every line came back "a bit excessive".
 
 ## Client ask needs a question {#statement-ask}
 
-Backs: a client ask written as a statement is still an ask (SKILL.md § Speaking for the sender).
+Backs: a client ask written as a statement is still an ask (client-messages.md#client-writing).
 
 Measured 27/11/2026: a reply ending "once your team fixes them on their side, we'll update" needed rewording to "Will your team be able to …?".
 
 ## How-it-runs update {#how-it-runs}
 
-Backs: telling a client how something will run is not a question (SKILL.md § Speaking for the sender).
+Backs: telling a client how something will run is not a question (client-messages.md#client-writing).
 
 Measured 30/11/2026: an update to a client's IT lead on how the month-end commission run, a new agent's upline and an agent move work ended each of the three points with an alternative ("We suggest keeping it this way, or we can make it run on its own"), under the heading "Steps that are done by hand today". The sender rejected both ("seems like not nice which u prefer", "i dont want the done by hand, looks like a bit weird") and wanted "for tomorrow, this is how it runs; if you expect it differently, let us know and we can change it", with the user-manual sections named.
 
 ## Unfenced draft {#fence-unfenced}
 
-Backs: the draft goes in one fence so the sender gets a copy button (SKILL.md, the fence paragraph near the end).
+Backs: the draft goes in one fence so the sender gets a copy button (SKILL.md § Syntax, the fence paragraph).
 
 Measured 16/11/2026: an unfenced WhatsApp draft came back "cant it be something like i can click copy ... like gchat format way?", the same reversal `gchat-format` records for its own no-fence default.
 
 ## Draft that ends the turn {#ends-the-turn}
 
-Backs: the draft ends the turn (SKILL.md, the last paragraph).
+Backs: the draft ends the turn (SKILL.md § Ending the turn).
 
 Measured 2026-10-08: a WhatsApp reply was drafted and `/done` was invoked in the same reply, and the sender had to ask "where the msg?".
 
@@ -174,7 +174,7 @@ Measured 01/12/2026: asked "Dourr Team or a name?", the boss answered with the b
 
 ## Worked wording for varied suggestions {#suggestion-forms}
 
-Backs: a suggestion varies its wording, and the question form reserved for things the client must do themselves (§ Speaking for the sender).
+Backs: a suggestion varies its wording, and the question form reserved for things the client must do themselves (client-messages.md#client-writing).
 
 Forms that vary the question on each line: "We suggest X. Ok with you?", "Shall we keep …?", "Is it ok if we …?", "Happy for … to stay as today?".
 
@@ -182,7 +182,7 @@ Why "Will you be able to …?" is kept for the client's own action: asking someo
 
 ## Worked wording for a client statement that needs no question {#statement-ask-forms}
 
-Backs: the courteous forms of a client ask, and the case where the client already said they will act (§ Speaking for the sender).
+Backs: the courteous forms of a client ask, and the case where the client already said they will act (client-messages.md#client-writing).
 
 Courteous forms: "Will your team be able to …?", "Could you …?". Not applying: the client already said they will fix it, so "thanks, we'll update once they're in" stays a statement.
 
@@ -191,3 +191,47 @@ Courteous forms: "Will your team be able to …?", "Could you …?". Not applyin
 Backs: opening a picture means checking what it shows (§ Speaking for the sender, the picture bullet).
 
 04/12/2026: screenshots proving a price change to a client were taken on a test server whose product photos were missing. They were opened, the empty photo frames were seen, and they were sent anyway ("the prpduct image broken"). The retake cropped the photos out ("why no product image lol"). Copying the missing files onto the server and retaking the full page is what was wanted: a picture sent as proof reads as the product, so a broken part reads as a broken product.
+
+## Client question in a team draft {#team-draft-outside-question}
+
+Backs: a question only an outside party can answer goes to the tracker, not a team draft (structured-messages.md#outside-party-question).
+
+Measured 18/11/2026: a team draft asked a colleague for the client's refund timeframe and gateway choice under a lead-in about the list; the sender answered "this business logic can put to the tracker not by asking" and "no need to mention [them] on that one".
+
+## Five questions to two leaders without a recap {#recap-before-questions}
+
+Backs: a decision-maker outside the work gets a feature recap before the questions (structured-messages.md#decision-maker-not-in-the-work).
+
+Measured 04/11/2026: a five-question group message to the CEO and CTO came back three times ("cont4ext pls", "need more ellaboration, they probably forgot some feature we have", "for [both of them] too need context") before it carried a feature recap and today, problem and plan per question.
+
+## Findings post that named a colleague {#findings-post-named-colleague}
+
+Backs: a findings post to a space names no colleague and checks who can read it first (structured-messages.md#client-group-post).
+
+Measured 26/11/2026: prose and label-bullet drafts of a findings post were refused, "Don't mention anyone".
+
+Backing the readership check: the same post was edited the next morning at the CEO's request.
+
+## Cost simulation sent as casual lines {#cost-simulation-lines}
+
+Backs: figures per case take a bold label and one line per figure (structured-messages.md#figures-per-case).
+
+Measured 23/11/2026: a cost-simulation reply to the CEO (four storage sizes, each with monthly cost, yearly cost, packs, income and net) went out as casual lines and came back "use gchat-format, abit hard to understand"; edited in place as one labelled block per size, it was accepted.
+
+## Anniversary wish built from categories {#anniversary-categories}
+
+Backs: a heartfelt message is built from moments only the sender holds (structured-messages.md#heartfelt-partner-family).
+
+Measured 10/11/2026: a wife's anniversary wish was turned down twice ("too general", "i dont like it") and accepted once it carried the nights she asked him to come to bed while he stayed on the laptop.
+
+## Mechanism term corrected in the first line {#mechanism-term}
+
+Backs: a non-technical recipient's word for the mechanism stands when the answer is the same (structured-messages.md#reply-to-their-message).
+
+Measured 16/11/2026: a reply to a client's "can it be don't bound by cache?" opened by explaining it was a 30-day cookie, and came back "drop the technical correction ... as long as the mechanism is the same no issue".
+
+## Bullets re-spaced at send {#bullets-respaced-at-send}
+
+Backs: `- ` bullets stay together under their lead line in a Chat send (structured-messages.md#chat-send-markdown).
+
+Measured 27/11/2026: three approved thread replies had their bullets re-spaced at send.

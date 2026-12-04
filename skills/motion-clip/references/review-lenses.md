@@ -1,10 +1,10 @@
 # Reviewing the contact sheet through four lenses {#lenses}
 
-One read of a contact sheet catches whatever strikes the reader first and misses the rest. Four passes, each asking only its own questions, catch more. The split follows Every's product-launch-video skill, whose README describes "4 parallel critics check design, readability, pacing, and brand consistency" (github.com/everyinc/product-launch-video, read 2026-10-21; an author's claim, with no measured outcome).
+One read of a contact sheet catches whatever strikes the reader first and misses the rest. Four passes, each asking only its own questions, catch more. The split follows Every's product-launch-video skill, whose README describes "4 parallel critics check design, readability, pacing, and brand consistency" (github.com/everyinc/product-launch-video, read 2026-10-21; an author's claim, no measured outcome).
 
-Give each pass the sheets for every size, the brief, and one lens below. Where the session can spawn agents, run the four in parallel and have each report its three worst problems with the frame time. Otherwise make four passes yourself and write down each pass's findings before starting the next. Then merge the lists, fix the worst three overall and re-render the sheet.
+Give each pass the sheets for every size, the brief and one lens below. If the session can spawn agents, run the four in parallel, each reporting its three worst problems with the frame time. Otherwise make four passes yourself, writing each one's findings down before the next. Then merge the lists, fix the worst three overall and re-render the sheet.
 
-A builder agent running this skill cannot spawn the lens agents, so its own look at the sheet is not this review: it reports the sheet paths, and the session that dispatched it runs the four lenses (with `impeccable` critique and `emil-review-animations` on the story) before the film is shown to anyone.
+A builder agent cannot spawn the lens agents, so its own look at the sheet is not this review: it reports the sheet paths, and the dispatching session runs the four lenses (with `impeccable` critique and `emil-review-animations` on the story) before anyone sees the film.
 
 ## Design {#design}
 - Do captions, pictures and subtitles collide or crowd each other, in each size? A clean vertical sheet says nothing about the square one.
@@ -14,7 +14,7 @@ A builder agent running this skill cannot spawn the lens agents, so its own look
 
 ## Readability {#readability}
 - Is the hook readable in the first two seconds, at the size someone sees it on a phone?
-- Is text inside the pictures legible at that size, not just the captions? Measure sizes and positions at the same offset into each beat: a push-in scales the whole frame, so two beats measured at different moments read as layout drift that no fix can close.
+- Is text inside the pictures legible at that size, not just the captions? Measure sizes and positions at the same offset into each beat: a push-in scales the whole frame, so beats measured at different moments read as layout drift no fix can close.
 - Does every caption stand out against what's behind it, including a moving or generated background?
 - Does `render.mjs check` list text that is on screen too briefly, or a caption shrinking to clear the picture? Fix those first; the sheet can't show time.
 - Does the camera hold still while a caption or a screen is being read? A push or slide during the read makes both the caption and the UI hard to follow; move between beats, not inside one. A client who calls the clip hard to read usually means this (2026-10-27: a storefront clip was redone with a voice-over and 3.5 to 5 s still holds per screen).
@@ -34,31 +34,45 @@ A builder agent running this skill cannot spawn the lens agents, so its own look
 - Does a real screen carry the thing the film says the viewer does not need (an "e-Invoice Verified" QR on an invoice in a film saying "no e-Invoice from you")? Crop it out (29/11/2026: no judge caught it).
 - Captions in a local language use the words its people post, not its formal register (a Malaysian shop: catchy BM-English mix, not "kini dalam talian"); read each line aloud and ask whether the brand would post it as is.
 
-## Approval gates {#approval-gates}
-
-Each change to a finished film costs a full re-render. Two gates before the expensive render (the storyboard, then the draft with sound) took Lago from about twelve feedback rounds to one.
-
-The review page is the approver's tool: an approver who would otherwise answer "looks good" or a vague "change the middle bit" can point at beat 4.
-
 ## Check warnings {#check-warnings}
 
 `check` draws a frame every half second in two shuffled orders and compares them: anything depending on more than `t` (a random number, a clock, state kept between frames) fails with the times named, and so does any stretch of 2 s or more where nothing moves. It exits 1 on error. A pass says the film is consistent, not good; the sheet judges that.
 
 `node render.mjs check` warns about: a font that isn't on the machine and has no file (the browser silently draws a fallback), flat-colour frames, missing pictures, text on screen too briefly to read (under 5/6 s or 0.3 s a word, over 20 characters a second: Netflix's and the BBC's subtitle rules), a voice over 3 words a second, a product first seen after 3 s, and, once `score.wav` exists, loudness off -14 LUFS or a true peak above -1 dBTP.
 
+### Check failures {#check-failures}
+
 It fails (exit 1) on:
 - **Nothing moving for 2 s or more**, judged from the half-second frames it already draws (`STATIC_MAX=<seconds>` changes the limit, `0` turns it off). Feeds read a held frame as a stalled video. The idea and the 2 s default come from HyperFrames' motion audit (`packages/cli/src/utils/motionAudit.ts`, Apache-2.0).
-- **Text under the platform's UI**, with `PRESET=tiktok`, `instagram-reels` or `youtube-shorts` at a 9:16 size. It records every text run the film draws (any engine copy, since it watches the canvas's `fillText`), keeps the ones that stay put across two samples (so a line sliding in is not judged mid-slide), and names each line, its time and its band. Bands and sources are in `../carousel-builder/references/presets.md`; the two scripts must carry the same numbers. The phone frame's own clock and URL bar are exempt as product pixels. Text under 12 px tall is ignored. Text drawn onto a canvas of another size and pasted in as a picture (`drawImage`) is not seen, nor is text inside a screenshot: an engine that pre-renders its captions needs its own zone check. Any other shape or margin (a 4:5 feed post at 1080 1350, or a platform whose published figures differ from these) takes `SAFE_ZONE="top:14%,bottom:35%,left:6%,right:6%"` instead of a preset: percentages of the frame, any side left out is clear, checked at any size. The per-platform idea follows ghost-editor's `scripts/lib/safezone.mjs` (MIT), but the numbers are the platforms' own.
+- **Text under the platform's UI**, with `PRESET=tiktok`, `instagram-reels` or `youtube-shorts` at a 9:16 size. It records each text run the film draws (any engine copy, via the canvas's `fillText`), keeps those that stay put across two samples (a line sliding in is not judged mid-slide), and names each line, its time and band. Bands and sources are in `../../carousel-builder/references/presets.md`; the two scripts must carry the same numbers. The phone frame's own clock and URL bar are exempt as product pixels. Text under 12 px tall is ignored. Text drawn onto a canvas of another size and pasted in as a picture (`drawImage`) is not seen, nor is text inside a screenshot: an engine that pre-renders its captions needs its own zone check. Any other shape or margin (a 4:5 feed post at 1080 1350, or a platform whose published figures differ from these) takes `SAFE_ZONE="top:14%,bottom:35%,left:6%,right:6%"` instead of a preset: percentages of the frame, any side left out is clear, checked at any size. The per-platform idea follows ghost-editor's `scripts/lib/safezone.mjs` (MIT), but the numbers are the platforms' own.
+
+### Platform safe zones {#platform-zones}
 
 The bands are the platforms' published ones and leave a tall middle strip: in 9:16 that rules out subtitles low in the frame.
 
 The starter story's vertical layout predates these bands and fails `PRESET=tiktok` as shipped, so a TikTok film moves its hook, captions and subtitles inside x 120 to 780 (960 above y 840) and y 240 to 1260 from the first draft, and gives the freed bottom third to a picture (the phone running off the bottom edge, a photo), never to text.
 
-`check` also writes `out/check_<w>x<h>.json`, which `review` reads.
+### Screens and rings {#screens-and-rings}
+
+The preset passes screens that run into the bottom band (a screen is a picture), so enlarging a screen there is allowed (a full-width screen's own text can still sit under the buttons on a tall phone: check a still with `../../carousel-builder/scripts/in-app.py`), but the subtitle pill then lands on its text: end the screen above the pill slot or keep the pill on blank page, show one cue at a time, and keep each on screen at least 0.8 s.
+
+A ring goes round one line big enough to read (28 px cap or more on the 1080 frame) with a gap around it, never round a block whose labels are small.
+
+### Verify {#verify}
 
 `node render.mjs verify <w> <h> <file.mp4>` checks the finished file, after the mux, without a browser. It fails on a wrong size, a length more than 0.15 s off `cues.json` (a render or mux that stopped early), a single-frame flash (one frame's brightness more than 30 levels from both neighbours, which are within 12 of each other), and an audio dropout: digital silence under -80 dBFS with sound on both sides, for 20 ms to 1 s when the folder has a `score.wav` (a music bed never stops, so any such hole is a clipped sound). For a voice-only mix (`VOICE_ONLY=1`, or no `score.wav`) only 20 to 120 ms fails and 0.12 to 1 s warns, because Kokoro leaves 0.15 to 0.4 s of exact digital silence inside its lines. It also warns on black stretches, a picture frozen 2 s or more, silences over 1 s and the finished loudness, and stops with ffmpeg's own message when ffmpeg cannot scan the file at all, rather than passing a file it never read. The detectors follow ffmpeg-skill's `scripts/check.py` (MIT), built on ffmpeg's `blackdetect`, `freezedetect`, `signalstats` and `silencedetect`. A flash in the background's own colour (white on a near-white page) changes too little brightness to detect, and the viewer barely sees it either.
 
+### Review page {#review-page}
+
+`check` also writes `out/check_<w>x<h>.json`, which `review` reads.
+
 `node render.mjs review <w> <h>` writes `out/review_<w>x<h>.html`: one still per beat (hook, each caption, cut, voice line, number, lockup), each with its words and voice line, the zone hits from the last `check` under the frame they belong to, the other check results at the top, the platform's bands shaded (with the same `PRESET`), a note box per beat and a "Copy change list" button. The idea follows ghost-editor's `scripts/approval_sheet.py` and ffmpeg-skill's `scripts/_review.py` (both MIT). It needs `review-page.mjs` beside `render.mjs`.
+
+## Approval gates {#approval-gates}
+
+Each change to a finished film costs a full re-render. Two gates before the expensive render (the storyboard, then the draft with sound) took Lago from about twelve feedback rounds to one.
+
+The review page is the approver's tool: an approver who would otherwise answer "looks good" or a vague "change the middle bit" can point at beat 4.
 
 ## Render pitfalls {#render-pitfalls}
 

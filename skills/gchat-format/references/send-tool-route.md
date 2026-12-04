@@ -1,6 +1,6 @@
 # Send-Tool Route
 
-Open this before posting a multi-point message through a Chat send tool, where line breaks render differently from the composer, or before writing one as an email. The route rules themselves stay in SKILL.md under Key Rules.
+Open this before posting a multi-point message through a Chat send tool or writing one as an email. The route rules stay in SKILL.md under Key Rules.
 
 ## Line breaks on the send-tool route {#line-breaks}
 
@@ -14,4 +14,4 @@ Open this before posting a multi-point message through a Chat send tool, where l
 
 ## Email destination {#email}
 
-Outlook and most mail clients show `*bold*` and `_italic_` as literal symbols, so for an email: headings become plain lines, lists keep `-` or `1.`, and links stay bare URLs.
+Outlook and most mail clients show `*bold*` and `_italic_` as literal symbols, so for an email: headings become plain lines, lists keep `-` or `1.`, and links stay bare URLs. The case: a client review email, 27/10/2026.
