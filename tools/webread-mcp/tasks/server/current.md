@@ -11,7 +11,7 @@ Last updated: 2026-12-04: first build, round 2 (social-crawler signature, og-onl
 ## Quick Start (read this first in next session)
 
 **Next action**: use it day to day; release to colleagues only when Syafiq says (decided 04/12/2026: "just me first when all tested okay then we can release when i say so").
-**Blocked on**: release is Syafiq's call. Nothing else.
+**Blocked on**: release is Syafiq's call. Nothing else. The code went out in plugin 1.521.0 unannounced and switched off for colleagues (Syafiq 04/12/2026: "we will publish it's released to public after some testing"; he chose to leave the pushed code rather than revert). No release note was sent, so the note at public release introduces the tool in full, not as a change since 1.521.0.
 **Current state**: registered at user scope on Syafiq's Mac (`claude mcp get webread` shows Connected). `cd tools/webread-mcp && bun test` 146 pass, `bunx tsc --noEmit` clean, `bun tests/hard-sites.ts` 29 of 33 over 3 runs (table below). The only nudge is the server instructions plus `_meta["anthropic/alwaysLoad"]`; WebFetch and WebSearch stay available by Syafiq's choice ("Gentle nudge only"), and in three fresh headless sessions (`claude -p --model sonnet`, a Zillow headline, a `/syafiqkit:read-summary` Reddit weekly question, the G2 homepage) every one called `read_page` first. The Reddit run read the weekly top list and six threads with comments.
 **Success looks like**: asking Claude for a Reddit thread, a TikTok profile or a Zillow page returns the page's own words with `verdict: real`, and a login wall or block page is reported as such instead of being summarised.
 
