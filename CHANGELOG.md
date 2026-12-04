@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.521.4
+
+**Refreshing a file that holds passwords now warns that the masking helper can miss one.**
+- `/refresh-instructions`: its agents are told to quote no login even from a masked copy, and the final report names any password that reached agent output.
+- Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.521.3
 
 **Fixes to last release's shorter skills: a few rules were hard to reach at the moment they apply.**
