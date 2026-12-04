@@ -185,3 +185,9 @@ Why "Will you be able to …?" is kept for the client's own action: asking someo
 Backs: the courteous forms of a client ask, and the case where the client already said they will act (§ Speaking for the sender).
 
 Courteous forms: "Will your team be able to …?", "Could you …?". Not applying: the client already said they will fix it, so "thanks, we'll update once they're in" stays a statement.
+
+## A proof picture with a broken part {#broken-capture}
+
+Backs: opening a picture means checking what it shows (§ Speaking for the sender, the picture bullet).
+
+04/12/2026: screenshots proving a price change to a client were taken on a test server whose product photos were missing. They were opened, the empty photo frames were seen, and they were sent anyway ("the prpduct image broken"). The retake cropped the photos out ("why no product image lol"). Copying the missing files onto the server and retaking the full page is what was wanted: a picture sent as proof reads as the product, so a broken part reads as a broken product.

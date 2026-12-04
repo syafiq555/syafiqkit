@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.520.0
+
+**A screenshot sent as proof shows the real thing, with no broken parts.**
+- `/casual-message`: opening a picture before it goes means checking every part of it. A broken image, error box or placeholder is fixed where it comes from (the missing file, the data) and the shot is retaken. It is never sent as is, and never cropped out. Before, proof shots with empty product photo frames were sent, and the retake cut the photos off instead of restoring them.
+- `/ship` (release captures, which `/gchat-format` also follows): the same rule.
+- Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.519.0
 
 **Condense and unhobble passes now keep who a figure belongs to and how sure a claim is.**
