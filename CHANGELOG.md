@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.521.1
+
+**`/unblock` now lists your own tracker cards, not only what the docs name.**
+- It filters the tracker by you as assignee across the whole space and reads each open card's build lines against the code, so a card in "planning" or "awaiting client" that still holds buildable work shows up under "I can build", and a card with no owner shows under "For you".
+- Before this, you had to ask "check my cards too" after the answer.
+- Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.521.0
 
 **A web page reader for Claude that returns the page's own words and says when a site blocked it (in testing, not set up for anyone yet).**

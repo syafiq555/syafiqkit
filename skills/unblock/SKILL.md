@@ -26,6 +26,8 @@ Then measure the doc set rather than assume it: every `tasks/**/current.md` and 
 
 A repo with no `tasks/` folder answers from git, the tracker and chat, and says so.
 
+The user's own open tracker cards are inventory too, not only the items docs name: filter the tracker by the user as assignee across the whole space (not one list) and read each card's build lines against the code, since a card in `planning` or `awaiting client` can hold work no input stops, and one with no assignee is a "For you" line (04/12/2026: "check my card in clickup too" found a campaign-pages card buildable bar one dependency, which the doc pass never listed).
+
 ## Read each candidate doc whole {#read-whole}
 
 A doc read in part gets reported as if whole. In the measured sessions, 29 task-doc reads came back cut to a 2 KB preview ("Output too large") and the session carried on from `head -200` or a grep.
