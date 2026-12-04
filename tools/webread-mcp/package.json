@@ -1,0 +1,26 @@
+{
+  "name": "webread-mcp",
+  "module": "src/main.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "hard-sites": "bun tests/hard-sites.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/turndown": "^5.0.6"
+  },
+  "peerDependencies": {
+    "typescript": "^5 || ^7"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@mozilla/readability": "^0.6.0",
+    "impit": "^0.14.9",
+    "linkedom": "^0.18.0",
+    "turndown": "^7.2.0",
+    "zod": "^4.6.7"
+  }
+}

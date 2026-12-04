@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.521.0
+
+**A web page reader for Claude that returns the page's own words and says when a site blocked it (in testing, not set up for anyone yet).**
+- New `tools/webread-mcp`: one tool, `read_page`. It returns a page's actual text instead of a summary, and labels the result as the real page, a login wall, a bot block, a JavaScript-only shell, or a missing page. Claude's built-in fetch can answer from elsewhere when a page is missing; this one says "not found".
+- It gets through several sites a normal fetch cannot, such as Reddit threads with their comments, Zillow and Instagram profiles, while keeping to a few requests per site and stopping for 10 minutes if a site says "too many requests". Pages it still cannot read (Shopee search, G2) come back marked as blocked, with a next step to open them in your own browser.
+- Nothing changes for you on update: the tool is not registered by any skill or setup step yet, and no skill tells Claude to use it. A later release will add the setup step once it has had real use.
+- Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.520.1
 
 **Design passes measure the loaded screen, not its spinner.**
