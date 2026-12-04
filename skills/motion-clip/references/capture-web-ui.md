@@ -1,6 +1,6 @@
 # Capturing a web app's real screens {#capture-web-ui}
 
-Seven things make a capture wrong without any error, each in the step where it bites.
+Several things make a capture wrong without any error; each is listed under the step where it bites.
 
 ## Setting up the throwaway spec {#setup-spec}
 

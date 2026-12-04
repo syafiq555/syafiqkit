@@ -54,7 +54,7 @@ Number beat: `stat` and `number` scenes, 📖 `references/premium-motion.md#numb
 
 **Frame 0 is the thumbnail.** Give the first hook line an `in` below 0 so it is complete at t = 0 (why: 📖 `references/review-lenses.md#render-pitfalls`; `check` warns on a flat frame 0). A client's logo above the hook, a studio's credit and its end card: 📖 `references/premium-motion.md#studio-credit`.
 
-Run one stills render after copying to catch a missing logo, font or backdrop. Take the times from your own beats and clear `out/stills` between rounds or old frames mix into the sheet (📖 `references/review-lenses.md#render-pitfalls`: the `x` argument, `STORY=<path>`, watching while writing).
+An uncaptured picture draws as a "missing" card, so the story can be blocked out first. Run one stills render after copying to catch a missing logo, font or backdrop. Take the times from your own beats and clear `out/stills` between rounds or old frames mix into the sheet (📖 `references/review-lenses.md#render-pitfalls`: the `x` argument, `STORY=<path>`, watching while writing).
 
 ```
 node render.mjs stills 1080 1920 x 1.4 4.5 8.5 12.5 16.6 19.9
@@ -62,7 +62,7 @@ node render.mjs stills 1080 1920 x 1.4 4.5 8.5 12.5 16.6 19.9
 
 Pass the still times literally: zsh does not split a `$TIMES` variable.
 
-**Voice-over (only when the brief asks).** Make the lines right after the first story draft: `node render.mjs cues 1080 1920 cues.json`, then `node voice.mjs cues.json`. Then time captions and scenes to the spoken lines before the contact sheet (📖 `references/voice-captions-backgrounds.md#voice-timing`). Story `voice` lines, `say` spellings and the provider rules: 📖 `references/voice-captions-backgrounds.md#voice-over`. Pass the same `VOICE_SPEED` on every run; one run without it silently re-records every line at speed 1. A paid voice runs only with `VOICE_PROVIDER` set, never from a key alone, and only after the user agrees to send the script there. With subtitles on, headline captions differ from the spoken words (📖 `references/voice-captions-backgrounds.md#subtitles`). `check` fails while a voice line has no file, and `score.py` stops on one.
+**Voice-over (only when the brief asks).** Before the first voice run, open `references/voice-captions-backgrounds.md#voice` (languages the free voice can't speak, pace, paid voices). Make the lines right after the first story draft: `node render.mjs cues 1080 1920 cues.json`, then `node voice.mjs cues.json`. Then time captions and scenes to the spoken lines before the contact sheet (📖 `references/voice-captions-backgrounds.md#voice-timing`). Story `voice` lines and `say` spellings: 📖 `references/voice-captions-backgrounds.md#voice-over`. Pass the same `VOICE_PROVIDER` and `VOICE*` settings on every run: a run without the provider overwrites paid lines with the free voice, and one without `VOICE_SPEED` re-records every line at speed 1. A paid voice runs only with `VOICE_PROVIDER` set, never from a key alone, and only after the user agrees to send the script there. With subtitles on, headline captions differ from the spoken words (📖 `references/voice-captions-backgrounds.md#subtitles`). `check` fails while a voice line has no file, and `score.py` stops on one.
 
 Block the story out before capturing, since each change after costs a full re-render: run `node render.mjs board 1080 1920` (every beat, caption, voice line and sourced number, timed), paste it whole into your reply and get the user's yes; an **Ask** line, or a `check` card warning later, is its own question, answered in the story.
 

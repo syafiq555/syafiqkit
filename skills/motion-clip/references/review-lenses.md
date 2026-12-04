@@ -42,7 +42,7 @@ A builder agent cannot spawn the lens agents, so its own look at the sheet is no
 
 ### Check failures {#check-failures}
 
-It fails (exit 1) on:
+`check` fails (exit 1) on:
 - **Nothing moving for 2 s or more**, judged from the half-second frames it already draws (`STATIC_MAX=<seconds>` changes the limit, `0` turns it off). Feeds read a held frame as a stalled video. The idea and the 2 s default come from HyperFrames' motion audit (`packages/cli/src/utils/motionAudit.ts`, Apache-2.0).
 - **Text under the platform's UI**, with `PRESET=tiktok`, `instagram-reels` or `youtube-shorts` at a 9:16 size. It records each text run the film draws (any engine copy, via the canvas's `fillText`), keeps those that stay put across two samples (a line sliding in is not judged mid-slide), and names each line, its time and band. Bands and sources are in `../../carousel-builder/references/presets.md`; the two scripts must carry the same numbers. The phone frame's own clock and URL bar are exempt as product pixels. Text under 12 px tall is ignored. Text drawn onto a canvas of another size and pasted in as a picture (`drawImage`) is not seen, nor is text inside a screenshot: an engine that pre-renders its captions needs its own zone check. Any other shape or margin (a 4:5 feed post at 1080 1350, or a platform whose published figures differ from these) takes `SAFE_ZONE="top:14%,bottom:35%,left:6%,right:6%"` instead of a preset: percentages of the frame, any side left out is clear, checked at any size. The per-platform idea follows ghost-editor's `scripts/lib/safezone.mjs` (MIT), but the numbers are the platforms' own.
 
@@ -54,15 +54,15 @@ The starter story's vertical layout predates these bands and fails `PRESET=tikto
 
 ### Screens and rings {#screens-and-rings}
 
-The preset passes screens that run into the bottom band (a screen is a picture), so enlarging a screen there is allowed (a full-width screen's own text can still sit under the buttons on a tall phone: check a still with `../../carousel-builder/scripts/in-app.py`), but the subtitle pill then lands on its text: end the screen above the pill slot or keep the pill on blank page, show one cue at a time, and keep each on screen at least 0.8 s.
+A platform preset passes screens that run into the bottom band (a screen is a picture), so enlarging a screen there is allowed (a full-width screen's own text can still sit under the buttons on a tall phone: check a still with `../../carousel-builder/scripts/in-app.py`), but the subtitle pill then lands on its text: end the screen above the pill slot or keep the pill on blank page, show one cue at a time (`subtitles: { single: true }`), and keep each on screen at least 0.8 s.
 
 A ring goes round one line big enough to read (28 px cap or more on the 1080 frame) with a gap around it, never round a block whose labels are small.
 
-### Verify {#verify}
+## Verify {#verify}
 
 `node render.mjs verify <w> <h> <file.mp4>` checks the finished file, after the mux, without a browser. It fails on a wrong size, a length more than 0.15 s off `cues.json` (a render or mux that stopped early), a single-frame flash (one frame's brightness more than 30 levels from both neighbours, which are within 12 of each other), and an audio dropout: digital silence under -80 dBFS with sound on both sides, for 20 ms to 1 s when the folder has a `score.wav` (a music bed never stops, so any such hole is a clipped sound). For a voice-only mix (`VOICE_ONLY=1`, or no `score.wav`) only 20 to 120 ms fails and 0.12 to 1 s warns, because Kokoro leaves 0.15 to 0.4 s of exact digital silence inside its lines. It also warns on black stretches, a picture frozen 2 s or more, silences over 1 s and the finished loudness, and stops with ffmpeg's own message when ffmpeg cannot scan the file at all, rather than passing a file it never read. The detectors follow ffmpeg-skill's `scripts/check.py` (MIT), built on ffmpeg's `blackdetect`, `freezedetect`, `signalstats` and `silencedetect`. A flash in the background's own colour (white on a near-white page) changes too little brightness to detect, and the viewer barely sees it either.
 
-### Review page {#review-page}
+## Review page {#review-page}
 
 `check` also writes `out/check_<w>x<h>.json`, which `review` reads.
 

@@ -1,8 +1,8 @@
 # News-style explainer screens {#explainer}
 
-For a teaching film shaped like a news explainer (one fact per screen, no device), `explainer` replaces hook, captions and device. Start by copying `templates/examples/einvoice-explainer.story.js`; voice-led screens need `voice.mjs` then `words.py` before `atWord` or `headWord` resolve (📖 `voice-captions-backgrounds.md#voice-over`).
+For a teaching film shaped like a news explainer (one fact per screen, no device), `explainer` replaces hook, captions and device. Each screen is a small spaced-caps kicker over a big headline typed word by word, an underline bar growing under its last line, and an optional diagram building below. Start by copying `templates/examples/einvoice-explainer.story.js` (the Autorentic e-Invoice explainer, the first film built this way); voice-led screens need `voice.mjs` then `words.py` before `atWord` or `headWord` resolve (📖 `voice-captions-backgrounds.md#voice-over`). The shape was learned from a Malay emergency-alert explainer that held 105 s on one fact per screen (28/11/2026).
 
-**9:16 safe zone, before the first draft:** text and diagrams stay within x 120 to 780 below y 840, where TikTok's buttons cover x 780 to 960. A `flow` label that runs right gets `lift`; subtitles take `{ x: 0.41, width: 0.6 }`; `lockup.cy` lifts the end logo; `PRESET=tiktok node render.mjs check` after the first draft names any line that slipped. Each screen is a small spaced-caps kicker over a big headline typed word by word, an underline bar growing under its last line, and an optional diagram building below. Learned from a Malay emergency-alert explainer that held 105 s on one fact per screen (28/11/2026). The first film is the Autorentic e-Invoice explainer (`examples/einvoice-explainer.story.js`).
+**9:16 safe zone, before the first draft:** text and diagrams stay within x 120 to 780 below y 840, where TikTok's buttons cover x 780 to 960. A `flow` label that runs right gets `lift`; subtitles take `{ x: 0.41, width: 0.6 }`; `lockup.cy` lifts the end logo; `PRESET=tiktok node render.mjs check` after the first draft names any line that slipped.
 
 | Field | What it does |
 |---|---|

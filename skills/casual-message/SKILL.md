@@ -20,7 +20,7 @@ When there is a message being replied to, answer it rather than summarising it b
 
 Before replying, open `references/structured-messages.md#reply-to-their-message`: restating their point, answering past their doubt, the shortest answer to a question about their own draft, and a non-technical reader's own word for a mechanism (their "cache" for a cookie) each have a rule there.
 
-**Before replying to a client about something the team fixed, or to a colleague who asked for a task, open `references/client-messages.md#client-replies`.** The reply reports the result, not how the system works, and the team's build state stays out of it; when asked about effort, price or scope, answer truly, and a limitation, risk or dependency still goes in.
+**Before telling or replying to a client about something the team fixed, or to a colleague who asked for a task, open `references/client-messages.md#client-replies`.** The reply reports the result, not how the system works, and the team's build state stays out of it; when asked about effort, price or scope, answer truly, and a limitation, risk or dependency still goes in.
 
 **An answer that doesn't fit the question usually means the question was unclear, not that they chose badly.** Re-ask in plain words with the thing itself attached (a screenshot of the screen or field the question is about), before arguing against their answer; a term of the trade ("byline") is a coined name to them (📖 `references/incidents.md#answer-past-question`). **Tell: your reply argues against an answer that names something your question never offered.**
 

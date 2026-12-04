@@ -26,11 +26,11 @@ A bare invocation on your own last answer (steps, an explanation) is a message t
 
 ## Whose thread is this? Settle standing before drafting
 
-Ask who the participants are before drafting, since wrong standing gives text that is well-formed and on-topic but still wrong to send. A draft that tells a named person on the other side what to do, @-mentions them with an action item, assigns work to someone who doesn't report to the sender, or closes a discussion that isn't theirs has the standing wrong.
+Ask who the participants are before drafting, since wrong standing gives text that is well-formed and on-topic but still wrong to send. A draft that tells a named person on the other side what to do, @-mentions them with an action item, assigns work to someone who doesn't report to the sender, or closes a discussion that isn't the sender's to close has the standing wrong.
 
 Common case: a vendor or support engineer answering into a **customer's** internal thread, where the sender is a guest. State what the product does and what was found, leave the decision with them, and offer rather than direct where a fix touches their data or tenant. Reversed, it reads as the vendor running their operations.
 
-When the readers are the client, `casual-message` § Speaking for the sender and § Replying to their message hold in a document too: each question carries the sender's suggestion so "ok" answers it, with wording varied across questions ("Will you be able to …?" only for what they must do). A how-it-runs update states how it runs, with one "let us know if you expect it differently" and no choice per point. The team's build state stays out: work they paid for is described by when it applies, never as built or "switched on". An internal release note to the sender's own team keeps its build detail.
+Before drafting a post a client reads, open `../casual-message/references/client-messages.md`; `casual-message` § Speaking for the sender and § Replying to their message hold in a document too: each question carries the sender's suggestion so "ok" answers it, with wording varied across questions ("Will you be able to …?" only for what they must do). A how-it-runs update states how it runs, with one "let us know if you expect it differently" and no choice per point. The team's build state stays out: work they paid for is described by when it applies, never as built or "switched on". An internal release note to the sender's own team keeps its build detail.
 
 Inside the sender's own team, an `@` tag asking a colleague to act (check billing, approve, decide) goes in only when the user's request named that ask; an ask you inferred goes above the fence as an offer. An edit removes the line but not the notification it sent (read references/incidents.md#guessed-billing-tag before tagging anyone the request did not name). **Tell: the draft tags someone with a request that appears nowhere in the user's words.**
 
@@ -65,7 +65,7 @@ Before delivering a condensed release note, count the distinct shipped items in 
 
 **A progress or celebration post to a team is the team's news, so it credits the team, never "my cards".** Lead with what the team reached, group by area of the product rather than owner, and keep any ask neutral, naming nobody to chase it. A post listing only the sender's work with a thank-you tacked on reads as self-promotion however accurate it is (references/incidents.md#my-cards-post).
 
-**Credit is per item, and a tool is never the maker.** A thank-you in the opening line does not cover an item that names a tool as its subject ("films are made with motion-clip") instead of the person who made it. For each item, ask who made its source material and name them; the sender's part is the polish or assembly. A how-to for the same team also skips setup its readers already run, such as a tool or plugin everyone has installed, and when they run the same plugin it names the skill (slash command) that drives each step and gives the opening prompt to paste, since a step list without them leaves the reader to rediscover the route (references/incidents.md#how-to-skill-names). The item-credit and already-installed-plugin case is at references/incidents.md#credit-per-item. **Tell: an item line names a tool or skill as its subject and no person.**
+**Credit is per item, and a tool is never the maker.** A thank-you in the opening line does not cover an item that names a tool as its subject ("films are made with motion-clip") instead of the person who made it. For each item, ask who made its source material and name them; the sender's part is the polish or assembly. A how-to for the same team also skips setup its readers already run, such as a tool or plugin everyone has installed, and when they run the same plugin it names the skill (slash command) that drives each step and gives the opening prompt to paste, since a step list without them leaves the reader to rediscover the route (cases: references/incidents.md#credit-per-item and #how-to-skill-names). **Tell: an item line names a tool or skill as its subject and no person.**
 
 ### Work not shipped: research, a plan, a proposal
 
@@ -155,7 +155,7 @@ Tables are not supported in Google Chat. Each row becomes a bullet with its firs
 - Impact: -RM 10
 ```
 
-Chat renders `*` as a bullet **only as the line's first character**, so never indent bullets to nest. The label line plus dash sub-lines also serves any parent-with-values row. Many rows: offer a trimmed version (totals, or top N). Labels and column headers are `*bold*`, never `_italic_`.
+Chat renders `*` as a bullet **only as the line's first character**, so never indent bullets to nest. The label line plus dash sub-lines is also the only reliable way to show several values under a parent. Many rows: offer a trimmed version (totals, or top N). Labels and column headers are `*bold*`, never `_italic_`.
 
 ### Em dashes
 **NEVER output an em dash (`—`) in converted output**, from the source or from your own prose. Strip the Unicode `—` and the ASCII `--` alike:

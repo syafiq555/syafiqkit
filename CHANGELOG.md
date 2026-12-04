@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.521.3
+
+**Fixes to last release's shorter skills: a few rules were hard to reach at the moment they apply.**
+- `/motion-clip`: before the first voice-over run it now opens the voice provider rules (languages the free voice cannot speak, pace, paid voices), and says that re-running without the same `VOICE_PROVIDER` overwrites paid lines with the free voice.
+- `/gchat-format`: a post a client will read now opens the client writing rules first.
+- `/casual-message`: the client result rule covers telling a client, not only replying; the rule on what a suggestion must rest on sits with client writing.
+- Smaller wording and link fixes in the three skills and `/setup-tracker`.
+- Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.521.2
 
 **Three long skills are shorter, so their last rules are no longer dropped in long sessions.**
