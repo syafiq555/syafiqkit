@@ -50,6 +50,14 @@ Renders the page at each width (default 320, 375, 768, 1280) in each colour sche
 
 Known limits: click listeners are seen only when attached directly (delegated React or jQuery handlers are invisible, so a clickable `div` there is caught only by `role`, `onclick` or framework attributes); a gradient or picture backdrop is reported as "cannot measure" and never as a pass; a bottom-of-page cover check needs a page that actually scrolls.
 
+## contact-sheet.mjs
+
+```
+node contact-sheet.mjs <check-render --out dir | png> ... [--capture w375-light-full] [--crop 1400] [--columns N] [--gap 20] [--max 2000] [--no-labels] [--out sheet.png]
+```
+
+Puts several captures side by side in one PNG, labelled with each folder's name, so five pages, three directions or a before and after are compared in one `Read` instead of one image each. A folder argument takes its `<capture>.png` (check-render's names: `w375-light-top`, `w1280-dark-full`, `w375-light-blur8`); a `.png` argument is used as it is. Each tile keeps the top `--crop` source pixels and is scaled so the whole sheet stays within `--max` px on its longer side, since the Read tool shrinks anything larger past legibility. It renders through the same Chrome as check-render (no image library), prints the output path, size and tile width, and writes to the temp folder unless `--out` names a file. Five phone pages in one row land near 2,000 x 1,460 px; desktop captures read better with `--columns 2`.
+
 ## capture-references.mjs
 
 ```

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.522.0
+
+**Compare several screens in one image: `uiux` gains a contact sheet.**
+- `/uiux`: `scripts/contact-sheet.mjs` lays check-render captures (or any PNGs) side by side with labels, crops each to its top part and scales the sheet to stay readable in one `Read`, so five pages, three directions or a before and after are judged together. It uses the same Chrome as check-render, so nothing new to install. The Look step points to it.
+- Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.521.5
 
 **`/ship` closes tracker cards on the deploy the project counts as shipped.**
