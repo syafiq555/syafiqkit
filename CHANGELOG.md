@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.520.1
+
+**Design passes measure the loaded screen, not its spinner.**
+- `/uiux` step 4 now names check-render's `--wait-for` beside `--storage-state`. A list that loads its rows after the page was measured at phone width as an empty spinner, with false contrast failures from cards still fading in. The option existed but no step pointed to it.
+- Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.520.0
 
 **A screenshot sent as proof shows the real thing, with no broken parts.**
