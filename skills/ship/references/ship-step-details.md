@@ -92,7 +92,7 @@ A posted release-note card is a record: set it to the list's done status and rea
 
 ## Step 5 item 10: Closing tracker cards
 
-Read `git log <pre-push-SHA>..<pushed-SHA> --format=%B` for `Task:` lines; most ships have none. Flip each named card only once Prod Verify passed, since a card closed on a staging-only deploy tells the requester it is live. Read each card's status back. Leave a parent or project card open when only one child shipped. A card named only in conversation is invisible here.
+Read `git log <pre-push-SHA>..<pushed-SHA> --format=%B` for `Task:` lines; most ships have none. Flip each named card only once the deploy that counts as shipped is verified. That is production by default, since a card closed on a staging-only deploy tells the requester it is live; a project whose `CLAUDE.md` says a verified staging deploy counts (because production later takes everything) closes cards on staging. A card whose work is built but still waits on the client (API access, a gate, an answer) goes to the board's waiting status, not done (04/12/2026: a staging-verified card left open until the user said "Staging can be treated as deploy too, since production will just take everything to production"). Read each card's status back. Leave a parent or project card open when only one child shipped. A card named only in conversation is invisible here.
 
 ## Step 5 item 11: Re-reading the row
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.521.5
+
+**`/ship` closes tracker cards on the deploy the project counts as shipped.**
+- `/ship`: cards close once production is verified by default, but on a verified staging deploy when the project's instructions say staging counts (production later takes everything). Built work still waiting on the client goes to the board's waiting status, not done.
+- Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.521.4
 
 **Refreshing a file that holds passwords now warns that the masking helper can miss one.**
