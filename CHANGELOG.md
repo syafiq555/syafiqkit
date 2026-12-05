@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.525.1
+
+**`/motion-clip` now posts a film to Google Chat with a Drive link to the full-quality file.** Chat re-compresses an attached video, so a film shared only as an attachment plays soft in the space. The delivery step (`references/deliver.md#share-copy`) uploads the full-quality MP4 to Drive, asks who may open it, and posts the link once Drive has finished processing it for playback. WhatsApp and the file-send tool still take the share copy. Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.525.0
 
 **`/motion-clip` can open a film with a tilted 3D screen wall and walk each chapter with a labelled cover flow.** Use it for a film that must show a whole multi-role system; the engine's `showcase` (flat grid, flow, deck) has no tilted wall and no per-chapter flow.

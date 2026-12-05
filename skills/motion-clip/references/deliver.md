@@ -8,6 +8,8 @@ The file-send tool refuses anything over 30 MiB, so a finished MP4 that large ge
 
 A 20 s clip rarely needs it; a 90 s 1080p one does. A 105 s 1080p film with sound came to 41 to 44 MB before this step, which is why the check is by size, not by length.
 
+**A Google Chat post carries a Drive link to the full-quality file, not only the attachment.** Chat re-compresses an attached video on top of the share copy, so a film posted to a space plays visibly soft (05/12/2026: an 18 MB 9:16 share copy, "really drop the quality, i think google chat compress it"). Upload the full-quality MP4 with the Sheets server's Drive upload, ask who should open it before sharing (the company domain suits a team space), and put the link in the post or straight under it. Drive shows "still being processed for playback" for several minutes after the upload while Download already works, so post the link once it plays or say it is still processing. WhatsApp and the file-send tool take the share copy as is.
+
 ## Cover image {#cover}
 
 YouTube, a LinkedIn post or a client's site shows a cover before play; frame 0 only has to work as a first frame.
