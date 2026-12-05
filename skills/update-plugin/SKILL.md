@@ -50,7 +50,7 @@ Capture gaps, not working code. Trigger misfires, wrong steps, missing rules and
 | Reusable work built inside a project that no skill or plugin tool carries (a generic generator or checker, a procedure found by trial and error, an API call hand-rolled with a minted token) | A new skill via `skill-creator`, an existing skill's body, or a new or extended plugin MCP server when the reusable part reaches an outside system (an API, a Google file, a vendor portal) | Recommend one and ask before building; the session that built it is the cheapest time to lift it out |
 | New skill created this session | The plugin's `.claude-companions/shared/CLAUDE-skills-registry.md` and `README.md` | Entry with trigger and purpose |
 | Existing skill changed meaningfully | CHANGELOG + `Last updated` note | What the change enables |
-| Architecture or composition decision | `plugin-maintenance/current.md` decisions | Decision and rationale |
+| Architecture or composition decision | the owning `tasks/plugin-maintenance/<topic>/current.md` (Step 2 lists the topics) | Decision and rationale |
 | Skill or reference reads bloated | This file (after this session) | Tightening pass — see Step 4 |
 | Correction to update-plugin's own logic | This file (update-plugin/SKILL.md) | The step that misfired |
 
@@ -140,7 +140,7 @@ Re-read what changed. Does the new text address what was missed? Count how many 
 
 1. **Scan inventory** (Step 1): a table of every skill invocation and every pushback, correction or confusion from the first turn, each with its disposition (patched, routed to a project doc, or skipped and why).
 2. **Roles** (Step 2): for each mechanism you patched, one row naming the skill file and line that writes it, reads it, maintains it and verifies it, or "n/a" with a reason. The skill where the defect showed up counts as one of the four; it is the one most often left out because it is already open. If the user later names a skill this table missed, the table was not really filled in.
-3. **Patches**: which files changed and how, and whether `CHANGELOG.md` or `plugin-maintenance/current.md` moved.
+3. **Patches**: which files changed and how, and whether `CHANGELOG.md` or a `tasks/plugin-maintenance/<topic>/current.md` moved.
 
 A signal you skipped on a judgement call rather than a clear non-issue is theirs to overrule, so ask it as a question above the report (`../_shared/references/decision-first-output.md`).
 

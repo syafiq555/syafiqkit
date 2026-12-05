@@ -1,7 +1,7 @@
 ---
 name: quick-done
 description: >
-  Cheap docs-only wrap-up for a session judged small: CLAUDE.md capture and one task-doc update, no code review. Use whenever a wrap-up follows a small or one-line session. Phrases: "quick done", "quick wrap", "small", "just a typo". Use done for anything multi-file or about to ship.
+  Cheap docs-only wrap-up for a session judged small: CLAUDE.md capture and one task-doc update, no code review. Use whenever a wrap-up follows a small or one-line session. Phrases: "quick done", "quick wrap", "small", "just a typo". Use done for anything multi-file, about to ship, or that changed a live system.
 ---
 
 # Quick Done

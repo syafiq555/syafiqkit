@@ -4,7 +4,6 @@ description: >
   Create or update task docs (current.md, decisions/*.md): path, template, Quick Start, splitting
   oversized files. Use whenever a feature's state or decisions need writing down for a stranger,
   even if unnamed. Phrases: "add a Quick Start", "rewrite with proper template", "update the task doc".
-  Then run /done.
 ---
 
 # Task Summary

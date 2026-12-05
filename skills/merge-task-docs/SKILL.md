@@ -2,7 +2,7 @@
 name: merge-task-docs
 description: >
   Merge related current.md task docs (a domain, keyword or sweep-doc-overlaps pair) into one,
-  delete sources, fix back-references. Use whenever docs repeat a subsystem or task-summary
+  fix back-references, then delete the sources. Use whenever docs repeat a subsystem or task-summary
   finds content elsewhere, even if only overlap is described. Phrases: "merge these
   docs", "consolidate task docs", "these docs overlap".
 ---
@@ -70,7 +70,7 @@ For each merge group:
 
 ### Step 5 — Delete source docs
 
-Before deleting, confirm every folder file was accounted for in Step 3 (carried forward or absorbed). Re-check ownership at delete-time, since a source folder can be contested by work that never touched Last Session: run the diff-ownership check on each source folder; if contested, skip the delete, leave the merged doc alongside it, and record the delete as owed in Next Steps. Merging without deleting is recoverable; deleting a peer's uncommitted work is not.
+Run Step 6 first and delete only once its zero-stale check is clean: references repointed while the sources still exist can be checked against them, and a reconcile that stops half way leaves nothing pointing at a deleted folder. Before deleting, confirm every folder file was accounted for in Step 3 (carried forward or absorbed). Re-check ownership at delete-time, since a source folder can be contested by work that never touched Last Session: run the diff-ownership check on each source folder; if contested, skip the delete, leave the merged doc alongside it, and record the delete as owed in Next Steps. Merging without deleting is recoverable; deleting a peer's uncommitted work is not.
 
 ```bash
 rm -rf tasks/<domain>/<source-feature>/
@@ -78,9 +78,9 @@ rm -rf tasks/<domain>/<source-feature>/
 
 **No redirect stubs.** Step 6's back-reference reconciliation replaces discoverability; stubs are clutter.
 
-### Step 6 — Reconcile ALL back-references
+### Step 6 — Reconcile ALL back-references (before Step 5's delete)
 
-For every deleted path, update every file that referenced it:
+For every source path being merged away, update every file that references it:
 
 - `Related:` fields in other task docs
 - Inline path mentions (`tasks/payment/analytics-instrumentation/current.md`)
@@ -107,7 +107,7 @@ For each merged doc, verify:
 - Last Session notes the merge
 - No `</content>` wrapper tag at file end
 
-**Absence gate**: the checks above find excess, not missing sections, and a merge that drops a whole section type passes them because the content exists elsewhere. Run the additive check (📖 `references/checklist.md` § Absence Gate Procedure). Every section TYPE in any source must survive somewhere, and `Task Status` / `Bugs Fixed` / `Critical Gotchas` / `Next Steps` must be in the index, not only in `decisions/*.md` theme files.
+**Absence gate**: the checks above find excess, not missing sections, and a merge that drops a whole section type passes them because the content exists elsewhere. Run the additive check (📖 `references/checklist.md` § Absence Gate Procedure). Compare against the sources as committed (`git show HEAD:<source path>`), since Step 5 has deleted them from the tree. Every section TYPE in any source must survive somewhere, and `Task Status` / `Bugs Fixed` / `Critical Gotchas` / `Next Steps` must be in the index, not only in `decisions/*.md` theme files.
 
 ## Output
 

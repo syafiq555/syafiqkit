@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.524.2
+
+**Five skill descriptions now say what the skill does, and three older faults are fixed.**
+- Descriptions: `/quick-done` sends a session that changed a live system to `/done`; `/unblock` builds only the items you pick; `/condense-task-doc` makes a shorter doc (not necessarily tables) and cuts only stale commit hashes; `/merge-task-docs` fixes back-references before deleting the sources; `/task-summary` drops a "Then run /done" its body never used. No trigger phrase was added or removed.
+- `/merge-task-docs`: back-references are now repointed before any source folder is deleted (Step 6 runs before Step 5's delete), and the absence check compares against the committed sources, since the deleted ones are gone from the tree.
+- `/update-plugin`: points at the owning `tasks/plugin-maintenance/<topic>/current.md`; the single `plugin-maintenance/current.md` it named never existed.
+- `skill-limits.py`: when `tiktoken` is missing, the estimate now divides by 4.27 bytes per token (measured today across 74 skills), not 4.46, so it no longer under-counts by about 4%.
+- Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.524.1
 
 **A refresh pass over the 14 skills 1.524.0 touched: shorter where they were long, same rules.**

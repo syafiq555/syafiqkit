@@ -1,7 +1,7 @@
 ---
 name: unblock
 description: >
-  List what can be built now, what waits on others and what needs a decision, across a project's open items, checked against git, tracker, chat; then build the can-do items. Use whenever someone wants to know what is left or what to pick up next across a project. Phrases: "any development I can do", "what's next?". One item's status is read-summary.
+  List what can be built now, what waits on others and what needs a decision, across a project's open items, checked against git, tracker, chat; then build the can-do items the user picks. Use whenever someone wants to know what is left or what to pick up next across a project. Phrases: "any development I can do", "what's next?". One item's status is read-summary.
 ---
 
 # Unblock

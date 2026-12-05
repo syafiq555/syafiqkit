@@ -1,8 +1,8 @@
 ---
 name: condense-task-doc
 description: >
-  Condense a task doc (current.md or decisions/*.md) into table rows, cutting repeats, commit hashes
-  and verification numbers. Use whenever a task doc grows long or repeats itself, even if they never
+  Condense a task doc (current.md or decisions/*.md) into a shorter doc, cutting repeats, stale commit
+  hashes and verification numbers. Use whenever a task doc grows long or repeats itself, even if they never
   say "condense". Phrases: "condense this", "shrink this doc", "trim the task doc". CLAUDE.md: condense-claude-md.
 ---
 
