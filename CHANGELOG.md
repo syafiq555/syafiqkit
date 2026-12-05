@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.525.2
+
+**`/unblock` no longer lists work on a teammate's tracker card as "I can build".** It now reads each card's assignee along with its status: an item on someone else's card becomes "For you: agree with <name> first", or "Waiting on <name>" when their commits show the card in progress. Before building, it re-reads the assignees, since a card can change hands between the list and your yes. Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.525.1
 
 **`/motion-clip` now posts a film to Google Chat with a Drive link to the full-quality file.** Chat re-compresses an attached video, so a film shared only as an attachment plays soft in the space. The delivery step (`references/deliver.md#share-copy`) uploads the full-quality MP4 to Drive, asks who may open it, and posts the link once Drive has finished processing it for playback. WhatsApp and the file-send tool still take the share copy. Update with `claude plugin update syafiqkit@syafiqkit`.
