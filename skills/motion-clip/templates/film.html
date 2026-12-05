@@ -95,6 +95,11 @@ function start() {
   }
   STORY.spotlights = STORY.spotlights || [];
   STORY.photos = STORY.photos || [];
+  if (STORY.showcase) {
+    const sc = STORY.showcase;
+    if (!Array.isArray(sc.files) || sc.files.length < 2 || !(Number(sc.to) > Number(sc.from))) throw new Error('STORY.showcase needs files (two or more), and numeric from and to with to after from');
+    if (sc.kind && !['grid', 'flow', 'deck'].includes(sc.kind)) throw new Error(`STORY.showcase.kind must be grid, flow or deck, not ${sc.kind}`);
+  }
   STORY.photos.forEach((p, i) => {
     if (!p || !p.file || !(Number(p.to) > Number(p.from))) throw new Error(`STORY.photos[${i}] needs a file, and numeric from and to with to after from`);
   });
@@ -150,6 +155,7 @@ function start() {
   });
   STORY.photos.forEach((p, i) => loads.push(load(`photo${i}`, p.file)));
   if (STORY.products) STORY.products.files.forEach((f, i) => loads.push(load(`product${i}`, f)));
+  if (STORY.showcase) STORY.showcase.files.forEach((f, i) => loads.push(load(`showcase${i}`, f)));
   if (STORY.opening?.logo) loads.push(load('openingLogo', STORY.opening.logo));
   if (STORY.credit?.file) loads.push(load('creditLogo', STORY.credit.file));
   if (STORY.outro?.logo) loads.push(load('outroLogo', STORY.outro.logo));
@@ -1803,6 +1809,130 @@ function products(t) {
   });
 }
 
+function showcaseCard(picture, w, h, r, alpha) {
+  g.globalAlpha = alpha;
+  g.shadowColor = rgba(C.ink, 0.22);
+  g.shadowBlur = h * 0.08;
+  g.shadowOffsetY = h * 0.03;
+  g.fillStyle = C.surface;
+  roundRect(-w / 2, -h / 2, w, h, r);
+  g.fill();
+  g.shadowColor = 'transparent';
+  if (picture) {
+    g.save();
+    roundRect(-w / 2, -h / 2, w, h, r);
+    g.clip();
+    const k = Math.max(w / picture.naturalWidth, h / picture.naturalHeight);
+    const dw = picture.naturalWidth * k, dh = picture.naturalHeight * k;
+    g.drawImage(picture, -w / 2, -h / 2, dw, dh);
+    g.restore();
+  }
+  g.globalAlpha = 1;
+}
+
+function showcase(t) {
+  const sc = STORY.showcase;
+  if (!sc || t < sc.from || t > sc.to + 0.5) return;
+  const pics = sc.files.map((f, i) => img[`showcase${i}`]);
+  const n = pics.length;
+  const first = pics.find(Boolean);
+  const ratio = sc.ratio ?? (first ? first.naturalWidth / first.naturalHeight : 0.5);
+  const leave = easeIn((t - sc.to) / 0.5);
+  const enter = smooth(t - sc.from);
+  const kind = sc.kind || 'grid';
+  g.save();
+  g.globalAlpha = clamp(enter) * (1 - leave);
+  g.fillStyle = C.page;
+  g.fillRect(0, 0, W, H);
+  g.restore();
+  const drift = 1 + 0.05 * clamp((t - sc.from) / (sc.to - sc.from));
+  g.save();
+  g.translate(W / 2, H / 2);
+  g.scale(drift, drift);
+  g.translate(-W / 2, -H / 2);
+  showcaseCards(t, { sc, pics, n, ratio, enter, leave, kind });
+  g.restore();
+}
+
+function showcaseCards(t, { sc, pics, n, ratio, enter, leave, kind }) {
+  if (kind === 'grid') {
+    const tallInWide = !L.vertical && ratio < 0.8;
+    const cols = sc.cols ?? (tallInWide ? Math.ceil(n / (n > 5 ? 2 : 1)) : Math.ceil(Math.sqrt(n))), rows = Math.ceil(n / cols);
+    const gap = Math.min(W, H) * 0.025;
+    let cw = (W * 0.9 - gap * (cols - 1)) / cols, ch = cw / ratio;
+    const maxH = (H * 0.86 - gap * (rows - 1)) / rows;
+    if (ch > maxH) { ch = maxH; cw = ch * ratio; }
+    const gw = cols * cw + (cols - 1) * gap, gh = rows * ch + (rows - 1) * gap;
+    const at = (i) => {
+      const row = Math.floor(i / cols), inRow = Math.min(cols, n - row * cols);
+      return { x: W / 2 - gw / 2 + ((cols - inRow) / 2 + (i % cols)) * (cw + gap) + cw / 2, y: H / 2 - gh / 2 + row * (ch + gap) + ch / 2 };
+    };
+    const focus = at(clamp(sc.focus ?? Math.floor(n / 2), 0, n - 1));
+    const zoomTo = Math.min((H * 0.8) / ch, (W * 0.86) / cw);
+    const out = sc.to - (sc.hold ?? 0.9);
+    const zoomAt = sc.zoomAt ?? sc.from + 0.6 + n * 0.05 + 0.9;
+    const zp = smooth(t - zoomAt) * (1 - easeInOut((t - out) / 0.7));
+    const z = lerp(1, zoomTo, zp);
+    g.save();
+    g.translate(W / 2, H / 2);
+    g.scale(z, z);
+    g.translate(-lerp(W / 2, focus.x, zp), -lerp(H / 2, focus.y, zp));
+    pics.forEach((pic, i) => {
+      const p = playful(t - sc.from - i * 0.05) * (1 - leave);
+      if (p <= 0) return;
+      const c = at(i);
+      g.save();
+      g.translate(c.x, c.y + (1 - clamp(p)) * ch * 0.25);
+      g.scale(clamp(p, 0, 1.1), clamp(p, 0, 1.1));
+      showcaseCard(pic, cw, ch, Math.min(cw, ch) * 0.06, clamp(p));
+      g.restore();
+    });
+    g.restore();
+    return;
+  }
+  const ch = H * (L.vertical ? 0.5 : 0.8);
+  const cw = Math.min(ch * ratio, W * (L.vertical ? 0.72 : 0.5));
+  const chh = cw / ratio;
+  const every = sc.every ?? Math.max(0.7, (sc.to - sc.from - 1.2) / Math.max(1, n - 1));
+  const r = Math.min(cw, chh) * 0.05;
+  const rise = (1 - clamp(enter)) * H * 0.12 + leave * H * 0.08;
+  const shown = clamp(enter * 3) * (1 - leave);
+  if (kind === 'flow') {
+    let pos = 0;
+    for (let k = 0; k < n - 1; k++) pos += snappy(t - sc.from - 0.6 - k * every);
+    const spacing = cw * 0.66;
+    const order = pics.map((pic, i) => ({ pic, o: i - pos })).sort((a, b) => Math.abs(b.o) - Math.abs(a.o));
+    for (const { pic, o } of order) {
+      const a = Math.abs(o);
+      if (a > 2.2) continue;
+      const theta = clamp(o, -1, 1) * (40 * Math.PI / 180);
+      const s = 1 - 0.14 * Math.min(a, 1);
+      g.save();
+      g.translate(W / 2 + o * spacing * (a > 1 ? 0.62 + 0.38 / a : 1), H / 2 + rise);
+      g.transform(Math.cos(theta) * s, -Math.sin(theta) * 0.14 * s, 0, s, 0, 0);
+      showcaseCard(pic, cw, chh, r, shown * (1 - clamp((a - 1.4) / 0.8)) * (1 - 0.25 * Math.min(a, 1)));
+      g.restore();
+    }
+    return;
+  }
+  const peek = chh * 0.045;
+  const dropAt = (i) => sc.from + 0.7 + i * every;
+  for (let i = n - 1; i >= 0; i--) {
+    const pic = pics[i];
+    let depth = i;
+    for (let j = 0; j < i; j++) depth -= smooth(t - dropAt(j) - 0.15);
+    const drop = i < n - 1 ? easeIn((t - dropAt(i)) / 0.5) : 0;
+    if (drop >= 1 || depth > 4) continue;
+    const s = Math.pow(0.95, depth);
+    g.save();
+    g.translate(W / 2, H / 2 + rise - depth * peek + drop * H * 0.75);
+    g.rotate(drop * 0.22);
+    g.scale(s, s);
+    showcaseCard(pic, cw, chh, r, shown * (1 - clamp((drop - 0.6) / 0.4)) * (1 - clamp(depth - 3)));
+    g.restore();
+  }
+}
+
 function motionAt(t) {
   const d = 1 / 60;
   const a = camera(t), b = camera(t + d);
@@ -2881,6 +3011,7 @@ function drawFrame(t) {
   hook(t);
   bubbles(t);
   drawDevice(t);
+  showcase(t);
   captions(t);
   counters(t);
   photos(t);

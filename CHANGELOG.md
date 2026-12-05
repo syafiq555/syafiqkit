@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.523.0
+
+**Design references by the part you are designing, and films that show many screens at once.**
+- `/uiux` and `/taste`: designing a nav, hero, call to action or dashboard now opens the gallery built for that part (navbar.gallery, supahero.io, cta.gallery, loadmo.re for bold phone sites, recent.design, inspora.design), with the filter pages that work without a browser, and a line on what to write down from each visit (a nav's type and item count, a call to action's place and verb). A brand's written design rules on styles.refero.design can be read as one direction source on request. These sites hold other people's work: a few pages per task, cited with the maker, never bulk-downloaded or copied.
+- `/carousel-builder`: before laying out a series, open three or four posts of the same job on posts.design and note one move per slide. `/product-still`: share cards and store screenshots look at recent.design's and posts.design's examples first.
+- `/motion-clip`: a new `showcase` beat puts several real screens on screen at once, full frame: `kind: 'grid'` (the set, then a push into one screen), `'flow'` (a cover flow through a journey) or `'deck'` (one screen peeling off after another), in 9:16 and 16:9. Ideas from animos.app's showcase films. Example: `templates/examples/showcase.story.js`. Stories without it render exactly as before.
+- Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.522.0
 
 **Compare several screens in one image: `uiux` gains a contact sheet.**

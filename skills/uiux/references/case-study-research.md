@@ -63,6 +63,26 @@ More component and interaction sources (checked 03/12/2026), same rule:
 
 Paid kits and asset stores (Grainient, HorizonX, uberdesigner) state no method worth lifting; skip them as research sources.
 
+## Galleries by the part you are designing {#by-part}
+
+A general mood board returns the same ten references; a gallery built for one part returns the precedent for that part. Name the part first (the nav, the hero, the call to action, a dashboard, a social post), then open its gallery. Each one names the live site behind every item, so capture that site with `scripts/capture-references.mjs` when the layout matters at another width. Checked 05/12/2026:
+
+| Part | Gallery | How it is reached |
+|---|---|---|
+| Navigation bar, menu, drawer | navbar.gallery: about 526 live-site navbars, desktop and phone shots | Filter pages are plain HTML: `/type/<mega-menu\|dropdowns\|full-screen\|side-bar\|static\|announcement\|search-bar\|breadcrumbs>`, and `/style/<tag>`, which holds the industries too (`/style/ecommerce`); every item is in `sitemap-0.xml` |
+| Hero section | supahero.io: about 575 heroes, one flat grid, no filters | The home page HTML lists every `/hero/<slug>`; an item page is a JavaScript shell, so open its "Visit Website" target instead |
+| Call to action (button, sign-up, buy block, newsletter, pricing, pop-up) | cta.gallery: about 523, each with a desktop and a phone shot | `/categories/<button\|call-to-buy\|download\|form\|modal-pop-up\|navigation\|newsletter\|pricing>`, `/industry/<name>`, `/mode/<light\|dark>`; all items in `sitemap.xml` |
+| A bold phone-first site | loadmo.re: one looping MP4 per site, by tag (`/tag:e-commerce`, `/tag:brutalist`, `/tag:3d`) | Plain HTML; the post page holds the `.mp4` and the live link. `robots.txt` asks 10 seconds between requests: one or two posts per run, not a sweep |
+| Micro-interactions, share (OG) images, app store screenshots, launch films | recent.design: daily picks with Category, Style, Colour, Interaction tags, each credited to its creator and source post | Sections `/websites`, `/og-images`, `/app-store-screenshots`, `/app-icons`, `/launch-videos`; item `/i/<id>`. Its filter tabs are client-side, so pick by section, not filter URL |
+| Dashboards and app screens from working designers | inspora.design: `?category=Product`, `/posts/<slug>` (an item names its creator and links the original) | The grid loads in the browser; item pages are plain HTML. Rate-limits quickly (429): a few items per run |
+| One brand's design language written as rules | styles.refero.design: a DESIGN.md per brand (tokens, type scale, components, do and don't), about 1,341 brands | One style page opened on the user's request, read as one direction source. Its `robots.txt` bars AI crawlers by name, so never sweep it or save its text into a repo; the project's own DESIGN.md comes from `impeccable document`, not a copy |
+
+A visit ends in a written decision, not a feeling. Write down, per part: a nav, its type, how many top-level items it shows and what a phone shows closed and open; a hero, the crop, the headline's length in words and where the main action sits; a call to action, where it sits (fold, page end, sticky), the verb on the button and what stands beside it; a dashboard, what the first figure is and how dense the rest runs; a brand's DESIGN.md, the three rules that make its character. Three examples that agree are a convention; one is an idea to argue for.
+
+Social post layouts (posts.design) belong to `carousel-builder` and `product-still`; a motion film's references to `motion-clip`. 60fps.design (§ Galleries and component sources) stays the source for how a phone app moves.
+
+**These galleries hold other people's work, and their pages say so** ("screenshots © their respective owners", "does not claim authorship", `Content-Signal: ai-train=no, use=reference`). Use them as the user's own look-up: a few pages for the task in hand, cited with the item URL and the credited maker, honouring a stated crawl delay or rate limit. Never bulk-download a gallery, keep its images in a repo, or rebuild a referenced site's signature artwork; take the move (a nav type, a CTA's position on the fold, a hero's crop), as below.
+
 ## Page inspiration galleries {#galleries}
 
 For a public page's look (a landing page, a site), before choosing a direction. All six fetch with plain `curl` and carry their content in the HTML (checked 03/12/2026):

@@ -103,7 +103,8 @@ Read `copy.md`, `copy-voice.md`, `system.md`, `layout-v4.md` and `sections.md` i
    action (the transaction: Book a room, Order a cake, Start a free trial; a place with neither:
    Get directions) and the real material: logo, screens, photographs, prices, address, hours.
    For a layout idea from outside the template, open one or two galleries in
-   `<skill>/../uiux/references/case-study-research.md` § Page inspiration galleries and write down
+   `<skill>/../uiux/references/case-study-research.md` § Page inspiration galleries (or, for one
+   part such as the nav or the closing call to action, § Galleries by the part) and write down
    the one move you take, for a section after the hero, on plan line 2; the dealt hero, palette and
    type still win (step 4), and no gallery loading means no move.
    Then arm the finish gate, before any page exists:
