@@ -26,7 +26,8 @@ DOC_BYTES = 40 * 1024
 FENCE_OPEN = re.compile(r'^[ \t>]*(`{3,}|~{3,})(.*)$')
 H2 = re.compile(r'^## ')
 REL_LINK = re.compile(r'(?<![\w./])((?:\.\./)+)([A-Za-z0-9_-](?:[A-Za-z0-9_.-]*[A-Za-z0-9_-])?)(?=/|[)\s`\'",;:#?.]|$)')
-FILE_LINK = re.compile(r'`((?:\.\./)*decisions/[A-Za-z0-9_./-]+\.md|(?:\.\./)+[A-Za-z0-9_-][A-Za-z0-9_.-]*/[A-Za-z0-9_./-]+\.md)`')
+FILE_LINK = re.compile(r'`(?:\./)?((?:\.\./)*decisions/[A-Za-z0-9_./-]+\.md|(?:\.\./)+[A-Za-z0-9_-][A-Za-z0-9_.-]*/[A-Za-z0-9_./-]+\.md)(?:#[A-Za-z0-9_-]+|:[0-9]+)?`')
+FOLDER_NAME = re.compile(r'[A-Za-z0-9_-][A-Za-z0-9_.-]{0,99}')
 ROW_DIR = re.compile(r'^\|\s*`([A-Za-z0-9_.-]+)/`\s*\|')
 TICK_DIR = re.compile(r'`([A-Za-z0-9_.-]+)/`')
 
@@ -86,8 +87,10 @@ def dead_file_links(path, line):
             continue
         if target.startswith('decisions/'):
             before = line[:found.start()].rstrip().split()
-            owner = before[-1] if before else ''
-            if owner.endswith(("'s", '’s')) or owner == 'its' or (domain / owner).is_dir():
+            owner = before[-1].strip('`*_()[]:,') if before else ''
+            if owner.endswith(("'s", '’s')) or owner == 'its':
+                continue
+            if FOLDER_NAME.fullmatch(owner) and owner not in ('.', '..') and (domain / owner).is_dir():
                 continue
         yield target
 

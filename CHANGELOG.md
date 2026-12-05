@@ -3,7 +3,7 @@
 ## 1.524.4
 
 **`doc_contract.py` now catches a file pointer that broke when its line was moved.**
-- A backticked `decisions/x.md` or `../folder/x.md` path that does not resolve from the doc's folder is an error. Before, only `../folder` links were checked, so a Quick Start line moved into its section with `../delivery/decisions/compliance-research.md` shortened to `decisions/compliance-research.md` passed with 0 errors; a reviewer found it by hand. A `decisions/` path after a possessive or a folder name ("each feature's `decisions/spec.md`", "scaffold `decisions/staging.md`") is read as naming another folder's file and skipped. A file inside `decisions/` may resolve from its feature folder too.
+- A backticked `decisions/x.md` or `../folder/x.md` path that does not resolve from the doc's folder is an error. Before, only `../folder` links were checked, so a Quick Start line moved into its section with `../delivery/decisions/compliance-research.md` shortened to `decisions/compliance-research.md` passed with 0 errors; a reviewer found it by hand. A `decisions/` path after a possessive or a folder name ("each feature's `decisions/spec.md`", "scaffold `decisions/staging.md`") is read as naming another folder's file and skipped. A file inside `decisions/` may resolve from its feature folder too. A `#part` or `:line` suffix and a leading `./` are allowed.
 - `/condense-task-doc`: a fact moved out of the Quick Start keeps its paths exactly as written.
 - Checked against two real task-doc sets (30 docs): the only new errors were two genuine dead links to a hub that had moved.
 - Update with `claude plugin update syafiqkit@syafiqkit`.
