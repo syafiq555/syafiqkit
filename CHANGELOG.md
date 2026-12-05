@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.524.4
+
+**`doc_contract.py` now catches a file pointer that broke when its line was moved.**
+- A backticked `decisions/x.md` or `../folder/x.md` path that does not resolve from the doc's folder is an error. Before, only `../folder` links were checked, so a Quick Start line moved into its section with `../delivery/decisions/compliance-research.md` shortened to `decisions/compliance-research.md` passed with 0 errors; a reviewer found it by hand. A `decisions/` path after a possessive or a folder name ("each feature's `decisions/spec.md`", "scaffold `decisions/staging.md`") is read as naming another folder's file and skipped. A file inside `decisions/` may resolve from its feature folder too.
+- `/condense-task-doc`: a fact moved out of the Quick Start keeps its paths exactly as written.
+- Checked against two real task-doc sets (30 docs): the only new errors were two genuine dead links to a hub that had moved.
+- Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.524.3
 
 **If your project keeps task docs under `tasks/`, here is what 1.524 asks of you.** Each `tasks/<domain>/<feature>/current.md` should have a Quick Start of 15 lines or fewer under a heading ending `{#quick-start}`, every open item under `## Next Steps {#next-steps}`, and a `Domain:` line ending `; not here: <what readers wrongly look for here> → <its folder>`. A domain with three or more folders gets a `tasks/<domain>/CLAUDE.md` index, one row per folder. Check a domain with `python3 -I ~/.claude/plugins/syafiqkit/skills/task-summary/scripts/doc_contract.py tasks/<domain>`. Docs written before 1.524 will show errors: they are legacy, fixed only when a doc skill next writes them, and `/done` lists them rather than owing them. `task-summary`'s templates (§ Domain Index) say how to build a first index with one haiku agent per folder.

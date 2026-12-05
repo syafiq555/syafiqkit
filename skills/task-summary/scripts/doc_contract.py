@@ -8,7 +8,9 @@ Usage:
 Errors (exit 1): Quick Start over 15 non-blank lines, a missing {#quick-start} or {#next-steps} heading,
 a Domain line without '; not here:', a current.md over 40 KB (40,960 bytes), any relative link outside code
 fences ('../x', '../x/', '../../d/x/') in current.md or its decisions/*.md whose first target no longer exists
-(what a merge, rename or move into decisions/ leaves behind), a folder argument with no current.md under it, and for a domain with an index: a folder with no row,
+(what a merge, rename or move into decisions/ leaves behind), any backticked file path `decisions/x.md` or
+`../x/y.md` that does not resolve from the file's folder (a decisions/ file may also resolve from its feature
+folder; catches a pointer that lost its '../<folder>/' prefix when a line moved between docs), a folder argument with no current.md under it, and for a domain with an index: a folder with no row,
 or a row or mix-up line naming a folder that is gone.
 Quick Start lines inside code fences are not counted as lines, but do count toward its size.
 Warnings (exit 0): a Quick Start over 4 KB, which is a second body however few lines it has, and a domain of three
@@ -24,6 +26,7 @@ DOC_BYTES = 40 * 1024
 FENCE_OPEN = re.compile(r'^[ \t>]*(`{3,}|~{3,})(.*)$')
 H2 = re.compile(r'^## ')
 REL_LINK = re.compile(r'(?<![\w./])((?:\.\./)+)([A-Za-z0-9_-](?:[A-Za-z0-9_.-]*[A-Za-z0-9_-])?)(?=/|[)\s`\'",;:#?.]|$)')
+FILE_LINK = re.compile(r'`((?:\.\./)*decisions/[A-Za-z0-9_./-]+\.md|(?:\.\./)+[A-Za-z0-9_-][A-Za-z0-9_.-]*/[A-Za-z0-9_./-]+\.md)`')
 ROW_DIR = re.compile(r'^\|\s*`([A-Za-z0-9_.-]+)/`\s*\|')
 TICK_DIR = re.compile(r'`([A-Za-z0-9_.-]+)/`')
 
@@ -72,6 +75,23 @@ def dead_links(base, line):
             yield f'{ups}{name}'
 
 
+def dead_file_links(path, line):
+    bases = [path.parent]
+    if path.parent.name == 'decisions':
+        bases.append(path.parent.parent)
+    domain = bases[-1].parent
+    for found in FILE_LINK.finditer(line):
+        target = found.group(1)
+        if any((base / target).exists() for base in bases):
+            continue
+        if target.startswith('decisions/'):
+            before = line[:found.start()].rstrip().split()
+            owner = before[-1] if before else ''
+            if owner.endswith(("'s", '’s')) or owner == 'its' or (domain / owner).is_dir():
+                continue
+        yield target
+
+
 def check_doc(path, errors, warnings):
     raw = path.read_text(encoding='utf-8')
     lines = raw.split('\n')
@@ -113,6 +133,8 @@ def check_links(path, lines, inside, errors):
         for link in dead_links(path.parent, line):
             where = 'Domain "not here" points at' if line.startswith('Domain:') else 'links'
             errors.append(f'{path}:{number}: {where} {link}, which does not exist')
+        for link in dead_file_links(path, line):
+            errors.append(f'{path}:{number}: points at `{link}`, which does not exist from this file\'s folder')
 
 
 def check_index(domain_dir, folders, errors, warnings):
