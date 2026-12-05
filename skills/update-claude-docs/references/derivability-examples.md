@@ -3,7 +3,7 @@
 ## What to cut (reader can reconstruct)
 
 - Directory/file layouts (structure is discoverable)
-- Tech stack and dependency lists (declared in manifests) — but see the divergence case below: this holds only while the manifest and the running app agree
+- Tech stack and dependency lists (declared in manifests), for as long as the manifest and the running app agree (the divergence case is the declared-but-unwired item under What to keep)
 - Standard build/test commands (tool defaults are documented)
 - API signatures and types (source code is canonical)
 - Architecture tours that read like a README (codebase is self-describing)

@@ -8,58 +8,48 @@ description: >
 
 The cheap sibling of `/done`, for a session the user has already judged small.
 
-If the session turns out bigger than it looked — several unrelated changes, a new user-facing journey, more than one domain — say `/done` fits better rather than absorbing the extra scope here. Growing this skill to cover a large session is how it stops being the cheap option.
+If the session turns out bigger than it looked (several unrelated changes, a new user-facing journey, more than one domain), say `/done` fits better rather than absorbing the extra scope here. Growing this skill to cover a large session is how it stops being the cheap option.
 
-Every signal in that sentence sizes a session by its diff, which inverts on the session that changed no code and instead acted on a live system: mutated production data, moved money, ran an irreversible command, altered infrastructure. `git status` is near-empty, so each escape clause above reads as satisfied and the session looks smaller than any typo fix — while what it actually produced is the reasoning behind an irreversible act, which exists only in the conversation and disappears at `/clear`. The size judgement that routed you here was measuring the wrong thing, so re-make it against what the session *did* rather than what it wrote. Weigh a doc set spanning more than one domain the same way: the incident sits in one, its cause usually in another. If the session turns out to have that shape, `/done` fits better.
+Every signal in that sentence sizes a session by its diff, which inverts on the session that changed no code and instead acted on a live system: mutated production data, moved money, an irreversible command, altered infrastructure. `git status` is near-empty, so each escape clause reads as satisfied and the session looks smaller than a typo fix, yet what it produced is the reasoning behind an irreversible act, which exists only in the conversation and disappears at `/clear`. Re-make the size judgement against what the session *did*, not what it wrote. A doc set spanning more than one domain counts the same way: the incident sits in one, its cause usually in another. If the session has that shape, `/done` fits better.
 
 ## Step 1: CLAUDE.md capture
 
-Run `git status --short` in every repo in play first — it tells you which repos are in play, not what the wrap-up covers. Both doc steps are scoped to the session, and a session that changed no files still produced findings, decisions and open state; reading the changed-file list as the scope is how a wrap-up ends up documenting only the parts that happened to leave a diff.
+Run `git status --short` in every repo in play first. It shows which repos are in play, not what the wrap-up covers: both doc steps are scoped to the session, and a session that changed no files still produced findings, decisions and open state. Reading the changed-file list as the scope documents only the parts that left a diff.
 
-Invoke `syafiqkit:update-claude-docs`. It owns the capture decision, including deciding there's nothing worth capturing; a small session often surfaces no reusable pattern, and an empty pass is a real outcome, not a failed step.
+Invoke `syafiqkit:update-claude-docs`. It owns the capture decision, including deciding nothing is worth capturing; an empty pass is a real outcome, not a failed step.
 
-If that skill spawns an agent, the repo-wide verb ban applies — `../_shared/references/agent-prompt-verb-ban.md`. The exposure is per-agent, so one dispatch is no safer than a fan-out.
+If that skill spawns an agent, the repo-wide verb ban applies (`../_shared/references/agent-prompt-verb-ban.md`). Exposure is per agent, so one dispatch is no safer than a fan-out.
 
 ## Step 2: Task doc
 
-Invoke `syafiqkit:task-summary` bare. An explicit path skips its multi-domain scan and misses related docs. Run it after Step 1, not alongside — the two doc skills are sequential-dependent, so overlapping them is what the ordering exists to prevent.
+Invoke `syafiqkit:task-summary` bare: an explicit path skips its multi-domain scan and misses related docs. Run it after Step 1, not alongside, since the two doc skills are sequential-dependent.
 
-Then run `python3 -I ${CLAUDE_SKILL_DIR}/../task-summary/scripts/doc_contract.py tasks/<domain>` on each domain it wrote to: it checks Quick Start size, both anchors, the `not here:` line, the 40 KB budget and one index row per folder (a folder created, renamed or removed this session included). An error or warning goes in the Output with `/condense-task-doc <path>`, since quick-done runs no condense pass of its own.
+Then run `python3 -I ${CLAUDE_SKILL_DIR}/../task-summary/scripts/doc_contract.py tasks/<domain>` on each domain it wrote to. It checks Quick Start size, both anchors, the `not here:` line, the 40 KB budget and one index row per folder (including a folder created, renamed or removed this session). Fix an error or warning in a doc this session wrote before the Output. One in a doc it didn't write is listed as legacy in the Output with `/condense-task-doc <path>`, since quick-done runs no condense pass of its own.
 
-## Step 3: Plugin gate — only if it fires
+## Step 3: Plugin gate (only if it fires)
 
-Three questions, and only the ownership one has a command. **Did a skill mislead you this session?** It sent you somewhere wrong, you corrected a step mid-execution, you worked around an instruction, or a trigger stayed silent when it should have fired. That is answered by recalling the session, never by `git status`: a misfire leaves the plugin tree clean, so the ownership check below returns empty and reads as "nothing to do" on exactly the sessions with a defect worth capturing. Answer it explicitly before running any command. If yes, invoke `syafiqkit:update-plugin` regardless of what the check finds, and say which skill and what it cost. Ask a third question the same way: **did the session build something another project would have to rebuild** (a generic script, a procedure found by trial and error, an API call hand-rolled with a token)? If yes, recommend a new skill, a skill update, or a new or extended plugin MCP server where the reusable part is access to an outside system, and ask the user before building it.
+Three questions; only the third has a command. **Did a skill mislead you this session?** It sent you somewhere wrong, you corrected a step mid-execution, you worked around an instruction, or a trigger stayed silent when it should have fired. Answer this by recalling the session, never by `git status`: a misfire leaves the plugin tree clean, so the ownership check below returns empty and reads as "nothing to do" on exactly the sessions with a defect worth capturing. Answer it explicitly before running any command. If yes, invoke `syafiqkit:update-plugin` regardless of what the check finds, and say which skill and what it cost. **Did the session build something another project would have to rebuild?** (a generic script, a procedure found by trial and error, an API call hand-rolled with a token). If yes, recommend a new skill, a skill update, or a new or extended plugin MCP server where the reusable part is access to an outside system, and ask the user before building it. **Did this session hand-edit a plugin file?** That is the ownership check below.
 
-⚠️ **Fixing the problem well is what empties the evidence.** A skill that misled you, once worked around, leaves no artifact — and a session that recovered gracefully feels least like one with a defect, because nothing went visibly wrong by the end. Weigh the correction you made, not the state you finished in.
+⚠️ **Fixing the problem well is what empties the evidence.** A skill that misled you, once worked around, leaves no artifact, and a session that recovered gracefully feels least like one with a defect because nothing visibly went wrong. Weigh the correction you made, not the state you finished in.
 
-The ownership question is the one with a command. The checkout is shared across every project, so it may carry another session's concurrent work. Any file you don't remember editing must be read before assuming it's yours: a foreign edit is recognisable on sight, and shipping one under your version bump is the failure this gate exists to prevent.
+The checkout is shared across every project and may carry another session's concurrent work, so a dirty file is not yours by default: shipping a foreign edit under your version bump is the failure this gate exists to prevent. The diff check below is how you tell.
 
 **Check ownership:**
-1. Run `git status --short` and `git log --oneline --since="<session start>"` (the whole tree, `tools/` and `hooks/` included, and committed work too) from the plugin checkout as CWD, not `git -C <path>`, which walks up to an enclosing repo and answers about the wrong tree. An empty list means no plugin file was edited — it says nothing about whether a skill misled you, so it closes the ownership question only. If the first question was also a no, the row says "none" and names the invocations and corrections checked, so a skipped check can't read as a clean one.
+1. Run `git status --short` and `git log --oneline --since="<session start>"` (whole tree, `tools/` and `hooks/` included, committed work too) from the plugin checkout as CWD, not `git -C <path>`, which walks up to an enclosing repo and answers about the wrong tree. An empty list means no plugin file was edited. It says nothing about whether a skill misled you, so it closes the ownership question only. If the misfire answer was also no, the row reads "none" and names the invocations and corrections checked, so a skipped check can't read as clean.
 
 2. For each file, verify you edited it this session:
-   - **Mtime check:** read each file's modification time. Files predating your session start were edited by another. 
-   - **Diff check on unknowns:** Read `git diff HEAD -- <file>` on anything you don't remember editing. A bare `git diff` misses the staged plane (`📖 ../_shared/references/diff-ownership.md`). Ask before treating an unrecognised file as yours. `ListAgents` can confirm a peer session is live (`📖 ../_shared/references/cross-session-messaging.md`), but the diff read is the only durable check.
+   - **Mtime check:** read each file's modification time. One last modified before your session start wasn't edited this session, so it drops out. A later mtime proves nothing about who wrote it; the diff check decides.
+   - **Diff check on unknowns:** read `git diff HEAD -- <file>` on anything you don't remember editing. A bare `git diff` misses the staged plane (`📖 ../_shared/references/diff-ownership.md`). Ask before treating an unrecognised file as yours. `ListAgents` can confirm a peer session is live (`📖 ../_shared/references/cross-session-messaging.md`), but only the diff read is durable.
 
-What survives both checks was hand-edited this session — invoke `syafiqkit:update-plugin`, which owns everything downstream.
+What survives both checks was hand-edited this session: invoke `syafiqkit:update-plugin`, which owns everything downstream.
 
 ## Exit gate
 
-Each Output row claims a step ran. Both doc steps write files, so substantiate them the same way — `git diff HEAD --stat -- <path>` — since invoking a skill is not the same as it having changed anything. A diff you did not write does not substantiate your step either: in a shared checkout a peer session may already have run these same skills against these same findings, leaving accurate, corroborating content on the exact paths you were about to touch, and reading it confirms only that it is right — never that your step ran. 📖 `../_shared/references/verifying-a-write-landed.md` for that trap and the empty-diff ones. The one asymmetry: `update-claude-docs` legitimately writes nothing when the session surfaced no reusable pattern, so an empty diff there is a real result to report as such, while an empty diff from `task-summary` means the step still needs running. A row you can't substantiate is a step to go run, not a row to write.
+Each Output row claims a step ran. Substantiate both doc steps with `git diff HEAD --stat -- <path>`, since invoking a skill is not the same as it having changed anything. A diff you did not write does not substantiate your step: in a shared checkout a peer may already have run these skills against these findings, leaving accurate content on the paths you were about to touch. Reading it confirms the content is right, never that your step ran (📖 `../_shared/references/verifying-a-write-landed.md` for that trap and the empty-diff ones). The one asymmetry: `update-claude-docs` legitimately writes nothing when the session surfaced no reusable pattern, so an empty diff there is a result to report, while an empty diff from `task-summary` means the step still needs running. A row you can't substantiate is a step to go run, not a row to write.
 
-A landed diff proves bytes moved, never that the right fact moved — a doc step can pass this gate having written the session's technical findings and none of its open state. So before the Output, ask what a reader would need that only exists in this conversation: anything still unresolved, waiting on someone, or deliberately parked. If the answer isn't in a doc, `task-summary` isn't finished, and a `/clear` is what makes that permanent.
+⚠️ **New work arriving from the user mid-wrap-up is the likeliest way these steps get lost**: fixing it produces its own endpoint that reads as the turn's conclusion, and the steps still owed drop out of view. If this turn was interrupted, resume where you left off and re-read this file rather than recalling it. 📖 `../_shared/references/one-turn-chain.md`.
 
-⚠️ **New work arriving from the user mid-wrap-up is the likeliest way these steps get lost**, because fixing it produces its own endpoint that reads as the turn's conclusion while the steps still owed simply drop out of view. If this turn was interrupted, resume where you left off and re-read this file rather than recalling it. 📖 `../_shared/references/one-turn-chain.md`.
-
-## What this deliberately doesn't do
-
-- **No code review.** Nothing in this skill reads the diff for bugs, security holes, or convention violations — the steps are both documentation writes. A session wrapped here has unreviewed code, which matters most on the way to `/ship`: run `/done`, or a review of your own, before shipping anything wrapped this way.
-- **No simplifier or product reviewer.** A new user-facing flow, or any doubt the feature is complete end-to-end, belongs in `/done`'s product lens and simplification pass.
-- **No temp-artifact cleanup scan.**
-- **No automated skill-health scan.** `/done` surfaces a misfired skill as part of its own flow; here it is the first question of Step 3, which you answer from memory rather than from a command.
-- **No mode selection.** A session varied enough to need one is a session for `/done`.
-
-Where something was parked rather than finished and the session is ending, offer a continuation prompt via `syafiqkit:continue-session` after the Summary — one line, an offer rather than a step. Judge it from what was deferred and whether the session visibly compacted, not from an estimate of context left, which is not observable from in here.
+A landed diff proves bytes moved, never that the right fact moved: a doc step can pass this gate having written the session's technical findings and none of its open state. So before the Output, ask what a reader would need that only exists in this conversation: anything unresolved, waiting on someone, or deliberately parked. If the answer isn't in a doc, `task-summary` isn't finished, and a `/clear` makes that permanent.
 
 ## Output
 
@@ -69,7 +59,7 @@ Where something was parked rather than finished and the session is ending, offer
 1️⃣ [what's true now]
    [the question]
 
-(only when something open surfaced — shape and thresholds in `../_shared/references/decision-first-output.md`)
+(only when something open surfaced: shape and thresholds in `../_shared/references/decision-first-output.md`)
 
 ## Quick Done Summary
 
@@ -82,4 +72,14 @@ Where something was parked rather than finished and the session is ending, offer
 Skipped by design: code review, simplify, product review, cleanup scan. The code was not read for defects.
 ```
 
-No product reviewer runs here, so a build-or-skip gap is rare — but `task-summary` can surface its own Decisions output if something the user must decide emerges (a stub worth creating, a doc stale enough to act on). If it does, that appears in task-summary's own report, independent of this skill's Decisions section above.
+`task-summary` can surface its own Decisions output if something the user must decide emerges (a stub worth creating, a doc stale enough to act on); that appears in its own report, not in the Decisions section above.
+
+Where work was parked and the session is ending, offer a continuation prompt via `syafiqkit:continue-session` after the Summary, as one line: an offer rather than a step. Judge it from what was deferred and whether the session visibly compacted, not from an estimate of context left, which isn't observable from inside.
+
+## What this deliberately doesn't do
+
+- **No code review.** Nothing here reads the diff for bugs, security holes or convention violations; both steps are doc writes. Code wrapped here is unreviewed, which matters most on the way to `/ship`: run `/done`, or review it yourself, before shipping.
+- **No simplifier or product reviewer.** A new user-facing flow, or any doubt the feature is complete end-to-end, belongs in `/done`'s product lens and simplification pass.
+- **No temp-artifact cleanup scan.**
+- **No automated skill-health scan.** `/done` surfaces a misfired skill in its own flow; here it is Step 3's first question, answered from memory.
+- **No mode selection.** A session varied enough to need one is a session for `/done`.

@@ -1,6 +1,6 @@
 # Quick Start Section — Detailed Rules
 
-Place immediately after the `# Title` and before `## Overview`. **Rewrite on every update** (same principle as all other sections — edit in place, don't append), and on a contested doc rewrite only your own lines (`../../_shared/references/contested-doc-sections.md`). The heading carries `{#quick-start}`: readers and a domain index jump to it by that anchor. A cold-start agent reads only this section before acting — if it can't act from Quick Start alone, the section is insufficient.
+Place immediately after the `# Title` and before `## Overview`. **Rewrite on every update** (edit in place, don't append). On a contested doc, rewrite only your own lines (`../../_shared/references/contested-doc-sections.md`). The heading carries `{#quick-start}`, which readers and the domain index jump to. A cold-start agent reads only this section before acting, so if it can't act from Quick Start alone, the section is insufficient.
 
 ## Six Questions to Answer
 
@@ -21,4 +21,4 @@ If a Sonnet agent reads only the Quick Start and answers "what do I do first?", 
 
 ## Environment Resources
 
-A named environment resource is the one kind of Quick Start content that decays without anything in the doc changing — a fixture id, a seeded account, a test record, a queue name. Nothing marks it stale when someone restores a database or reseeds, so a section that named it correctly last month reads exactly as authoritative today, and a cold-start agent builds on an id that resolves to nothing. Cheap to settle while you're already in the doc: query for the ones this session didn't touch, not just the ones it did. If a named resource is gone, replacing the id matters less than saying what changed and what the environment now holds, since the next reader's real question is which fixtures are reachable at all.
+A named environment resource (a fixture id, a seeded account, a test record, a queue name) decays with nothing in the doc changing: a reseed makes it resolve to nothing while the section still reads as authoritative. Query the ones this session didn't touch, not just the ones it did. If a resource is gone, say what changed and what the environment holds now, since a reader's real question is which fixtures are reachable at all.

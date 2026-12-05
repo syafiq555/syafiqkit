@@ -10,7 +10,7 @@
 
 1. **Open with open questions** — A product gap that stayed a recommendation, or any call the user owns. One to four go in one `AskUserQuestion` call; five or more add a `## Decisions` block. See `${CLAUDE_SKILL_DIR}/../_shared/references/decision-first-output.md` for shape, tests, and rationale. Nothing open means no block at all.
 
-2. **Per-change summaries** — For each change, report what Simplify/Review/Product found. Omit roles that produced nothing on that change. A cell reports the finding; it isn't where you argue the work was good, and a gap already asked about above gets pointed at rather than restated.
+2. **Per-change summaries:** For each change, report what Simplify/Review/Product found. A cell reports the finding, not an argument that the work was good; a gap already asked about above is pointed at, not restated. A change with only ✅/➖ across every row still gets its own heading, so the reader knows it was checked.
 
 3. **Add Test row for changes with one** — Concrete command or 1-2 steps the user hasn't seen executed yet. For API/data: a `curl` against the new route, a query for the new column. For UI/workflow: the literal navigation path a user follows to see it. Skip for doc-only edits or pure renames. If the test suite already ran, linking to it is enough.
 
@@ -20,7 +20,6 @@
 
 - Omit a row for changes with nothing on it; never fill it with "N/A"
 - Omit roles that produced nothing on that change
-- A change with only ✅/➖ across every row (nothing found, nothing to test) still gets its own heading — the value is telling the reader "here's everything about X"
 - A session with exactly one change collapses to one `### [Change]` block plus `### Session` — don't invent a second change to justify the grouping
 
 ## Template
@@ -55,9 +54,14 @@
 | User args | [actions taken] (omit if none) |
 ```
 
+## Phone-readable Tables
+
+- Every table keeps its `|------|--------|` line under the header. Without it, the phone app and Remote Control show raw pipes instead of a table.
+- A cell holds plain text, no `<br>`, which those views print literally. A row with several points gets one short line, and its points go as bullets under the table (28/11/2026: a Summary without the separator line and with `<br>` lists arrived as pipe-and-tag soup).
+
 ## Handoff Words
 
-- Words the user still has to send (a handoff prompt, a message) are restated in full in Output, never pointed at ("the message from my earlier reply"). The earlier copy has scrolled away, and if what it points at was revised since, it's stale too.
+- Words the user still has to send (a handoff prompt, a message) are restated in full in Output, never pointed at ("the message from my earlier reply"). The earlier copy has scrolled away and may be stale.
 
 ## Open Questions
 
@@ -67,8 +71,3 @@
 ## Multi-repo Sessions
 
 - Name the repo and branch per change (the reader's next act is committing), and where one repo's work is inert without the other.
-
-## Phone-readable Tables
-
-- Every table keeps its `|------|--------|` line under the header. Without it, the phone app and Remote Control show raw pipes instead of a table.
-- A cell holds plain text with no `<br>`, which those views print literally. A row with several points gets one short line in its cell, and the points go as bullets under that table (28/11/2026: a Summary with no separator line and `<br>` lists arrived on the phone as pipe-and-tag soup).

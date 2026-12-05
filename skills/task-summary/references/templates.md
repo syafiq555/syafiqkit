@@ -48,7 +48,7 @@ Related: tasks/shared/patterns.md (for shared utilities)
 
 ## Gotcha Table Format
 
-Ground gotchas in concrete symptoms — a reader holding an error string or a failing test should be able to find the matching row. Always include error messages/symptoms for searchability:
+Ground gotchas in concrete symptoms: a reader holding an error string or a failing test should find the matching row. Include the error message or symptom:
 
 ```markdown
 ## Gotchas
@@ -64,14 +64,14 @@ An `ID | Symptom | Cause | Fix` variant (`G1`, `G2`, ...) is the same table with
 
 ### Concrete vs Abstract Gotchas
 
-A gotcha earns a table row only when it grounds in something a reader can check or measure — an error message they might see, a test they might run, a state they might reach. A row that's abstract ("watch out for X", "be careful with Y") trains no judgment and won't match when the reader actually hits the problem in a different form.
+A gotcha earns a table row only when it grounds in something a reader can check: an error message, a test, a reachable state. An abstract row ("watch out for X") trains no judgment and won't match the problem when it shows up in a different form.
 
 | Vague | Concrete |
 |-------|----------|
 | "Date handling can be tricky" | "`InvalidArgumentException: month overflow` → use `parse($m . '-01')` not `createFromFormat('Y-m', $m)`" |
 | "Watch out for eager loading" | "`N+1 on /participants` → add `->with('enrollments')` to query" |
 
-A Gotcha row can also fail by being *too detailed* — a cell packing a full incident report (every affected file, every edge case, the reviewer, cross-refs) stops being scannable. If a Gotcha needs more than ~3 sentences, it wants its own subsection or belongs in Key Technical Decisions if it's really explaining a choice rather than naming a trap.
+A row also fails by being *too detailed*: a cell packing a full incident report stops being scannable. Past ~3 sentences it wants its own subsection, or a Key Technical Decisions entry if it explains a choice rather than naming a trap.
 
 ## Minimal Template (Auto-Create)
 
@@ -111,9 +111,9 @@ Last updated: [today]
 - [ ] [Pending work item]
 ```
 
-Emit only sections that have content. A heading over an empty table is worse than its absence — it reads as "nothing here to know" rather than "nobody has hit this yet", and a reader trusts it.
+Emit only sections that have content. A heading over an empty table is worse than its absence: it reads as "nothing here to know" rather than "nobody has hit this yet", and a reader trusts it.
 
-The split axis is whatever genuinely separates this doc's gotchas: Backend/Frontend suits most application docs, an infra doc separates better on Hosting/Build-Pipeline, and a doc with one stack needs no split at all. Columns follow the same judgement — `| Issue | Rule |` when the fix is a rule to apply, `| Symptom | Cause | Fix |` when a reader arrives holding an error string and needs to match it. Use the gotcha-format guidance above; the choice between columns is about what a reader is holding when they reach for the table.
+The split axis is whatever genuinely separates this doc's gotchas: Backend/Frontend suits most application docs, an infra doc separates better on Hosting/Build-Pipeline, and a doc with one stack needs no split at all. Columns follow what the reader is holding: `| Issue | Rule |` when the fix is a rule to apply, `| Symptom | Cause | Fix |` when a reader arrives holding an error string.
 
 Next Steps is grouped by kind of work, not by when items were found — fix an ungrouped or date-grouped list the moment you touch the doc, regardless of length. Canonical headings (use only the ones that have items — never emit an empty group):
 
@@ -148,7 +148,7 @@ Rename a heading to fit the domain (`Blocking the deploy`, `Blocking go-live`, `
 
 For significant features (use the subscription doc as the gold standard). Any section with a shape (branches, stages, data between systems, handoffs between roles) gets a Mermaid diagram beside its text, not only Architecture; SKILL.md § 3 says when.
 
-**Emit only sections that have content here too** (same rule as Minimal, above). So the headings below are the set to work from rather than a checklist to satisfy — `Architecture` and `Files` on a proposal that tracks no code, or `Bugs Fixed` before anything has broken, are omitted rather than padded out or swapped for a heading borrowed from a doc that had something to put there. What separates omitting from losing is whether the subject had anything to say, and the gap-check on the next update is what re-asks that.
+**Emit only sections that have content** (same rule as Minimal). The headings below are the set to work from, not a checklist: `Architecture` and `Files` on a proposal that tracks no code, or `Bugs Fixed` before anything broke, are omitted, not padded or borrowed from another doc. What separates omitting from losing is whether the subject had anything to say, and the gap-check on the next update re-asks that.
 
 ```markdown
 <!--LLM-CONTEXT
@@ -222,7 +222,7 @@ Last updated: [today]
 
 ### D-[slug]: [Decision title] [committed | planned | debating] · [YYYY-MM-DD]
 
-A well-formed decision record captures what problem prompted a choice, what was chosen, what alternatives were considered and rejected, what follows from the choice, and its current status. This structure isn't ornament — it's how decisions stay replicable and how tradeoffs survive being revisited.
+A well-formed decision record captures what problem prompted a choice, what was chosen, what alternatives were considered and rejected, what follows from the choice, and its current status. This structure isn't ornament: it is how decisions stay replicable and how tradeoffs survive being revisited.
 
 **Problem**
 [What was broken/suboptimal that prompted this?]
@@ -249,15 +249,15 @@ Chosen: [the option picked, one line]
 |----------|-----------|
 | [What] | [Why, ≤1 sentence] |
 
-Upgrade to a full ADR block the moment you're uncertain whether Rejected would come up empty — the block forces you to consider alternatives, and even if you can't name a real one, the reasoning becomes clearer. Conversely, a decision that genuinely had only one sane option (you're using the established pattern because every sibling does, or a stdlib function because that's what's built-in) doesn't need Rejected to be honest.
+Upgrade to a full ADR block when you are unsure whether Rejected would come up empty; the block forces the alternatives. A decision with genuinely one sane option (the established pattern, a stdlib call) needs no Rejected.
 
-That upgrade rule is for a decision being written now, by whoever made it. **Conforming a decision someone else recorded** (a table row, a paragraph) into a block takes Problem, Rejected and reasons only from what the source states; a row with none stays a `Decision | Rationale` row. A restructure pass that fills them in writes plausible alternatives nobody weighed, in the same register as the real ones (17/11/2026: three invented "Option B, why not" entries in one decisions file, found only by diffing added `**Rejected**` lines against the snapshot).
+Only the author of a decision being written now upgrades it. **Conforming a decision someone else recorded** into a block takes Problem, Rejected and reasons only from what the source states; a row with none stays a `Decision | Rationale` row. A restructure pass that fills them in invents plausible alternatives in the same register as real ones, so check by diffing added `**Rejected**` lines against the snapshot (17/11/2026: three invented "Option B, why not" entries were found only that way).
 
-**ADR IDs use slug form** — `D-<kebab-slug>` (e.g. `D-gateway-fee-cap`, `D-quota-invoice-fix`), derived from the decision's topic. This replaces the old chronological `D-N` convention: a slug is self-describing at citation (`D-gateway-fee-cap` announces what it's about without opening the file), and it avoids the numbering overhead. Existing `D-N` blocks from before this convention stay as-is; both forms are valid ADR IDs going forward.
+**ADR IDs use slug form**: `D-<kebab-slug>` (e.g. `D-gateway-fee-cap`), derived from the topic, so the ID says what it covers at citation. Existing `D-N` blocks stay as-is; both forms are valid.
 
 Check the whole `decisions/` directory for a slug collision before writing a new one — namespace is per-domain, so a collision means two decisions independently named `D-refund-window` in sibling files. If the exact topic is taken, sharpen the slug with a distinguishing detail (`D-gateway-fee-cap-fpx` vs `D-gateway-fee-cap-ewallet`) rather than appending a counter.
 
-**When a doc has grown into multiple decisions**, it naturally becomes a decision log — one ADR per major choice. This isn't a format upgrade, it's just the honest shape: architectural choices ARE the story, so the decision records are the structure. Move gotchas/bugs into each ADR's Consequences section (eliminating the cross-section duplication), and keep `## Key Technical Decisions` as the section header. When a single `current.md` reaches several hundred lines with many decisions, read 📖 `decision-splits.md` before splitting it.
+**When a doc has several decisions** it becomes a decision log, one ADR per major choice. Move gotchas and bugs into each ADR's Consequences, which removes the cross-section duplication, and keep `## Key Technical Decisions` as the header. At several hundred lines with many decisions, read 📖 `decision-splits.md` before splitting.
 
 ---
 
@@ -349,14 +349,12 @@ Each row's wording and the folder's `Domain: ...; not here:` line describe the s
 
 ## One Fact, One Home
 
-The same status/decision/bug ID appearing in LLM-CONTEXT Status, LLM-CONTEXT Gotchas, Quick Start's "Where we are" line, a Task Status row, AND a Bugs Fixed row isn't thoroughness — it's the same fact restated 5+ times with drifting wording, and a future edit that touches one copy but misses the others creates silent disagreement.
+The same ID in LLM-CONTEXT Status, LLM-CONTEXT Gotchas, Quick Start's "Where we are", a Task Status row and a Bugs Fixed row restates one fact 5+ times with drifting wording; an edit that touches one copy and misses the rest creates silent disagreement.
 
 Pick ONE section that owns a fact, cross-reference from the rest:
 - A bug's full story lives in **Bugs Fixed** — other sections reference it by ID (`see Bugs B13`).
 - Current overall state lives in **Quick Start "Where we are"** — LLM-CONTEXT `Status` is a one-line pointer to it.
 - A decision's rationale lives in **Key Technical Decisions** — Quick Start notes THAT a decision was made, not WHY.
-
-This mirrors `update-claude-docs`'s capture rule: one fact, one home, cross-referenced — a duplicated fact forces a cold-start read twice to rule out discrepancy.
 
 ## Sentence Style (Bad vs Good)
 

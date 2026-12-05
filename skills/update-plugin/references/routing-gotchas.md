@@ -1,21 +1,21 @@
-# Routing Gotchas — When the Target File Isn't Obvious
+# Routing Gotchas: When the Target File Isn't Obvious
 
-Consulted during Step 2 (routing), these are structural traps that surface when scanning for which file needs patching.
+Read when the obvious file for a patch may be wrong: another session has edits in it, it is a generated copy of a template, or the fix's words point at the wrong skills. Consulted during Step 2 (routing).
 
 ## Contested file detection
 
-A file may have uncommitted changes from another session already in-flight. Patching through it risks silent conflicts or duplicated work. Detect this via diff CONTENT, not git status — and check `git diff HEAD -- <file>`, since auto-staging makes unrelated edits look identical to the diff you need to verify.
+A file may hold another session's in-flight edits, and patching through it risks silent conflicts or duplicated work. Detect this via diff CONTENT, not git status, and check `git diff HEAD -- <file>`, since auto-staging makes unrelated edits look identical to your own diff.
 
-📖 **`../../_shared/references/contested-doc-sections.md`** — detection method and the routing rules once a doc is contested (rewrite only your own Quick Start lines, don't overwrite Last Session, scoped edits elsewhere).
+📖 **`../../_shared/references/contested-doc-sections.md`**: detection method and the routing rules once a doc is contested (rewrite only your own Quick Start lines, don't overwrite Last Session, scoped edits elsewhere).
 
 The session listing cannot tell you who wrote a contested file: the only live local peer is often working elsewhere. Before sending findings "to the author", ask the user or name the file and ask the peer whether it is theirs (📖 `../../_shared/references/cross-session-messaging.md`, the "Discovery is weaker than it looks" warning). Measured 05/11/2026: setup-tracker findings went to a live session in an unrelated project that had never touched the plugin; the writer was offline.
 
 ## Agent files are generated copies
 
-An `.claude/agents/` file is usually NOT the source — it's a generated copy from a template. A durable fix belongs in the template (`skills/agent-setup/templates/<agent>.template.md`) first, then ported to the copies it should carry forward, or it's lost on the next regeneration.
+An `.claude/agents/` file is usually NOT the source; it's a generated copy from a template. A durable fix belongs in the template (`skills/agent-setup/templates/<agent>.template.md`) first, then ported to the copies it should carry forward, or it's lost on the next regeneration.
 
-Check whether the agent file has a corresponding template by searching `agent-setup/templates/` for the agent's name. If both exist, the template is where the durable fix lands — but it is the regeneration source, not automatically the better text, so where the two have already diverged, read the diff before restoring either way: both can be ahead on different axes, and a wholesale copy discards whichever improvement the other side was carrying (`../../_shared/references/editing-skills-checklist.md` § Editing Agent Files). If no template exists (the agent was created by hand), the file itself is the keeper.
+Check whether the agent file has a corresponding template by searching `agent-setup/templates/` for the agent's name. If both exist, the template is where the durable fix lands, but it is the regeneration source, not automatically the better text, so where the two have already diverged, read the diff before restoring either way: both can be ahead on different axes, and a wholesale copy discards whichever improvement the other side was carrying (`../../_shared/references/editing-skills-checklist.md` § Editing Agent Files). If no template exists (the agent was created by hand), the file itself is the keeper.
 
 ## Roles built from the fix's words (14/11/2026)
 
-A "don't split a verbatim copy read by scripts" fix built its roles from grepping "split", "verbatim" and "40 KB"; it patched five prescribing files and missed `doc-to-md`, which creates such copies, and `read-summary`, the reader an outline exists for, until the user asked "are u sure there are no skills needed left?" The roles come from the artifact's life (`SKILL.md` Step 2), never from a grep of the fix's words.
+The roles come from the artifact's life (`SKILL.md` Step 2), never from grepping the fix's words. A "don't split a verbatim copy read by scripts" fix built its roles from grepping "split", "verbatim" and "40 KB", patched five prescribing files and missed `doc-to-md`, which creates such copies, and `read-summary`, the reader an outline exists for, until the user asked "are u sure there are no skills needed left?"

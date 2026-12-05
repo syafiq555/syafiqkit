@@ -1,22 +1,24 @@
 # Read-Summary Branches
 
-Opened at the moment the pointer in SKILL.md names. The text below was moved out of SKILL.md. Each rule it belongs to, and that rule's **Tell**, stays in SKILL.md.
+Opened from the SKILL.md pointer that names each section. Each rule's **Tell** stays in SKILL.md.
 
 ## Scanned and image-only copies {#scanned-copies}
 
-A document the work rests on that exists only as a PDF, scan, photo or screenshot (a contract, spec, invoice, signed form) gets that copy made first with `doc-to-md`, which reads scanned and image-only pages through OCR and keeps each scanned page as a picture for its diagrams, before any claim is quoted from it: a `pdftotext` copy of a scan comes back blank with no error, and a page you only looked at leaves nothing to grep or diff. A bug screenshot or a single page you only glance at needs no copy.
+A document the work rests on that exists only as a PDF, scan, photo or screenshot (a contract, spec, invoice, signed form) gets a copy made first with `doc-to-md` (OCR; scanned pages kept as pictures for their diagrams), before any claim is quoted from it. A `pdftotext` copy of a scan comes back blank with no error, and a page you only looked at leaves nothing to grep or diff. A bug screenshot or a page you only glance at needs no copy.
 
 ## Investigation details {#investigation}
 
-Video soundtrack, the parenthetical after "extract and transcribe the audio before diagnosing": (reuse an installed speech-to-text model, such as the `mlx_whisper` that `motion-clip`'s setup installs at `~/.local/share/motion-clip/venv/bin/mlx_whisper`, before installing another: it is not on PATH, so `which` finds nothing; 29/11/2026, a second copy was built in `/tmp` after a `which` search).
+Video soundtrack: reuse an installed speech-to-text model before installing another, such as the `mlx_whisper` that `motion-clip`'s setup installs at `~/.local/share/motion-clip/venv/bin/mlx_whisper`. It is not on PATH, so `which` finds nothing (29/11/2026: a second copy was built in `/tmp` after a `which` search).
 
-Where-do-I-get-X answer, the story after "a fee-breakdown answer named one export": (25/11/2026: a fee-breakdown answer named one export, and the user asked "are u sure this is the only way?" before a monthly summary screen in the same menu turned up).
+Status list built from chat or tracker text (28/11/2026: a stuck-rows list drafted from each tracker cell's last lines had 4 of 9 rows wrong, one a "list all products" row whose products had been live for 11 days; the user stopped the send with "when reading chat always verify via task docs").
 
-Status list built from chat or tracker text, the story after "had 4 of 9 rows wrong": (28/11/2026: a stuck-rows list drafted from each tracker cell's last lines had 4 of 9 rows wrong, one a "list all products" row whose products had been live for 11 days; the user stopped the send with "when reading chat always verify via task docs").
+Screenshot saying something was shared (26/11/2026: a turn closed asking the user to paste a link that sat on the tracker row, and the user answered "u didnt check i think this got inside the tracker").
 
-Screenshot saying something was shared, the story after "sat on the tracker row": (26/11/2026: a turn closed asking the user to paste a link that sat on the tracker row, and the user answered "u didnt check i think this got inside the tracker").
+A "where do I get X" or "is there a way to" question gets every place the product offers X, not the first one a doc names: read the app's menu or route definitions and open each candidate screen, since a domain's doc describes only its own screen (25/11/2026: a fee-breakdown answer named one export; the user asked "are u sure this is the only way?", and a monthly summary screen in the same menu turned up).
 
-Live-system check, the clause after "before it is listed": where a per-item status names live data, the live system is checked too. The `unblock` hand-off reads every open item whole, checks each against live sources and names what it did not check.
+Chat and remote, for a question about where work stands now or a forwarded ask: the team's chat is the latest messages of the space the project's instructions name, listed rather than keyword-searched, since a team routing the ask never repeats the asker's word; plus the user's DM with anyone an item turns on. Read the remote beside the docs and tracker, since decisions, handovers and asks land there before any doc records them.
+
+An answer built from chat or tracker text checks each item against its own task doc (grep its row number or subject) and, where it names live data, the live system, before it is listed or sent, since a tracker or chat line is a lead, not its state: work and decisions after it land in the task docs first. The `unblock` hand-off reads every open item whole, checks each against live sources and names what it did not check.
 
 ## Study a tool or feature {#study-a-tool}
 
@@ -24,31 +26,31 @@ A prior decision to wait on X is input, not the answer: when its blocker turns o
 
 ## Meeting record {#meeting-record}
 
-Dated figure after "written into a plan is a question nobody asked": (24/11/2026: a plan marked six of thirteen deck questions "not discussed" and came back with "ask me all not discussed one").
+A question written into a plan as "not discussed" is a question nobody asked (24/11/2026: a plan marked six of thirteen deck questions "not discussed" and came back with "ask me all not discussed one").
 
-Auto-summary story, after "checked against the code before it becomes a build item": one asked to remove a download button from two screens that had none. The meeting's decision list may be a deck, a board or an agenda; the transcript is walked block by block.
+An auto-summary's action item naming a screen, button or field is checked against the code first: one asked to remove a download button from two screens that had none. The decision list may be a deck, a board or an agenda; walk the transcript block by block.
 
 ## Build-plan research brief {#build-plan-research}
 
-The rest of the brief for each item's haiku agent, after "the governing decision records and spec rows": the code it would touch with file:line, and how strong products handle it, with a URL per claim. Spot-check the claims against the files, fold what holds into the plan, then build. A plan drafted from the task docs alone reads as researched because it cites them. The user asked for this pass on every build.
+Each item's haiku brief also asks for the code it would touch with file:line, and how strong products handle it, with a URL per claim. Spot-check the claims against the files, fold what holds into the plan, then build. A plan drafted from the task docs alone reads as researched because it cites them. The user asked for this pass on every build.
 
 Open decisions that research surfaces get their own pass on how others handle each choice (📖 `../../_shared/references/decision-first-output.md` § Earning the decision).
 
 ## Plan mode {#plan-mode}
 
-Research passes that run in plan mode: A `uiux` research pass, a `design-handoff` read or a `haiku` research agent is read-only and runs in plan mode; skipping it there is the same miss (27/11/2026: fresh judges flip-flopped for four rounds).
+A `uiux` research pass, a `design-handoff` read or a `haiku` research agent is read-only and runs in plan mode; skipping it there is the same miss (27/11/2026: fresh judges flip-flopped for four rounds).
 
-Settled-list rule, after "never re-run by hand from the task doc's rubric": a loop run by hand skips the skill's own rules, such as the settled list that stops a later judge reversing an earlier one.
+Settled list: a loop run by hand skips the skill's own rules, such as the settled list that stops a later judge reversing an earlier one.
 
 ## Spec rows and product behaviour {#spec-rows}
 
-Spec-silent cases, the parenthetical after "the spec often settles it": (21/11/2026: dashboard access asked bare, answered by the BRS row "Permissions are independently configurable by function and data scope"; 22/11/2026: a returns line, order-list rows and status colours were each asked bare mid-build and sent back as "Check brs", "Research rbs", "Research", then settled by BRS M12.16, BRS M9.20 and three design systems).
+Spec-silent cases (21/11/2026: dashboard access asked bare was answered by the BRS row "Permissions are independently configurable by function and data scope"; 22/11/2026: a returns line, order-list rows and status colours were each asked bare mid-build and sent back as "Check brs", "Research rbs", "Research", then settled by BRS M12.16, BRS M9.20 and three design systems).
 
-Points-back case, the parenthetical after "not ask again": (24/11/2026: four of five questions called the spec silent after reading only each item's row came back "follow rbs", and maker-checker, seller-portal, downstream-reconcile and least-privilege rows in other modules decided all four).
+Points-back case (24/11/2026: four of five questions called the spec silent after reading only each item's row came back "follow rbs"; maker-checker, seller-portal, downstream-reconcile and least-privilege rows in other modules decided all four).
 
 A build feels researched because its items were, while each decision it surfaces is asked from the codebase's current state, and the spec often settles it (the 21/11 and 22/11 cases above).
 
-Researched-default case, the story after "a researched default is the easiest one to send": (25/11/2026: a split link window was recommended from a competitor's help page, built, then reverted over the signed quotation's "within the same attribution window as product links".)
+A researched default is the easiest one to send (25/11/2026: a split link window was recommended from a competitor's help page, built, then reverted over the signed quotation's "within the same attribution window as product links").
 
 ## Unused item: why before what {#unused-item}
 
@@ -60,11 +62,11 @@ Sweep the fields written once and checked least (`Quick Start`, `Status:`, `Imme
 
 ## Skill routing {#skill-routing}
 
-A reply drafted for the user to send goes through `casual-message` even when nobody asked for one (26/11/2026: two inline WhatsApp drafts came back as "use casual-message").
+A reply drafted for the user to send goes through `casual-message` even when nobody asked for one, since an inline draft drifts from the sender's voice (26/11/2026: two inline WhatsApp drafts came back as "use casual-message").
 
 Trigger to skill, for a request that names a second job: UI research → `uiux`; designer brief → `design-handoff`; "I can't read all of this" → `understanding-guide`; a screenshot test that fails with no code change → `setup-playwright`; stopping or changing alerts that arrive with Claude closed → `headless-watch`.
 
-A tool or skill a doc researched gets the same check before it runs: read its source or inputs first. A skill's name states its subject, not the input it needs, so a skill you are about to recommend is checked this way too.
+A tool or skill a doc researched is checked the same way before it runs: read its source or inputs first. A skill's name states its subject, not the input it needs, so a skill you are about to recommend is checked too.
 
 ## Project doc set {#docs-set}
 
@@ -83,3 +85,11 @@ The full ban on stash is in `../../_shared/references/diff-ownership.md`, which 
 ## Upstream check {#upstream}
 
 A checkout can sit behind its remote, so a doc's file that seems missing may exist upstream. Run `git fetch`, then `git log --oneline HEAD..@{u}` and `git ls-tree -r --name-only @{u} -- <dir>` to see what the remote holds under that folder.
+
+## Decision-first narration {#decision-first-narration}
+
+Applied from memory, the rule degrades into narrating working state: what you still need to read, the plan restated. That reads as diligence, so nothing stops it.
+
+## Sibling decision example {#sibling-decision}
+
+A storage rule belongs to the storage domain even when a compliance doc lists it.

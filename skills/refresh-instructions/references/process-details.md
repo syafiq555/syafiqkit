@@ -10,7 +10,7 @@ Measured 2026-09-14: a Pass 2 prompt said "a row-existence and density pass, not
 
 ## Task doc sets
 
-A task doc's unit is `current.md` **plus its `decisions/*.md` siblings**, one document split across files. When refreshing "the task doc", always measure and refresh the whole set, never just one.
+A task doc's unit is `current.md` **plus its `decisions/*.md` siblings**, one document split across files. When refreshing "the task doc", the unit is the whole set, since a tidy index can hide siblings that have grown unattended.
 
 `ls -lc current.md decisions/*.md` shows density per file. The index gets refreshed by passing sessions and stays tidy; siblings grow unattended and hold the real work (a refresh that only touched `current.md` reported "not done" despite measurable improvement). Sequential passes across siblings are safe, since each dispatch re-reads its own file. Run per file (siblings in parallel), or name the scoped file and why.
 
@@ -18,19 +18,19 @@ The set's total is not a condense budget: `condense-task-doc`'s thresholds apply
 
 ## Target-set incidents {#target-set-incidents}
 
-- **Vendored skills** (28/11/2026): two vendored skills (`taste` and `emil-design-eng`) were first left out of a refresh as "vendored". The user answered: "outside sources not necessarily written well also right ? It should be fine as long we can somehow reconcile when want to update". Both were then refreshed, with a pristine `upstream/SKILL.upstream.md` kept beside each.
+- **Vendored skills** (28/11/2026): `taste` and `emil-design-eng` were left out as "vendored"; the user answered: "outside sources not necessarily written well also right ? It should be fine as long we can somehow reconcile when want to update". Both were then refreshed, with a pristine `upstream/SKILL.upstream.md` kept beside each.
 - **CLAUDE.md unit** (20/11/2026): a six-file CLAUDE set left 15 companions out until the user asked "Is the all claude.md includes all companions too or not ?", then answered "all companions treated as claude.md too"; the companions are CLAUDE.md in their own right.
 - **Source captures** (16/11/2026): a task doc's twelve capture siblings were dropped and its condense skipped ("it would reword the captures"); condense already handles captures.
 - **Provenance churn** (12/11/2026): on a 35-file set, Pass 3 restored provenance notes in most scaffold files that Pass 2 had cut, because the condense prompt never said provenance was evidence.
-- **Body against description** (2026-10-27): an unhobble pass made `condense-task-doc`'s body require asking before a split its description says is automatic; no byte, pointer or anchor check saw it.
+- **Body against description** (2026-10-27): an unhobble pass made `condense-task-doc`'s body require asking before a split its description calls automatic; no byte, pointer or anchor check saw it.
 - **Pre-condense snapshot** (17/11/2026): split files copied into the pre-condense folder overwrote the one baseline Pass 3 needed.
-- **Shared snapshot folder** (28/11/2026): two refreshes on one day wrote `/tmp/refresh-<date>/` together, and an agent read the other session's files as its baseline. Name the folder for the session.
-- **Skill unit** (15/11/2026): a bare refresh took two task docs and skipped the skills the session had rewritten, and the user asked why, then widened it to "all the design skills". A silent exclusion reads as a missed file.
+- **Shared snapshot folder** (28/11/2026): two refreshes on one day shared `/tmp/refresh-<date>/`, and an agent read the other session's files as its baseline. Name the folder for the session.
+- **Skill unit** (15/11/2026): a bare refresh took two task docs and skipped the skills the session had rewritten; the user asked why, then widened it to "all the design skills". A silent exclusion reads as a missed file.
 - **Bare refresh read as the working directory** (15/11/2026): the working-directory reading alone refreshed one CLAUDE.md while a task doc flagged an hour earlier waited. A bare refresh at session end is usually that session's own cleanup; with nothing touched and no CLAUDE.md in the working directory, ask rather than climb to a parent (the parent-tree reading is the one that got reverted).
 
 ## Protecting facts when building the list
 
-A protection list distinguishes which parts of the file are facts (teachable only by this file) from constraints (derivable from context). Both matter; the distinction changes how to hand it to the agent.
+A protection list separates facts (teachable only by this file) from constraints (derivable from context); the split changes how it is handed to the agent.
 
 **Softened rules.** A hard rule beside a softer exception reads to an unhobble pass as a contradiction, and the pass softens the rule. Two incidents: on 2026-10-10 "Use `Edit` for all file changes" became "Prefer `Edit`" in a global `CLAUDE.md`; on 17/11/2026 a pass added "(a question with no real choice behind it is not one)" inside the decision-first sentence `judgement` quotes. The repair is to write an exception the file already states into the rule's own sentence, never to invent one.
 
@@ -42,56 +42,26 @@ A protection list distinguishes which parts of the file are facts (teachable onl
 
 **When dispatching `unhobble-instructions`, don't protect a content CLASS by form.** Clauses like "keep every `**Tell:**`" or "preserve all `⚠️` callouts" protect form, not meaning, and `unhobble-instructions` judges whether each rule earns its shape. Say what the class is FOR and let the agent judge members. Measured 2026-09-11: a pass protected `⚠️` callouts and removed the house-style rule for any CLAUDE.md the skill touches, calling it redundant with the file's opening (it was not: that opening is summary prose and a mode table).
 
-## Measuring table padding {#table-padding}
+## Protected-list incidents {#protected-list-incidents}
 
-Measure a padded table before judging its density: the padding is spaces set by the widest cell, and no rewording shrinks it. Measure with `sed -n '<table lines>p' f | wc -c` against the same output piped through `tr -s ' -'`; the difference is padding. Pass 1 then turns the table into bullets and density is checked again (19/11/2026: 11 KB of a 44.5 KB file).
+- **Locked stories (14/11/2026):** about 20 locked stories held a pass at 41 KB. Lock in place only a sentence nothing else records and no rule line restates.
+- **Facts not checked:** a fact listed as "keep as is" without a check was a false write-guard claim that survived three passes. List only facts checked this session.
 
-## Pass 1 that turned rows into decision blocks {#decision-block-pass-1}
+## Splitting before Pass 1 {#split-before-pass-1}
 
-Where Pass 1 turned rows into decision blocks, grep the added `**Rejected**` and `**Problem**` lines and find each one in the snapshot. A template-conform pass fills those fields from what a decision usually has, so a field with no source line is invented.
+Judge a split from the first read, by the readers each section serves. A 46 KB companion ran three passes down to 41 KB (14/11/2026); the split was knowable from the start, and condense alone could not bring it under the trigger.
 
-## Verification and patching cycles
+## File-type specifics: When Pass 1 has no owning skill
 
-**Verify by re-measuring boundaries, never by counting what survived.** Re-take any count a "no edits warranted" verdict rests on. A pass claiming changes but not whether anything became principle or left the hot path has only reworded. Numbers that survive can still be quietly wrong: an identifier survives while the claim around it flipped.
+Where no skill owns restructure (a README, runbook or design doc; a CLAUDE.md companion is not one, since `update-claude-docs` rewrite owns it and its anchor, house-style and pointer rules are the companion's contract), restructure against the document's own contract (what a reader opens it to answer), never a template borrowed from a different file type.
 
-**Verifying a pass and patching it are separate acts.** A patch made between verify and dispatch feels like part of the verified state. The next agent may have opened the target before it landed, work from the pre-patch copy, and silently revert you while reporting honestly against its own baseline.
+A README reshaped into a task doc is a worse file than the one you started with, and the pass reports success either way. Where the target resembles a PRD or architecture doc, 📖 `../setup-project-docs/references/standard-shapes.md` is the shape authority (arc42, C4, PR/FAQ, Shape Up); otherwise, the ordering question is the one Pass 3 asks anyway: does each rule sit where the reader is when it applies.
 
-So carry the evidence in the next prompt, not in your memory: after any patch, put the post-patch counts in it as numbers the agent must check before editing (`"this file has 18 gotcha lines and 8 Related paths; if you see fewer, stop and report rather than proceeding"`).
+**On a task-doc set, decide each file's shape before writing its Pass 1 prompt:** index or theme file, and a theme file that is really a feature. Hand a `decisions/*.md` agent the conform-to-template brief alone and it applies the `current.md` Full Template, the only template it finds, moving sections into an order the theme file never needed. Name the target shape in the prompt (`templates.md#theme-file` or the Full Template) and say the template's order is the order it should have. A theme file already carrying Overview, Files, Bugs Fixed, or Next Steps gets no Pass 1; report it as a candidate to graduate into its own feature folder and let the user decide. Name the target shape in Pass 2 and Pass 3 prompts too, or `unhobble-instructions` reads restructuring as licence to rename and drop sections.
 
-Carry forward the same protected-fact list across all three prompts. Build it once before Pass 1 by reading the target; don't rebuild per pass. A fact that survives Pass 1 reworded needs the same protection in Pass 2's prompt even though its wording changed.
+## Skill unit: upstream copies {#skill-unit-upstream}
 
-### Incidents behind the restore and sweep rules {#restore-sweep-incidents}
-
-- **Restore without a destination check (04/11/2026):** a frontend `CLAUDE.md` went 38.7 to 41.7 KB when Pass 3 restored relocated text as lost, duplicating its companions.
-- **Condense trims inside decision records (2026-10-10):** on two decisions files, Pass 3 restored 12 and 4 passages condense had cut.
-- **Restore on a wrong "not there" (23/11/2026):** a Pass 3 agent restored an effort-level bullet into a global `CLAUDE.md` because "the companion did not hold it"; the companion held it word for word. A grep at the destination would have shown the hit.
-- **Citation sweep (2026-10-15):** an index pass folded Quick Start steps 1 to 7 into 1 to 4, reported its one in-file reference as handled, and left a sibling decisions file citing "step 1.3".
-- **An agent's "corrected" citation (23/11/2026):** a condense on a credential companion changed a symptom-router row to a heading that exists only in a sibling file and reported it as a fix; `/done`'s reviewer caught it.
-- **Closed destinations (11/11/2026):** a CLAUDE.md condense ran beside its two companions' condenses, listing moved text for the caller to place, and nothing was lost.
-- **Empty grep recorded as fact (2026-10-10):** one of five condense agents, given no verified facts, wrote "`party_capacity` is design-only" into a doc whose table and consumers both exist. A search that skipped `vendor/` or used a singular name for a plural table reads as absent. Hand every parallel agent the verified current-state facts, and grep each new absent, does-not-exist or design-only correction before the next pass builds on it.
-
-## A target that holds credentials {#credential-targets}
-
-A machine-local companion or `CLAUDE.local.md` often carries passwords, API keys and test logins inline. Every pass reads it whole, and any line you print to check a pass (a `git diff`, a `grep`, a section dump) puts a secret into the transcript. So:
-
-- **Each pass's prompt** says: keep every secret byte-identical and edit around it, never quote one in the report or in tool output, read with the Read tool and never grep for one.
-- **Use `../scripts/seccheck.py`**: `save` before Pass 1, `mask` for a copy to read, and `check` after each pass across the file and every gitignored destination it moved text into, with each tracked file the pass touched listed after `--tracked`, so a secret that moved somewhere git would publish fails. A candidate already in a tracked file's committed copy (a backticked CLI flag, a common phrase) is counted, not flagged, so only a NEW appearance fails (before 21/11/2026 those generic matches swamped the report). Its saved `.json` holds the raw secrets: keep it in a `chmod 700` folder and delete it with the other snapshots.
-- **Read for meaning from a masked copy.** The script masks tokens mixing letter classes and digits, whatever follows `password`/`key`/`secret`/`token`, and every backticked table cell in the file (a login table's password column carries no keyword, and an all-letter passphrase or all-digit PIN mixes no classes), then read that copy rather than the target. The mask over-matches (quoted phrases, camel-case names). That costs nothing, because it only hides words from you.
-- **The mask is not proof a copy is safe.** A login written in prose, with no keyword or table around it, can pass it, and a pass agent can quote a password into its report although told not to (04/12/2026: both, in one 15-file set). Each pass and reviewer prompt says to quote no login or password even when the masked copy shows one, and the final report names any that reached agent output.
-- **Check secret survival by token set, not by reading.** Every token the mask hid in the original is a candidate. After each pass, print only how many candidates are missing and their original line numbers. Then inspect each miss with its value hidden (first three characters, length, and the words before it; under 12 characters, the words before it only, since a prefix of a short secret is most of it). Measured 17/11/2026: of 150 candidates, 14 went missing after the condense pass, and all 14 were mask false positives (quoted phrases), which the hidden-value view showed without printing a secret. Each `missing` and `LEAKED` line also names which rule picked the token (after a credential keyword, credential table cell, letters+digits token, backticked cell), how many source lines hold it, and how many tracked files it newly reached. A file a pass creates has no committed copy, so the committed-copy exemption can't clear it: one word "leaking" into every new file, picked as a backticked cell and used on several source lines, is a generic match, while a token picked after a credential keyword is a real leak however many files it reached (30/11/2026: a split into 8 new companions flagged one word 8 times).
-- **The masked reference is evidence until the last writer is done.** `/done`'s simplifier and reviewer write after Pass 3, so keep the masked copy and the check script until they return. Then delete every snapshot holding secrets, including any backup an agent made on its own (📖 `../../haiku/references/verifying.md` § Surplus writes). Deleting them at the end of Pass 3 left the post-simplifier state unchecked (17/11/2026), and again on 23/11/2026, when `/done` had to re-save a baseline from the current files; the reminder now sits at SKILL.md's Report step.
-
-- **A reorganization never carries a credential out of a gitignored folder.** A split or move of a credential file lands in the same gitignored folder (`.claude-companions/local/`), and a moved paragraph is checked for secrets before it goes anywhere tracked.
-
-## Reorganization checks (step 6b) {#reorganization-checks}
-
-A move can make a rule unreachable as easily as it saves bytes, and no prose test catches that, so each move passes two checks before it lands:
-
-1. **A rule moves into a folder's `CLAUDE.md` only if every task that applies it touches that folder.** A rule that also fires from the repo root (a push, a test run, a question answered without opening a file) stays where it loads, or leaves a pointer there.
-2. **A rule leaving an always-loaded file leaves a 📖 pointer that names the moment it applies** ("before running or checking anything in the app, or answering where to log in"), so reachability can be grepped and a session asking the question in its own words still finds it.
-3. **A `.claude/rules/` file with `paths:` loads in full every session**, so it is not a lever for moving a rule (📖 `../update-claude-docs/references/structure.md`).
-
-Report each move with its loading effect ("root drops 2 KB; loads when work touches `resources/js`"), which also makes a no-op reorganization visibly empty.
+Before Pass 1, a skill with no `upstream/SKILL.upstream.md` gets one: upstream's file untouched, taken from the pinned upstream commit. An existing copy is never overwritten. Each move is recorded in the skill's `SOURCE.md` (📖 its § Updating), so a later upstream release merges three-way.
 
 ## A manager per unit {#manager-per-unit}
 
@@ -107,48 +77,9 @@ A manager reads its own judgement as an exit: in that run, 3 of the first 6 hand
 
 The cross-file citation sweep and every commit stay with the caller.
 
-## When to pause between passes — the real case
+## Waves under the agent cap {#waves}
 
-The only legitimate pause is a failed verification. Saying "verification failed, I'm patching" is different from asking "should I continue with the next pass?" A clean verification is evidence the pass worked, so it is a reason to continue, not to re-ask.
-
-The tempting pause-points are checkpoints where a reader might choose differently on second thought, after seeing counts or Pass 1's output. That is re-litigation: the user chose three passes when invoking the skill, and a clean result is the moment that choice looks most solid. The numbers confirm the decision; they do not reopen it.
-
-The same holds for extraction, and this file settles it: a condense pass may move content to named destinations by default. A per-run prompt names the destinations and the cross-file contract (anchors, pointers) it will check afterwards, never a ban, and asking the user hands back a decision already made.
-
-## File-type specifics: When Pass 1 has no owning skill
-
-Where no skill owns restructure (a README, runbook or design doc; a CLAUDE.md companion is not one, since `update-claude-docs` rewrite owns it and its anchor, house-style and pointer rules are the companion's contract), restructure against the document's own contract (what a reader opens it to answer), never a template borrowed from a different file type.
-
-A README reshaped into a task doc is a worse file than the one you started with, and the pass reports success either way. Where the target resembles a PRD or architecture doc, 📖 `../setup-project-docs/references/standard-shapes.md` is the shape authority (arc42, C4, PR/FAQ, Shape Up); otherwise, the ordering question is the one Pass 3 asks anyway: does each rule sit where the reader is when it applies.
-
-**On a task-doc set, decide each file's shape before writing its Pass 1 prompt:** index or theme file, and a theme file that is really a feature. Hand a `decisions/*.md` agent the conform-to-template brief alone and it applies the `current.md` Full Template, the only template it finds, moving sections into an order the theme file never needed. Name the target shape in the prompt (`templates.md#theme-file` or the Full Template) and say the template's order is the order it should have. A theme file already carrying Overview, Files, Bugs Fixed, or Next Steps gets no Pass 1; report it as a candidate to graduate into its own feature folder and let the user decide. Name the target shape in Pass 2 and Pass 3 prompts too, since `unhobble-instructions` otherwise reads restructuring as its licence to rename and drop sections.
-
-## Syafiqkit conventions
-
-When editing this skill: read 📖 `../update-plugin`, which owns ownership checks (never edit a consumer-side install), shared-mechanism searches (never assume a fix is single-file), and version bump + CHANGELOG entry. For a third-party file, none of it applies.
-
-All dispatch mechanics are already in `syafiqkit:haiku`'s body. This file only says which three skills, in which order, on which file type. Changes to the sequence itself live here; changes to how haiku works live there.
-
-## Splitting before Pass 1 {#split-before-pass-1}
-
-Judge a split from the first read, by the readers each section serves. A 46 KB companion ran three passes down to 41 KB (14/11/2026); the split was knowable from the start, and condense alone could not bring it under the trigger.
-
-## Decision files that are mostly records {#record-heavy-decisions}
-
-A `decisions/` file under ~40 KB that is mostly decision blocks, verbatim quotes or a meeting record reads dense by bytes per line, yet `condense-task-doc` keeps those whole. Measured 17/11/2026: condense moved under 2% across 30 such files, so run Pass 1 and 3 only and say so in the scope line.
-
-## Budget figures {#budget-figures}
-
-A byte target derived from the 5,000-token re-attach limit let a skill pass `done` at 5,026 tokens (2026-10-27). Count with a tokenizer after the last pass, never bytes.
-
-## Skill unit: upstream copies {#skill-unit-upstream}
-
-Before Pass 1, a skill with no `upstream/SKILL.upstream.md` gets one: upstream's file untouched, taken from the pinned upstream commit. An existing copy is never overwritten. Each move is recorded in the skill's `SOURCE.md` (📖 its § Updating), so a later upstream release merges three-way.
-
-## Protected-list incidents {#protected-list-incidents}
-
-- **Locked stories (14/11/2026):** about 20 locked stories held a pass at 41 KB. Lock in place only a sentence nothing else records and no rule line restates.
-- **Facts not checked:** a fact listed as "keep as is" without a check was a false write-guard claim that survived three passes. List only facts checked this session.
+The harness runs at most 20 subagents at once and does not retry a rejected dispatch, so a larger set goes out in waves from a queue kept on disk.
 
 ## Status lines in restructure prompts {#status-line-incidents}
 
@@ -159,18 +90,71 @@ Before Pass 1, a skill with no `upstream/SKILL.upstream.md` gets one: upstream's
 
 22/11/2026: a `uiux` restructure appended 8 paragraphs to an existing file, 6 of them restating sections already there. Read the destination first; where it already states the rule, delete from the source and point at it.
 
+## Split briefs for over-limit files {#split-brief}
+
+A brief that allows one sibling or in-file cuts only gets back "a split needs your approval" at the limit (28/11/2026: four of five over-limit files did). The brief names the split up front, as many siblings by reader as it takes.
+
+## Prompt-time incidents {#prompt-incidents}
+
+- **Uncommitted diff (04/11/2026):** a `condense-claude-md` agent stopped on Pass 1's restructure and wrote nothing, because the target's uncommitted diff looked like a peer's. Every condense prompt from Pass 2 on says the diff is the earlier pass's own output, so an agent does not mistake it for a peer's and stop.
+
+## Measuring table padding {#table-padding}
+
+Measure a padded table before judging its density: the padding is spaces set by the widest cell, and no rewording shrinks it. Measure with `sed -n '<table lines>p' f | wc -c` against the same output piped through `tr -s ' -'`; the difference is padding. Pass 1 then turns the table into bullets and density is checked again (19/11/2026: 11 KB of a 44.5 KB file).
+
+## Pass 1 that turned rows into decision blocks {#decision-block-pass-1}
+
+Where Pass 1 turned rows into decision blocks, grep the added `**Rejected**` and `**Problem**` lines and find each one in the snapshot. A template-conform pass fills those fields from what a decision usually has, so a field with no source line is invented.
+
+## Verification and patching cycles
+
+**Verify by re-measuring boundaries, never by counting what survived.** Re-take any count a "no edits warranted" verdict rests on. A pass claiming changes but not whether anything became principle or left the hot path has only reworded. Numbers that survive can still be quietly wrong: an identifier survives while the claim around it flipped.
+
+**Verifying a pass and patching it are separate acts.** A patch made between verify and dispatch feels verified, but the next agent may have opened the target before it landed and silently revert it while reporting honestly against its own baseline.
+
+So carry the evidence in the next prompt, not in your memory: after any patch, put the post-patch counts in it as numbers the agent must check before editing (`"this file has 18 gotcha lines and 8 Related paths; if you see fewer, stop and report rather than proceeding"`).
+
+Carry forward the same protected-fact list across all three prompts. Build it once before Pass 1 by reading the target; don't rebuild per pass. A fact that survives Pass 1 reworded needs the same protection in Pass 2's prompt even though its wording changed.
+
+### Incidents behind the restore and sweep rules {#restore-sweep-incidents}
+
+- **Restore without a destination check (04/11/2026):** a frontend `CLAUDE.md` went 38.7 to 41.7 KB when Pass 3 restored relocated text as lost, duplicating its companions.
+- **Condense trims inside decision records (2026-10-10):** on two decisions files, Pass 3 restored 12 and 4 passages condense had cut.
+- **Restore on a wrong "not there" (23/11/2026):** a Pass 3 agent restored an effort-level bullet into a global `CLAUDE.md` because "the companion did not hold it"; it did, word for word. A grep at the destination shows the hit.
+- **Citation sweep (2026-10-15):** an index pass folded Quick Start steps 1 to 7 into 1 to 4, reported its one in-file reference as handled, and left a sibling decisions file citing "step 1.3".
+- **An agent's "corrected" citation (23/11/2026):** a condense on a credential companion changed a symptom-router row to a heading that exists only in a sibling file and reported it as a fix; `/done`'s reviewer caught it.
+- **Closed destinations (11/11/2026):** a CLAUDE.md condense ran beside its two companions' condenses, listing moved text for the caller to place, and nothing was lost.
+- **Empty grep recorded as fact (2026-10-10):** one of five condense agents, given no verified facts, wrote "`party_capacity` is design-only" into a doc whose table and consumers both exist. A search that skipped `vendor/` or used a singular name for a plural table reads as absent. Hand every parallel agent the verified current-state facts, and grep each new absent, does-not-exist or design-only correction before the next pass builds on it.
+
 ## Count gates {#count-gate-incidents}
 
 06/11/2026: a condense folded 20 laws into five paragraphs, dropped about ten, and reported the section intact. Bullets folded into a paragraph lose items while the report says nothing moved, so count the destinations too.
-
-## Waves under the agent cap {#waves}
-
-The harness runs at most 20 subagents at once and does not retry a rejected dispatch, so a larger set goes out in waves from a queue kept on disk.
 
 ## Losses past every count {#extract-loss-incidents}
 
 - **18/11/2026:** six unnamed rules vanished past every count.
 - **20/11/2026:** about 50 facts were lost between a condense and its reviewer, found only by comparing the pre-condense snapshot section by section.
+
+## When to pause between passes — the real case
+
+The only legitimate pause is a failed verification; a clean one is a reason to continue, not to ask "should I continue?". Checkpoints where a reader might choose differently after seeing counts or Pass 1's output are re-litigation (the numbers confirm the decision; they do not reopen it): the user chose three passes when invoking the skill, and a clean result is the moment that choice looks most solid; asking then hands back a decision already made. Saying "verification failed, I'm patching" is different from asking "should I continue with the next pass?". Extraction follows the same rule: a condense pass may move content to named destinations by default. A per-run prompt names the destinations and the anchors and pointers it will check afterwards, never a ban.
+
+## A target that holds credentials {#credential-targets}
+
+A machine-local companion or `CLAUDE.local.md` often carries passwords, API keys and test logins inline. Every pass reads it whole, and any line you print to check a pass (a `git diff`, a `grep`, a section dump) puts a secret into the transcript. So:
+
+- **Each pass's prompt** says: keep every secret byte-identical and edit around it, never quote one in the report or in tool output, read with the Read tool and never grep for one.
+- **Use `../scripts/seccheck.py`**: `save` before Pass 1, `mask` for a copy to read, and `check` after each pass across the file and every gitignored destination it moved text into, listing each tracked file the pass touched after `--tracked`, so a secret that reached a published file fails. A candidate already in a tracked file's committed copy (a backticked CLI flag, a common phrase) is counted, not flagged, so only a new appearance fails (before 21/11/2026 those generic matches swamped the report). Its saved `.json` holds the raw secrets: keep it in a `chmod 700` folder and delete it with the other snapshots.
+- **Read for meaning from a masked copy.** The script masks tokens mixing letter classes and digits, whatever follows `password`/`key`/`secret`/`token`, and every backticked table cell (a login table's password column carries no keyword, and an all-letter passphrase or all-digit PIN mixes no classes). Read that copy, not the target. The over-match (quoted phrases, camel-case names) costs nothing, since it only hides words from you.
+- **The mask is not proof a copy is safe.** A login written in prose, with no keyword or table around it, can pass it, and an agent can quote a password into its report though told not to (04/12/2026: both, in one 15-file set). Each pass and reviewer prompt says to quote no login or password even when the masked copy shows one, and the final report names any that reached agent output.
+- **Check secret survival by token set, not by reading.** Every token the mask hid is a candidate. After each pass, print only how many are missing and their line numbers, then inspect each miss with its value hidden (first three characters, length and the words before it; under 12 characters, the words before it only, since a prefix of a short secret is most of it). Measured 17/11/2026: of 150 candidates, 14 went missing after the condense pass, and all 14 were mask false positives (quoted phrases), which the hidden-value view showed without printing a secret. A `missing` or `LEAKED` line names the rule that picked the token (after a credential keyword, credential table cell, letters+digits token, backticked cell), how many source lines hold it and how many tracked files it newly reached. A file a pass creates has no committed copy, so the committed-copy exemption can't clear it: one word "leaking" into every new file, picked as a backticked cell, is a generic match, while a token picked after a credential keyword is a real leak however many files it reached (30/11/2026: a split into 8 new companions flagged one word 8 times).
+- **The masked reference is evidence until the last writer is done.** `/done`'s simplifier and reviewer write after Pass 3, so keep the masked copy and the check script until they return. Then delete every snapshot holding secrets, including any backup an agent made on its own (📖 `../../haiku/references/verifying.md` § Surplus writes). Deleting them at the end of Pass 3 left the post-simplifier state unchecked (17/11/2026), and again on 23/11/2026, when `/done` had to re-save a baseline from the current files; the reminder sits at SKILL.md's Report step.
+
+- **A reorganization never carries a credential out of a gitignored folder.** A split or move of a credential file lands in the same gitignored folder (`.claude-companions/local/`), and a moved paragraph is checked for secrets before it goes anywhere tracked.
+
+## Decision files that are mostly records {#record-heavy-decisions}
+
+A `decisions/` file under ~40 KB that is mostly decision blocks, verbatim quotes or a meeting record reads dense by bytes per line, yet `condense-task-doc` keeps those whole. Measured 17/11/2026: condense moved under 2% across 30 such files, so run Pass 1 and 3 only and say so in the scope line.
 
 ## Why condense-task-doc takes the bottom rows {#condense-task-doc-rows}
 
@@ -180,13 +164,25 @@ The harness runs at most 20 subagents at once and does not retry a rejected disp
 
 A vendored file whose scripts cite it by step or rule number keeps that numbering. A vendored skill is in scope like any other file in the set.
 
-## Split briefs for over-limit files {#split-brief}
+## Reorganization checks (step 6b) {#reorganization-checks}
 
-A brief that allows one sibling or in-file cuts only gets back "a split needs your approval" at the limit (28/11/2026: four of five over-limit files did). The brief names the split up front, as many siblings by reader as it takes.
+A move can make a rule unreachable as easily as it saves bytes, and no prose test catches that, so each move passes these checks before it lands:
 
-## Prompt-time incidents {#prompt-incidents}
+1. **A rule moves into a folder's `CLAUDE.md` only if every task that applies it touches that folder.** A rule that also fires from the repo root (a push, a test run, a question answered without opening a file) stays where it loads, or leaves a pointer there.
+2. **A rule leaving an always-loaded file leaves a 📖 pointer that names the moment it applies** ("before running or checking anything in the app, or answering where to log in"), so reachability can be grepped and a session asking the question in its own words still finds it.
+3. **A `.claude/rules/` file with `paths:` loads in full every session**, so it is not a lever for moving a rule (📖 `../update-claude-docs/references/structure.md`).
 
-- **Uncommitted diff (04/11/2026):** a `condense-claude-md` agent stopped on Pass 1's restructure and wrote nothing, because the target's uncommitted diff looked like a peer's. Every condense prompt from Pass 2 on says the diff is the earlier pass's own output.
+Report each move with its loading effect ("root drops 2 KB; loads when work touches `resources/js`"), which also makes a no-op reorganization visibly empty.
+
+## Budget figures {#budget-figures}
+
+A byte target derived from the 5,000-token re-attach limit let a skill pass `done` at 5,026 tokens (2026-10-27). Count with a tokenizer after the last pass, never bytes.
+
+## Syafiqkit conventions
+
+When editing this skill: read 📖 `../update-plugin`, which owns ownership checks (never edit a consumer-side install), shared-mechanism searches (never assume a fix is single-file), and version bump + CHANGELOG entry. For a third-party file, none of it applies.
+
+All dispatch mechanics are in `syafiqkit:haiku`'s body; this file says only which skills run, in which order, on which file type. Changes to the sequence live here; changes to how haiku works live there.
 
 ## Irreversible-act survival {#irreversible-act-survival}
 

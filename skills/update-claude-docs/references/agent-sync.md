@@ -2,7 +2,7 @@
 
 Read when a capture pass has landed and you are deciding whether any `.claude/agents/*.md` file needs touching. The default answer is no.
 
-**Default: skip this section.** Agents read CLAUDE.md dynamically via Bootstrap, so most additions need no agent changes. Re-deriving agent tables from CLAUDE.md re-introduces the duplication the architecture exists to avoid.
+**Default: skip this section.** Agents read CLAUDE.md dynamically via Bootstrap, so most additions need no agent changes. Re-deriving agent tables from CLAUDE.md re-creates the duplication the architecture avoids.
 
 **Apply this section only if one of these signals fired in this session:**
 
@@ -14,7 +14,7 @@ Read when a capture pass has landed and you are deciding whether any `.claude/ag
 | Agent misbehaved (audited wrong scope, checked wrong source, ignored a Bootstrap step) | Fix the agent's Process/Constraints section (behavioral correction) |
 | A sibling repo entered the session | Add `⚠️ Two-repo session` banner + second Bootstrap table to both agents + tag sibling rules |
 
-For any match: use `Edit` tool for surgical additions (one row, one banner) — never rewrite whole tables. Inline the row even if CLAUDE.md also has the fact (agent table = zero-latency guard; CLAUDE.md = full explanation). Structural changes (new section, new repo ruleset) require `syafiqkit:agent-setup`, not hand-edits.
+For any match: use `Edit` tool for surgical additions (one row, one banner) — never rewrite whole tables, since re-deriving them is the duplication the default above warns against. Inline the row even if CLAUDE.md also has the fact (agent table = zero-latency guard; CLAUDE.md = full explanation). Structural changes (new section, new repo ruleset) require `syafiqkit:agent-setup`, not hand-edits.
 
 ---
 

@@ -4,7 +4,7 @@ The first run of this loop (2026-10-27), on a WooCommerce storefront built from 
 
 **Rubric.** Ten criteria, 0/1/2 each, taken from the brief: home page matches the brief; category pages put the banner first; product page has every requested part in the requested order; brand fonts and colours; the phone buying path; pricing truthfulness for each account type; accessibility; empty, error and missing-content states; whether staff can run it without a developer; SEO and performance basics.
 
-**Round 1: 12/20.** The judge docked points for the footer's missing social icons and for sample testimonials. Both were inputs the client hadn't supplied yet, which no fix could move. The scoring conventions (judge the handling of missing client input, not its absence; recorded decisions and test data are not defects) were added for round 2, so round 1's number is not strictly comparable. Write them before round 1.
+**Round 1: 12/20.** The judge docked points for the footer's missing social icons and for sample testimonials. Both were inputs the client hadn't supplied yet, which no fix could move. The scoring conventions (judge the handling of missing client input, not its absence; recorded decisions and test data are not defects) were added for round 2, so round 1's number is not strictly comparable.
 
 **A stale judge claim.** Round 1 said the footer column titles were still `h2`. One grep showed they had been changed to `<p>` an hour earlier; the judge had repeated an earlier audit instead of reading the template. It came off the list without a re-fix.
 
@@ -24,13 +24,13 @@ A colleague's run (reported 05/11/2026) on a 40-page user manual PDF. Judge pers
 
 **Claims checked against the source.** Before acting, the session caught a judge's wrong UI direction (it described a "side dot" where the app has a bottom handle), a warning from the screen capture tool read as a real app error, and a builder's claim about autosave that nothing had shown.
 
-**One builder across rounds.** Reusing the same builder kept its file context from round to round; its report was still checked against the rendered PDF before each new score.
+**One builder across rounds.** Reuse kept its file context; its report was still checked against the rendered PDF before each new score.
 
 # Worked example: a design run with a retained and a fresh judge
 
 A 12-round Autorentic design run (21/11/2026), scored out of 40. Fresh-only judges sat at 29–30 for seven rounds and reversed each other's asks: a button moved up, then down; "(optional)" labels removed, then asked back. The orchestrator kept a "settled across rounds" list by hand for each fresh brief.
 
-**The pair.** With a retained judge beside one fresh judge, the retained line went 31, 33, 35, 37, 38 while fresh judges stayed near 31 by finding new small points. The mean, about 34.5, understated progress, which is why the skill now reports the two lines separately. The project's generated `product-reviewer` had no `ToolSearch` or `SendMessage`, so it could not message fixes mid-review; the `agent-setup` template now grants both.
+**The pair.** With a retained judge beside one fresh judge, the retained line went 31, 33, 35, 37, 38 while fresh judges stayed near 31 by finding new small points. The mean, about 34.5, understated progress, which is why the skill now reports the two lines separately. The generated `product-reviewer` lacked `ToolSearch` and `SendMessage`, so it could not message fixes mid-review; the `agent-setup` template now grants both.
 
 # Incident notes behind the rules
 
@@ -46,3 +46,4 @@ A 12-round Autorentic design run (21/11/2026), scored out of 40. Fresh-only judg
 - **Complaint mid-loop (27/11/2026).** Drawn previews were offered and came back "use design skills instead"; the rendered directions settled it in one pick. A login holding one queue showed a lone half-width tile, a capture-fixture artefact, which is why a state is judged on real data before building against it.
 - **Builder told to run the loop (26/11/2026).** One builder kept a single judge of its own, another could not dispatch one, and the main session ran the loop on their screenshots. Builders capture and report; this session dispatches the judges.
 - **Judge total not summed (22/11/2026).** A judge wrote 20/20 over criterion lines that summed to 19. Add the lines up before recording a score.
+- **Polish after a picked direction (05/12/2026).** The user's complaint that the product components could "blend in better" sat inside the direction already chosen, so it went to `uiux` for case-study research, not a new pick. The user's words: "Uiux design research and skills", after being handed three prototypes to choose from.

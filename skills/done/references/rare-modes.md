@@ -6,17 +6,17 @@ The two modes that fire rarely. Read whichever one the session matches; if neith
 
 Fires when the diff is **entirely code that configures or operates an environment**, with no application code. CI workflows, `docker-compose*.yml`/`Dockerfile`, build config and nginx/env config are the common shapes, but the boundary is a mechanism rather than that list: infra is code whose failures are SILENT and whose blast radius is an environment rather than a user journey — nothing in the test suite would fail if the file were wrong.
 
-That test also admits the provisioning, promotion and guard scripts that sit beside the config. An ops script or a safety-gate check is infra by this reasoning even though no enumeration of config formats would name it, and those files are where the reviewer earns its place, since they carry real logic that nothing else exercises.
+That test also admits the provisioning, promotion and guard scripts beside the config: an ops script or safety-gate check is infra even though no list of config formats names it, and they are where the reviewer earns its place, since nothing else exercises their logic.
+
+⚠️ **Exception: a compose/env change that FLIPS A FEATURE FLAG on is NOT infra-only.** It exposes a user-facing capability, so run the product reviewer.
 
 **Step 1**: reviewer ONLY, in the usual case. Skip the product reviewer — no user journey. Size-independent; the trigger is file KIND, not count. Prompt the reviewer adversarially: give it the change's PURPOSE, what it must not break, and ask for empirical verification. Two call sites of the same command can need opposite treatments.
 
-**Add the simplifier when the infra is imperative rather than declarative.** Skipping it is right for compose/nginx/YAML, where there is no logic to DRY. A shell or ops script is different: a promote/rollback pair, a setup/teardown pair, any two lists that must stay in step are exactly the duplication a simplifier catches, and a reviewer only finds that drift if you happened to prompt it about that risk.
+**Add the simplifier when the infra is imperative rather than declarative.** Skipping it is right for compose/nginx/YAML, where there is no logic to DRY. A shell or ops script is different: promote/rollback pairs and any two lists that must stay in step are the duplication a simplifier catches, and a reviewer finds that drift only if prompted about it.
 
 Steps 2-5 as normal.
 
 **Output**: mark Product as ➖ "infra-only", and Simplify the same way unless the imperative-infra case above brought it in.
-
-⚠️ **Exception — a compose/env change that FLIPS A FEATURE FLAG on is NOT infra-only.** It exposes a user-facing capability, so run the product reviewer.
 
 ## Ops-only mode
 

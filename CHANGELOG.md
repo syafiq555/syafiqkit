@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.524.1
+
+**A refresh pass over the 14 skills 1.524.0 touched: shorter where they were long, same rules.**
+- `/read-summary`, `/task-summary`, `/unblock`, `/done`, `/quick-done`, `/condense-task-doc`, `/refresh-instructions`, `/merge-task-docs`, `/sweep-doc-overlaps`, `/update-claude-docs`, `/condense-claude-md`, `/setup-project-docs`, `/score-loop` and `/update-plugin` each went through restructure, condense and unhobble, with fresh reviewers between passes. Every 1.524.0 rule (index-first routing, layered reading, the Quick Start and Next Steps contract, the `not here:` line, index upkeep and protection, `doc_contract.py`, unblock's by-section read, the plateau research rule) is unchanged in meaning.
+- The skills that were nearest the 5,000-token limit now have room for the next edit: `/task-summary` 4,980 to 3,734 tokens, `/read-summary` 5,000 to 4,746, `/unblock` 4,109 to 3,606. Rare branches moved to new reference files: `task-summary/references/capturing-sources.md`, `unblock/references/large-sets.md`, `setup-project-docs/references/survey-large-codebase.md` and `public-repo-check.md`.
+- Fixed along the way: a broken `../task-summary` pointer in `condense-task-doc`'s section rules, "four cases" over a list of five in `read-summary`'s doc-authority reference, and a `routing-scope` line that now states a task-doc index keeps one row per folder.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing to re-run.
+
 ## 1.524.0
 
 **Task docs are found through an index and read in layers, not read whole.**

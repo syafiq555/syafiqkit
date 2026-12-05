@@ -6,11 +6,11 @@ Method, evidence and incident detail behind score-loop (`../SKILL.md`), which st
 
 Each fresh judge docks a different handful of points, so near the top the score wobbles ±1 and never settles (`worked-example.md`, second run). The alternative is one judge kept across rounds (resume it by agent ID with `SendMessage`, and spawn it without `name:` so its report still comes back), told to re-check its own previous list against freshly gathered evidence and to add only what it newly finds. If the judge can't be resumed, give a new one its predecessor's last findings list with the same re-check instruction, and still call it retained.
 
-The trade-off, for the one line that goes to the user: a retained judge is less independent and can grow lenient toward fixes it asked for, but it converges.
+The trade-off, for the one line that goes to the user: a retained judge is less independent and can grow lenient toward fixes it asked for, but it converges. The round that switches kind is a new baseline: say so beside its score instead of `(was Y)`.
 
 ## The pair
 
-The retained one measures progress against its own list; the fresh one finds what nobody looked at yet. Both briefs carry the same source list, word for word: on 02/12/2026 only the fresh brief named the signed estimate, so the retained judge docked an in-scope line as a new promise. A source added mid-loop goes to both briefs, and that round is a new baseline. The pair earns its place through two separate contexts, not two models. The jury result often quoted for judge panels (Verga et al., arxiv.org/abs/2404.18796) drew its judges from "three disparate model families". No source tests a panel of Claude tiers, so extra judges on other tiers should not be expected to add the same gain. On the 12-round design run (21/11/2026, `worked-example.md`), the retained judge kept climbing while fresh-only judges had stalled.
+The retained one measures progress against its own list; the fresh one finds what nobody looked at yet. Both briefs carry the same source list, word for word: on 02/12/2026 only the fresh brief named the signed estimate, so the retained judge docked an in-scope line as a new promise. A source added mid-loop goes to both briefs, and that round is a new baseline. The pair earns its place through two separate contexts, not two models. The jury result often cited (Verga et al., arxiv.org/abs/2404.18796) drew its judges from "three disparate model families", and no source tests a panel of Claude tiers, so extra tiers should not be expected to add the same gain. On the 12-round design run (21/11/2026, `worked-example.md`), the retained judge kept climbing while fresh-only judges stalled.
 
 ## Reporting
 
@@ -75,7 +75,7 @@ A round graded by `product-reviewer` judges alone got the user to say "Use desig
 
 ## Code reviewer on the diff
 
-Two judges scored a pattern change correct that silently disabled the feature; the code reviewer beside them caught it (25/11/2026).
+Two judges scored a pattern change correct that silently disabled the feature; the code reviewer beside them caught it (25/11/2026). Judges score the fixtures they think of, and a reviewer reading the diff catches what no fixture hit.
 
 ## Business review
 

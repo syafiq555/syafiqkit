@@ -4,7 +4,7 @@ A violated rule always needs an update — "the rule is clear" isn't a valid rea
 
 ## Before sharpening
 
-Ask whether the rule was actually the problem. A rule can be correct, well-placed and still get walked past because the section around it teaches a different reflex — twenty instrumental rows beside one judgement sentence will produce a reader who reaches for the instrument, and adding a twenty-first is the wrong repair. When a violation happens in a section whose bulk points the other way, the fix is the section's proportion, not this rule's wording. That finding is `unhobble-instructions`'s territory; name it and hand it over rather than escalating into it.
+Ask whether the rule was actually the problem. A correct, well-placed rule still gets walked past when the section around it teaches a different reflex: twenty instrumental rows beside one judgement sentence produce a reader who reaches for the instrument, and a twenty-first is the wrong repair. When a violation happens in a section whose bulk points the other way, the fix is the section's proportion, not this rule's wording. That finding is `unhobble-instructions`'s territory; name it and hand it over rather than escalating into it.
 
 ## Refinement checklist
 

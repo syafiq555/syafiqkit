@@ -1,6 +1,8 @@
 # How the Harness Actually Reads Skills
 
-Four harness facts decide whether a patch reaches a session. None is derivable from the file itself, and each fails silently.
+Read when a patch is saved but the session still behaves as before. Find the symptom: a rule disappears late in a long session (first section); a skill is never chosen on its own (second); a tool left out of `allowed-tools` still runs (third); a "check X now" step fired once and never again (fourth); or you are choosing how tightly to phrase a constraint (last).
+
+Four harness facts decide whether a patch reaches a session. None is derivable from the file itself, and each fails silently. The last section is a shape rule for constraints, not a harness fact.
 
 ## After compaction, only the first 5,000 tokens survive
 
@@ -22,7 +24,7 @@ Two consequences follow:
 
 **An oversized skill costs its neighbours.** Re-attached skills share a 25,000-token budget filled most-recently-invoked first. Once that budget exhausts, older skills drop *entirely*. A session invoking five skills has room for roughly one at ceiling; trimming an oversized skill restores context for every neighbour, which justifies the edit even when that skill's own tail seems expendable.
 
-Evidence for the divisor warning: the divisor was prescribed here until 2026-09-12. This corpus averages **4.46 bytes per token** (`cl100k_base`), so the divisor over-reports by about **12%**, more on denser files: `unhobble-instructions` runs 4.70 and over-reported by 17%, so a ratio from one file generalises badly to the next. Measured across all 38 skills on 2026-09-12, **none exceeded 5,000 real tokens**, while the estimate flagged three, among them `haiku` at 5,566 against 4,837 real and `agent-setup` at 5,283 against 4,655, and `agent-setup` sat recorded as "marginally over" in a task doc on that basis. By 2026-09-29 five skills were genuinely over as they grew, so re-measure rather than trust a count. What makes the error expensive is that an inflated figure presents as a breach to fix rather than a ruler to doubt, so the response is a real extraction pass against an imaginary overage, and the pass reports success either way. The per-file ratio varies, so the 4.46 estimate errs both ways: `motion-clip` estimated 4,676 at bytes ÷ 4.46 and counted 5,300 (29/11/2026).
+Evidence: the divisor was prescribed here until 2026-09-12. That day this corpus averaged **4.46 bytes per token** (`cl100k_base`), so the divisor over-reported by about **12%**, more on denser files (`unhobble-instructions` ran 4.70 that day and over-reported by 17%; a ratio from one file generalises badly). On 2026-12-05, across 74 `SKILL.md` files, the average had fallen to **4.27**, about a 7% over-report, so the ratio moves with the corpus and needs re-measuring. Measured across all 38 skills on 2026-09-12, **none exceeded 5,000 real tokens**, while the estimate flagged three: `haiku` at 5,566 against 4,837 real, and `agent-setup` at 5,283 against 4,655 (a task doc recorded it as "marginally over" on that basis). By 2026-09-29 five skills were genuinely over as they grew, so re-measure rather than trust a count. An inflated figure reads as a breach to fix rather than a ruler to doubt, so the response is a real extraction pass against an imaginary overage, which reports success either way. The per-file ratio varies, so the estimate errs both ways: `motion-clip` estimated 4,676 at bytes ÷ 4.46 and counted 5,300 (29/11/2026).
 
 ## The description is the complete trigger surface
 
@@ -32,7 +34,7 @@ The frontmatter `description:` (capped at 1,536 characters including `when_to_us
 
 `disable-model-invocation: true` removes a skill from the listing entirely (`/name` still works). Use it only for a skill nothing calls and nobody expects to fire on its own, and only on the user's request (decision record: `tasks/plugin-maintenance/skill-authoring/decisions/skill-listing-budget.md`).
 
-The description carries routing vocabulary, not enforcement logic. A boundary clause belongs there as the one phrase that routes a near-miss to another skill; the reasoning behind the boundary lives in the body, which is not read until after the skill has fired. Stacked negations (`Do NOT use for…`) usually did not improve triggering. They only lengthened the description, since the body's constraint already expresses what they try to enforce.
+The description carries routing vocabulary, not enforcement logic. A boundary clause belongs there as the one phrase that routes a near-miss to another skill; the reasoning behind the boundary lives in the body, which is not read until after the skill has fired. Stacked negations (`Do NOT use for…`) usually did not improve triggering; they only lengthened the description, because the body's constraint already says what they enforce.
 
 ## `allowed-tools` pre-approves, never restricts
 

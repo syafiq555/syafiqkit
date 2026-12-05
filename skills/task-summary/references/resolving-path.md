@@ -8,9 +8,9 @@ When input is empty or a task description (not a full path or domain/feature), r
 
 **Decision domains:** A session whose product is a decision rather than code change still needs routing. What does this session know that only exists in the conversation? A scope call carries its reason with it (defer, decline, block-on-X) — the item is unactionable next session without why. Work parked pending someone else's answer is the most often lost and most expensive to lose: it looks finished from inside the session and abandoned from outside.
 
-**Map existing docs:** Match by content, not folder name — a file path `src/modules/qc-review/` doesn't match doc folder `setup/upload-redesign/` on the name. Delegate candidate-gathering to the `Explore` agent: `Glob tasks/**/*.md` plus `Grep` for the concept's vocabulary and synonyms. The mapping judgment stays inline against the returned data. Once dispatched, don't re-Glob or re-grep the same tree inline while it runs — wait for the completion notification; mechanics are in `../../_shared/references/explore-delegation.md`. Follow any `Merged into`/`Supersedes` redirect to the live doc (prevents duplicate doc creation).
-
 ## Domain Table
+
+**Map existing docs:** match by content, not folder name (`src/modules/qc-review/` does not match `setup/upload-redesign/`). Delegate candidate-gathering to the `Explore` agent (`Glob tasks/**/*.md` plus `Grep` for the concept's vocabulary and synonyms) and keep the mapping judgment inline. While it runs, don't re-Glob or re-grep the same tree; wait for the completion notification (`../../_shared/references/explore-delegation.md`). Follow any `Merged into`/`Supersedes` redirect to the live doc, so no duplicate is created.
 
 Build a table of all domains before writing:
 

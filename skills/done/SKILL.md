@@ -9,14 +9,14 @@ description: >
 
 # Post-Task Workflow
 
-Run the steps in one turn. Naming a remaining step instead of invoking it is a pause; the only legitimate one is waiting for agents in Step 1.
+Run the steps in one turn. Naming a step instead of invoking it is a pause; waiting for Step 1 agents is the only legitimate one.
 
-**User args**: address any instructions passed with `/done` FIRST; they override the defaults and go in the **User args** row of the Output's Session table (omitted when none).
+**User args**: address any `/done` instructions FIRST; they override the defaults and go in the Output's **User args** row (omitted when none).
 
-**The contract.** A long session usually compacts before `/done`, and only this skill's opening survives that. You owe six rows: Simplify · Review · Product · Knowledge · Task docs · Plugin, plus Design whenever the diff changes something a person sees, and Motion always ("no motion in diff" when the session added none, rendered or not). Each row claims a step ran: an agent dispatched, or a skill invoked *and confirmed to have changed something on disk*. A row you cannot substantiate is a skipped step: run it rather than writing `✅`.
-Re-read this file whenever its body has left view (after a compaction, agents returning, or an interrupted turn). Recalled steps read as `✅` without having run.
+**The contract.** You owe six rows: Simplify · Review · Product · Knowledge · Task docs · Plugin, plus Design whenever the diff changes something a person sees, and Motion always ("no motion in diff" when none). A row claims a step ran: an agent dispatched, or a skill invoked *and confirmed to have changed something on disk*. An unsubstantiated row is a skipped step: run it, don't write `✅`.
+Re-read this file whenever its body has left view (compaction, agents returning, an interrupted turn): recalled steps read as `✅` without having run.
 
-**"Has /done run?" is answered by git, not memory, whoever asks** (the user, a button, a peer session's broadcast offering "reply done already"). Find the commit this skill's last Output covered and list code commits after it (`git log --oneline <that-sha>..HEAD -- <code paths>`): any you wrote means run it now, and the reply is the run, not "done already". A session that wrote nothing (fresh, or after `/clear`), or args naming the last release ("then /ship, last posted 1.488.0"), scopes the run to every commit since that release that no `/done` Output covered, whoever wrote it: where a push is the ship, a peer's unreviewed push has already gone out (why: 📖 `${CLAUDE_SKILL_DIR}/references/git-variants-by-state.md` § Work Already Committed). **Tell: you are about to reply "done already" and have not listed the commits since the last /done Output.**
+**"Has /done run?" is answered by git, not memory, whoever asks.** Find the commit the last Output covered and list code commits after it (`git log --oneline <that-sha>..HEAD -- <code paths>`): any you wrote means run it now, and the reply is the run, not "done already". A session that wrote nothing (fresh, or after `/clear`), or args naming a release ("then /ship, last posted 1.488.0"), scopes the run to every commit since that release no `/done` Output covered, whoever wrote it: where a push is the ship, a peer's unreviewed push has already gone out (📖 `${CLAUDE_SKILL_DIR}/references/git-variants-by-state.md` § Work Already Committed). **Tell: you are about to reply "done already" and have not listed the commits since the last /done Output.**
 
 ## Mode selection (decide first)
 
@@ -29,23 +29,23 @@ Read `git status --short` and recent commits, then match a mode.
 | **Infra-only** | Configuration code only (CI, Dockerfile, nginx/env, provisioning scripts), no application code | None (skip Step 1) | Read 📖 `${CLAUDE_SKILL_DIR}/references/rare-modes.md` |
 | **Ops-only** | Out-of-band system changes (deploy, backfill, config flip); no repo diff or commit | None (skip Step 1) | Read 📖 `${CLAUDE_SKILL_DIR}/references/rare-modes.md` |
 
-**Docs-only:** count changed files from `git show --stat <this-session's commit>` plus the uncommitted diff. ⚠️ **Referential integrity is this mode's addition: when a sweep flags many pointers, suspect the extractor first.** 📖 `${CLAUDE_SKILL_DIR}/references/docs-only-mode.md` (when the diff touches `docs/ARCHITECTURE*.md`, the counts it states get re-derived; method, § Referential integrity).
+**Docs-only:** count changed files from `git show --stat <this-session's commit>` plus the uncommitted diff. ⚠️ **Referential integrity is this mode's addition: when a sweep flags many pointers, suspect the extractor first.** 📖 `${CLAUDE_SKILL_DIR}/references/docs-only-mode.md` (touching `docs/ARCHITECTURE*.md` re-derives its stated counts; § Referential integrity).
 
-**Ambiguous signal:** an empty `git status --short` skips Step 1 unless commits need review, and the Design review still runs for anything this session built outside the repo (a clip, deck or file). A session that wrote nothing, or whose args name a release, is scoped as the git check above says (📖 `${CLAUDE_SKILL_DIR}/references/git-variants-by-state.md` § Work Already Committed). Steps 3 to 5 always run, since they scan the conversation: an email- or notes-only session still owes them. **Tell: your Output reads "nothing to wrap up" and Steps 3 and 4 were never invoked.** When git errors, run **full mode** with substitutes per 📖 `${CLAUDE_SKILL_DIR}/../_shared/references/verifying-a-write-landed.md`.
+**Ambiguous signal:** an empty `git status --short` skips Step 1 unless commits need review; the Design review still runs for anything built outside the repo; Steps 3 to 5 always run, since they scan the conversation: an email- or notes-only session still owes them. **Tell: your Output reads "nothing to wrap up" and Steps 3 and 4 were never invoked.** When git errors, run **full mode** with substitutes per 📖 `${CLAUDE_SKILL_DIR}/../_shared/references/verifying-a-write-landed.md`.
 
 ## Step 1: Simplify + Review + Product Review (parallel)
 
 - **Simplifier**: is the code *clean*? (duplication, readability, consistency)
-- **Reviewer**: is the code *correct*? (bugs, security, logic errors, conventions)
+- **Reviewer**: is the code *correct*? (bugs, security, logic errors, conventions) A UI diff with no Playwright spec is a finding (`setup-playwright`): runtime behaviour belongs to a spec.
 - **Product reviewer**: is the *feature* complete and valuable (missing journeys, dead ends, UX and business gaps a diff cannot catch)? Full mode; docs-only only when the markdown is the product, so ask who reads it first (📖 `${CLAUDE_SKILL_DIR}/references/docs-only-mode.md` § Product reviewer scope).
-- **Design review**: does the changed *screen* read well for its reader at every width? Runs whenever the diff touches something a person sees, or this session built one outside the repo (listed from the session, not git). `uiux`, `impeccable` and `taste`'s review path (for customer screens) start in one batch, and the Output's Design row names all three. Findings merge into one score and are **fixed in this step**, except one that changes who can do or see something or a direction the user picked. Open every capture; deliver before and after with `SendUserFile` when the reader may be on a phone. 📖 `${CLAUDE_SKILL_DIR}/references/design-review-merge.md` (re-read § Merge). **Tell: your diff has a `.css`, template or screen file and no Design row.**
-- **Motion review**: is the motion *right*? Decided by the added lines of `git diff HEAD` and this session's commits, never by rendering, so an empty tree never skips it. On any motion hit, invoke `emil-review-animations` with those files in the same batch; a Design row "not run" never skips it. 📖 `${CLAUDE_SKILL_DIR}/references/design-review-merge.md` § Dispatch.
+- **Design review**: does the changed *screen* read well for its reader at every width? Runs whenever the diff touches something a person sees, or this session built one outside the repo (listed from the session, not git). `uiux`, `impeccable` and `taste`'s review path (customer screens) start in one batch; the Design row names all three. Findings merge into one score and are **fixed in this step**, except one that changes who can do or see something or a direction the user picked. Open every capture; deliver before and after with `SendUserFile` when the reader may be on a phone. 📖 `${CLAUDE_SKILL_DIR}/references/design-review-merge.md` (re-read § Merge). **Tell: your diff has a `.css`, template or screen file and no Design row.**
+- **Motion review**: is the motion *right*? Decided by the added lines of `git diff HEAD` and this session's commits, not by rendering, so an empty tree never skips it. On any motion hit, invoke `emil-review-animations` with those files in the same batch (a Design row "not run" never skips it). 📖 `${CLAUDE_SKILL_DIR}/references/design-review-merge.md` § Dispatch.
 
 ### Ownership & Partition
 
-Judge ownership by diff *content*, never by memory: before granting a partition, run `ListAgents`, ask any live peer about each file, and build the commit list from paths you wrote, not `git status` minus peers' folders. 📖 `${CLAUDE_SKILL_DIR}/references/owner-and-partition.md`.
+Judge ownership by diff *content*, never by memory: run `ListAgents`, ask any live peer about each file, and build the commit list from paths you wrote, not `git status` minus peers' folders. 📖 `${CLAUDE_SKILL_DIR}/references/owner-and-partition.md`.
 
-**Ban these verbs in every agent prompt: `stash`, `checkout -- .`, `reset`, `clean`, `restore`, `commit`, `push`.** A file partition scopes reads, never git commands, so naming the verbs is the guard. **A partition never covers shared resources** (a test database, a dev server port): name ONE suite runner per batch, and tell every other agent to run nothing or only its own filtered files. 📖 `${CLAUDE_SKILL_DIR}/references/emission-and-agent-counts.md` § Partitioning by Write Authority.
+**Ban these verbs in every agent prompt: `stash`, `checkout -- .`, `reset`, `clean`, `restore`, `commit`, `push`.** A partition scopes reads, not git, so the named verbs are the guard. **A partition never covers shared resources** (a test database, a dev server port): name ONE suite runner per batch; every other agent runs nothing or only its own filtered files. 📖 `${CLAUDE_SKILL_DIR}/references/emission-and-agent-counts.md` § Partitioning by Write Authority.
 
 **One agent per file for writes, you included.** Simplifier and reviewer both carry `Edit`, so split their file lists or brief one report-only. Re-read a granted file before each of your own edits (📖 `${CLAUDE_SKILL_DIR}/references/owner-and-partition.md` § Edits Against a Partitioned File).
 
@@ -59,11 +59,9 @@ Judge ownership by diff *content*, never by memory: before granting a partition,
 |-------|------------------|
 | Simplifier | `"code-simplifier"` or fallback `"code-simplifier:code-simplifier"` |
 | Reviewer | `"code-reviewer"` or fallback `"feature-dev:code-reviewer"` |
-| Product reviewer (full, or docs-only if the markdown is the product) | `"product-reviewer"` or skip if absent (project or user-level) |
+| Product reviewer (scope per Step 1) | `"product-reviewer"` or skip if absent (project or user-level) |
 
 **Project agents written this session won't register in time** (📖 `${CLAUDE_SKILL_DIR}/references/project-agent-dispatch.md`: workaround and Output note).
-
-**A UI diff with no Playwright spec is a finding** (`setup-playwright`): runtime behaviour belongs to a spec.
 
 A `<task-notification>` says an agent finished, not what it found. An agent spawned with `name:` must report via `SendMessage`, or its findings are silently absent.
 
@@ -79,9 +77,9 @@ Count changed files using the variants in 📖 `${CLAUDE_SKILL_DIR}/references/g
 
 **Name the band before the batch.** **Tell: you are about to emit a batch without naming the band your file count put you in.** 📖 `${CLAUDE_SKILL_DIR}/references/emission-and-agent-counts.md` (partitioning, briefing, count rationale).
 
-**Now dispatch.** Your first token is an `Agent` call. Send every agent in one message to run them concurrently. Partitioning goes in a message *before* the batch, never in a sentence sharing it. **Tell: you are writing a sentence and the next thing after it is an `Agent` call.**
+**Now dispatch.** Send every agent in one message so they run concurrently: narration before the first `Agent` call ends the message after that call, serialising the batch. Partitioning goes in a message *before* the batch, never in a sentence sharing it. **Tell: you are writing a sentence and the next thing after it is an `Agent` call.**
 
-**While they run:** work Steps 2 to 5 below; don't preview changes in parallel, which destroys the check that makes delegation safe. Then **end the turn**; the harness re-invokes you. **Tell: your previous identical call returned nothing new and you have no other work queued.** 📖 `${CLAUDE_SKILL_DIR}/../_shared/references/explore-delegation.md` § The Waiting Game
+**While they run:** work Steps 2 to 5 below, without previewing changes in parallel (it breaks the check that makes delegation safe). Then **end the turn**; the harness re-invokes you. **Tell: your previous identical call returned nothing new and you have no other work queued.** 📖 `${CLAUDE_SKILL_DIR}/../_shared/references/explore-delegation.md` § The Waiting Game
 
 **After all agents complete:** re-read `git rev-parse HEAD` and `git status -sb` (an agent that committed or pushed shifts every later check) and the remaining steps. Save each `Memory notes` line a no-`Write` reviewer returned before Step 3 (📖 `${CLAUDE_SKILL_DIR}/references/project-agent-dispatch.md`).
 
@@ -89,7 +87,7 @@ Reconcile agents against each other: each sees one repo, domain or layer, so a u
 
 Cross-agent findings are applied *after* both return, by you or a fresh dispatch carrying the finding, never by messaging a running agent.
 
-Every reviewer question for the user, however low the reviewer ranks it, goes through one `AskUserQuestion` call before Step 4, so the task doc records answers, not open questions. When a reviewer's question changes what the product does for a person, research it before it is asked, and open the code each premise rests on first (📖 `../_shared/references/decision-first-output.md` § Earning the decision has the trigger, the research pass and its skip cases). Screen-state questions are the Design step's `uiux` call and are not asked, unless the answer changes who can do or see something or what a customer is promised (📖 `${CLAUDE_SKILL_DIR}/references/reviewer-questions.md`).
+Every reviewer question, however low the reviewer ranks it, goes through one `AskUserQuestion` call before Step 4, so the task doc records answers, not open questions. When a question changes what the product does for a person, research it first and open the code each premise rests on (📖 `../_shared/references/decision-first-output.md` § Earning the decision). Screen-state questions belong to the Design step's `uiux` call and are not asked, unless the answer changes who can do or see something or what a customer is promised (📖 `${CLAUDE_SKILL_DIR}/references/reviewer-questions.md`).
 
 ## Step 2: Clean up temp code
 
@@ -103,11 +101,11 @@ Remove temporary artifacts (debug UI, logging, commented-out migration code) or 
 
 Run Step 3 before Step 4: in parallel, a fact may land in both docs or neither.
 
-**Step 3, Capture Session Knowledge:** Invoke `syafiqkit:update-claude-docs` bare, or with only a hint. Args listing only code facts drop the early-session behavioural insights. Do not draft CLAUDE.md entries here: a drafted summary reads complete and gets Step 4 skipped. A file it reports over its limit goes into the Output's Knowledge row with both figures and `/condense-claude-md <file>`, since its own reply scrolls past.
+**Step 3, Capture Session Knowledge:** Invoke `syafiqkit:update-claude-docs` bare, or with only a hint (args listing only code facts drop the early-session behavioural insights). Don't draft CLAUDE.md entries here: a drafted summary reads complete and gets Step 4 skipped. A file it reports over its limit goes in the Output's Knowledge row with both figures and `/condense-claude-md <file>`.
 
-**Step 4, Update Task Docs:** Invoke `syafiqkit:task-summary` bare for a multi-domain scan (an explicit path misses related docs); if it already ran, a scoped invoke to what's NEW still counts. **A builder's or agent's doc edits are not `task-summary` having run**, so the invoke stays bare unless it already ran this session, and its args never say the agents' doc work is complete (📖 `${CLAUDE_SKILL_DIR}/references/step4-task-doc-invocation.md`). **Tell: your Step 4 args contain "already wrote", "already updated" or "scoped to what's new" and `task-summary` has not run earlier in this session.**
+**Step 4, Update Task Docs:** Invoke `syafiqkit:task-summary` bare for a multi-domain scan (an explicit path misses related docs); a scoped invoke to what's NEW counts only if it already ran this session. **A builder's or agent's doc edits are not `task-summary` having run**, so its args never say the agents' doc work is complete (📖 `${CLAUDE_SKILL_DIR}/references/step4-task-doc-invocation.md`). **Tell: your Step 4 args contain "already wrote", "already updated" or "scoped to what's new" and `task-summary` has not run earlier in this session.**
 
-**Before leaving this step, measure what it wrote.** 📖 `${CLAUDE_SKILL_DIR}/references/task-doc-measurement.md` for the rules and the command. Over budget: run `condense-task-doc` in the same turn, or say in the Output it was skipped. Then run `python3 -I ${CLAUDE_SKILL_DIR}/../task-summary/scripts/doc_contract.py tasks/<domain>` on each domain touched: an error or warning in a doc this session wrote (Quick Start over 15 lines or 4 KB, a missing `{#quick-start}` or `{#next-steps}`, a link or index row naming a missing folder, a folder with no index row) gets the same treatment, fixed through `task-summary`; one in a doc nobody touched is listed in the Output as legacy, not owed. Readers stop at those sections, so drift there costs every later session.
+**Before leaving this step, measure what it wrote.** 📖 `${CLAUDE_SKILL_DIR}/references/task-doc-measurement.md`. Over budget: run `condense-task-doc` in the same turn, or say in the Output it was skipped. Then run `python3 -I ${CLAUDE_SKILL_DIR}/../task-summary/scripts/doc_contract.py tasks/<domain>` on each domain touched: an error or warning in a doc this session wrote (the script names each check) gets the same treatment, fixed through `task-summary`; one in a doc nobody touched is listed in the Output as legacy, not owed.
 
 ## Step 5: Capture plugin learnings (every run answers all three gates)
 
@@ -115,15 +113,15 @@ Run Step 3 before Step 4: in parallel, a fact may land in both docs or neither.
 
 **Gate B** fires when this session wrote anywhere in the plugin tree (skills, commands, agents, `tools/`, `hooks/`), defect or no. **Gate A** fires on a real skill signal: a misfire, a wrong step, a workaround. **Gate C** fires when a project build would be reused elsewhere and no skill or plugin tool carries it yet (test: "would the next project have to rebuild this?"). For each yes, recommend a skill (`skill-creator`), an extended skill, or a plugin MCP server where the reusable part reaches an outside system, and ask in this step's `AskUserQuestion` before building: a skill ships everywhere. Examples: 📖 `${CLAUDE_SKILL_DIR}/references/step5-gates-and-plugin-update.md` § Gate C Examples. **Tell: the session's most reusable artifact sits in a project folder, and your Plugin row says no gate fired.**
 
-For Gate B, run the status and log from the plugin checkout (`cd ~/.claude/plugins/syafiqkit`), never `git -C`, which walks up to an enclosing repo. Committed work counts; settle ownership by mtime and `git diff HEAD -- <file>` (📖 `${CLAUDE_SKILL_DIR}/references/step5-gates-and-plugin-update.md` § Gate B, with the commands). For each surviving file say replaced, routed or grew (§ Reporting Gate Findings). **Gate B re-fires on work already routed:** nothing new since the last `update-plugin` run means satisfied (§ Gate Rationale). Once ownership is settled, invoke `syafiqkit:update-plugin`, which owns everything downstream (owner and consumer paths: § Plugin Update).
+For Gate B, run the status and log from the plugin checkout (`cd ~/.claude/plugins/syafiqkit`), never `git -C`, which walks up to an enclosing repo. Committed work counts; settle ownership by mtime and `git diff HEAD -- <file>` (📖 `${CLAUDE_SKILL_DIR}/references/step5-gates-and-plugin-update.md` § Gate B, with the commands). For each surviving file say replaced, routed or grew (§ Reporting Gate Findings). **Gate B re-fires on work already routed:** nothing new since the last `update-plugin` run means satisfied (§ Gate B). Once ownership is settled, invoke `syafiqkit:update-plugin`, which owns everything downstream (owner and consumer paths: § Plugin Update).
 
 ## Exit Gate: Verify Steps Ran Before Writing Output
 
-Confirm the WORK is done against the approved plan, not just this skill's steps: part-done means finish first.
+Confirm the WORK is done against the approved plan, not only this skill's steps; part-done means finish first.
 
 **List the files changed since dispatch.** Code written after the Step 1 fan-out has had no review, so it goes to a reviewer (and a product reviewer where a user sees the change). Only a few one-line patches may skip it, and the Review row says so (design fixes excepted: `design-review-merge.md` § Fixes Wait for the Code Agents). **Tell: your Review row lists fixes, and no agent was dispatched after they were written.**
 
-⚠️ **A red test suite blocks the exit, whoever caused it.** A HEAD baseline tells you what to fix, never whether: a pre-existing failure is still yours to fix. **Tell: your Output says a test fails "on master too" and no row says it was fixed.** Verify each Output row before writing it, and keep the full runner output, never a `tail` (a fix needs the failure names) (📖 `${CLAUDE_SKILL_DIR}/references/exit-gate-rules.md` § Red Suites).
+⚠️ **A red test suite blocks the exit, whoever caused it.** A HEAD baseline tells you what to fix, never whether: a pre-existing failure is still yours to fix. **Tell: your Output says a test fails "on master too" and no row says it was fixed.** Verify each Output row before writing it, and keep the full runner output, never a `tail` (a fix needs the failure names) (📖 `${CLAUDE_SKILL_DIR}/references/exit-gate-rules.md` § Red Suites and Interrupted Turns).
 
 **Steps a CLAUDE.md adds to `/done` bind this run too.** This file never names them: grep the loaded instructions for `/done` before the Output and do each one (📖 `${CLAUDE_SKILL_DIR}/references/exit-gate-rules.md` § Steps a CLAUDE.md Adds to /done). **Tell: your Output offers to update something a CLAUDE.md told `/done` to update.**
 
@@ -133,7 +131,7 @@ Confirm the WORK is done against the approved plan, not just this skill's steps:
 
 ## Output
 
-Lead with what the user has to decide; report what was built underneath it, grouped by **what was built**, not by workflow step. 📖 `${CLAUDE_SKILL_DIR}/references/output-structure-rules.md` before writing the Output: the template, the Decisions shape, and the open-question, multi-repo, phone-table and handoff-word rules.
+Lead with what the user has to decide; report what was built underneath it, grouped by **what was built**, not by workflow step. 📖 `${CLAUDE_SKILL_DIR}/references/output-structure-rules.md` before writing the Output (template, Decisions shape, open-question, multi-repo, phone-table and handoff-word rules).
 
 **If work is deferred** (parked, an explicit "next session", or a visible compaction), offer `syafiqkit:continue-session` after the Summary, as one line, judged by those signals, not a guess at what's left.
 
@@ -142,4 +140,4 @@ Lead with what the user has to decide; report what was built underneath it, grou
 - Omit empty rows; never "N/A". The Plugin row is the exception: it always states its three gates.
 - Every table keeps its `|------|--------|` line under the header, or the phone app shows raw pipes.
 - One change = one `### [Change]` + `### Session`. A change with only ✅ still gets its heading.
-- Skeleton (cell formats in the reference): `## Decisions` only for five or more questions, then `## /done Summary`. Each `### [Change]` carries a `| Step | Result |` table with rows Review, Simplify, Product, Design, Motion, Cleanup, Test. `### Session` carries Knowledge, Task docs, Plugin (gates A, B, C) and User args.
+- Skeleton (cell formats in the reference): `## Decisions` per the rule above, then `## /done Summary`. Each `### [Change]` carries a `| Step | Result |` table with rows Review, Simplify, Product, Design, Motion, Cleanup, Test. `### Session` carries Knowledge, Task docs, Plugin (gates A, B, C) and User args.

@@ -1,18 +1,18 @@
 # Retracting a Rule
 
-Read when a patch WITHDRAWS a practice rather than adding one. Adding is bounded by where you put it; withdrawing is not.
+Read when a patch WITHDRAWS a practice (a step, a command or a rule is removed) rather than adding one. Adding is bounded by where you put it; withdrawing is not.
 
 ## Why the scope is wider than the files you edit
 
-Every site that prescribed the retracted practice keeps instructing the reader to do it, and those sites read as correct because they *were* correct until now. Nothing about them looks stale — no contradiction, no broken pointer, no failing check. They are simply still there.
+Every site that prescribed the retracted practice keeps instructing it, and reads as correct because it *was* correct until now: no contradiction, broken pointer or failing check flags it.
 
 Then the CHANGELOG entry names the files the fix touched, and a later session reads that list as the files that *needed* touching. The entry certifies a scope the pass never established.
 
-Measured 2026-09-03: release 1.225.0 removed the token-diff verification step and patched its four named files. Two more still prescribed it — one as a numbered step in a shared verification checklist — and both sat on the delegated-rewrite path the removal was written about. A reviewing agent sweeping the four named files reported nothing else prescribed it, which was true of the four and false of the corpus.
+Measured 2026-09-03: release 1.225.0 removed the token-diff verification step and patched its four named files. Two more still prescribed it, one as a numbered step in a shared verification checklist, and both sat on the delegated-rewrite path the removal was written about. A reviewing agent sweeping the four named files reported nothing else prescribed it, which was true of the four and false of the corpus.
 
 ## What to do instead
 
-Grep the corpus for the **practice in its own vocabulary**: what the step told people to *do*, not the files the entry lists. A retracted step is usually described in several wordings, so search the action rather than the label: the command it told you to run, the artifact it told you to produce, the check it told you to perform.
+Grep the corpus for the **practice in its own vocabulary**: what the step told people to *do*, not the files the entry lists. A retracted step is usually worded several ways, so search the action, not the label: the command it said to run, the artifact it said to produce, the check it said to perform.
 
 Treat a surviving prescription as in scope even where it predates the retraction. Age is not evidence that a site is exempt; it usually means the site is where the practice originally came from.
 
