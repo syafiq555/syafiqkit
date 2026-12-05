@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.523.1
+
+**`/score-loop`: fewer rounds lost to settled claims and to a needless "pick one".**
+- A judge's claim that the source disproves (an eyeballed contrast the pixels contradict, a gap that is only a capture artefact) now goes into the next round's brief as a measured reading, so judges stop scoring it round after round.
+- A mid-loop complaint about how one part sits inside a direction already picked ("the cards could blend in better") is polish: `/uiux` researches it, builds it and shows before and after, instead of asking the user to choose between prototypes. A new look or a change of direction still goes to rendered options.
+- Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.523.0
 
 **Design references by the part you are designing, and films that show many screens at once.**
