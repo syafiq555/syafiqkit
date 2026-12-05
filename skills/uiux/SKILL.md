@@ -124,6 +124,8 @@ People look for one thing and act, so design for scanning: one bold action per s
 
 A populated, working interface is what gets reviewed; shallow UI breaks silently in loading, zero-row, one-row, error, disabled and text-overflow states. Build for those too.
 
+**Render the extremes the real users will reach, not the seed data**: the longest text each form allows (read its validation limit), many items (20+ categories, slides, vouchers), one, none, a section switched off, and every size or layout option staff can pick. Directions and every graded round show them beside the busy state, and a judge's brief names them (the user, 05/12/2026, after asking about a bigger banner, long text and many categories one at a time on a home whose seed had 3 categories: "for any uiux should see extreme case instead of test data too"). **Tell: every capture you are about to show or judge uses the demo data, and none shows a form's longest text or a list of 20.**
+
 **Loading**: stale content feels broken rather than pending, and users can't tell fetching from a hang. Show a pending state in its place (skeleton, spinner or gray), at the final size (📖 `references/design-incidents.md`, the stale slider).
 
 **Empty states invite action; errors explain and show the path forward.** Naming the absence is not enough.

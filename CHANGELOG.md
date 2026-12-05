@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.527.0
+
+**Design passes now look at the extreme cases real users will create, not only the demo data.**
+- `/uiux` renders the longest text each form allows, many items (20 or more categories, slides, vouchers), one item, none, a section switched off, and every size option staff can pick, beside the normal page, when showing looks to pick and in every scored round.
+- `/score-loop` judges on a screen get those captures named in their brief, so a layout that only works with 3 categories and short headlines is caught before it ships.
+
 ## 1.526.0
 
 **The web page reader (`read_page`, still in testing and not set up for anyone yet) can now show Claude a picture of the page.**
