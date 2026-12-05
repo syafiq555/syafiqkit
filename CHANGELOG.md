@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.525.3
+
+**`/uiux` now carries an AI-look fix from a prototype to the app's real component, and stops chasing walled reference sites.** A design pass fixes a tell the detector flags on a rendered direction in the existing component the built page reuses too, keeps a component's phone and desktop forms on one look, and re-runs the detectors on the built page before calling it done (a striped desktop voucher chip had shipped three judged rounds). The research leg stops fetching after two walled sites (captcha, sign-in only, a 404 on a real page) and asks for your signed-in screenshots or opens the page in your Chrome. Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.525.2
 
 **`/unblock` no longer lists work on a teammate's tracker card as "I can build".** It now reads each card's assignee along with its status: an item on someone else's card becomes "For you: agree with <name> first", or "Waiting on <name>" when their commits show the card in progress. Before building, it re-reads the assignees, since a card can change hands between the list and your yes. Update with `claude plugin update syafiqkit@syafiqkit`.
