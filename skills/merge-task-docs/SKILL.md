@@ -64,7 +64,7 @@ For every source doc being deleted, delegate the grep sweep to the `Explore` age
 For each merge group:
 
 1. **Read both docs in full** before writing.
-2. **Read `task-summary/references/templates.md`** for structure: section headings, table columns, MADR layout, Density Rules (one fact per home, ≤15-line Quick Start, decision rows ≤2 sentences, Gotcha rows about three). Don't paraphrase — copy the authoritative rules.
+2. **Read `task-summary/references/templates.md`** for structure (section headings, table columns, MADR layout, one fact per home) and `task-summary/references/quick-start-rules.md` for the Quick Start (≤15 non-blank lines, `{#quick-start}`). Two Quick Starts merged rarely fit 15 lines: re-measure the survivor's with that file's command and condense it before Step 6. Don't paraphrase — copy the authoritative rules.
 3. **Choose the canonical path** from Step 2's naming decision, or keep the richer doc's path if no renaming was confirmed.
 4. **Write the merged doc** matching `templates.md`: LLM-CONTEXT (`Status`, `Domain`, `Related`, `Last updated`), Quick Start, Overview, Architecture, Files, Task Status, Key Technical Decisions, Critical Gotchas, Next Steps, Last Session. Regroup multi-doc Next Steps by kind of work (task-summary template), not by source doc. Strip `<content>` tags from `Read` results before writing.
 5. **Merge sections without duplication** — one Gotchas table, one Files map, never per-doc subsections. Absorb rows from both sources.
@@ -89,14 +89,14 @@ For every deleted path, update every file that referenced it:
 
 - `Related:` fields in other task docs
 - Inline path mentions (`tasks/payment/analytics-instrumentation/current.md`)
-- Domain `CLAUDE.md` pointers
-- Roadmap/hub tables
+- Domain `CLAUDE.md` pointers, and the domain index (`tasks/<domain>/CLAUDE.md`): the source's row goes, the survivor's row and its `Domain: ...; not here:` line take the source's boundary wording, and any mix-up line in the index naming the source is repointed
+- Roadmap/hub tables, and the project root `CLAUDE.md` doc table (grep it by folder path too)
 - Scripts, builds and CI that read a moved file at a fixed path (grep the whole repo, not just `tasks/`): a verbatim copy such as a quotation or contract is often one, and a moved copy breaks its script silently. Prefer leaving such a file where it is; if it must move, update the script's path in the same change and run it. A `<name>-outline.md` beside it is generated: move it with the copy and regenerate it, never merge or edit it.
 
-After updating, verify zero stale references remain:
+After updating, run `python3 -I ${CLAUDE_SKILL_DIR}/../task-summary/scripts/doc_contract.py tasks/<domain>`: it catches every relative `../<deleted-feature>/` link in the domain's `current.md` files and index (`Domain`, `Related:` and body lines) that a path grep misses; `decisions/*.md` files are not checked, so also `grep -rn '\.\./<deleted-feature>/' tasks/<domain>`. Then verify zero stale references remain:
 
 ```bash
-grep -rn "tasks/<domain>/<deleted-feature>" /path/to/tasks/ /path/to/app/
+grep -rn "tasks/<domain>/<deleted-feature>" /path/to/tasks/ /path/to/app/ /path/to/CLAUDE.md /path/to/CLAUDE.local.md /path/to/.claude-companions/
 grep -rn "current.md" /path/to/tasks/ | head -1   # control: sanity check the search works
 ```
 

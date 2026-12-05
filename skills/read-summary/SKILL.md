@@ -18,7 +18,9 @@ When scope changes (a new domain, a second repo, a host another repo owns, or a 
 
 ## Discovery: Finding the Right Doc {#finding-docs}
 
-Folder names are domain-scoped and rarely match how a user phrases a request. Search doc bodies and headers under `tasks/` by content, delegating as the Agents section describes. Rank the raw hits yourself and read the top ones in full.
+**A domain index answers first.** Where `tasks/<domain>/CLAUDE.md` exists (one row per folder: what it owns, where mix-ups belong), pick the folder from its rows; search only when no row fits. Otherwise folder names rarely match a user's words, so search doc bodies and headers under `tasks/` by content (§ Agents) and rank the hits yourself.
+
+**Read every task doc in layers, however you reached it and however short it is**: knowing the folder skips the search, never the layers, and "explain how X works" reads the sections the outline shows describe X. `grep -n '^## '` for its outline, then a ranged `Read` of the `<!--LLM-CONTEXT` block and `## Quick Start {#quick-start}`, which decide whether this is the doc; then only the sections the question needs (`## Next Steps {#next-steps}` for what is open, a decision record for why). Read whole only to build there, or when the Quick Start contradicts what you saw. **Tell: your first read of a `current.md` covers the whole file (a `cat`, or a `Read` whose range spans it) with no outline before it.** Name a missing or overlong Quick Start as a defect.
 
 Once a doc lands, confirm it addresses the user's symptom, not a nearby topic mentioned in passing. An empty search is usually a search error: search for something you know is there before concluding no doc exists. When a doc *points at* a file you can't find, check the upstream before reporting it missing (📖 `references/branches.md#upstream` for the commands).
 
@@ -28,24 +30,24 @@ Once a doc lands, confirm it addresses the user's symptom, not a nearby topic me
 
 ## Agents
 
-When no doc is named, dispatch the `Explore` agent, batching its searches rather than one per pattern. A named path is read directly. While it runs, do other work, but don't re-grep its files: verification happens after the report. 📖 `../_shared/references/explore-delegation.md` covers the rest.
+When no doc is named and no domain index row fits, dispatch the `Explore` agent, batching its searches rather than one per pattern. A named path is read directly. While it runs, do other work, but don't re-grep its files: verification happens after the report. 📖 `../_shared/references/explore-delegation.md` covers the rest.
 
 ⚠️ **If there is no other work, end the turn; do not manufacture the wait.** The harness re-invokes you when the agent finishes, so a `sleep` buys nothing. **Tell: you are about to make a call whose previous identical call returned nothing new, with no other work queued.** 📖 `../_shared/references/explore-delegation.md` § The Waiting Game
 
 **Open the files a report names before concluding anything from it.** A report reads like a deliverable and evades the matched-line rule above (📖 `explore-delegation.md`'s ⚠️ on the returning report).
 
-**A generated agent's `.md` holds only what its template had on generation day**, and a stale agent still returns a normal-looking report. Validate a dispatched agent's safety-critical constraints the first time a session uses it (📖 `references/validating-generated-agents.md`).
+**A generated agent's `.md` is frozen at its template's generation day**, yet reports normally: validate its safety constraints on first use (📖 `references/validating-generated-agents.md`).
 
 ---
 
 ## Reading Order {#read-order}
 
-Follow every pointer: each layer holds facts the previous one didn't reach.
+Follow every pointer whose trigger names your question's subject or the work you are about to do: each layer holds facts the previous one didn't. `Related:` lists are menus; name each pointer you leave unopened, with why.
 
 **Pointer chain:**
 
 - A project doc set under `docs/`, where one exists: `ARCHITECTURE-ESSENTIALS.md` first and **whole** (nothing points at it), then `ARCHITECTURE.md` and `PRD.md` as the work and scope need (📖 `references/branches.md#docs-set`). Read `PRD.md` before you report something as missing. A date or status line in these files can lag the task doc: on a date or decision the task doc wins, on whether something is built the code wins over both.
-- Task doc (`current.md`): if explicitly redirected (Merged into, Supersedes, top-level pointer), follow to the live doc.
+- Task doc (`current.md`): read in layers (§ Discovery). If explicitly redirected (Merged into, Supersedes, top-level pointer), follow to the live doc.
 - Decisions and related files: follow `📖` pointers and `Related:` sections. A large verbatim copy (a contract, quotation or policy) is read by line range from its outline, never whole or from a keyword grep's hits (📖 `references/doc-authority.md` § Reading a large verbatim copy through its outline). A document that exists only as a PDF, scan, photo or screenshot gets a `doc-to-md` copy before any claim is quoted from it (📖 `references/branches.md#scanned-copies`). **Tell: you are quoting a name, amount or clause from a scanned or photographed document you read by eye, or from a converted copy you never checked for empty pages.**
 - CLAUDE.md files auto-load additively by directory, but a folder's loads only once a file under it is read, and refreshes move rules into folder files on purpose. So before answering or acting on an area you haven't opened a file in, `Read` the `CLAUDE.md` of the folder the work belongs to, and follow the root's 📖 pointers into it. `.claude/rules/*.md` loads every session. Check `/context` for what actually loaded, not what should have.
 - Sibling repos' `CLAUDE.md` and `CLAUDE.local.md` when the question spans repos; `~/.claude/notes/` when the answer hinges on interpersonal or commercial context.

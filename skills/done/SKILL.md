@@ -107,7 +107,7 @@ Run Step 3 before Step 4: in parallel, a fact may land in both docs or neither.
 
 **Step 4, Update Task Docs:** Invoke `syafiqkit:task-summary` bare for a multi-domain scan (an explicit path misses related docs); if it already ran, a scoped invoke to what's NEW still counts. **A builder's or agent's doc edits are not `task-summary` having run**, so the invoke stays bare unless it already ran this session, and its args never say the agents' doc work is complete (📖 `${CLAUDE_SKILL_DIR}/references/step4-task-doc-invocation.md`). **Tell: your Step 4 args contain "already wrote", "already updated" or "scoped to what's new" and `task-summary` has not run earlier in this session.**
 
-**Before leaving this step, measure what it wrote.** 📖 `${CLAUDE_SKILL_DIR}/references/task-doc-measurement.md` for the rules and the command. Over budget: run `condense-task-doc` in the same turn, or say in the Output it was skipped.
+**Before leaving this step, measure what it wrote.** 📖 `${CLAUDE_SKILL_DIR}/references/task-doc-measurement.md` for the rules and the command. Over budget: run `condense-task-doc` in the same turn, or say in the Output it was skipped. Then run `python3 -I ${CLAUDE_SKILL_DIR}/../task-summary/scripts/doc_contract.py tasks/<domain>` on each domain touched: an error or warning in a doc this session wrote (Quick Start over 15 lines or 4 KB, a missing `{#quick-start}` or `{#next-steps}`, a link or index row naming a missing folder, a folder with no index row) gets the same treatment, fixed through `task-summary`; one in a doc nobody touched is listed in the Output as legacy, not owed. Readers stop at those sections, so drift there costs every later session.
 
 ## Step 5: Capture plugin learnings (every run answers all three gates)
 

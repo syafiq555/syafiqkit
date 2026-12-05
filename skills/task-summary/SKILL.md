@@ -91,7 +91,11 @@ The same routing check runs the other way on Next Steps: every canonical example
 
 ## Quick Start Section
 
-Place immediately after the `# Title` and before `## Overview`. A cold-start agent reads only this section — if it can't act from Quick Start alone, it's insufficient. State what's happening now (status), what's unblocked (what can start next turn), and what's blocked (waiting on whom/what). Never mention prior work or narrate the session that led here. 📖 `${CLAUDE_SKILL_DIR}/references/quick-start-rules.md` for the six questions and environment resource rules.
+Place immediately after the `# Title` and before `## Overview`. A cold-start agent reads only this section — if it can't act from Quick Start alone, it's insufficient. State what's happening now (status), what's unblocked (what can start next turn), and what's blocked (waiting on whom/what), in at most 15 non-blank lines under a `{#quick-start}` heading; every update runs `python3 -I ${CLAUDE_SKILL_DIR}/scripts/doc_contract.py tasks/<domain>`, since it is the part most readers stop at. Never mention prior work or narrate the session that led here.
+
+**Every open item lives under `## Next Steps {#next-steps}`.** Readers (`read-summary`, `unblock`) read the Quick Start and Next Steps and skip the rest unless a question sends them there, so an open item found in a decision record, a gotcha or a client-question table gets a Next Steps line pointing at it. A confirmed-but-unbuilt item stated only in `decisions/` is the case this catches.
+
+**The LLM-CONTEXT `Domain:` line ends with `; not here: <neighbour topic> → <folder>`**: the one thing a reader would wrongly look for here, and where it lives. It is the doc's half of the domain index's boundary. 📖 `${CLAUDE_SKILL_DIR}/references/quick-start-rules.md` for the six questions and environment resource rules.
 
 ## Credentials
 
@@ -100,6 +104,8 @@ Never include API keys, merchant keys, passwords, or secrets in task docs. Refer
 ## After Writing: Validate, Reconcile, and Check Budget
 
 Re-read the whole doc end-to-end. Does every section say something true, complete, and stated exactly once? Pay closest attention to sections that change least between sessions (`Quick Start`, `Status:`, opening prose) — they are the easiest to leave stale. 📖 `${CLAUDE_SKILL_DIR}/references/validation-checklist.md` for the full fact-check and judgment-check lists. Run the judgment checks even when no restructuring happened: matching headings is necessary, not sufficient — a doc can pass structure while its rows restate each other or read as trip-wire lists ("1. Never X, 2. Always Y" rewritten as one reason-bearing sentence).
+
+**A domain index stays in step with its folders.** Where `tasks/<domain>/CLAUDE.md` exists (one row per folder: what it owns, where its mix-ups belong), a folder this pass creates, renames, splits or removes gets its row added, repointed or removed in the same pass; a domain with three or more folders and no index gets one proposed to the user. The row's boundary wording matches the doc's `Domain: ...; not here:` line.
 
 When creating, add bidirectional `Related:` refs for any connected domains. When updating, close the loop on what refers back to the doc you just updated. 📖 `${CLAUDE_SKILL_DIR}/references/reconciling-references.md` for scanning referencing docs and reconciling four cases: status mirrors, fixed bugs (symptom-grep), moved facts (file/anchor-grep), and a changed fact restated in a project's derived views.
 

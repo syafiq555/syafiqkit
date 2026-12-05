@@ -14,7 +14,9 @@ A write's validation scope usually ends at the diff — which is where staleness
 
 4. **One session under `## Last Session`.** `grep -c '^## Last Session'` is 1 (a second means a rotation collided), and the dated blocks beneath it number one. Appending a block above the previous one satisfies every other check here — unique heading, accurate content, no duplicated facts — so this is the only step that sees a section turning into a changelog.
 
-5. **No wrapper artifacts.** Last line is real content, not a `</content>` tag from a Read result. Run `tail -c 40 <file>` to check.
+5. **Reader contract.** `python3 -I ../scripts/doc_contract.py tasks/<domain>` (path from this folder) prints 0 errors and no warning for the docs you wrote: Quick Start at most 15 non-blank lines and about 4 KB, `{#quick-start}` and `{#next-steps}` on those headings, a `Domain: ...; not here:` line whose targets exist, and one index row per folder. Readers stop at these two sections, so a long Quick Start costs every reader and an unanchored one cannot be jumped to.
+
+6. **No wrapper artifacts.** Last line is real content, not a `</content>` tag from a Read result. Run `tail -c 40 <file>` to check.
 
 ## Judgment Checks — Logical Completeness
 

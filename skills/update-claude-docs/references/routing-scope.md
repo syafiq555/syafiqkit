@@ -19,7 +19,7 @@ A subdir `CLAUDE.md` auto-loads *additively* on top of its parents, so routing a
 
 A rule belongs at subdir level only if the concepts it uses are heavily concentrated in that one directory and appear rarely (or not at all) in siblings. State the test as: **"Do the core terms from this rule appear frequently in THIS subdirectory and infrequently across its siblings?"**
 
-If yes, it owns the rule. If no, the rule stays at the layer level because it applies across multiple subdirs. The test is how you decide; which tool you use to measure it is your choice. See `${CLAUDE_SKILL_DIR}/references/structure.md` §1 for more detail on this concept.
+If yes, it owns the rule. If no, the rule stays at the layer level because it applies across multiple subdirs. A task-doc index (`tasks/<domain>/CLAUDE.md`) fails this test by design, since its words live in the folders it routes to; it stays at the domain level. The test is how you decide; which tool you use to measure it is your choice. See `${CLAUDE_SKILL_DIR}/references/structure.md` §1 for more detail on this concept.
 
 ## Auto-loading file vs. companion
 

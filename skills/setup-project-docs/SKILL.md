@@ -90,7 +90,7 @@ Where something is undecided, name it, name who decides it, and say what it bloc
 
 ## Wiring it together
 
-CLAUDE.md indexes the set and says which file wins when two disagree — usually whatever is closest to the source of truth (a task doc over a derived view, code over both). AGENTS.md is a pointer, not a copy; two instruction files drift and the copy is always the stale one.
+CLAUDE.md indexes the set (and links a `tasks/<domain>/CLAUDE.md` task-doc index where one exists, without copying its rows) and says which file wins when two disagree — usually whatever is closest to the source of truth (a task doc over a derived view, code over both). AGENTS.md is a pointer, not a copy; two instruction files drift and the copy is always the stale one.
 
 If the project has agents under `.claude/agents/`, their Bootstrap tables need to learn the new paths — an agent written before the docs existed will never read them. 📖 `agent-setup` owns that, and a doc move without it leaves the fleet citing paths that no longer resolve.
 

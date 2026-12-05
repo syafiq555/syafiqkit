@@ -37,7 +37,7 @@ Each agent's prompt must:
 1. `ls` (never `find`/`grep` for existence) its assigned domain dirs to confirm the Step 1 inventory is still accurate — flag any drift.
 2. Read each `current.md`'s LLM-CONTEXT block (Status/Domain/Related) and Overview — skim, not deep-read every line.
 3. Read a few docs from **other** domains for cross-comparison where a hypothesis is plausible (e.g. does `communication/email-preferences` overlap `ui/email-templates` or `superadmin/email-management`?).
-4. Apply `merge-task-docs`'s own merge test — don't restate it from memory, point the agent at the one canonical definition: `Read merge-task-docs/SKILL.md`'s "When to merge vs when to keep separate" section first.
+4. Apply `merge-task-docs`'s own merge test — don't restate it from memory, point the agent at the one canonical definition: `Read merge-task-docs/SKILL.md`'s "Merge Fit" section first.
 5. Return a table: candidate pair/group, one-line reason, verdict (merge / keep separate) — plus the freshness check result.
 
 **This step deliberately breaks `explore-delegation.md`'s gather-only convention, and it's worth knowing why.** That reference says `Explore` should return raw hits, never a verdict — judgment normally stays with the calling session, inline. Here the verdict is left in-agent instead: judging whether two docs describe the same subsystem needs their full content in context, and re-collecting that content inline after every batch would mean reading the same docs twice for no benefit. Step 2.4's pointer to the one canonical merge-test definition is what keeps the verdict criteria consistent across agents despite the delegation — but each batch's verdict is still provisional, worth a spot-check before it reaches `merge-task-docs`, precisely because judgment moved further from the calling session than usual.
@@ -46,7 +46,7 @@ Each agent's prompt must:
 
 ### Step 3 — Compile and present
 
-Collect all batch reports. Keep only candidates where the verdict is **merge** — the "keep separate, confirmed correctly scoped" rows are noise once compiled (don't dump all ~20 non-candidates back to the user; one line summarizing "N pairs checked, correctly separated" suffices). If any batch flagged inventory drift, surface it as a note above the table before presenting candidates.
+Collect all batch reports. Keep only candidates where the verdict is **merge** — the "keep separate, confirmed correctly scoped" rows are noise once compiled (don't dump all ~20 non-candidates back to the user; one line summarizing "N pairs checked, correctly separated" suffices). One exception: a keep-separate pair whose boundary neither doc states (its `Domain: ...; not here:` line, or the domain index `tasks/<domain>/CLAUDE.md`) is listed under the table as a boundary to write down, with the agent's one-line reason as the suggested wording. Readers routed by the index land in the wrong folder of such a pair; this skill still writes nothing. If any batch flagged inventory drift, surface it as a note above the table before presenting candidates.
 
 Present the surviving candidates as one table, same format as `merge-task-docs` Step 2:
 

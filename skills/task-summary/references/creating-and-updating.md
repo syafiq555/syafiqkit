@@ -16,7 +16,7 @@ Strip tool-output wrapper artifacts before writing, whether creating fresh or re
 
 Docs describe current state, not session history. A fact that changed gets edited into its existing row rather than added beside it; a finished work stream collapses to one summary row ("Phase 2 built + reviewed + committed ✅") rather than staying itemized. Don't wait for every row to tick ✅ first — summarize as you go.
 
-Two sections break this rule when §1's ownership guard fires (contested doc): **Quick Start and Last Session rewrite wholly** rather than append, and both become additive-only, facts routed to typed sections instead. See `../../_shared/references/contested-doc-sections.md`.
+Quick Start and Last Session are rewritten wholly rather than edited row by row. When §1's ownership guard fires (contested doc), you rewrite only your own Quick Start lines, leave Last Session alone, and route your facts to typed sections instead. See `../../_shared/references/contested-doc-sections.md`.
 
 When rewriting Quick Start or Last Session on a normal (uncontested) update, **route facts before overwriting**. Read what's there and ask whether each fact describes the session (a thing that happened this turn) or the system (a behaviour that shipped, a state a reader needs, an action pending). Move system facts into their owning typed sections (Next Steps, architecture table, Gotchas); discard session narration. Only then rewrite. Skipping the routing feels correct because the rewrite is mandated, so the deletion reads as compliance — the loss surfaces sessions later as a fact nobody can find. Confirm by grepping after rewriting; a fact already covered elsewhere needs no home.
 

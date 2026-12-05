@@ -8,11 +8,11 @@ Referenced by skills that overwrite `current.md` sections (task-summary, condens
 
 | Section | Uncontested (default) | Contested |
 |---------|----------------------|-----------|
-| `## Quick Start` | Rewrite entirely | **Additive only** — touch only lines describing your own work, leave the peer's state line alone |
+| `## Quick Start` | Rewrite entirely | **Rewrite your own lines only**: replace them rather than add beside them, leave the peer's state line alone. If it is still over 15 non-blank lines, say so in your Output and message the peer; never grow it to fit your news, which belongs in Next Steps or the owning section |
 | `## Last Session` | Overwrite in place, one session only | **Do NOT overwrite** — route your facts to their typed sections (Decisions/Gotchas/Next Steps), where they must live anyway |
 | Any other section | Per the skill's own rules | Scoped, additive edits; never delete a row you didn't write |
 
-A heads-up to the peer costs nothing once you know a doc is contested, and can turn a blind additive-only write into an agreed split — but it never gates the write, and silence is not consent (`cross-session-messaging.md`).
+A heads-up to the peer costs nothing once you know a doc is contested, and can turn a blind own-lines-only write into an agreed split — but it never gates the write, and silence is not consent (`cross-session-messaging.md`).
 
 ⚠️ **A mandate's qualifier must interrupt it, not trail it.** A contested-case clause parked at the end of a row reads as a footnote — the reader executing "MANDATORY: rewrite entirely" has already acted before reaching it. Put the branch immediately after the mandate it overrides, at *every* site that states it. This is the defect [issue #13](https://github.com/syafiq555/syafiqkit/issues/13) reported: `task-summary` already carried "Parallel sessions: overwrite only your own content" mid-row, and the reporter still found no guidance.
 

@@ -17,6 +17,7 @@ Cold-path for `task-summary` — read only when the user requests `merge A into 
 - `Related:` fields AND inline `tasks/**/current.md` mentions in OTHER task docs
 - Domain `CLAUDE.md` `> 📖` pointers (e.g. `app/Domain/Invoice/CLAUDE.md`) — code docs cite task docs too
 - Roadmap/hub rows that mirror the doc by name
+- The domain index row (`tasks/<domain>/CLAUDE.md`), and the project root `CLAUDE.md` doc table, grepped by folder path (`tasks/<domain>/<feature>/`) as well as by `current.md` path
 - ⚠️ Search output can truncate or corrupt long paths in the terminal — write matches to a file and Read it rather than trusting what scrolled past
 
 Rename a folder with `git mv` rather than plain `mv`, which keeps the file's history attached — after a plain `mv` the doc's past reads as a deletion plus an unrelated new file, and the reasoning behind every prior decision becomes unfindable by `git log`.

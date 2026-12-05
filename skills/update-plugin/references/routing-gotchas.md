@@ -6,7 +6,7 @@ Consulted during Step 2 (routing), these are structural traps that surface when 
 
 A file may have uncommitted changes from another session already in-flight. Patching through it risks silent conflicts or duplicated work. Detect this via diff CONTENT, not git status — and check `git diff HEAD -- <file>`, since auto-staging makes unrelated edits look identical to the diff you need to verify.
 
-📖 **`../../_shared/references/contested-doc-sections.md`** — detection method and the routing rules once a doc is contested (additive-only edits, don't overwrite Last Session, etc.).
+📖 **`../../_shared/references/contested-doc-sections.md`** — detection method and the routing rules once a doc is contested (rewrite only your own Quick Start lines, don't overwrite Last Session, scoped edits elsewhere).
 
 The session listing cannot tell you who wrote a contested file: the only live local peer is often working elsewhere. Before sending findings "to the author", ask the user or name the file and ask the peer whether it is theirs (📖 `../../_shared/references/cross-session-messaging.md`, the "Discovery is weaker than it looks" warning). Measured 05/11/2026: setup-tracker findings went to a live session in an unrelated project that had never touched the plugin; the writer was offline.
 

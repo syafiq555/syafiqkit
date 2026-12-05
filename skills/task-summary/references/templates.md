@@ -7,7 +7,7 @@ Place at the very top of `current.md`:
 ```markdown
 <!--LLM-CONTEXT
 Status: 🔨 In Progress
-Domain: [domain name]
+Domain: [domain name]; not here: [a neighbour's topic] → [its folder]
 Gotchas (critical; full list in ## Gotchas below):
   - [Most important gotcha in one line]
   - [Second most important]
@@ -23,7 +23,7 @@ Last updated: [YYYY-MM-DD]
 | Field | Content | Example |
 |-------|---------|---------|
 | `Status` | Emoji + ONE short sentence, ≤15 words. A state, not a narrative — "and then... which also..." belongs in Quick Start's "Where we are" instead. | `🚀 Local E2E verified, prod pending` |
-| `Domain` | Project domain name | `risk-analysis`, `invoice`, `payment` |
+| `Domain` | Project domain name, then `not here:` naming what a reader would wrongly expect here and the folder that owns it (the boundary a domain index row repeats) | `invoice; not here: refunds → ../refunds/` |
 | `Gotchas` | Bullet list of critical non-obvious gotchas, pointer to full table | See example above |
 | `Related` | Other task docs with connections | `tasks/training/jd14/current.md, tasks/shared/gotchas-registry.md` |
 | `Last updated` | ISO date of last edit | `2026-02-25` |
@@ -80,7 +80,7 @@ Use when PRIMARY doc is missing (short session, single bug fix):
 ```markdown
 <!--LLM-CONTEXT
 Status: 🔨 In Progress
-Domain: [domain]
+Domain: [domain]; not here: [a neighbour's topic] → [its folder]
 Gotchas: [One critical gotcha if any — omit line if none]
 Related: None
 Last updated: [today]
@@ -88,12 +88,13 @@ Last updated: [today]
 
 # [Domain]: [Feature]
 
-## Quick Start (read this first in next session)
+## Quick Start (read this first in next session) {#quick-start}
 
 **Next action**: [What to do immediately + exact command]
 **Current state**: [One line — committed? pushed? what's in the DB?]
 **Success looks like**: [Expected outcome in one sentence]
 **Blocked**: [What's waiting, on whom, and what would unblock it, or "nothing blocked"]
+**Gotchas**: [One to three constraints that trip a cold reader]
 
 ## Overview
 [One sentence on what this feature does]
@@ -105,7 +106,7 @@ Last updated: [today]
 |-------|------|
 | [the gotcha] | [what to do about it] |
 
-## Next Steps
+## Next Steps {#next-steps}
 
 - [ ] [Pending work item]
 ```
@@ -117,7 +118,7 @@ The split axis is whatever genuinely separates this doc's gotchas: Backend/Front
 Next Steps is grouped by kind of work, not by when items were found — fix an ungrouped or date-grouped list the moment you touch the doc, regardless of length. Canonical headings (use only the ones that have items — never emit an empty group):
 
 ```markdown
-## Next Steps
+## Next Steps {#next-steps}
 
 ### Blocking <the next milestone>
 - [ ] 🔴 [Item that stops the release/deploy/handoff]
@@ -152,7 +153,7 @@ For significant features (use the subscription doc as the gold standard). Any se
 ```markdown
 <!--LLM-CONTEXT
 Status: 🔨 In Progress
-Domain: [domain]
+Domain: [domain]; not here: [a neighbour's topic] → [its folder]
 Gotchas (critical; full list in ## Critical Gotchas below):
   - [Most critical gotcha]
   - [Second most critical]
@@ -162,7 +163,7 @@ Last updated: [today]
 
 # [Project]: [Feature] Summary
 
-## Quick Start (read this first in next session)
+## Quick Start (read this first in next session) {#quick-start}
 
 **Where we are**: [One sentence — current state of the feature]
 
@@ -285,7 +286,7 @@ Split axis and columns follow the same judgement as Gotchas above (symptom/cause
 
 ---
 
-## Next Steps
+## Next Steps {#next-steps}
 
 Grouped by KIND of work. Emit only groups that have items. (See Next Steps vocabulary in Minimal Template above.)
 
@@ -306,7 +307,7 @@ A theme file is not a smaller `current.md`, so the Full Template above is the wr
 ```markdown
 <!--LLM-CONTEXT
 Status: [one line]
-Domain: [domain] ([theme])
+Domain: [domain] ([theme]); not here: [a neighbour's topic] → [its folder]
 Gotchas (critical): [1-3 lines]
 Related: `../current.md` (index), [sibling theme files]
 Last updated: [today] ([what changed])
@@ -330,9 +331,25 @@ The sections that belong only to the index stay out: Quick Start, Task Status, L
 
 **A theme file that needs those sections, or its own Overview, Files, API and Bugs Fixed, has become a feature.** Don't conform it to the Full Template in place. That produces a second `current.md` hidden under `decisions/`, which no reader opens first. Propose graduating it to `tasks/<domain>/<feature>/current.md` instead, with its ADRs in that feature's own `decisions/`. Graduating changes paths other docs cite, so it is the user's call. Once agreed, follow `merge-rename.md`.
 
+## Domain Index (`tasks/<domain>/CLAUDE.md`) {#domain-index}
+
+One row per folder that holds a `current.md`, in this exact shape (`scripts/doc_contract.py` matches the backticked folder name in the first cell):
+
+```markdown
+| Folder | Read it when you are asking |
+|---|---|
+| `refunds/` | Customer refund requests, evidence and review |
+
+## Where the usual mix-ups belong {#mix-ups}
+
+- **Refund against payout:** the customer's request is `refunds/`; money taken back from a seller is `payouts/`.
+```
+
+Each row's wording and the folder's `Domain: ...; not here:` line describe the same boundary from two ends.
+
 ## One Fact, One Home
 
-The same status/decision/bug ID appearing in LLM-CONTEXT Status, LLM-CONTEXT Gotchas, Quick Start's two subsections, a Task Status row, AND a Bugs Fixed row isn't thoroughness — it's the same fact restated 5+ times with drifting wording, and a future edit that touches one copy but misses the others creates silent disagreement.
+The same status/decision/bug ID appearing in LLM-CONTEXT Status, LLM-CONTEXT Gotchas, Quick Start's "Where we are" line, a Task Status row, AND a Bugs Fixed row isn't thoroughness — it's the same fact restated 5+ times with drifting wording, and a future edit that touches one copy but misses the others creates silent disagreement.
 
 Pick ONE section that owns a fact, cross-reference from the rest:
 - A bug's full story lives in **Bugs Fixed** — other sections reference it by ID (`see Bugs B13`).

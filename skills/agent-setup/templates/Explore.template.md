@@ -51,7 +51,7 @@ Return findings as a structured table, not prose — this response text is what 
 
 | File | Contains |
 |------|----------|
-| Task doc | Feature intent, prior decisions, vocabulary, symbol-level gotchas — gives the real terms to grep + names the key files. **Canonical discovery = the `/read-summary` skill** (`Skill` tool) — it finds the doc by content (Glob `tasks/**/*.md` + Grep the request's vocabulary incl. synonyms, since folder names are engineer-named), follows `Related:` links, walks the CLAUDE.md tree. If the skill can't be invoked, do that discovery inline. |
+| Task doc | Feature intent, prior decisions, vocabulary, symbol-level gotchas — gives the real terms to grep + names the key files. **Canonical discovery = the `/read-summary` skill** (`Skill` tool) — it routes through a domain index (`tasks/<domain>/CLAUDE.md`, one row per folder) when one exists, else finds the doc by content (Glob `tasks/**/*.md` + Grep the request's vocabulary incl. synonyms, since folder names are engineer-named), reads a hit's LLM-CONTEXT and Quick Start before the rest, follows `Related:` links, walks the CLAUDE.md tree. If the skill can't be invoked, do that discovery inline. |
 | `CLAUDE.md` | Critical rules, architecture, data model, and domain-specific gotchas |
 <!-- Add rows for each CLAUDE.md in the hierarchy:
 | `backend/CLAUDE.md` | schema gotchas, API patterns, model relationships |
