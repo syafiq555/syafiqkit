@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.530.0
+
+**`/unblock` now turns open client questions into work you can build today, instead of listing them as waits.**
+- Each question the build is waiting on, tracker rows included, is checked against the app's settings. One already a setting needs no build. A cheap either/or becomes a switch and a value the client still owes (a rate, days, a list, wording) becomes an editable setting, both listed under "I can build".
+- A new setting's default and options are checked against the signed document; one that contradicts a signed line comes back as a decision with the line quoted.
+- Many rows are split across haiku agents, and every "hardcoded" or "not found" line is confirmed by grep before it reaches the list.
+- "Waiting on someone" now holds only what the answer itself supplies (a key, a file, a vendor choice).
+- Update with `claude plugin update syafiqkit@syafiqkit`. Earlier `/unblock` lists may have filed buildable switches under waiting; run it again to re-sort them.
+
 ## 1.529.0
 
 **New motion for a loading or saving state now changes every place that shows it, and two smoothness traps are on the review list.**
