@@ -53,3 +53,7 @@ Measured 19/11/2026: a tiebreak picked the variant nearest the current look. Thr
 ## A pick waits on a thin fixture
 
 Measured 27/11/2026: the pick waited on "if got items ?". Directions were rendered on a test fixture that misleads: the user judges how the page changes between its empty and busy states, so each state needs its own render on a real role's data.
+
+## Options built as HTML hid the real parts
+
+Measured 05/12/2026 on a shop page redesign: three directions were hand-written HTML on the app's own tokens, the user picked one, and a builder then rebuilt it on the real components. The HTML options showed a voucher ticket the app did not have; the real page reused the app's existing striped voucher chip, which the detector had flagged on the prototype, and it shipped through three judged rounds until the user said it "looks like ai". The real page also surfaced states the prototype never had (a one-category shop, an empty shop, a search with no hits). Built as copies of the real page on a local-only route, the options would have shown the real chip and those states before the pick, and the pick would not have been rebuilt.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.525.4
+
+**`/uiux` builds redesign options on a copy of the real page, not as HTML prototypes.** When an app already has its components, the two or three looks you pick from are copies of the real page on a temporary local-only route (like the app's `/ui-kit` pages), built from the real components and data, with anything new added as an opt-in variant. Your pick replaces the real page, and the copies and unused variants are deleted. Standalone HTML stays for an app with no components yet or a look they can't express. You now see what the real parts do before choosing, and the pick isn't rebuilt. Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.525.3
 
 **`/uiux` now carries an AI-look fix from a prototype to the app's real component, and stops chasing walled reference sites.** A design pass fixes a tell the detector flags on a rendered direction in the existing component the built page reuses too, keeps a component's phone and desktop forms on one look, and re-runs the detectors on the built page before calling it done (a striped desktop voucher chip had shipped three judged rounds). The research leg stops fetching after two walled sites (captcha, sign-in only, a 404 on a real page) and asks for your signed-in screenshots or opens the page in your Chrome. Update with `claude plugin update syafiqkit@syafiqkit`.

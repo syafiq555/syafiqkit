@@ -49,7 +49,7 @@ A shop's own storefront home (a marketplace or grocery home of product rails, de
 
 ## Rendering tools over text mockups
 
-Claude Design's tools (`mcp__claude-design__*`), artifacts or a dev-server page show type, weight, spacing and colour; box-drawing shows none of it, and the ASCII fallback happens silently. Use one where stakes are highest (page redesign, new visual direction, brand or palette), usually one `ToolSearch` away. Reserve text mockups for layout order and hierarchy.
+A dev-server page of the real components (SKILL.md § Scope and Blast Radius) shows type, weight, spacing and colour; where standalone HTML is allowed, Claude Design's tools (`mcp__claude-design__*`) or artifacts do too; box-drawing shows none of it, and the ASCII fallback happens silently. Use one where stakes are highest (page redesign, new visual direction, brand or palette), usually one `ToolSearch` away. Reserve text mockups for layout order and hierarchy.
 
 ## New look: the deal
 
