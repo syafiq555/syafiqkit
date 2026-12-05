@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.528.0
+
+**A tracker check now tells you which rows the client answered, even ones you already replied to, and its draft replies read like you wrote them.**
+- `/watch-sheets` names every row with a client line since the last check, marked "answered, already replied" when your reply follows it, so "nothing else waiting" no longer hides what the client did answer that day.
+- Every reply it drafts for a tracker cell goes through `/casual-message`, so the client gets plain words in your voice instead of the check's own vocabulary.
+
 ## 1.527.0
 
 **Design passes now look at the extreme cases real users will create, not only the demo data.**
