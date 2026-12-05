@@ -99,6 +99,9 @@ function start() {
     const sc = STORY.showcase;
     if (!Array.isArray(sc.files) || sc.files.length < 2 || !(Number(sc.to) > Number(sc.from))) throw new Error('STORY.showcase needs files (two or more), and numeric from and to with to after from');
     if (sc.kind && !['grid', 'flow', 'deck'].includes(sc.kind)) throw new Error(`STORY.showcase.kind must be grid, flow or deck, not ${sc.kind}`);
+    if (sc.focus != null && !(Number.isInteger(sc.focus) && sc.focus >= 0 && sc.focus < sc.files.length)) throw new Error('STORY.showcase.focus must be the index of one of its files');
+    if (sc.ratio != null && !(Number(sc.ratio) > 0)) throw new Error('STORY.showcase.ratio must be a positive number (width over height)');
+    if (sc.to - sc.from < 2) throw new Error('STORY.showcase needs at least 2 s between from and to');
   }
   STORY.photos.forEach((p, i) => {
     if (!p || !p.file || !(Number(p.to) > Number(p.from))) throw new Error(`STORY.photos[${i}] needs a file, and numeric from and to with to after from`);
@@ -1824,7 +1827,7 @@ function showcaseCard(picture, w, h, r, alpha) {
     g.clip();
     const k = Math.max(w / picture.naturalWidth, h / picture.naturalHeight);
     const dw = picture.naturalWidth * k, dh = picture.naturalHeight * k;
-    g.drawImage(picture, -w / 2, -h / 2, dw, dh);
+    g.drawImage(picture, -dw / 2, -dh / 2, dw, dh);
     g.restore();
   }
   g.globalAlpha = 1;
@@ -1870,7 +1873,7 @@ function showcaseCards(t, { sc, pics, n, ratio, enter, leave, kind }) {
     const focus = at(clamp(sc.focus ?? Math.floor(n / 2), 0, n - 1));
     const zoomTo = Math.min((H * 0.8) / ch, (W * 0.86) / cw);
     const out = sc.to - (sc.hold ?? 0.9);
-    const zoomAt = sc.zoomAt ?? sc.from + 0.6 + n * 0.05 + 0.9;
+    const zoomAt = Math.min(sc.zoomAt ?? sc.from + 0.6 + n * 0.05 + 0.9, out - 0.9);
     const zp = smooth(t - zoomAt) * (1 - easeInOut((t - out) / 0.7));
     const z = lerp(1, zoomTo, zp);
     g.save();
@@ -1880,18 +1883,17 @@ function showcaseCards(t, { sc, pics, n, ratio, enter, leave, kind }) {
     pics.forEach((pic, i) => {
       const p = playful(t - sc.from - i * 0.05) * (1 - leave);
       if (p <= 0) return;
-      const c = at(i);
+      const c = at(i), pop = 0.9 + 0.1 * clamp(p, 0, 1.1);
       g.save();
       g.translate(c.x, c.y + (1 - clamp(p)) * ch * 0.25);
-      g.scale(clamp(p, 0, 1.1), clamp(p, 0, 1.1));
+      g.scale(pop, pop);
       showcaseCard(pic, cw, ch, Math.min(cw, ch) * 0.06, clamp(p));
       g.restore();
     });
     g.restore();
     return;
   }
-  const ch = H * (L.vertical ? 0.5 : 0.8);
-  const cw = Math.min(ch * ratio, W * (L.vertical ? 0.72 : 0.5));
+  const cw = Math.min(H * (L.vertical ? 0.5 : 0.8) * ratio, W * (L.vertical ? 0.72 : 0.5));
   const chh = cw / ratio;
   const every = sc.every ?? Math.max(0.7, (sc.to - sc.from - 1.2) / Math.max(1, n - 1));
   const r = Math.min(cw, chh) * 0.05;

@@ -106,7 +106,8 @@ Read `copy.md`, `copy-voice.md`, `system.md`, `layout-v4.md` and `sections.md` i
    `<skill>/../uiux/references/case-study-research.md` § Page inspiration galleries (or, for one
    part such as the nav or the closing call to action, § Galleries by the part) and write down
    the one move you take, for a section after the hero, on plan line 2; the dealt hero, palette and
-   type still win (step 4), and no gallery loading means no move.
+   type still win (step 4), and no gallery loading means no move. A hero gallery informs the dealt
+   hero's crop and headline length, never its layout.
    Then arm the finish gate, before any page exists:
 
    ```bash

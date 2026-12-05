@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.523.2
+
+**Fixes from the review of 1.523.0 and 1.523.1.**
+- `/motion-clip` `showcase`: a capture whose shape differs from the cards is now cropped from its centre (it was cut from the top-left). A short grid beat no longer twitches between its push-in and pull-out. Grid cards fade in from slightly smaller instead of growing from nothing. A wrong `focus` or `ratio`, or a beat under 2 s, now stops with a clear message. Captures of one size still work best, and nine screens is the readable most for a grid.
+- `/motion-clip`: to use `showcase` in a clip folder made before 1.523.0, copy the new `film.html` into it first. An older engine skips the beat without any error.
+- `/uiux`: fixing a nav, hero, call to action or dashboard now opens that part's gallery too, not only a research request. `/taste`: a hero gallery shapes the hero's crop and headline length, never its layout.
+- `/score-loop`: a disproved judge claim goes to both judges as a measured reading, in its own list beside the user's decisions. Polish on a public page goes to `/taste` rather than `/uiux`.
+- Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.523.1
 
 **`/score-loop`: fewer rounds lost to settled claims and to a needless "pick one".**

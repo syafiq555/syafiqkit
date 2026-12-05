@@ -37,6 +37,8 @@ The fields follow Nygard's short format for recording decisions (cognitect.com/b
 
 An ask naming no criterion is a `Nit`, as in Google's review guide, where the reviewer "accept[s] the preference of the author" between equally valid approaches (google.github.io/eng-practices/review/reviewer/standard.html). The judge tags an ask that reverses a settled entry as a `reversal`.
 
+**Measured readings are a second list beside it, not part of it.** A claim the source disproved (a contrast the pixels put at 5.3:1 against a judge's "about 3.3:1", a blank band that is a capture artefact, a target present in the DOM) is written once as figure, method and round, and goes into the retained and the fresh brief alike. A judge reopens one only with new evidence. Measured 05/12/2026: retained judges re-scored three disproved claims for two rounds and reached the band the round the list appeared.
+
 ## Critique as they go
 
 Tell each judge to load `SendMessage` through `ToolSearch` and message `main` with each concrete improvement the moment it finds it (screen or section, element, change, why), so building starts while the judge finishes. That needs the judges dispatched with `run_in_background: true`: a foreground judge blocks this session, and its messages only arrive once it returns.

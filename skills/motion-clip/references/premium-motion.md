@@ -17,11 +17,11 @@ Moves that help a viewer follow the screen come first on a training clip; a hype
 | `photos: [{ file, from, to, rows, focus, zoom, origin, drift, scrim, accent }]` | context | A full-frame photo opens from a card at `origin`, drifts (`zoom` from-to, `focus` point), and with `rows` carries white captions over a dark scrim. One spanning 0 to `device.enter` replaces the hook |
 | `cards: [{ from, to, rows, bg, via }]` | yes, carries the claim | Full-frame centred words on one colour between product close-ups, the way launch films set text (`#title-cards`) |
 | `products: { from, to, files, y, every }` | context | Packshots on white cards pop in one by one, usually under the lockup |
-| `showcase: { from, to, files, kind, focus, cols, zoomAt, hold, every, ratio }` | context, carries breadth | Several real screens at once, full frame (`#showcase`): `grid` lays them out then pushes into one, `flow` steps a cover flow, `deck` peels a stack one screen at a time |
+| `showcase: { from, to, files, kind, focus, cols, zoomAt, hold, every, ratio }` | context, carries breadth | Several real screens at once, full frame: `grid`, `flow` or `deck` (`#showcase`) |
 
 ## Several screens at once {#showcase}
 
-A device beside captions shows one screen; a film that has to say "the whole app" or "every page of the set" shows many together, the way showcase tools such as animos (animos.app, 70 templates read 05/12/2026) build their films from cards, not device frames. `showcase` covers the three moves that keep each screen readable:
+A device beside captions shows one screen; a film that must say "the whole app" shows many together, as showcase tools such as animos (animos.app, 70 templates read 05/12/2026) build theirs, from cards not device frames. Three moves keep each screen readable:
 
 | `kind` | What happens | Fits | Keys |
 |---|---|---|---|
@@ -29,7 +29,7 @@ A device beside captions shows one screen; a film that has to say "the whole app
 | `flow` | A cover flow: the centre card flat, its neighbours turned 40 degrees and dimmed, stepping one card every `every` seconds on the `snappy` spring | A journey told in order (browse, cart, checkout, order) | `every` (default spreads the set across the beat) |
 | `deck` | A stack with the next cards peeking above; the front card drops away and turns as the next one rises | One screen after another, each replacing the last | `every` |
 
-Cards take the first picture's shape unless `ratio` (width over height) is set, and crop to it, so pass captures of one size. The beat paints the page colour over the device and draws under captions and subtitles, so on 16:9 leave the caption slot empty for the beat or place one with `captions: [{ y }]`; a lockup or `cards` title after it carries the claim. Give each card at least 0.7 s of rest in `flow` and `deck` and keep a `grid` to nine or fewer, since a phone screen at a ninth of the frame is a shape, not a screen. `templates/examples/showcase.story.js` is a working 9:16 grid, with the `flow` and `deck` lines beside it. Rings, orbits, a fly-through tunnel and isometric stacks are not built.
+Cards take the first picture's shape unless `ratio` (width over height) is set, and crop other shapes from the centre, so pass captures of one size. The beat needs at least 2 s; a short `grid` beat pulls the push-in earlier so it never collides with the pull-out. The beat paints the page colour over the device and draws under captions and subtitles, so on 16:9 leave the caption slot empty for the beat or place one with `captions: [{ y }]`; a lockup or `cards` title after it carries the claim. Give each card at least 0.7 s of rest in `flow` and `deck` and keep a `grid` to nine or fewer, since a phone screen at a ninth of the frame is a shape, not a screen. `templates/examples/showcase.story.js` is a working 9:16 grid, with the `flow` and `deck` lines beside it. Rings, orbits, a fly-through tunnel and isometric stacks are not built.
 
 ## Getting the rectangles {#rectangles}
 
