@@ -68,7 +68,7 @@ When a rule was present and the session still broke it, it failed at one of five
 |--------|------|
 | `skills/<name>/SKILL.md` → `description:` | Trigger was wrong or missed |
 | `skills/<name>/SKILL.md` → body | Workflow step, rule, or gotcha was wrong/missing |
-| `tasks/plugin-maintenance/{agent-architecture,doc-condensation,external-guidance,madr-structure,output-style-hook,skill-authoring,project-docs}/current.md` | Architecture or composition decision; `external-guidance` owns verdicts on outside advice, `project-docs` owns the repo's own `docs/` set |
+| `tasks/plugin-maintenance/{agent-architecture,doc-condensation,doc-routing,external-guidance,madr-structure,output-style-hook,skill-authoring,project-docs}/current.md` | Architecture or composition decision; `external-guidance` owns verdicts on outside advice, `project-docs` owns the repo's own `docs/` set |
 | `.claude-companions/shared/CLAUDE-skills-registry.md` + `README.md` skill tables | A skill was added, renamed or removed: both hand-maintained; the registry file splits by how a skill fires, so one that auto-fires needs its proactive row too |
 | `CHANGELOG.md` | A skill changed meaningfully |
 | `skills/agent-setup/templates/<agent>.template.md` + every generated copy | A behavioral fix to an agent that has a template |

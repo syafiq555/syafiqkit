@@ -49,7 +49,7 @@
 | Step | Result |
 |------|--------|
 | Knowledge | [N entries → files] |
-| Task docs | [path → summary] |
+| Task docs | [path → summary]; `doc_contract.py`: [0 errors, or legacy docs listed by path] |
 | Plugin | A: [signals → update-plugin, or "none" naming the invocations and corrections checked] · B: [plugin tree writes or none] · C: [reusable artifact or none] · [files + bump or issue URL]; never omitted |
 | User args | [actions taken] (omit if none) |
 ```

@@ -347,6 +347,8 @@ One row per folder that holds a `current.md`, in this exact shape (`scripts/doc_
 
 Each row's wording and the folder's `Domain: ...; not here:` line describe the same boundary from two ends.
 
+**Adopting this on a project that has task docs but no index:** older docs lack the anchors and the `not here:` line, so `doc_contract.py` errors on each of them; those are legacy, owed only when a doc skill next writes that doc. To build the first index, give one `haiku` agent per folder its `current.md` and ask for one line on what the folder owns and the one thing a reader would wrongly look for there, with the folder that owns it; write the rows and each doc's `not here:` from those lines, then run the checker on the domain.
+
 ## One Fact, One Home
 
 The same ID in LLM-CONTEXT Status, LLM-CONTEXT Gotchas, Quick Start's "Where we are", a Task Status row and a Bugs Fixed row restates one fact 5+ times with drifting wording; an edit that touches one copy and misses the rest creates silent disagreement.

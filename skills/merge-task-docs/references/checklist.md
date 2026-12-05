@@ -8,7 +8,7 @@ Quick reference for repeated runs. Read SKILL.md first.
 |---------|---------|
 | Leave a `# Merged into:` redirect stub | Delete the source; Step 6 replaces discoverability |
 | Decide to merge based on shared keywords | Merge on shared subsystem (same tables, services, journey) |
-| Delete source before reconciling back-refs | Reconcile to the new path first; Step 6's zero-stale check gates the delete |
+| Delete source before reconciling back-refs | Reconcile to the new path first; Step 6's referrer check gates the delete, Step 5's post-delete scan confirms it |
 | Force a flat merged doc past 300 lines by deleting real facts | Condense first; if sources are dense, not bloated, split into index + `decisions/<theme>.md` (Step 4 item 7) |
 | `rm -rf` a source folder after reading only its `current.md` | `ls` the folder; carry forward or absorb every sibling file (SQL, stories, screenshots), or verify it can be deleted cleanly |
 | Preserve both docs' Last Session entries | One merged Last Session noting the merge, unless a source is contested (Step 4 item 6) |
@@ -19,8 +19,8 @@ Quick reference for repeated runs. Read SKILL.md first.
 
 Prior-merge redirect stubs found at Step 1 (a body of `# Merged into: <path>` or a one-line `content now lives at X` table) are cleanup, not merge candidates:
 
-1. Delete the stub folder after Step 5's gates (ownership check, every sibling file accounted for); nothing valid points at a redirect, so no content to carry over
-2. Repoint any reference to the stub at its target
+1. Repoint any reference to the stub at its target (nothing valid points at a redirect, so no content to carry over)
+2. Delete the stub folder after Step 5's gates (ownership check, every sibling file accounted for)
 3. Run the final scan for zero stale references to the stub's own path
 
 ## Rare Branch: Structural Split

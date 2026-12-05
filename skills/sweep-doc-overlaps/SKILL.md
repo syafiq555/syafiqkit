@@ -40,7 +40,7 @@ Each agent's prompt must:
 2. Skim each `current.md`'s LLM-CONTEXT block (Status/Domain/Related) and Overview; don't deep-read every line.
 3. Read a few docs from **other** domains where a hypothesis is plausible (e.g. does `communication/email-preferences` overlap `ui/email-templates` or `superadmin/email-management`?).
 4. Apply the merge test in `merge-task-docs/SKILL.md`'s "Merge Fit" section (read it first; don't restate it from memory, since one canonical definition keeps the criteria consistent across agents).
-5. Return a table: candidate pair/group, one-line reason, verdict (merge / keep separate), and the freshness check result.
+5. Return a table: candidate pair/group, one-line reason, verdict (merge / keep separate), and for each doc in the pair its LLM-CONTEXT `Last updated` date beside its last commit date (`git log -1 --format=%cs -- <path>`), since a stale doc can look like overlap that a current one already resolved.
 
 **Verdicts stay in the agent, on purpose.** This departs from `explore-delegation.md`'s gather-only rule: judging overlap needs both docs' full content, and collecting it inline would read every doc twice. Each verdict is therefore provisional, and judgment has moved further from the calling session than usual, so spot-check one before it reaches `merge-task-docs`.
 
@@ -71,4 +71,4 @@ Don't merge inline. For each confirmed group, invoke `merge-task-docs` (Skill to
 
 A clean sweep and a silently failed one print the same Step 3 line, which reads as a verified all-clear either way; that is why all three run. The batches are delegated, so an agent that mis-scoped its `ls`, read the wrong domain dirs or returned an empty table contributes zeros that add up to a confident N.
 
-Any failure means re-running the affected batch, not reporting the sweep clean. Only when all three hold is the Step 3 summary the terminal output. (`merge-task-docs` Step 6 carries the same control on its post-merge scan.)
+Any failure means re-running the affected batch, not reporting the sweep clean. Only when all three hold is the Step 3 summary the terminal output. (`merge-task-docs` Step 5 carries the same control on its post-delete scan.)

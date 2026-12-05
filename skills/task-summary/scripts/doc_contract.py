@@ -2,12 +2,14 @@
 
 Usage:
   python3 -I doc_contract.py tasks/<domain>            # every <folder>/current.md plus the domain index
+  python3 -I doc_contract.py tasks/<domain>/<folder>   # one feature folder
   python3 -I doc_contract.py path/to/current.md [...]  # single docs
 
 Errors (exit 1): Quick Start over 15 non-blank lines, a missing {#quick-start} or {#next-steps} heading,
-a Domain line without '; not here:', a '../<folder>/' target that does not exist, a current.md over 40 KB,
-any other '../<folder>/' link outside code fences that does not resolve (what a merge or rename leaves behind),
-and for a domain with an index: a folder with no row, or a row or mix-up line naming a folder that is gone.
+a Domain line without '; not here:', a current.md over 40 KB (40,960 bytes), any relative link outside code
+fences ('../x', '../x/', '../../d/x/') in current.md or its decisions/*.md whose first target no longer exists
+(what a merge, rename or move into decisions/ leaves behind), a folder argument with no current.md under it, and for a domain with an index: a folder with no row,
+or a row or mix-up line naming a folder that is gone.
 Quick Start lines inside code fences are not counted as lines, but do count toward its size.
 Warnings (exit 0): a Quick Start over 4 KB, which is a second body however few lines it has, and a domain of three
 or more folders with no index yet.
@@ -18,61 +20,73 @@ from pathlib import Path
 
 QS_LINES = 15
 QS_WARN_BYTES = 4000
-DOC_BYTES = 40000
-FENCE = re.compile(r'^\s*(```|~~~)')
+DOC_BYTES = 40 * 1024
+FENCE_OPEN = re.compile(r'^[ \t>]*(`{3,}|~{3,})(.*)$')
 H2 = re.compile(r'^## ')
-REL_DIR = re.compile(r'(?<![./\w])\.\./([A-Za-z0-9_-][A-Za-z0-9_.-]*)/')
+REL_LINK = re.compile(r'(?<![\w./])((?:\.\./)+)([A-Za-z0-9_-](?:[A-Za-z0-9_.-]*[A-Za-z0-9_-])?)(?=/|[)\s`\'",;:#?.]|$)')
 ROW_DIR = re.compile(r'^\|\s*`([A-Za-z0-9_.-]+)/`\s*\|')
 TICK_DIR = re.compile(r'`([A-Za-z0-9_.-]+)/`')
 
 
-def sections(lines):
-    fenced = False
+def fenced_lines(lines):
+    inside = []
+    marker = None
+    for line in lines:
+        if marker is None:
+            opened = FENCE_OPEN.match(line)
+            if opened and not (opened.group(1)[0] == '`' and '`' in opened.group(2)):
+                marker = opened.group(1)
+                inside.append(True)
+                continue
+            inside.append(False)
+        else:
+            closing = line.strip().lstrip('>').strip()
+            if closing and set(closing) == {marker[0]} and len(closing) >= len(marker):
+                marker = None
+            inside.append(True)
+    return inside
+
+
+def sections(lines, inside):
     current = None
     body = {}
-    for line in lines:
-        if FENCE.match(line):
-            fenced = not fenced
+    for line, fenced in zip(lines, inside):
         if not fenced and H2.match(line):
             current = line
             body[current] = []
             continue
         if current is not None:
-            body[current].append(line)
+            body[current].append((line, fenced))
     return body
 
 
-def quick_start_body(body):
-    for heading, text in body.items():
-        if heading.startswith('## Quick Start'):
-            return heading, text
-    return None, None
+def quick_start_size(text):
+    kept = [line for line, fenced in text if not fenced and line.strip() and line.strip() != '---']
+    size = sum(len(line.encode('utf-8')) + 1 for line, _ in text if line.strip())
+    return kept, size
+
+
+def dead_links(base, line):
+    for ups, name in REL_LINK.findall(line):
+        if not (base / ups / name).exists():
+            yield f'{ups}{name}'
 
 
 def check_doc(path, errors, warnings):
     raw = path.read_text(encoding='utf-8')
     lines = raw.split('\n')
+    inside = fenced_lines(lines)
     size = len(raw.encode('utf-8'))
     if size > DOC_BYTES:
-        errors.append(f'{path}: {size:,} bytes, over the {DOC_BYTES:,}-byte budget; run condense-task-doc')
-    body = sections(lines)
-    heading, text = quick_start_body(body)
+        errors.append(f'{path}: {size:,} bytes, over the 40 KB ({DOC_BYTES:,}-byte) budget; run condense-task-doc')
+    body = sections(lines, inside)
+    heading = next((h for h in body if h.startswith('## Quick Start')), None)
     if heading is None:
         errors.append(f'{path}: no "## Quick Start" heading')
     else:
         if '{#quick-start}' not in heading:
             errors.append(f'{path}: Quick Start heading lacks {{#quick-start}}: "{heading.strip()}"')
-        fenced = False
-        kept = []
-        qs_bytes = 0
-        for line in text:
-            if line.strip():
-                qs_bytes += len(line.encode('utf-8')) + 1
-            if FENCE.match(line):
-                fenced = not fenced
-                continue
-            if not fenced and line.strip() and line.strip() != '---':
-                kept.append(line)
+        kept, qs_bytes = quick_start_size(body[heading])
         if len(kept) > QS_LINES:
             errors.append(f'{path}: Quick Start has {len(kept)} non-blank lines outside code fences, cap {QS_LINES}; move detail to its owning section')
         if qs_bytes > QS_WARN_BYTES:
@@ -86,20 +100,19 @@ def check_doc(path, errors, warnings):
         errors.append(f'{path}: no "Domain:" line before the first "## " heading')
     elif '; not here:' not in domain:
         errors.append(f'{path}: Domain line lacks "; not here: <topic> → <folder>"')
-    else:
-        for name in REL_DIR.findall(domain.split('; not here:', 1)[1]):
-            if not (path.parent.parent / name).is_dir():
-                errors.append(f'{path}: Domain "not here" points at ../{name}/, which does not exist')
-    fenced = False
-    for number, line in enumerate(lines, 1):
-        if FENCE.match(line):
-            fenced = not fenced
+    check_links(path, lines, inside, errors)
+    for decision in sorted(path.parent.glob('decisions/*.md')):
+        decision_lines = decision.read_text(encoding='utf-8').split('\n')
+        check_links(decision, decision_lines, fenced_lines(decision_lines), errors)
+
+
+def check_links(path, lines, inside, errors):
+    for number, (line, fenced) in enumerate(zip(lines, inside), 1):
+        if fenced:
             continue
-        if fenced or line.startswith('Domain:'):
-            continue
-        for name in REL_DIR.findall(line):
-            if name not in ('.', '..') and not (path.parent.parent / name).is_dir():
-                errors.append(f'{path}:{number}: links ../{name}/, which does not exist')
+        for link in dead_links(path.parent, line):
+            where = 'Domain "not here" points at' if line.startswith('Domain:') else 'links'
+            errors.append(f'{path}:{number}: {where} {link}, which does not exist')
 
 
 def check_index(domain_dir, folders, errors, warnings):
@@ -108,8 +121,9 @@ def check_index(domain_dir, folders, errors, warnings):
         if len(folders) >= 3:
             warnings.append(f'{domain_dir}: {len(folders)} task folders and no CLAUDE.md index; task-summary proposes one')
         return
-    text = index.read_text(encoding='utf-8')
-    rows = [m.group(1) for line in text.split('\n') if (m := ROW_DIR.match(line))]
+    lines = index.read_text(encoding='utf-8').split('\n')
+    inside = fenced_lines(lines)
+    rows = [m.group(1) for line in lines if (m := ROW_DIR.match(line))]
     for name in sorted(set(folders) - set(rows)):
         errors.append(f'{index}: no row for folder {name}/')
     for name in sorted(set(rows) - set(folders)):
@@ -117,10 +131,15 @@ def check_index(domain_dir, folders, errors, warnings):
     for name, count in {r: rows.count(r) for r in rows}.items():
         if count > 1:
             errors.append(f'{index}: {count} rows for {name}/; keep one')
-    for name in sorted(set(TICK_DIR.findall(text)) | set(REL_DIR.findall(text))):
-        generic = any((domain_dir / f / name).is_dir() for f in folders)
-        if not generic and not (domain_dir / name).is_dir() and not (domain_dir.parent.parent / name).is_dir():
-            errors.append(f'{index}: names {name}/, which does not exist')
+    places = [domain_dir, domain_dir.parent, domain_dir.parent.parent] + [domain_dir / f for f in folders]
+    for number, (line, fenced) in enumerate(zip(lines, inside), 1):
+        if fenced:
+            continue
+        for link in dead_links(domain_dir, line):
+            errors.append(f'{index}:{number}: links {link}, which does not exist')
+        for name in TICK_DIR.findall(line):
+            if not any((place / name).is_dir() for place in places):
+                errors.append(f'{index}:{number}: names {name}/, which does not exist')
 
 
 def main(argv):
@@ -130,11 +149,16 @@ def main(argv):
     errors, warnings = [], []
     for arg in argv:
         target = Path(arg)
-        if target.is_dir():
+        if target.is_dir() and (target / 'current.md').is_file():
+            check_doc(target / 'current.md', errors, warnings)
+        elif target.is_dir():
             docs = sorted(target.glob('*/current.md'))
+            if not docs:
+                errors.append(f'{target}: no current.md in it or one level down; pass tasks/<domain>, a feature folder or a current.md')
             for doc in docs:
                 check_doc(doc, errors, warnings)
-            check_index(target, [d.parent.name for d in docs], errors, warnings)
+            if docs:
+                check_index(target, [d.parent.name for d in docs], errors, warnings)
         elif target.is_file():
             check_doc(target, errors, warnings)
         else:

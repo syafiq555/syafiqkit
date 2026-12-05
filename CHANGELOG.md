@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.524.3
+
+**If your project keeps task docs under `tasks/`, here is what 1.524 asks of you.** Each `tasks/<domain>/<feature>/current.md` should have a Quick Start of 15 lines or fewer under a heading ending `{#quick-start}`, every open item under `## Next Steps {#next-steps}`, and a `Domain:` line ending `; not here: <what readers wrongly look for here> → <its folder>`. A domain with three or more folders gets a `tasks/<domain>/CLAUDE.md` index, one row per folder. Check a domain with `python3 -I ~/.claude/plugins/syafiqkit/skills/task-summary/scripts/doc_contract.py tasks/<domain>`. Docs written before 1.524 will show errors: they are legacy, fixed only when a doc skill next writes them, and `/done` lists them rather than owing them. `task-summary`'s templates (§ Domain Index) say how to build a first index with one haiku agent per folder.
+
+**Fixes from the /done review of 1.524.0 to 1.524.2.**
+- `doc_contract.py`: links are now checked in `decisions/*.md` too (a move into `decisions/` leaves `../x/` one level short), plus `../x` without a slash, `../x#part`, `../x?q=` and `../../d/x`. Code fences are tracked by marker and length, including indented and quoted ones. A folder argument holding a `current.md` is checked directly; one with no docs under it is an error instead of a silent pass. The 40 KB limit is exactly 40,960 bytes.
+- `/merge-task-docs`: a check that could never pass is fixed. References are repointed before the delete with a grep whose name end is anchored (`storefront` no longer matches `storefront-asks`) and that filters out the merge's own source folders. The checker and the stale-reference grep run after the delete. A source with uncommitted edits is copied aside in Step 3 so it can be restored.
+- `/done` and `/quick-done`: a size error goes to `/condense-task-doc`, the rest to `/task-summary`. `/done`'s exit gate and Task docs row now name the checker. `/condense-task-doc`: the 40 KB limit counts Next Steps too.
+- `/read-summary`: an open-items question on one folder also reads the Quick Start's Blocked line and greps `decisions/` for open markers, since older docs keep some there. `/sweep-doc-overlaps` defines its freshness check (Last updated against last commit). `/score-loop`'s worked example matches the plateau rule.
+- Design and evidence: `tasks/plugin-maintenance/doc-routing/current.md`.
+- Update with `claude plugin update syafiqkit@syafiqkit`, then restart. If your project has generated agents, `/agent-setup` picks up the Explore change from 1.524.0.
+
 ## 1.524.2
 
 **Five skill descriptions now say what the skill does, and three older faults are fixed.**

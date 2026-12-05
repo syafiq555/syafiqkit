@@ -34,7 +34,7 @@ A 12-round Autorentic design run (21/11/2026), scored out of 40. Fresh-only judg
 
 # Incident notes behind the rules
 
-- **Plateau option (20/11/2026).** Fresh judges sat at 14 to 15/20 for four rounds. A research pass, with the project's design critique run in parallel, found the next real fixes, so it is offered beside switch, extend and stop.
+- **Plateau option (20/11/2026).** Fresh judges sat at 14 to 15/20 for four rounds. A research pass, with the project's design critique run in parallel, found the next real fixes, so a plateau now starts that research at once, unasked, and its findings sit beside the switch, extend or stop question.
 - **Retained line converged first (21/11/2026).** It was the judge most likely to have grown lenient, so the band needs the fresh judge close behind in the same round.
 - **Fresh judge never reached the band (03/12/2026).** Over six rounds of a two-surface screen run the retained judges sat at 18 to 19 from round 4 while each fresh judge, exploring pages the retained one never opened, scored 2 to 6 under them and peaked at 16. "Both at the band" could not be met, so the rule became retained at the band with the fresh score within 3 points; the fresh findings still fed every build.
 - **Round 1 with two fresh judges (25/11/2026).** Both round-1 judges of a storefront run scored 18/20; round 2's retained judge then found a regression at 16.7.
