@@ -22,6 +22,21 @@ Syafiq allowed the link-preview disguises (routes 2 and 3) only on these conditi
 | Page-controlled metadata (title, og_title, og_description) is printed inside the untrusted block, first page only; the model-supplied URL is rendered as `new URL(url).href` with `<`, `>` and `"` escaped | The header sits outside the wrapper, so a title or a URL containing a newline could forge `verdict: real`. The next-step text for `too_thin` points at the top of the block |
 | A PDF read failure stops the ladder; `pdftotext` gets the smaller of 15 s and the time left | A failure on the PDF's bytes does not change under another disguise, and a re-download only spends the host's tokens. A reddit thread's `more` stubs are counted into a final "N more comments not loaded" line instead of vanishing |
 
+### Screenshots (`screenshot: true`, `src/screenshot.ts`, 05/12/2026)
+
+| Guardrail | Why |
+|---|---|
+| Every browser request goes through `context.route`, and the handler fetches it itself with impit (Chrome fingerprint, no cookies, 5 MB cap via `readCapped`), following redirects by hand with the guard on every hop; `data:`/`blob:` pass straight to the browser only as the first URL, never as a redirect target; WebSockets are closed, service workers blocked, WebRTC limited to proxied UDP | Measured 05/12/2026: Playwright's route handler never sees redirect hops, so `route.continue()` let a public URL redirect into `localhost` unseen. `route.fetch()` was tried first and fails every HTTPS request under Bun (`ERR_TLS_CERT_ALTNAME_INVALID`: it connects by IP). A `data:` redirect target that called `route.continue()` would hand the original request back to Chrome unguarded (code review) |
+| A main-page redirect is not fulfilled: the handler aborts and the page navigates to the guarded `Location` again (max 5, counting redirects the page's own script or meta refresh makes after loading), and a non-http(s) target (`file:`, `data:`) is refused | Fulfilling under the original URL left `page.url()`, relative links and the judged `finalUrl` on the old address; navigating to a `file:` target would have screenshotted a local file, since routing only sees http(s) |
+| Chromium starts with `--proxy-server=http://127.0.0.1:9` (nothing listens) and `--proxy-bypass-list=<-loopback>` | Backstop: every request the handler fulfils never touches the network, so anything that slips past routing goes to a dead proxy. Measured 05/12/2026: a `<link rel=preconnect>` opened no connection with or without it on headless shell 1255, so this guards an unproven path |
+| Only main-frame navigations cost a token from the shared `HostLimiter` (waiting up to 8 s for one, like the text ladder); a 429 on any request sets the 10-minute cooldown. A Reddit read screenshots the URL asked for, not the `.json` URL the text came from | A page pulls dozens of subresources from CDNs; charging them would starve the bucket while adding no load on the host being read |
+| A fresh temporary browser context, never the user's Chrome profile; downloads off, dialogs dismissed | The user's logins are never part of a screenshot |
+| The rendered page is judged by the same `judge()` and printed as `screenshot_verdict`; a non-real one says the picture is not the page, and a disagreement is also appended to the `verdict:` line | Measured 05/12/2026: zillow.com read `real` as text (Facebook route) while the browser got a "Press & Hold" bot check. A bare "taken" invited describing the wall as the page |
+| Skipped on `not_found`, `rate_limited`, an unfetched result and `offset > 0`; a failed screenshot never changes the text verdict | The text answer stays exactly what it was without the option |
+| Chromium is found by absolute path: newest Playwright `chromium_headless_shell-*`, then `chromium-*`, then system Chrome; none is `not taken` with the install command. `playwright-core` is imported only when a screenshot is asked for, and the launcher starts text-only when installing it fails | A spawned server has no PATH. `playwright-core` downloads nothing. A failed install of a screenshot-only package must not take down text reads for someone who never asked for a picture (product review) |
+| The MCP result also saves the JPEG to the system temp folder's `webread/` and prints `screenshot_file`; files over a day old are deleted on each save. The header says how much of the page the picture covers (`the top 1600 of 44730 px`) | Syafiq reads on his phone and forwards files, and an inline image cannot be sent on. Without the coverage, a session could describe a long page from its first two screens as if it had seen it all (product review) |
+| One browser per call, closed in `finally` (a launch that outlives its timeout is closed when it lands); every browser step is under the 20 s budget, which starts after the text ladder's 25 s; image clipped to 1280x1600, JPEG 70 then 50 then 35 until under 1 MB | A stuck page must not hang the session; Claude downsizes past about 1,568 px anyway |
+
 Known limit: the guard resolves the name, then the fetcher resolves it again, so a DNS answer that changes between the two (rebinding) is not caught. The tool reads public pages for a single local user, so this is accepted and written here rather than hidden.
 
 The limiter is per process. The MCP server lives as long as the Claude session, so the limits hold there; `webread-mcp read <url>` is a fresh process each time and therefore not limited, which is fine for a manual check but not for scripting a crawl.
@@ -53,8 +68,10 @@ bun install
 bun test                       # offline, a few seconds, uses a local Bun.serve
 bunx tsc --noEmit
 bun tests/hard-sites.ts --runs 1   # live; 3 runs by default
-bin/webread-mcp read <url> [--offset <n>]
+bin/webread-mcp read <url> [--offset <n>] [--screenshot <out.jpg>]
 ```
+
+The screenshot tests in `tests/screenshot.test.ts` skip themselves when no Chromium is found; they are plain HTTP, so an HTTPS-only break shows only in the live `--screenshot` check.
 
 Offline tests inject the guard (`makeGuard({ allowAddresses: ['127.0.0.1'] })`) because the real guard refuses loopback by design; a test that uses the real guard against the local server is the proof of that refusal.
 
@@ -62,5 +79,6 @@ Offline tests inject the guard (`makeGuard({ allowAddresses: ['127.0.0.1'] })`) 
 
 - **Shopee search pages answer 403 with `{"error":90309999}` on every route** (measured 04/12/2026); product pages work on route 1. The suite lists the search page and reports it as a fail, which is the honest result.
 - **Some sites answer 404 or a soft "not found" page to a disguise.** A real 404 stops the ladder; a soft 404 with status 200 is only caught by a title signature on short pages (`soft-404-title`), so a long "product does not exist" page (Shopee) can read `real`. Add a signature when one shows up.
+- **A pop-up over a real page still reads `real` in `screenshot_verdict`** (shopee.com.my search, 05/12/2026: a language picker covers the results, and the footer text makes the page look whole). Look at the picture before quoting it.
 - **Reddit list items run together in the Markdown** (`-   [Best](...)-   [Hot](...)`) because of its custom elements; the text is complete, only the line breaks are missing.
 - **Registration goes through `claude mcp add --scope user`, from the plugin's installLocation checkout, not `plugins/cache`** (the cache folder changes on every version). See `README.md`.

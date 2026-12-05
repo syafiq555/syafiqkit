@@ -25,6 +25,8 @@ if [ ! -d "$root/node_modules/@modelcontextprotocol" ]; then
     echo "webread-mcp: dependencies missing; run: cd $root && bun install" >&2
     exit 1
   }
+elif [ ! -d "$root/node_modules/playwright-core" ]; then
+  (cd "$root" && "$bun" install --frozen-lockfile >/dev/null 2>&1) || echo "webread-mcp: playwright-core missing, screenshots off; run: cd $root && bun install" >&2
 fi
 
 exec "$bun" "$root/src/main.ts" "$@"

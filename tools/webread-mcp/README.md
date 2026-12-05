@@ -32,6 +32,8 @@ Next step: ...   (only when the verdict is not real)
 
 For a long page, pass the returned `next_offset` as `offset` to read the next 20,000 characters.
 
+`screenshot: true` also returns a picture of the top of the rendered page (1280 px wide, up to two screens, under 1 MB), with extra header lines: `screenshot: taken (...)` (saying how much of the page it covers) or `not taken (reason)`; `screenshot_file`, a copy of the JPEG kept for a day in the temp folder so it can be sent on; and `screenshot_verdict`, the same verdict judged on the rendered page. A bot check that only the browser hits shows up there as `blocked`. It needs Chromium (see Install). The browser follows the same rules as the text fetch: no cookies, the private-address check on every request and redirect, and the per-host limit on page loads.
+
 HTML is read with Readability (falling back to the whole body) and turned into Markdown. PDFs are read with `pdftotext` (`brew install poppler`); JSON and plain text are returned as they are.
 
 ## How it fetches
@@ -46,6 +48,8 @@ Needs Bun (https://bun.sh). Register it once, from the plugin's installLocation 
 claude mcp add webread --scope user -- <installLocation>/tools/webread-mcp/bin/webread-mcp
 ```
 
+For `screenshot: true`, also install a headless Chromium once: `bunx playwright install chromium-headless-shell` (Google Chrome in `/Applications` also works). Text reads work without it.
+
 The launcher runs `bun install` on first start. Check it with `claude mcp get webread` (Status: Connected), then start a new Claude Code session to load it.
 
 The registration holds an absolute path, so after moving the checkout the server fails without a message: `claude mcp remove webread -s user`, then add it again from the new path.
@@ -55,6 +59,7 @@ The registration holds an absolute path, so after moving the checkout the server
 ```bash
 bin/webread-mcp read https://www.reddit.com/r/malaysia/
 bin/webread-mcp read <url> --offset 19881
+bin/webread-mcp read <url> --screenshot /tmp/page.jpg
 ```
 
 ## Tests

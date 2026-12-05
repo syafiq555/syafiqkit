@@ -4,6 +4,7 @@ import { type Guard, makeGuard } from './guard.ts'
 import { HostLimiter } from './limits.ts'
 import { type PdfReader, readPdf } from './pdf.ts'
 import { REDDIT_ROUTE, redditJsonUrl, renderRedditJson } from './reddit.ts'
+import { SHOT_BUDGET_MS, type Shot, findChromium, takeScreenshot } from './screenshot.ts'
 import { type Facts, type Verdict, judge } from './verdict.ts'
 
 export const DEADLINE_MS = 25_000
@@ -35,6 +36,8 @@ export interface ReaderDeps {
   sleep?: (ms: number) => Promise<unknown>
   extract?: Extractor
   recipe?: (url: string) => string | null
+  browser?: () => string | null
+  shotBudgetMs?: number
 }
 
 export function defaultDeps(): ReaderDeps {
@@ -196,5 +199,19 @@ export class PageReader {
       while (this.cache.size > CACHE_ENTRIES) this.cache.delete(this.cache.keys().next().value as string)
     }
     return candidate
+  }
+
+  async screenshot(requestedUrl: string, candidate: Candidate, offset: number): Promise<Shot> {
+    if (offset > 0) return { ok: false, reason: 'only taken on the first page (offset 0)' }
+    if (!candidate.fetched) return { ok: false, reason: 'the page was not fetched' }
+    if (candidate.verdict === 'not_found' || candidate.verdict === 'rate_limited') {
+      return { ok: false, reason: `skipped because the verdict is ${candidate.verdict}` }
+    }
+    return takeScreenshot(candidate.route === REDDIT_ROUTE ? requestedUrl : candidate.finalUrl, {
+      guard: this.deps.guard,
+      limiter: this.deps.limiter,
+      budgetMs: this.deps.shotBudgetMs ?? SHOT_BUDGET_MS,
+      executable: this.deps.browser ?? findChromium,
+    })
   }
 }

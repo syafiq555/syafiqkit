@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.526.0
+
+**The web page reader (`read_page`, still in testing and not set up for anyone yet) can now show Claude a picture of the page.**
+- Ask with `screenshot: true` and the reply adds an image of the top of the page as a browser draws it, so Claude can see a page's layout, photos and pages that build themselves in JavaScript, not just their words.
+- The picture gets its own verdict. When the browser lands on a bot check or a sign-in wall (zillow.com showed a "Press & Hold" check), the reply says the picture is not the page, so Claude won't describe the wall as the site.
+- The reply says how much of a long page the picture covers, and saves a copy for a day so Claude can send it to you as a file.
+- The browser follows the same rules as the text reader: no cookies or logins, no requests to private or local addresses, and the same per-site request limit.
+- Needs a headless Chromium once: `bunx playwright install chromium-headless-shell` (Google Chrome in Applications also works). Text reading works without it.
+- `/uiux` reference research mentions the new picture option as a quick look, not a replacement for its capture script.
+
 ## 1.525.4
 
 **`/uiux` builds redesign options on a copy of the real page, not as HTML prototypes.** When an app already has its components, the two or three looks you pick from are copies of the real page on a temporary local-only route (like the app's `/ui-kit` pages), built from the real components and data, with anything new added as an opt-in variant. Your pick replaces the real page, and the copies and unused variants are deleted. Standalone HTML stays for an app with no components yet or a look they can't express. You now see what the real parts do before choosing, and the pick isn't rebuilt. Update with `claude plugin update syafiqkit@syafiqkit`.

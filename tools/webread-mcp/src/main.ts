@@ -16,14 +16,20 @@ if (command === 'read') {
   const url = rest[0]
   const i = rest.indexOf('--offset')
   const offset = i >= 0 ? Number(rest[i + 1]) : 0
-  if (!url || !Number.isInteger(offset) || offset < 0) {
-    console.error('usage: webread-mcp read <url> [--offset <n>]')
+  const s = rest.indexOf('--screenshot')
+  const shotPath = s >= 0 ? rest[s + 1] : undefined
+  if (!url || !Number.isInteger(offset) || offset < 0 || (s >= 0 && !shotPath)) {
+    console.error('usage: webread-mcp read <url> [--offset <n>] [--screenshot <out.jpg>]')
     process.exit(2)
   }
-  console.log(renderResult(url, await new PageReader().read(url, offset), offset))
+  const reader = new PageReader()
+  const candidate = await reader.read(url, offset)
+  const shot = shotPath ? await reader.screenshot(url, candidate, offset) : undefined
+  if (shot?.ok && shotPath) await Bun.write(shotPath, shot.jpeg)
+  console.log(renderResult(url, candidate, offset, shot))
 } else if (command === undefined || command === 'serve') {
   await serve()
 } else {
-  console.error('usage: webread-mcp [serve | read <url> [--offset <n>]]')
+  console.error('usage: webread-mcp [serve | read <url> [--offset <n>] [--screenshot <out.jpg>]]')
   process.exit(2)
 }
