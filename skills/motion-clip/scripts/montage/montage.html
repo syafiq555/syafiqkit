@@ -1,0 +1,220 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+html, body { margin: 0; padding: 0; overflow: hidden; font-family: system-ui, sans-serif; }
+#stage { position: absolute; inset: 0; overflow: hidden; }
+.scene { position: absolute; inset: 0; perspective: 2200px; perspective-origin: 50% 50%; }
+.plane { position: absolute; left: 0; top: 0; transform-origin: 0 0; transform-style: preserve-3d; }
+.card { position: absolute; border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 30px 60px -20px rgba(20,20,30,.35), 0 0 0 1px rgba(20,20,30,.08); }
+.card img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.glow { position: absolute; border-radius: 50%; filter: blur(120px); opacity: .75; }
+.overlay { position: absolute; inset: 0; pointer-events: none; }
+.title { position: absolute; font-weight: 800; letter-spacing: -0.02em; line-height: 1.04; white-space: pre-line; }
+.sub { position: absolute; font-weight: 500; }
+.chip { position: absolute; font-weight: 700; border-radius: 999px; padding: .28em .8em; }
+.veil { position: absolute; inset: 0; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script type="module">
+const cfg = await (await fetch('/montage.json')).json();
+const W = innerWidth, H = innerHeight, V = H > W;
+const SEG = new URLSearchParams(location.search).get('seg');
+const stage = document.getElementById('stage');
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = (x) => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const outEase = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const lerp = (a, b, k) => a + (b - a) * k;
+
+const theme = { page: '#F4F4F2', ink: '#1B1B1B', inkMuted: '#4A4A46', accent: '#2457D6', accentSoft: '#DCE6FB', ...cfg.theme };
+const wallCfg = { titleHold: 2.9, hold: 0.45, move: 0.3, firstMove: 0.6, overviewTilt: 30, holdTilt: 6, every: 1, cols: V ? 4 : 6, ratio: 1.6, ...cfg.wall };
+const flowCfg = { label: 1.5, card: 0.72, move: 0.28, tail: 0.25, turn: 48, labelClear: 1.0, ...cfg.flow };
+const FADE = 0.35;
+const CW = 640, CH = Math.round(CW / wallCfg.ratio), GAP = 70;
+
+document.body.style.background = theme.page;
+document.body.style.color = theme.ink;
+if (cfg.font && cfg.font.file) {
+  const st = document.createElement('style');
+  st.textContent = `@font-face { font-family: "${cfg.font.family}"; src: url("${cfg.font.file}"); font-weight: 100 900; } html, body { font-family: "${cfg.font.family}", system-ui, sans-serif; }`;
+  document.head.appendChild(st);
+}
+const rgb = (hex) => { const h = hex.replace('#', ''); return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)).join(','); };
+const PAGE_RGB = rgb(theme.page);
+
+const chapters = cfg.chapters;
+const allFiles = chapters.flatMap((c) => c.files);
+
+function makeWall(files) {
+  const scene = document.createElement('div'); scene.className = 'scene';
+  const plane = document.createElement('div'); plane.className = 'plane';
+  const cols = wallCfg.cols;
+  const pos = files.map((f, i) => {
+    const c = i % cols, r = Math.floor(i / cols);
+    const x = c * (CW + GAP), y = r * (CH + GAP);
+    const card = document.createElement('div'); card.className = 'card';
+    Object.assign(card.style, { left: x + 'px', top: y + 'px', width: CW + 'px', height: CH + 'px' });
+    const img = document.createElement('img'); img.src = f; card.appendChild(img);
+    plane.appendChild(card);
+    return { x: x + CW / 2, y: y + CH / 2 };
+  });
+  const rows = Math.ceil(files.length / cols);
+  const w = cols * (CW + GAP) - GAP, h = rows * (CH + GAP) - GAP;
+  plane.style.width = w + 'px'; plane.style.height = h + 'px';
+  scene.appendChild(plane); stage.appendChild(scene);
+  return { scene, plane, pos, w, h };
+}
+
+function camera(S, cam) {
+  S.plane.style.transform = `translate(${W / 2}px, ${H / 2}px) scale(${cam.s}) rotateX(${cam.rx}deg) rotateZ(${cam.rz}deg) translate(${-cam.x}px, ${-cam.y}px)`;
+}
+
+function track(keys, t) {
+  if (t <= keys[0].t) return keys[0];
+  for (let i = 1; i < keys.length; i++) {
+    if (t <= keys[i].t) {
+      const a = keys[i - 1], b = keys[i], k = ease((t - a.t) / (b.t - a.t));
+      return { x: lerp(a.x, b.x, k), y: lerp(a.y, b.y, k), s: lerp(a.s, b.s, k), rx: lerp(a.rx, b.rx, k), rz: lerp(a.rz, b.rz, k) };
+    }
+  }
+  return keys[keys.length - 1];
+}
+
+const glow = document.createElement('div'); glow.className = 'glow'; stage.appendChild(glow);
+Object.assign(glow.style, { width: W * .8 + 'px', height: H * .7 + 'px', left: W * .45 + 'px', top: -H * .25 + 'px', background: theme.accentSoft });
+
+const wall = makeWall(allFiles);
+const ov = document.createElement('div'); ov.className = 'overlay'; stage.appendChild(ov);
+
+const [line1, line2] = cfg.title || ['', ''];
+const titleEl = document.createElement('div'); titleEl.className = 'title';
+titleEl.innerHTML = `${line1}\n<span style="color:${theme.accent}">${line2}</span>`;
+const subEl = document.createElement('div'); subEl.className = 'sub'; subEl.textContent = cfg.sub || '';
+const veil = document.createElement('div'); veil.className = 'veil';
+ov.appendChild(veil); ov.appendChild(titleEl); ov.appendChild(subEl);
+const tSize = V ? 132 : 128;
+Object.assign(titleEl.style, { fontSize: tSize + 'px', left: (V ? 64 : 150) + 'px', top: '300px', color: theme.ink });
+Object.assign(subEl.style, { fontSize: (V ? 46 : 42) + 'px', left: (V ? 68 : 156) + 'px', top: 300 + tSize * 2.25 + 'px', color: theme.inkMuted });
+
+const center = { x: wall.w / 2, y: wall.h / 2 };
+const overview = { x: center.x - (V ? 0 : 560), y: center.y + (V ? -420 : 20), s: V ? 0.46 : 0.5, rx: wallCfg.overviewTilt, rz: -12 };
+const holdScale = (V ? W * 0.88 : W * 0.58) / CW;
+const keysA = [{ t: 0, ...overview }, { t: wallCfg.titleHold, ...overview, x: overview.x + 40, y: overview.y + 20, rx: wallCfg.overviewTilt - 1, rz: -11 }];
+let tw = wallCfg.titleHold;
+wall.pos.forEach((p, i) => {
+  if (i % wallCfg.every) return;
+  tw += i === 0 ? wallCfg.firstMove : wallCfg.move;
+  const key = { x: p.x, y: p.y, s: holdScale, rx: wallCfg.holdTilt, rz: -1 };
+  keysA.push({ t: tw, ...key });
+  tw += wallCfg.hold;
+  keysA.push({ t: tw, ...key });
+});
+const A_END = tw + FADE;
+
+function makeFlow(files) {
+  const scene = document.createElement('div'); scene.className = 'scene';
+  scene.style.perspective = '1600px';
+  const cw = V ? 900 : 1120, ch = Math.round(cw / wallCfg.ratio);
+  const cards = files.map((f) => {
+    const card = document.createElement('div'); card.className = 'card';
+    Object.assign(card.style, { width: cw + 'px', height: ch + 'px', left: -cw / 2 + 'px', top: -ch / 2 + 'px', transformOrigin: '50% 50%' });
+    const img = document.createElement('img'); img.src = f; card.appendChild(img);
+    const holder = document.createElement('div');
+    Object.assign(holder.style, { position: 'absolute', left: '0', top: '0', transformStyle: 'preserve-3d' });
+    holder.appendChild(card); scene.appendChild(holder);
+    return { holder, card };
+  });
+  stage.appendChild(scene);
+  return { scene, cards, cw, ch, n: files.length };
+}
+
+const growAt = flowCfg.label - 0.3;
+function flow(S, local) {
+  let c = 0;
+  for (let k = 1; k < S.n; k++) c += ease((local - (flowCfg.label + k * flowCfg.card - flowCfg.move)) / flowCfg.move);
+  const intro = outEase((local - growAt) / 0.6);
+  const scale = lerp(V ? 0.78 : 0.6, 1, intro);
+  const cx = lerp(V ? W * 0.5 : W * 0.68, W * 0.5, intro), cy = lerp(V ? H * 0.64 : H * 0.62, V ? H * 0.5 : H * 0.53, intro);
+  const near = S.cw * 0.62, far = S.cw * 0.2;
+  const order = S.cards.map((x, i) => ({ x, i, d: i - c })).sort((p, q) => Math.abs(q.d) - Math.abs(p.d));
+  order.forEach(({ x, d }, z) => {
+    const a = Math.abs(d), sg = Math.sign(d);
+    const off = a <= 1 ? d * near : sg * (near + (a - 1) * far);
+    const rot = -Math.max(-1, Math.min(1, d)) * flowCfg.turn;
+    const depth = -Math.min(a, 1) * 320 - Math.max(0, a - 1) * 60;
+    x.holder.style.transform = `translate(${cx}px, ${cy}px) scale(${scale}) translateX(${off}px) translateZ(${depth}px) rotateY(${rot}deg)`;
+    x.holder.style.zIndex = String(z);
+    x.card.style.opacity = String(a > 3.2 ? 0 : 1 - Math.min(a, 3) * 0.12);
+    x.card.style.filter = `brightness(${1 - Math.min(a, 1) * 0.08})`;
+  });
+}
+
+const scenes = chapters.map((ch) => {
+  const S = makeFlow(ch.files);
+  const label = document.createElement('div'); label.className = 'title';
+  label.innerHTML = `<span style="color:${ch.color}">${ch.label}</span>`;
+  const sub = document.createElement('div'); sub.className = 'sub'; sub.textContent = ch.sub || '';
+  const chip = document.createElement('div'); chip.className = 'chip';
+  chip.textContent = ch.chip || `${ch.files.length} screens`;
+  Object.assign(chip.style, { background: ch.soft, color: ch.color, fontSize: (V ? 34 : 30) + 'px', left: (V ? 64 : 150) + 'px', top: (V ? 210 : 150) + 'px' });
+  Object.assign(label.style, { fontSize: (V ? 140 : 120) + 'px', left: (V ? 60 : 146) + 'px', top: (V ? 270 : 210) + 'px' });
+  Object.assign(sub.style, { fontSize: (V ? 46 : 40) + 'px', left: (V ? 66 : 152) + 'px', top: (V ? 440 : 360) + 'px', color: theme.inkMuted });
+  const lay = document.createElement('div'); lay.className = 'overlay';
+  lay.appendChild(chip); lay.appendChild(label); lay.appendChild(sub);
+  stage.appendChild(lay);
+  const maxW = V ? W - 120 : W * 0.5 - 150;
+  const fs = parseFloat(label.style.fontSize);
+  if (label.scrollWidth > maxW) label.style.fontSize = Math.floor(fs * maxW / label.scrollWidth) + 'px';
+  S.overlay = lay; S.ch = ch;
+  S.len = flowCfg.label + ch.files.length * flowCfg.card + flowCfg.tail;
+  return S;
+});
+
+let acc = A_END;
+scenes.forEach((S) => { S.start = acc; acc += S.len; });
+window.MONTAGE_DURATION = acc;
+window.WALL_DURATION = A_END;
+window.CHAPTER_STARTS = scenes.map((S) => S.start);
+window.CHAPTER_LENS = scenes.map((S) => S.len);
+window.CHAPTER_KEYS = chapters.map((c) => c.key);
+
+window.renderAt = (t) => {
+  const aOut = clamp((t - (A_END - FADE)) / FADE);
+  wall.scene.style.opacity = String(1 - aOut);
+  wall.scene.style.display = t < A_END && (SEG === null || SEG === 'A') ? '' : 'none';
+  ov.style.display = SEG === null || SEG === 'A' ? '' : 'none';
+  camera(wall, track(keysA, t));
+  glow.style.background = theme.accentSoft;
+  const titleIn = 1 - clamp((t - wallCfg.titleHold) / 0.5);
+  titleEl.style.opacity = subEl.style.opacity = String(titleIn);
+  titleEl.style.transform = subEl.style.transform = `translateY(${(1 - titleIn) * -30}px)`;
+  veil.style.background = `linear-gradient(${V ? '180deg' : '90deg'}, rgba(${PAGE_RGB},${0.92 * titleIn}) 0%, rgba(${PAGE_RGB},${0.75 * titleIn}) ${V ? 45 : 42}%, rgba(${PAGE_RGB},0) ${V ? 75 : 70}%)`;
+
+  scenes.forEach((S, i) => {
+    const local = t - S.start;
+    const on = local > -FADE && local < S.len && (SEG === null || SEG === String(i));
+    S.scene.style.display = on ? '' : 'none';
+    S.overlay.style.display = on ? '' : 'none';
+    if (!on) return;
+    const fadeIn = clamp((local + FADE) / FADE), fadeOut = 1 - clamp((local - (S.len - FADE)) / FADE);
+    const isLast = SEG === null && i === scenes.length - 1;
+    S.scene.style.opacity = String(fadeIn * (isLast ? 1 : fadeOut));
+    flow(S, local);
+    const lab = 1 - clamp((local - (flowCfg.labelClear - 0.3)) / 0.3);
+    S.overlay.style.opacity = String(fadeIn * lab);
+    S.overlay.style.transform = `translateY(${(1 - lab) * -24}px)`;
+    if (local > 0) glow.style.background = S.ch.soft;
+  });
+  return true;
+};
+
+await document.fonts.ready;
+await Promise.all([...document.images].map((i) => i.complete || new Promise((r) => { i.onload = i.onerror = r; })));
+window.renderAt(0);
+document.body.dataset.ready = '1';
+</script>
+</body>
+</html>

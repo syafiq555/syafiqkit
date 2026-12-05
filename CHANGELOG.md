@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.525.0
+
+**`/motion-clip` can open a film with a tilted 3D screen wall and walk each chapter with a labelled cover flow.** Use it for a film that must show a whole multi-role system; the engine's `showcase` (flat grid, flow, deck) has no tilted wall and no per-chapter flow.
+- New `references/montage.md` and `scripts/montage/`: `montage.html` (reads a `montage.json` from your clip folder: title, chapters with label, colours and screen files, optional wall and flow timings), `montage-render.mjs` (`stills`, `video` and `timing` modes; serves your clip folder and needs no copy of the page) and `compose.sh` (renders each segment, splices them into the gaps your story leaves in its `gaps.json`, muxes the score; `SHAPES=16x9|9x16`).
+- Defaults carry the lessons from a real film: every screen gets a near-flat hold (about 0.45 s at 6 degrees, 0.3 s moves), the overview stays near 30 degrees, chapters use cover flow (neighbours turned 48 degrees), the label clears before the flow grows, and each chapter's montage sits directly before its own story.
+- Your story generator must write `gaps.json` (shape in the reference); `montage-render.mjs timing` prints the segment lengths to size the gaps. Run the engine's `check` on the story with `STATIC_MAX=0`, since the gaps read as flat frames.
+- Nothing changes for films that do not use it. Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.524.4
 
 **`doc_contract.py` now catches a file pointer that broke when its line was moved.**
