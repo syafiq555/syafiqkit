@@ -120,6 +120,8 @@ Slow where the user is deciding, fast where the system responds.
   <motion.div animate={{ x: 100 }} />                          // motion 14.2+: hardware accelerated
   <motion.div animate={{ transform: "translateX(100px)" }} />  // hardware accelerated in every version
   ```
+- **A spinning SVG turns its own `<svg>` box with `transform`/`rotate`, never an inner shape's transform or an animated `stroke-dasharray`/`stroke-dashoffset`.** Those repaint on the main thread, so the spinner stutters exactly when the page re-renders on the answer it is waiting for; a fixed arc on a rotating `<svg>` stays on the compositor.
+- **A timing class added to a component can lose to the primitive's own.** shadcn's `Button` base carries `duration-fast`, and a `duration-*` handed in through `className` lost (measured 100 ms, so a tint snapped back instead of fading). Read the computed `transition-duration` in the browser, and put a state's timing in a selector that outranks a single class (`.x[data-state]`, `.x:not([data-state])`).
 - **CSS animations beat JS under load** — they run off the main thread; rAF-based animations stutter while the browser loads/scripts/paints. Use CSS for predetermined motion, JS for dynamic/interruptible.
 - **WAAPI** gives JS control with CSS performance (hardware-accelerated, interruptible, no library):
   ```js

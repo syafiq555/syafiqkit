@@ -33,7 +33,7 @@ Never present motion options as a menu. Make the call, state the reasoning in on
 
 1. **Run the sequence in order.** Steps 1 and 2 gate everything. Don't reach for a curve before you know whether it animates at all.
 2. **No approximated values.** Every curve, duration, and spring config comes from the codebase's existing tokens or the tables below. Never invent `cubic-bezier(0.4, 0, 0.2, 1)` because it looks familiar.
-3. **Extend the codebase's tokens, don't fork them.** If `--ease-out` or a duration scale already exists, use it. Adding a parallel system is a defect.
+3. **Extend the codebase's tokens, don't fork them.** If `--ease-out` or a duration scale already exists, use it. Adding a parallel system is a defect. The same holds for the component: motion that replaces a state other surfaces also show (a loader, a pending or saving state, a press) starts by finding every drawing of that state (grep `animate-spin`, `Loader`, `loading`, `pending`, the opacity dim) and changes the shared atom, so every caller moves at once. A user asked "arent we using atomic ?" after a new save ring left three older spinner drawings untouched (06/12/2026). **Tell: you are about to show the new motion and have not listed the other places that draw the old one.**
 4. **Reduced motion and hover gating ship with the animation**, not as a follow-up.
 5. **Cheapest tool that works.** Don't install a motion library for a fade.
 

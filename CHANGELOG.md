@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.529.0
+
+**New motion for a loading or saving state now changes every place that shows it, and two smoothness traps are on the review list.**
+- `/emil-animate`: motion that replaces a state other screens also show (a spinner, a pending dim, a press) starts by finding every existing drawing of it and changes the shared component, so one update reaches every caller instead of leaving older spinners behind.
+- `/emil-review-animations` flags a spinning SVG that animates an inner shape or its dash (it stutters as the page re-renders) and a timing class that a component's own built-in timing silently overrides (a colour that should fade back snaps instead). Check the browser's computed timing when a fade looks sudden.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing earlier becomes invalid.
+
 ## 1.528.0
 
 **A tracker check now tells you which rows the client answered, even ones you already replied to, and its draft replies read like you wrote them.**
