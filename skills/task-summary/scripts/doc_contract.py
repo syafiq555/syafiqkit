@@ -15,6 +15,14 @@ or a row or mix-up line naming a folder that is gone.
 Quick Start lines inside code fences are not counted as lines, but do count toward its size.
 Warnings (exit 0): a Quick Start over 4 KB, which is a second body however few lines it has, and a domain of three
 or more folders with no index yet.
+
+Companion mode, for a CLAUDE.md that routes to companion files through backticked pointers:
+  python3 -I doc_contract.py --companions ~/.claude/CLAUDE.md [companion-dir ...]
+Companion dirs default to .claude-companions/shared and references beside the root file. Errors: a pointer
+(`path.md`, `path.md#anchor`, or `path.md` followed by `#a`, `#b`) whose file is missing (checked for every
+pointer in the root, and for ~/ or absolute pointers in companions), an anchor with no {#anchor} in its target,
+a companion no pointer reaches, and a companion heading (## to ####) without {#anchor}. Warning: a relative
+pointer with a folder in the root, which resolves against the reader's working directory, not the root's folder.
 """
 import re
 import sys
@@ -30,6 +38,10 @@ FILE_LINK = re.compile(r'`(?:\./)?((?:\.\./)*decisions/[A-Za-z0-9_./-]+\.md|(?:\
 FOLDER_NAME = re.compile(r'[A-Za-z0-9_-][A-Za-z0-9_.-]{0,99}')
 ROW_DIR = re.compile(r'^\|\s*`([A-Za-z0-9_.-]+)/`\s*\|')
 TICK_DIR = re.compile(r'`([A-Za-z0-9_.-]+)/`')
+POINTER = re.compile(r'`((?:~/|/|\.{1,2}/)?[A-Za-z0-9_.*-][A-Za-z0-9_./*-]*\.md)(?:#\{?([A-Za-z0-9_-]+)\}?)?`')
+TICK_ANCHOR = re.compile(r'(?:\s*,\s*|\s+)`#\{?([A-Za-z0-9_-]+)\}?`')
+ANY_HEADING = re.compile(r'^#{2,4} ')
+COMPANION_DIRS = ('.claude-companions/shared', 'references')
 
 
 def fenced_lines(lines):
@@ -167,11 +179,95 @@ def check_index(domain_dir, folders, errors, warnings):
                 errors.append(f'{index}:{number}: names {name}/, which does not exist')
 
 
+def resolve_pointer(raw, base):
+    if raw.startswith('~/'):
+        return Path.home() / raw[2:], False
+    if raw.startswith('/'):
+        return Path(raw), False
+    return base / raw, True
+
+
+def pointer_anchors(line, end):
+    anchors = []
+    rest = line[end:]
+    while (more := TICK_ANCHOR.match(rest)):
+        anchors.append(more.group(1))
+        rest = rest[more.end():]
+    return anchors
+
+
+def check_companions(root, dirs, errors, warnings):
+    companions = sorted(p.resolve() for d in dirs for p in d.glob('*.md'))
+    pointed = set()
+    for source in [root] + [Path(p) for p in companions]:
+        lines = source.read_text(encoding='utf-8').split('\n')
+        inside = fenced_lines(lines)
+        for number, (line, fenced) in enumerate(zip(lines, inside), 1):
+            if fenced:
+                continue
+            for found in POINTER.finditer(line):
+                raw, anchor = found.group(1), found.group(2)
+                if '*' in raw:
+                    continue
+                before = line[:found.start()].rstrip().split()
+                owner = before[-1].strip('`*_()[]:,') if before else ''
+                if owner.endswith(("'s", '’s')) or owner == 'its':
+                    continue
+                base = root.parent if raw.startswith(COMPANION_DIRS) else source.parent
+                target, relative = resolve_pointer(raw, base)
+                if not target.exists():
+                    if raw.startswith(('~/', '/') + COMPANION_DIRS):
+                        errors.append(f'{source}:{number}: points at `{raw}`, which does not exist')
+                    continue
+                pointed.add(target.resolve())
+                if relative and raw.startswith(COMPANION_DIRS):
+                    warnings.append(f'{source}:{number}: `{raw}` is relative, so a session in another project resolves it against its own folder; write ~/ or an absolute path')
+                text = target.read_text(encoding='utf-8') if target.is_file() else ''
+                for name in ([anchor] if anchor else []) + pointer_anchors(line, found.end()):
+                    if '{#' + name + '}' not in text:
+                        errors.append(f'{source}:{number}: anchor #{name} not found as {{#{name}}} in {target}')
+    for path in companions:
+        if path not in pointed:
+            errors.append(f'{path}: orphan, no pointer from {root.name} or another companion reaches it')
+        lines = path.read_text(encoding='utf-8').split('\n')
+        for number, (line, fenced) in enumerate(zip(lines, fenced_lines(lines)), 1):
+            if not fenced and ANY_HEADING.match(line) and '{#' not in line:
+                errors.append(f'{path}:{number}: heading lacks an {{#anchor}}: "{line.strip()}"')
+
+
+def companions_mode(argv, errors, warnings):
+    root = Path(argv[0]).expanduser().resolve()
+    if not root.is_file():
+        errors.append(f'{root}: not found')
+        return
+    dirs = [Path(d).expanduser() for d in argv[1:]] or [root.parent / d for d in COMPANION_DIRS]
+    dirs = [d for d in dirs if d.is_dir()]
+    if not dirs:
+        errors.append(f'{root.parent}: no companion folder ({", ".join(COMPANION_DIRS)}); pass the folders after the root')
+        return
+    check_companions(root, dirs, errors, warnings)
+
+
+def report(errors, warnings):
+    for line in errors:
+        print(f'ERROR {line}')
+    for line in warnings:
+        print(f'WARN  {line}')
+    print(f'{len(errors)} error(s), {len(warnings)} warning(s)')
+    return 1 if errors else 0
+
+
 def main(argv):
     if not argv:
         print(__doc__)
         return 2
     errors, warnings = [], []
+    if argv[0] == '--companions':
+        if len(argv) < 2:
+            print(__doc__)
+            return 2
+        companions_mode(argv[1:], errors, warnings)
+        return report(errors, warnings)
     for arg in argv:
         target = Path(arg)
         if target.is_dir() and (target / 'current.md').is_file():
@@ -188,12 +284,7 @@ def main(argv):
             check_doc(target, errors, warnings)
         else:
             errors.append(f'{target}: not found')
-    for line in errors:
-        print(f'ERROR {line}')
-    for line in warnings:
-        print(f'WARN  {line}')
-    print(f'{len(errors)} error(s), {len(warnings)} warning(s)')
-    return 1 if errors else 0
+    return report(errors, warnings)
 
 
 if __name__ == '__main__':

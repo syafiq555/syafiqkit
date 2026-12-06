@@ -120,6 +120,8 @@ Default: skip. Agents read CLAUDE.md at runtime via Bootstrap. Only edit an agen
 
 Before the reply, `wc -l -c` every `CLAUDE.md`, `CLAUDE.local.md` and companion this run wrote. One past `condense-claude-md`'s trigger (200 lines or 40 KB for a root or local file; 40 KB alone for a companion; a subfolder layer gets that skill's slack) goes in the reply as over, with both figures and `/condense-claude-md <file>` as the next step. A capture never cuts to get under and never omits the overage: a follow-up fix or release adding rules is how a freshly refreshed file goes back over. **Tell: your reply says what you added, and no line count follows it.**
 
+A run that wrote a `📖` pointer, a companion heading or a companion file also runs `python3 -I ${CLAUDE_SKILL_DIR}/../task-summary/scripts/doc_contract.py --companions <root CLAUDE.md>` and fixes what it reports: a missing file or `{#anchor}`, a companion nothing points to, a heading without an anchor, or a relative companion path (a session in another project resolves it against its own folder).
+
 ---
 
 # CREATE / REWRITE / CONDENSE
