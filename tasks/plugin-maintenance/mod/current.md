@@ -291,6 +291,7 @@ Detail, evidence and what was seen live per row: `decisions/builds.md`.
 - [ ] One grid means the name column takes the widest name in the whole list (capped at 26), so a 60 to 75 column pane leaves the note about 20 columns; `summaryOf` drops a word that would fit when character 40 is a space
 
 ### Navigation & discoverability gaps
+- [ ] 🟠 The CLAUDE.MD CHAIN pane's "Nested · load when touched" list shows `hooks/CLAUDE.md` and the `tools/*/CLAUDE.md` files but not `tasks/plugin-maintenance/CLAUDE.md`, the task-doc domain index committed in 1.537.0 (`fb64384d`) (Syafiq's screenshot, 06/12/2026, after `/reload-plugins`). Cause not investigated: find where `hooks/src` collects nested CLAUDE.md files and whether it skips `tasks/`, needs a restart, or only lists some folders. A domain index is the file sessions route by, so it belongs in that list.
 - [ ] Finding one file in a 200-file set on the narrow terminal and Desktop All diffs: the collapsed index is gone and nothing replaces it but scrolling and folding sections
 
 ### Copy & polish
