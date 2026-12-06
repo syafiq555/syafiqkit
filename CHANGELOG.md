@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.534.2
+
+**`/uiux` review fixes after the 1.534.1 refresh.**
+- The motion check is strict again: animate `transform` and `opacity` only. The refresh had loosened it to "by default", which disagreed with `/emil-animate`.
+- Research briefs again point to where reports keep evidence apart from judgement, and three repeated sentences in the references were folded.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing earlier becomes invalid.
+
 ## 1.534.1
 
 **`/uiux` keeps all of its rules after a long session again.**

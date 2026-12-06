@@ -97,7 +97,3 @@ For a public page's look (a landing page, a site), before choosing a direction. 
 | darkmodedesign.com | Dark sites only, when the brief is dark |
 
 siteinspire.com, landing.love, lapa.ninja and land-book.com block non-browser clients (403 or a bot checkpoint even with a browser user agent); capture them with `../scripts/capture-references.mjs` if needed. Same rule: take the move (a type pairing, a layout idea), never the page's code, copy or signature effect.
-
-## Reading returns: sources and looks {#returns}
-
-Open the cited sources yourself. A look or layout is captured live (`../scripts/capture-references.mjs`), not described from a text fetch.

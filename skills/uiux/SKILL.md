@@ -66,7 +66,7 @@ The pass, in order. Paths are relative to this skill's folder (`${CLAUDE_SKILL_D
 
 **Every research run also reaches outside the user's own domain, whatever the question.** Same-domain products show the market's baseline; the answer worth having often comes from products renowned for their UX in other domains that face the same page job or decision. Keep at least two such products beside the domain's best (📖 `references/case-study-research.md` § Renowned-UX library: the named list and how to filter it). Measured 22/11/2026 and 25/11/2026, both times the user had to ask (📖 `references/design-incidents.md` § Same-domain research only). **Tell: every product in your brief sells or does what the user's product does.**
 
-**A report mostly "not stated" is a bad brief, not a finding:** re-brief once at a different source kind before relaying (📖 `references/case-study-research.md` § What comes back; dispatch and cells in the same file).
+**A report mostly "not stated" is a bad brief, not a finding:** re-brief once at a different source kind before relaying (📖 `references/case-study-research.md` § What comes back; § Reporting keeps evidence apart from judgement).
 
 **Research is the first half of this skill's job, never all of it.** The build comes many turns later, when the research rules are only recalled, and it still needs a design decision and a graded render. **So re-invoke this skill before briefing UI builders, and again when they return, before calling the screens done.** 📖 `references/design-incidents.md` for the builders that followed a research-only invocation. **Tell: you invoked this skill for research, and your next UI verdict cites no re-invocation.**
 

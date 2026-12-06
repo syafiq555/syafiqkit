@@ -42,7 +42,7 @@ Every interactive element shows, visibly and distinctly:
 
 ## Motion
 
-- Animate `transform` and `opacity` by default; animating layout properties (width, height, top) forces reflow and stutters on phones, so reach for one only when a transform or opacity change cannot produce the effect.
+- Animate `transform` and `opacity` only; animating layout properties (width, height, top) forces reflow and stutters on phones.
 - Durations come from shared tokens chosen by distance and complexity: a small state change lands around 150 to 200ms, a full-panel move longer. One duration copied onto every transition is the defect, not a value outside that range. A page-load sequence is one orchestrated moment, not an effect on every element.
 - Every animation respects `prefers-reduced-motion`. Anything that rotates or advances on its own (a carousel, a ticker, a countdown) has a visible pause control and stops on focus, on hover and under reduced motion.
 
@@ -70,7 +70,7 @@ Builders on screens whose files don't overlap run in parallel, and each re-runs 
 
 ## Reproduction limits
 
-Reproduce only what you can fully read: "likely" or "presumably" about a layout means the page did not fit and the design system filled the gap. Where the real page won't fit (too many files, an unlocated component, an unresolved branch), the gap fills from the design system as a plausible page that looks faithful and isn't. Name the unreadable part and what it leaves unverified.
+Reproduce only what you can fully read. Where the real page won't fit (too many files, an unlocated component, an unresolved branch), the gap fills from the design system as a plausible page that looks faithful and isn't; "likely" or "presumably" about a layout is the tell. Name the unreadable part and what it leaves unverified.
 
 ## Sources
 
