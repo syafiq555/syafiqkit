@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.542.0
+
+**The Google Sheets/Drive tool can make folders, so several files go to someone as one link.**
+- New `drive_folder_create` (a name, and optionally the folder to create it in) returns the folder's id and link.
+- New `drive_file_move` moves a file or folder this sign-in made into another folder, out of the one it sat in, and can rename it. Its link and sharing stay.
+- To hand someone a set of files: create the folder, upload with `drive_file_upload`'s `folderId`, then share the folder once with `drive_file_share`.
+- `drive_file_share` now warns that a folder holding subfolders can answer 403 `appNotAuthorizedToChild` even when this sign-in made all of them. Share each subfolder instead, or share the parent yourself in Drive.
+- `casual-message`: several files go as one shared folder link, never a link per file.
+- Update with `claude plugin update syafiqkit@syafiqkit`, then reconnect `gsheets` in `/mcp` (reloading plugins leaves the old tool list running). Nothing earlier becomes invalid.
+
 ## 1.541.0
 
 **The `.claude/syafiqkit.json` task-doc setting now works from any folder inside the workspace, and the skills follow it too.**

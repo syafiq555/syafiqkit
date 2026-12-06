@@ -127,6 +127,8 @@ const GOOGLE_TYPE: Record<string, string> = {
   slides: 'application/vnd.google-apps.presentation',
 }
 
+const FOLDER_TYPE = 'application/vnd.google-apps.folder'
+
 const realOrSelf = (p: string) => {
   let existing = p
   while (!existsSync(existing)) existing = dirname(existing)
@@ -688,6 +690,46 @@ export function registerTools(server: McpServer, g: Google): void {
   )
 
   server.registerTool(
+    'drive_folder_create',
+    {
+      description:
+        'Create a Drive folder, optionally inside another folder, and return its id and link. Handing someone several files (slides, videos, a set of exports) goes as one folder link: create the folder, upload into it with drive_file_upload folderId (or move existing uploads in with drive_file_move), then share the folder once.',
+      inputSchema: {
+        name: z.string(),
+        parentId: z.string().optional().describe('Folder to create it in; My Drive when left out'),
+      },
+      annotations: WRITE,
+    },
+    guarded(async ({ name, parentId }) =>
+      g.call('POST', `${DRIVE}${query({ supportsAllDrives: true, fields: DRIVE_FIELDS })}`, {
+        body: { name, mimeType: FOLDER_TYPE, ...(parentId ? { parents: [parentId] } : {}) },
+      }),
+    ),
+  )
+
+  server.registerTool(
+    'drive_file_move',
+    {
+      description:
+        'Move a Drive file or folder this sign-in created into another folder, out of every folder it sat in before, optionally renaming it. Keeps its id, link and sharing.',
+      inputSchema: {
+        fileId: z.string(),
+        folderId: z.string().describe('Folder to move it into'),
+        name: z.string().optional().describe('New name, if it should change'),
+      },
+      annotations: WRITE,
+    },
+    guarded(async ({ fileId, folderId, name }) => {
+      const url = `${DRIVE}/${encodeURIComponent(fileId)}`
+      const current = (await g.call('GET', `${url}${query({ supportsAllDrives: true, fields: 'parents' })}`)) as { parents?: string[] }
+      const removeParents = (current.parents ?? []).filter(p => p !== folderId).join(',')
+      return g.call('PATCH', `${url}${query({ supportsAllDrives: true, addParents: folderId, removeParents: removeParents || undefined, fields: DRIVE_FIELDS })}`, {
+        body: name ? { name } : {},
+      })
+    }),
+  )
+
+  server.registerTool(
     'drive_file_update',
     {
       description:
@@ -708,7 +750,7 @@ export function registerTools(server: McpServer, g: Google): void {
     'drive_file_share',
     {
       description:
-        'Share a Drive file this sign-in created (an upload, a deck converted to Slides, a sheet it made) and return who can now open it. type anyone gives everyone with the link, domain everyone in a Google Workspace domain, user one person by email (no email is sent unless notify is true). Sharing publishes the file to its audience, so ask the user who should see it before calling. A file someone else made answers 404 or 403: its owner shares it in Drive.',
+        'Share a Drive file this sign-in created (an upload, a deck converted to Slides, a sheet it made) and return who can now open it. type anyone gives everyone with the link, domain everyone in a Google Workspace domain, user one person by email (no email is sent unless notify is true). Sharing publishes the file to its audience, so ask the user who should see it before calling. A file someone else made answers 404 or 403: its owner shares it in Drive. A folder works the same and shares everything inside it, but a folder holding subfolders can answer 403 appNotAuthorizedToChild even when this sign-in made all of them: share each subfolder instead, or have the owner share the parent in Drive.',
       inputSchema: {
         fileId: z.string(),
         type: z.enum(['anyone', 'domain', 'user']),
