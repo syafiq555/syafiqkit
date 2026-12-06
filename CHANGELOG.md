@@ -8,6 +8,12 @@
 - `/update-claude-docs` runs it after writing a pointer or companion, and `/refresh-instructions` holds a CLAUDE.md with companions to 0 errors.
 - Update with `claude plugin update syafiqkit@syafiqkit`. Nothing earlier becomes invalid.
 
+## 1.533.0
+
+**`/casual-message` now cites a clause from a signed quotation or contract as a tight screenshot, not pasted text.**
+- The picture is cropped to just the clause and attached, and the message says in plain words what it shows.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing earlier becomes invalid.
+
 ## 1.532.0
 
 **`/casual-message` replies to a colleague now carry only what they must do or know, even after a council run or review.**
