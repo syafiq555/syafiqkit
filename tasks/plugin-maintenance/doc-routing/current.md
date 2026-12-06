@@ -62,7 +62,7 @@ A project with many task folders (the measured case: 20 folders, 535 KB of `curr
 
 - [ ] 🟡 Sessions still read the one doc a question names in full in about half of test runs (refund and tracker questions, rounds 3 and 4). Options if it matters: a short outline with line ranges at the top of each doc (Anthropic's advice for files over 100 lines), or a hook, which needs the user's call.
 - [ ] 🟡 A `--since <git ref>` flag on `doc_contract.py`, so a legacy project sees errors only for docs touched since a ref.
-- [ ] 🟡 Score loop on the companion check (1.533.0 + 1.535.0), started 06/12/2026 at Syafiq's request: stop at 18/20 or 4 rounds. Rubric, conventions and per-round scores: `decisions/score-loop-companions.md`.
+- [ ] 🟡 `/read-summary` asked "is our claude.md like this" from `~/.claude` compared beacon-mart's files instead of `~/.claude/CLAUDE.md` (score loop criterion 8, 1/2 from both judges). The "compare against what the working directory owns" line in `read-summary/references/branches.md#past-session` came after that run: re-run the headless prompt in `decisions/score-loop-companions.md` and read its tool calls for a Read of `~/.claude/CLAUDE.md`.
 
 ## Last Session
 
