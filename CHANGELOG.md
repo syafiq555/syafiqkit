@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.539.1
+
+**The CLAUDE.md companion check no longer reports false errors on a project repo.**
+- `doc_contract.py --companions` skips a `references/x.md` pointer when no `references/` folder sits beside the CLAUDE.md that names it (it usually means a skill's own file), so `/update-claude-docs`, `/condense-claude-md` and `/refresh-instructions` can reach their "0 errors" step again.
+- A CLAUDE.md with no companion folder is now a warning, and its own pointers are still checked, instead of an error that stopped the check.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing earlier becomes invalid.
+
 ## 1.539.0
 
 **The `/task-docs` pane now finds docs in any folder layout and shows them as folder trees.**
@@ -86,9 +93,8 @@
 
 ## 1.532.0
 
-**`/casual-message` replies to a colleague now carry only what they must do or know, even after a council run or review.**
+**`/casual-message` replies to a colleague now carry only what they must do or know, even after a long review.**
 - Suggestions on a colleague's work keep the one or two that change what they do next. The row-by-row reasoning, quoted clauses and evidence stay with you unless they ask.
-- `/business-council` says the same when its output turns into a team message.
 - Update with `claude plugin update syafiqkit@syafiqkit`. Nothing earlier becomes invalid.
 
 ## 1.531.0

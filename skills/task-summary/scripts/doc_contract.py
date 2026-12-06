@@ -329,7 +329,8 @@ def check_companions(root, dirs, errors, warnings):
                     continue
                 target, relative = locate(raw, source, root, dirs, checked)
                 if not target.exists():
-                    if checked and raw.startswith(('~/', '/') + COMPANION_DIRS):
+                    names_companion = raw.startswith(COMPANION_DIRS) and any((base / raw.split('/')[0]).is_dir() for base in (source.parent, root.parent))
+                    if checked and (raw.startswith(('~/', '/')) or names_companion):
                         errors.append(f'{source}:{number}: points at `{raw}`, which does not exist')
                     continue
                 if target.resolve() != source:
@@ -367,8 +368,7 @@ def companions_mode(argv, errors, warnings):
     dirs = [Path(d).expanduser() for d in argv[1:]] or [root.parent / d for d in COMPANION_DIRS]
     dirs = [d for d in dirs if d.is_dir()]
     if not dirs:
-        errors.append(f'{root.parent}: no companion folder ({", ".join(COMPANION_DIRS)}); pass the folders after the root')
-        return
+        warnings.append(f'{root.parent}: no companion folder ({", ".join(COMPANION_DIRS)}), so only the CLAUDE.md files\' own pointers were checked; pass companion folders after the root if they live elsewhere')
     check_companions(root, dirs, errors, warnings)
 
 
