@@ -18,16 +18,28 @@ or more folders with no index yet.
 
 Companion mode, for a CLAUDE.md that routes to companion files through backticked pointers:
   python3 -I doc_contract.py --companions ~/.claude/CLAUDE.md [companion-dir ...]
-Companion dirs default to .claude-companions/shared and references beside the root file. Errors: a pointer
-(`path.md`, `path.md#anchor`, or `path.md` followed by `#a`, `#b`) whose file is missing (checked for ~/,
-absolute and companion-folder paths; a bare name may be another repo's file, so it is not checked), an anchor
-with no {#anchor} in its target, a companion no chain of pointers from the root reaches (a self-pointer or two
-companions citing only each other do not count), a companion heading (## to ####) without {#anchor}, and an
-anchor id used twice in one companion. Warning, only for the personal ~/.claude/CLAUDE.md: a relative
-companion path, which a session in another project resolves against its own folder. A project's own shared
-CLAUDE.md keeps relative paths, since a ~/ path would point teammates at a folder they lack.
+Companion dirs default to .claude-companions/shared and references beside the root file. A pointer is a
+backticked `path.md`, `path.md#anchor`, or `path.md` followed by `#a`, `#b`. It resolves from the citing file's
+folder first, then (for a companion-folder path) from the root's folder, then (for a bare name such as an index
+row `CLAUDE-x.md`) from each companion dir. A bare `CLAUDE.md` cited from a companion means the root file.
+Pointers are read from the root, the companions, and every nested CLAUDE.md in the same repo (git's tracked
+files when the root's folder is a repo, else a walk that skips folders holding their own .git). A nested
+CLAUDE.md's bare names count only when they start with `CLAUDE-`, so a mention of another repo's `traps.md`
+cannot rescue an orphan. Errors are reported for the root and companions only.
+Errors: a ~/, absolute or companion-folder pointer whose file is missing; an anchor with no {#anchor} in its
+target; a companion no chain of pointers from any of the repo's CLAUDE.md files reaches (a self-pointer or two
+companions citing only each other do not count); an anchor id used twice in one companion; a malformed anchor
+such as {#a b}.
+Warnings: a companion heading (## to ####) without {#anchor}, since nothing can point at it; a file that is not
+valid UTF-8; and, only for the personal ~/.claude/CLAUDE.md, a relative companion path, which a session in
+another project resolves against its own folder (a project's shared CLAUDE.md keeps relative paths, since a ~/
+path would point teammates at a folder they lack).
+Not checked: a bare name or other relative path that resolves nowhere (it may name another repo's file), `*`
+globs, `§ Heading` text pointers, and companions in subfolders of the companion dirs (they count only as targets).
 """
+import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -41,11 +53,13 @@ FILE_LINK = re.compile(r'`(?:\./)?((?:\.\./)*decisions/[A-Za-z0-9_./-]+\.md|(?:\
 FOLDER_NAME = re.compile(r'[A-Za-z0-9_-][A-Za-z0-9_.-]{0,99}')
 ROW_DIR = re.compile(r'^\|\s*`([A-Za-z0-9_.-]+)/`\s*\|')
 TICK_DIR = re.compile(r'`([A-Za-z0-9_.-]+)/`')
-POINTER = re.compile(r'`((?:~/|/|\.{1,2}/)?[A-Za-z0-9_.*-][A-Za-z0-9_./*-]*\.md)(?:#\{?([A-Za-z0-9_-]+)\}?)?`')
-TICK_ANCHOR = re.compile(r'(?:\s*,\s*|\s+)`#\{?([A-Za-z0-9_-]+)\}?`')
+POINTER = re.compile(r'`((?:~/|/|\.{1,2}/)?[A-Za-z0-9_.*-][A-Za-z0-9_./*-]*\.md)(?:#\{?([A-Za-z0-9_-][A-Za-z0-9_.-]*)\}?)?`')
+TICK_ANCHOR = re.compile(r'(?:\s*,\s*|\s+)`#\{?([A-Za-z0-9_-][A-Za-z0-9_.-]*)\}?`')
 ANY_HEADING = re.compile(r'^#{2,4} ')
-ANCHOR_ID = re.compile(r'\{#([A-Za-z0-9_-]+)\}')
+ANCHOR_ID = re.compile(r'\{#([A-Za-z0-9_-][A-Za-z0-9_.-]*)\}')
+MALFORMED_ANCHOR = re.compile(r'\{#(?![A-Za-z0-9_-][A-Za-z0-9_.-]*\})[^}]*\}')
 COMPANION_DIRS = ('.claude-companions/shared', 'references')
+SKIP_DIRS = {'.git', 'node_modules', 'vendor', 'worktrees', '.next', 'dist', 'build'}
 
 
 def fenced_lines(lines):
@@ -101,8 +115,20 @@ def is_possessive(owner):
     return owner.endswith(("'s", '’s')) or owner == 'its'
 
 
+def read_doc(path):
+    return path.read_text(encoding='utf-8', errors='replace')
+
+
+def is_utf8(path):
+    try:
+        path.read_bytes().decode('utf-8')
+    except UnicodeDecodeError:
+        return False
+    return True
+
+
 def unfenced_lines(path):
-    lines = path.read_text(encoding='utf-8').split('\n')
+    lines = read_doc(path).split('\n')
     for number, (line, fenced) in enumerate(zip(lines, fenced_lines(lines)), 1):
         if not fenced:
             yield number, line
@@ -215,8 +241,39 @@ def pointer_anchors(line, end):
     return anchors
 
 
-def reachable(root, edges):
-    seen, queue = {root}, [root]
+def instruction_roots(root):
+    found = [root]
+    tracked = subprocess.run(['git', '-C', str(root.parent), 'ls-files', '-z', '--', '*CLAUDE.md'], capture_output=True, text=True)
+    if tracked.returncode == 0:
+        for name in filter(None, tracked.stdout.split('\0')):
+            nested = (root.parent / name).resolve()
+            if nested.name == 'CLAUDE.md' and nested != root and nested.is_file():
+                found.append(nested)
+        return found
+    for folder, subdirs, files in os.walk(root.parent):
+        subdirs[:] = [d for d in subdirs if d not in SKIP_DIRS and not (Path(folder) / d / '.git').exists()]
+        if 'CLAUDE.md' in files:
+            nested = (Path(folder) / 'CLAUDE.md').resolve()
+            if nested != root:
+                found.append(nested)
+    return found
+
+
+def locate(raw, source, root, dirs, checked):
+    if raw.startswith(('~/', '/')):
+        return resolve_pointer(raw, source.parent)[0], False
+    if raw == 'CLAUDE.md' and source != root and source.parent != root.parent and checked:
+        return root, True
+    candidates = [source.parent / raw]
+    if raw.startswith(COMPANION_DIRS):
+        candidates.append(root.parent / raw)
+    if '/' not in raw and (checked or raw.startswith('CLAUDE-')):
+        candidates += [d / raw for d in dirs]
+    return next((c for c in candidates if c.exists()), candidates[-1]), True
+
+
+def reachable(roots, edges):
+    seen, queue = set(roots), list(roots)
     while queue:
         for target in edges.get(queue.pop(), ()):
             if target not in seen:
@@ -228,35 +285,42 @@ def reachable(root, edges):
 def check_companions(root, dirs, errors, warnings):
     companions = sorted(p.resolve() for d in dirs for p in d.glob('*.md') if p.is_file())
     personal = root.parent == (Path.home() / '.claude').resolve()
+    roots = instruction_roots(root)
     edges = {}
-    for source in [root] + companions:
+    for source in roots + [p for p in companions if p not in roots]:
+        checked = source == root or source in companions
+        if checked and not is_utf8(source):
+            warnings.append(f'{source}: not valid UTF-8; undecodable bytes were read as �')
         for number, line in unfenced_lines(source):
             for found in POINTER.finditer(line):
                 raw, anchor = found.group(1), found.group(2)
                 if '*' in raw or is_possessive(owner_word(line, found.start())):
                     continue
-                base = root.parent if raw.startswith(COMPANION_DIRS) else source.parent
-                target, relative = resolve_pointer(raw, base)
+                target, relative = locate(raw, source, root, dirs, checked)
                 if not target.exists():
-                    if raw.startswith(('~/', '/') + COMPANION_DIRS):
+                    if checked and raw.startswith(('~/', '/') + COMPANION_DIRS):
                         errors.append(f'{source}:{number}: points at `{raw}`, which does not exist')
                     continue
                 if target.resolve() != source:
                     edges.setdefault(source, set()).add(target.resolve())
+                if not checked:
+                    continue
                 if personal and relative and raw.startswith(COMPANION_DIRS):
                     warnings.append(f'{source}:{number}: `{raw}` is relative, so a session in another project resolves it against its own folder; write ~/.claude/...')
-                text = target.read_text(encoding='utf-8') if target.is_file() else ''
+                text = read_doc(target) if target.is_file() else ''
                 for name in ([anchor] if anchor else []) + pointer_anchors(line, found.end()):
                     if '{#' + name + '}' not in text:
                         errors.append(f'{source}:{number}: anchor #{name} not found as {{#{name}}} in {target}')
-    reached = reachable(root, edges)
+    reached = reachable(roots, edges)
     for path in companions:
         if path not in reached:
-            errors.append(f'{path}: orphan, no chain of pointers from {root.name} reaches it')
+            errors.append(f'{path}: orphan, no chain of pointers from any CLAUDE.md in {root.parent.name}/ reaches it')
         ids = {}
         for number, line in unfenced_lines(path):
             if ANY_HEADING.match(line) and '{#' not in line:
-                errors.append(f'{path}:{number}: heading lacks an {{#anchor}}: "{line.strip()}"')
+                warnings.append(f'{path}:{number}: heading lacks an {{#anchor}}, so nothing can point at it: "{line.strip()}"')
+            for bad in MALFORMED_ANCHOR.findall(line):
+                errors.append(f'{path}:{number}: malformed anchor {bad}; ids are letters, digits, - and _')
             for name in ANCHOR_ID.findall(line):
                 if name in ids:
                     errors.append(f'{path}:{number}: anchor {{#{name}}} repeats line {ids[name]}, so a pointer to it is ambiguous')
@@ -286,9 +350,9 @@ def report(errors, warnings):
 
 
 def main(argv):
-    if not argv:
+    if not argv or argv[0] in ('-h', '--help'):
         print(__doc__)
-        return 2
+        return 0 if argv else 2
     errors, warnings = [], []
     if argv[0] == '--companions':
         if len(argv) < 2:

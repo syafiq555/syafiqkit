@@ -62,7 +62,7 @@ A project with many task folders (the measured case: 20 folders, 535 KB of `curr
 
 - [ ] 🟡 Sessions still read the one doc a question names in full in about half of test runs (refund and tracker questions, rounds 3 and 4). Options if it matters: a short outline with line ranges at the top of each doc (Anthropic's advice for files over 100 lines), or a hook, which needs the user's call.
 - [ ] 🟡 A `--since <git ref>` flag on `doc_contract.py`, so a legacy project sees errors only for docs touched since a ref.
-- [ ] 🟡 1.533.0 shipped without the score-loop pass the plugin CLAUDE.md asks for on skill changes (the skill edits were one line each telling update-claude-docs and refresh-instructions to run the checker). Run one headless session through `/update-claude-docs` writing a companion pointer and confirm it runs `--companions`.
+- [ ] 🟡 Score loop on the companion check (1.533.0 + 1.535.0), started 06/12/2026 at Syafiq's request: stop at 18/20 or 4 rounds. Rubric, conventions and per-round scores: `decisions/score-loop-companions.md`.
 
 ## Last Session
 

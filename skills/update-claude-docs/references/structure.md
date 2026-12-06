@@ -195,4 +195,6 @@ Each line is a **symptom** (greppable, not the file name). Reader matches their 
 
 **Companion location**: the nearest git-repo root, `shared/` (tracked) or `local/` (gitignored). For global `~/.claude/CLAUDE.md`, ask the VCS whether `~/.claude` is a repo before choosing `~/.claude/.claude-companions/shared/` or a sibling; never assume, since that is a per-machine arrangement.
 
+**Pointer path by owner**: a project's CLAUDE.md writes the relative `.claude-companions/shared/CLAUDE-<topic>.md`, which every teammate's checkout resolves. The personal `~/.claude/CLAUDE.md` loads in every project, so it writes `~/.claude/.claude-companions/shared/...`: a relative path there resolves against whichever project the session is in. Add `#<anchor>` when one section answers the moment. `doc_contract.py --companions` checks both.
+
 **When to add rows later**: If a new row fits the indexed categories, add its symptom to the matching index line in the parent. If it's a new category, add a new index line + create the section in the companion.

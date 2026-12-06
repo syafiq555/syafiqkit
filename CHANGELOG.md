@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.536.0
+
+**The CLAUDE.md companion check now works on project repos, not only on a personal `~/.claude` setup.**
+- Run `python3 -I <plugin>/skills/task-summary/scripts/doc_contract.py --companions <your CLAUDE.md>`, or `--help` for exactly what it checks.
+- It follows pointers from every CLAUDE.md in the repo (`app/CLAUDE.md`, `resources/js/CLAUDE.md`), counts bare-name index rows such as `CLAUDE-auth.md`, and resolves `references/x.md` from the citing file's own folder. On a real project with 47 companions this took the report from 160 errors to the 5 that were genuinely broken: companions pointing at `CLAUDE.md#…` sections the root file no longer has.
+- A heading without `{#anchor}` is now a warning, not an error: an old project's unanchored headings are listed without blocking. `/update-claude-docs` and `/refresh-instructions` still fix the ones on lines they wrote.
+- Also reported now: a malformed anchor (`{#a b}`), and a file that is not valid UTF-8 (a warning instead of a crash).
+- Not checked, on purpose: a bare file name that resolves nowhere (it may be another repo's file), `*` globs, and `§ Heading` text pointers.
+- `/condense-claude-md` runs the check in its Verification step after any split, cut or move. `/read-summary` opens the session you name ("check our yesterday session in X") before asking which one you meant.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing earlier becomes invalid.
+
 ## 1.535.0
 
 **The CLAUDE.md companion check (`doc_contract.py --companions`, from 1.533.0) now catches more broken routing and no longer misadvises project repos.**

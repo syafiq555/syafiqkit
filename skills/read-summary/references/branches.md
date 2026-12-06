@@ -8,6 +8,10 @@ A document the work rests on that exists only as a PDF, scan, photo or screensho
 
 ## Investigation details {#investigation}
 
+### A question that names a past session {#past-session}
+
+Transcripts live in `~/.claude/projects/<repo-path-with-dashes>/*.jsonl`. List the sessions in the named window by their typed user prompts (skip tool results, skill bodies and cross-session messages), pick the one whose prompts share the question's subject words ("claude.md", "mechanism", "structure" point at a doc-structure session, not at a session that merely edited CLAUDE.md), and read that session's last few assistant summaries before answering. The question's vague word ("this mechanism") usually names what that session built, and "is ours like this" asks you to compare it against the thing the working directory owns (asked from `~/.claude`, "our claude.md" is the personal `~/.claude/CLAUDE.md` and its companions, not the other repo's). Ask which session only when two candidates survive that read, and quote each one's opening prompt in the options. Measured 06/12/2026: a headless run found the right session (`d993b994`, index-first task-doc routing), never opened it, and asked the user which of three mechanisms they meant.
+
 Video soundtrack: reuse an installed speech-to-text model before installing another, such as the `mlx_whisper` that `motion-clip`'s setup installs at `~/.local/share/motion-clip/venv/bin/mlx_whisper`. It is not on PATH, so `which` finds nothing (29/11/2026: a second copy was built in `/tmp` after a `which` search).
 
 Status list built from chat or tracker text (28/11/2026: a stuck-rows list drafted from each tracker cell's last lines had 4 of 9 rows wrong, one a "list all products" row whose products had been live for 11 days; the user stopped the send with "when reading chat always verify via task docs").
