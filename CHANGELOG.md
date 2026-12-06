@@ -1,17 +1,17 @@
 # Changelog
 
+## 1.534.0
+
+**`/casual-message` now cites a clause from a signed quotation or contract as a tight screenshot, not pasted text.**
+- The picture is cropped to just the clause and attached, and the message says in plain words what it shows.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing earlier becomes invalid.
+
 ## 1.533.0
 
 **The task-doc checker now also checks a CLAUDE.md and its companion files.**
 - Run `python3 -I <plugin>/skills/task-summary/scripts/doc_contract.py --companions ~/.claude/CLAUDE.md`. It reports a 📖 pointer to a missing file, a `#anchor` the target lacks, a companion nothing points to, a companion heading without `{#anchor}`, and a relative companion path, which a session in another project reads from its own folder.
 - Companion folders default to `.claude-companions/shared` and `references` beside the file; pass others after it.
 - `/update-claude-docs` runs it after writing a pointer or companion, and `/refresh-instructions` holds a CLAUDE.md with companions to 0 errors.
-- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing earlier becomes invalid.
-
-## 1.533.0
-
-**`/casual-message` now cites a clause from a signed quotation or contract as a tight screenshot, not pasted text.**
-- The picture is cropped to just the clause and attached, and the message says in plain words what it shows.
 - Update with `claude plugin update syafiqkit@syafiqkit`. Nothing earlier becomes invalid.
 
 ## 1.532.0
