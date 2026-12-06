@@ -36,10 +36,10 @@ After indexing is switched on, submit the sitemap in Search Console; it needs wh
 
 ### Hiding the login page
 
-A hidden login address (WPS Hide Login: signed out, `wp-login.php` and `/wp-admin/` answer 404, staff use a private slug) is a common team SOP, but on a shop it protects less than it reads: customers sign in on the shop's account page with the same kind of password, so limiting failed logins covers both forms where hiding covers one. When the team still wants it hidden, check what would print the private slug, since WordPress rewrites every login URL to it:
+A hidden login address (WPS Hide Login: `wp-login.php` and `/wp-admin/` answer 404 when signed out; staff use a private slug) is a common team SOP, but on a shop it protects less than it reads: customers sign in on the account page with the same kind of password, so limiting failed logins covers both forms where hiding covers one. If the team still hides it, check what would print the private slug, since WordPress rewrites every login URL to it:
 
 - Any public page or template that calls `wp_login_url()` or links `wp-login.php` (a "Log in" button on a members area): point it at the shop's account page instead.
 - WordPress's own new-user email ("To set your password, visit...") links the private slug; for anyone who isn't staff, filter `wp_new_user_notification_email` to the shop's lost-password page with the same key.
 - Signed out, an email deep link into wp-admin or an expired session shows "not found", not a login form: tell staff in the user guide.
-- Test suites and capture scripts sign in at `wp-login.php`, and a script that copies production's or staging's active plugins into a local site copies the hider too: keep it out of local and say so where the tests are documented.
+- Test suites and capture scripts sign in at `wp-login.php`; a script that copies production's or staging's active plugins into a local site copies the hider too, so keep it out of local and say where the tests are documented.
 - Staff get the address privately, and shared documents (user guide, test sheets) say "the sign-in address we sent you" rather than printing it.

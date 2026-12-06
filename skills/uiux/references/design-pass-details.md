@@ -2,21 +2,17 @@
 
 Detail behind the design-pass steps in `SKILL.md`. Each section is read at the moment its pointer in SKILL.md names, not before. Paths are relative to this file's folder (`references/`), as in the other reference files.
 
+## Finding the page (step 0)
+
+Measuring needs a URL a browser can open: the project's served URL (its `CLAUDE.md`, a `Run locally:` line, `.env` `APP_URL`, a Herd `*.test` host), started if it isn't running. A signed-in screen needs a saved login (`--storage-state`), made per account right before each batch; `check-render` exits 2 on a sign-in page, and `impeccable detect` needs a `--cdp` route behind one. Record `Run locally:` and `Signed-in state:` lines in the frontend `CLAUDE.md`, beside `Token lint:`, so the next session doesn't rediscover them. An email or static page renders from its `.html` file.
+
+**A state that only a journey reaches** (sign up and a code, then a pick step, then a pre-filled form) has no URL a saved login opens. Capture it from a throwaway copy of the feature's own end-to-end spec: insert a full-page screenshot at each state, at a phone and a desktop viewport, wait about two seconds before each (an entrance fade captures blank), run the copy, then delete it. The spec's own fixtures and cleanup do the seeding. When the insertion is scripted, the screenshot paths contain `/`, so use another substitution delimiter. `check-render` stays the default wherever a URL reaches the state.
+
 ## Saved login (step 0)
 
 Make one per account with `LOGIN_PASSWORD=… node ../scripts/save-login.mjs --url <login page> --email <login> --out <file>`, right before each batch (or take the file from the project's e2e setup). `check-render` then takes `--storage-state <file>`.
 
 `impeccable detect` takes no saved login: behind one it reads the page through `--cdp` from a Chromium signed in with that file (steps: `../../impeccable/reference/critique.md` § Assessment B, the paragraph ending "close that browser afterwards"), because a source-file scan runs regex rules only.
-
-## Laptop widths and clickthrough (step 4)
-
-Why a shared header or nav also runs `--widths 1024,1366`: the default widths (320 to 1280) and `taste`'s gate (1440, 390) both skip laptop widths, where a desktop menu runs out of room. Every language's labels get their own run, since a longer one collides first. 25/11/2026: a shop menu overlapped its header button at 1024 to 1439 px in English while every default check passed.
-
-Clickthrough: `node ../scripts/record-clickthrough.mjs <url> --steps steps.json` at a phone and a desktop width. Read its frame sheets for a control that greys, a label that flashes or a card that jumps after a click; no still capture shows those. The steps format is in `../scripts/README.md`.
-
-## Showing on a phone (step 6)
-
-A path or Markdown image sent to a user on a phone (Remote Control, the mobile app) renders as "Load Image", and tapping it asks to open a Mac path as a web link. The gallery pane is desktop-only. Send the pictures with `SendUserFile` (`display: render`). 22/11/2026: the user asked twice to see the shots.
 
 ## Reading an app's language (before the first edit)
 
@@ -29,19 +25,9 @@ A path or Markdown image sent to a user on a phone (Remote Control, the mobile a
 
 `node scripts/probe-design-system.mjs <repo root>` lists the token sources, the shared components with how often each is used, the files carrying raw colours, arbitrary values and inline styles, and whether a token lint exists. The brief names the atoms it found that this surface must reuse.
 
-## Finding the page (step 0)
-
-Measuring needs a URL a browser can open: the project's served URL (its `CLAUDE.md`, a `Run locally:` line, `.env` `APP_URL`, a Herd `*.test` host), started if it isn't running. A signed-in screen needs a saved login (`--storage-state`), made per account right before each batch; `check-render` exits 2 on a sign-in page, and `impeccable detect` needs a `--cdp` route behind one. Record `Run locally:` and `Signed-in state:` lines in the frontend `CLAUDE.md`, beside `Token lint:`, so the next session doesn't rediscover them. An email or static page renders from its `.html` file.
-
-**A state that only a journey reaches** (sign up and a code, then a pick step, then a pre-filled form) has no URL a saved login opens. Capture it from a throwaway copy of the feature's own end-to-end spec: insert a full-page screenshot at each state, at a phone and a desktop viewport, wait about two seconds before each (an entrance fade captures blank), run the copy, then delete it. The spec's own fixtures and cleanup do the seeding. When the insertion is scripted, the screenshot paths contain `/`, so use another substitution delimiter. `check-render` stays the default wherever a URL reaches the state.
-
 ## Detector commands (step 2)
 
 Run on the before page: `../impeccable/scripts/impeccable detect <page>`, and `taste`'s review path. Inside an app that is `app-kit/scripts/inspect.mjs --app <page>` and `app-kit/scripts/lint.mjs --app <changed source files or folders>` (both live under `uiux`, not `../taste`; lint reads source, so a URL returns "Not found"). On a marketing page (landing, company site, portfolio), `../taste/scripts/consistency.mjs <page> --profile <temp dir> --quick` and `../taste/scripts/copy-lint.mjs`. Signed out is not marketing: a sign-up, login, invite, apply or payment step is an app screen and takes the app path, since `consistency.mjs` grades it on landing-page rules (hero, h1, "needs a visual", page margins) and buries its few real findings (01/12/2026: 28 to 39 FAILs per direction on an apply step, two of them real). When the user said "design skills" (or "use all"), `impeccable`'s critique joins in the same pass: its `detect` output plus `Read` `../impeccable/reference/critique-rubric.md`, scored against the before page.
-
-## Captures (step 4)
-
-`scripts/check-render.mjs` captures 320, 375, 768 and 1280 px in each colour scheme and measures what a model reading a screenshot keeps missing; its check table, with each level, is in `scripts/README.md`. Captures go to a temp folder unless `--out` names one.
 
 ## Shop storefront home (step routing)
 
@@ -54,3 +40,17 @@ A dev-server page of the real components (SKILL.md § Scope and Blast Radius) sh
 ## New look: the deal
 
 Palette, type and layout language come from a script: `app-kit/scripts/draw.mjs --app` for screens inside an app (sheet: `app-kit/references/app-screens.md`), `taste`'s own deal for a public page. A deal that returns the style the app already uses is redealt (`draw.mjs` with another `--kind`). It is shown as two or three real screens beside today's, for the user to pick or reject.
+
+## Captures (step 4)
+
+`scripts/check-render.mjs` captures 320, 375, 768 and 1280 px in each colour scheme and measures what a model reading a screenshot keeps missing; its check table, with each level, is in `scripts/README.md`. Captures go to a temp folder unless `--out` names one.
+
+## Laptop widths and clickthrough (step 4)
+
+Why a shared header or nav also runs `--widths 1024,1366`: the default widths (320 to 1280) and `taste`'s gate (1440, 390) both skip laptop widths, where a desktop menu runs out of room. Every language's labels get their own run, since a longer one collides first. 25/11/2026: a shop menu overlapped its header button at 1024 to 1439 px in English while every default check passed.
+
+Clickthrough: `node ../scripts/record-clickthrough.mjs <url> --steps steps.json` at a phone and a desktop width. Read its frame sheets for a control that greys, a label that flashes or a card that jumps after a click; no still capture shows those. The steps format is in `../scripts/README.md`.
+
+## Showing on a phone (step 6)
+
+A path or Markdown image sent to a user on a phone (Remote Control, the mobile app) renders as "Load Image", and tapping it asks to open a Mac path as a web link. The gallery pane is desktop-only. Send the pictures with `SendUserFile` (`display: render`). 22/11/2026: the user asked twice to see the shots.

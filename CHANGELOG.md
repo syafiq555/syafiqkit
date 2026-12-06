@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.534.1
+
+**`/uiux` keeps all of its rules after a long session again.**
+- Its main file had grown past the length that survives when a long conversation is compacted, so the last few rules (scanning, wording, controls beside what they change) could silently drop. It now fits.
+- Detail that serves one moment moved into the reference that moment already opens: the "where to be distinctive" reasoning, the reading-research-returns rule, and the reproduction limits. Every approval stop, the shipping and deleting rules, and every self-check stayed in the main file.
+- The references were tidied in the same pass: steps now run in the order the design pass uses, repeats were folded, a few script paths were fixed, and the app-screen sheet lost three repeated passages. No rule was removed.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing earlier becomes invalid.
+
 ## 1.534.0
 
 **`/casual-message` now cites a clause from a signed quotation or contract as a tight screenshot, not pasted text.**

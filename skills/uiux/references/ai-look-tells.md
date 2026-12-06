@@ -1,6 +1,6 @@
 # Tells of a generic AI-built UI
 
-Read this when a design feels competent and forgettable, or when reviewing a screen for "does this look defaulted". These are examples of the pattern, not an exhaustive ban list: lists like this date within months, and the real test is the five questions in `SKILL.md` (Swap, Squint, Signature, Token, Exclude). A tell that survives the test because the surface's audience and job asked for it is not a defect.
+Read this when a design feels competent and forgettable, or when reviewing a screen for "does this look defaulted". These are examples of the pattern, not an exhaustive ban list: lists like this date within months, and the real test is the five questions in the `## Five questions` section below. A tell that survives the test because the surface's audience and job asked for it is not a defect.
 
 Each tell is common because it is the statistically safest answer to "make this look designed". That is also why a reader recognises it at a glance and stops trusting the page.
 
@@ -62,5 +62,11 @@ When you recognise one, ask what your audience, subject and job would choose ins
 ## Five questions
 
 Five questions test whether something was shaped or defaulted: **Swap** the typeface or layout with a default one, would anyone notice? **Squint**: does hierarchy survive? **Signature**: point to the element carrying this product's character. **Token**: do the variable names belong to this world or any project? **Exclude**: name an audience this direction would be wrong for; a look that suits everyone was chosen by nobody.
+
+## The tension: where distinctiveness goes {#tension}
+
+Matching the app fights being distinctive: unchecked, it inherits templated defaults, and "be distinctive" alone produces a page that matches nothing. Core workflow pages can stand out; sidebars, modals and settings inherit. A brief that pins a direction (brand refresh, new component system) makes consistency win.
+
+Without neighbours to anchor against, ask whether the screen was shaped by its audience, subject and job or defaulted (`#stock-looks` above). A screen called boring, plain, flat, busy or default, or one with "no focal point", gets the move for that complaint (`composition-moves.md`, read before choosing; a vague "meh" is diagnosed from the blur captures first).
 
 Adapted from `frontend-design` skill (Apache-2.0) and `superdesign` skill (MIT).

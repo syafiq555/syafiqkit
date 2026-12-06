@@ -4,7 +4,7 @@ Read this when a brief lists everything a user needs to know, or when a screen i
 
 ## How people actually look at a screen
 
-Eye-tracking finds four patterns. The **F-pattern** (first lines and the left edge) is what people fall back to on a wall of undifferentiated text, and it is the least effective, because everything below the first paragraph is skipped. The **layer-cake** pattern (headings and subheadings, dipping into a chunk only when its heading earns it) is the most effective short of reading everything. Design for the layer-cake: chunk content under headings that say what the chunk contains, front-load the label with the word the user is looking for, and make links and buttons describe their destination rather than "click here" or "more".
+Eye-tracking finds several patterns; two matter here. The **F-pattern** (first lines and the left edge) is what people fall back to on a wall of undifferentiated text, and it is the least effective, because everything below the first paragraph is skipped. The **layer-cake** pattern (headings and subheadings, dipping into a chunk only when its heading earns it) is the most effective short of reading everything. Design for the layer-cake: chunk content under headings that say what the chunk contains, front-load the label with the word the user is looking for, and make links and buttons describe their destination rather than "click here" or "more".
 
 ## Hierarchy
 
