@@ -10,7 +10,7 @@ export const state = {
   docsRun: 0,
   docsLoading: null,
   cwd: '',
-  docsFrom: { cwd: '', isHome: false, scanCutAtDepth: 0 },
+  docsFrom: { cwd: '', isHome: false, scanCutAtDepth: 0, settingsNote: '' },
   home: '',
   now: 0,
   filter: '',

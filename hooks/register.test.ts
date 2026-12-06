@@ -1,7 +1,7 @@
 import { expect, test } from 'claude-code/testing'
-import { clipPath, cutLineAt, shownOffset, withCutLine } from './src/core/format.js'
+import { clipPath, cutLineAt, shownOffset, taskDocShrinkRequest, withCutLine } from './src/core/format.js'
 import { entriesOfText } from './src/docs/markdown.js'
-import { countLines, nestedListName, parseTokenCounts } from './src/docs/discovery.js'
+import { countLines, globToRegExp, nestedListName, parseTokenCounts, taskDocPatternsOf } from './src/docs/discovery.js'
 import { foldLabel, folderTree, scanCutNote, sourceLabel, treeRows } from './src/views/list.js'
 
 test('a nested CLAUDE.md row is named by its folder, and a long one drops whole leading folders', () => {
@@ -4284,4 +4284,136 @@ test('a session in the home folder never looks above it', async ($, on) => {
   })
   expect(await texts(ui, /^No tasks\/ folder in test\.$/)).toBe(1)
   await ui.unmount()
+})
+
+test('task doc patterns: * stays in one folder, ** crosses folders, a leading ./ is dropped', () => {
+  expect(globToRegExp('Knowledge/projects/*.md').test('Knowledge/projects/s3.md')).toBe(true)
+  expect(globToRegExp('Knowledge/projects/*.md').test('Knowledge/projects/s3/shots.md')).toBe(false)
+  expect(globToRegExp('**/notes/*.md').test('a/b/notes/x.md')).toBe(true)
+  expect(globToRegExp('**/notes/*.md').test('notes/x.md')).toBe(true)
+  expect(taskDocPatternsOf('{ "taskDocs": ["./Knowledge/projects/*.md", 3, ""] }')).toEqual(['Knowledge/projects/*.md'])
+  expect(taskDocPatternsOf('{ "taskDocs": "plans/*.md" }')).toEqual(['plans/*.md'])
+  expect(taskDocPatternsOf('{}')).toEqual([])
+})
+
+const settingsTree = (settings: string | null) => {
+  const ws = '/Users/test/ws'
+  const tree: Record<string, any[]> = {
+    [ws]: [dirEntry('.claude'), dirEntry('Knowledge'), dirEntry('Source Code')],
+    [ws + '/.claude']: settings === null ? [] : [fileEntry('syafiqkit.json', 60)],
+    [ws + '/Knowledge']: [fileEntry('README.md', 900), dirEntry('projects')],
+    [ws + '/Knowledge/projects']: [fileEntry('s3-storage.md', 9000), fileEntry('waf.md', 9000), fileEntry('portal.md', 900)],
+    [ws + '/Source Code']: [dirEntry('billing-api')],
+    [ws + '/Source Code/billing-api']: [dirEntry('tasks')],
+    [ws + '/Source Code/billing-api/tasks']: [dirEntry('invoices')],
+    [ws + '/Source Code/billing-api/tasks/invoices']: [fileEntry('current.md', 60)],
+  }
+  return tree
+}
+
+const openWithSettings = async ($: any, on: any, settings: string | null, reads: string[] = [], columns = 100) => {
+  stubSession(on, [], [], [], ['fs.list', 'session.cwd', 'env.get', 'fs.read'])
+  on('session.cwd', () => ({ value: '/Users/test/ws' }))
+  on('env.get', (_$: any, e: any) => ({ value: e.name === 'HOME' ? '/Users/test' : '' }))
+  stubTree(on, settingsTree(settings))
+  on('fs.read', (_$: any, e: any) => {
+    reads.push(e.path)
+    if (String(e.path).endsWith('/.claude/syafiqkit.json')) return { value: settings ?? '' }
+    return { value: '<!--LLM-CONTEXT\nStatus: 🔨 Drafting the deck\n-->\n# T\n' }
+  })
+  stubRender(on)
+  await $.command.run({ command: 'task-docs', args: '' })
+  return $.ui.mount({ ...PANE, surface: 'terminal', props: { ...PANE.props, bodyColumns: columns } })
+}
+
+test('docs a project setting names are task docs: their own group first, flat stem rows with status, in Changed lately, gone from Other docs (issue #40)', async ($, on) => {
+  const reads: string[] = []
+  const ui = await openWithSettings($, on, '{ "taskDocs": ["Knowledge/projects/*.md"] }', reads)
+  expect((await ui.find({ key: 'h-Task docs' }))?.props.label).toBe('▾ TASK DOCS · Knowledge/projects (3)')
+  expect((await ui.find({ key: 'h-Task docs-1' }))?.props.label).toBe('▸ TASK DOCS · nested: Source Code/billing-api (1)')
+  expect(await ui.find({ key: 'fold-projects' })).toBeUndefined()
+  expect(await texts(ui, /^CHANGED LATELY$/)).toBe(1)
+  expect(await texts(ui, /Knowledge\/projects/)).toBeGreaterThan(0)
+  expect(await texts(ui, /Drafting the deck/)).toBeGreaterThan(0)
+  const labels = (await ui.findAll({ type: 'Button' })).map((node: any) => String(node.props.label || '').trim())
+  expect(labels).toContain('s3-storage')
+  expect(labels).toContain('portal')
+  expect(reads.some((path) => path.endsWith('/Knowledge/projects/waf.md'))).toBe(true)
+  expect(reads.some((path) => path.endsWith('/Knowledge/README.md'))).toBe(false)
+  expect((await ui.find({ key: 'h-Other docs' }))?.props.label).toBe('▸ OTHER DOCS (1)')
+  await ui.press({ key: 'h-Task docs' })
+  expect(labels.length).toBeGreaterThan((await ui.findAll({ type: 'Button' })).length)
+  await ui.unmount()
+})
+
+test('a task doc setting that is not JSON says so, and one that matches nothing says so under TASK DOCS', async ($, on) => {
+  const bad = await openWithSettings($, on, '{ taskDocs: ', [], 60)
+  expect(await texts(bad, /is not valid JSON/)).toBeGreaterThan(0)
+  expect((await bad.find({ key: 'h-Other docs' }))?.props.label).toBe('▸ OTHER DOCS (4)')
+  await bad.unmount()
+})
+
+const openWithTree = async ($: any, on: any, settings: string, tree: Record<string, any[]>, read: (path: string) => string = () => '# T\n') => {
+  stubSession(on, [], [], [], ['fs.list', 'session.cwd', 'env.get', 'fs.read'])
+  on('session.cwd', () => ({ value: '/Users/test/ws' }))
+  on('env.get', (_$: any, e: any) => ({ value: e.name === 'HOME' ? '/Users/test' : '' }))
+  stubTree(on, tree)
+  on('fs.read', (_$: any, e: any) => ({ value: String(e.path).endsWith('syafiqkit.json') ? settings : read(String(e.path)) }))
+  stubRender(on)
+  await $.command.run({ command: 'task-docs', args: '' })
+  return $.ui.mount({ ...PANE, surface: 'terminal' })
+}
+const allText = async (ui: any) => (await ui.findAll({ type: 'Text' })).map((node: any) => [].concat(node.children || []).join('')).join(' ')
+
+test('a task doc pattern that matches nothing says so even when other task docs are listed', async ($, on) => {
+  const ui = await openWithTree($, on, '{ "taskDocs": ["plans/*.md"] }', settingsTree('{}'))
+  expect(await texts(ui, /^TASK DOCS · nested: Source Code\/billing-api \(1\)$/)).toBe(1)
+  expect(await allText(ui)).toContain('No file matches taskDocs in .claude/syafiqkit.json: plans/*.md.')
+  await ui.unmount()
+})
+
+test('one mistyped pattern beside a working one is named, and a pattern matching only docs already listed is not', async ($, on) => {
+  const ui = await openWithTree($, on, '{ "taskDocs": ["Knowledge/projects/*.md", "plans/*.md", "Source Code/**/current.md"] }', settingsTree('{}'))
+  expect(await allText(ui)).toContain('No file matches taskDocs in .claude/syafiqkit.json: plans/*.md.')
+  await ui.unmount()
+})
+
+test('a setting with no taskDocs list says what it should hold', async ($, on) => {
+  const ui = await openWithTree($, on, '{ "taskDocs": 5 }', settingsTree('{}'))
+  expect(await allText(ui)).toContain('has no taskDocs list')
+  await ui.unmount()
+})
+
+test('a pattern reaching into tasks/ never lists a decisions file or a current.md a second time', async ($, on) => {
+  const tree = settingsTree('{}')
+  tree['/Users/test/ws'] = [...tree['/Users/test/ws'], dirEntry('tasks')]
+  tree['/Users/test/ws/tasks'] = [dirEntry('own')]
+  tree['/Users/test/ws/tasks/own'] = [fileEntry('current.md', 60), dirEntry('decisions')]
+  tree['/Users/test/ws/tasks/own/decisions'] = [fileEntry('calls.md', 60)]
+  const ui = await openWithTree($, on, '{ "taskDocs": ["**/*.md"] }', tree)
+  const labels = (await ui.findAll({ type: 'Button' })).map((node: any) => String(node.props.label || '').trim())
+  expect(labels.filter((label) => label === 'calls' || label === 'current').length).toBe(0)
+  expect(labels.some((label) => /TASK DOCS · tasks/.test(label))).toBe(false)
+  await ui.unmount()
+})
+
+test('named docs at the session folder root get their own group, never the tasks/ fold, and over-limit docs are counted in its header', async ($, on) => {
+  const tree = settingsTree('{}')
+  tree['/Users/test/ws'] = [...tree['/Users/test/ws'], dirEntry('tasks'), fileEntry('plan.md', 9000)]
+  tree['/Users/test/ws/tasks'] = [dirEntry('own')]
+  tree['/Users/test/ws/tasks/own'] = [fileEntry('current.md', 60)]
+  const ui = await openWithTree($, on, '{ "taskDocs": ["*.md", "Knowledge/projects/*.md"] }', tree, (path) => (path.endsWith('/s3-storage.md') ? '# T\n' + 'x\n'.repeat(400) : '# T\n'))
+  const labels = (await ui.findAll({ type: 'Button' })).map((node: any) => String(node.props.label || ''))
+  expect(labels).toContain('▾ TASK DOCS · ws (1)')
+  expect(labels).toContain('▾ TASK DOCS · Knowledge/projects (3)  ⚠ 1 over limit')
+  expect(await ui.find({ key: 'fold-tasks' })).toBeDefined()
+  expect((await ui.findAll({ type: 'Button', text: /^\s*plan\s*$/ })).length + labels.filter((label) => label.trim() === 'plan').length).toBeGreaterThan(0)
+  await ui.unmount()
+})
+
+test('the Shrink request for a flat named doc condenses it in place and never asks for a current.md split', () => {
+  const text = taskDocShrinkRequest({ group: 'Task docs', configured: true, path: '/w/Knowledge/projects/s3.md', lines: 420, decisions: [] })
+  expect(text).toContain('condense it in place')
+  expect(text).toContain('do not split it into current.md')
+  expect(text).not.toContain('router')
 })

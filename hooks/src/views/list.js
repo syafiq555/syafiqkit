@@ -159,7 +159,7 @@ export function taskSections(docs) {
 }
 
 export function sessionFolderNote(docs, cwd) {
-  const nearest = docs.find((doc) => doc.group === 'Task docs')
+  const nearest = docs.find((doc) => doc.group === 'Task docs' && !doc.configured)
   if (!nearest || !cwd || !(nearest.source || '').startsWith('parent:')) return ''
   return 'Session folder: ' + shortFolder(nearest.root) + '/' + cwd.slice(nearest.root.length + 1)
 }
@@ -316,7 +316,7 @@ export function listView($, c) {
   const knownColumns = (c.e.props && c.e.props.bodyColumns) || c.e.bodyColumns
   const lineWidth = Math.max(MIN_NAME_WIDTH, knownColumns ? knownColumns - 1 : desktop ? DESKTOP_LEGEND_COLUMNS : paneColumns(c.e) - 1)
   const noteLines = (key, text) => wrapWords(text, lineWidth).map((line, index) => Text({ key: key + index, dimColor: true, wrap: 'truncate-end', children: line }))
-  const cutRow = cutAt ? noteLines('list-cut', scanCutNote()) : []
+  const cutRow = [...(cutAt ? noteLines('list-cut', scanCutNote()) : []), ...(state.docsFrom.settingsNote ? noteLines('list-settings', state.docsFrom.settingsNote) : [])]
   const rows = [topRow(''), ...sessionRow(''), filterField(''), ...cutRow]
   if (needle) {
     const found = [...state.docs, ...state.docs.filter(isSkill).flatMap(referenceRows)].filter((doc) =>
@@ -409,6 +409,10 @@ export function listView($, c) {
   }
   const drawFolders = (group, docs, keyPart, foldPart) => {
     const folders = group === 'Task docs' ? taskFolders(docs) : chainSections(docs)
+    if (folders.length === 1 && docs.every((doc) => doc.configured)) {
+      folders[0].docs.forEach((doc) => push(docRow(c, doc, 'd' + state.docs.indexOf(doc), false, false)))
+      return
+    }
     folders.forEach((folder) => {
       const foldKey = 'dir:' + foldPart + folder.name
       const open = isOpen(foldKey, group === 'Task docs' && foldsByDefault(docs))
@@ -461,16 +465,19 @@ export function listView($, c) {
     }
     if (group === 'Task docs') {
       taskSections(inGroup).forEach((section, index) => {
-        const count = ' (' + section.docs.length + ')'
+        const configured = section.docs.every((doc) => doc.configured)
+        const flagged = configured ? section.docs.filter(isHeavy).length : 0
+        const roomy = lineWidth - '▸ TASK DOCS · '.length - (section.source || '').length - String(section.docs.length).length - 3 >= ('  ⚠ ' + flagged + ' over limit').length
+        const count = ' (' + section.docs.length + ')' + (flagged ? '  ⚠ ' + flagged + (roomy ? ' over limit' : '') : '')
         const title = 'TASK DOCS' + (section.source ? ' · ' + sourceLabel(section.source, lineWidth - '▸ TASK DOCS · '.length - count.length) : '') + count
         const key = 'h-' + group + (index ? '-' + index : '')
-        if (!index) {
+        if (!index && !configured) {
           pushHeader(header(key, title))
           drawFolders(group, section.docs, '', section.source ? section.root + ':' : '')
           return
         }
         const sectionKey = 'grp:' + section.root
-        const open = isOpen(sectionKey, true)
+        const open = isOpen(sectionKey, configured ? foldsByDefault(section.docs) : true)
         pushHeader(
           foldHeader(key, title, open, () => {
             state.collapsed[sectionKey] = open

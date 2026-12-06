@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.540.0
+
+**Task docs kept as single files outside `tasks/` now get the size bar, status and Changed lately in `/task-docs`.**
+- If your project keeps one `.md` per task somewhere other than `tasks/<domain>/<feature>/current.md` (for example `Knowledge/projects/<slug>.md`), name them in a file `.claude/syafiqkit.json` in the folder you start Claude from:
+  ```json
+  { "taskDocs": ["Knowledge/projects/*.md"] }
+  ```
+  `*` matches inside one folder, `**` across folders (`"**/notes/*.md"`), and a single string works as well as a list.
+- Those docs then get their own group, `TASK DOCS · Knowledge/projects (40)  ⚠ 3 over limit`, listed above repos further down, with the same row as any task doc: line count against 300 with a bar, the status mark and words from the doc's `Status:` line, and its age. They join CHANGED LATELY and the "over the size limit · show" count, and leave OTHER DOCS.
+- Rows show the file name without `.md`. Over-limit docs sort first. Shrink on such a doc asks Claude to condense it in place and never to split it into `current.md` and `decisions/`.
+- A setting that is not valid JSON, has no `taskDocs` list, or names a pattern that matches no file says so in one line at the top of the list, naming the pattern.
+- Without the file nothing changes, and the list still opens before any doc is read: the setting is the only file read before it opens.
+- Not yet: the setting is read only in the folder you start Claude from, not its parents; `{a,b}` brace patterns are not supported; `/read-summary`, `/done` and `/task-summary` do not read it yet.
+- Update with `claude plugin update syafiqkit@syafiqkit`, then `/reload-plugins` or a new session. Nothing earlier becomes invalid.
+
 ## 1.539.1
 
 **The CLAUDE.md companion check no longer reports false errors on a project repo.**

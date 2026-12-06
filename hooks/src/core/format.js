@@ -434,7 +434,20 @@ export function condenseFileRequest(doc, file) {
   )
 }
 
+export function flatTaskDocShrinkRequest(doc) {
+  return (
+    'Use the condense-task-doc skill on ' +
+    doc.path +
+    '. It is ' +
+    doc.lines +
+    ' lines (limit ' +
+    TASK_DOC_MAX_LINES +
+    '). This project keeps one file per task doc (named in .claude/syafiqkit.json taskDocs), so condense it in place and do not split it into current.md and decisions/. Keep every decision, figure, name and quote. If it is still over the limit afterwards, say so. Verify the result before reporting.'
+  )
+}
+
 export function taskDocShrinkRequest(doc) {
+  if (doc.configured) return flatTaskDocShrinkRequest(doc)
   const sizes = []
   if (typeof doc.lines === 'number' && doc.lines > TASK_DOC_MAX_LINES) sizes.push('current.md is ' + doc.lines + ' lines (index limit 300)')
   const big = oversizedDecisions(doc)

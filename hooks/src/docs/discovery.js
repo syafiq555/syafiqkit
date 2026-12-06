@@ -204,6 +204,85 @@ export async function scanFolders($, cwd, home) {
   return { nested: nested.sort(byPath), others: others.sort(byPath), taskRoots: taskRoots.sort(), cutAtDepth }
 }
 
+export const TASK_DOC_SETTINGS = '.claude/syafiqkit.json'
+
+export function globToRegExp(pattern) {
+  let out = ''
+  for (let index = 0; index < pattern.length; index += 1) {
+    const char = pattern[index]
+    if (char === '*' && pattern[index + 1] === '*') {
+      index += 1
+      if (pattern[index + 1] === '/') {
+        index += 1
+        out += '(?:.*/)?'
+      } else out += '.*'
+    } else if (char === '*') out += '[^/]*'
+    else if (char === '?') out += '[^/]'
+    else out += char.replace(/[.+^${}()|[\]\\]/g, '\\$&')
+  }
+  return new RegExp('^' + out + '$')
+}
+
+export function taskDocPatternsOf(text) {
+  const raw = JSON.parse(text)?.taskDocs
+  const list = Array.isArray(raw) ? raw : typeof raw === 'string' ? [raw] : []
+  return list
+    .filter((pattern) => typeof pattern === 'string' && pattern.trim())
+    .map((pattern) => pattern.trim().replace(/\\/g, '/').replace(/^\.?\/+/, ''))
+}
+
+export async function readTaskDocSettings($, cwd) {
+  const name = TASK_DOC_SETTINGS.split('/').pop()
+  const present = (await safeList($, cwd + '/.claude')).some((entry) => entry.kind === 'file' && entry.name === name)
+  if (!present) return { patterns: [], note: '' }
+  try {
+    const patterns = taskDocPatternsOf(String((await hostFsRead($, cwd + '/' + TASK_DOC_SETTINGS)) || '').replace(/^\uFEFF/, ''))
+    return { patterns, note: patterns.length ? '' : TASK_DOC_SETTINGS + ' has no taskDocs list, e.g. { "taskDocs": ["Knowledge/projects/*.md"] }.' }
+  } catch {
+    return { patterns: [], note: TASK_DOC_SETTINGS + ' is not valid JSON, so the task docs it names are not listed.' }
+  }
+}
+
+export function configuredTaskDocs(others, patterns, cwd) {
+  if (!patterns.length) return []
+  const tests = patterns.map(globToRegExp)
+  return others
+    .filter((doc) => tests.some((test) => test.test(doc.label)))
+    .map((doc) => {
+      const folder = doc.relDir || ''
+      const name = doc.name.replace(/\.md$/i, '')
+      return {
+        group: 'Task docs',
+        source: folder || cwd.split('/').filter(Boolean).pop() || '/',
+        root: (folder ? cwd + '/' + folder : cwd) + '#taskDocs',
+        label: name,
+        name,
+        scope: '',
+        path: doc.path,
+        size: doc.size,
+        mtime: doc.mtime,
+        decisions: [],
+        configured: true,
+      }
+    })
+}
+
+export function placeTaskDocs(found, configured) {
+  const own = found.filter((doc) => !doc.source)
+  return [...own, ...configured, ...found.filter((doc) => doc.source)]
+}
+
+export function unmatchedPatterns(others, patterns) {
+  return patterns.filter((pattern) => {
+    const test = globToRegExp(pattern)
+    return !others.some((doc) => test.test(doc.label))
+  })
+}
+
+export function taskDocPaths(docs) {
+  return new Set(docs.flatMap((doc) => [doc.path, ...(doc.decisions || []).map((file) => file.path)]))
+}
+
 export async function findCompanionFiles($, cwd, home) {
   const folders = [
     { dir: home + '/.claude/.claude-companions/shared', scope: 'companion' },
@@ -282,6 +361,7 @@ export async function discover($) {
   state.cwd = cwd
   const home = (await homeOf($)).replace(/(.)\/+$/, '$1')
   const scan = scanFolders($, cwd, home)
+  const settings = cwd === home ? Promise.resolve({ patterns: [], note: '' }) : readTaskDocSettings($, cwd)
   const groups = await Promise.all([
     Promise.all([findAllTaskDocs($, cwd, home), scan.then((found) => findDeepTaskDocs($, cwd, cwd === home ? [] : found.taskRoots))]).then((parts) => parts.flat()),
     Promise.all([findInstructionFiles($, cwd, home), scan.then((found) => found.nested), findCompanionFiles($, cwd, home)]).then(
@@ -292,10 +372,16 @@ export async function discover($) {
     findSkills($),
   ])
   const found = await scan
+  const { patterns, note } = await settings
+  const listed = taskDocPaths(groups[0])
+  const configured = configuredTaskDocs(found.others.filter((doc) => !listed.has(doc.path)), patterns, cwd)
+  groups[0] = placeTaskDocs(groups[0], configured)
+  const unmatched = unmatchedPatterns(found.others, patterns)
+  const settingsNote = note || (unmatched.length ? 'No file matches taskDocs in ' + TASK_DOC_SETTINGS + ': ' + unmatched.join(', ') + '.' : '')
   const covered = new Set(groups.flat().flatMap((doc) => [doc.path, ...[...(doc.references || []), ...(doc.decisions || [])].map((file) => file.path)]))
   const others = cwd === home ? [] : found.others.filter((doc) => !covered.has(doc.path))
   const docs = [...groups.flat(), ...others]
-  docs.from = { cwd, isHome: cwd === home, scanCutAtDepth: found.cutAtDepth }
+  docs.from = { cwd, isHome: cwd === home, scanCutAtDepth: found.cutAtDepth, settingsNote }
   return docs
 }
 
