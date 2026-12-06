@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.534.3
+
+**`/uiux`'s motion check now names its two exceptions.** Animate `transform` and `opacity` only, except `clip-path` and `height` on an accordion (which has no transform equivalent), the same exceptions `/emil-animate` allows. An accordion that opens by animating its height no longer fails the check.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing earlier becomes invalid.
+
 ## 1.534.2
 
 **`/uiux` review fixes after the 1.534.1 refresh.**

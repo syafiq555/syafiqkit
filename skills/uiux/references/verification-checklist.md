@@ -42,7 +42,7 @@ Every interactive element shows, visibly and distinctly:
 
 ## Motion
 
-- Animate `transform` and `opacity` only; animating layout properties (width, height, top) forces reflow and stutters on phones.
+- Animate `transform` and `opacity` only; animating layout properties (width, height, top) forces reflow and stutters on phones. The two exceptions are `emil-animate`'s: `clip-path`, and `height` on an accordion, which has no transform equivalent.
 - Durations come from shared tokens chosen by distance and complexity: a small state change lands around 150 to 200ms, a full-panel move longer. One duration copied onto every transition is the defect, not a value outside that range. A page-load sequence is one orchestrated moment, not an effect on every element.
 - Every animation respects `prefers-reduced-motion`. Anything that rotates or advances on its own (a carousel, a ticker, a countdown) has a visible pause control and stops on focus, on hover and under reduced motion.
 
