@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.543.0
+
+**A batch of social posts or films is a system with variations, not one template with new words.**
+- New `_shared/references/series-variation.md`: what a series keeps fixed (brand, safe zone, claims, voice) and what each piece varies (colour order, focal device, story structure, caption style, credibility move, honest real-story format, picture material including free stock footage for mood, a recurring series format). Neighbouring pieces differ on at least two.
+- Before a batch, one `haiku` agent per style family (captions, story structures, honest real-story formats, expert creators in the domain, brand series) returns real examples with URLs and contact sheets, and the moves feed the build.
+- `carousel-builder`, `motion-clip` and `product-still` point at it when making more than one piece; `score-loop` judges a varied batch on the shared system, never on matching layouts.
+- Stock clips: check each clip's own licence, since Mixkit carries a Free and a Restricted stock video licence.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing earlier becomes invalid.
+
 ## 1.542.0
 
 **The Google Sheets/Drive tool can make folders, so several files go to someone as one link.**
