@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.544.0
+
+**Free 3D art in exact brand colours, still or moving, with real light and shadow.**
+- New `product-still/scripts/blender3d.py` renders brand-coloured 3D objects with Blender as a Python package: icons (invoice, calendar, coins, payment, receipt, house, envelope, people, a big tick), a round stamp with extruded text, a document as stacked 3D paper carrying its real words, and a phone holding a real screenshot. Every render has a transparent background and a soft shadow. Colours come from a `brand.json` of the product's tokens.
+- New `product-still/scripts/blender3d_anim.py` renders the paper dropping in and landing with a bounce, as numbered PNG frames that a `motion-clip` film plays as `footage`. A tall frame lets the object enter from above without a hard edge.
+- New `product-still/references/blender-3d.md` covers the one-time `pip install bpy` setup, run commands and timings, and how to place 3D so it reads native: one big hero object cropped by an edge, the object carrying the content, one light and shadow style throughout. It also records why AI clay art, stock icon packs, Spline's free plan and three.js lighting were each rejected.
+- `motion-clip` points at it for moving 3D: a still object held through a whole act reads as frozen.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing earlier becomes invalid.
+
 ## 1.543.0
 
 **A batch of social posts or films is a system with variations, not one template with new words.**
