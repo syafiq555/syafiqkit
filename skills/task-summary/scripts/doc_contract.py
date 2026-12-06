@@ -32,7 +32,8 @@ target; a companion no chain of pointers from any of the repo's CLAUDE.md files 
 companions citing only each other do not count); an anchor id used twice in one companion; a malformed anchor
 such as {#a b}.
 Warnings: a companion heading (## to ####) without {#anchor}, since nothing can point at it; a file that is not
-valid UTF-8; and, only for the personal ~/.claude/CLAUDE.md, a relative companion path, which a session in
+valid UTF-8; two companions whose headings share three or more topic words found in no other companion while
+neither names the other (they want `Not here:` lines); and, only for the personal ~/.claude/CLAUDE.md, a relative companion path, which a session in
 another project resolves against its own folder (a project's shared CLAUDE.md keeps relative paths, since a ~/
 path would point teammates at a folder they lack).
 Not checked: a bare name or other relative path that resolves nowhere (it may name another repo's file), `*`
@@ -61,6 +62,12 @@ ANCHOR_ID = re.compile(r'\{#([A-Za-z0-9_-][A-Za-z0-9_.-]*)\}')
 MALFORMED_ANCHOR = re.compile(r'\{#(?![A-Za-z0-9_-][A-Za-z0-9_.-]*\})[^}]*\}')
 COMPANION_DIRS = ('.claude-companions/shared', 'references')
 SKIP_DIRS = {'.git', 'node_modules', 'vendor', 'worktrees', '.next', 'dist', 'build'}
+HEADING_WORD = re.compile(r'[a-z][a-z-]{4,}')
+GENERIC_WORDS = set('''about after against agent access before between browser check claude client command could
+doesn every environment file files first fixed from have hidden incidents into isn layout nothing notes only other
+output phone project read reading rule rules runtime search section syntax system their there these thing those
+through under using when where which while with without would your'''.split())
+OVERLAP_WORDS = 3
 
 
 def fenced_lines(lines):
@@ -283,6 +290,29 @@ def reachable(roots, edges):
     return seen
 
 
+def heading_topics(text):
+    found = set()
+    for heading in re.findall(r'^#{2,4} (.+)$', text, re.M):
+        heading = re.sub(r'\{#[^}]*\}|`[^`]*`', ' ', heading).lower()
+        found |= {w for w in HEADING_WORD.findall(heading) if w not in GENERIC_WORDS}
+    return found
+
+
+def check_overlaps(companions, warnings):
+    texts = {path: read_doc(path) for path in companions}
+    topics = {path: heading_topics(text) for path, text in texts.items()}
+    spread = {}
+    for words in topics.values():
+        for word in words:
+            spread[word] = spread.get(word, 0) + 1
+    for i, first in enumerate(companions):
+        for second in companions[i + 1:]:
+            shared = sorted(w for w in topics[first] & topics[second] if spread[w] == 2)
+            linked = second.name in texts[first] or first.name in texts[second]
+            if len(shared) >= OVERLAP_WORDS and not linked:
+                warnings.append(f'{first.name} and {second.name} share heading topics ({", ".join(shared[:5])}) and neither names the other; if they overlap, give each a `Not here: <topic> → <file>` line')
+
+
 def check_companions(root, dirs, errors, warnings):
     companions = sorted(p.resolve() for d in dirs for p in d.glob('*.md') if p.is_file())
     personal = root.parent == (Path.home() / '.claude').resolve()
@@ -313,6 +343,7 @@ def check_companions(root, dirs, errors, warnings):
                     if '{#' + name + '}' not in text:
                         errors.append(f'{source}:{number}: anchor #{name} not found as {{#{name}}} in {target}')
     reached = reachable(roots, edges)
+    check_overlaps(companions, warnings)
     for path in companions:
         if path not in reached:
             errors.append(f'{path}: orphan, no chain of pointers from any CLAUDE.md in {root.parent.name}/ reaches it')

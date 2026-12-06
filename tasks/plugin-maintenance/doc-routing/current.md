@@ -1,5 +1,5 @@
 <!--LLM-CONTEXT
-Status: ✅ Built 1.524.0 to 1.524.2 (05/12/2026), companion check 1.533.0 to 1.536.0 and auto-built index 1.537.0 (06/12/2026); two reader behaviours still open (Next Steps)
+Status: ✅ Built 1.524.0 to 1.524.2 (05/12/2026), companion check 1.533.0 to 1.536.0 and auto-built index 1.537.0, overlap warning 1.538.0 (06/12/2026); one reader behaviour still open (whole read of the named doc)
 Domain: plugin-maintenance/doc-routing (how sessions find and read task docs and CLAUDE.md companions, and the contract writers keep for them); not here: shrinking docs → ../doc-condensation/
 Gotchas (critical; full list in ## Critical Gotchas below):
   - A whole `Read` of a 20 to 40 KB doc costs the session nothing visible, so wording alone does not stop it
@@ -13,7 +13,7 @@ Last updated: 2026-12-06
 ## Quick Start (read this first in next session) {#quick-start}
 
 **Where we are**: sessions route through `tasks/<domain>/CLAUDE.md` and read a doc as outline, context block, Quick Start, then the sections a question needs; a skill writing into a domain of 3+ folders with no index builds one (D-index-first Consequence); writers keep the shape and `task-summary/scripts/doc_contract.py` checks it, erroring when run on one doc of a domain that has no index.
-**Next action**: the `/read-summary` re-run under Next Steps (criterion 8 of the companion loop).
+**Next action**: none required; the open items under Next Steps wait for a session that shows them costing real context.
 **Check a project**: `python3 -I skills/task-summary/scripts/doc_contract.py <repo>/tasks/<domain>` (0 errors expected in a migrated domain); for a CLAUDE.md and its companions, `doc_contract.py --companions <CLAUDE.md>` (D-companions).
 **Test a change**: four headless runs with the user's own `/read-summary` wording, `--plugin-dir` this checkout, `--model sonnet --permission-mode plan`; read each run's tool calls (§ Key Technical Decisions, D-headless-gate).
 **Blocked**: nothing blocked.
@@ -61,10 +61,8 @@ A project with many task folders (the measured case: 20 folders, 535 KB of `curr
 ## Next Steps {#next-steps}
 
 - [ ] 🟡 Sessions still read the one doc a question names in full in about half of test runs (refund and tracker questions, rounds 3 and 4). Options if it matters: a short outline with line ranges at the top of each doc (Anthropic's advice for files over 100 lines), or a hook, which needs the user's call.
-- [ ] 🟡 `Not here:` lines on overlapping companions have no check: `--companions` could warn when two companions share heading words and neither names the other (product review 06/12; deferred, since Syafiq chose to write them only on split or create).
 - [ ] 🟡 A `--since <git ref>` flag on `doc_contract.py`, so a legacy project sees errors only for docs touched since a ref.
-- [ ] 🟡 `/read-summary` asked "is our claude.md like this" from `~/.claude` compared beacon-mart's files instead of `~/.claude/CLAUDE.md` (score loop criterion 8, 1/2 from both judges). The "compare against what the working directory owns" line in `read-summary/references/branches.md#past-session` came after that run: re-run the headless prompt in `decisions/score-loop-companions.md` and read its tool calls for a Read of `~/.claude/CLAUDE.md`.
 
 ## Last Session
 
-06/12/2026: built the companion check (1.533.0 to 1.536.0, D-companions; loop in `decisions/score-loop-companions.md`) and the auto-built index plus Not-here lines (1.537.0; loop in `decisions/score-loop-auto-index.md`, 19 and 20 of 20). A headless `/task-summary` on this repo's own docs missed the index twice while the build rule was only prose, because the session checked one folder and the domain warning never showed; the checker's one-folder error fixed it, and the run built `tasks/plugin-maintenance/CLAUDE.md` (13 rows, 8 mix-ups), now adopted here.
+06/12/2026: built the companion check (1.533.0 to 1.536.0, D-companions; loop in `decisions/score-loop-companions.md`) and the auto-built index plus Not-here lines (1.537.0; loop in `decisions/score-loop-auto-index.md`, 19 and 20 of 20). A headless `/task-summary` on this repo's own docs missed the index twice while the build rule was only prose, because the session checked one folder and the domain warning never showed; the checker's one-folder error fixed it, and the run built `tasks/plugin-maintenance/CLAUDE.md` (13 rows, 11 mix-ups after review), now adopted here. Then closed both leftovers (1.538.0): `--companions` warns when two companions share three or more heading topics found in no other companion and neither names the other (0 new warnings on `~/.claude` and autorentic, which already link every real overlap; a planted pair is caught and clears once linked); and the headless `/read-summary` re-run with Syafiq's own line opened `d993b994` and compared `~/.claude/CLAUDE.md` itself (score-loop criterion 8 now passes), though its answer wrongly said no trap companion had a `Not here:` line (five do).

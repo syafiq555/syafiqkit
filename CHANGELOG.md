@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.538.0
+
+**The CLAUDE.md companion check now flags two companions that cover the same ground without pointing at each other.**
+- `doc_contract.py --companions <CLAUDE.md>` warns when two companions share three or more heading topics that no other companion uses, and neither file names the other. The fix is a `Not here: <topic> → <file>` line in each, so a session that opened the wrong one is sent on.
+- Generic heading words ("project", "agent", "output") are ignored, so a real project with dozens of companions gets no noise: on one with 47, every overlap it found was already linked.
+- It is a warning, not an error: two files can share words and still not overlap.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing earlier becomes invalid.
+
 ## 1.537.0
 
 **`/task-summary`, `/refresh-instructions` and `/update-claude-docs` now build a missing task-doc index themselves, instead of offering to.**
