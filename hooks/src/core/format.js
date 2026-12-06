@@ -80,8 +80,33 @@ export function shortName(doc) {
   return doc.companion ? name.replace(/^CLAUDE-/, '').replace(/\.md$/, '') : name
 }
 
+export function clipPath(text, width) {
+  if (text.length <= width) return text
+  const suffix = (text.match(/\/( [^/]+)$/) || ['', ''])[1]
+  if (suffix && width < suffix.length + 2) return clipMiddle(text, width)
+  if (suffix) return clipPath(text.slice(0, -suffix.length), width - suffix.length) + suffix
+  const parts = text.split('/')
+  const isFile = Boolean(parts[parts.length - 1])
+  const lastNamed = isFile ? parts.length - 1 : parts.length - 2
+  const keepParent = isFile && lastNamed > 0
+  for (let start = 1; start <= lastNamed - (keepParent ? 1 : 0); start += 1) {
+    const tail = '…/' + parts.slice(start).join('/')
+    if (tail.length <= width) return tail
+  }
+  const last = parts.slice(lastNamed).join('/')
+  const parentRoom = width - 3 - last.length
+  if (keepParent && parentRoom >= 5) return (lastNamed > 1 ? '…/' : '') + clipMiddle(parts[lastNamed - 1], parentRoom - (lastNamed > 1 ? 0 : -2)) + '/' + last
+  if (keepParent && width - 2 >= last.length) return '…/' + last
+  return lastNamed > 0 && width >= 8 ? '…/' + clipMiddle(last, width - 2) : clipMiddle(text, width)
+}
+
+export function treePlace(indent) {
+  if (indent && typeof indent === 'object') return { depth: indent.depth, name: indent.name }
+  return { depth: indent ? 1 : 0, name: '' }
+}
+
 export function docLabel(doc, width) {
-  return (doc.listName ? clipStart(doc.listName, width) : clipMiddle(shortName(doc), width))
+  return (doc.listName ? clipPath(doc.listName, width) : clipMiddle(shortName(doc), width))
 }
 
 export function docAgeOf(now, ms, fullAge) {

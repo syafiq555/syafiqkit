@@ -38,7 +38,7 @@ export const TOKEN_COUNT_PY = [
 ].join('\n')
 export const NESTED_SCAN_DEPTH = 4
 export const NESTED_SCAN_FOLDERS = 400
-export const NESTED_SCAN_SKIP = ['node_modules', 'vendor', 'dist', 'build', 'storage', 'tasks', '.git', '.next', '.venv']
+export const NESTED_SCAN_SKIP = ['node_modules', 'vendor', 'dist', 'build', 'storage', 'venv', 'Pods', '__pycache__', 'coverage', 'target', 'out', 'bower_components', 'deps', 'third_party', 'external', 'Carthage', '_build', 'tmp', 'bin', 'obj', 'Library', 'site-packages', '.git', '.next', '.venv']
 export const META_READ_LIMIT = 4
 export const META_REDRAW_EVERY = 10
 export const META_RACY_SLACK_MS = 2000
@@ -160,7 +160,8 @@ export const SLICE_QUALITIES = [60, 45, 35]
 export const PDF_PAGE_SIDE = 1100
 export const DESKTOP_PICTURE_WIDTH = 720
 export const B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'
-export const GROUPS = ['Task docs', 'CLAUDE.md chain', 'Rules', 'Project docs', 'Skills']
+export const GROUPS = ['Task docs', 'CLAUDE.md chain', 'Rules', 'Project docs', 'Skills', 'Other docs']
+export const TREE_OPEN_UP_TO = 12
 
 export const VERBS = [
   { label: 'Commit', text: 'Use the commit skill to commit the staged changes.', toast: 'Sent: commit' },

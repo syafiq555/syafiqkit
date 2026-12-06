@@ -1,5 +1,5 @@
 import { CLAUDE_MD_MAX_BYTES, CLAUDE_MD_MAX_LINES, DESKTOP_DRAW_CHARS, DESKTOP_MAP_CELLS, DESKTOP_MAP_ROWS, DESKTOP_PAGE_BAR_ROWS, DESKTOP_STRIP_ROWS, DESKTOP_TONE, DESKTOP_WRAP_CHARS, MEDIA_ROW_PX, NEAR_LIMIT_SHARE, SKILL_MAX_TOKENS, SPACER_MAX_ROWS, STICKY_COVER_ROWS, TASK_DOC_MAX_LINES, WINDOW_ROWS } from '../core/constants.js'
-import { descriptionNote, docAgeOf, docLabel, flaggedDecisions, hasOutline, isDescriptionNear, isInstructionFile, isReference, isSkill, isSkillOverDescription, isSkillOverTokens, isTokenCountExact, isTokensNear, kb, shortTokens, tokenCount } from '../core/format.js'
+import { clipPath, descriptionNote, docAgeOf, docLabel, flaggedDecisions, hasOutline, isDescriptionNear, isInstructionFile, isReference, isSkill, isSkillOverDescription, isSkillOverTokens, isTokenCountExact, isTokensNear, kb, shortTokens, tokenCount, treePlace } from '../core/format.js'
 import { invalidatePane, state } from '../core/state.js'
 import { ensureSlice, openInViewer, saveGallery, sliceGeometry, slicesWanted } from '../docs/gallery.js'
 import { svgPicture } from '../docs/images.js'
@@ -670,22 +670,24 @@ export function desktopDocRow(c, doc, key, withScope, indent, fullAge) {
   const { Box, Text, Button } = c
   const gauge = docGauge(doc)
   const flagged = flaggedDecisions(doc)
+  const place = treePlace(indent)
+  const nameWidth = Math.max(10, 24 - 2 * place.depth)
   return Box({
     key,
     flexDirection: 'row',
     alignItems: 'center',
     columnGap: 1,
-    paddingLeft: indent ? 3 : 1,
+    paddingLeft: 1 + 2 * place.depth,
     paddingRight: 1,
     hover: { backgroundColor: DESKTOP_TONE.stripHot },
     children: [
       Box({
         key: key + 'n',
-        width: indent ? 22 : 24,
+        width: nameWidth,
         flexShrink: 1,
         minWidth: 10,
         overflow: 'hidden',
-        children: [Button({ key: key + 'b', label: docLabel(doc, indent ? 22 : 24), plain: true, onPress: () => openRow(c, doc) })],
+        children: [Button({ key: key + 'b', label: place.name ? clipPath(place.name, nameWidth) : docLabel(doc, nameWidth), plain: true, onPress: () => openRow(c, doc) })],
       }),
       Box({
         key: key + 'l',

@@ -92,6 +92,11 @@ export async function findAllTaskDocs($, cwd, home) {
   return lists.flat()
 }
 
+export async function findDeepTaskDocs($, cwd, roots) {
+  const lists = await Promise.all(roots.map((root) => findTaskDocs($, root, 'nested: ' + root.slice(cwd.length + 1))))
+  return lists.flat()
+}
+
 export async function childrenWith($, cwd, sub) {
   const folders = (await safeList($, cwd)).filter((entry) => entry.kind !== 'file' && !entry.name.startsWith('.') && !NESTED_SCAN_SKIP.includes(entry.name)).slice(0, NESTED_SCAN_FOLDERS)
   const found = await Promise.all(folders.map(async (entry) => ((await safeList($, cwd + '/' + entry.name + '/' + sub)).length ? cwd + '/' + entry.name : '')))
@@ -152,26 +157,51 @@ export async function findInstructionFiles($, cwd, home) {
   )
 }
 
-export async function findNestedInstructionFiles($, cwd, home) {
-  const found = []
+export function nestedListName(folder, name) {
+  return folder + '/' + (name === 'CLAUDE.local.md' ? ' local' : '')
+}
+
+export function isInstructionName(name) {
+  return name === 'CLAUDE.md' || name === 'CLAUDE.local.md'
+}
+
+export async function scanFolders($, cwd, home) {
+  const nested = []
+  const others = []
+  const taskRoots = []
+  const pluginRoot = hostPluginRoot($)
+  const listedSkills = pluginRoot ? pluginRoot + '/skills/' : ''
   let visited = 0
-  const walk = async (dir, depth) => {
-    if (depth > NESTED_SCAN_DEPTH || visited >= NESTED_SCAN_FOLDERS) return
-    visited += 1
-    const entries = await safeList($, dir)
-    if (depth > 0) {
+  let level = [cwd]
+  let cutAtDepth = 0
+  for (let depth = 0; depth <= NESTED_SCAN_DEPTH && level.length && !cutAtDepth; depth += 1) {
+    const batch = level.slice(0, Math.max(0, NESTED_SCAN_FOLDERS - visited))
+    if (batch.length < level.length) cutAtDepth = depth
+    visited += batch.length
+    const listed = await Promise.all(batch.map(async (dir) => ({ dir, entries: await safeList($, dir) })))
+    const next = []
+    for (const { dir, entries } of listed) {
+      if (entries.some((entry) => entry.kind === 'file' && entry.name === 'pyvenv.cfg')) continue
+      if (listedSkills && dir.startsWith(listedSkills) && entries.some((entry) => entry.kind === 'file' && entry.name === 'SKILL.md')) continue
+      const relDir = dir === cwd ? '' : dir.slice(cwd.length + 1)
+      if (depth >= 2 && entries.some((entry) => entry.name === 'tasks' && isDirectory(entry))) taskRoots.push(dir)
       for (const entry of entries) {
-        if (entry.kind === 'file' && (entry.name === 'CLAUDE.md' || entry.name === 'CLAUDE.local.md')) {
-          const path = dir + '/' + entry.name
-          found.push({ ...instructionDoc(path, cwd, home), listName: path.slice(cwd.length + 1), size: entry.size, mtime: entry.mtimeMs })
-        }
+        if (entry.kind !== 'file' || !entry.name.endsWith('.md')) continue
+        const path = dir + '/' + entry.name
+        const placed = { relDir, size: entry.size, mtime: entry.mtimeMs }
+        const shown = relDir ? relDir + '/' + entry.name : entry.name
+        if (!isInstructionName(entry.name)) others.push({ group: 'Other docs', label: shown, name: entry.name, scope: 'other', path, listName: shown, ...placed })
+        else if (relDir) nested.push({ ...instructionDoc(path, cwd, home), listName: nestedListName(relDir, entry.name), ...placed })
       }
+      entries
+        .filter((entry) => isDirectory(entry) && !entry.name.startsWith('.') && !NESTED_SCAN_SKIP.includes(entry.name))
+        .sort((a, b) => a.name.localeCompare(b.name))
+        .forEach((entry) => next.push(dir + '/' + entry.name))
     }
-    const folders = entries.filter((entry) => isDirectory(entry) && !NESTED_SCAN_SKIP.includes(entry.name))
-    await Promise.all(folders.map((entry) => walk(dir + '/' + entry.name, depth + 1)))
+    level = next
   }
-  await walk(cwd, 0)
-  return found.sort((a, b) => a.path.localeCompare(b.path))
+  const byPath = (a, b) => a.path.localeCompare(b.path)
+  return { nested: nested.sort(byPath), others: others.sort(byPath), taskRoots: taskRoots.sort(), cutAtDepth }
 }
 
 export async function findCompanionFiles($, cwd, home) {
@@ -220,11 +250,12 @@ export async function findMarkdownIn($, group, dir) {
 }
 
 export async function findReferences($, dir) {
-  const entries = await safeList($, dir + '/references')
-  return entries
-    .filter((entry) => entry.kind === 'file' && entry.name.endsWith('.md'))
-    .map((entry) => ({ name: entry.name, path: dir + '/references/' + entry.name, size: entry.size, mtime: entry.mtimeMs }))
-    .sort((a, b) => a.name.localeCompare(b.name))
+  const [plural, singular] = await Promise.all([safeList($, dir + '/references'), safeList($, dir + '/reference')])
+  const filesIn = (folder, entries) =>
+    entries
+      .filter((entry) => entry.kind === 'file' && entry.name.endsWith('.md'))
+      .map((entry) => ({ name: entry.name, path: dir + '/' + folder + '/' + entry.name, size: entry.size, mtime: entry.mtimeMs }))
+  return [...filesIn('references', plural), ...filesIn('reference', singular)].sort((a, b) => a.name.localeCompare(b.name))
 }
 
 export async function findSkills($) {
@@ -250,17 +281,21 @@ export async function discover($) {
   const cwd = await hostSessionCwd($)
   state.cwd = cwd
   const home = (await homeOf($)).replace(/(.)\/+$/, '$1')
+  const scan = scanFolders($, cwd, home)
   const groups = await Promise.all([
-    findAllTaskDocs($, cwd, home),
-    Promise.all([findInstructionFiles($, cwd, home), findNestedInstructionFiles($, cwd, home), findCompanionFiles($, cwd, home)]).then(
+    Promise.all([findAllTaskDocs($, cwd, home), scan.then((found) => findDeepTaskDocs($, cwd, cwd === home ? [] : found.taskRoots))]).then((parts) => parts.flat()),
+    Promise.all([findInstructionFiles($, cwd, home), scan.then((found) => found.nested), findCompanionFiles($, cwd, home)]).then(
       (parts) => uniqueByPath(parts.flat()),
     ),
     findNearestMarkdown($, 'Rules', cwd, home, '.claude/rules'),
     findNearestMarkdown($, 'Project docs', cwd, home, 'docs'),
     findSkills($),
   ])
-  const docs = groups.flat()
-  docs.from = { cwd, isHome: cwd === home }
+  const found = await scan
+  const covered = new Set(groups.flat().flatMap((doc) => [doc.path, ...[...(doc.references || []), ...(doc.decisions || [])].map((file) => file.path)]))
+  const others = cwd === home ? [] : found.others.filter((doc) => !covered.has(doc.path))
+  const docs = [...groups.flat(), ...others]
+  docs.from = { cwd, isHome: cwd === home, scanCutAtDepth: found.cutAtDepth }
   return docs
 }
 
@@ -275,7 +310,7 @@ export function wantsLines(doc) {
 }
 
 export function wantsMeta(doc) {
-  return isTaskDoc(doc) || isSkill(doc) || wantsLines(doc)
+  return doc.group !== 'Other docs' && (isTaskDoc(doc) || isSkill(doc) || wantsLines(doc))
 }
 
 export function descriptionChars(text) {

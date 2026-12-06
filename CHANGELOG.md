@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.539.0
+
+**The `/task-docs` pane now finds docs in any folder layout and shows them as folder trees.**
+- Repos two to four folders below where you started Claude now get their own folded "TASK DOCS · nested: <path>" group, for workspaces like `Source Code/<repo>/tasks/` or `Modernization/<area>/<repo>/tasks/`. Before, only the session folder, its parents and one folder down were searched.
+- "Nested · load when touched" draws as an indented folder tree: a folder whose only file is its CLAUDE.md is one row (`tools/gchat-mcp/`), folders with more fold open, and single-folder chains merge (`apps/web/`). Task-doc domain indexes (`tasks/<domain>/CLAUDE.md`) now appear there; a folder named `tasks` used to be skipped.
+- A new **OTHER DOCS** section, closed by default, lists every other `.md` (READMEs, CHANGELOG, tool and guide docs) as the same tree. Hidden folders, `node_modules`-style folders and anything another section already lists stay out; the Filter box at the top searches them too. Flat task docs kept outside `tasks/` (such as `Knowledge/projects/<slug>.md`) show here, without size or status marks.
+- When a very large workspace hits the 400-folder search limit, a line at the top says deeper docs may be missing and that starting Claude in a smaller folder shows them.
+- Narrow panes (down to 30 columns, terminal and Desktop) keep every label inside the pane: long names are shortened in the middle so `…-2024` and `…-2025` stay different, fold counts are never cut off, and a file keeps a shortened parent folder (`…/paymen…gration/README.md`).
+- Build and dependency folders stay out of the scan: `node_modules`, `vendor`, `venv` and any Python environment, `target`, `out`, `bin`, `obj`, `deps`, `third_party`, `Pods`, `Carthage` and similar.
+- A skill's `reference/` folder (singular) is now listed with the skill, like `references/`.
+- Update with `claude plugin update syafiqkit@syafiqkit`, then `/reload-plugins` or a new session. Nothing earlier becomes invalid.
+
 ## 1.538.0
 
 **The CLAUDE.md companion check now flags two companions that cover the same ground without pointing at each other.**

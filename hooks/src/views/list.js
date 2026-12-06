@@ -1,7 +1,7 @@
-import { DESKTOP_STRIP_ROWS, GROUPS, LIST_FOLD_FROM, LIST_TOP_ROWS, NAME_WIDTH, NARROW_COLUMNS, SKILL_DESC_MAX_CHARS, SKILL_MAX_TOKENS, TIKTOKEN_INSTALL } from '../core/constants.js'
-import { clip, clipMiddle, descriptionNote, docAgeOf, docLabel, heavyNote, isDescriptionNear, isHeavy, isReference, isSkill, isSkillOverDescription, isSkillOverTokens, isTokenCountExact, limitShare, shortDescriptionNote, shortName, wrapWords } from '../core/format.js'
+import { DESKTOP_STRIP_ROWS, GROUPS, LIST_FOLD_FROM, LIST_TOP_ROWS, NAME_WIDTH, NARROW_COLUMNS, NESTED_SCAN_DEPTH, NESTED_SCAN_FOLDERS, SKILL_DESC_MAX_CHARS, SKILL_MAX_TOKENS, TIKTOKEN_INSTALL, TREE_OPEN_UP_TO } from '../core/constants.js'
+import { clip, clipMiddle, clipPath, descriptionNote, docAgeOf, docLabel, heavyNote, isDescriptionNear, isHeavy, isReference, isSkill, isSkillOverDescription, isSkillOverTokens, isTokenCountExact, limitShare, shortDescriptionNote, shortName, treePlace, wrapWords } from '../core/format.js'
 import { scrollPaneToTop, state } from '../core/state.js'
-import { heavyDocs, recentDocs } from '../docs/discovery.js'
+import { heavyDocs, nestedListName, recentDocs } from '../docs/discovery.js'
 import { paneColumns } from './changes.js'
 import { desktopDocRow, docGauge, openRow, referenceRows, windowedRows } from './desktop.js'
 import { chip, isDesktop, liveOnly, strip, textMeter } from './ui.js'
@@ -20,7 +20,8 @@ export function docRow(c, doc, key, withScope, indent, fullAge) {
   if (isDesktop(c.e)) return desktopDocRow(c, doc, key, withScope, indent, fullAge)
   const { Box, Text, Button } = c
   const heavy = isHeavy(doc)
-  const pad = indent ? '  ' : ''
+  const place = treePlace(indent)
+  const pad = '  '.repeat(place.depth)
   const columns = paneColumns(c.e)
   const narrow = columns < NARROW_COLUMNS
   const fitted = Math.min(NAME_WIDTH, state.listNameWidth || NAME_WIDTH)
@@ -29,7 +30,7 @@ export function docRow(c, doc, key, withScope, indent, fullAge) {
   const tint = heavy ? 'yellow' : undefined
   const over = gauge.over ? 'yellow' : undefined
   const folded = Boolean(withScope && doc.group === 'Task docs' && doc.scope)
-  const label = folded ? clipMiddle(doc.scope + '/' + shortName(doc), nameWidth) : docLabel(doc, nameWidth)
+  const label = place.name ? clipPath(place.name, nameWidth) : folded ? clipMiddle(doc.scope + '/' + shortName(doc), nameWidth) : docLabel(doc, nameWidth)
   const figure = clip(gauge.label, FIGURE_WIDTH).padStart(FIGURE_WIDTH)
   const bar = !gauge.near ? ' '.repeat(GAUGE_WIDTH) : gauge.over ? textMeter(1, 1, GAUGE_WIDTH - 1) + '▲' : textMeter(gauge.value, gauge.max, GAUGE_WIDTH)
   const age = shortAge(docAgeOf(state.now, doc.mtime, fullAge))
@@ -47,7 +48,7 @@ export function docRow(c, doc, key, withScope, indent, fullAge) {
       : measuredTail(doc, tailRoom, withScope, age)
     : tailRoom < MIN_TAIL_WIDTH
       ? ''
-      : [withScope && doc.source ? doc.source : '', withScope && !folded ? doc.scope : '', doc.hub && !indent ? 'main doc' : '', heavy ? heavyNote(doc) : '', plainStatus(doc.status)].filter(Boolean).join('  ')
+      : [withScope && doc.source ? sourceLabel(doc.source, Math.max(MIN_TAIL_WIDTH, tailRoom)) : '', withScope && !folded ? doc.scope : '', doc.hub && !indent ? 'main doc' : '', heavy ? heavyNote(doc) : '', plainStatus(doc.status)].filter(Boolean).join('  ')
   const cell = (suffix, width, child) => Box({ key: key + suffix + 'c', width, flexShrink: 0, children: [child] })
   return Box({
     key,
@@ -181,9 +182,67 @@ export function taskFolders(docs) {
   return folders
 }
 
+export function sourceLabel(source, width) {
+  const [kind, path] = source.includes(': ') ? source.split(/: (.*)/s) : ['', source]
+  const roomWithKind = width - (kind ? kind.length + 2 : 0)
+  if (kind && roomWithKind < 10 && path.length > roomWithKind) return clipPath(path, Math.max(4, width))
+  return (kind ? kind + ': ' : '') + clipPath(path, Math.max(4, roomWithKind))
+}
+
+export function foldLabel(open, name, tail, width) {
+  const arrow = open ? '▾ ' : '▸ '
+  return arrow + clipPath(name, Math.max(4, width - arrow.length - tail.length)) + tail
+}
+
+export function scanCutNote() {
+  return 'Folder search stopped after ' + NESTED_SCAN_FOLDERS + ' folders, so some task docs and CLAUDE.md files further down may be missing. Start Claude in a smaller folder to see them.'
+}
+
+export function folderTree(docs) {
+  const root = { name: '', path: '', docs: [], children: [] }
+  docs.forEach((doc) => {
+    let node = root
+    ;(doc.relDir || '').split('/').filter(Boolean).forEach((part) => {
+      const path = node.path ? node.path + '/' + part : part
+      node = node.children.find((child) => child.name === part) || node.children[node.children.push({ name: part, path, docs: [], children: [] }) - 1]
+    })
+    node.docs.push(doc)
+  })
+  return root
+}
+
+export function treeCount(node) {
+  return node.docs.length + node.children.reduce((sum, child) => sum + treeCount(child), 0)
+}
+
+export function treeRows(node, options, depth = 0) {
+  const { isOpen, ownFileNamesFolder } = options
+  const rows = []
+  ;[...node.children]
+    .sort((a, b) => a.name.localeCompare(b.name))
+    .forEach((start) => {
+      let child = start
+      let name = child.name
+      while (!child.docs.length && child.children.length === 1) {
+        child = child.children[0]
+        name += '/' + child.name
+      }
+      if (ownFileNamesFolder && !child.children.length && child.docs.length === 1) {
+        const doc = child.docs[0]
+        rows.push({ kind: 'doc', doc, name: nestedListName(name, doc.name), depth })
+        return
+      }
+      const open = isOpen(child.path)
+      rows.push({ kind: 'fold', path: child.path, name: name + '/', count: treeCount(child), open, depth })
+      if (open) rows.push(...treeRows(child, options, depth + 1))
+    })
+  ;[...node.docs].sort((a, b) => a.name.localeCompare(b.name)).forEach((doc) => rows.push({ kind: 'doc', doc, name: doc.name, depth }))
+  return rows
+}
+
 export const CHAIN_SECTIONS = [
   { name: 'Loaded every session', showScope: true, has: (doc) => !doc.scope.startsWith('nested:') && !doc.companion },
-  { name: 'Nested · load when touched', has: (doc) => doc.scope.startsWith('nested:') },
+  { name: 'Nested · load when touched', tree: true, has: (doc) => doc.scope.startsWith('nested:') },
   { name: 'Global companions · on demand', ranked: true, has: (doc) => doc.scope === 'companion' },
   { name: 'Project companions · on demand', ranked: true, has: (doc) => doc.scope === 'project companion' },
   { name: 'Global local companions · this machine only', ranked: true, has: (doc) => doc.scope === 'local companion' },
@@ -222,7 +281,7 @@ export function listView($, c) {
   const header = (key, title) =>
     desktop
       ? Box({ key: 'sec-' + key, flexDirection: 'column', marginTop: 1, children: [strip(c, { key, title })] })
-      : Box({ key: 'sec-' + key, flexDirection: 'column', children: [gap(key), Text({ key, bold: true, children: title })] })
+      : Box({ key: 'sec-' + key, flexDirection: 'column', children: [gap(key), Text({ key, bold: true, wrap: 'truncate-end', children: title })] })
   const needle = state.filter.trim().toLowerCase()
   const note = loadingNote()
   const sessionNote = sessionFolderNote(state.docs, state.docsFrom.cwd)
@@ -253,12 +312,18 @@ export function listView($, c) {
     })
   const sessionRow = (prefix) => (sessionNote ? [Text({ key: prefix + 'list-session', dimColor: true, wrap: 'truncate-end', children: sessionNote })] : [])
   state.stickyTop = (prefix) => Box({ key: prefix + 'list-pin', flexDirection: 'column', children: [topRow(prefix), ...sessionRow(prefix), filterField(prefix)] })
-  const rows = [topRow(''), ...sessionRow(''), filterField('')]
+  const cutAt = state.docsFrom.scanCutAtDepth
+  const knownColumns = (c.e.props && c.e.props.bodyColumns) || c.e.bodyColumns
+  const lineWidth = Math.max(MIN_NAME_WIDTH, knownColumns ? knownColumns - 1 : desktop ? DESKTOP_LEGEND_COLUMNS : paneColumns(c.e) - 1)
+  const noteLines = (key, text) => wrapWords(text, lineWidth).map((line, index) => Text({ key: key + index, dimColor: true, wrap: 'truncate-end', children: line }))
+  const cutRow = cutAt ? noteLines('list-cut', scanCutNote()) : []
+  const rows = [topRow(''), ...sessionRow(''), filterField(''), ...cutRow]
   if (needle) {
-    const matches = [...state.docs, ...state.docs.filter(isSkill).flatMap(referenceRows)]
-      .filter((doc) => (doc.label + ' ' + doc.group + ' ' + (doc.scope || '') + ' ' + (doc.source || '') + ' ' + (doc.parent ? doc.parent.label : '')).toLowerCase().includes(needle))
-      .slice(0, 40)
-    rows.push(header('h-match', 'MATCHES (' + matches.length + ')'))
+    const found = [...state.docs, ...state.docs.filter(isSkill).flatMap(referenceRows)].filter((doc) =>
+      (doc.group === 'Other docs' ? doc.label : doc.label + ' ' + doc.group + ' ' + (doc.scope || '') + ' ' + (doc.source || '') + ' ' + (doc.parent ? doc.parent.label : '')).toLowerCase().includes(needle),
+    )
+    const matches = found.slice(0, 40)
+    rows.push(header('h-match', 'MATCHES (' + (found.length > matches.length ? matches.length + ' of ' + found.length + ', type more to narrow' : matches.length) + ')'))
     rows.push(...docRowsFor(c, matches, 'f'))
     if (!matches.length) rows.push(Text({ dimColor: true, children: 'No doc matches that.' }))
     return Box({ flexDirection: 'column', children: rows })
@@ -312,6 +377,36 @@ export function listView($, c) {
     desktop
       ? Box({ key: 'sec-' + key, flexDirection: 'column', marginTop: 1, children: [strip(c, { key, title: (open ? '▾ ' : '▸ ') + title, onPress: fold })] })
       : Box({ key: 'sec-' + key, flexDirection: 'column', children: [gap(key), Button({ key, label: (open ? '▾ ' : '▸ ') + title, plain: true, onPress: fold })] })
+  const pushTree = (docs, keyPart, baseDepth, ownFileNamesFolder) => {
+    const closedByDefault = docs.length > TREE_OPEN_UP_TO
+    const foldKeyOf = (path) => 'tree:' + keyPart + path
+    const rows = treeRows(folderTree(docs), { isOpen: (path) => isOpen(foldKeyOf(path), closedByDefault), ownFileNamesFolder })
+    rows.forEach((row) => {
+      const depth = baseDepth + row.depth
+      if (row.kind === 'doc') {
+        push(docRow(c, row.doc, 'd' + state.docs.indexOf(row.doc), false, { depth, name: row.name }))
+        return
+      }
+      const fold = () => {
+        state.collapsed[foldKeyOf(row.path)] = row.open
+        redraw()
+      }
+      const label = foldLabel(row.open, row.name, ' (' + row.count + ')', lineWidth - 2 * depth - (desktop ? 1 : 0))
+      const key = 'tree-' + keyPart + row.path
+      push(
+        desktop
+          ? Box({ key: key + 'r', flexDirection: 'row', paddingLeft: 1 + 2 * depth, overflow: 'hidden', children: [Button({ key, label, plain: true, onPress: fold })] })
+          : Button({ key, label: '  '.repeat(depth) + label, plain: true, onPress: fold }),
+      )
+    })
+  }
+  const pushFolderDocs = (folder, keyPart) => {
+    if (folder.tree) {
+      pushTree(folder.docs, keyPart + folder.name + ':', 1, true)
+      return
+    }
+    folder.docs.forEach((doc) => push(docRow(c, doc, 'd' + state.docs.indexOf(doc), Boolean(folder.showScope), true)))
+  }
   const drawFolders = (group, docs, keyPart, foldPart) => {
     const folders = group === 'Task docs' ? taskFolders(docs) : chainSections(docs)
     folders.forEach((folder) => {
@@ -341,25 +436,18 @@ export function listView($, c) {
             ],
           })
         items.push({ height: 1, make: () => folderHead(''), sticky: open ? folderHead : null })
-        if (open) folder.docs.forEach((doc) => push(docRow(c, doc, 'd' + state.docs.indexOf(doc), Boolean(folder.showScope), true)))
+        if (open) pushFolderDocs(folder, keyPart)
         return
       }
       push(
         Button({
           key: 'fold-' + keyPart + folder.name,
-          label:
-            (open ? '▾ ' : '▸ ') +
-            folder.name +
-            ' (' +
-            folder.docs.length +
-            (folder.main ? ' · main: ' + folder.main : '') +
-            ')' +
-            (flagged ? '  ⚠ ' + flagged + ' over limit' : ''),
+          label: foldLabel(open, folder.name, ' (' + folder.docs.length + (folder.main ? ' · main: ' + folder.main : '') + ')' + (flagged ? '  ⚠ ' + flagged + ' over limit' : ''), lineWidth),
           plain: true,
           onPress: fold,
         }),
       )
-      if (open) folder.docs.forEach((doc) => push(docRow(c, doc, 'd' + state.docs.indexOf(doc), Boolean(folder.showScope), true)))
+      if (open) pushFolderDocs(folder, keyPart)
     })
   }
   GROUPS.forEach((group) => {
@@ -367,13 +455,14 @@ export function listView($, c) {
     if (!inGroup.length) {
       if (group === 'Task docs' && state.docs.length) {
         pushHeader(header('h-' + group, 'TASK DOCS'))
-        push(Text({ key: 'no-tasks', dimColor: true, wrap: 'truncate-end', children: 'No tasks/ folder in ' + (shortFolder(state.docsFrom.cwd) || 'this folder') + (state.docsFrom.isHome ? '.' : ', above it, or one folder down.') }))
+        noteLines('no-tasks', 'No tasks/ folder in ' + (shortFolder(state.docsFrom.cwd) || 'this folder') + (state.docsFrom.isHome ? '.' : state.docsFrom.scanCutAtDepth ? ' or above it (the search below stopped early).' : ', above it, or up to ' + NESTED_SCAN_DEPTH + ' folders below it.')).forEach((line) => push(line))
       }
       return
     }
     if (group === 'Task docs') {
       taskSections(inGroup).forEach((section, index) => {
-        const title = 'TASK DOCS' + (section.source ? ' · ' + clip(section.source, 32) : '') + ' (' + section.docs.length + ')'
+        const count = ' (' + section.docs.length + ')'
+        const title = 'TASK DOCS' + (section.source ? ' · ' + sourceLabel(section.source, lineWidth - '▸ TASK DOCS · '.length - count.length) : '') + count
         const key = 'h-' + group + (index ? '-' + index : '')
         if (!index) {
           pushHeader(header(key, title))
@@ -394,7 +483,7 @@ export function listView($, c) {
     }
     const rest = inGroup.filter((doc) => !recent.includes(doc))
     if (!rest.length) return
-    const title = group === 'Skills' ? 'SYAFIQKIT SKILLS (' + inGroup.length + ')' : group.toUpperCase() + (rest[0].source ? ' · ' + rest[0].source : '')
+    const title = group === 'Skills' ? 'SYAFIQKIT SKILLS (' + inGroup.length + ')' : group.toUpperCase().replace('CLAUDE.MD', 'CLAUDE.md') + (rest[0].source ? ' · ' + rest[0].source : '')
     const pushSkills = () => {
       const total = rest.reduce((sum, doc) => sum + (doc.references || []).length, 0)
       const shown = referencesShown()
@@ -443,6 +532,17 @@ export function listView($, c) {
         if (shown) referenceRows(doc).forEach((reference, index) => push(docRow(c, reference, 'd' + at + 'r' + index, false, true)))
       })
     }
+    if (group === 'Other docs') {
+      const open = isOpen('grp:Other docs', true)
+      pushHeader(
+        foldHeader('h-' + group, 'OTHER DOCS (' + rest.length + ')', open, () => {
+          state.collapsed['grp:Other docs'] = open
+          redraw()
+        }),
+      )
+      if (open) pushTree(rest, 'o:', 0, false)
+      return
+    }
     if (desktop && group === 'Skills') {
       const open = isOpen('grp:Skills', true)
       const fold = () => {
@@ -464,6 +564,6 @@ export function listView($, c) {
     }
     drawFolders(group, rest, '', '')
   })
-  if (!state.docs.length) push(Text({ dimColor: true, children: state.error || (state.docsLoading ? 'Listing docs…' : 'No docs found from here.') }))
-  return Box({ flexDirection: 'column', children: [...rows, ...windowedRows(c, items, LIST_TOP_ROWS + sessionRow('').length)] })
+  if (!state.docs.length) push(Text({ dimColor: true, children: state.error || (state.docsLoading ? 'Listing docs…' : state.docsFrom.isHome ? 'This is the home folder: start Claude inside a project to see its docs.' : 'No docs found from here.') }))
+  return Box({ flexDirection: 'column', children: [...rows, ...windowedRows(c, items, LIST_TOP_ROWS + sessionRow('').length + cutRow.length)] })
 }

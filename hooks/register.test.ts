@@ -1,7 +1,21 @@
 import { expect, test } from 'claude-code/testing'
-import { cutLineAt, shownOffset, withCutLine } from './src/core/format.js'
+import { clipPath, cutLineAt, shownOffset, withCutLine } from './src/core/format.js'
 import { entriesOfText } from './src/docs/markdown.js'
-import { countLines, parseTokenCounts } from './src/docs/discovery.js'
+import { countLines, nestedListName, parseTokenCounts } from './src/docs/discovery.js'
+import { foldLabel, folderTree, scanCutNote, sourceLabel, treeRows } from './src/views/list.js'
+
+test('a nested CLAUDE.md row is named by its folder, and a long one drops whole leading folders', () => {
+  expect(nestedListName('tools/gchat-mcp', 'CLAUDE.md')).toBe('tools/gchat-mcp/')
+  expect(nestedListName('tools/gchat-mcp', 'CLAUDE.local.md')).toBe('tools/gchat-mcp/ local')
+  expect(clipPath('tasks/plugin-maintenance/', 24)).toBe('…/plugin-maintenance/')
+  expect(clipPath('hooks/', 24)).toBe('hooks/')
+  expect(clipPath('a/an-extremely-long-folder-name-here/', 12)).toBe('…/an-e…here/')
+  expect(clipPath('resources/js/components/ local', 18)).toBe('…/comp…ents/ local')
+  expect(clipPath('backend/payment-gateway-integration/README.md', 26)).toBe('…/paymen…gration/README.md')
+  expect(clipPath('docs/internal-engineering-handbook-2024/', 20)).not.toBe(clipPath('docs/internal-engineering-handbook-2025/', 20))
+  expect(foldLabel(true, 'order-management-service-eu/', ' (2)', 30)).toMatch(/^▾ .*-eu\/ \(2\)$/)
+  expect(foldLabel(true, 'order-management-service-eu/', ' (2)', 30).length).toBeLessThanOrEqual(30)
+})
 
 test('a doc line count matches wc -l and adds no line for the final newline', () => {
   expect(countLines('a\nb\n')).toBe(2)
@@ -1076,7 +1090,7 @@ test('the CLAUDE.md chain lists nested files and companions, skips vendored fold
   expect(await ui.find({ key: 'fold-Project companions · on demand' })).toBeUndefined()
   expect(await ui.find({ key: 'fold-Project local companions · this machine only', text: /Project local companions · this machine only \(1\)/ })).toBeDefined()
   expect(await ui.find({ text: /ops-runbook/ })).toBeDefined()
-  expect(await ui.find({ text: /api\/CLAUDE\.md/ })).toBeDefined()
+  expect(await ui.find({ text: /^\s*api\/\s*$/ })).toBeDefined()
   expect(await ui.find({ text: /node_modules/ })).toBeUndefined()
   expect(await ui.find({ text: /notes\.txt/ })).toBeUndefined()
   expect(await ui.find({ type: 'Text', text: /299 lines/ })).toBeDefined()
@@ -1084,10 +1098,99 @@ test('the CLAUDE.md chain lists nested files and companions, skips vendored fold
 
   const desktop = await $.ui.mount({ ...PANE, surface: 'desktop' })
   expect(await desktop.find({ text: /Nested · load when touched/ })).toBeDefined()
-  expect(await desktop.find({ text: /api\/CLAUDE\.md/ })).toBeDefined()
+  expect(await desktop.find({ label: 'api/' })).toBeDefined()
   expect(await desktop.find({ text: /nested: api/ })).toBeUndefined()
   expect(await desktop.find({ text: /299\/200/ })).toBeDefined()
   await desktop.unmount()
+})
+
+test('the CLAUDE.md chain finds nested files under any folder name, tasks/ included, and skips hidden folders', async ($, on) => {
+  stubSession(on, [], [], [], ['fs.list'])
+  const dir = { size: 0, mtimeMs: 999_000, isLink: false }
+  const file = (name: string, size: number) => ({ name, kind: 'file', size, mtimeMs: 999_000, isLink: false })
+  stubTree(on, {
+    '/work': [
+      { name: 'planning', kind: 'directory', ...dir },
+      { name: 'tasks', kind: 'directory', ...dir },
+      { name: '.claude', kind: 'directory', ...dir },
+    ],
+    '/work/planning': [{ name: 'billing', kind: 'directory', ...dir }],
+    '/work/planning/billing': [file('CLAUDE.md', 100), { name: 'refunds', kind: 'directory', ...dir }],
+    '/work/planning/billing/refunds': [file('CLAUDE.md', 100)],
+    '/work/tasks': [{ name: 'auth', kind: 'directory', ...dir }],
+    '/work/tasks/auth': [file('CLAUDE.md', 100)],
+    '/work/.claude': [{ name: 'worktrees', kind: 'directory', ...dir }],
+    '/work/.claude/worktrees': [file('CLAUDE.md', 100)],
+  })
+  on('fs.read', () => ({ value: '# x\n' }))
+  stubRender(on)
+  await $.command.run({ command: 'task-docs', args: '' })
+
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  expect(await ui.find({ key: 'fold-Nested · load when touched', text: /Nested · load when touched \(3\)/ })).toBeDefined()
+  expect((await ui.find({ key: 'tree-Nested · load when touched:planning/billing' }))?.props.label).toBe('  ▾ planning/billing/ (2)')
+  expect(await ui.find({ text: /^ {4}refunds\/\s*$/ })).toBeDefined()
+  expect(await ui.find({ text: /^ {4}CLAUDE\.md\s*$/ })).toBeDefined()
+  expect(await ui.find({ text: /^ {2}tasks\/auth\/\s*$/ })).toBeDefined()
+  expect(await ui.find({ text: /worktrees/ })).toBeUndefined()
+  await ui.press({ key: 'tree-Nested · load when touched:planning/billing' })
+  expect((await ui.find({ key: 'tree-Nested · load when touched:planning/billing' }))?.props.label).toBe('  ▸ planning/billing/ (2)')
+  expect(await ui.find({ text: /refunds\// })).toBeUndefined()
+  await ui.unmount()
+})
+
+test('other markdown files sit in a closed Other docs tree, keeping the project\'s own skill folders and skipping hidden folders and docs other sections list', async ($, on) => {
+  stubSession(on, [], [], [], ['fs.list'])
+  const dir = { size: 0, mtimeMs: 999_000, isLink: false }
+  const file = (name: string, size: number) => ({ name, kind: 'file', size, mtimeMs: 999_000, isLink: false })
+  stubTree(on, {
+    '/work': [file('README.md', 100), file('CLAUDE.md', 100), { name: 'guides', kind: 'directory', ...dir }, { name: 'skills', kind: 'directory', ...dir }, { name: '.claude', kind: 'directory', ...dir }, { name: 'tasks', kind: 'directory', ...dir }],
+    '/work/tasks': [{ name: 'auth', kind: 'directory', ...dir }],
+    '/work/tasks/auth': [file('current.md', 100), { name: 'decisions', kind: 'directory', ...dir }],
+    '/work/tasks/auth/decisions': [file('calls.md', 100)],
+    '/work/guides': [file('setup.md', 100), { name: 'deep', kind: 'directory', ...dir }],
+    '/work/guides/deep': [file('more.md', 100)],
+    '/work/skills': [{ name: 'x', kind: 'directory', ...dir }],
+    '/work/skills/x': [file('SKILL.md', 100), file('notes.md', 100)],
+    '/work/.claude': [{ name: 'agent-memory', kind: 'directory', ...dir }],
+    '/work/.claude/agent-memory': [file('memo.md', 100)],
+  })
+  on('fs.read', () => ({ value: '# x\n' }))
+  stubRender(on)
+  await $.command.run({ command: 'task-docs', args: '' })
+
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  expect((await ui.find({ key: 'h-Other docs' }))?.props.label).toBe('▸ OTHER DOCS (5)')
+  expect(await ui.find({ text: /README/ })).toBeUndefined()
+  await ui.press({ key: 'h-Other docs' })
+  expect(await ui.find({ text: /^README\.md\s*$/ })).toBeDefined()
+  expect((await ui.find({ key: 'tree-o:guides' }))?.props.label).toBe('▾ guides/ (2)')
+  expect((await ui.find({ key: 'tree-o:guides/deep' }))?.props.label).toBe('  ▾ deep/ (1)')
+  expect(await ui.find({ text: /^ {4}more\.md\s*$/ })).toBeDefined()
+  expect(await ui.find({ text: /^ {2}setup\.md\s*$/ })).toBeDefined()
+  expect((await ui.find({ key: 'tree-o:skills/x' }))?.props.label).toBe('▾ skills/x/ (2)')
+  expect(await ui.find({ text: /memo|^CLAUDE\.md|calls\.md/ })).toBeUndefined()
+  expect(await ui.find({ key: 'tree-o:tasks/auth/decisions' })).toBeUndefined()
+  await ui.unmount()
+})
+
+test('a deep repo header keeps the repo name, and the cut note names the loss and the remedy', () => {
+  expect(sourceLabel('nested: Modernization/Notification Hub/notifications-services-2', 44)).toBe('nested: …/Noti… Hub/notifications-services-2')
+  expect(sourceLabel('nested: Source Code/billing-api', 44)).toBe('nested: Source Code/billing-api')
+  expect(sourceLabel('parent: ws', 44)).toBe('parent: ws')
+  expect(sourceLabel('nested: Source Code/billing-api', 11)).toContain('bill')
+  expect(sourceLabel('nested: Source Code/billing-api', 11).length).toBeLessThanOrEqual(11)
+  expect(clipPath('x/ local', 5).length).toBeLessThanOrEqual(5)
+  expect(scanCutNote()).toContain('stopped after 400 folders')
+  expect(scanCutNote()).toContain('Start Claude in a smaller folder')
+})
+
+test('a folder tree merges single-folder chains and names a folder by its own CLAUDE.md', () => {
+  const doc = (relDir: string, name: string) => ({ relDir, name })
+  const rows = treeRows(folderTree([doc('apps/web', 'CLAUDE.md'), doc('apps/web/src', 'CLAUDE.md'), doc('tools/a', 'CLAUDE.local.md')]), { isOpen: () => true, ownFileNamesFolder: true })
+  expect(rows.map((row: any) => '  '.repeat(row.depth) + row.name)).toEqual(['apps/web/', '  src/', '  CLAUDE.md', 'tools/a/ local'])
+  const closed = treeRows(folderTree([doc('a/b', 'x.md'), doc('a/c', 'y.md')]), { isOpen: () => false, ownFileNamesFolder: false })
+  expect(closed.map((row: any) => row.name + ' ' + row.count)).toEqual(['a/ 2'])
 })
 
 test('the docs list shows the plugin skills, each opening its SKILL.md', async ($, on) => {
@@ -4068,7 +4171,7 @@ test('when the session folder and a parent both have tasks/, the nearest comes f
 
 test('with no tasks/ in the session folder or above, the list says so instead of dropping the section', async ($, on) => {
   const ui = await listFrom($, on, '/Users/test/ws/fe', { '/Users/test/ws/fe/docs': [fileEntry('PRD.md', 60)] })
-  expect(await texts(ui, /^No tasks\/ folder in fe, above it, or one folder down\.$/)).toBe(1)
+  expect(await texts(ui, /^No tasks\/ folder in fe, above it, or up to 4 folders below it\.$/)).toBe(1)
   await ui.unmount()
 })
 
@@ -4079,7 +4182,7 @@ test('the walk stops below home, and Rules and Project docs come from the neares
     '/Users/test/ws/docs': [fileEntry('PRD.md', 60)],
     '/Users/test/ws/.claude/rules': [fileEntry('style.md', 60)],
   })
-  expect(await texts(ui, /^No tasks\/ folder in fe, above it, or one folder down\.$/)).toBe(1)
+  expect(await texts(ui, /^No tasks\/ folder in fe, above it, or up to 4 folders below it\.$/)).toBe(1)
   expect(await texts(ui, /^PROJECT DOCS · parent: ws$/)).toBe(1)
   expect(await texts(ui, /^RULES · parent: ws$/)).toBe(1)
   await ui.unmount()
@@ -4122,13 +4225,41 @@ test('a workspace with tasks/ only inside its child repos lists each one, the fi
   await ui.unmount()
 })
 
+test('repos two and three folders down list their own tasks/ as folded groups, and their task docs stay out of Other docs', async ($, on) => {
+  const ui = await listFrom($, on, '/Users/test/ws', {
+    '/Users/test/ws': [dirEntry('Source Code'), dirEntry('Modernization')],
+    '/Users/test/ws/Source Code': [dirEntry('billing-api')],
+    '/Users/test/ws/Source Code/billing-api': [dirEntry('tasks'), dirEntry('src')],
+    '/Users/test/ws/Source Code/billing-api/tasks': [dirEntry('invoices')],
+    '/Users/test/ws/Source Code/billing-api/tasks/invoices': [fileEntry('current.md', 60)],
+    '/Users/test/ws/Modernization': [dirEntry('portal')],
+    '/Users/test/ws/Modernization/portal': [dirEntry('web')],
+    '/Users/test/ws/Modernization/portal/web': [dirEntry('tasks')],
+    '/Users/test/ws/Modernization/portal/web/tasks': [dirEntry('auth')],
+    '/Users/test/ws/Modernization/portal/web/tasks/auth': [dirEntry('login')],
+    '/Users/test/ws/Modernization/portal/web/tasks/auth/login': [fileEntry('current.md', 60)],
+  })
+  expect(await texts(ui, /^TASK DOCS · nested: Modernization\/portal\/web \(1\)$/)).toBe(1)
+  expect((await ui.find({ key: 'h-Task docs-1' }))?.props.label).toBe('▸ TASK DOCS · nested: Source Code/billing-api (1)')
+  expect(await ui.find({ key: 'h-Other docs' })).toBeUndefined()
+  await ui.unmount()
+
+  await $.command.run({ command: 'task-docs', args: '' })
+  const narrow = await $.ui.mount({ ...PANE, surface: 'terminal', props: { ...PANE.props, bodyColumns: 40 } })
+  const header = (await narrow.find({ key: 'h-Task docs-1' }))?.props.label
+  expect(header.length).toBeLessThanOrEqual(39)
+  expect(header).toContain('billing-api')
+  expect(await texts(narrow, /^(?=.{1,39}$)TASK DOCS · nested: .*web \(1\)$/)).toBe(1)
+  await narrow.unmount()
+})
+
 test('the upward walk checks the session folder and 11 above it, no more', async ($, on) => {
   const ui = await listFrom($, on, '/Users/test/a/b/c/d/e/f/g/h/i/j/k/l/m', {
     '/Users/test/a/tasks': [dirEntry('far')],
     '/Users/test/a/tasks/far': [fileEntry('current.md', 60)],
     '/Users/test/a/b/c/d/e/f/g/h/i/j/k/l/m/docs': [fileEntry('PRD.md', 60)],
   })
-  expect(await texts(ui, /^No tasks\/ folder in m, above it, or one folder down\.$/)).toBe(1)
+  expect(await texts(ui, /^No tasks\/ folder in m, above it, or up to 4 folders below it\.$/)).toBe(1)
   await ui.unmount()
 })
 
