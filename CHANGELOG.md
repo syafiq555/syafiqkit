@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.535.0
+
+**The CLAUDE.md companion check (`doc_contract.py --companions`, from 1.533.0) now catches more broken routing and no longer misadvises project repos.**
+- A companion only reachable from itself, or from another companion nothing reaches, is reported as an orphan.
+- An anchor id used twice in one companion is an error, since a pointer to it lands on either section.
+- The "write a `~/` path" warning now fires only for your personal `~/.claude/CLAUDE.md`. A project's shared CLAUDE.md keeps its relative `.claude-companions/...` paths, which is right for teammates.
+- `/condense-claude-md` runs the check after a split, and its pointer format names a section and says to use `~/.claude/...` paths from the personal file.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Regenerate the pruner agent with `/agent-setup` only if yours still cites `§ Instruction Maintenance`.
+
 ## 1.534.3
 
 **`/uiux`'s motion check now names its two exceptions.** Animate `transform` and `opacity` only, except `clip-path` and `height` on an accordion (which has no transform equivalent), the same exceptions `/emil-animate` allows. An accordion that opens by animating its height no longer fails the check.

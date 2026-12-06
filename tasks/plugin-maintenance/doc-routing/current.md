@@ -1,6 +1,6 @@
 <!--LLM-CONTEXT
-Status: ✅ Built 1.524.0 to 1.524.2 (05/12/2026); one reader behaviour still open (whole read of the one doc a question names)
-Domain: plugin-maintenance/doc-routing (how sessions find and read task docs, and the contract writers keep for them); not here: shrinking docs → ../doc-condensation/
+Status: ✅ Built 1.524.0 to 1.524.2 (05/12/2026), companion mode 1.533.0 (06/12/2026); one reader behaviour still open (whole read of the one doc a question names)
+Domain: plugin-maintenance/doc-routing (how sessions find and read task docs and CLAUDE.md companions, and the contract writers keep for them); not here: shrinking docs → ../doc-condensation/
 Gotchas (critical; full list in ## Critical Gotchas below):
   - A whole `Read` of a 20 to 40 KB doc costs the session nothing visible, so wording alone does not stop it
   - `doc_contract.py` errors on every doc written before 1.524.0: those are legacy, owed only when a skill next writes the doc
@@ -14,7 +14,7 @@ Last updated: 2026-12-05
 
 **Where we are**: sessions route through `tasks/<domain>/CLAUDE.md` when it exists and read a doc as outline, context block, Quick Start, then the sections a question needs; writers keep that shape and `task-summary/scripts/doc_contract.py` checks it.
 **Next action**: the open item under Next Steps (whole read of the named doc), only if a test session shows it costing real context again.
-**Check a project**: `python3 -I skills/task-summary/scripts/doc_contract.py <repo>/tasks/<domain>` (0 errors expected in a migrated domain).
+**Check a project**: `python3 -I skills/task-summary/scripts/doc_contract.py <repo>/tasks/<domain>` (0 errors expected in a migrated domain); for a CLAUDE.md and its companions, `doc_contract.py --companions <CLAUDE.md>` (D-companions).
 **Test a change**: four headless runs with the user's own `/read-summary` wording, `--plugin-dir` this checkout, `--model sonnet --permission-mode plan`; read each run's tool calls (§ Key Technical Decisions, D-headless-gate).
 **Blocked**: nothing blocked.
 **Gotchas**: § Critical Gotchas.
@@ -41,7 +41,12 @@ A project with many task folders (the measured case: 20 folders, 535 KB of `curr
 **Consequence**: `doc_contract.py` checks it (Quick Start size outside fences, both anchors, `not here:`, every relative link in `current.md`, `decisions/` and the index, one row per folder, 40,960 bytes per index); done, quick-done, merge-task-docs and refresh-instructions run it. Size errors go to condense-task-doc, the rest to task-summary.
 
 ### D-headless-gate · 2026-12-05
-**Decision**: a change to how skills read docs is scored by two fresh judges on a frozen 20-point rubric plus fresh headless sessions running the user's own past `/read-summary` lines, judged from their tool calls. Judges alone missed that the layered rule never fired when the folder was named outright; only a headless run showed it.
+**Decision**: a change to how skills read docs is scored by two fresh judges on a frozen 20-point rubric plus fresh headless sessions running the user's own past `/read-summary` lines, judged from their tool calls. Judges alone missed that the layered rule never fired when the folder was named outright; only a headless run showed it. The 1.524.0 loop ran four rounds: judges 18 and 18 in round 4, headless gate 3 of 4 at best, and unblock's read of a 20-folder domain fell from 582 KB to section reads.
+
+### D-companions · 2026-12-06
+**Problem**: an audit of the user's global `~/.claude/CLAUDE.md` against this mechanism found the root already acting as the index (each `📖` names its moment), but 28 of 98 pointers opened whole 11 to 37 KB files, five trap companions overlapped with no boundary, one companion was an orphan, and 58 pointers used a short relative path that resolves against the reader's project (`~/herd/autorentic` has its own `.claude-companions/shared/`).
+**Decision**: the task-doc contract carries over without a Quick Start (companions are symptom lookups, not status docs): pointers name a section where one fits, an unanchored pointer means "list the headings, read the matching sections", overlapping companions open with a `Not here:` line, every heading carries `{#anchor}`, global pointers are `~/`-absolute. `doc_contract.py --companions <CLAUDE.md> [dirs]` checks pointers resolve, anchors exist, no orphan, headings anchored, and warns on relative companion paths; dirs default to `.claude-companions/shared` and `references` beside the root. update-claude-docs runs it after writing a pointer or companion; refresh-instructions holds a CLAUDE.md with companions to 0 errors.
+**Rejected**: a Quick Start per companion (no status to summarise); checking every backticked `.md` mention (names in other repos and skill-relative `its references/x.md` are not pointers, so only `~/`, absolute and companion-dir paths are checked for existence).
 
 ## Critical Gotchas
 
@@ -57,7 +62,8 @@ A project with many task folders (the measured case: 20 folders, 535 KB of `curr
 
 - [ ] 🟡 Sessions still read the one doc a question names in full in about half of test runs (refund and tracker questions, rounds 3 and 4). Options if it matters: a short outline with line ranges at the top of each doc (Anthropic's advice for files over 100 lines), or a hook, which needs the user's call.
 - [ ] 🟡 A `--since <git ref>` flag on `doc_contract.py`, so a legacy project sees errors only for docs touched since a ref.
+- [ ] 🟡 1.533.0 shipped without the score-loop pass the plugin CLAUDE.md asks for on skill changes (the skill edits were one line each telling update-claude-docs and refresh-instructions to run the checker). Run one headless session through `/update-claude-docs` writing a companion pointer and confirm it runs `--companions`.
 
 ## Last Session
 
-05/12/2026: built 1.524.0 (index-first routing, layered reading, the reader contract, `doc_contract.py`, score-loop plateau research), refreshed the 14 touched skills (1.524.1), fixed five descriptions and three older faults (1.524.2). Score loop: four rounds, judges 18 and 18 in round 4, headless gate 3 of 4 at best. Unblock's read of a 20-folder domain fell from 582 KB to section reads.
+06/12/2026: built 1.533.0 (`--companions` mode, D-companions) after aligning the user's global CLAUDE.md set; that set then had a three-pass refresh, ending at 0 checker errors.

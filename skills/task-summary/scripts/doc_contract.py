@@ -19,10 +19,13 @@ or more folders with no index yet.
 Companion mode, for a CLAUDE.md that routes to companion files through backticked pointers:
   python3 -I doc_contract.py --companions ~/.claude/CLAUDE.md [companion-dir ...]
 Companion dirs default to .claude-companions/shared and references beside the root file. Errors: a pointer
-(`path.md`, `path.md#anchor`, or `path.md` followed by `#a`, `#b`) whose file is missing (checked for every
-pointer in the root, and for ~/ or absolute pointers in companions), an anchor with no {#anchor} in its target,
-a companion no pointer reaches, and a companion heading (## to ####) without {#anchor}. Warning: a relative
-pointer with a folder in the root, which resolves against the reader's working directory, not the root's folder.
+(`path.md`, `path.md#anchor`, or `path.md` followed by `#a`, `#b`) whose file is missing (checked for ~/,
+absolute and companion-folder paths; a bare name may be another repo's file, so it is not checked), an anchor
+with no {#anchor} in its target, a companion no chain of pointers from the root reaches (a self-pointer or two
+companions citing only each other do not count), a companion heading (## to ####) without {#anchor}, and an
+anchor id used twice in one companion. Warning, only for the personal ~/.claude/CLAUDE.md: a relative
+companion path, which a session in another project resolves against its own folder. A project's own shared
+CLAUDE.md keeps relative paths, since a ~/ path would point teammates at a folder they lack.
 """
 import re
 import sys
@@ -41,6 +44,7 @@ TICK_DIR = re.compile(r'`([A-Za-z0-9_.-]+)/`')
 POINTER = re.compile(r'`((?:~/|/|\.{1,2}/)?[A-Za-z0-9_.*-][A-Za-z0-9_./*-]*\.md)(?:#\{?([A-Za-z0-9_-]+)\}?)?`')
 TICK_ANCHOR = re.compile(r'(?:\s*,\s*|\s+)`#\{?([A-Za-z0-9_-]+)\}?`')
 ANY_HEADING = re.compile(r'^#{2,4} ')
+ANCHOR_ID = re.compile(r'\{#([A-Za-z0-9_-]+)\}')
 COMPANION_DIRS = ('.claude-companions/shared', 'references')
 
 
@@ -88,6 +92,22 @@ def dead_links(base, line):
             yield f'{ups}{name}'
 
 
+def owner_word(line, end):
+    before = line[:end].rstrip().split()
+    return before[-1].strip('`*_()[]:,') if before else ''
+
+
+def is_possessive(owner):
+    return owner.endswith(("'s", '’s')) or owner == 'its'
+
+
+def unfenced_lines(path):
+    lines = path.read_text(encoding='utf-8').split('\n')
+    for number, (line, fenced) in enumerate(zip(lines, fenced_lines(lines)), 1):
+        if not fenced:
+            yield number, line
+
+
 def dead_file_links(path, line):
     bases = [path.parent]
     if path.parent.name == 'decisions':
@@ -98,9 +118,8 @@ def dead_file_links(path, line):
         if any((base / target).exists() for base in bases):
             continue
         if target.startswith('decisions/'):
-            before = line[:found.start()].rstrip().split()
-            owner = before[-1].strip('`*_()[]:,') if before else ''
-            if owner.endswith(("'s", '’s')) or owner == 'its':
+            owner = owner_word(line, found.start())
+            if is_possessive(owner):
                 continue
             if FOLDER_NAME.fullmatch(owner) and owner not in ('.', '..') and (domain / owner).is_dir():
                 continue
@@ -196,22 +215,25 @@ def pointer_anchors(line, end):
     return anchors
 
 
+def reachable(root, edges):
+    seen, queue = {root}, [root]
+    while queue:
+        for target in edges.get(queue.pop(), ()):
+            if target not in seen:
+                seen.add(target)
+                queue.append(target)
+    return seen
+
+
 def check_companions(root, dirs, errors, warnings):
-    companions = sorted(p.resolve() for d in dirs for p in d.glob('*.md'))
-    pointed = set()
-    for source in [root] + [Path(p) for p in companions]:
-        lines = source.read_text(encoding='utf-8').split('\n')
-        inside = fenced_lines(lines)
-        for number, (line, fenced) in enumerate(zip(lines, inside), 1):
-            if fenced:
-                continue
+    companions = sorted(p.resolve() for d in dirs for p in d.glob('*.md') if p.is_file())
+    personal = root.parent == (Path.home() / '.claude').resolve()
+    edges = {}
+    for source in [root] + companions:
+        for number, line in unfenced_lines(source):
             for found in POINTER.finditer(line):
                 raw, anchor = found.group(1), found.group(2)
-                if '*' in raw:
-                    continue
-                before = line[:found.start()].rstrip().split()
-                owner = before[-1].strip('`*_()[]:,') if before else ''
-                if owner.endswith(("'s", '’s')) or owner == 'its':
+                if '*' in raw or is_possessive(owner_word(line, found.start())):
                     continue
                 base = root.parent if raw.startswith(COMPANION_DIRS) else source.parent
                 target, relative = resolve_pointer(raw, base)
@@ -219,20 +241,26 @@ def check_companions(root, dirs, errors, warnings):
                     if raw.startswith(('~/', '/') + COMPANION_DIRS):
                         errors.append(f'{source}:{number}: points at `{raw}`, which does not exist')
                     continue
-                pointed.add(target.resolve())
-                if relative and raw.startswith(COMPANION_DIRS):
-                    warnings.append(f'{source}:{number}: `{raw}` is relative, so a session in another project resolves it against its own folder; write ~/ or an absolute path')
+                if target.resolve() != source:
+                    edges.setdefault(source, set()).add(target.resolve())
+                if personal and relative and raw.startswith(COMPANION_DIRS):
+                    warnings.append(f'{source}:{number}: `{raw}` is relative, so a session in another project resolves it against its own folder; write ~/.claude/...')
                 text = target.read_text(encoding='utf-8') if target.is_file() else ''
                 for name in ([anchor] if anchor else []) + pointer_anchors(line, found.end()):
                     if '{#' + name + '}' not in text:
                         errors.append(f'{source}:{number}: anchor #{name} not found as {{#{name}}} in {target}')
+    reached = reachable(root, edges)
     for path in companions:
-        if path not in pointed:
-            errors.append(f'{path}: orphan, no pointer from {root.name} or another companion reaches it')
-        lines = path.read_text(encoding='utf-8').split('\n')
-        for number, (line, fenced) in enumerate(zip(lines, fenced_lines(lines)), 1):
-            if not fenced and ANY_HEADING.match(line) and '{#' not in line:
+        if path not in reached:
+            errors.append(f'{path}: orphan, no chain of pointers from {root.name} reaches it')
+        ids = {}
+        for number, line in unfenced_lines(path):
+            if ANY_HEADING.match(line) and '{#' not in line:
                 errors.append(f'{path}:{number}: heading lacks an {{#anchor}}: "{line.strip()}"')
+            for name in ANCHOR_ID.findall(line):
+                if name in ids:
+                    errors.append(f'{path}:{number}: anchor {{#{name}}} repeats line {ids[name]}, so a pointer to it is ambiguous')
+                ids.setdefault(name, number)
 
 
 def companions_mode(argv, errors, warnings):
