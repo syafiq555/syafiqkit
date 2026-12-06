@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.541.0
+
+**The `.claude/syafiqkit.json` task-doc setting now works from any folder inside the workspace, and the skills follow it too.**
+- If your workspace keeps one `.md` per task outside `tasks/`, name them once in `.claude/syafiqkit.json` at the workspace root:
+  ```json
+  { "taskDocs": ["Knowledge/projects/*.md"] }
+  ```
+- `/task-docs` now finds that file from a sub-folder as well (a code repo inside the workspace, a submission folder). Its docs show as `TASK DOCS · parent: <workspace>/Knowledge/projects`, after the folder's own `tasks/` docs. The nearest file wins; a file in your home folder is never read.
+- `/read-summary`, `/unblock`, `/task-summary`, `/done`, `/quick-done`, `/condense-task-doc`, `/refresh-instructions`, `/merge-task-docs`, `/commit` and the others that touch task docs now read the same file. They treat the named files as task docs, update them in place, keep their own headings, put a new project's doc where the pattern says (`Knowledge/projects/<slug>.md`), and never create a `tasks/` tree or split one into `current.md` and `decisions/`. A code repo inside the workspace keeps its own `tasks/`.
+- A pattern that matches nothing, a pattern with `..` (it may not leave the workspace) and a search cut at 400 folders each say so in one line at the top of `/task-docs`, naming which settings file they mean.
+- Without the file nothing changes.
+- Update with `claude plugin update syafiqkit@syafiqkit`, then `/reload-plugins` or a new session. If you set up project agents with `/agent-setup`, run it again so `claude-md-pruner` learns the setting. Nothing earlier becomes invalid.
+
 ## 1.540.1
 
 **Follow-ups to the task-doc setting in 1.540.0.**

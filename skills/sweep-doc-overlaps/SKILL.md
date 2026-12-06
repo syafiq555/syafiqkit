@@ -23,7 +23,7 @@ Parallel scan of every `tasks/<domain>/*/current.md` for subsystem overlaps acro
 
 ### Step 1: Inventory
 
-Take the domain list yourself first: `ls -d tasks/*/` (one call) is the only authority for what exists. Then delegate to `Explore`: list every `tasks/<domain>/<feature>/current.md`, plus `_archive/`, flat `tasks/<domain>/<feature>.md`, and `decisions/*.md` siblings, grouped by domain. Raw paths only, per `../_shared/references/explore-delegation.md`.
+Take the domain list yourself first: `ls -d tasks/*/` (one call) is the only authority for what exists. Then delegate to `Explore`: list every `tasks/<domain>/<feature>/current.md`, plus `_archive/`, flat `tasks/<domain>/<feature>.md`, `decisions/*.md` siblings, and the files a `.claude/syafiqkit.json` `taskDocs` pattern names (📖 `../_shared/references/task-doc-setting.md`), grouped by domain. Raw paths only, per `../_shared/references/explore-delegation.md`.
 
 The inventory is what every batch is assigned from, so a domain it omits is never assigned, never reported on and never checked by any later step. Step 4's control catches that by diffing against a fresh listing.
 

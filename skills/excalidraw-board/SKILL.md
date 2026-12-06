@@ -52,6 +52,8 @@ python3 ~/.claude/plugins/syafiqkit/skills/excalidraw-board/scripts/build_board.
   <repo>/tasks/<domain>/<feature>/discussion-board.excalidraw --clipboard
 ```
 
+Where the project's `.claude/syafiqkit.json` names its task docs as single files (`taskDocs`, 📖 `../_shared/references/task-doc-setting.md`), save the board beside that doc (`Knowledge/projects/<slug>.excalidraw`), never in a new `tasks/` tree.
+
 ⚠️ **Rebuilding over a board that has been used throws away the meeting.** The script writes the whole file from the spec, so anything the user drew since (a cluster of new cards, a line struck through an item) vanishes, and the result looks like a tidy board rather than a loss. Before overwriting an existing `.excalidraw`, compare its text elements with the spec's and list every line or arrow the spec did not generate. Read each addition as a decision: a new card is an item to add, and a strike through a card usually means it is done or dropped. Fold them into the spec, confirm the strikes with the user, and keep a copy of the old file. **Tell: the board's file is newer than its spec and you are about to run the script.**
 
 Save the file beside the task doc it draws, and add one Quick Start line in that doc (replacing one if it is already at 15) saying the board exists, how to open it, and that it is the conversation aid rather than the record.

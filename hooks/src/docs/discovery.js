@@ -231,19 +231,86 @@ export function taskDocPatternsOf(text) {
     .map((pattern) => pattern.trim().replace(/\\/g, '/').replace(/^\.?\/+/, ''))
 }
 
-export async function readTaskDocSettings($, cwd) {
+export async function readTaskDocSettings($, folder, shown = TASK_DOC_SETTINGS) {
   const name = TASK_DOC_SETTINGS.split('/').pop()
-  const present = (await safeList($, cwd + '/.claude')).some((entry) => entry.kind === 'file' && entry.name === name)
-  if (!present) return { patterns: [], note: '' }
+  const present = (await safeList($, folder + '/.claude')).some((entry) => entry.kind === 'file' && entry.name === name)
+  if (!present) return { patterns: [], note: '', present: false }
   try {
-    const patterns = taskDocPatternsOf(String((await hostFsRead($, cwd + '/' + TASK_DOC_SETTINGS)) || '').replace(/^\uFEFF/, ''))
-    return { patterns, note: patterns.length ? '' : TASK_DOC_SETTINGS + ' has no taskDocs list, e.g. { "taskDocs": ["Knowledge/projects/*.md"] }.' }
+    const patterns = taskDocPatternsOf(String((await hostFsRead($, folder + '/' + TASK_DOC_SETTINGS)) || '').replace(/^\uFEFF/, ''))
+    return { patterns, note: patterns.length ? '' : shown + ' has no taskDocs list, e.g. { "taskDocs": ["Knowledge/projects/*.md"] }.', present: true }
   } catch {
-    return { patterns: [], note: TASK_DOC_SETTINGS + ' is not valid JSON, so the task docs it names are not listed.' }
+    return { patterns: [], note: shown + ' is not valid JSON, so the task docs it names are not listed.', present: true }
   }
 }
 
-export function configuredTaskDocs(others, patterns, cwd) {
+export function settingsShownFrom(folder, cwd) {
+  return folder === cwd ? TASK_DOC_SETTINGS : (folder.split('/').filter(Boolean).pop() || '/') + '/' + TASK_DOC_SETTINGS
+}
+
+export async function findTaskDocSettings($, cwd, home) {
+  let dir = cwd
+  for (let level = 0; dir && level < 12; level += 1) {
+    if (home && dir === home) break
+    const settings = await readTaskDocSettings($, dir, settingsShownFrom(dir, cwd))
+    if (settings.present) return { ...settings, folder: dir, shown: settingsShownFrom(dir, cwd) }
+    const up = parentOf(dir)
+    if (!up || up === dir) break
+    dir = up
+  }
+  return { patterns: [], note: '', present: false, folder: '', shown: TASK_DOC_SETTINGS }
+}
+
+export function literalPrefixOf(pattern) {
+  const parts = pattern.split('/').filter(Boolean)
+  const literal = []
+  for (const part of parts.slice(0, -1)) {
+    if (/[*?]/.test(part)) break
+    literal.push(part)
+  }
+  return { prefix: literal.join('/'), depth: parts.some((part) => part.includes('**')) ? NESTED_SCAN_DEPTH : parts.length - literal.length - 1 }
+}
+
+export async function globTaskDocFiles($, root, patterns) {
+  const found = new Map()
+  const budget = { left: NESTED_SCAN_FOLDERS, cut: false }
+  const unmatched = []
+  const narrowFirst = [...patterns].sort((a, b) => Number(a.includes('**')) - Number(b.includes('**')))
+  for (const pattern of narrowFirst) {
+    if (pattern.split('/').some((part) => part === '..' || part === '.')) {
+      unmatched.push(pattern)
+      continue
+    }
+    const test = globToRegExp(pattern)
+    const { prefix, depth } = literalPrefixOf(pattern)
+    let level = [prefix]
+    let matched = false
+    let cutHere = false
+    for (let step = 0; step <= depth && level.length; step += 1) {
+      if (budget.left < level.length) {
+        budget.cut = true
+        cutHere = true
+        level = level.slice(0, Math.max(0, budget.left))
+      }
+      budget.left -= level.length
+      const listed = await Promise.all(level.map(async (rel) => ({ rel, entries: await safeList($, rel ? root + '/' + rel : root) })))
+      const next = []
+      for (const { rel, entries } of listed) {
+        for (const entry of entries) {
+          const label = rel ? rel + '/' + entry.name : entry.name
+          if (entry.kind === 'file' && entry.name.endsWith('.md') && !isInstructionName(entry.name) && test.test(label)) {
+            matched = true
+            if (!found.has(label)) found.set(label, { group: 'Other docs', label, name: entry.name, scope: 'other', path: root + '/' + label, listName: label, relDir: rel, size: entry.size, mtime: entry.mtimeMs })
+          } else if (isDirectory(entry) && !entry.name.startsWith('.') && !NESTED_SCAN_SKIP.includes(entry.name)) next.push(label)
+        }
+      }
+      level = next.sort()
+    }
+    if (!matched && !cutHere) unmatched.push(pattern)
+  }
+  return { docs: [...found.values()].sort((a, b) => a.path.localeCompare(b.path)), unmatched, cut: budget.cut }
+}
+
+export function configuredTaskDocs(others, patterns, cwd, sourcePrefix = '') {
   const tests = patterns.map(globToRegExp)
   return others
     .filter((doc) => tests.some((test) => test.test(doc.label)))
@@ -252,7 +319,7 @@ export function configuredTaskDocs(others, patterns, cwd) {
       const name = doc.name.replace(/\.md$/i, '')
       return {
         group: 'Task docs',
-        source: folder || cwd.split('/').filter(Boolean).pop() || '/',
+        source: sourcePrefix ? sourcePrefix + (folder ? '/' + folder : '') : folder || cwd.split('/').filter(Boolean).pop() || '/',
         root: (folder ? cwd + '/' + folder : cwd) + '#taskDocs',
         label: name,
         name,
@@ -360,7 +427,7 @@ export async function discover($) {
   state.cwd = cwd
   const home = (await homeOf($)).replace(/(.)\/+$/, '$1')
   const scan = scanFolders($, cwd, home)
-  const settings = cwd === home ? Promise.resolve({ patterns: [], note: '' }) : readTaskDocSettings($, cwd)
+  const settings = cwd === home ? Promise.resolve({ patterns: [], note: '', folder: '', shown: TASK_DOC_SETTINGS }) : findTaskDocSettings($, cwd, home)
   const groups = await Promise.all([
     Promise.all([findAllTaskDocs($, cwd, home), scan.then((found) => findDeepTaskDocs($, cwd, cwd === home ? [] : found.taskRoots))]).then((parts) => parts.flat()),
     Promise.all([findInstructionFiles($, cwd, home), scan.then((found) => found.nested), findCompanionFiles($, cwd, home)]).then(
@@ -371,12 +438,19 @@ export async function discover($) {
     findSkills($),
   ])
   const found = await scan
-  const { patterns, note } = await settings
+  const { patterns, note, folder, shown } = await settings
   const listed = taskDocPaths(groups[0])
-  const configured = configuredTaskDocs(found.others.filter((doc) => !listed.has(doc.path)), patterns, cwd)
+  const fromParent = Boolean(folder) && folder !== cwd && patterns.length
+  const globbed = fromParent ? await globTaskDocFiles($, folder, patterns) : { docs: found.others, unmatched: unmatchedPatterns(found.others, patterns), cut: false }
+  const configured = configuredTaskDocs(globbed.docs.filter((doc) => !listed.has(doc.path)), patterns, fromParent ? folder : cwd, fromParent ? 'parent: ' + (folder.split('/').filter(Boolean).pop() || '/') : '')
   groups[0] = placeTaskDocs(groups[0], configured)
-  const unmatched = unmatchedPatterns(found.others, patterns)
-  const settingsNote = note || (unmatched.length ? 'No file matches taskDocs in ' + TASK_DOC_SETTINGS + ': ' + unmatched.join(', ') + '.' : '')
+  const unmatched = globbed.unmatched
+  const settingsNote = [
+    note || (unmatched.length ? 'No file matches taskDocs in ' + shown + ': ' + unmatched.join(', ') + '.' : ''),
+    globbed.cut ? 'The search for taskDocs in ' + shown + ' stopped after ' + NESTED_SCAN_FOLDERS + ' folders, so some may be missing.' : '',
+  ]
+    .filter(Boolean)
+    .join(' ')
   const covered = new Set(groups.flat().flatMap((doc) => [doc.path, ...[...(doc.references || []), ...(doc.decisions || [])].map((file) => file.path)]))
   const others = cwd === home ? [] : found.others.filter((doc) => !covered.has(doc.path))
   const docs = [...groups.flat(), ...others]

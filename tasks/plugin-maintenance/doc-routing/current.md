@@ -5,7 +5,7 @@ Gotchas (critical; full list in ## Critical Gotchas below):
   - A whole `Read` of a 20 to 40 KB doc costs the session nothing visible, so wording alone does not stop it
   - `doc_contract.py` errors on every doc written before 1.524.0: those are legacy, owed only when a skill next writes the doc
 Related: ../doc-condensation/current.md, ../skill-authoring/current.md, skills/read-summary, skills/task-summary, skills/unblock; score-loop records: decisions/score-loop-companions.md (companion check), decisions/score-loop-auto-index.md (auto-built index)
-Last updated: 2026-12-06
+Last updated: 2026-12-07 (D-task-doc-setting, 1.541.0)
 -->
 
 # Plugin maintenance: doc routing
@@ -48,6 +48,11 @@ A project with many task folders (the measured case: 20 folders, 535 KB of `curr
 **Decision**: the task-doc contract carries over without a Quick Start (companions are symptom lookups, not status docs): pointers name a section where one fits, an unanchored pointer means "list the headings, read the matching sections", overlapping companions open with a `Not here:` line (written by update-claude-docs and condense-claude-md whenever they create or split a companion that overlaps another; Syafiq 06/12: "Yes, on split or create"), every heading carries `{#anchor}`, global pointers are `~/`-absolute. `doc_contract.py --companions <CLAUDE.md> [dirs]` checks pointers resolve, anchors exist, no orphan, headings anchored, and warns on relative companion paths; dirs default to `.claude-companions/shared` and `references` beside the root. update-claude-docs runs it after writing a pointer or companion; refresh-instructions holds a CLAUDE.md with companions to 0 errors.
 **Rejected**: a Quick Start per companion (no status to summarise); checking every backticked `.md` mention (names in other repos and skill-relative `its references/x.md` are not pointers, so only `~/`, absolute and companion-dir paths are checked for existence).
 
+### D-task-doc-setting · 2026-12-07
+**Problem**: issue #40's workspace keeps one task doc per project as `Knowledge/projects/<slug>.md` and forbids a `tasks/` tree; the mod learned to list them from `.claude/syafiqkit.json` `taskDocs` (1.540.0), but every skill still assumed `tasks/<domain>/<feature>/current.md`, so `task-summary` or `done` would grow a `tasks/` tree or split the doc into `decisions/`.
+**Decision**: one shared reference, `skills/_shared/references/task-doc-setting.md` (lookup: nearest `.claude/syafiqkit.json` from the session folder up, below home; the named files are task docs, one file each in their own shape, new ones where a pattern says, size check only, no `doc_contract.py`), and one sentence at the acting step of each skill that reads or writes task docs (13 skills plus the `claude-md-pruner` template, listed in the reference). `read-summary`'s sentence is phrased as the first command (`cat` the nearest file): worded as "check for it first" it fired in 0 of 2 headless runs, as the first command in 2 of 2 (`decisions/score-loop-task-doc-setting.md`, met in round 2: retained 24/24, fresh 23/24, then fixed).
+**Rejected**: a CLAUDE.md line naming the location (the mod would have to parse prose); `doc_contract.py` learning the setting (its contract is the `current.md` shape, which named docs never follow).
+
 ## Critical Gotchas
 
 | Issue | Rule |
@@ -62,7 +67,10 @@ A project with many task folders (the measured case: 20 folders, 535 KB of `curr
 
 - [ ] 🟡 Sessions still read the one doc a question names in full in about half of test runs (refund and tracker questions, rounds 3 and 4). Options if it matters: a short outline with line ranges at the top of each doc (Anthropic's advice for files over 100 lines), or a hook, which needs the user's call.
 - [ ] 🟡 A `--since <git ref>` flag on `doc_contract.py`, so a legacy project sees errors only for docs touched since a ref.
+- [ ] 🟡 Task doc setting leftovers (D-task-doc-setting): a check that fails when a skill names `tasks/**` without the setting; `ship`'s release-note step and `continue-session`'s template line still name `tasks/` (both reach docs through `read-summary`).
 
 ## Last Session
+
+07/12/2026: the skills read the `taskDocs` setting (1.541.0, D-task-doc-setting), issue #40's bonus ask, built beside the mod reading the same file from parent folders.
 
 06/12/2026: built the companion check (1.533.0 to 1.536.0, D-companions; loop in `decisions/score-loop-companions.md`) and the auto-built index plus Not-here lines (1.537.0; loop in `decisions/score-loop-auto-index.md`, 19 and 20 of 20). A headless `/task-summary` on this repo's own docs missed the index twice while the build rule was only prose, because the session checked one folder and the domain warning never showed; the checker's one-folder error fixed it, and the run built `tasks/plugin-maintenance/CLAUDE.md` (13 rows, 11 mix-ups after review), now adopted here. Then closed both leftovers (1.538.0): `--companions` warns when two companions share three or more heading topics found in no other companion and neither names the other (0 new warnings on `~/.claude` and autorentic, which already link every real overlap; a planted pair is caught and clears once linked); and the headless `/read-summary` re-run with Syafiq's own line opened `d993b994` and compared `~/.claude/CLAUDE.md` itself (score-loop criterion 8 now passes), though its answer wrongly said no trap companion had a `Not here:` line (five do).

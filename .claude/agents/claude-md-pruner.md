@@ -50,6 +50,7 @@ The rules below fork here, and applying the wrong branch is a correctness bug, n
 | Path | Branch |
 |------|--------|
 | Under `tasks/**` (`current.md`, `decisions/*.md`, flat `tasks/<domain>/<feature>.md`) | **Task doc** |
+| Matched by a `taskDocs` glob in the nearest `.claude/syafiqkit.json` (session folder or a parent, never the home folder) | **Task doc** in its own shape: one file, its own headings, no required `current.md` sections |
 | Basename `CLAUDE.md` / `CLAUDE.local.md`, or a `.claude-companions/` file | **CLAUDE.md** |
 | `docs/PRD.md`, `docs/ARCHITECTURE.md`, `docs/ARCHITECTURE-ESSENTIALS.md` | **CLAUDE.md**, plus the docs-set paragraph under 2a |
 

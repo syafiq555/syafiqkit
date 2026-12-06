@@ -14,12 +14,12 @@ A task doc is readable cold: a stranger reads it once and acts correctly. That n
 
 ## Workflow at a glance
 
-1. **Resolve path**: turn the input (full path / `domain/feature` / empty) into `tasks/<domain>/<feature>/current.md`. No explicit path → run the multi-domain scan first (§1).
+1. **Resolve path**: turn the input (full path / `domain/feature` / empty) into `tasks/<domain>/<feature>/current.md`, or into the file a project's `.claude/syafiqkit.json` `taskDocs` names (§1), which keeps its own shape: steps 2 to 4's templates, validation and `decisions/` splits do not apply to it, only the size check. No explicit path → run the multi-domain scan first (§1).
 2. **Read `references/templates.md`**, then pick Full (multi-session feature) or Minimal (single bug fix or short session). Section headings, table columns and field names come from it verbatim.
 3. **Create or update**: missing doc → Full template; existing doc → edit in place, gap-checking for missing sections.
 4. **After writing**: validate the doc, reconcile cross-references, and check whether your doc set is over budget.
 
-Doc already over budget (see below)? Delegate to `condense-task-doc`, both for the row-existence pass and for the whole-doc MADR split into `decisions/<theme>.md`; that is its job, not just the pruning half. One `decisions/<theme>.md` over ~40 KB goes there too, scoped to that file: it splits by topic (📖 `references/decision-splits.md` § When a single `decisions/<theme>.md` itself outgrows budget), not by pruning rows. Measured 2026-09-28: the split was done by hand because this line read as pruning-only (story in `capturing-sources.md` § Moved incident records).
+Doc already over budget (see below)? Delegate to `condense-task-doc` (a doc the setting in §1 names is condensed in place, never split), both for the row-existence pass and for the whole-doc MADR split into `decisions/<theme>.md`; that is its job, not just the pruning half. One `decisions/<theme>.md` over ~40 KB goes there too, scoped to that file: it splits by topic (📖 `references/decision-splits.md` § When a single `decisions/<theme>.md` itself outgrows budget), not by pruning rows. Measured 2026-09-28: the split was done by hand because this line read as pruning-only (story in `capturing-sources.md` § Moved incident records).
 
 ## Core principle: facts live once
 
@@ -33,7 +33,9 @@ Derivable state (git's committed/pushed, env config deciding deployed) is delete
 
 **Check for contested edits.** Docs may be contested when another session is actively editing them: see signals and handling in 📖 `../_shared/references/diff-ownership.md` (a rare edge case, consulted only when needed).
 
-**Convert your input to `tasks/<domain>/<feature>/current.md`:**
+**First check whether the project names its task docs.** A `.claude/syafiqkit.json` in the session folder or a parent with a `taskDocs` list (`{ "taskDocs": ["Knowledge/projects/*.md"] }`) overrides everything below for the work its patterns cover: the task doc is the matching file (a new one goes where the pattern says), it stays one file in its own shape, never split into `current.md` plus `decisions/` and never joined by a new `tasks/` tree, and `doc_contract.py` and the templates do not apply to it, only the size marks. 📖 `../_shared/references/task-doc-setting.md` for the lookup and the full list. **Tell: the project has that file and you are about to create `tasks/` or a `decisions/` file for work it covers.**
+
+**Otherwise convert your input to `tasks/<domain>/<feature>/current.md`:**
 
 | Input | Action |
 |-------|--------|
@@ -44,7 +46,7 @@ Derivable state (git's committed/pushed, env config deciding deployed) is delete
 
 ### 1a. Multi-Domain Scan (when no path given)
 
-Scan the conversation for every domain needing a task doc. Infer from code changes (`git status --short` or `git diff --name-only <base>..HEAD`), decision records (scope calls, work parked pending someone else, items unactionable without captured reasoning), and existing docs matched by content, not folder name (`Glob tasks/**/*.md`, then `Grep` for the concept; the `Explore` agent for a wide search). Build a table of all domains before writing, then create or update each. 📖 `${CLAUDE_SKILL_DIR}/references/resolving-path.md` for candidate-gathering and when to split a sibling repo in the same pass.
+Scan the conversation for every domain needing a task doc. Infer from code changes (`git status --short` or `git diff --name-only <base>..HEAD`), decision records (scope calls, work parked pending someone else, items unactionable without captured reasoning), and existing docs matched by content, not folder name (`Glob tasks/**/*.md` plus any `taskDocs` patterns from the setting above, then `Grep` for the concept; the `Explore` agent for a wide search). Build a table of all domains before writing, then create or update each. 📖 `${CLAUDE_SKILL_DIR}/references/resolving-path.md` for candidate-gathering and when to split a sibling repo in the same pass.
 
 **Capture ephemeral input during this scan**: pasted messages, screenshots, figures, constraints stated once. Each gets into a doc now or is lost at the next `/clear`. Paraphrase decisions with who asked; record spreadsheet figures; capture constraints from screenshots. Material big enough for its own home goes to a separate doc, pointed at. The test: can a cold session, with the source unavailable, still act correctly? A path only one machine can open is a source, never a home: it fails the cold-read test above.
 

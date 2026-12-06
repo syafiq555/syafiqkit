@@ -25,7 +25,7 @@ Signals of a real merge: both name the same model, table or service as primary c
 
 ### Step 1 — Read all candidates
 
-Given a domain or keyword (e.g. "all payment docs"), list the candidates (every `tasks/<domain>/*/current.md` plus flat/archive docs). Use the `Explore` agent for a wide set, since its listing stays out of your context; one domain folder you can list yourself. Then read the candidates yourself: titles mislead, so don't merge on them alone.
+Given a domain or keyword (e.g. "all payment docs"), list the candidates (every `tasks/<domain>/*/current.md` plus flat/archive docs, and the files a `.claude/syafiqkit.json` `taskDocs` pattern names, which merge into one such file and never into a `tasks/` tree or a `decisions/` split: 📖 `../_shared/references/task-doc-setting.md`). Use the `Explore` agent for a wide set, since its listing stays out of your context; one domain folder you can list yourself. Then read the candidates yourself: titles mislead, so don't merge on them alone.
 
 **Dead redirect stubs from a PRIOR merge** (a body reading "# Merged into: ..." or "content now lives at X") get reconciled as in Step 6, then deleted as in Step 5 (ownership check and every sibling file accounted for first), even outside this session's scope; check actively rather than only avoiding new ones. Procedure: 📖 `references/checklist.md` § Rare Cleanup: Dead Redirect Stubs.
 
@@ -75,6 +75,8 @@ Run Step 6 first and delete only once its referrer check is clean: a reconcile t
 ```bash
 rm -rf tasks/<domain>/<source-feature>/
 ```
+
+A source named by the `taskDocs` setting is one file: delete that file (and its own screenshots folder only if the target now holds what it pointed at), skip the index row and `doc_contract.py`, and grep the workspace for its file name instead.
 
 In the same change, drop the source's row from the domain index. Then run the checks that only work once the folder is gone: `python3 -I ${CLAUDE_SKILL_DIR}/../task-summary/scripts/doc_contract.py tasks/<domain>` (it resolves every relative `../<deleted-feature>` link in the domain's `current.md`, `decisions/*.md` and index, which a path grep misses, and fails on an index row with no folder) and the zero-stale grep:
 

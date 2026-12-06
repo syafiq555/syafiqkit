@@ -18,6 +18,8 @@ When scope changes (a new domain, a second repo, a host another repo owns, or a 
 
 ## Discovery: Finding the Right Doc {#finding-docs}
 
+**Your first command is a `cat` of the nearest `.claude/syafiqkit.json`** (session folder, else each parent below home; 📖 `../_shared/references/task-doc-setting.md`). Its `taskDocs` globs name task docs kept as one file each outside `tasks/`, searched alongside `tasks/`; such a doc keeps its own shape, so a missing Quick Start there is no defect.
+
 **A domain index answers first.** Where `tasks/<domain>/CLAUDE.md` exists (one row per folder: what it owns, where mix-ups belong), pick the folder from its rows; search only when no row fits. Otherwise folder names rarely match a user's words, so search doc bodies and headers under `tasks/` by content (§ Agents) and rank the hits yourself.
 
 **Read every task doc in layers, however you reached it and however short it is**: knowing the folder skips the search, never the layers, and "explain how X works" reads the sections the outline shows describe X. `grep -n '^## '` for its outline, then a ranged `Read` of the `<!--LLM-CONTEXT` block and `## Quick Start {#quick-start}`, which decide whether this is the doc; then only the sections the question needs (`## Next Steps {#next-steps}` for what is open, plus the Quick Start's Blocked line and a grep of the folder's `decisions/` for open markers, since older docs keep some open items there; a decision record for why). Read whole only to build there, or when the Quick Start contradicts what you saw. **Tell: your first read of a `current.md` covers the whole file (a `cat`, or a `Read` whose range spans it) with no outline before it.** Name a missing or overlong Quick Start as a defect.

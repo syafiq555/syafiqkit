@@ -6,7 +6,7 @@ Gotchas (critical; full list in ## Critical Gotchas below):
   - A reload swaps the mod only when it reports "re-read from its folder" (directory source, measured 2026-10-16); otherwise only a new session loads a changed one
   - Older Claude Code versions are unverified against a `modules` key sharing `hooks.json` with the ruleset hook
 Related: ../project-docs/current.md (ESSENTIALS entry `{#mod-one-file}` extracts The Mod), ../output-style-hook/current.md (shares `hooks/hooks.json`)
-Last updated: 2026-12-06 (row 50, 1.540.0: flat task docs named in `.claude/syafiqkit.json`; earlier the same day: condensed, row 49 released as 1.539.0)
+Last updated: 2026-12-07 (row 51, 1.541.0: setting read from parent folders; rows 49 and 50 seen live in a terminal, issue #40 closed. Before: 2026-12-06 row 50, 1.540.0: flat task docs named in `.claude/syafiqkit.json`; earlier the same day: condensed, row 49 released as 1.539.0)
 -->
 
 # Plugin Maintenance: The Mod Summary
@@ -16,7 +16,7 @@ Last updated: 2026-12-06 (row 50, 1.540.0: flat task docs named in `.claude/syaf
 **Where we are**: The mod is a Claude Code mod inside the main plugin: a band above the prompt, a `/task-docs` reader, a `/changes` source-control view, an image gallery, an Enhance button, Typst-rendered task docs, pictures under Claude's terminal answers, and each image Claude reads drawn under its Read row (row 44).
 
 **Immediate next actions (in order)**:
-1. Rows 49 and 50 (1.539.0 and 1.540.0, issue #40): live check, then the issue #40 reply, which now says the `taskDocs` setting is built (§ Next Steps → Verify, first two items).
+1. Rows 49 to 51 (1.539.0 to 1.541.0, issue #40, closed 07/12 with a reply): seen live in a terminal; Desktop **New** check still owed (§ Next Steps → Verify, first item). A reply from Munajaf reopens the work.
 2. 1.514.6 (shipped 03/12/2026 as 602570db, scored 19/20, `decisions/score-loop-1514-line-count.md`): not yet seen live; open `/task-docs` in a new session and check a known 200-line `CLAUDE.md` reads 200, not 201.
 3. Every other build shipped before being seen: one line each in § Next Steps → Verify, steps in `decisions/live-checks-pending.md`; a fix found there ships as a new version.
 
@@ -49,7 +49,7 @@ Last updated: 2026-12-06 (row 50, 1.540.0: flat task docs named in `.claude/syaf
 | `decisions/score-loop-1514-line-count.md` | The rubric, probes and rounds for 1.514.6 (line count, over-limit CLAUDE.md warnings) |
 | `decisions/architecture-detail.md` | The full text of the Enhance, Answer pictures, Changes pane and Repos rows, and the phone probe |
 | `decisions/builds-29-48.md` | What builds 29 to 48 do, in full, and what was seen live |
-| `decisions/builds-49-50.md` | What builds 49 and 50 do, in full |
+| `decisions/builds-49-50.md` | What builds 49 to 51 do, in full |
 | `decisions/live-checks-pending.md` | The step-by-step live check for every open Verify line below |
 | `decisions/open-backlog.md` | The evidence behind each backlog line in Next Steps |
 
@@ -91,7 +91,7 @@ The user wanted the plugin's daily jobs (commit, commit and push, done, read a t
 
 ## Task Status
 
-Detail, evidence and what was seen live per row: `decisions/builds.md` (rows 1 to 28) and `decisions/builds-29-48.md` (rows 29 to 48) and `decisions/builds-49-50.md` (rows 49 and 50).
+Detail, evidence and what was seen live per row: `decisions/builds.md` (rows 1 to 28) and `decisions/builds-29-48.md` (rows 29 to 48) and `decisions/builds-49-50.md` (rows 49 to 51).
 
 | # | Task | Status |
 |---|------|--------|
@@ -143,8 +143,9 @@ Detail, evidence and what was seen live per row: `decisions/builds.md` (rows 1 t
 | 48 | Skills measured against their real limits (1.506.0, cut line 1.508.0): `/task-docs` skill rows read `4998/5k` (tiktoken count or a marked `~` estimate) and description length against 1,536; references listed under each skill; `/ship` warns on a skill over a limit | ✅ pushed 29/11 as abc2aba, score loop 17/20 (`decisions/score-loop-skill-limits.md`); ⏳ not seen live |
 | 47 | Doc reader reads cleanly and scrolls light (1.505.2): frontmatter split off before rendering, one-sentence skill header with `m`, windowed doc and decisions pages (`decisions/score-loop-1505-doc-reader.md`) | ✅ built, score loop 19/20; pushed 29/11 as 97f5228; ⏳ not seen live |
 | 45 | `/sk` removed (1.477.0, owner's call 26/11/2026: "i dont really use them"): no `sk` command or menu; the Answer pictures switch went with it; the version moved to the `/task-docs` top row | ✅ built, kit-tested (142); ⏳ live |
-| 49 | Folder trees and every markdown file (1.539.0, issue #40): one `scanFolders` pass feeds the nested CLAUDE.md tree, the closed `OTHER DOCS (n)` section and deep repos' task docs; full text `decisions/builds-49-50.md` | ✅ built, kit-tested (202); score loop met in round 3 (retained 24/24, fresh 22/24); ⏳ live check |
-| 50 | Flat task docs named in a project setting (1.540.0, issue #40): `.claude/syafiqkit.json` `{ "taskDocs": [globs] }` turns matching Other docs into their own TASK DOCS group; supersedes row 49's "stay in Other docs"; full text `decisions/builds-49-50.md` | ✅ built, kit-tested (211); score loop met in round 2 (retained 23/24, fresh 24/24, `decisions/score-loop-1540-flat-task-docs.md`); pushed as a53600a6 (GitHub `master` reads a53600a6; installed cache 1.540.0 holds `unmatchedPatterns`); 1.540.1 review fixes (`decisions/builds-49-50.md`); ⏳ live check |
+| 49 | Folder trees and every markdown file (1.539.0, issue #40): one `scanFolders` pass feeds the nested CLAUDE.md tree, the closed `OTHER DOCS (n)` section and deep repos' task docs; full text `decisions/builds-49-50.md` | ✅ built, kit-tested (202); score loop met in round 3 (retained 24/24, fresh 22/24); ✅ seen live in a terminal 07/12 (this repo: Nested tree, `OTHER DOCS (32)` closed; `~/Herd`: folds closed, 400-folder line); ⏳ Desktop |
+| 50 | Flat task docs named in a project setting (1.540.0, issue #40): `.claude/syafiqkit.json` `{ "taskDocs": [globs] }` turns matching Other docs into their own TASK DOCS group; supersedes row 49's "stay in Other docs"; full text `decisions/builds-49-50.md` | ✅ built, kit-tested (211); score loop met in round 2 (retained 23/24, fresh 24/24, `decisions/score-loop-1540-flat-task-docs.md`); pushed as a53600a6 (GitHub `master` reads a53600a6; installed cache 1.540.0 holds `unmatchedPatterns`); 1.540.1 review fixes (`decisions/builds-49-50.md`); ✅ seen live in a terminal 07/12 on a copy of #40's layout (group, bars, status, Changed lately, gone from Other docs, mistyped-pattern note); ⏳ Desktop |
+| 51 | Task doc setting read from parent folders (1.541.0, 07/12/2026): `findTaskDocSettings` walks up to the nearest `.claude/syafiqkit.json` below home; a parent's patterns resolve from its own folder (`globTaskDocFiles`: literal prefix walked straight to, plain patterns before `**`, 400-folder budget, `..` refused) into `TASK DOCS · parent: <folder>/<path>` groups after the session's own `tasks/`; notes name the file. Same release: the skills read the setting (`../doc-routing/current.md` D-task-doc-setting); full text `decisions/builds-49-50.md` | ✅ built, kit-tested (222); score loop met in round 2 (retained 24/24, fresh 24/24, `decisions/score-loop-parent-task-doc-setting.md`); ✅ seen live in a terminal (`/tmp/k40p/Source Code/repo-a`); ⏳ Desktop |
 
 ---
 
@@ -196,16 +197,15 @@ Detail, evidence and what was seen live per row: `decisions/builds.md` (rows 1 t
 
 ## Last Session
 
-- 06/12/2026 (row 49): the open item "domain index missing from Nested" traced to `tasks` in `NESTED_SCAN_SKIP`; fixed, then widened on Syafiq's screenshot ("this is bad ux": names cut to `…n-maintenance/CLAUDE.md`), his ask that every `.md` be listed with proper UX, and "this is not only my laptop" into row 49, folding in issue #40 (Munajaf). A haiku study counted uncovered `.md`: 170 in syafiqkit, 506 in autorentic (mostly agent memory, skill internals, worktree copies, now excluded). Released as 1.539.0 after the score loop met the stop rule in round 3 (`decisions/score-loop-1539.md`). Same pass renamed `tools/webread-mcp/tests/*.test.ts` to `*.spec.ts`, so `claude plugin test .` runs green (it loaded them as mod tests and failed 9 on `bun:test`). Same day, row 50: Syafiq picked "Named in a setting" for the flat docs' marks; a kit render of #40's layout showed them three folds deep in OTHER DOCS with only a KB size; the design pass picked their own group; built, score loop met in round 2, released as 1.540.0.
-- Earlier sessions (27/11 to 29/11/2026: issue #39, rows 46 to 48, the 1.496.0 review, the 1.509.0 follow-ups): `decisions/session-history.md` § Last Session bullets moved from the index.
+- 07/12/2026 (row 51): rows 49 and 50 seen live in a terminal through tmux (`claude` driven with `send-keys`, read with `capture-pane`; pictures do not draw there, the lists do, and PageDown does not reach the pane, so use the filter or a 250-row window). Issue #40 commented on and closed. Syafiq picked both flat-task-doc follow-ups: the mod reads the setting from parent folders (row 51) and the skills read it too (`../doc-routing/current.md` D-task-doc-setting); both loops met in round 2; released as 1.541.0.
+- Earlier sessions (27/11 to 06/12/2026: issue #39, rows 46 to 50, the 1.496.0 review, the 1.509.0 follow-ups): `decisions/session-history.md` § Last Session bullets moved from the index.
 
 ---
 
 ## Next Steps {#next-steps}
 
 ### Verify
-- [ ] Row 50 (1.540.0): live check in iTerm2 and a Desktop **New** session from a folder holding `.claude/syafiqkit.json` `{ "taskDocs": ["Knowledge/projects/*.md"] }` (a copy of #40's layout, e.g. `/tmp/k40`): the `TASK DOCS · Knowledge/projects (n)` group shows bars, status and ages, the docs are in CHANGED LATELY and gone from OTHER DOCS, and a mistyped pattern shows its note line. Then the issue #40 reply below says the setting exists and how to add it.
-- [ ] Row 49: live check after `/reload-plugins` in iTerm2 and a Desktop **New** session: in this repo the Nested section reads as a tree (`hooks/`, `▾ tasks/` with `plugin-maintenance/`, `▾ tools/ (5)`), `▸ OTHER DOCS (n)` is closed and opens to README, CHANGELOG and folders; in `~/Herd` (many repos) folds start closed and the "Folder limit reached" line shows if the budget runs out. Then comment on issue #40 with both halves, redrafting the reply the 06/12 session drafted (it predates row 50): deep repos fixed in 1.539.0; flat `Knowledge/projects/*.md` task docs get size bar, status and Changed lately from 1.540.0 once the workspace adds `.claude/syafiqkit.json` `{ "taskDocs": ["Knowledge/projects/*.md"] }`; `read-summary`/`done` do not read the setting yet. Close it by hand only if that reply stands.
+- [ ] Rows 49 to 51 (1.539.0 to 1.541.0) in a Desktop **New** session (terminal seen 07/12): from a copy of #40's layout with `.claude/syafiqkit.json`, the named group with bars, status and ages, gone from OTHER DOCS, the mistyped-pattern note; from its `Source Code/<repo>` sub-folder, `TASK DOCS · parent: <ws>/Knowledge/projects`; in this repo the Nested tree and `OTHER DOCS` opening to README, CHANGELOG and folders (opening it was not tried in the terminal).
 - [ ] Steps, evidence and unverified parts for each check below: `decisions/live-checks-pending.md`, same order (older investigations: `decisions/live-checks.md`).
 - [ ] 1.514.6 (03/12, 602570db): `/task-docs` in a new session reads a known 200-line `CLAUDE.md` as 200, not 201
 - [ ] 1.509.0 doc-reader follow-ups (iTerm2, Desktop **New**): skill header line, dim hint row, decisions `h`/`l`/`i`
@@ -250,7 +250,7 @@ Detail, evidence and what was seen live per row: `decisions/builds.md` (rows 1 t
 - [ ] Editor-free diagnostics: PHP after quitting VS Code, an Edit that adds an error, an undefined function call
 
 ### Backlog (one line per item; evidence in `decisions/open-backlog.md`, same headings)
-- [ ] Flat task docs leftovers (row 50): `{a,b}` brace patterns; a setting in a parent folder; a one-line group summary; `read-summary`, `done` and `task-summary` reading the setting (#40's bonus); CHANGED LATELY's source middle-clips at 40 columns
+- [ ] Flat task docs leftovers (rows 50 and 51): `{a,b}` brace patterns; a one-line group summary; CHANGED LATELY's source middle-clips at 40 columns; row 51 headroom: count each folder once across patterns, name the settings file in the group header (and no "parent:" for docs inside the session folder), a line when a nearer file or the 12-level cap hides a farther setting
 - [ ] Decide: decisions list headroom (`i` scrolls to the entry left, type-to-filter, entry size; 1.509.0 judges, unbuilt)
 - [ ] Missing signals: 2026-10-19 review leftovers (default rendered view where `Image` draws nothing, shared cache keys, `readLook` once per session, trusted `.ok` marker, partial `sips` preview, 4-backtick fence)
 - [ ] Missing signals: silent caps in the list (180 task docs; the 40-match cap reads `40 of N` since row 49)
