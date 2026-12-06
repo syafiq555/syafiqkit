@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.537.0
+
+**`/task-summary`, `/refresh-instructions` and `/update-claude-docs` now build a missing task-doc index themselves, instead of offering to.**
+- When a skill writes into a domain such as `tasks/shop/` that has three or more folders and no `tasks/shop/CLAUDE.md`, it builds one in the same pass and tells you: one row per folder (what it owns) plus "where the usual mix-ups belong" lines. Claude Code loads that file by itself once a session reads any file in the folder, so later sessions land in the right doc.
+- The rows are cross-checked, not copied: any topic two folders both mention (a "refund" handled in three places) gets exactly one owner, and the answer lists those calls so you can correct one without opening the file.
+- An existing index is never rewritten; a new folder gets its row added. `tasks/` itself is not a domain, so a flat `tasks/<feature>/` project gets no index.
+- `doc_contract.py` now errors when you check one doc or folder in a domain with no index, or a folder missing from its index. `/done` and `/quick-done` treat a missing index on a domain you wrote into as owed, not legacy.
+- When `/update-claude-docs` or `/condense-claude-md` creates or splits a CLAUDE.md companion that overlaps another, both get a `Not here: <topic> → <file>` line.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Expect the first doc update in an older project to also build its index.
+
 ## 1.536.0
 
 **The CLAUDE.md companion check now works on project repos, not only on a personal `~/.claude` setup.**

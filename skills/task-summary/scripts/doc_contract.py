@@ -11,10 +11,11 @@ fences ('../x', '../x/', '../../d/x/') in current.md or its decisions/*.md whose
 (what a merge, rename or move into decisions/ leaves behind), any backticked file path `decisions/x.md` or
 `../x/y.md` that does not resolve from the file's folder (a decisions/ file may also resolve from its feature
 folder; catches a pointer that lost its '../<folder>/' prefix when a line moved between docs), a folder argument with no current.md under it, and for a domain with an index: a folder with no row,
-or a row or mix-up line naming a folder that is gone.
+or a row or mix-up line naming a folder that is gone. Passing one feature folder or doc whose domain has three or more
+folders and no index is also an error: the session writing there builds the index in the same pass.
 Quick Start lines inside code fences are not counted as lines, but do count toward its size.
 Warnings (exit 0): a Quick Start over 4 KB, which is a second body however few lines it has, and a domain of three
-or more folders with no index yet.
+or more folders with no index yet, when the whole domain is passed.
 
 Companion mode, for a CLAUDE.md that routes to companion files through backticked pointers:
   python3 -I doc_contract.py --companions ~/.claude/CLAUDE.md [companion-dir ...]
@@ -201,7 +202,7 @@ def check_index(domain_dir, folders, errors, warnings):
     index = domain_dir / 'CLAUDE.md'
     if not index.exists():
         if len(folders) >= 3:
-            warnings.append(f'{domain_dir}: {len(folders)} task folders and no CLAUDE.md index; task-summary proposes one')
+            warnings.append(f'{domain_dir}: {len(folders)} task folders and no CLAUDE.md index; task-summary builds one when it next writes here (recipe: task-summary references/templates.md, Building a missing index)')
         return
     lines = index.read_text(encoding='utf-8').split('\n')
     inside = fenced_lines(lines)
@@ -360,10 +361,13 @@ def main(argv):
             return 2
         companions_mode(argv[1:], errors, warnings)
         return report(errors, warnings)
+    written = {}
     for arg in argv:
         target = Path(arg)
         if target.is_dir() and (target / 'current.md').is_file():
             check_doc(target / 'current.md', errors, warnings)
+            feature = target.resolve()
+            written.setdefault(feature.parent, set()).add(feature.name)
         elif target.is_dir():
             docs = sorted(target.glob('*/current.md'))
             if not docs:
@@ -374,8 +378,23 @@ def main(argv):
                 check_index(target, [d.parent.name for d in docs], errors, warnings)
         elif target.is_file():
             check_doc(target, errors, warnings)
+            feature = target.resolve().parent
+            if feature.name == 'decisions':
+                feature = feature.parent
+            written.setdefault(feature.parent, set()).add(feature.name)
         else:
             errors.append(f'{target}: not found')
+    for domain, features in sorted(written.items()):
+        if domain.name == 'tasks':
+            continue
+        index = domain / 'CLAUDE.md'
+        folders = sorted(d.parent.name for d in domain.glob('*/current.md'))
+        if len(folders) >= 3 and not index.exists():
+            errors.append(f'{domain}: {len(folders)} task folders and no CLAUDE.md index (a domain gap, not a fault in the doc checked); build the index now (task-summary references/templates.md, Building a missing index)')
+        elif index.exists():
+            rows = {m.group(1) for line in read_doc(index).split('\n') if (m := ROW_DIR.match(line))}
+            for name in sorted(features - rows):
+                errors.append(f'{index}: no row for folder {name}/, which this run checked; add it and re-read the mix-up lines against its topics')
     return report(errors, warnings)
 
 

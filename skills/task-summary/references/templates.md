@@ -338,16 +338,20 @@ One row per folder that holds a `current.md`, in this exact shape (`scripts/doc_
 ```markdown
 | Folder | Read it when you are asking |
 |---|---|
-| `refunds/` | Customer refund requests, evidence and review |
+| `<folder>/` | <what it owns, in the reader's words> |
 
 ## Where the usual mix-ups belong {#mix-ups}
 
-- **Refund against payout:** the customer's request is `refunds/`; money taken back from a seller is `payouts/`.
+- **<Topic> against <topic>:** <the one case> is `<folder>/`; <the neighbouring case> is `<other-folder>/`.
 ```
 
-Each row's wording and the folder's `Domain: ...; not here:` line describe the same boundary from two ends.
+Each row's wording and the folder's `Domain: ...; not here:` line describe the same boundary from two ends. A domain is a folder under `tasks/` whose child folders each hold a `current.md`; `tasks/` itself is not one.
 
-**Adopting this on a project that has task docs but no index:** older docs lack the anchors and the `not here:` line, so `doc_contract.py` errors on each of them; those are legacy, owed only when a doc skill next writes that doc. To build the first index, give one `haiku` agent per folder its `current.md` and ask for one line on what the folder owns and the one thing a reader would wrongly look for there, with the folder that owns it; write the rows and each doc's `not here:` from those lines, then run the checker on the domain.
+**Building a missing index** (a domain of three or more folders with none): older docs lack the anchors and the `not here:` line, so `doc_contract.py` errors on each of them; those are legacy, owed only when a doc skill next writes that doc.
+Say one line before starting ("No index for N folders in `tasks/<domain>/`; building it"), since a one-doc update can turn into a read of every folder.
+1. **Draft per folder.** For each folder, one line on what it owns and the one thing a reader would wrongly look for there, with the folder that owns it. Read the docs yourself when they are few and short; give one `haiku` agent per folder its `current.md` when they are many or long.
+2. **Cross-read before writing.** List every topic phrase that appears in two or more folders' drafts or docs (a shared noun such as "clawback" or "refund") with each folder that mentions it, and give each phrase exactly one owner, taken from the docs, not from this template's wording. A row and a mix-up line that name different owners for one phrase is the defect this step exists to catch: each draft saw one folder, and the mix-up column is what routes (05/12/2026: the first marketplace index sent Finance's refund queue to the wrong folder until a judge compared payouts with orders and claims).
+3. **Write** the rows and mix-up lines from that list, with a mix-up line for every shared phrase so a reader who lands in the wrong folder is sent on, align the `not here:` of the docs this pass is already writing (the rest stay legacy until a skill next writes them), and run the checker on the domain. The output names the new index and gives the phrase list with each owner, so the user can correct a call without opening the file.
 
 ## One Fact, One Home
 

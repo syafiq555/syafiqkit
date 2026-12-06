@@ -44,7 +44,7 @@ Size is the first test, not the only one: a file can be under budget yet wrong. 
 
 A dense file under budget: restructure in place with `{#anchor}` subsections grouped by reader-search axis (where they are when the symptom hits), not subsystem. If a section's entries share no reader (headings would make sensible separate filenames), split. Decide this before compressing: a file whose sections serve different readers, or that compression alone will not bring under its trigger, is split first (a `refresh-instructions` run decides it before its Pass 1).
 
-A split producing multiple companions is index-based by default: a thin router names which sibling answers which symptom, since a list in the parent is hand-maintained prose that goes stale silently. 📖 `references/split-decision-tree.md` (lever selection, index-file shape, pointer requirements).
+A split producing multiple companions is index-based by default: a thin router names which sibling answers which symptom, since a list in the parent is hand-maintained prose that goes stale silently. A split or new companion whose topic overlaps an existing one gives both a `Not here: <topic> → <file>` line under their opening line: the split is the moment both topics are known. 📖 `references/split-decision-tree.md` (lever selection, index-file shape, pointer requirements).
 
 ### Compression: In-Place {#compress-in-place}
 

@@ -181,7 +181,7 @@ A file exceeding its budget (200 soft, 350 hard) needs **structural fix, not del
 
 **Gate**: Block is large (100+ rows), cross-layer (no subdir seam), and non-urgent (debugging-time reference, not startup rule).
 
-→ YES: Create `.claude-companions/<shared|local>/CLAUDE-<topic>.md`, move block, replace with **indexed pointer** (not bare `see file`).
+→ YES: Create `.claude-companions/<shared|local>/CLAUDE-<topic>.md`, move block, replace with **indexed pointer** (not bare `see file`). If its topic overlaps an existing companion, give both a `Not here: <topic> → <file>` line under their opening line.
 
 **Pointer anatomy** (example):
 ```markdown
