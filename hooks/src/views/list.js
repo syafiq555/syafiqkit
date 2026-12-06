@@ -460,6 +460,7 @@ export function listView($, c) {
       if (group === 'Task docs' && state.docs.length) {
         pushHeader(header('h-' + group, 'TASK DOCS'))
         noteLines('no-tasks', 'No tasks/ folder in ' + (shortFolder(state.docsFrom.cwd) || 'this folder') + (state.docsFrom.isHome ? '.' : state.docsFrom.scanCutAtDepth ? ' or above it (the search below stopped early).' : ', above it, or up to ' + NESTED_SCAN_DEPTH + ' folders below it.')).forEach((line) => push(line))
+        if (!state.docsFrom.isHome && !state.docsFrom.settingsNote) noteLines('no-tasks-hint', 'Task docs kept as one file each elsewhere can be listed here: name them in .claude/syafiqkit.json, e.g. { "taskDocs": ["Knowledge/projects/*.md"] }.').forEach((line) => push(line))
       }
       return
     }

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.540.1
+
+**Follow-ups to the task-doc setting in 1.540.0.**
+- Refresh on a task doc named in `.claude/syafiqkit.json` now tells Claude to keep it one file, as Shrink already did, so neither button can split it into `current.md` and `decisions/`.
+- Shrink on a small named doc no longer sends "It is undefined lines": it asks Claude to count the lines first and change nothing if the doc is within the limit.
+- A folder with no task docs now says, under the "No tasks/ folder" line, how to list task docs kept as one file each: `{ "taskDocs": ["Knowledge/projects/*.md"] }` in `.claude/syafiqkit.json`. The README says it too.
+- Update with `claude plugin update syafiqkit@syafiqkit`, then `/reload-plugins` or a new session. Nothing earlier becomes invalid.
+
 ## 1.540.0
 
 **Task docs kept as single files outside `tasks/` now get the size bar, status and Changed lately in `/task-docs`.**

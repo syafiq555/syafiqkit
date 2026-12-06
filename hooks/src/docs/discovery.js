@@ -244,7 +244,6 @@ export async function readTaskDocSettings($, cwd) {
 }
 
 export function configuredTaskDocs(others, patterns, cwd) {
-  if (!patterns.length) return []
   const tests = patterns.map(globToRegExp)
   return others
     .filter((doc) => tests.some((test) => test.test(doc.label)))

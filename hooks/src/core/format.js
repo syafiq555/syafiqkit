@@ -385,7 +385,7 @@ export function heaviness(doc) {
 }
 
 export function refreshRequest(doc) {
-  return 'Use the refresh-instructions skill on ' + doc.path + '.'
+  return 'Use the refresh-instructions skill on ' + doc.path + '.' + (doc.configured ? ' This project keeps one file per task doc (named in .claude/syafiqkit.json taskDocs), so keep it one file: never split it into current.md and decisions/.' : '')
 }
 
 export function haikuRequest(skill, path, ask) {
@@ -438,11 +438,11 @@ export function flatTaskDocShrinkRequest(doc) {
   return (
     'Use the condense-task-doc skill on ' +
     doc.path +
-    '. It is ' +
-    doc.lines +
-    ' lines (limit ' +
-    TASK_DOC_MAX_LINES +
-    '). This project keeps one file per task doc (named in .claude/syafiqkit.json taskDocs), so condense it in place and do not split it into current.md and decisions/. Keep every decision, figure, name and quote. If it is still over the limit afterwards, say so. Verify the result before reporting.'
+    '. ' +
+    (typeof doc.lines === 'number' && doc.lines > TASK_DOC_MAX_LINES
+      ? 'It is ' + doc.lines + ' lines (limit ' + TASK_DOC_MAX_LINES + '). '
+      : 'Count its lines first (limit ' + TASK_DOC_MAX_LINES + '); if it is within the limit, change nothing and say so. ') +
+    'This project keeps one file per task doc (named in .claude/syafiqkit.json taskDocs), so condense it in place and do not split it into current.md and decisions/. Keep every decision, figure, name and quote. If it is still over the limit afterwards, say so. Verify the result before reporting.'
   )
 }
 

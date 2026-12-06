@@ -1,5 +1,5 @@
 import { expect, test } from 'claude-code/testing'
-import { clipPath, cutLineAt, shownOffset, taskDocShrinkRequest, withCutLine } from './src/core/format.js'
+import { clipPath, cutLineAt, refreshRequest, shownOffset, taskDocShrinkRequest, withCutLine } from './src/core/format.js'
 import { entriesOfText } from './src/docs/markdown.js'
 import { countLines, globToRegExp, nestedListName, parseTokenCounts, taskDocPatternsOf } from './src/docs/discovery.js'
 import { foldLabel, folderTree, scanCutNote, sourceLabel, treeRows } from './src/views/list.js'
@@ -4416,4 +4416,28 @@ test('the Shrink request for a flat named doc condenses it in place and never as
   expect(text).toContain('condense it in place')
   expect(text).toContain('do not split it into current.md')
   expect(text).not.toContain('router')
+  const small = taskDocShrinkRequest({ group: 'Task docs', configured: true, path: '/w/Knowledge/projects/s3.md', decisions: [] })
+  expect(small).not.toContain('undefined')
+  expect(small).toContain('change nothing and say so')
+  expect(refreshRequest({ configured: true, path: '/w/Knowledge/projects/s3.md' })).toContain('never split it into current.md')
+  expect(refreshRequest({ path: '/w/tasks/a/current.md' })).toBe('Use the refresh-instructions skill on /w/tasks/a/current.md.')
+  expect(taskDocPatternsOf('{ "taskDocs": ["Knowledge\\\\projects\\\\*.md"] }')).toEqual(['Knowledge/projects/*.md'])
+})
+
+test('a folder with no task docs and no setting says how to name flat task docs', async ($, on) => {
+  const ui = await listFrom($, on, '/Users/test/ws', { '/Users/test/ws': [fileEntry('notes.md', 60)] })
+  expect(await allText(ui)).toContain('name them in .claude/syafiqkit.json')
+  await ui.unmount()
+})
+
+test('at 40 columns the named group header keeps the folder and drops the words over limit', async ($, on) => {
+  const tree = settingsTree('{}')
+  const ui0 = await openWithTree($, on, '{ "taskDocs": ["Knowledge/projects/*.md"] }', tree, (path) => (path.endsWith('/s3-storage.md') ? '# T\n' + 'x\n'.repeat(400) : '# T\n'))
+  await ui0.unmount()
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal', props: { ...PANE.props, bodyColumns: 40 } })
+  const label = String((await ui.find({ key: 'h-Task docs' }))?.props.label)
+  expect(label).toContain('projects')
+  expect(label).toMatch(/⚠ 1$/)
+  expect(label.length).toBeLessThanOrEqual(39)
+  await ui.unmount()
 })
