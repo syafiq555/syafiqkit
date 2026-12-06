@@ -4368,13 +4368,13 @@ const allText = async (ui: any) => (await ui.findAll({ type: 'Text' })).map((nod
 test('a task doc pattern that matches nothing says so even when other task docs are listed', async ($, on) => {
   const ui = await openWithTree($, on, '{ "taskDocs": ["plans/*.md"] }', settingsTree('{}'))
   expect(await texts(ui, /^TASK DOCS · nested: Source Code\/billing-api \(1\)$/)).toBe(1)
-  expect(await allText(ui)).toContain('No file matches taskDocs in .claude/syafiqkit.json: plans/*.md.')
+  expect(await allText(ui)).toContain('No file matches taskDocs in .claude/syafiqkit.json: "plans/*.md"')
   await ui.unmount()
 })
 
 test('one mistyped pattern beside a working one is named, and a pattern matching only docs already listed is not', async ($, on) => {
   const ui = await openWithTree($, on, '{ "taskDocs": ["Knowledge/projects/*.md", "plans/*.md", "Source Code/**/current.md"] }', settingsTree('{}'))
-  expect(await allText(ui)).toContain('No file matches taskDocs in .claude/syafiqkit.json: plans/*.md.')
+  expect(await allText(ui)).toContain('No file matches taskDocs in .claude/syafiqkit.json: "plans/*.md"')
   await ui.unmount()
 })
 
@@ -4477,11 +4477,11 @@ test('a setting in a parent folder lists its task docs from a sub-folder session
   const reads: string[] = []
   const ui = await openFromFolder($, on, ws + '/Source Code/billing-api', parentSettingsTree(), { [ws + '/.claude/syafiqkit.json']: '{ "taskDocs": ["Knowledge/projects/*.md"] }' }, reads)
   const labels = (await ui.findAll({ type: 'Button' })).map((node: any) => String(node.props.label || ''))
-  expect(labels.some((label) => /TASK DOCS · parent: ws\/Knowledge\/projects \(3\)/.test(label))).toBe(true)
+  expect(labels.some((label) => /TASK DOCS · ws\/Knowledge\/projects \(3\)/.test(label))).toBe(true)
   expect(labels.map((label) => label.trim())).toContain('s3-storage')
   expect(labels.map((label) => label.trim())).toContain('invoices')
   const own = labels.findIndex((label) => label.trim() === 'invoices')
-  const parent = labels.findIndex((label) => /parent: ws\/Knowledge/.test(label))
+  const parent = labels.findIndex((label) => /TASK DOCS · ws\/Knowledge/.test(label))
   expect(own).toBeLessThan(parent)
   expect(reads.some((path) => path.endsWith('/Knowledge/README.md'))).toBe(false)
   expect(await allText(ui)).not.toContain('No file matches')
@@ -4497,7 +4497,7 @@ test('the nearest task doc setting wins, and a note names which file it means', 
     [ws + '/.claude/syafiqkit.json']: '{ "taskDocs": ["Knowledge/projects/*.md"] }',
     [ws + '/Source Code/billing-api/.claude/syafiqkit.json']: '{ "taskDocs": ["notes/*.md"] }',
   })
-  expect(await allText(near)).toContain('No file matches taskDocs in .claude/syafiqkit.json: notes/*.md.')
+  expect(await allText(near)).toContain('No file matches taskDocs in .claude/syafiqkit.json: "notes/*.md"')
   const labels = (await near.findAll({ type: 'Button' })).map((node: any) => String(node.props.label || ''))
   expect(labels.some((label) => /Knowledge\/projects/.test(label))).toBe(false)
   await near.unmount()
@@ -4506,7 +4506,7 @@ test('the nearest task doc setting wins, and a note names which file it means', 
 test('a parent setting whose pattern matches nothing names the parent file', async ($, on) => {
   const ws = '/Users/test/ws'
   const ui = await openFromFolder($, on, ws + '/Source Code/billing-api', parentSettingsTree(), { [ws + '/.claude/syafiqkit.json']: '{ "taskDocs": ["Knowledge/plans/*.md", "Knowledge/**/*.md"] }' })
-  expect(await allText(ui)).toContain('No file matches taskDocs in ws/.claude/syafiqkit.json: Knowledge/plans/*.md.')
+  expect(await allText(ui)).toContain('No file matches taskDocs in ws/.claude/syafiqkit.json: "Knowledge/plans/*.md"')
   const labels = (await ui.findAll({ type: 'Button' })).map((node: any) => String(node.props.label || '').trim())
   expect(labels).toContain('README')
   expect(labels).toContain('waf')
@@ -4520,8 +4520,8 @@ test('a parent setting cut at the folder budget says so, and never calls a patte
   tree[ws + '/big'] = Array.from({ length: 450 }, (_, index) => dirEntry('f' + String(index).padStart(3, '0')))
   const ui = await openFromFolder($, on, ws + '/Source Code/billing-api', tree, { [ws + '/.claude/syafiqkit.json']: '{ "taskDocs": ["big/**/*.md", "Knowledge/projects/*.md"] }' })
   const text = await allText(ui)
-  expect(text).toContain('The search for taskDocs in ws/.claude/syafiqkit.json stopped after 400 folders')
-  expect(text).not.toContain('No file matches taskDocs in ws/.claude/syafiqkit.json: Knowledge/projects/*.md')
+  expect(text).toContain('Stopped searching taskDocs in ws/.claude/syafiqkit.json after 400 folders')
+  expect(text).not.toContain('Knowledge/projects/*.md"')
   const labels = (await ui.findAll({ type: 'Button' })).map((node: any) => String(node.props.label || '').trim())
   expect(labels).toContain('s3-storage')
   await ui.unmount()
@@ -4534,7 +4534,7 @@ test('a pattern stepping out with .. lists nothing outside the workspace and is 
   const ui = await openFromFolder($, on, ws + '/Source Code/billing-api', tree, { [ws + '/.claude/syafiqkit.json']: '{ "taskDocs": ["../*.md"] }' })
   const labels = (await ui.findAll({ type: 'Button' })).map((node: any) => String(node.props.label || '').trim())
   expect(labels).not.toContain('secret')
-  expect(await allText(ui)).toContain('No file matches taskDocs in ws/.claude/syafiqkit.json: ../*.md.')
+  expect(await allText(ui)).toContain('No file matches taskDocs in ws/.claude/syafiqkit.json: "../*.md"')
   await ui.unmount()
 })
 
@@ -4549,7 +4549,7 @@ test('a session inside a folder a parent setting names lists each doc once, as a
   const ws = '/Users/test/ws'
   const ui = await openFromFolder($, on, ws + '/Knowledge/projects', parentSettingsTree(), { [ws + '/.claude/syafiqkit.json']: '{ "taskDocs": ["Knowledge/projects/*.md"] }' })
   const labels = (await ui.findAll({ type: 'Button' })).map((node: any) => String(node.props.label || '').trim())
-  expect(labels.some((label) => /TASK DOCS · parent: ws\/Knowledge\/projects \(3\)/.test(label))).toBe(true)
+  expect(labels.some((label) => /TASK DOCS · ws\/Knowledge\/projects \(3\)/.test(label))).toBe(true)
   expect(labels.filter((label) => label === 's3-storage').length).toBe(1 + (await texts(ui, /^CHANGED LATELY$/)))
   expect(await ui.find({ key: 'h-Other docs' })).toBeUndefined()
   await ui.unmount()

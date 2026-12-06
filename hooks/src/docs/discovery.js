@@ -237,22 +237,27 @@ export async function readTaskDocSettings($, folder, shown = TASK_DOC_SETTINGS) 
   if (!present) return { patterns: [], note: '', present: false }
   try {
     const patterns = taskDocPatternsOf(String((await hostFsRead($, folder + '/' + TASK_DOC_SETTINGS)) || '').replace(/^\uFEFF/, ''))
-    return { patterns, note: patterns.length ? '' : shown + ' has no taskDocs list, e.g. { "taskDocs": ["Knowledge/projects/*.md"] }.', present: true }
+    return { patterns, note: patterns.length ? '' : shown + ' has no taskDocs list, e.g. { "taskDocs": ["Knowledge/projects/*.md"] }', present: true }
   } catch {
-    return { patterns: [], note: shown + ' is not valid JSON, so the task docs it names are not listed.', present: true }
+    return { patterns: [], note: shown + ' is not valid JSON, so its taskDocs are not listed.', present: true }
   }
 }
 
+function folderName(folder) {
+  return folder.split('/').filter(Boolean).pop() || '/'
+}
+
 export function settingsShownFrom(folder, cwd) {
-  return folder === cwd ? TASK_DOC_SETTINGS : (folder.split('/').filter(Boolean).pop() || '/') + '/' + TASK_DOC_SETTINGS
+  return folder === cwd ? TASK_DOC_SETTINGS : folderName(folder) + '/' + TASK_DOC_SETTINGS
 }
 
 export async function findTaskDocSettings($, cwd, home) {
   let dir = cwd
   for (let level = 0; dir && level < 12; level += 1) {
     if (home && dir === home) break
-    const settings = await readTaskDocSettings($, dir, settingsShownFrom(dir, cwd))
-    if (settings.present) return { ...settings, folder: dir, shown: settingsShownFrom(dir, cwd) }
+    const shown = settingsShownFrom(dir, cwd)
+    const settings = await readTaskDocSettings($, dir, shown)
+    if (settings.present) return { ...settings, folder: dir, shown }
     const up = parentOf(dir)
     if (!up || up === dir) break
     dir = up
@@ -319,7 +324,7 @@ export function configuredTaskDocs(others, patterns, cwd, sourcePrefix = '') {
       const name = doc.name.replace(/\.md$/i, '')
       return {
         group: 'Task docs',
-        source: sourcePrefix ? sourcePrefix + (folder ? '/' + folder : '') : folder || cwd.split('/').filter(Boolean).pop() || '/',
+        source: sourcePrefix ? sourcePrefix + (folder ? '/' + folder : '') : folder || folderName(cwd),
         root: (folder ? cwd + '/' + folder : cwd) + '#taskDocs',
         label: name,
         name,
@@ -442,15 +447,15 @@ export async function discover($) {
   const listed = taskDocPaths(groups[0])
   const fromParent = Boolean(folder) && folder !== cwd && patterns.length
   const globbed = fromParent ? await globTaskDocFiles($, folder, patterns) : { docs: found.others, unmatched: unmatchedPatterns(found.others, patterns), cut: false }
-  const configured = configuredTaskDocs(globbed.docs.filter((doc) => !listed.has(doc.path)), patterns, fromParent ? folder : cwd, fromParent ? 'parent: ' + (folder.split('/').filter(Boolean).pop() || '/') : '')
+  const configured = configuredTaskDocs(globbed.docs.filter((doc) => !listed.has(doc.path)), patterns, fromParent ? folder : cwd, fromParent ? folderName(folder) : '')
   groups[0] = placeTaskDocs(groups[0], configured)
   const unmatched = globbed.unmatched
   const settingsNote = [
-    note || (unmatched.length ? 'No file matches taskDocs in ' + shown + ': ' + unmatched.join(', ') + '.' : ''),
-    globbed.cut ? 'The search for taskDocs in ' + shown + ' stopped after ' + NESTED_SCAN_FOLDERS + ' folders, so some may be missing.' : '',
+    note || (unmatched.length ? 'No file matches taskDocs in ' + shown + ': ' + patterns.filter((pattern) => unmatched.includes(pattern)).map((pattern) => '"' + pattern + '"').join(', ') : ''),
+    globbed.cut ? 'Stopped searching taskDocs in ' + shown + ' after ' + NESTED_SCAN_FOLDERS + ' folders, so some docs may be missing. Narrow a "**" pattern.' : '',
   ]
     .filter(Boolean)
-    .join(' ')
+    .join('. ')
   const covered = new Set(groups.flat().flatMap((doc) => [doc.path, ...[...(doc.references || []), ...(doc.decisions || [])].map((file) => file.path)]))
   const others = cwd === home ? [] : found.others.filter((doc) => !covered.has(doc.path))
   const docs = [...groups.flat(), ...others]

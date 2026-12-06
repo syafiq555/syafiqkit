@@ -8,7 +8,7 @@ description: >
 
 Task docs carry decisions and gotchas the code alone doesn't show. Reading them first prevents confident-but-wrong answers.
 
-**When the arguments ask what is open, blocked or left across the project**, call `Skill(syafiqkit:unblock)` now, before reading any Quick Start, and follow it. A Quick Start read first becomes the answer and misses what the user then has to point out.
+**When the arguments ask what is open, blocked or left across every doc, naming no one feature or doc ("this one" names one)**, call `Skill(syafiqkit:unblock)` now, before reading any Quick Start: one read first becomes the answer and misses what the user then points out.
 
 When scope changes (a new domain, a second repo, a host another repo owns, or a claim that shifts mid-conversation), reread the docs for that scope before asking anything; session-start docs cover only their domain. A regression starts fresh discovery: the doc that explained the original behaviour rarely owns why it broke.
 
@@ -18,7 +18,7 @@ When scope changes (a new domain, a second repo, a host another repo owns, or a 
 
 ## Discovery: Finding the Right Doc {#finding-docs}
 
-**Your first command is a `cat` of the nearest `.claude/syafiqkit.json`** (session folder, else each parent below home; 📖 `../_shared/references/task-doc-setting.md`). Its `taskDocs` globs name task docs kept as one file each outside `tasks/`, searched alongside `tasks/`; such a doc keeps its own shape, so a missing Quick Start there is no defect.
+**Your first command is a `cat` of the nearest `.claude/syafiqkit.json`**: `d=$PWD; until [ "$d" = "$HOME" ] || [ "$d" = / ]; do cat "$d/.claude/syafiqkit.json" 2>/dev/null && { echo; echo "$d"; break; }; d=$(dirname "$d"); done`. Its `taskDocs` globs, from that folder, are task docs owing no Quick Start; search them, and tell `Explore`.
 
 **A domain index answers first.** Where `tasks/<domain>/CLAUDE.md` exists (one row per folder: what it owns, where mix-ups belong), pick the folder from its rows; search only when no row fits. Otherwise folder names rarely match a user's words, so search doc bodies and headers under `tasks/` by content (§ Agents) and rank the hits yourself.
 
@@ -34,7 +34,7 @@ Once a doc lands, confirm it addresses the user's symptom, not a nearby topic me
 
 When no doc is named and no domain index row fits, dispatch the `Explore` agent, batching its searches rather than one per pattern. A named path is read directly. While it runs, do other work, but don't re-grep its files: verification happens after the report. 📖 `../_shared/references/explore-delegation.md` covers the rest.
 
-⚠️ **If there is no other work, end the turn; do not manufacture the wait.** The harness re-invokes you when the agent finishes, so a `sleep` buys nothing. **Tell: you are about to make a call whose previous identical call returned nothing new, with no other work queued.** 📖 `../_shared/references/explore-delegation.md` § The Waiting Game
+⚠️ **If there is no other work, end the turn; do not manufacture the wait.** **Tell: you are about to make a call whose previous identical call returned nothing new.** 📖 `../_shared/references/explore-delegation.md` § The Waiting Game
 
 **Open the files a report names before concluding anything from it.** A report reads like a deliverable and evades the matched-line rule above (📖 `explore-delegation.md`'s ⚠️ on the returning report).
 

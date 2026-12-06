@@ -33,9 +33,9 @@ Derivable state (git's committed/pushed, env config deciding deployed) is delete
 
 **Check for contested edits.** Docs may be contested when another session is actively editing them: see signals and handling in 📖 `../_shared/references/diff-ownership.md` (a rare edge case, consulted only when needed).
 
-**First check whether the project names its task docs.** A `.claude/syafiqkit.json` in the session folder or a parent with a `taskDocs` list (`{ "taskDocs": ["Knowledge/projects/*.md"] }`) overrides everything below for the work its patterns cover: the task doc is the matching file (a new one goes where the pattern says), it stays one file in its own shape, never split into `current.md` plus `decisions/` and never joined by a new `tasks/` tree, and `doc_contract.py` and the templates do not apply to it, only the size marks. 📖 `../_shared/references/task-doc-setting.md` for the lookup and the full list. **Tell: the project has that file and you are about to create `tasks/` or a `decisions/` file for work it covers.**
+**First check whether the project names its task docs**: `d=$PWD; until [ "$d" = "$HOME" ] || [ "$d" = / ]; do cat "$d/.claude/syafiqkit.json" 2>/dev/null && { echo; echo "$d"; break; }; d=$(dirname "$d"); done` prints the nearest `.claude/syafiqkit.json` and its folder. For the work its patterns cover, that overrides everything below: the task doc is the matching file (a new one goes where the pattern says), kept as one file in its own shape, with no `decisions/` split, no new `tasks/` tree, and no `doc_contract.py` or templates, only the size marks. 📖 `../_shared/references/task-doc-setting.md` for the lookup. **Tell: the project has that file and you are about to create `tasks/` or a `decisions/` file for work it covers.**
 
-**Otherwise convert your input to `tasks/<domain>/<feature>/current.md`:**
+**Otherwise convert your input to `tasks/<domain>/<feature>/current.md`**, except that a project with no `tasks/` folder yet gets the reference's § Before creating a first `tasks/` tree check first (a CLAUDE.md rule against one, or a folder of one `.md` per project, means stop and offer the setting line):
 
 | Input | Action |
 |-------|--------|
