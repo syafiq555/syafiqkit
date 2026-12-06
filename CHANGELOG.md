@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.532.0
+
+**`/casual-message` replies to a colleague now carry only what they must do or know, even after a council run or review.**
+- Suggestions on a colleague's work keep the one or two that change what they do next. The row-by-row reasoning, quoted clauses and evidence stay with you unless they ask.
+- `/business-council` says the same when its output turns into a team message.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing earlier becomes invalid.
+
 ## 1.531.0
 
 **`/read-summary` with only a chat screenshot now works on what that chat needs from you, instead of drafting a reply.**
