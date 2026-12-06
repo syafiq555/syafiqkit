@@ -62,7 +62,7 @@ Sweep the fields written once and checked least (`Quick Start`, `Status:`, `Imme
 
 ## Skill routing {#skill-routing}
 
-A reply drafted for the user to send goes through `casual-message` even when nobody asked for one, since an inline draft drifts from the sender's voice (26/11/2026: two inline WhatsApp drafts came back as "use casual-message").
+A reply drafted for the user to send goes through `casual-message` even when nobody asked for one, since an inline draft drifts from the sender's voice (26/11/2026: two inline WhatsApp drafts came back as "use casual-message"). That covers a reply the user wants, not one inferred from a bare screenshot: on 06/12/2026 three screenshots of a client asking the user to make his marketing videos, where the user had last written "prepare lah dulu, lepas tu bagi idea", got a drafted answer to the client's latest question, and the user said "that's not what i wanted, research what marketing we can do".
 
 Trigger to skill, for a request that names a second job: UI research → `uiux`; designer brief → `design-handoff`; "I can't read all of this" → `understanding-guide`; a screenshot test that fails with no code change → `setup-playwright`; stopping or changing alerts that arrive with Claude closed → `headless-watch`.
 

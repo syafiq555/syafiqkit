@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.531.0
+
+**`/read-summary` with only a chat screenshot now works on what that chat needs from you, instead of drafting a reply.**
+- Your own last lines in the screenshot (for example "lepas tu bagi idea") name the job, and that job becomes the work: research, a plan, a check.
+- If the chat names no job, it asks you first. A reply draft through `/casual-message` still happens when you ask for one.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing earlier becomes invalid.
+
 ## 1.530.0
 
 **`/unblock` now turns open client questions into work you can build today, instead of listing them as waits.**
