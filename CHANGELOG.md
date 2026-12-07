@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.552.1
+
+- gchat quote reply confirmed live: a top-level send quoting a root message shows under its quote in Chat.
+
 ## 1.552.0
 
 **Google Chat can now quote the message you are answering, like the app's "Quote in reply".**
