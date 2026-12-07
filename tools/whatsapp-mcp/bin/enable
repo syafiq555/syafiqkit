@@ -1,0 +1,31 @@
+#!/bin/sh
+set -e
+self=$0
+while [ -L "$self" ]; do
+  target=$(readlink "$self")
+  case $target in
+    /*) self=$target ;;
+    *) self=$(dirname "$self")/$target ;;
+  esac
+done
+root=$(cd "$(dirname "$self")/.." && pwd)
+launcher="$root/bin/whatsapp-mcp"
+
+[ -f "${WHATSAPP_CONFIG_DIR:-$HOME/.config/syafiqkit/whatsapp}/auth/creds.json" ] || {
+  echo "Link WhatsApp first: $launcher auth" >&2
+  exit 1
+}
+
+if claude mcp get whatsapp >/dev/null 2>&1; then
+  echo "A server named whatsapp is already registered:" >&2
+  claude mcp get whatsapp >&2
+  echo "Remove it first (claude mcp remove whatsapp -s <scope>), then run this again." >&2
+  exit 1
+fi
+
+if [ -n "$WHATSAPP_CONFIG_DIR" ]; then
+  claude mcp add whatsapp --scope user --env WHATSAPP_CONFIG_DIR="$WHATSAPP_CONFIG_DIR" -- "$launcher"
+else
+  claude mcp add whatsapp --scope user -- "$launcher"
+fi
+echo "Enabled in every project (user scope, this machine). Start a new Claude Code session to load it."

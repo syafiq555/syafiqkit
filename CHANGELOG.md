@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.546.0
+
+**New `whatsapp-mcp` tool: ask Claude about your WhatsApp chats and groups, open their files, and reply after you approve.**
+- It links to your WhatsApp as a linked device (like WhatsApp Web). Ask "what did the MT Dev group say this week" or search a phrase across chats; names, groups, local times and captions come through, and each answer says when it last synced and where the stored history begins.
+- A group the store holds little of can be read further back: `messages_list` takes `fetch` (up to 100) and asks WhatsApp for older messages of that chat, optionally only from one person. A chat with no stored message cannot be fetched, and the answer says so instead of reading as "nobody spoke".
+- `media_download` saves an image, PDF or other file from a message to a private temp folder so Claude can open it. Voice notes and video are saved too but cannot be read yet. WhatsApp drops old media, and media stored before this release cannot be downloaded.
+- `message_send_preview` then `message_send` sends a text message (up to 1000 characters) under your name. Claude Code asks you to approve every send, even in bypass mode; it is refused if the recipient changed or the chat has a newer message than the preview saw. Draft the text with `/casual-message`.
+- Nothing runs in the background: when you ask, it connects, takes the messages WhatsApp queued while you were away (about 6 seconds), saves them locally and disconnects. Nothing is kept for long: stored messages older than 30 days are deleted at the start of each connection (set `WHATSAPP_RETENTION_DAYS` to change it; the newest message of each chat stays so older history can still be fetched), and saved files go after a day. History WhatsApp pushes unasked is not stored.
+- Set up once: `tools/whatsapp-mcp/bin/whatsapp-mcp auth` (a browser tab shows the QR; scan it from WhatsApp > Linked devices), then `tools/whatsapp-mcp/bin/enable` and start a new session. Needs Bun.
+- Limits: it uses an unofficial client (Baileys), which WhatsApp's terms restrict and can act on; reading and human-paced approved sends are the lowest-risk use, and the risk is not measured. The store is plaintext on your Mac (`~/.config/syafiqkit/whatsapp`). A long gap can lose messages WhatsApp no longer queues.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing earlier becomes invalid.
+
 ## 1.545.3
 
 **`/casual-message` now writes an unasked heads-up on a colleague's card as a short FYI, with no build advice.**

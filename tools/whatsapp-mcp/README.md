@@ -1,0 +1,42 @@
+# whatsapp-mcp
+
+A WhatsApp MCP server for Claude Code: your own chats and groups, searchable, with files you can open and a send that asks you first on every message. It links to your account as a WhatsApp "linked device" (the same feature as WhatsApp Web) through Baileys, an unofficial client.
+
+## Parts
+
+| Part | Does |
+|---|---|
+| `whatsapp-mcp auth` | Opens a QR code as an image in your browser (and prints it); scan it from WhatsApp > Settings > Linked devices > Link a device. Stores the session in `~/.config/syafiqkit/whatsapp/auth/` and collects the history WhatsApp sends at link time, until it goes quiet for 20 seconds |
+| `whatsapp-mcp` (serve) | The MCP server Claude Code starts per session. Before a read tool answers, it connects to WhatsApp if the last sync is over 2 minutes old, takes the messages queued since, saves them to `messages.db` and disconnects (about 6 seconds). Nothing runs in the background |
+| `whatsapp-mcp sync` | The same catch-up by hand |
+| `whatsapp-mcp send-self <text>` | Sends one line to your own "message yourself" chat, to prove sending works. It cannot target anyone else |
+| `whatsapp-mcp check [--read]` | Is it linked, how much is stored, when it last synced |
+
+
+
+| Tool | Does |
+|---|---|
+| `chats_list` | Chats and groups, most recently active first; filter by name or number |
+| `messages_list` | One chat's newest messages, oldest to newest in local time; filter by `since`, `until`, `from`. `fetch` (1 to 100) first asks WhatsApp for that many messages older than the oldest one stored for the chat, so a group the store barely holds can still be read; a chat with no stored message cannot be fetched |
+| `messages_search` | Messages containing every word (quote a phrase) since a date (default 30d), across chats or one |
+| `media_download` | Saves the voice note, image, video or file of one message to a private temp folder and returns the path. Use the `{media id ...}` marker a listing shows. Only media received after this was added; WhatsApp drops old media, so an old one can fail |
+| `message_send_preview`, `message_send` | Sends a text message (up to 1000 characters) under your name. The preview shows the recipient and text; `message_send` then asks you to approve every message in Claude Code, and is refused if the recipient changed or the chat has a newer message than the preview saw |
+
+Every result ends with a freshness line: when the store last synced with WhatsApp (or why it could not), and the date range the store holds. Media shows as `[image]`, `[voice note]` and so on with its caption; draft replies with `casual-message`.
+
+## Setup (once)
+
+1. `tools/whatsapp-mcp/bin/whatsapp-mcp auth` (in Claude Code type `! tools/whatsapp-mcp/bin/whatsapp-mcp auth`). A browser tab shows the QR; scan it with the phone.
+2. `bin/whatsapp-mcp check --read`, then `bin/enable` and start a new Claude Code session.
+
+**Times** follow this machine's zone; `SYAFIQKIT_TZ` overrides. **Config folder:** `WHATSAPP_CONFIG_DIR` overrides `~/.config/syafiqkit/whatsapp`.
+
+## Limits
+
+- **Only one connection per linked device.** A sync or `auth` while another runs is skipped by a pid lock; a second machine using the same session would be disconnected (status 440).
+- **Only what WhatsApp still has queued.** A sync collects messages sent while this Mac was disconnected, but WhatsApp's offline queue is limited, and a long gap can lose messages for good. The freshness line states where the store begins. Older history of one chat comes only through `messages_list fetch`, which stores what it receives.
+- **Nothing is kept permanently.** Each connection first deletes stored messages older than 30 days (`WHATSAPP_RETENTION_DAYS` changes it), keeping the newest message of each chat; saved files in the temp folder go after a day. Older history comes back only through `messages_list fetch`.
+- **A linked device is logged out** if the phone stays offline for about 14 days.
+- **Not captured yet:** edits, deletions, reactions, media bytes (files are fetched on request), polls' votes, calls, sending files or images.
+- **Unofficial client.** WhatsApp's terms restrict automated access and can restrict a linked account. Reading and human-paced, approved sends are the lowest-risk use; the risk is unquantified.
+- **The store is plaintext** (`messages.db`, mode 0600, folder 0700). Anything a tool reads goes into the Claude session and its transcript. Delete the config folder to forget everything; unlink the device from the phone to revoke access.

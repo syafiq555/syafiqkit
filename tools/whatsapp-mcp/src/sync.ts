@@ -1,0 +1,221 @@
+import { existsSync } from 'node:fs'
+import { ON_DEMAND_HISTORY } from './format.ts'
+import { LockHeldError, releaseLock, takeLock } from './lock.ts'
+import { authDir, retentionDays } from './paths.ts'
+import { Store, readerStore } from './store.ts'
+
+const SELF = 'self'
+const MIN_GAP_SECONDS = 120
+const CAP_MS = 40000
+const QUIET_MS = 3000
+const SEND_SETTLE_MS = 5000
+
+export interface SyncResult {
+  ok: boolean
+  detail: string
+  held?: boolean
+}
+
+export type SendState = 'sent' | 'not-sent' | 'unsure'
+
+export interface SendResult {
+  state: SendState
+  detail: string
+}
+
+const NOT_LINKED: SyncResult = { ok: false, detail: 'not linked: run whatsapp-mcp auth' }
+
+function linked(): boolean {
+  return existsSync(`${authDir()}/creds.json`)
+}
+
+let connectionQueue: Promise<unknown> = Promise.resolve()
+
+function withConnection(run: (store: Store, controller: AbortController) => Promise<SyncResult>): Promise<SyncResult> {
+  const turn = connectionQueue.then(() => connectOnce(run))
+  connectionQueue = turn.catch(() => undefined)
+  return turn
+}
+
+async function connectOnce(run: (store: Store, controller: AbortController) => Promise<SyncResult>): Promise<SyncResult> {
+  if (!linked()) return NOT_LINKED
+  try {
+    takeLock()
+  } catch (err) {
+    if (err instanceof LockHeldError) return { ok: true, held: true, detail: err.message }
+    return { ok: false, detail: (err as Error).message }
+  }
+  let store: Store | undefined
+  const controller = new AbortController()
+  const cap = setTimeout(() => controller.abort(), CAP_MS)
+  try {
+    store = new Store()
+    store.prune(Math.floor(Date.now() / 1000) - retentionDays() * 86400)
+    return await run(store, controller)
+  } finally {
+    clearTimeout(cap)
+    store?.close()
+    releaseLock()
+  }
+}
+
+export function syncNow(log: (line: string) => void = () => {}): Promise<SyncResult> {
+  return withConnection(async (store, controller) => {
+    const { runListener } = await import('./listener.ts')
+    let quiet: ReturnType<typeof setTimeout> | undefined
+    let caughtUp = false
+    try {
+      const reason = await runListener({
+        store,
+        signal: controller.signal,
+        historyMessages: 'on-demand',
+        log,
+        onCaughtUp: () => {
+          caughtUp = true
+          clearTimeout(quiet)
+          quiet = setTimeout(() => controller.abort(), QUIET_MS)
+        },
+      })
+      if (reason === 'logged-out' || reason === 'refused' || reason === 'replaced') return { ok: false, detail: `WhatsApp session ended (${reason}): run whatsapp-mcp auth again` }
+      if (!caughtUp) return { ok: false, detail: `could not reach WhatsApp within ${CAP_MS / 1000}s` }
+      store.setMeta('synced_at', String(Math.floor(Date.now() / 1000)))
+      return { ok: true, detail: 'synced' }
+    } finally {
+      clearTimeout(quiet)
+    }
+  })
+}
+
+export function messageIdFor(...parts: string[]): string {
+  return `3EB0${new Bun.CryptoHasher('sha256').update(parts.join('\u0000')).digest('hex').slice(0, 28).toUpperCase()}`
+}
+
+export async function sendText(target: string, text: string, messageId?: string, log: (line: string) => void = () => {}): Promise<SendResult> {
+  let outcome: SendResult = { state: 'not-sent', detail: `could not reach WhatsApp within ${CAP_MS / 1000}s` }
+  let attempted = false
+  const ran = await withConnection(async (store, controller) => {
+    const { runListener } = await import('./listener.ts')
+    const { ingestMessages } = await import('./ingest.ts')
+    const reason = await runListener({
+      store,
+      signal: controller.signal,
+      historyMessages: 'on-demand',
+      log,
+      onSocket: (sock) => {
+        if (attempted) return
+        attempted = true
+        const to = target === SELF ? sock.user?.id?.replace(/:\d+@/, '@') : target
+        if (!to) {
+          attempted = false
+          outcome = { state: 'not-sent', detail: 'could not tell which number is yours' }
+          controller.abort()
+          return
+        }
+        outcome = { state: 'unsure', detail: 'the send was started but WhatsApp did not confirm it' }
+        sock
+          .sendMessage(to, { text }, messageId ? { messageId } : undefined)
+          .then((sent) => {
+            if (!sent?.key?.id) return
+            outcome = { state: 'sent', detail: `handed to WhatsApp for ${to}, id ${sent.key.id}` }
+            ingestMessages(store, [sent as never])
+          })
+          .catch((err: Error) => {
+            outcome = { state: 'unsure', detail: `send failed: ${err.message}` }
+          })
+          .finally(() => setTimeout(() => controller.abort(), SEND_SETTLE_MS))
+      },
+    })
+    return { ok: true, detail: reason }
+  })
+  if (ran.held || !ran.ok) return { state: 'not-sent', detail: ran.detail }
+  return outcome
+}
+
+export async function sendToSelf(text: string, log: (line: string) => void = () => {}): Promise<SyncResult> {
+  const r = await sendText(SELF, text, undefined, log)
+  return { ok: r.state === 'sent', detail: r.state === 'sent' ? `${r.detail}; confirm it on your phone` : r.detail }
+}
+
+const FETCH_WAIT_MS = 20000
+const FETCH_SETTLE_MS = 1500
+const FETCH_DELAY_MS = 4000
+export const FETCH_MAX = 100
+
+export interface FetchResult {
+  ok: boolean
+  held?: boolean
+  added: number
+  detail: string
+}
+
+export function fetchHistory(chat: string, count: number, log: (line: string) => void = () => {}): Promise<FetchResult> {
+  let added = 0
+  return withConnection(async (store, controller) => {
+    const anchor = store.anchor(chat)
+    if (!anchor) return { ok: false, detail: 'this chat has no stored message to fetch before: WhatsApp needs one known message as the starting point' }
+    const { runListener } = await import('./listener.ts')
+    let requested = false
+    let answered = false
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const reason = await runListener({
+      store,
+      signal: controller.signal,
+      historyMessages: 'on-demand',
+      log,
+      onHistory: (n, syncType) => {
+        if (!requested || syncType !== ON_DEMAND_HISTORY) return
+        added += n
+        answered = true
+        clearTimeout(timer)
+        timer = setTimeout(() => controller.abort(), FETCH_SETTLE_MS)
+      },
+      onSocket: (sock) => {
+        if (requested) return
+        requested = true
+        setTimeout(() => {
+          const participant = chat.endsWith('@g.us') && !anchor.fromMe ? anchor.sender : undefined
+          sock
+            .fetchMessageHistory(Math.min(count, FETCH_MAX), { remoteJid: chat, id: anchor.id, fromMe: anchor.fromMe, participant }, anchor.ts)
+            .then(() => {
+              timer = setTimeout(() => controller.abort(), FETCH_WAIT_MS)
+            })
+            .catch((err: Error) => {
+              log(`history request failed: ${err.message}`)
+              controller.abort()
+            })
+        }, FETCH_DELAY_MS)
+      },
+    })
+    clearTimeout(timer)
+    if (reason === 'logged-out' || reason === 'refused' || reason === 'replaced') return { ok: false, detail: `WhatsApp session ended (${reason}): run whatsapp-mcp auth again` }
+    return answered ? { ok: true, detail: 'fetched' } : { ok: false, detail: 'WhatsApp returned no older messages for this chat' }
+  }).then((r) => ({ ok: r.ok, held: r.held, added, detail: r.detail }))
+}
+
+let lastAttempt = 0
+let inflight: Promise<SyncResult> | null = null
+let lastResult: SyncResult | null = null
+
+function syncedRecently(nowSec: number): boolean {
+  try {
+    return nowSec - Number(readerStore().getMeta('synced_at') ?? 0) < MIN_GAP_SECONDS
+  } catch {
+    return false
+  }
+}
+
+export async function syncIfStale(force = false, nowSec = Math.floor(Date.now() / 1000)): Promise<string | undefined> {
+  if (!inflight && (force || (nowSec - lastAttempt >= MIN_GAP_SECONDS && !syncedRecently(nowSec)))) {
+    lastAttempt = nowSec
+    inflight = syncNow()
+      .catch((err): SyncResult => ({ ok: false, detail: (err as Error).message }))
+      .finally(() => {
+        inflight = null
+      })
+    lastResult = await inflight
+  } else if (inflight) {
+    lastResult = await inflight
+  }
+  if (force && lastResult?.held) return lastResult.detail
+  return lastResult && !lastResult.ok ? lastResult.detail : undefined
+}

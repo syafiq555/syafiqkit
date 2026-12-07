@@ -1,0 +1,87 @@
+import { describe, mediaPart, packRaw, seconds } from './format.ts'
+import type { MessageRow, Store } from './store.ts'
+
+type Loose = Record<string, any>
+type Resolve = (jid: string) => string
+
+const SKIPPED_CHATS = ['status@broadcast']
+
+function pick(primary: string | undefined, alternate: string | undefined, resolve: Resolve): string {
+  if (primary?.endsWith('@lid') && alternate && !alternate.endsWith('@lid')) return alternate
+  return resolve(primary ?? alternate ?? '')
+}
+
+const canonicalOf =
+  (store: Store): Resolve =>
+  (jid) =>
+    store.canonical(jid)
+
+export function rowFromMessage(msg: Loose, resolve: Resolve = (jid) => jid): MessageRow | null {
+  const key = msg.key
+  if (!key?.id || !key.remoteJid) return null
+  const chat = pick(key.remoteJid, key.remoteJidAlt, resolve)
+  if (!chat || SKIPPED_CHATS.includes(chat) || chat.endsWith('@newsletter')) return null
+  const content = describe(msg.message)
+  const media = mediaPart(msg.message)
+  if (!content) return null
+  const fromMe = Boolean(key.fromMe)
+  const sender = fromMe ? 'me' : pick(key.participant, key.participantAlt, resolve) || chat
+  return {
+    chat,
+    id: String(key.id),
+    ts: seconds(msg.messageTimestamp),
+    fromMe,
+    sender,
+    senderName: fromMe ? '' : String(msg.pushName ?? ''),
+    body: content.body,
+    kind: content.kind,
+    raw: media ? packRaw(media) : null,
+  }
+}
+
+export function ingestMappings(store: Store, mappings: Loose[] | undefined): void {
+  for (const m of mappings ?? []) {
+    const lid = m?.lid
+    const pn = m?.pn
+    if (typeof lid === 'string' && typeof pn === 'string' && lid.endsWith('@lid') && pn.endsWith('@s.whatsapp.net')) store.upsertAlias(lid, pn)
+  }
+}
+
+export function ingestMessages(store: Store, messages: Loose[]): number {
+  let added = 0
+  const resolve = canonicalOf(store)
+  store.db.transaction(() => {
+    for (const msg of messages) {
+      try {
+        const row = rowFromMessage(msg, resolve)
+        if (row && store.addMessage(row)) added++
+      } catch (err) {
+        console.error(`whatsapp: skipped one message: ${(err as Error).message}`)
+      }
+    }
+  })()
+  return added
+}
+
+export function ingestChats(store: Store, chats: Loose[]): void {
+  const resolve = canonicalOf(store)
+  store.db.transaction(() => {
+    for (const chat of chats) {
+      if (!chat?.id || SKIPPED_CHATS.includes(chat.id)) continue
+      const jid = pick(chat.id, chat.pnJid, resolve)
+      store.upsertChat(jid, chat.name ?? chat.subject, seconds(chat.conversationTimestamp))
+    }
+  })()
+}
+
+export function ingestContacts(store: Store, contacts: Loose[]): void {
+  const resolve = canonicalOf(store)
+  store.db.transaction(() => {
+    for (const contact of contacts) {
+      if (!contact?.id) continue
+      if (contact.lid && contact.phoneNumber) store.upsertAlias(contact.lid, contact.phoneNumber)
+      const jid = pick(contact.id, contact.phoneNumber, resolve)
+      store.upsertContact(jid, contact.name, contact.notify)
+    }
+  })()
+}

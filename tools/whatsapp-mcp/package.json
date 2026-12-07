@@ -1,0 +1,26 @@
+{
+  "name": "whatsapp-mcp",
+  "module": "src/main.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/qrcode": "^1.5.6",
+    "@types/qrcode-terminal": "^0.12.2"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@whiskeysockets/baileys": "7.1.1",
+    "pino": "^9.6.0",
+    "qrcode": "1.5.4",
+    "qrcode-terminal": "0.12.0",
+    "zod": "^4.6.7"
+  }
+}
