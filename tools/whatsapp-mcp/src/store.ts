@@ -232,6 +232,19 @@ export class Store {
     return removed
   }
 
+  ownMessage(chat: string, id: string): MessageRow | null {
+    const r = this.db.query('SELECT * FROM messages WHERE chat = ?1 AND id = ?2 AND from_me = 1').get(chat, id) as RawMessage | null
+    return r ? this.toRow(r) : null
+  }
+
+  rewriteBody(chat: string, id: string, body: string): void {
+    this.db.query("UPDATE messages SET body = ?3 WHERE chat = ?1 AND id = ?2 AND kind = 'text'").run(chat, id, body)
+  }
+
+  removeMessage(chat: string, id: string): void {
+    this.db.query('DELETE FROM messages WHERE chat = ?1 AND id = ?2').run(chat, id)
+  }
+
   anchor(chat: string): { id: string; ts: number; fromMe: boolean; sender: string } | null {
     const r = this.db.query('SELECT id, ts, from_me, sender FROM messages WHERE chat = ?1 ORDER BY ts ASC, rowid ASC LIMIT 1').get(chat) as { id: string; ts: number; from_me: number; sender: string } | null
     return r ? { id: r.id, ts: r.ts, fromMe: r.from_me === 1, sender: r.sender } : null

@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { extensionFor, packRaw, unpackRaw } from '../src/format.ts'
 import { ingestChats, ingestMessages } from '../src/ingest.ts'
 import { Store } from '../src/store.ts'
-import { checkSend, messageLine } from '../src/tools.ts'
+import { checkChange, checkSend, excerptOf, messageLine } from '../src/tools.ts'
 import { messageIdFor } from '../src/sync.ts'
 
 const GROUP = '120363@g.us'
@@ -135,5 +135,41 @@ describe('sending a file', () => {
 
   test('the file hash is part of the message id', () => {
     expect(messageIdFor(GROUP, 'M1', '', 'n1', 'aaa')).not.toBe(messageIdFor(GROUP, 'M1', '', 'n1', 'bbb'))
+  })
+})
+
+describe('editing and deleting your own messages', () => {
+  const mine = (id: string, ts: number, message: Record<string, unknown>) => ({ key: { id, remoteJid: GROUP, fromMe: true }, messageTimestamp: ts, message })
+  const NOW = 10000
+
+  beforeEach(() => {
+    ingestMessages(store, [mine('E1', NOW - 60, { conversation: 'lama' }), mine('E2', NOW - 3600, { conversation: 'terlalu lama' }), mine('E3', NOW - 60, { audioMessage: { mimetype: 'audio/ogg' } }), msg('T1', NOW - 30, { conversation: 'orang lain' })])
+  })
+
+  test('a recent own text message can be edited, with the old and new text checked', () => {
+    expect(checkChange(store, { chat: GROUP, id: 'E1', text: 'baru', was: excerptOf(store.ownMessage(GROUP, 'E1')!), recipient: 'Dev group' }, 'edit', NOW)).toHaveProperty('row.id', 'E1')
+    expect(checkChange(store, { chat: GROUP, id: 'E1', text: 'lama' }, 'edit', NOW)).toHaveProperty('error', expect.stringContaining('same'))
+    expect(checkChange(store, { chat: GROUP, id: 'E1', text: 'baru', was: 'bukan itu' }, 'edit', NOW)).toHaveProperty('error', expect.stringContaining('no longer reads'))
+  })
+
+  test('someone else\'s message, an old edit, a voice note and an empty text are refused', () => {
+    expect(checkChange(store, { chat: GROUP, id: 'T1', text: 'x' }, 'edit', NOW)).toHaveProperty('error', expect.stringContaining('Only your own'))
+    expect(checkChange(store, { chat: GROUP, id: 'E2', text: 'x' }, 'edit', NOW)).toHaveProperty('error', expect.stringContaining('14 minutes'))
+    expect(checkChange(store, { chat: GROUP, id: 'E3', text: 'x' }, 'edit', NOW)).toHaveProperty('error', expect.stringContaining('plain text'))
+    expect(checkChange(store, { chat: GROUP, id: 'E1', text: ' ' }, 'edit', NOW)).toHaveProperty('error')
+  })
+
+  test('a delete reaches back two days, not three, and only for own messages', () => {
+    expect(checkChange(store, { chat: GROUP, id: 'E2' }, 'delete', NOW)).toHaveProperty('row.id', 'E2')
+    expect(checkChange(store, { chat: GROUP, id: 'E2' }, 'delete', NOW + 3 * 86400)).toHaveProperty('error', expect.stringMatching(/^NOT DELETED: .*2 days/))
+    expect(checkChange(store, { chat: GROUP, id: 'T1' }, 'delete', NOW)).toHaveProperty('error')
+  })
+
+  test('the store follows an edit and a delete, and own messages show their id', () => {
+    store.rewriteBody(GROUP, 'E1', 'baru')
+    expect(store.ownMessage(GROUP, 'E1')?.body).toBe('baru')
+    expect(messageLine(store, store.ownMessage(GROUP, 'E1')!)).toContain('{id E1}')
+    store.removeMessage(GROUP, 'E1')
+    expect(store.ownMessage(GROUP, 'E1')).toBeNull()
   })
 })

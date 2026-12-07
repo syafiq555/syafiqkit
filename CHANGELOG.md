@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.549.0
+
+**WhatsApp can now edit and delete your own messages, each after you approve it.**
+- `message_edit_preview` then `message_edit` changes the text of one of your own text messages for everyone in the chat (inside 14 minutes of sending; WhatsApp's own limit is 15). The approval prompt shows the first 80 characters of the current message and the full new text.
+- `message_delete_preview` then `message_delete` removes one of your own messages for everyone (WhatsApp allows about 2 days) and cannot be undone. The prompt shows the message that will go.
+- Your own messages in a chat listing now carry `{id ...}`, which is what these tools take. Someone else's message, a voice note or image (for edit), or one past the window is refused with the reason.
+- Update with `claude plugin update syafiqkit@syafiqkit`, then reconnect with `/mcp` (no new session needed if WhatsApp is already enabled). Nothing earlier becomes invalid. Both tools use the same unofficial client as sending, so the same ban-risk warning applies: human-paced, approved changes only.
+
 ## 1.548.0
 
 **WhatsApp can now send files and images, show what a reply answers, and list just voice notes; `/setup-tools` now sets WhatsApp up.**

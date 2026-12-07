@@ -86,7 +86,7 @@ No Google Cloud project: it links to their WhatsApp as a "linked device" (the fe
 3. **Prove a read**: `<tools>/whatsapp-mcp/bin/whatsapp-mcp check --read` (prints how much is stored and when it last synced).
 4. **Switch on**: `<tools>/whatsapp-mcp/bin/enable` once (user scope, every folder). "Already registered" means an older registration: `claude mcp remove whatsapp -s <scope>` as printed, then `enable` again.
 5. **Voice notes** download as `.ogg` and the server cannot read them. Ask whether they want Claude to transcribe voice notes. If yes, look for an installed transcriber (`whisper`, `mlx_whisper`, `whisper-cli` from whisper.cpp) and use it; if none, offer to install one that suits their machine (`brew install whisper-cpp ffmpeg` plus a model, or `pip install mlx-whisper` on Apple silicon with `ffmpeg`, which decodes the `.ogg`), say the first run downloads a model of several hundred MB, and install only after they agree. Prove it on one real voice note before calling it done. A colleague who declined can ask again later: the server's own instructions tell a session to transcribe with whatever is installed, or to point back here. If they decline, say a voice note will be saved but not read.
-6. **Sending** is gated: `message_send` asks them to approve every message in Claude Code, so tell them to read the prompt before clicking Send.
+6. **Sending, editing and deleting their own messages** are gated: `message_send`, `message_edit` and `message_delete` each ask them to approve in Claude Code, so tell them to read the prompt before clicking Send.
 
 Hand over as in step 7: a new session, then ask something real such as "what did <a group> say this week".
 

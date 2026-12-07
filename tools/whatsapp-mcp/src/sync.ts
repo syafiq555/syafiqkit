@@ -99,12 +99,19 @@ export function messageIdFor(...parts: string[]): string {
   return `3EB0${new Bun.CryptoHasher('sha256').update(parts.join('\u0000')).digest('hex').slice(0, 28).toUpperCase()}`
 }
 
-export async function sendPayload(target: string, content: Record<string, unknown>, messageId?: string, log: (line: string) => void = () => {}): Promise<SendResult> {
+interface PayloadOptions {
+  messageId?: string
+  log?: (line: string) => void
+  record?: (store: Store, sent: unknown) => void
+}
+
+async function sendPayload(target: string, content: Record<string, unknown>, { messageId, log = () => {}, record }: PayloadOptions = {}): Promise<SendResult> {
   let outcome: SendResult = { state: 'not-sent', detail: `could not reach WhatsApp within ${CAP_MS / 1000}s` }
   let attempted = false
   const ran = await withConnection(async (store, controller) => {
     const { runListener } = await import('./listener.ts')
     const { ingestMessages } = await import('./ingest.ts')
+    const keep = record ?? ((db: Store, sent: unknown) => void ingestMessages(db, [sent as never]))
     const reason = await runListener({
       store,
       signal: controller.signal,
@@ -126,7 +133,7 @@ export async function sendPayload(target: string, content: Record<string, unknow
           .then((sent) => {
             if (!sent?.key?.id) return
             outcome = { state: 'sent', detail: `handed to WhatsApp for ${to}, id ${sent.key.id}` }
-            ingestMessages(store, [sent as never])
+            keep(store, sent)
           })
           .catch((err: Error) => {
             outcome = { state: 'unsure', detail: `send failed: ${err.message}` }
@@ -141,11 +148,21 @@ export async function sendPayload(target: string, content: Record<string, unknow
 }
 
 export function sendText(target: string, text: string, messageId?: string, log?: (line: string) => void): Promise<SendResult> {
-  return sendPayload(target, { text }, messageId, log)
+  return sendPayload(target, { text }, { messageId, log })
 }
 
 export async function sendFile(target: string, file: AttachedFile, caption: string, messageId?: string, log?: (line: string) => void): Promise<SendResult> {
-  return sendPayload(target, contentOf(file, caption), messageId, log)
+  return sendPayload(target, contentOf(file, caption), { messageId, log })
+}
+
+const ownKey = (chat: string, id: string) => ({ remoteJid: chat, fromMe: true, id })
+
+export function editMessage(chat: string, id: string, text: string, log?: (line: string) => void): Promise<SendResult> {
+  return sendPayload(chat, { text, edit: ownKey(chat, id) }, { log, record: (store) => store.rewriteBody(chat, id, text) })
+}
+
+export function deleteMessage(chat: string, id: string, log?: (line: string) => void): Promise<SendResult> {
+  return sendPayload(chat, { delete: ownKey(chat, id) }, { log, record: (store) => store.removeMessage(chat, id) })
 }
 
 export async function sendToSelf(text: string, log: (line: string) => void = () => {}): Promise<SyncResult> {
