@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.554.0
+
+**A carousel slide where one line of text runs into another now fails its check.**
+- `carousel-builder`: the build's check measures each line's glyphs and fails a slide when two lines' ink crosses (`overlaps "<other line>"`), boxed on `check-NN.png`. A longer headline that ran into the offer line below it had passed every check. Tight leading, giant layered numerals and cards tilted a few degrees do not trip it. Re-copy `scripts/carousel.mjs` into a series folder to pick it up.
+
 ## 1.553.0
 
 **A Chat quote reply now shows whose words you quote in the approval prompt.**

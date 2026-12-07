@@ -173,8 +173,21 @@ function measure({preset, banned, rules, copyFailsSrc}) {
     return null;
   };
   const scaleOf = (el) => (el.offsetHeight ? el.getBoundingClientRect().height / el.offsetHeight : 1);
+  const inkScaleOf = (el) => {
+    const r = el.getBoundingClientRect();
+    return el.offsetHeight && el.offsetWidth ? Math.min(r.width / el.offsetWidth, r.height / el.offsetHeight) : 1;
+  };
   const generic = new Set(['serif', 'sans-serif', 'monospace', 'cursive', 'fantasy', 'system-ui', 'ui-sans-serif', 'ui-serif', 'ui-monospace', 'inherit']);
   const ctx = document.createElement('canvas').getContext('2d');
+  const inkCtx = document.createElement('canvas').getContext('2d');
+  const inkOf = (r, cs, text, scale) => {
+    inkCtx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const m = inkCtx.measureText(text);
+    const content = (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent) * scale;
+    const baseline = r.top + (r.height - content) / 2 + m.fontBoundingBoxAscent * scale;
+    const top = baseline - m.actualBoundingBoxAscent * scale, bottom = baseline + m.actualBoundingBoxDescent * scale;
+    return {left: r.left, right: r.right, top, bottom, width: r.width, height: bottom - top};
+  };
   const capCache = new Map(), famCache = new Map();
   const capRatio = (cs) => {
     const key = `${cs.fontStyle} ${cs.fontWeight} 100px ${cs.fontFamily}`;
@@ -226,6 +239,7 @@ function measure({preset, banned, rules, copyFailsSrc}) {
       return out;
     };
     const copy = (text, r) => copyFails(text, {banned, rules}).forEach((c) => add(c, text, r));
+    const lines = [];
     const visible = (el) => el.checkVisibility({opacityProperty: true, visibilityProperty: true}) && !el.closest('[data-check-skip]');
     const walker = document.createTreeWalker(s, NodeFilter.SHOW_TEXT);
     for (let n = walker.nextNode(); n; n = walker.nextNode()) {
@@ -238,6 +252,7 @@ function measure({preset, banned, rules, copyFailsSrc}) {
       if (!rects.length) continue;
       const box = boxOf(el, s), br = box && box.getBoundingClientRect();
       for (const r of rects) {
+        lines.push({n, text, r: inkOf(r, cs, text, inkScaleOf(el))});
         const band = inBand(r);
         if (band) add(`safe zone: ${band.name}`, text, r);
         for (const c of clippers(el)) {
@@ -257,6 +272,17 @@ function measure({preset, banned, rules, copyFailsSrc}) {
       if (fg && bg && !el.closest('.logo, .logo-tile, [data-logo]')) {
         const ratio = contrast(over(fg, bg), bg), need = cap >= 40 ? 3 : 4.5;
         if (ratio < need) add(`contrast ${ratio.toFixed(2)}:1 < ${need}:1`, text, rects[0]);
+      }
+    }
+    for (let i = 0; i < lines.length; i++) {
+      for (let j = i + 1; j < lines.length; j++) {
+        const a = lines[i], b = lines[j];
+        if (a.n === b.n) continue;
+        const w = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left);
+        const h = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
+        if (w > 4 && h > 2) {
+          add(`overlaps "${b.text.slice(0, 30)}"`, a.text, a.r);
+        }
       }
     }
     const isBlock = (e) => getComputedStyle(e).display !== 'inline';
