@@ -15,6 +15,7 @@ export interface CallOptions {
   body?: unknown
   rawBody?: RequestInit["body"]
   contentType?: string
+  headers?: Record<string, string>
 }
 
 export class Google {
@@ -26,6 +27,24 @@ export class Google {
 
   async call(method: string, url: string, opts: CallOptions = {}): Promise<any> {
     const res = await this.sendRetrying(method, url, opts)
+    const text = await res.text()
+    const body = text ? safeJson(text) : {}
+    if (!res.ok) throw apiError(res.status, body, text)
+    return body
+  }
+
+  async resumableUpload(method: 'POST' | 'PATCH', url: string, metadata: unknown, mime: string, path: string, size: number): Promise<any> {
+    const start = await this.sendRetrying(method, url, {
+      body: metadata,
+      headers: { 'X-Upload-Content-Type': mime, 'X-Upload-Content-Length': String(size) },
+    })
+    if (!start.ok) {
+      const text = await start.text()
+      throw apiError(start.status, safeJson(text), text)
+    }
+    const session = start.headers.get('location')
+    if (!session) throw new Error('Google API gave no resumable upload location')
+    const res = await this.fetcher(session, { method: 'PUT', headers: { 'Content-Type': mime }, body: Bun.file(path) })
     const text = await res.text()
     const body = text ? safeJson(text) : {}
     if (!res.ok) throw apiError(res.status, body, text)
@@ -65,7 +84,7 @@ export class Google {
 
   private async send(method: string, url: string, opts: CallOptions, force: boolean): Promise<Response> {
     const token = await this.tokens.get(force)
-    const headers: Record<string, string> = { Authorization: `Bearer ${token}` }
+    const headers: Record<string, string> = { Authorization: `Bearer ${token}`, ...opts.headers }
     let body: RequestInit["body"] | undefined
     if (opts.rawBody !== undefined) {
       body = opts.rawBody

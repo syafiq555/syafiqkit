@@ -10,6 +10,7 @@ A builder agent cannot spawn the lens agents, so its own look at the sheet is no
 - Do captions, pictures and subtitles collide or crowd each other, in each size? A clean vertical sheet says nothing about the square one.
 - Is there one clear focal point per frame, or do the text and the picture compete?
 - Does the camera push in far enough that the UI the caption talks about is the biggest thing on screen?
+- Is any phone or laptop body cut by a straight line inside the frame on a zoomed beat? Fix per `premium-motion.md` (the zoom paragraph): a floating screen card or a wider frame.
 - Could this film belong to another company with the logo swapped? (the brief's one line on this)
 
 ## Readability {#readability}

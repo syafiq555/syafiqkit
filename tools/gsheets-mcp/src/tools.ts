@@ -6,6 +6,7 @@ import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { z } from 'zod'
 import { cellAddress, gridRange, mergeHolding, mergeLabel, parseRange, type Merge } from './a1.ts'
 import { DRIVE, DRIVE_UPLOAD, Google, SHEETS, SLIDES, query } from './google.ts'
+import { driveFolderSync } from './folder-sync.ts'
 import { timeZone, zoneMidnight } from './zone.ts'
 import { awaitingReply, checkAppend, checkReplace, chipLinks, collapseChips, describeCell, hexToRgb, planAppend, planReplace, textOf, type CellData, type ChipRun, type TextRun } from './rich.ts'
 
@@ -148,7 +149,7 @@ const PRIVATE_DIRS = [
 
 const CREDENTIAL_FILE = /(^|\/)(\.env(\..*)?|[^/]*\.env|\.netrc)$/
 
-function localFile(path: string) {
+function refuseCredentials(path: string) {
   if (!path.startsWith('/')) throw new Error('path must be absolute')
   let real: string
   try {
@@ -159,6 +160,10 @@ function localFile(path: string) {
   if (PRIVATE_DIRS.some((dir) => real === dir || real.startsWith(`${dir}/`)) || CREDENTIAL_FILE.test(real)) {
     throw new Error(`${path} holds credentials; it is never uploaded`)
   }
+}
+
+function localFile(path: string) {
+  refuseCredentials(path)
   if (!statSync(path).isFile()) throw new Error(`${path} is not a file`)
   return { bytes: readFileSync(path), mime: MIME[extname(path).toLowerCase()] ?? 'application/octet-stream' }
 }
@@ -708,6 +713,26 @@ export function registerTools(server: McpServer, g: Google): void {
       g.call('POST', `${DRIVE}${query({ supportsAllDrives: true, fields: DRIVE_FIELDS })}`, {
         body: { name, mimeType: FOLDER_TYPE, ...(parentId ? { parents: [parentId] } : {}) },
       }),
+    ),
+  )
+
+  server.registerTool(
+    'drive_folder_sync',
+    {
+      description:
+        'Re-upload a local folder of finished files into a Drive folder by name, so links people already have keep working: a file with the same name is replaced in place (same id and link), the rest are added. Dry run by default: shows replace, new and Drive-only per folder; apply true writes, then checks md5.',
+      inputSchema: {
+        localDir: z.string().describe('Absolute path of the local folder'),
+        folderId: z.string().describe('Drive folder to mirror it into'),
+        apply: z.boolean().default(false).describe('false (default) only plans; true uploads and verifies'),
+        include: z.array(z.string()).optional().describe('Patterns on the relative path (slide-*.jpg, out/*_9x16*.mp4, post.txt, or /regex/); a pattern without a slash also matches the file name alone'),
+        exclude: z.array(z.string()).optional().describe('Same pattern forms; skips matching files'),
+        maxDepth: z.number().int().min(0).max(10).default(3).describe('How many folder levels below localDir to walk'),
+      },
+      annotations: DESTROY,
+    },
+    guarded(async ({ localDir, folderId, apply, include, exclude, maxDepth }) =>
+      driveFolderSync(g, { localDir, folderId, apply, include, exclude, maxDepth, guard: refuseCredentials }),
     ),
   )
 

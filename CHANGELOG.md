@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.558.0
+
+**Re-send a folder of finished files to Drive without breaking anyone's links, and two lessons from a TikTok batch.**
+- Google Sheets/Drive tools: new `drive_folder_sync`. Point it at a local folder and a Drive folder: a dry run lists what it would replace, add, or find only on Drive; with `apply` it swaps each file's content in place, so the links people already have still open the new version, adds new files and folders, and checks every upload by md5. It never deletes. Run `/mcp reconnect gsheets` after updating.
+- `motion-clip`: a zoom that cuts a phone or laptop body with a straight line inside the frame now fades the device away and shows the screen as a floating rounded card, or zooms out, unless neither fits; the review lenses check for it.
+- `score-loop` and `haiku`: parallel builders sharing a heavy render (video, Blender) leave the renders to one owner, and a brief that uses a lock anyway says never to kill a process or remove a lock the agent did not create (a waiting builder had killed its peers' renders).
+- Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.557.0
 
 **Messages to colleagues now add to their work instead of claiming it, and send working files as files.**
