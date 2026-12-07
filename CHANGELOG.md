@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.551.0
+
+**Telling a client a screen is live now comes with how to use it.**
+- `casual-message`: a client message saying a new or changed screen is live gives the menu path, two or three numbered steps, a picture on demo or sample data, and what each status on it means. A numbered how-to is the one list a client message keeps numbered.
+
 ## 1.550.0
 
 **Client asks reach the right person first, and Sheets can bin a file it made.**
