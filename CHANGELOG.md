@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.552.0
+
+**Google Chat can now quote the message you are answering, like the app's "Quote in reply".**
+- gchat `message_send_preview` / `message_send` take `quote` (a message name from `messages_list`). The preview adds a `Quoting <who>, <time>: "<opening words>"` line. Without `thread` your message posts to the main feed under a quote of a top-level message; with `thread` it quotes a message in that thread. A reply from another thread, another chat's message or a deleted one is refused before the permission prompt. Reconnect with `/mcp reconnect gchat` after updating.
+- `casual-message`: a reply to one top-level post in a Chat space goes as a quote reply, not a thread reply or an unanchored post.
+- `motion-clip` template: the footage frame cache no longer frees a frame the current draw still needs, which drew a frame without its footage (`render.mjs check` reported "drew differently the second time"). Copy the fix into films built from the old template.
+
 ## 1.551.0
 
 **Telling a client a screen is live now comes with how to use it.**

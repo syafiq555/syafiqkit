@@ -14,6 +14,19 @@ export interface AttachmentRef {
   attachmentUploadToken?: string
 }
 
+export interface QuoteRef {
+  name: string
+  lastUpdateTime: string
+}
+
+export interface OutgoingMessage {
+  text: string
+  thread?: string
+  attachments?: AttachmentRef[]
+  messageId?: string
+  quote?: QuoteRef
+}
+
 interface Self {
   id: string | null
   name: string | null
@@ -264,10 +277,12 @@ export class Chat {
     return this.g.call('PATCH', `${CHAT}/${name}${query({ updateMask: 'text' })}`, { text })
   }
 
-  async send(space: string, text: string, thread?: string, attachments: AttachmentRef[] = [], messageId?: string): Promise<ChatMessage> {
+  async send(space: string, msg: OutgoingMessage): Promise<ChatMessage> {
+    const { text, thread, attachments = [], messageId, quote } = msg
     const body: Record<string, unknown> = { text }
     if (attachments.length) body.attachment = attachments.map((ref) => ({ attachmentDataRef: ref }))
     if (thread) body.thread = { name: thread }
+    if (quote) body.quotedMessageMetadata = { name: quote.name, lastUpdateTime: quote.lastUpdateTime, quoteType: 'REPLY' }
     const opt = query({ messageReplyOption: thread ? 'REPLY_MESSAGE_OR_FAIL' : undefined, messageId })
     return this.g.call('POST', `${CHAT}/${space}/messages${opt}`, body)
   }

@@ -3039,12 +3039,14 @@ function footageUrl(f, i) {
 }
 async function needFootage(t) {
   const jobs = [];
+  const needed = new Set();
   for (const f of STORY.footage || []) {
     const [a, b] = footageSpan(f);
     if (t < a - 0.1 || t > b + 0.05) continue;
     const { i0, i1 } = footageKeys(f, t);
     for (const i of new Set([i0, i1])) {
       const url = footageUrl(f, i);
+      needed.add(url);
       if (!footageLoads.has(url)) {
         const im = new Image();
         im.src = url;
@@ -3055,7 +3057,7 @@ async function needFootage(t) {
   }
   await Promise.all(jobs);
   if (footageLoads.size > 40) {
-    for (const k of [...footageLoads.keys()].slice(0, footageLoads.size - 30)) { footageLoads.delete(k); footageImgs.delete(k); }
+    for (const k of [...footageLoads.keys()].filter((k) => !needed.has(k)).slice(0, footageLoads.size - 30)) { footageLoads.delete(k); footageImgs.delete(k); }
   }
 }
 function footage(t) {

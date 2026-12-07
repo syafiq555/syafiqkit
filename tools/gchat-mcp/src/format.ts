@@ -108,11 +108,17 @@ export interface ChatMessage {
 
 const QUOTE_SNIPPET_CHARS = 60
 
+export function quoteSnippet(raw: string | undefined): string {
+  const text = (raw ?? '').replace(/\s+/g, ' ').trim()
+  if (!text) return '(no text)'
+  return `"${text.length > QUOTE_SNIPPET_CHARS ? `${text.slice(0, QUOTE_SNIPPET_CHARS)}…` : text}"`
+}
+
 function quoteNote(q: NonNullable<ChatMessage['quotedMessageMetadata']>): string {
   const text = (q.quotedMessageSnapshot?.text ?? '').replace(/\s+/g, ' ').trim()
   const files = (q.quotedMessageSnapshot?.attachments ?? []).map((a) => a.contentName).filter(Boolean)
   const snippet = text
-    ? `"${text.length > QUOTE_SNIPPET_CHARS ? `${text.slice(0, QUOTE_SNIPPET_CHARS)}…` : text}"`
+    ? quoteSnippet(text)
     : files.length
       ? `files: ${files.join(', ')}`
       : ''

@@ -13,16 +13,26 @@ const SPACE = { name: 'spaces/AAA', displayName: 'Autorentic', spaceType: 'SPACE
 const OLD = { name: 'spaces/AAA/messages/old', createTime: '2026-11-13T01:00:00Z', text: 'earlier', sender: { name: 'users/9' } }
 const NEW = { name: 'spaces/AAA/messages/new', createTime: '2026-11-13T01:05:00Z', text: 'actually never mind', sender: { name: 'users/9' } }
 
+const ROOT = { name: 'spaces/AAA/messages/root', createTime: '2026-11-13T05:13:00Z', text: 'Maybe meta has different format, content not fit in screen. Might need different format for different platform', sender: { name: 'users/7' }, thread: { name: 'spaces/AAA/threads/root' } }
+const EDITED = { ...ROOT, name: 'spaces/AAA/messages/edited', lastUpdateTime: '2026-11-13T05:20:00Z' }
+const REPLY = { name: 'spaces/AAA/messages/reply', createTime: '2026-11-13T05:15:00Z', text: 'in a thread', sender: { name: 'users/7' }, thread: { name: 'spaces/AAA/threads/root' }, threadReply: true }
+const GONE = { ...ROOT, name: 'spaces/AAA/messages/gone', deletionMetadata: {} }
+const BY_NAME: Record<string, unknown> = Object.fromEntries([ROOT, EDITED, REPLY, GONE].map((m) => [m.name, m]))
+
 async function connect(latest: typeof OLD | null = OLD) {
-  const sent: { space: string; text: string; thread?: string }[] = []
+  const sent: { space: string; text: string; thread?: string; quote?: { name: string; lastUpdateTime: string } }[] = []
   let current = latest
   const chat = {
     resolveSpace: async () => SPACE,
     label: async () => 'Autorentic',
     senderOf: async () => 'Man Hou',
     latest: async () => current,
-    send: async (space: string, text: string, thread?: string) => {
-      sent.push({ space, text, thread })
+    message: async (name: string) => {
+      if (!BY_NAME[name]) throw new Error('Google API 404: not found')
+      return BY_NAME[name]
+    },
+    send: async (space: string, { text, thread, quote }: { text: string; thread?: string; quote?: { name: string; lastUpdateTime: string } }) => {
+      sent.push(quote ? { space, text, thread, quote } : { space, text, thread })
       return { name: 'spaces/AAA/messages/m1', createTime: '2026-11-13T02:00:00Z', thread: { name: 'spaces/AAA/threads/t1' } }
     },
   } as unknown as Chat
@@ -102,10 +112,11 @@ describe('message_send', () => {
   })
 
   test('the same text after the same preview carries the same message id, so Google can refuse a double post', () => {
-    const a = sendId('spaces/AAA', 'spaces/AAA/messages/old', 'hi', undefined, [])
+    const a = sendId('spaces/AAA', 'spaces/AAA/messages/old', { body: 'hi', files: [] })
     expect(a).toMatch(/^client-[0-9a-f]{56}$/)
-    expect(sendId('spaces/AAA', 'spaces/AAA/messages/old', 'hi', undefined, [])).toBe(a)
-    expect(sendId('spaces/AAA', 'spaces/AAA/messages/old', 'hi again', undefined, [])).not.toBe(a)
+    expect(sendId('spaces/AAA', 'spaces/AAA/messages/old', { body: 'hi', files: [] })).toBe(a)
+    expect(sendId('spaces/AAA', 'spaces/AAA/messages/old', { body: 'hi again', files: [] })).not.toBe(a)
+    expect(sendId('spaces/AAA', 'spaces/AAA/messages/old', { body: 'hi', files: [], quote: ROOT.name })).not.toBe(a)
   })
 
   test('text over 1000 characters is refused with a nudge to split it, and nothing is sent', async () => {
@@ -142,6 +153,47 @@ describe('message_send', () => {
     expect(text).toContain('not in spaces/AAA')
     expect(sent).toEqual([])
   })
+})
+
+describe('quote in reply', () => {
+  test('the preview names whose message is quoted and its opening words', async () => {
+    const { call, sent } = await connect()
+    const { text } = await call('message_send_preview', { space: 'spaces/AAA', text: 'post it as a reel', quote: ROOT.name })
+    expect(text).toContain('as a new top-level message')
+    expect(text).toContain('Quoting Man Hou, 13/11/2026 13:13: "Maybe meta has different format, content not fit in screen. …"')
+    expect(sent).toEqual([])
+  })
+
+  test('the send carries the quoted name and its createTime, or its lastUpdateTime once edited', async () => {
+    const { call, sent } = await connect()
+    await call('message_send', { recipient: 'Autorentic', space: 'spaces/AAA', text: 'reel', quote: ROOT.name, afterMessage: 'spaces/AAA/messages/old' })
+    await call('message_send', { recipient: 'Autorentic', space: 'spaces/AAA', text: 'reel', quote: EDITED.name, afterMessage: 'spaces/AAA/messages/old' })
+    expect(sent.map((m) => m.quote)).toEqual([
+      { name: ROOT.name, lastUpdateTime: ROOT.createTime },
+      { name: EDITED.name, lastUpdateTime: EDITED.lastUpdateTime },
+    ])
+  })
+
+  test('a thread reply can quote a message in its own thread', async () => {
+    const { call, sent } = await connect()
+    const { text } = await call('message_send', { recipient: 'Autorentic', space: 'spaces/AAA', thread: 'spaces/AAA/threads/root', text: 'ok', quote: REPLY.name, afterMessage: 'spaces/AAA/messages/old' })
+    expect(text).toContain('Sent to')
+    expect(sent[0]?.quote?.name).toBe(REPLY.name)
+  })
+
+  for (const [what, args, refusal] of [
+    ['a reply inside a thread, quoted by a new top-level message', { quote: REPLY.name }, 'is a reply inside a thread'],
+    ['a message outside the given thread', { quote: ROOT.name, thread: 'spaces/AAA/threads/other' }, 'is not in thread'],
+    ['a message from another chat', { quote: 'spaces/BBB/messages/x' }, 'only a message in the same chat'],
+    ['a deleted message', { quote: GONE.name }, 'was deleted'],
+  ] as const) {
+    test(`${what} is refused and nothing is sent`, async () => {
+      const { call, sent } = await connect()
+      const { text } = await call('message_send', { recipient: 'Autorentic', space: 'spaces/AAA', text: 'x', afterMessage: 'spaces/AAA/messages/old', ...args })
+      expect(text).toContain(refusal)
+      expect(sent).toEqual([])
+    })
+  }
 })
 
 describe('preview line', () => {

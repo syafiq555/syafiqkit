@@ -35,7 +35,7 @@ async function connect(opts: { members?: { id: string; name: string }[]; readFai
     },
     self: async () => ({ id: 'users/9', name: 'Syafiq' }),
     message: async () => MINE,
-    send: async (_s: string, text: string) => {
+    send: async (_s: string, { text }: { text: string }) => {
       sent.push(text)
       return { name: 'spaces/AAA/messages/n1', createTime: '2026-11-18T02:00:00Z' }
     },

@@ -5,11 +5,12 @@ import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { z } from 'zod'
 import { configDir } from './auth.ts'
 import { Chat } from './chat.ts'
-import { count, fileSize, localTime, mapLimit, matchesAll, messageLine, parseWhen, safeFileName, sendPreview, terms } from './format.ts'
+import { count, fileSize, localTime, mapLimit, matchesAll, messageLine, parseWhen, quoteSnippet, safeFileName, sendPreview, terms } from './format.ts'
 import { claimedMentions, mentionLines, mentionMismatch, rawTagRefusal, resolveMentions } from './mentions.ts'
 import { timeZone } from './zone.ts'
 
 const MENTIONS_NOTE = '@Full Name of a member of this chat becomes a real mention.'
+const MESSAGE_NAME = /^spaces\/[A-Za-z0-9_-]+\/messages\/[A-Za-z0-9_.-]+$/
 const WORK_LOG_NOTE = " If this finished work or set or moved a meeting, date or plan, and the user's instructions name a daily work log, update today's and the affected day's rows from what the thread agreed, not the earlier plan."
 const READ = { readOnlyHint: true, openWorldHint: true }
 const SAVES_LOCALLY = { readOnlyHint: false, destructiveHint: false, openWorldHint: true }
@@ -141,9 +142,10 @@ export function pruneDownloads(root: string, now = Date.now()): void {
   }
 }
 
-export function sendId(space: string, afterMessage: string, body: string, thread: string | undefined, files: SendFile[], mentions = ''): string {
-  const parts: unknown[] = [space, afterMessage, body, thread ?? '', files.map((f) => [f.name, f.bytes])]
-  if (mentions) parts.push(mentions)
+export function sendId(space: string, afterMessage: string, msg: { body: string; thread?: string; files: SendFile[]; mentions?: string; quote?: string }): string {
+  const parts: unknown[] = [space, afterMessage, msg.body, msg.thread ?? '', msg.files.map((f) => [f.name, f.bytes])]
+  if (msg.mentions) parts.push(msg.mentions)
+  if (msg.quote) parts.push(['quote', msg.quote])
   const key = JSON.stringify(parts)
   return `client-${new Bun.CryptoHasher('sha256').update(key).digest('hex').slice(0, 56)}`
 }
@@ -350,9 +352,26 @@ export function registerTools(
       .describe(`Message text, up to ${MAX_SEND_CHARS} characters (split anything longer into several messages, in order); may be empty when files are attached. ${MENTIONS_NOTE}`),
     files: z.array(z.string()).max(MAX_SEND_FILES).optional().describe(`Absolute paths of local files to attach (up to ${MAX_SEND_FILES}, each up to 50 MB). Several files in one message must all be images or videos; any other file goes alone`),
     thread: z.string().optional().describe('Reply inside this thread (spaces/…/threads/…, from messages_list). A reply that cannot land in the thread fails rather than posting to the whole space'),
+    quote: z
+      .string()
+      .regex(MESSAGE_NAME)
+      .optional()
+      .describe('Quote this message above yours, as Chat\'s "Quote in reply" does (its "message:" name from messages_list). Without thread it must be a top-level message, and yours posts as a new top-level message quoting it; with thread it must be in that thread. A reply from another thread cannot be quoted'),
   }
 
-  const prepare = async ({ space, text: body, files: paths, thread }: z.infer<z.ZodObject<typeof sendInput>>) => {
+  const prepareQuote = async (spaceName: string, quote: string | undefined, thread: string | undefined) => {
+    if (!quote) return null
+    if (!quote.startsWith(`${spaceName}/messages/`)) throw new Error(`${quote} is not in ${spaceName}; only a message in the same chat can be quoted. Nothing was sent.`)
+    const m = await chat.message(quote)
+    if (m.deletionMetadata) throw new Error(`${quote} was deleted, so it cannot be quoted. Nothing was sent.`)
+    if (thread && m.thread?.name !== thread) throw new Error(`${quote} is not in thread ${thread}; a thread reply can quote only a message in its own thread. Nothing was sent.`)
+    if (!thread && m.threadReply) throw new Error(`${quote} is a reply inside a thread, and a new top-level message can quote only a top-level one. Pass its thread to reply there instead. Nothing was sent.`)
+    const version = m.lastUpdateTime ?? m.createTime
+    if (!version) throw new Error(`Could not read when ${quote} was last changed, which Google needs to quote it. Nothing was sent.`)
+    return { m, ref: { name: quote, lastUpdateTime: version }, who: await chat.senderOf(m) }
+  }
+
+  const prepare = async ({ space, text: body, files: paths, thread, quote }: z.infer<z.ZodObject<typeof sendInput>>) => {
     const attachments = (paths ?? []).map(checkSendFile)
     if (!body.trim() && !attachments.length) throw new Error('Give text, files, or both. Nothing was sent.')
     const notMedia = attachments.filter((f) => !/^(image|video)\//.test(f.contentType))
@@ -365,7 +384,8 @@ export function registerTools(
     if (PLACEHOLDER_LABEL.test(label)) throw new Error(`Could not tell who is in ${s.name} (${label}), so the recipient cannot be checked. Nothing was sent. Try once more; if it keeps happening, this tool cannot send to that chat, so give the user the text.`)
     const to = `${label} (${s.name})`
     const latest = await chat.latest(s.name, thread)
-    return { s, label, to, attachments, latest }
+    const quoted = await prepareQuote(s.name, quote, thread)
+    return { s, label, to, attachments, latest, quoted }
   }
 
   server.registerTool(
@@ -373,19 +393,20 @@ export function registerTools(
     {
       title: 'Check a Chat message before sending',
       description:
-        'Step 1 of sending. Checks the files and returns who the message would reach, whether it is a reply or a new post, the chat\'s newest message, and the recipient and afterMessage values message_send needs. @Full Name of a member of this chat becomes a real mention (a blue chip that notifies them); a "mentions:" line lists each match, and a "not tagged" line lists @names that matched no member exactly, with a did-you-mean (and, in a space, the members who can be tagged): show the user all of it, and pass the mentions line\'s value to message_send. A name typed with more words than the member\'s is never tagged, and text holding a raw Chat mention tag is refused. Show the user that line, the full text and the file names in your reply, then call message_send: its permission prompt is the one confirmation, so never add an AskUserQuestion Send / Edit / Don\'t send step on top of it. When replying to someone in a threaded space, pass their thread. Sends nothing.',
+        'Step 1 of sending. Checks the files and returns who the message would reach, whether it is a reply or a new post, the chat\'s newest message, and the recipient and afterMessage values message_send needs. @Full Name of a member of this chat becomes a real mention (a blue chip that notifies them); a "mentions:" line lists each match, and a "not tagged" line lists @names that matched no member exactly, with a did-you-mean (and, in a space, the members who can be tagged): show the user all of it, and pass the mentions line\'s value to message_send. A name typed with more words than the member\'s is never tagged, and text holding a raw Chat mention tag is refused. Show the user that line, the full text and the file names in your reply, then call message_send: its permission prompt is the one confirmation, so never add an AskUserQuestion Send / Edit / Don\'t send step on top of it. When replying to someone in a threaded space, pass their thread. To answer one message where several people are talking, as Chat\'s "Quote in reply" does, pass its name as quote: a "Quoting" line shows whose message and its opening words, so show that too. Sends nothing.',
       inputSchema: sendInput,
       annotations: READ,
     },
     guarded(async (args) => {
       const raw = rawTagRefusal(args.text, 'NOT SENT')
       if (raw) return raw
-      const { s, label, to, attachments, latest } = await prepare(args)
+      const { s, label, to, attachments, latest, quoted } = await prepare(args)
       const { text: body, thread } = args
       const last = latest ? { who: await chat.senderOf(latest), at: latest.createTime } : null
       const preview = sendPreview({ to, space: s, thread: !!thread, body, last, files: attachments })
+      const quoting = quoted ? [`Quoting ${quoted.who}, ${localTime(quoted.m.createTime)}: ${quoteSnippet(quoted.m.text)}`] : []
       const plan = await resolveMentions(chat, s.name, body)
-      return [preview, ...mentionLines(plan, { listMembers: s.spaceType === 'SPACE' }), `recipient: ${label}`, `afterMessage: ${latest?.name ?? 'none'}`].join('\n')
+      return [preview, ...quoting, ...mentionLines(plan, { listMembers: s.spaceType === 'SPACE' }), `recipient: ${label}`, `afterMessage: ${latest?.name ?? 'none'}`].join('\n')
     }),
   )
 
@@ -408,7 +429,7 @@ export function registerTools(
       const { recipient, afterMessage, text: body, thread, mentions } = args
       const raw = rawTagRefusal(body, 'NOT SENT')
       if (raw) return raw
-      const { s, label, to, attachments, latest } = await prepare(args)
+      const { s, label, to, attachments, latest, quoted } = await prepare(args)
       if (recipient.trim() !== label.trim()) return `NOT SENT: recipient "${recipient}" does not match ${to}. Preview again with the same text and show the user the right name.`
       const mustBeFresh = !!thread || s.spaceType !== 'SPACE'
       if (mustBeFresh && (latest?.name ?? 'none') !== afterMessage) {
@@ -429,10 +450,10 @@ export function registerTools(
       const names = attachments.map((f) => f.name)
       const log = (outcome: string, messageName: string) =>
         logSent(outcome, s.name, messageName, JSON.stringify(body), ...(names.length ? [JSON.stringify(names)] : []))
-      const id = sendId(s.name, afterMessage, body, thread, attachments, plan.mentions)
+      const id = sendId(s.name, afterMessage, { body, thread, files: attachments, mentions: plan.mentions, quote: quoted?.ref.name })
       let sent
       try {
-        sent = await chat.send(s.name, plan.text, thread, refs, id)
+        sent = await chat.send(s.name, { text: plan.text, thread, attachments: refs, messageId: id, quote: quoted?.ref })
       } catch (err) {
         const message = (err as Error).message
         if (/^Google API 409.*already exist/i.test(message)) {
@@ -450,7 +471,7 @@ export function registerTools(
   const editInput = {
     message: z
       .string()
-      .regex(/^spaces\/[A-Za-z0-9_-]+\/messages\/[A-Za-z0-9_.-]+$/)
+      .regex(MESSAGE_NAME)
       .describe('Message name, spaces/…/messages/… (the "message:" part of a messages_list line, or a send result)'),
     text: z
       .string()

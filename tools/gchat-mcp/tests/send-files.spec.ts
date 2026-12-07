@@ -35,7 +35,7 @@ async function connect() {
       uploads.push({ space, filename, bytes: data.byteLength, contentType })
       return { resourceName: `ref-${filename}` }
     },
-    send: async (_space: string, text: string, _thread: string | undefined, refs: unknown[] = []) => {
+    send: async (_space: string, { text, attachments: refs = [] }: { text: string; attachments?: unknown[] }) => {
       sent.push({ text, refs })
       return { name: 'spaces/AAA/messages/m1', createTime: '2026-11-13T02:00:00Z', thread: { name: 'spaces/AAA/threads/t1' } }
     },
