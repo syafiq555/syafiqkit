@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.545.3
+
+**`/casual-message` now writes an unasked heads-up on a colleague's card as a short FYI, with no build advice.**
+- It gives the client's answer, the one fact that changes the colleague's build, and the tracker row where the detail lives. It leaves out how to build it, any offer to take the work, and the clause behind the answer. Before, a heads-up to a teammate went through three rejected drafts ("dont make it as command, put short details only, can refer to the tracker") before it shrank to 191 characters.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing earlier becomes invalid.
+
 ## 1.545.2
 
 **`/update-plugin` now checks that a new reference section has a way in.**
