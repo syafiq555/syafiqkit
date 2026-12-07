@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.553.0
+
+**A Chat quote reply now shows whose words you quote in the approval prompt.**
+- gchat: the preview returns `quoting: <who>, <time>: "<opening words>"` (file names for a post with only files), and `message_send` takes it back as `quoting`, so the phone prompt names the quoted post. A post edited since the preview is refused. Reconnect with `/mcp reconnect gchat` after updating.
+- `casual-message`: the quote-reply default is narrowed to a busy space and a post with no thread yet; a running thread, a small space or an ask to reply in the thread stays in the thread.
+
 ## 1.552.1
 
 - gchat quote reply confirmed live: a top-level send quoting a root message shows under its quote in Chat.

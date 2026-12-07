@@ -5,7 +5,7 @@ import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { z } from 'zod'
 import { configDir } from './auth.ts'
 import { Chat } from './chat.ts'
-import { count, fileSize, localTime, mapLimit, matchesAll, messageLine, parseWhen, quoteSnippet, safeFileName, sendPreview, terms } from './format.ts'
+import { count, fileSize, localTime, mapLimit, matchesAll, messageLine, parseWhen, quoteLabel, safeFileName, sendPreview, terms } from './format.ts'
 import { claimedMentions, mentionLines, mentionMismatch, rawTagRefusal, resolveMentions } from './mentions.ts'
 import { timeZone } from './zone.ts'
 
@@ -368,7 +368,7 @@ export function registerTools(
     if (!thread && m.threadReply) throw new Error(`${quote} is a reply inside a thread, and a new top-level message can quote only a top-level one. Pass its thread to reply there instead. Nothing was sent.`)
     const version = m.lastUpdateTime ?? m.createTime
     if (!version) throw new Error(`Could not read when ${quote} was last changed, which Google needs to quote it. Nothing was sent.`)
-    return { m, ref: { name: quote, lastUpdateTime: version }, who: await chat.senderOf(m) }
+    return { ref: { name: quote, lastUpdateTime: version }, label: quoteLabel(m, await chat.senderOf(m)) }
   }
 
   const prepare = async ({ space, text: body, files: paths, thread, quote }: z.infer<z.ZodObject<typeof sendInput>>) => {
@@ -393,7 +393,7 @@ export function registerTools(
     {
       title: 'Check a Chat message before sending',
       description:
-        'Step 1 of sending. Checks the files and returns who the message would reach, whether it is a reply or a new post, the chat\'s newest message, and the recipient and afterMessage values message_send needs. @Full Name of a member of this chat becomes a real mention (a blue chip that notifies them); a "mentions:" line lists each match, and a "not tagged" line lists @names that matched no member exactly, with a did-you-mean (and, in a space, the members who can be tagged): show the user all of it, and pass the mentions line\'s value to message_send. A name typed with more words than the member\'s is never tagged, and text holding a raw Chat mention tag is refused. Show the user that line, the full text and the file names in your reply, then call message_send: its permission prompt is the one confirmation, so never add an AskUserQuestion Send / Edit / Don\'t send step on top of it. When replying to someone in a threaded space, pass their thread. To answer one message where several people are talking, as Chat\'s "Quote in reply" does, pass its name as quote: a "Quoting" line shows whose message and its opening words, so show that too. Sends nothing.',
+        'Step 1 of sending. Checks the files and returns who the message would reach, whether it is a reply or a new post, the chat\'s newest message, and the recipient and afterMessage values message_send needs. @Full Name of a member of this chat becomes a real mention (a blue chip that notifies them); a "mentions:" line lists each match, and a "not tagged" line lists @names that matched no member exactly, with a did-you-mean (and, in a space, the members who can be tagged): show the user all of it, and pass the mentions line\'s value to message_send. A name typed with more words than the member\'s is never tagged, and text holding a raw Chat mention tag is refused. Show the user that line, the full text and the file names in your reply, then call message_send: its permission prompt is the one confirmation, so never add an AskUserQuestion Send / Edit / Don\'t send step on top of it. When replying to someone in a threaded space, pass their thread. To answer one message where several people are talking, as Chat\'s "Quote in reply" does, pass its name as quote: a "quoting:" line shows whose message, when and its opening words; show it to the user and pass its value to message_send as quoting. Sends nothing.',
       inputSchema: sendInput,
       annotations: READ,
     },
@@ -404,9 +404,9 @@ export function registerTools(
       const { text: body, thread } = args
       const last = latest ? { who: await chat.senderOf(latest), at: latest.createTime } : null
       const preview = sendPreview({ to, space: s, thread: !!thread, body, last, files: attachments })
-      const quoting = quoted ? [`Quoting ${quoted.who}, ${localTime(quoted.m.createTime)}: ${quoteSnippet(quoted.m.text)}`] : []
       const plan = await resolveMentions(chat, s.name, body)
-      return [preview, ...quoting, ...mentionLines(plan, { listMembers: s.spaceType === 'SPACE' }), `recipient: ${label}`, `afterMessage: ${latest?.name ?? 'none'}`].join('\n')
+      const quoting = quoted ? [`quoting: ${quoted.label}`] : []
+      return [preview, ...mentionLines(plan, { listMembers: s.spaceType === 'SPACE' }), `recipient: ${label}`, `afterMessage: ${latest?.name ?? 'none'}`, ...quoting].join('\n')
     }),
   )
 
@@ -421,16 +421,20 @@ export function registerTools(
         ...sendInput,
         afterMessage: z.string().describe('The newest message name message_send_preview returned ("none" for an empty chat)'),
         mentions: z.string().optional().describe('The value of the "mentions:" line message_send_preview returned, e.g. "@Ana Lee -> users/123"; omit when it had none. Refused unless it matches what the text resolves to now'),
+        quoting: z.string().optional().describe('With quote: the value of the "quoting:" line message_send_preview returned (whose message, when, its opening words), shown to the user in the permission prompt. Refused unless the quoted message still reads the same'),
       },
       annotations: SEND,
       _meta: { 'anthropic/requiresUserInteraction': true },
     },
     guarded(async (args) => {
-      const { recipient, afterMessage, text: body, thread, mentions } = args
+      const { recipient, afterMessage, text: body, thread, mentions, quoting } = args
       const raw = rawTagRefusal(body, 'NOT SENT')
       if (raw) return raw
       const { s, label, to, attachments, latest, quoted } = await prepare(args)
       if (recipient.trim() !== label.trim()) return `NOT SENT: recipient "${recipient}" does not match ${to}. Preview again with the same text and show the user the right name.`
+      if (quoted && (quoting ?? '').trim() !== quoted.label) {
+        return `NOT SENT: the quoted message now reads "${quoted.label}", not "${quoting ?? ''}" (it was edited since the preview, or the quoting value was left out). Preview again and show the user the quoting line.`
+      }
       const mustBeFresh = !!thread || s.spaceType !== 'SPACE'
       if (mustBeFresh && (latest?.name ?? 'none') !== afterMessage) {
         if (!latest) return 'NOT SENT: the chat you previewed has no messages now. Preview again.'

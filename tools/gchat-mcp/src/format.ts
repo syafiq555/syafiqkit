@@ -108,20 +108,20 @@ export interface ChatMessage {
 
 const QUOTE_SNIPPET_CHARS = 60
 
-export function quoteSnippet(raw: string | undefined): string {
+function quotedWords(raw: string | undefined, attachments: Attachment[] | undefined): string {
   const text = (raw ?? '').replace(/\s+/g, ' ').trim()
-  if (!text) return '(no text)'
-  return `"${text.length > QUOTE_SNIPPET_CHARS ? `${text.slice(0, QUOTE_SNIPPET_CHARS)}…` : text}"`
+  if (text) return `"${text.length > QUOTE_SNIPPET_CHARS ? `${text.slice(0, QUOTE_SNIPPET_CHARS)}…` : text}"`
+  const files = (attachments ?? []).map((a) => a.contentName).filter(Boolean)
+  return files.length ? `files: ${files.join(', ')}` : ''
+}
+
+export function quoteLabel(m: ChatMessage, who: string): string {
+  const edited = m.lastUpdateTime ? `, edited ${localTime(m.lastUpdateTime)}` : ''
+  return `${who}, ${localTime(m.createTime)}${edited}: ${quotedWords(m.text, m.attachment) || '(no text)'}`
 }
 
 function quoteNote(q: NonNullable<ChatMessage['quotedMessageMetadata']>): string {
-  const text = (q.quotedMessageSnapshot?.text ?? '').replace(/\s+/g, ' ').trim()
-  const files = (q.quotedMessageSnapshot?.attachments ?? []).map((a) => a.contentName).filter(Boolean)
-  const snippet = text
-    ? quoteSnippet(text)
-    : files.length
-      ? `files: ${files.join(', ')}`
-      : ''
+  const snippet = quotedWords(q.quotedMessageSnapshot?.text, q.quotedMessageSnapshot?.attachments)
   return ` (quoting ${[snippet, q.name].filter(Boolean).join(' · ') || 'an earlier message'})`
 }
 

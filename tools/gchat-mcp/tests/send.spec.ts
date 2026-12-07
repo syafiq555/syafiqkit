@@ -17,7 +17,10 @@ const ROOT = { name: 'spaces/AAA/messages/root', createTime: '2026-11-13T05:13:0
 const EDITED = { ...ROOT, name: 'spaces/AAA/messages/edited', lastUpdateTime: '2026-11-13T05:20:00Z' }
 const REPLY = { name: 'spaces/AAA/messages/reply', createTime: '2026-11-13T05:15:00Z', text: 'in a thread', sender: { name: 'users/7' }, thread: { name: 'spaces/AAA/threads/root' }, threadReply: true }
 const GONE = { ...ROOT, name: 'spaces/AAA/messages/gone', deletionMetadata: {} }
-const BY_NAME: Record<string, unknown> = Object.fromEntries([ROOT, EDITED, REPLY, GONE].map((m) => [m.name, m]))
+const SHOT = { name: 'spaces/AAA/messages/shot', createTime: '2026-11-13T05:13:00Z', sender: { name: 'users/7' }, attachment: [{ contentName: 'fb-feed.png' }], thread: { name: 'spaces/AAA/threads/shot' } }
+const BY_NAME: Record<string, unknown> = Object.fromEntries([ROOT, EDITED, REPLY, GONE, SHOT].map((m) => [m.name, m]))
+const ROOT_LABEL = 'Man Hou, 13/11/2026 13:13: "Maybe meta has different format, content not fit in screen. …"'
+const EDITED_LABEL = 'Man Hou, 13/11/2026 13:13, edited 13/11/2026 13:20: "Maybe meta has different format, content not fit in screen. …"'
 
 async function connect(latest: typeof OLD | null = OLD) {
   const sent: { space: string; text: string; thread?: string; quote?: { name: string; lastUpdateTime: string } }[] = []
@@ -156,18 +159,32 @@ describe('message_send', () => {
 })
 
 describe('quote in reply', () => {
-  test('the preview names whose message is quoted and its opening words', async () => {
+  test('the preview names whose message is quoted, when, and its opening words, as the quoting value', async () => {
     const { call, sent } = await connect()
     const { text } = await call('message_send_preview', { space: 'spaces/AAA', text: 'post it as a reel', quote: ROOT.name })
     expect(text).toContain('as a new top-level message')
-    expect(text).toContain('Quoting Man Hou, 13/11/2026 13:13: "Maybe meta has different format, content not fit in screen. …"')
+    expect(text.endsWith(`quoting: ${ROOT_LABEL}`)).toBe(true)
+    expect(sent).toEqual([])
+  })
+
+  test('a post that is only a file is named by its file', async () => {
+    const { call } = await connect()
+    const { text } = await call('message_send_preview', { space: 'spaces/AAA', text: 'nice', quote: SHOT.name })
+    expect(text).toContain('quoting: Man Hou, 13/11/2026 13:13: files: fb-feed.png')
+  })
+
+  test('a send whose quoting no longer matches the message (edited, or left out) is refused', async () => {
+    const { call, sent } = await connect()
+    const base = { recipient: 'Autorentic', space: 'spaces/AAA', text: 'reel', quote: EDITED.name, afterMessage: 'spaces/AAA/messages/old' }
+    expect((await call('message_send', { ...base, quoting: ROOT_LABEL })).text).toContain('NOT SENT: the quoted message now reads')
+    expect((await call('message_send', base)).text).toContain('NOT SENT: the quoted message now reads')
     expect(sent).toEqual([])
   })
 
   test('the send carries the quoted name and its createTime, or its lastUpdateTime once edited', async () => {
     const { call, sent } = await connect()
-    await call('message_send', { recipient: 'Autorentic', space: 'spaces/AAA', text: 'reel', quote: ROOT.name, afterMessage: 'spaces/AAA/messages/old' })
-    await call('message_send', { recipient: 'Autorentic', space: 'spaces/AAA', text: 'reel', quote: EDITED.name, afterMessage: 'spaces/AAA/messages/old' })
+    await call('message_send', { recipient: 'Autorentic', space: 'spaces/AAA', text: 'reel', quote: ROOT.name, quoting: ROOT_LABEL, afterMessage: 'spaces/AAA/messages/old' })
+    await call('message_send', { recipient: 'Autorentic', space: 'spaces/AAA', text: 'reel', quote: EDITED.name, quoting: EDITED_LABEL, afterMessage: 'spaces/AAA/messages/old' })
     expect(sent.map((m) => m.quote)).toEqual([
       { name: ROOT.name, lastUpdateTime: ROOT.createTime },
       { name: EDITED.name, lastUpdateTime: EDITED.lastUpdateTime },
@@ -176,7 +193,7 @@ describe('quote in reply', () => {
 
   test('a thread reply can quote a message in its own thread', async () => {
     const { call, sent } = await connect()
-    const { text } = await call('message_send', { recipient: 'Autorentic', space: 'spaces/AAA', thread: 'spaces/AAA/threads/root', text: 'ok', quote: REPLY.name, afterMessage: 'spaces/AAA/messages/old' })
+    const { text } = await call('message_send', { recipient: 'Autorentic', space: 'spaces/AAA', thread: 'spaces/AAA/threads/root', text: 'ok', quote: REPLY.name, quoting: 'Man Hou, 13/11/2026 13:15: "in a thread"', afterMessage: 'spaces/AAA/messages/old' })
     expect(text).toContain('Sent to')
     expect(sent[0]?.quote?.name).toBe(REPLY.name)
   })
