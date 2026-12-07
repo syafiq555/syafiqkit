@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.545.1
+
+**`/uiux` now finds its craft sources on its own: a request like "the hero background looks flat and the fonts look default" gets answered from the new sources list.**
+- 1.545.0 added a list of sites by craft (components, type, colour, sections, backgrounds, 3D and scroll, sound) to `/uiux`'s research notes, but no step led to it. `/uiux` now sends one weak craft (default type, a flat background, text that just appears) to that list, and its motion routing sends spring and text animation to Kinetics there.
+- Checked in a fresh session: asked about a flat hero background and default fonts, `/uiux` answered with fontshare.com and backgrounds.supply and the rule to rebuild one idea in your own tokens.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing earlier becomes invalid.
+
 ## 1.545.0
 
 **`/uiux` research now knows where to look for one weak craft: components, type, colour, backgrounds, motion and sound.**

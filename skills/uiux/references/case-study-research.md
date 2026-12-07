@@ -100,22 +100,22 @@ siteinspire.com, landing.love, lapa.ninja and land-book.com block non-browser cl
 
 ## Sources by craft {#by-craft}
 
-When the part is clear but one craft is weak (the type is default, the background is flat, the text just appears, the page is silent), open the source for that craft. Addresses checked 07/12/2026 from a designer's "best inspiration sites" reel; sources already above (bencho.dev, 21st.dev, supahero.io, fontsinuse.com, awwwards) are not repeated.
+When the part is clear but one craft is weak (default type, a flat background, text that just appears, a silent page), open that craft's source. Checked 07/12/2026 from a designer's "best inspiration sites" reel; sources above (bencho.dev, 21st.dev, supahero.io, fontsinuse.com, awwwards) are not repeated.
 
 | Craft | Source | What it holds |
 |---|---|---|
 | Components | originkit.dev | Free animated components; copy code, use in Framer, or reach through MCP |
 | Components | spell.sh (Spell UI) | React and Tailwind components |
-| Text and interface motion | kinetics.colorion.co (Kinetics) | 162 spring-driven interface animations, each as a CSS snippet, many with a React example and an AI prompt |
+| Text and interface motion | kinetics.colorion.co (Kinetics) | 162 spring-driven animations, each a CSS snippet, many with a React example and an AI prompt |
 | Type | fontshare.com | Free faces (Satoshi, General Sans, Switzer); `app-kit/library/type.json` already loads several from its CDN |
-| Type | fontesk.com | Free fonts by category; check each face's licence for commercial use |
-| Colour | coolors.co | Palette generator and a browsable palette library |
-| Sections and details | unsection.com, details.so | Section-first inspiration (pricing, FAQ, footer) and small details of real sites |
-| Backgrounds | backgrounds.supply (with its Gradient Lab tool) | Gradient and AI-art backgrounds, some as 4K video; Gradient Lab tunes animated gradients and exports them |
+| Type | fontesk.com | Free fonts by category; check each licence for commercial use |
+| Colour | coolors.co | Palette generator and browsable palette library |
+| Sections and details | unsection.com, details.so | Section-first inspiration (pricing, FAQ, footer); small details of real sites |
+| Backgrounds | backgrounds.supply | Gradient and AI-art backgrounds, some 4K video; its Gradient Lab tunes animated gradients and exports them |
 | 3D and scroll | scrolltide.com, getlayers.ai, motionsites.ai | Scroll-driven templates, WebGL scenes and animated backgrounds sold as prompts for AI coding tools; the best items are paid |
 | General | curated.design | Live-site web design inspiration |
 | Sound | uisfx.com (UI SFX) | 936 interface sound effects |
 
-Named in the reel but not found at any address tried: Kawaii Design (text animation presets), Animation Dictionary (an effects catalogue by trigger: hover, click, scroll) and Super Visuals (backgrounds). Ask the user for the link rather than citing a guess.
+Named in the reel but not found at any address tried: Kawaii Design (text animation presets), Animation Dictionary (effects by trigger: hover, click, scroll) and Super Visuals (backgrounds). Ask the user for the link rather than citing a guess.
 
-The prompt libraries (Scrolltide, GetLayers, MotionSites) sell a whole look as a prompt, so the result looks like every other site built from it: take one motion or 3D idea and rebuild it through the project's tokens, as with every source here. A UI sound is a product decision, not a polish: add one only on a rare, meaningful event (a payment confirmed), off by default where people work in shared rooms.
+The prompt libraries (Scrolltide, GetLayers, MotionSites) sell a whole look as a prompt, so results look like every other site built from it: take one motion or 3D idea and rebuild it through the project's tokens, the same rule as copyable components (§ Galleries and component sources). A UI sound is a product decision, not a polish: add one only on a rare, meaningful event (a payment confirmed), off by default where people work in shared rooms.
