@@ -41,7 +41,7 @@ if (!navigator.webdriver) {
   Object.assign(canvas.style, { maxWidth: '100vw', maxHeight: '100vh', margin: '0 auto' });
   window.ready.then(() => {
     const begin = performance.now();
-    const frame = (now) => { draw(((now - begin) / 1000) % STORY.duration); requestAnimationFrame(frame); };
+    const frame = (now) => { const t = ((now - begin) / 1000) % STORY.duration; needFootage(t); draw(t); requestAnimationFrame(frame); };
     requestAnimationFrame(frame);
   }, (err) => {
     const hint = location.protocol === 'http:' || location.protocol === 'https:'
@@ -112,6 +112,13 @@ function start() {
       throw new Error(`STORY.backdrops[${i}] needs a name or file, and numeric from and to with to after from`);
     }
   });
+  STORY.footage = STORY.footage || [];
+  STORY.footage.forEach((f, i) => {
+    if (!f || !f.dir || !(Number(f.n) >= 1) || !Number.isFinite(Number(f.from)) || !Number.isFinite(Number(f.to)) || Number(f.to) <= Number(f.from)) {
+      throw new Error(`STORY.footage[${i}] needs a dir, a frame count n, and numeric from and to with to after from`);
+    }
+    if (f.box != null && !(Array.isArray(f.box) && f.box.length === 4 && f.box.every((x) => Number.isFinite(Number(x))))) throw new Error(`STORY.footage[${i}].box must be [x, y, w, h] in 1080x1920 units`);
+  });
   STORY.cards = STORY.cards || [];
   STORY.cards.forEach((c, i) => {
     if (!c || !Number.isFinite(Number(c.from)) || !Number.isFinite(Number(c.to)) || Number(c.to) <= Number(c.from) || !Array.isArray(c.rows) || !c.rows.length) {
@@ -148,6 +155,8 @@ function start() {
     ...STORY.screens.map((s) => load(s.name, s.file || `assets/screens/${s.name}.png`)),
     loadFont(STORY.fonts.heading),
     loadFont(STORY.fonts.body),
+    ...(STORY.extraFonts || []).map(loadFont),
+    ...(STORY.scripts || []).map(loadScript),
   ];
   if (STORY.logo) loads.push(load('logo', STORY.logo));
   if (STORY.mascot) loads.push(load('mascot', STORY.mascot.file));
@@ -165,7 +174,7 @@ function start() {
   if (STORY.outro?.font) loads.push(loadFont(STORY.outro.font));
   STORY.explainer.forEach((e, i) => { if (e.build && e.build.kind === 'picture') loads.push(load(`explainer${i}`, e.build.file)); if (e.then && e.then.kind === 'picture') loads.push(load(`explainer${i}b`, e.then.file)); });
   if (STORY.subtitles) loads.push(loadWords(STORY.subtitles.file || 'assets/voice/words.json'));
-  return Promise.all(loads).then(setupThree).then(() => { resolveShot(); if (STORY.explainer.length) window.cues = buildCues(); draw(0); });
+  return Promise.all(loads).then(setupThree).then(() => needFootage(0)).then(() => { resolveShot(); if (STORY.explainer.length) window.cues = buildCues(); draw(0); });
 }
 
 function backdropFile(b) {
@@ -204,6 +213,16 @@ function load(name, src) {
     i.src = src;
   });
 }
+function loadScript(src) {
+  return new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = src;
+    s.onload = resolve;
+    s.onerror = () => reject(new Error(`script failed to load: ${src}`));
+    document.head.appendChild(s);
+  });
+}
+
 function loadFont({ family, weight, file }) {
   if (!file) return Promise.resolve();
   const face = new FontFace(family, `url("${file}")`, { weight: String(weight) });
@@ -3001,6 +3020,66 @@ function explainerCues(s) {
   return { clicks, whooshes, alerts };
 }
 
+const footageImgs = new Map();
+const footageLoads = new Map();
+function footageSpan(f) {
+  return [Number(f.from), Number(f.to) + (f.fadeOut ?? 0.25)];
+}
+function footageKeys(f, t) {
+  let idx = Math.max(0, (t - f.from) * (f.speed ?? 1) * 30);
+  const lf = f.loopFrom;
+  if (lf != null && idx > f.n - 1) idx = lf + ((idx - lf) % (f.n - lf));
+  idx = clamp(idx, 0, f.n - 1);
+  const i0 = Math.floor(idx);
+  const i1 = i0 + 1 <= f.n - 1 ? i0 + 1 : (lf != null ? lf : f.n - 1);
+  return { i0, i1, a: idx - i0 };
+}
+function footageUrl(f, i) {
+  return `${f.dir}/${String(i + 1).padStart(3, '0')}.${f.ext || 'jpg'}`;
+}
+async function needFootage(t) {
+  const jobs = [];
+  for (const f of STORY.footage || []) {
+    const [a, b] = footageSpan(f);
+    if (t < a - 0.1 || t > b + 0.05) continue;
+    const { i0, i1 } = footageKeys(f, t);
+    for (const i of new Set([i0, i1])) {
+      const url = footageUrl(f, i);
+      if (!footageLoads.has(url)) {
+        const im = new Image();
+        im.src = url;
+        footageLoads.set(url, im.decode().then(() => { footageImgs.set(url, im); }, () => { footageImgs.set(url, null); }));
+      }
+      jobs.push(footageLoads.get(url));
+    }
+  }
+  await Promise.all(jobs);
+  if (footageLoads.size > 40) {
+    for (const k of [...footageLoads.keys()].slice(0, footageLoads.size - 30)) { footageLoads.delete(k); footageImgs.delete(k); }
+  }
+}
+function footage(t) {
+  for (const f of STORY.footage || []) {
+    const [a, b] = footageSpan(f);
+    if (t < a || t > b) continue;
+    const fin = f.fadeIn ? clamp((t - a) / f.fadeIn) : 1;
+    const fout = t > Number(f.to) ? 1 - clamp((t - Number(f.to)) / (f.fadeOut ?? 0.25)) : 1;
+    const { i0, i1, a: blend } = footageKeys(f, t);
+    const draw = (i, alpha) => {
+      const im = footageImgs.get(footageUrl(f, i));
+      if (!im || !(im instanceof HTMLImageElement)) return;
+      g.globalAlpha = alpha * fin * fout;
+      if (f.box) g.drawImage(im, f.box[0] * W / 1080, f.box[1] * H / 1920, f.box[2] * W / 1080, f.box[3] * H / 1920);
+      else if (f.full) g.drawImage(im, 0, 0, W, H);
+      else g.drawImage(im, 0, f.y ?? 464, W, f.h ?? 1456);
+    };
+    g.save();
+    draw(i0, 1);
+    if (i1 !== i0 && blend > 0.01) draw(i1, blend);
+    g.restore();
+  }
+}
+
 function drawFrame(t) {
   frameT = t;
   g.setTransform(1, 0, 0, 1, 0, 0);
@@ -3009,6 +3088,8 @@ function drawFrame(t) {
   g.fillRect(0, 0, W, H);
   ambient(t);
   backdrops(t);
+  footage(t);
+  if (STORY.board) STORY.board(g, t, { W, H, img });
   opening(t);
   hook(t);
   bubbles(t);
@@ -3108,7 +3189,7 @@ function buildCues() {
   return cues;
 }
 
-window.seek = (t) => { draw(t); return true; };
+window.seek = async (t) => { await needFootage(t); draw(t); return true; };
 </script>
 </body>
 </html>

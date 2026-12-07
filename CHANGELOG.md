@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.547.0
+
+**Films can now play moving 3D objects and looping clips, and there is a new hand-drawn whiteboard style.**
+- `product-still`: any Blender 3D object (not only a sheet of paper) can now drop, pop or slide in, then sway gently on a loop, so a 3D object held for a long scene never looks frozen (`blender3d_anim.py move`). A new `scene_place.py` proves a moving object lands exactly where its still image sat before you spend time on the render, then writes the frames a film plays.
+- `motion-clip`: the film template now has the clip player the skill already told films to use (it was missing). Clips can loop after their entrance, fill the frame, or sit in a box, and PNG clips keep their transparency.
+- `motion-clip`: new whiteboard explainer style (`references/whiteboard.md`): one idea in a few numbered steps, drawn live in sketchy ink, ending on the whole board. No drawing hand; a hand looked unrealistic when tried.
+- New gotcha: every delivered film keeps its own engine copy, so add a feature to an older film by porting it, never by copying the new template over it.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing earlier becomes invalid.
+
 ## 1.546.1
 
 **`/casual-message` now offers to fix a client's problem rather than asking the client to fix it.**

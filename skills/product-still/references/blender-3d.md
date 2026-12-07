@@ -58,4 +58,26 @@ From case studies (Stripe's BFCM books, Airbnb's 3D phones, Mercury's paper; 07/
 
 ## Motion {#motion}
 
-`blender3d_anim.py` keyframes a drop-in with a small bounce, then a hold. It renders a portrait frame (5:3) with `sensor_fit = 'HORIZONTAL'` and `shift_y`, so the object enters from above the resting framing without hitting a hard square edge. Play the frames in a `motion-clip` film as a `footage` entry over the solid ground (the frames carry alpha). Hold the last frame through the rest of the scene so the object never freezes mid-air.
+Any object from `blender3d.py` can move, not just paper. `blender3d_anim.py move <object> <kind> <out>` builds the object (its own render call is switched off), puts every mesh except the shadow catcher under one empty, keys a 27-frame entrance, then a 90-frame sway that ends where it began, and renders 117 numbered PNG frames with alpha to `$BLENDER3D_OUT/<out>/0001.png`...
+
+```bash
+$PY blender3d_anim.py move house pop house-pop                 # any builder name: invoice coins house envelope ...
+$PY blender3d_anim.py move paper:tex.png:-9 drop receipt-drop  # paper: texture, then tilt
+$PY blender3d_anim.py move phone:screen.png slide phone-slide  # phone with a screenshot
+$PY blender3d_anim.py move stamp:PAID pop stamp-pop            # stamp with extruded text (needs BLENDER3D_FONT)
+```
+
+- **Entrances:** `pop` scales up with an overshoot and a quarter turn; `drop` falls from above with a tumble and a small bounce; `slide` comes in from the left with a turn.
+- **Sway:** yaw of plus or minus 5 degrees and a 0.05 bob, linear keys computed per frame from a sine. The first sway frame equals the last entrance frame and the last sway frame is one step before the first, so frames 28 to 117 wrap with no jump; a film holds the loop by wrapping to frame 28 (`loopFrom: 27` as a zero-based index in `motion-clip`'s `footage`). A still object held through a scene reads as frozen, so loop the sway rather than holding the last frame.
+- **Camera:** portrait 5:3, `sensor_fit = 'HORIZONTAL'` and `shift_y = (tall - 1) / 2` (0.333). Measured: the bottom square of the portrait frame then matches the still's framing exactly, so the same object placed from its still lands in the same spot; `(tall - 1) / 2 / tall` was wrong. The extra top is headroom for the entrance.
+- **Size and speed:** defaults are 720 px wide and 20 samples, about 10 s a frame on Apple silicon, so a 117-frame clip is 20 to 25 minutes. `PREVIEW=1` renders 240 px at 6 samples (a few seconds a frame); run it first. `FRAMES=1,28,60` renders only those frames (`0001.png`, ...), the way to check an entrance, the rest pose and the sway extremes without the whole clip.
+- **Batches:** a session restart kills a running render, so a batch script skips any clip whose frame count is already 117, and the Mac stays awake with `caffeinate -dims`.
+- `blender3d_anim.py drop <name> <texture>` still renders the older paper drop (60 frames, 768 px).
+
+**Place the still first, then render motion.** `scripts/scene_place.py` maps a still onto the film's 1080x1920 canvas, proves the placement against the backdrop the scene already has, and then turns the animated frames into the full-frame JPG sequence a film plays:
+
+1. Write a scenes file (JSON, format in the script's docstring): per scene a `ground` (picture or colour), the `backdrop` it must match, and `objects` with the `still`, its `frames` folder, a `place` and a `delay`. `place` is `square` (the still pasted at a size and x,y), `cropw` (cropped to its visible pixels, fixed width at x, a bottom offset) or `fit` (cropped, then centre, scale and rotation).
+2. `python3 scene_place.py scenes.json check` recomposes each still and prints the mean pixel difference to the backdrop. **Under 0.5 means the placement is right**; higher means the numbers are off, and `SAVE=dir` writes a side-by-side to look at. Fix placement here, in seconds, before any motion render.
+3. Render the motion (`PREVIEW=1` first), then `python3 scene_place.py scenes.json frames` writes `footage/<scene>/001.jpg`... with each object offset by its `delay` frames and wrapped into its sway rather than frozen. It prints the `footage` entry for the film (`loopFrom` included).
+
+In `motion-clip` the sequence plays through the story's `footage` key (📖 `../../motion-clip/references/premium-motion.md#story-options`).
