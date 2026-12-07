@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.554.1
+
+- gchat: the server failed to start after 1.553.0 (an unescaped apostrophe in its instructions), so `/mcp reconnect gchat` answered "not connected". Fixed, and a new test starts the real server so a broken `main.ts` fails the suite.
+
 ## 1.554.0
 
 **A carousel slide where one line of text runs into another now fails its check.**
