@@ -416,7 +416,9 @@ function heading(slide, s, y) {
   slide.addText(s.heading, txt({ x: M, y, w: CW, h: 0.56, fontSize: 30, bold: true, valign: 'middle' }));
   if (s.sub) slide.addText(s.sub, txt({ x: M, y: y + 0.58, w: CW, h: 0.38, fontSize: fit(s.sub, CW, 0.38, 16, 12), color: T.soft, valign: 'middle' }));
 }
-function dark(slide) { slide.background = { color: T.ink }; }
+const D = { ground: T.darkGround || T.ink, big: T.darkBig || 'A9C3F2', head: T.darkHead || T.onAccent, soft: T.darkSoft || 'C9C6BF', body: T.darkBody || 'E8E6E0', chip: T.darkChip || '3A3936' };
+const H = { ground: T.heroGround || D.ground, big: T.heroBig || D.big, head: T.heroHead || D.head, soft: T.heroSoft || D.soft, body: T.heroBody || D.body, bar: T.heroBar || T.accent };
+function dark(slide, P = D) { slide.background = { color: P.ground }; }
 
 function bottomStrip(slide, s) {
   const waits = s.waits_on || [], rw = waits.length ? 3.6 : 0;
@@ -426,28 +428,28 @@ function bottomStrip(slide, s) {
 
 const LAYOUT = {
   title(slide, s) {
-    dark(slide);
-    slide.addShape(pres.shapes.RECTANGLE, { x: 0, y: 0, w: 0.35, h: 7.5, fill: { color: T.accent }, line: { color: T.accent, width: 0 } });
-    slide.addText(s.title, txt({ x: M + 0.4, y: 1.7, w: CW - 0.6, h: 1.9, fontSize: fit(s.title, CW - 0.6, 1.9, 48, 30), bold: true, valign: 'bottom', color: T.onAccent }));
-    if (s.tagline) slide.addText(s.tagline, txt({ x: M + 0.4, y: 3.8, w: CW - 0.6, h: 0.7, fontSize: fit(s.tagline, CW - 0.6, 0.7, 24, 16), bold: true, color: 'A9C3F2' }));
-    if (s.subtitle) slide.addText(s.subtitle, txt({ x: M + 0.4, y: 5.6, w: CW - 0.6, h: 0.6, fontSize: 16, color: 'C9C6BF' }));
+    dark(slide, H);
+    slide.addShape(pres.shapes.RECTANGLE, { x: 0, y: 0, w: 0.35, h: 7.5, fill: { color: H.bar }, line: { color: H.bar, width: 0 } });
+    slide.addText(s.title, txt({ x: M + 0.4, y: 1.7, w: CW - 0.6, h: 1.9, fontSize: fit(s.title, CW - 0.6, 1.9, 48, 30), bold: true, valign: 'bottom', color: H.head }));
+    if (s.tagline) slide.addText(s.tagline, txt({ x: M + 0.4, y: 3.8, w: CW - 0.6, h: 0.7, fontSize: fit(s.tagline, CW - 0.6, 0.7, 24, 16), bold: true, color: H.big }));
+    if (s.subtitle) slide.addText(s.subtitle, txt({ x: M + 0.4, y: 5.6, w: CW - 0.6, h: 0.6, fontSize: 16, color: H.soft }));
   },
   section(slide, s, n) {
     dark(slide);
-    slide.addText(String(s.section || n).padStart(2, '0'), txt({ x: M, y: 1.0, w: 4, h: 2.2, fontSize: 120, bold: true, color: 'A9C3F2', valign: 'bottom' }));
-    slide.addText(s.heading, txt({ x: M, y: 3.35, w: CW, h: 0.9, fontSize: 44, bold: true, color: T.onAccent, valign: 'middle' }));
-    if (s.sub) slide.addText(s.sub, txt({ x: M, y: 4.25, w: CW * 0.8, h: 0.6, fontSize: fit(s.sub, CW * 0.8, 0.6, 20, 14), color: 'C9C6BF' }));
+    slide.addText(String(s.section || n).padStart(2, '0'), txt({ x: M, y: 1.0, w: 4, h: 2.2, fontSize: 120, bold: true, color: D.big, valign: 'bottom' }));
+    slide.addText(s.heading, txt({ x: M, y: 3.35, w: CW, h: 0.9, fontSize: 44, bold: true, color: D.head, valign: 'middle' }));
+    if (s.sub) slide.addText(s.sub, txt({ x: M, y: 4.25, w: CW * 0.8, h: 0.6, fontSize: fit(s.sub, CW * 0.8, 0.6, 20, 14), color: D.soft }));
     (s.items || []).forEach((it, i) => {
       const c = partyIn(it);
-      slide.addText(it, txt({ x: M + i * 2.45, y: 5.4, w: 2.3, h: 0.6, fontSize: fit(it, 2.1, 0.5, 14, 10), bold: true, align: 'center', valign: 'middle', color: c ? c[1] : T.onAccent, fill: { color: c ? c[0] : '3A3936' }, shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.08 }));
+      slide.addText(it, txt({ x: M + i * 2.45, y: 5.4, w: 2.3, h: 0.6, fontSize: fit(it, 2.1, 0.5, 14, 10), bold: true, align: 'center', valign: 'middle', color: c ? c[1] : D.head, fill: { color: c ? c[0] : D.chip }, shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.08 }));
     });
   },
   hero(slide, s) {
-    dark(slide);
-    slide.addText(s.big, txt({ x: M, y: 0.9, w: CW, h: 2.4, fontSize: fit(s.big, CW, 2.4, 150, 60), bold: true, color: 'A9C3F2', valign: 'bottom' }));
-    slide.addText(s.heading, txt({ x: M, y: 3.4, w: CW, h: 0.8, fontSize: 38, bold: true, color: T.onAccent, valign: 'middle' }));
-    if (s.sub) slide.addText(s.sub, txt({ x: M, y: 4.2, w: CW, h: 0.5, fontSize: 18, color: 'C9C6BF' }));
-    if (s.bullets) slide.addText(s.bullets.map((b, i) => ({ text: b, options: { bullet: true, breakLine: i < s.bullets.length - 1, paraSpaceAfter: 8 } })), txt({ x: M, y: 4.85, w: CW * 0.85, h: 2.2, fontSize: fit(s.bullets, CW * 0.85 - 0.3, 2.2, 20, 14), color: 'E8E6E0' }));
+    dark(slide, H);
+    slide.addText(s.big, txt({ x: M, y: 0.9, w: CW, h: 2.4, fontSize: fit(s.big, CW, 2.4, 150, 60), bold: true, color: H.big, valign: 'bottom' }));
+    slide.addText(s.heading, txt({ x: M, y: 3.4, w: CW, h: 0.8, fontSize: 38, bold: true, color: H.head, valign: 'middle' }));
+    if (s.sub) slide.addText(s.sub, txt({ x: M, y: 4.2, w: CW, h: 0.5, fontSize: 18, color: H.soft }));
+    if (s.bullets) slide.addText(s.bullets.map((b, i) => ({ text: b, options: { bullet: true, breakLine: i < s.bullets.length - 1, paraSpaceAfter: 8 } })), txt({ x: M, y: 4.85, w: CW * 0.85, h: 2.2, fontSize: fit(s.bullets, CW * 0.85 - 0.3, 2.2, 20, 14), color: H.body }));
   },
   text(slide, s) {
     heading(slide, s, tracker ? 1.05 : 0.6);

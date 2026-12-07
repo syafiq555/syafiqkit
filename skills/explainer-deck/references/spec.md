@@ -21,7 +21,7 @@ One JSON file. Paths inside it are relative to the spec. Word limits are enforce
 | `presenter_cues` | Extra regex strings cut from notes when `notes_for` is `"client"`, for cue words the defaults miss |
 | `logo_on_dark` | Optional PNG path (relative to the spec): a white logo drawn 0.4 in tall at the top right of every `title`, `section` and `hero` slide, so a client deck carries the sender's branding on its dark slides |
 | `logo_on_light` | Optional PNG path (relative to the spec): a dark logo drawn 0.3 in tall at the top right of every other slide, with the progress strip narrowed to make room. Set both logo fields when the sender's branding must be on every slide (a client deck) |
-| `theme` | Colour token overrides: `ground surface sunk ink soft accent onAccent ours oursInk open openBg font` (hex without `#`) |
+| `theme` | Colour token overrides: `ground surface sunk ink soft accent onAccent ours oursInk open openBg font` (hex without `#`). The coloured slides take their own: `darkGround darkBig darkHead darkSoft darkBody darkChip` for `section` dividers, and `heroGround heroBig heroHead heroSoft heroBody heroBar` for `title` and `hero` (each falls back to its `dark*` twin, which falls back to the near-black default). Use them to put a brand's colour blocks where the default draws black, and keep body and sub text tinted from the ground's hue at 4.5:1 or better |
 
 ## Slide types
 

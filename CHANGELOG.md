@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.560.0
+
+**Explainer decks can wear a brand's colours on their divider and title slides, not only black.**
+- `explainer-deck`: new `theme` tokens for the coloured slides: `darkGround darkBig darkHead darkSoft darkBody darkChip` for `section` dividers, and `heroGround heroBig heroHead heroSoft heroBody heroBar` for `title` and `hero` slides. Each falls back to the old near-black look, so existing decks rebuild unchanged.
+- The skill now asks a deck about a branded product to set these from the brand (for example a mint title slide and deep-teal dividers), since the default black read as someone else's template.
+- Update with `claude plugin update syafiqkit@syafiqkit`, then rebuild a deck with `build.js` to use them.
+
 ## 1.559.0
 
 **3D objects in films now enter once and hold, instead of swaying in a loop.**
