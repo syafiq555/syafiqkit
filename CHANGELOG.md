@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.557.0
+
+**Messages to colleagues now add to their work instead of claiming it, and send working files as files.**
+- `casual-message`: when a teammate has just taken on something you already covered, the reply offers your part as additions to their list ("can add these to your cases"), never "I drafted it already".
+- `casual-message` and `gchat-format`: a repo working file (a task doc on GitHub) is no longer linked for the team, even for a teammate with repo access; the file goes as an attachment to the Chat send, or its content goes in the message.
+
 ## 1.556.0
 
 **Wrap-up questions now come last, right where your terminal leaves you.**
