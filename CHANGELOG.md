@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.561.0
+
+**`refresh-instructions` now says up front when a CLAUDE.md is already near its smallest, and keeps credential snapshots out of git.**
+- A file that is already a pointer router gets its movable text counted before any pass. When there is little, the scope line says the file is near its floor and offers the real lever: which sections load in which repos. A refresh of a 36.8 KB global CLAUDE.md had cut only 485 bytes, then 57 more.
+- Snapshot folders, and above all the secret baseline `seccheck.py` saves, go outside every git repo (check with `git check-ignore`, or use `/tmp`).
+- Step 9 now resolves a `CLAUDE.local.md`'s pointers with `ls` and an anchor grep, since `doc_contract.py --companions` reports shared companions' citations of root anchors as errors on that file.
+
 ## 1.560.0
 
 **Explainer decks can wear a brand's colours on their divider and title slides, not only black.**
