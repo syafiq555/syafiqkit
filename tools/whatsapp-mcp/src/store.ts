@@ -48,6 +48,8 @@ interface RawMessage {
   raw: string | null
 }
 
+const VACUUM_AFTER = 1000
+
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS chats (jid TEXT PRIMARY KEY, name TEXT, last_ts INTEGER NOT NULL DEFAULT 0);
 CREATE TABLE IF NOT EXISTS contacts (jid TEXT PRIMARY KEY, name TEXT, push TEXT);
@@ -228,7 +230,7 @@ export class Store {
            SELECT rowid FROM (SELECT rowid, ROW_NUMBER() OVER (PARTITION BY chat ORDER BY ts DESC, rowid DESC) AS n FROM messages) WHERE n = 1)`,
       )
       .run(olderThan).changes
-    if (removed > 1000) this.db.run('VACUUM')
+    if (removed > VACUUM_AFTER) this.db.run('VACUUM')
     return removed
   }
 

@@ -20,6 +20,17 @@ export interface ListenerOptions {
   log: (line: string) => void
 }
 
+type Loose = Record<string, any>
+
+function newestPerChat(messages: Loose[]): Loose[] {
+  const newest = new Map<string, Loose>()
+  for (const m of messages) {
+    const chat = m?.key?.remoteJid
+    if (chat && Number(m.messageTimestamp ?? 0) >= Number(newest.get(chat)?.messageTimestamp ?? -1)) newest.set(chat, m)
+  }
+  return [...newest.values()]
+}
+
 const BACKOFF_MS = [2000, 5000, 15000, 30000, 60000]
 const REFUSED = new Set<number>([DisconnectReason.forbidden, DisconnectReason.badSession, DisconnectReason.multideviceMismatch])
 
@@ -113,7 +124,7 @@ export async function runListener(o: ListenerOptions): Promise<ExitReason> {
             ingestContacts(o.store, h.contacts as never[])
             ingestChats(o.store, h.chats as never[])
             const keep = o.historyMessages !== 'on-demand' || h.syncType === ON_DEMAND_HISTORY
-            const added = keep ? ingestMessages(o.store, h.messages as never[]) : 0
+            const added = ingestMessages(o.store, (keep ? h.messages : newestPerChat(h.messages as Loose[])) as never[])
             o.log(`history: ${h.chats.length} chats, ${added} new messages`)
             o.onHistory?.(added, h.syncType as number | null | undefined)
           }),

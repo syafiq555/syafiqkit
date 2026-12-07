@@ -119,7 +119,7 @@ describe('freshness', () => {
   test('states when the store was last synced and where it begins', () => {
     ingestMessages(store, [text('1', PN, 100, 'hi')])
     expect(freshness(store)).toContain('Synced with WhatsApp at never')
-    expect(freshness(store)).toContain('anything before')
+    expect(freshness(store)).toContain('deleted on purpose')
   })
   test('a failed sync says newer messages may be missing', () => {
     ingestMessages(store, [text('1', PN, 100, 'hi')])

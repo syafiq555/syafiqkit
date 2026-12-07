@@ -35,7 +35,7 @@ Every result ends with a freshness line: when the store last synced with WhatsAp
 
 - **Only one connection per linked device.** A sync or `auth` while another runs is skipped by a pid lock; a second machine using the same session would be disconnected (status 440).
 - **Only what WhatsApp still has queued.** A sync collects messages sent while this Mac was disconnected, but WhatsApp's offline queue is limited, and a long gap can lose messages for good. The freshness line states where the store begins. Older history of one chat comes only through `messages_list fetch`, which stores what it receives.
-- **Nothing is kept permanently.** Each connection first deletes stored messages older than 30 days (`WHATSAPP_RETENTION_DAYS` changes it), keeping the newest message of each chat; saved files in the temp folder go after a day. Older history comes back only through `messages_list fetch`.
+- **Nothing is kept permanently.** Each connection first deletes stored messages older than 30 days (`WHATSAPP_RETENTION_DAYS` changes it; a value below 1 or not a number means 30), keeping the newest message of each chat; saved files in the temp folder go after a day. Older history comes back only through `messages_list fetch`.
 - **A linked device is logged out** if the phone stays offline for about 14 days.
 - **Not captured yet:** edits, deletions, reactions, media bytes (files are fetched on request), polls' votes, calls, sending files or images.
 - **Unofficial client.** WhatsApp's terms restrict automated access and can restrict a linked account. Reading and human-paced, approved sends are the lowest-risk use; the risk is unquantified.

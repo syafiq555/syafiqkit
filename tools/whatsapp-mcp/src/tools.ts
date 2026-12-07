@@ -2,6 +2,7 @@ import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { z } from 'zod'
 import { chatKind, flatten, localTime, parseWhen, terms } from './format.ts'
 import { downloadMedia } from './media.ts'
+import { retentionDays } from './paths.ts'
 import type { MessageRow, Store } from './store.ts'
 import { FETCH_MAX, fetchHistory, messageIdFor, sendText } from './sync.ts'
 
@@ -9,10 +10,10 @@ const READ = { readOnlyHint: true, openWorldHint: false }
 const MAX_HITS = 150
 
 export function freshness(store: Store, syncError?: string): string {
-  const { oldest, newest, messages } = store.counts()
+  const { newest, messages } = store.counts()
   const syncedAt = Number(store.getMeta('synced_at') ?? 0)
   const when = syncedAt ? localTime(syncedAt) : 'never'
-  const span = messages ? `The store holds messages from ${localTime(oldest)} to ${localTime(newest)}; anything before ${localTime(oldest)} was never captured, so no hit there means nothing is known, not that nothing was said.` : 'The store holds no messages yet.'
+  const span = messages ? `Stored messages older than ${retentionDays()} days are deleted on purpose (each chat keeps its newest message); the store is complete only for the last ${retentionDays()} days, and its newest message is from ${localTime(newest)}. No hit in older history means nothing is known, not that nothing was said: for one chat's older history call messages_list with fetch.` : 'The store holds no messages yet.'
   const state = syncError ? `Could not sync with WhatsApp just now (${syncError}); showing what the last sync (${when}) stored, so newer messages may be missing.` : `Synced with WhatsApp at ${when}.`
   return `${state} ${span}`
 }
@@ -122,7 +123,7 @@ export function registerTools(server: McpServer, open: () => Store, prepare: Pre
       let untilTs = u.value
       const anchor = store.anchor(target.jid)
       if (!anchor) fetchNote = 'No message is stored for this chat, so nothing is known about it (this does not mean nobody spoke), and older messages cannot be fetched until one arrives.'
-      else if (s.value !== undefined && s.value < anchor.ts) fetchNote = `The oldest stored message of this chat is from ${localTime(anchor.ts)}, so this window may be incomplete: call again with fetch to ask WhatsApp for older ones.`
+      else if (s.value !== undefined && s.value < anchor.ts) fetchNote = `The oldest stored message of this chat is from ${localTime(anchor.ts)}, so this window may be incomplete (older messages are deleted after ${retentionDays()} days): call again with fetch to ask WhatsApp for up to ${FETCH_MAX} older ones, and repeat the call to go further back.`
       if (fetch && anchor) {
         const got = await actions.fetchHistory(target.jid, fetch)
         fetchNote = got.ok ? `Asked WhatsApp for ${fetch} older messages; ${got.added} were new to the store.` : `Could not fetch older messages: ${got.detail}`
@@ -141,7 +142,7 @@ export function registerTools(server: McpServer, open: () => Store, prepare: Pre
     {
       title: 'Search WhatsApp messages',
       description:
-        'Messages containing every given word (quote a phrase), across all chats or one, newest hits last. Narrow with `since` (default 30d), `chat` and `from`. Searches only what the local store holds: messages since this device was linked and the listener was running or caught up. Shows at most 150 hits and says when it cut some.',
+        'Messages containing every given word (quote a phrase), across all chats or one, newest hits last. Narrow with `since` (default 30d), `chat` and `from`. Searches only what the local store holds: about the last 30 days (older messages are deleted; WHATSAPP_RETENTION_DAYS changes it). It cannot see older history: for that, call messages_list with fetch on a known chat. Shows at most 150 hits and says when it cut some.',
       inputSchema: {
         words: z.string(),
         since: z.string().optional(),

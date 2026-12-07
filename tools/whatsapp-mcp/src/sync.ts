@@ -5,6 +5,7 @@ import { authDir, retentionDays } from './paths.ts'
 import { Store, readerStore } from './store.ts'
 
 const SELF = 'self'
+const FETCH_GRACE_SECONDS = 86400
 const MIN_GAP_SECONDS = 120
 const CAP_MS = 40000
 const QUIET_MS = 3000
@@ -50,7 +51,14 @@ async function connectOnce(run: (store: Store, controller: AbortController) => P
   const cap = setTimeout(() => controller.abort(), CAP_MS)
   try {
     store = new Store()
-    store.prune(Math.floor(Date.now() / 1000) - retentionDays() * 86400)
+    const now = Math.floor(Date.now() / 1000)
+    if (now - Number(store.getMeta('fetch_at') ?? 0) > FETCH_GRACE_SECONDS) {
+      try {
+        store.prune(now - retentionDays() * 86400)
+      } catch (err) {
+        console.error(`whatsapp: retention sweep failed: ${(err as Error).message}`)
+      }
+    }
     return await run(store, controller)
   } finally {
     clearTimeout(cap)
@@ -143,7 +151,6 @@ export const FETCH_MAX = 100
 
 export interface FetchResult {
   ok: boolean
-  held?: boolean
   added: number
   detail: string
 }
@@ -188,8 +195,9 @@ export function fetchHistory(chat: string, count: number, log: (line: string) =>
     })
     clearTimeout(timer)
     if (reason === 'logged-out' || reason === 'refused' || reason === 'replaced') return { ok: false, detail: `WhatsApp session ended (${reason}): run whatsapp-mcp auth again` }
+    if (answered) store.setMeta('fetch_at', String(Math.floor(Date.now() / 1000)))
     return answered ? { ok: true, detail: 'fetched' } : { ok: false, detail: 'WhatsApp returned no older messages for this chat' }
-  }).then((r) => ({ ok: r.ok, held: r.held, added, detail: r.detail }))
+  }).then((r) => ({ ok: r.ok, added, detail: r.detail }))
 }
 
 let lastAttempt = 0

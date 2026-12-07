@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.547.1
+
+**`whatsapp-mcp` now keeps almost nothing on your Mac: old messages are deleted automatically, and `fetch` keeps working.**
+- Stored messages older than 30 days are deleted at the start of each connection (set `WHATSAPP_RETENTION_DAYS` to change it; below 1 means 30). The newest message of each chat is kept so older history can still be fetched, and downloaded files are deleted after a day. History WhatsApp pushes unasked now keeps only each chat's newest message.
+- To read older history of one chat, call `messages_list` with `fetch` (up to 100 older messages per call); repeating it pages further back, and the 30-day deletion pauses for a day after a fetch so earlier pages are not erased. Whether WhatsApp serves very old history for every chat is not guaranteed.
+- Answers now say that old messages are deleted on purpose, so "no hit" on an older period means unknown, not that nobody wrote. `messages_search` only sees the kept window.
+- Sends are safer: two identical messages are no longer merged, a send is checked against a fresh sync, and a send that may have gone out reads "UNSURE WHETHER SENT" instead of "NOT SENT". A failed cleanup no longer blocks a sync, fetch or send.
+- Update with `claude plugin update syafiqkit@syafiqkit`, then reconnect with `/mcp`. The first connection after updating deletes stored messages older than 30 days; run `message_send` only through its approval prompt as before.
+
 ## 1.547.0
 
 **Films can now play moving 3D objects and looping clips, and there is a new hand-drawn whiteboard style.**

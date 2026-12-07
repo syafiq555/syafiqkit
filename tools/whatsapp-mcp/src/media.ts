@@ -17,7 +17,11 @@ function mediaDir(): string {
   chmodSync(dir, 0o700)
   for (const name of readdirSync(dir)) {
     const file = join(dir, name)
-    if (Date.now() - statSync(file).mtimeMs > KEEP_MS) unlinkSync(file)
+    try {
+      if (Date.now() - statSync(file).mtimeMs > KEEP_MS) unlinkSync(file)
+    } catch {
+      continue
+    }
   }
   return dir
 }

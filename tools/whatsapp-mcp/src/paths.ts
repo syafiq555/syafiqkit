@@ -13,9 +13,11 @@ export function ensureConfigDir(): string {
   return dir
 }
 
+const DEFAULT_RETENTION_DAYS = 30
+
 export function retentionDays(): number {
   const set = Number(process.env.WHATSAPP_RETENTION_DAYS)
-  return Number.isFinite(set) && set >= 1 ? set : 30
+  return Number.isFinite(set) && set >= 1 ? set : DEFAULT_RETENTION_DAYS
 }
 
 export const authDir = (): string => join(configDir(), 'auth')
