@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.556.0
+
+**Wrap-up questions now come last, right where your terminal leaves you.**
+- `/done`, `/quick-done`, `/ship` and `/update-plugin`: anything you have to decide now sits after the summary, directly above the question box, instead of above the summary. A terminal leaves you at the bottom of a long wrap-up, so a question at the top meant scrolling up past everything to find it. `/ship` puts it just above the release note, which stays last.
+- One to four questions still come as the clickable question box, never as a written "Decisions for you" list; `/done`'s final check now looks for exactly that. Five or more still add a short numbered list, placed directly above the box.
+- This reverses the earlier "questions at the top" order for wrap-ups only; ordinary replies are unchanged, and a question there still comes first.
+- When one wrap-up runs inside another (`/done` straight into `/ship`), only the last one asks, so you get one set of questions at the very end. A "continue in a new session" offer sits just above them.
+- Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.555.0
 
 **A reply that says "we need to build it" now checks the other system the question named first.**

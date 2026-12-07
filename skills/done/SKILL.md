@@ -127,19 +127,19 @@ Confirm the WORK is done against the approved plan, not only this skill's steps;
 
 **Steps a CLAUDE.md adds to `/done` bind this run too.** This file never names them: grep the loaded instructions for `/done` before the Output and do each one (📖 `${CLAUDE_SKILL_DIR}/references/exit-gate-rules.md` § Steps a CLAUDE.md Adds to /done). **Tell: your Output offers to update something a CLAUDE.md told `/done` to update.**
 
-**Read the session from the top.** Is anything a reader needs only in this conversation (a plan in prose, a rule to stop doing, anything parked)? Grep the docs for it: a diff proves bytes moved, not that the right fact moved. Missing → back to Step 4. Open questions go above the Summary (📖 `${CLAUDE_SKILL_DIR}/references/output-structure-rules.md`).
+**Read the session from the top.** Is anything a reader needs only in this conversation (a plan in prose, a rule to stop doing, anything parked)? Grep the docs for it: a diff proves bytes moved, not that the right fact moved. Missing → back to Step 4. Open questions go after the Summary, last (📖 `${CLAUDE_SKILL_DIR}/references/output-structure-rules.md`).
 
 ⚠️ **Interrupted turn.** Work the user sent mid-`/done` makes the wrap-up the step most likely lost. **Before writing Output, ask whether this turn was interrupted; if so, resume at the step you left and re-read this file.** 📖 `../_shared/references/one-turn-chain.md`.
 
 ## Output
 
-Lead with what the user has to decide; report what was built underneath it, grouped by **what was built**, not by workflow step. 📖 `${CLAUDE_SKILL_DIR}/references/output-structure-rules.md` before writing the Output (template, Decisions shape, open-question, multi-repo, phone-table and handoff-word rules).
+Report what was built, grouped by **what was built**, not by workflow step; end with what the user has to decide, since the reader starts at the bottom of the terminal. A written list of one to four questions above the Summary is the failure this guards against. 📖 `${CLAUDE_SKILL_DIR}/references/output-structure-rules.md` before writing the Output (template, Decisions shape, open-question, multi-repo, phone-table and handoff-word rules).
 
-**If work is deferred** (parked, an explicit "next session", or a visible compaction), offer `syafiqkit:continue-session` after the Summary, as one line, judged by those signals, not a guess at what's left.
+**If work is deferred** (parked, an explicit "next session", or a visible compaction), offer `syafiqkit:continue-session` after the Summary and before the open questions, as one line, judged by those signals, not a guess at what's left.
 
 **Quick rules:**
-- One to four open questions: one `AskUserQuestion` call; five or more add `## Decisions`.
+- One to four open questions: one `AskUserQuestion` call after the Summary, never a written list; five or more add `## Decisions` after the Summary, directly above that call.
 - Omit empty rows; never "N/A". The Plugin row is the exception: it always states its three gates.
 - Every table keeps its `|------|--------|` line under the header, or the phone app shows raw pipes.
 - One change = one `### [Change]` + `### Session`. A change with only ✅ still gets its heading.
-- Skeleton (cell formats in the reference): `## Decisions` per the rule above, then `## /done Summary`. Each `### [Change]` carries a `| Step | Result |` table with rows Review, Simplify, Product, Design, Motion, Cleanup, Test. `### Session` carries Knowledge, Task docs, Plugin (gates A, B, C) and User args.
+- Skeleton (cell formats in the reference): `## /done Summary`, then `## Decisions` per the rule above. Each `### [Change]` carries a `| Step | Result |` table with rows Review, Simplify, Product, Design, Motion, Cleanup, Test. `### Session` carries Knowledge, Task docs, Plugin (gates A, B, C) and User args.

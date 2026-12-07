@@ -6,7 +6,7 @@ Gotchas (critical):
 - An erroring git command is a fourth state, not empty: a non-git project must not fall into ops-only mode, which skips every review agent and reports a clean done.
 - Unhobbling deleted facts that every report called cleanup, and string checks on the rewritten templates passed a broken agent, so verify by definition.
 Related: ../current.md (feature index), ../../doc-condensation/current.md, ../../madr-structure/current.md, verification-checklists.md and drift-gates-and-modes.md (sibling theme files split out of verification-rigor.md)
-Last updated: 2026-12-03 (header gotcha lines added from the records' Consequences) · split out of verification-rigor.md on 2026-10-12; D-emission-shape-reanchor, D-decision-first-output, D-non-git-projects-error-they-dont-return-empty, D-verify-by-definition-not-by-string moved word for word
+Last updated: 2026-12-07 (D-wrapup-questions-last added) · split out of verification-rigor.md on 2026-10-12; D-emission-shape-reanchor, D-decision-first-output, D-non-git-projects-error-they-dont-return-empty, D-verify-by-definition-not-by-string moved word for word
 -->
 
 # Agent Architecture: How Readers Behave, Edge Cases, and Verification Method
@@ -54,10 +54,31 @@ The host matters more than the wording. A wrap-up skill only reaches sessions th
 
 **Consequences**
 - **Only `done`'s exit gate enforces anything.** Everywhere else this is a standing rule read once at session start, which is the furthest a skill file reaches without a hook — a long session drifting back to question-last output is the expected failure, and the reference says so rather than letting `{#decision-first}` read as a guarantee.
-- Moving the gap out of the `Product` cell created a path where a triaged gap lands nowhere (cell reads `✅`, block never written). The gate's Product row now requires every surviving gap to be asked above, which the old design got for free because the gap text lived in the cell being verified.
+- Moving the gap out of the `Product` cell created a path where a triaged gap lands nowhere (cell reads `✅`, block never written). The gate's Product row now requires every surviving gap to be asked, which the old design got for free because the gap text lived in the cell being verified.
 - Same salience face as D-emission-shape-reanchor: a rule stated where the reader is not yet acting doesn't fire. Here the axis is which FILE gets read at all, not position within one.
 - `merge-task-docs` was flagged as a peer candidate and rejected on inspection — its three `AskUserQuestion` forks already fire at the point each decision arises, which is the rule working. `update-plugin` took the pointer, since "signals found but skipped and why" is a judgement call the user can overrule.
 - Product review found the load-bearing defect again (the host being wrong), against a code review that returned zero findings — 4th consecutive session, extending the D52/D53/D-emission-shape-reanchor run.
+- Position in wrap-up summaries amended by D-wrapup-questions-last (07/12/2026): the question still goes where the reader looks first, which in a long wrap-up is the bottom.
+
+**Status**: committed, amended for wrap-ups · **Reversible**: yes
+
+---
+
+### D-wrapup-questions-last: In a Wrap-Up Summary the Open Questions Go Last, Above the Picker: committed: 2026-12-07 (1.556.0)
+
+**Problem**
+Munajaf, a colleague using the plugin, sent a screenshot of a `/done` ending with a written "Decisions for you" list of three questions above the `/done Summary`, saying "decision kau naik atas balik eh dkt done" (the decisions went back up to the top). Two defects in one picture: the questions sat where a terminal reader has to scroll up to find them, and three questions came as prose though the rule sends one to four through `AskUserQuestion`.
+
+**Decision**
+Chosen by Syafiq, 07/12/2026: "i think the decision can be above the question, because we usually read bottom first then scrolled to top". In the closing summaries of `done`, `quick-done`, `ship` and `update-plugin`, open questions come after the summary: one to four as one `AskUserQuestion` call, five or more as a `## Decisions` block directly above it. `/ship` keeps its release-note fence as the last text, so its block sits after the table and commentary, just above the release note. Ordinary turns keep the question first. `_shared/references/decision-first-output.md` states both cases; `done`'s exit gate checks the question is last and not a written list.
+
+**Rejected**
+- Keep wrap-up questions on top (D-decision-first-output as written). Why not: the terminal leaves the reader at the bottom of a long wrap-up, so "first" in reading order is the end.
+- Move every reply's question to the end. Why not: the owner's reason is about long wrap-ups the reader scrolls; a short ordinary reply is read from its first line.
+
+**Consequences**
+- Putting the written block next to the picker call means the count is made at the moment of the call, which is also where the prose-list failure in the screenshot happened.
+- No full `score-loop` with a headless `/done` run was done for this change; reviewers checked the wording across the four skills.
 
 **Status**: committed · **Reversible**: yes
 

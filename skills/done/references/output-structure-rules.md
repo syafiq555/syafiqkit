@@ -2,19 +2,19 @@
 
 ## Key Principles
 
-- **Lead with what the user has to decide** — report what was built underneath it
+- **End with what the user has to decide**: report what was built first; the reader lands at the bottom of the terminal (the owner, 07/12/2026)
 - **Group by feature, not by workflow step** — findings per feature/change, not per agent/skill
 - **Partition the diff into coherent changes** — units the user thinks of as one thing (one feature, bugfix, refactor), not one file. Files coupled by logic are one change; features that share a file are two.
 
 ## Content Order
 
-1. **Open with open questions** — A product gap that stayed a recommendation, or any call the user owns. One to four go in one `AskUserQuestion` call; five or more add a `## Decisions` block. See `${CLAUDE_SKILL_DIR}/../_shared/references/decision-first-output.md` for shape, tests, and rationale. Nothing open means no block at all.
+1. **Per-change summaries:** For each change, report what Simplify/Review/Product found. A cell reports the finding, not an argument that the work was good; a gap asked about at the end is pointed at, not restated. A change with only ✅/➖ across every row still gets its own heading, so the reader knows it was checked.
 
-2. **Per-change summaries:** For each change, report what Simplify/Review/Product found. A cell reports the finding, not an argument that the work was good; a gap already asked about above is pointed at, not restated. A change with only ✅/➖ across every row still gets its own heading, so the reader knows it was checked.
+2. **Add Test row for changes with one:** Concrete command or 1-2 steps the user hasn't seen executed yet. For API/data: a `curl` against the new route, a query for the new column. For UI/workflow: the literal navigation path a user follows to see it. Skip for doc-only edits or pure renames. If the test suite already ran, linking to it is enough.
 
-3. **Add Test row for changes with one** — Concrete command or 1-2 steps the user hasn't seen executed yet. For API/data: a `curl` against the new route, a query for the new column. For UI/workflow: the literal navigation path a user follows to see it. Skip for doc-only edits or pure renames. If the test suite already ran, linking to it is enough.
+3. **Session-level rows stay together:** Knowledge, Task docs, Plugin are shared writes, not per-change.
 
-4. **Session-level rows stay together** — Knowledge, Task docs, Plugin are shared writes, not per-change.
+4. **Close with open questions:** A product gap that stayed a recommendation, or any call the user owns, after everything above. One to four go in one `AskUserQuestion` call, never a written list; five or more add a `## Decisions` block directly above that call. See `${CLAUDE_SKILL_DIR}/../_shared/references/decision-first-output.md` for shape, tests, and rationale. Nothing open means no block at all.
 
 ## What Not to Include
 
@@ -25,13 +25,6 @@
 ## Template
 
 ```
-## Decisions
-
-1️⃣ [what's true now]
-   [the question]
-
-(five or more open questions only; up to four go through one AskUserQuestion call)
-
 ## /done Summary
 
 ### [Change 1 name]
@@ -52,6 +45,13 @@
 | Task docs | [path → summary]; `doc_contract.py`: [0 errors, or legacy docs listed by path] |
 | Plugin | A: [signals → update-plugin, or "none" naming the invocations and corrections checked] · B: [plugin tree writes or none] · C: [reusable artifact or none] · [files + bump or issue URL]; never omitted |
 | User args | [actions taken] (omit if none) |
+
+## Decisions
+
+1️⃣ [what's true now]
+   [the question]
+
+(five or more open questions only, then the AskUserQuestion call; up to four go through that call alone)
 ```
 
 ## Phone-readable Tables

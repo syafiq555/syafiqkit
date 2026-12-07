@@ -142,6 +142,6 @@ Re-read what changed. Does the new text address what was missed? Count how many 
 2. **Roles** (Step 2): for each mechanism you patched, one row naming the skill file and line that writes it, reads it, maintains it and verifies it, or "n/a" with a reason. The skill where the defect showed up counts as one of the four; it is the one most often left out because it is already open. If the user later names a skill this table missed, the table was not really filled in.
 3. **Patches**: which files changed and how, and whether `CHANGELOG.md` or a `tasks/plugin-maintenance/<topic>/current.md` moved.
 
-A signal you skipped on a judgement call rather than a clear non-issue is theirs to overrule, so ask it as a question above the report (`../_shared/references/decision-first-output.md`).
+A signal you skipped on a judgement call rather than a clear non-issue is theirs to overrule, so ask it as a question after the report, last (`../_shared/references/decision-first-output.md`).
 
 **Consumer** — no files touched; report per the upstreaming flow in Step 0.

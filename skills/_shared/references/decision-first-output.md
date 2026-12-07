@@ -4,9 +4,9 @@ Governs where an open question goes, relative to everything already finished.
 
 `read-summary` applies this to **every turn of a session**, not just a wrap-up — it runs at the start of most sessions, so its `{#decision-first}` section is where the rule reaches ordinary working turns. `done`, `quick-done`, `ship` and `update-plugin` apply it to their closing summaries, and `done` checks it at its exit gate.
 
-Only that gate enforces anything. Everywhere else this is a standing rule read once at session start, which is the furthest a skill file reaches without a hook — so a long session drifting back into question-last output is the expected failure, not a surprise.
+Only that gate enforces anything. Everywhere else this is a standing rule read once at session start, which is the furthest a skill file reaches without a hook, so a long session drifting into the wrong order (a buried question in an ordinary turn, or one above a wrap-up's summary) is the expected failure, not a surprise.
 
-A reader scans a wrap-up top to bottom asking one thing: is there something you need from me? Completed work answers no — they asked for it, they know it landed. An open call answers yes, and it is the only content in the whole output that changes what they do next. Put it first. A reader who has to reach the last line to find the question will ask you what you wanted instead, which is the same conversation one round-trip later.
+A reader scans a reply asking one thing: is there something you need from me? Completed work answers no: they asked for it, they know it landed. An open call answers yes, and it is the only content in the whole output that changes what they do next, so it goes where the reader's eye lands first. In an ordinary turn that is the opening line. In a closing summary it is the end: the terminal leaves the reader at the bottom, reading up (the owner, 07/12/2026: "we usually read bottom first then scrolled to top"). A wrap-up's open questions therefore sit after the summary, directly above the `AskUserQuestion` picker.
 
 This matters most for readers who don't read English natively, who are a real share of this plugin's users. Long explanatory prose costs them more than it costs you to write, and a question buried at the bottom of it may not get found at all.
 
@@ -18,7 +18,7 @@ Count every open question first. The count picks the mechanism, so discovering a
 
 **When the user asked to finish everything** (a continuation prompt, "do all the next steps"), a question that surfaces mid-work or mid-wrap-up is asked before the turn ends, and its answer is built in the same session. Writing it into the task doc as an open question instead leaves the brief unfinished while every row reads complete. Park a question only when the user declines, or the answer needs someone outside the conversation. Measured 2026-10-07: a `/done` product review raised four redirect questions on a "finish every open Next Steps item" session. They went into the task doc and a prose `## Decisions` block, and the user asked why questions were still open. **Tell: your wrap-up adds an "open questions" section to a doc on a session whose brief was to finish it.**
 
-**Five or more**, or a question whose answers cannot be shaped as options → a `## Decisions` block, first in the output, before any summary table. The picker asks the first four; the block carries the fifth onward:
+**Five or more**, or a question whose answers cannot be shaped as options → a `## Decisions` block: first in an ordinary turn, last in a wrap-up summary (after the summary tables, right before the picker). The picker asks the first four; the block carries the fifth onward:
 
 ```
 ## Decisions
@@ -31,13 +31,15 @@ Count every open question first. The count picks the mechanism, so discovering a
 
 Keycap numerals (1️⃣ 2️⃣ 3️⃣) so the block cannot be mistaken for any other list in the reply. No cap — list every open question the session raised.
 
+**A wrap-up running inside another** (`update-plugin` inside `done`, `done` straight into `ship`) asks nothing of its own: its open questions carry into the outermost skill's one closing picker or block, so the last thing on screen is still the only question.
+
 **None** → omit the block entirely. No empty heading, and never manufacture a question to fill one. Most sessions have nothing here.
 
 ## What counts as a decision
 
 A real "no" has to be a coherent answer. That is the whole test — but answering it from a plausible-sounding guess is the same failure as skipping "Earning the decision" below; if you have not checked, you do not know it is coherent, you are asserting it.
 
-⚠️ **"Decision first" licenses a QUESTION at the top, never your planning at the top — and the second is what the rule reliably degrades into.** The failure is putting your own working state on screen: what you still need to fetch, which calls are blocked on which, which items are independent and therefore dispatched together, a restatement of the plan. None of that is a decision, because the reader cannot answer any of it; deciding what to do next is the job they delegated. It reads as diligence, which is why nothing stops it. Measured 2026-09-14: roughly a dozen consecutive replies opened with a literal "what I need next" enumeration before the user cut in to ask what the spam was. It spends the one line a reader is guaranteed to get on bookkeeping — the exact cost the ordering rule exists to avoid. The rest of this file still applies unchanged: a real decision goes first, and goes first *as a question*.
+⚠️ **"Decision first" licenses a QUESTION at the top, never your planning at the top — and the second is what the rule reliably degrades into.** The failure is putting your own working state on screen: what you still need to fetch, which calls are blocked on which, which items are independent and therefore dispatched together, a restatement of the plan. None of that is a decision, because the reader cannot answer any of it; deciding what to do next is the job they delegated. It reads as diligence, which is why nothing stops it. Measured 2026-09-14: roughly a dozen consecutive replies opened with a literal "what I need next" enumeration before the user cut in to ask what the spam was. It spends the one line a reader is guaranteed to get on bookkeeping — the exact cost the ordering rule exists to avoid. The rest of this file still applies unchanged: a real decision goes where the reader looks first (the top of an ordinary turn, the end of a wrap-up), and goes there *as a question*.
 
 Two things make it escalate rather than stay a one-off. Reasoning about dependencies genuinely is correct — batch independent calls, measure before asking, resolve blockers before dispatching — so the visible block feels like evidence of doing it, when the reasoning's product is the tool calls, not a paragraph about them. And once the shape appears twice, later turns pattern-match against your own transcript instead of against the reader, so it becomes self-sustaining and reads back as house style precisely because you wrote it.
 
@@ -90,4 +92,4 @@ Related: an option carrying a `notes:` field is answered by the selection *and* 
 
 A cell reports what was found. It is not the place to argue the work was good, and phrases whose only job is to reassure ("landed precisely", "following the established pattern", "exactly the failure mode I flagged earlier") are that argument. Cut them.
 
-Where a gap is already stated above as a question, the cell points at it rather than restating it. One copy of the question, not two — a reader who meets the same gap twice, once as a question and once as a finding, has to work out whether they are the same thing.
+Where a gap is also asked as a question, the cell points at it rather than restating it. One copy of the question, not two: a reader who meets the same gap twice, once as a question and once as a finding, has to work out whether they are the same thing.

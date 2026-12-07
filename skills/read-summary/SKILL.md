@@ -128,7 +128,7 @@ Before writing to a doc, check `ListAgents` for a live session that might be edi
 
 This holds for every later turn: **any turn that ends on a question states the decision needed before the report.**
 
-The wrap-up skills (`done`, `quick-done`, `ship`) end with one `AskUserQuestion` call naming one to four open questions. On a brief to finish everything, ask the mid-work questions before the turn ends and build their answers rather than parking them in the task doc.
+The wrap-up skills (`done`, `quick-done`, `ship`, `update-plugin`) are the exception to order: their decision comes after the report, as one `AskUserQuestion` call naming one to four open questions, since the reader starts at the bottom of a long summary. On a brief to finish everything, ask the mid-work questions before the turn ends and build their answers rather than parking them in the task doc.
 
 ⚠️ **What goes first is the QUESTION, not your planning.** A build left incomplete, a next step you don't own, or two open paths all need that frame: the decision says what is unresolved, the report shows what you built. Applied from memory it degrades into narrated working state (📖 `references/branches.md#decision-first-narration`). **Tell: your reply opens by describing what you are about to do.** Most turns carry no decision and should open with the answer. 📖 `../_shared/references/decision-first-output.md` for the full carve-out.
 

@@ -125,13 +125,6 @@ Scope the note to everything the push carried, including production changes made
 The release note is its own labelled fenced block after the table. **Operator commentary (open items, offers, next steps) goes ABOVE the fence, never below it.** Caveats for Chat readers go inside the fence.
 
 ````
-## Decisions
-
-1️⃣ [what's true now]
-   [the question]
-
-(only when the ship left something the user has to decide; shape and thresholds in `../_shared/references/decision-first-output.md`)
-
 ## Ship Summary
 
 | Step | Status | Details |
@@ -146,7 +139,14 @@ The release note is its own labelled fenced block after the table. **Operator co
 | Client rows | ✅ | [each row answered: sheet, row, the line written, the status it moved to; omit when the work came from no shared sheet] |
 | Work log | ✅ | [the user's daily log row written and ticked, and plan rows the deploy made true; omit only when their instructions name no log] |
 
-[Operator commentary: open items, caveats, offers, status the user should know. Omit if none. The ONLY place commentary goes; a choice the user must make goes in Decisions above, since anything parked here gets read past.]
+[Operator commentary: open items, caveats, offers, status the user should know. Omit if none. The ONLY place commentary goes; a choice the user must make goes in Decisions below, since anything parked here gets read past.]
+
+## Decisions
+
+1️⃣ [what's true now]
+   [the question]
+
+(only when the ship left something the user has to decide, after the table; one to four go through one AskUserQuestion call instead of this block; shape and thresholds in `../_shared/references/decision-first-output.md`)
 
 **Release note (posted to <space> at <time>, shown for reference; nothing to send):**
 

@@ -54,13 +54,6 @@ A landed diff proves bytes moved, never that the right fact moved: a doc step ca
 ## Output
 
 ```
-## Decisions
-
-1️⃣ [what's true now]
-   [the question]
-
-(only when something open surfaced: shape and thresholds in `../_shared/references/decision-first-output.md`)
-
 ## Quick Done Summary
 
 | Step | Result |
@@ -70,11 +63,18 @@ A landed diff proves bytes moved, never that the right fact moved: a doc step ca
 | Plugin | [skill files patched + version bump, or "none" + what was checked; never omitted] |
 
 Skipped by design: code review, simplify, product review, cleanup scan. The code was not read for defects.
+
+## Decisions
+
+1️⃣ [what's true now]
+   [the question]
+
+(only when something open surfaced, and last: one to four go through one AskUserQuestion call instead of this block; shape and thresholds in `../_shared/references/decision-first-output.md`)
 ```
 
 `task-summary` can surface its own Decisions output if something the user must decide emerges (a stub worth creating, a doc stale enough to act on); that appears in its own report, not in the Decisions section above.
 
-Where work was parked and the session is ending, offer a continuation prompt via `syafiqkit:continue-session` after the Summary, as one line: an offer rather than a step. Judge it from what was deferred and whether the session visibly compacted, not from an estimate of context left, which isn't observable from inside.
+Where work was parked and the session is ending, offer a continuation prompt via `syafiqkit:continue-session` after the Summary and before the open questions, as one line: an offer rather than a step. Judge it from what was deferred and whether the session visibly compacted, not from an estimate of context left, which isn't observable from inside.
 
 ## What this deliberately doesn't do
 

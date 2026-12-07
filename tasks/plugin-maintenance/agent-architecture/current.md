@@ -10,7 +10,7 @@ Related:
   - ../madr-structure/current.md (sibling feature: the MADR format itself)
   - ../output-style-hook/current.md (sibling feature: the SessionStart hook; shares the verify-the-agent's-report problem)
   - ../skill-authoring/current.md (sibling feature: creating and scoping skills; where issue #27 was finally closed)
-Last updated: 2026-12-03 (condensed: the 03/12 re-check folded into Quick Start and Next Steps; decisions router lists six files)
+Last updated: 2026-12-07 (D-wrapup-questions-last routed) · 2026-12-03 condensed: the 03/12 re-check folded into Quick Start and Next Steps; decisions router lists six files
 -->
 
 # Plugin Maintenance: Agent Architecture Summary
@@ -48,8 +48,7 @@ Last updated: 2026-12-03 (condensed: the 03/12 re-check folded into Quick Start 
 - Verification step with empty input emits same output as genuine pass · D49
 - Git commands error in non-git projects; detection needs two probes (`rev-parse --git-dir`, `rev-parse HEAD`) · D-non-git-projects-error-they-dont-return-empty
 - Reordering a rule earlier fixes cold-start read, not mid-reasoning behavioral miss; re-trigger at the point of action · D-emission-shape-reanchor
-- A rule about every turn cannot live in wrap-up skills; `read-summary` or global `CLAUDE.md` are the furthest hosts · D-decision-first-output
-- Parity between template and generated agent proves agreement, never correctness · D-parity-drift-is-bidirectional
+- A rule about every turn cannot live in wrap-up skills; `read-summary` or global `CLAUDE.md` are the furthest hosts · D-decision-first-output- Parity between template and generated agent proves agreement, never correctness · D-parity-drift-is-bidirectional
 
 **Elsewhere** (unhobbling's own ADR history lives in the sibling feature, not here):
 - Checking a rule's content is not the same test as checking its row decoration, and a step the linear Process never references doesn't get applied even when it exists elsewhere in the file · D63–D66 (../doc-condensation/decisions/unhobble-rule-writing.md)
@@ -104,7 +103,7 @@ Full ADR content lives in `decisions/*.md`. Find your question below and open on
 | [decisions/injection-and-delegation.md](decisions/injection-and-delegation.md) | *How do generated agents inherit CLAUDE.md conventions and call sibling skills instead of reimplementing them, and which tool grants does `Explore` keep, and why?* (D1, D4, D14, D29, D43, D15, D60, D-explore-write-is-granted-scoped-by-role) |
 | [decisions/verification-checklists.md](decisions/verification-checklists.md) | *How do skills verify their own checklists actually ran, and catch self-caught deviations or silent-pass exit conditions? When is an agent's finding trustworthy vs its clean verdict?* (D21, D24, D25, D47, D49, D52) |
 | [decisions/drift-gates-and-modes.md](decisions/drift-gates-and-modes.md) | *When does `/done` run agents on an all-doc diff, which confirmation gates default on or off, what does the template-drift check cover (addition, field-level drift), and can both sides of a template/agent pair be ahead at once?* (D28, D38, D39, D48, D58, D-parity-drift-is-bidirectional) |
-| [decisions/reader-behaviour-and-method.md](decisions/reader-behaviour-and-method.md) | *Does reordering a rule earlier in a doc actually fix a salience miss, where can a rule about every turn live, what happens when git errors in a non-git project, and why does unhobbling make string-match checks meaningless?* (D-emission-shape-reanchor, D-decision-first-output, D-non-git-projects-error-they-dont-return-empty, D-verify-by-definition-not-by-string) |
+| [decisions/reader-behaviour-and-method.md](decisions/reader-behaviour-and-method.md) | *Does reordering a rule earlier in a doc actually fix a salience miss, where can a rule about every turn live, why do wrap-up questions go last, what happens when git errors in a non-git project, and why does unhobbling make string-match checks meaningless?* (D-emission-shape-reanchor, D-decision-first-output, D-wrapup-questions-last, D-non-git-projects-error-they-dont-return-empty, D-verify-by-definition-not-by-string) |
 | [decisions/concurrency-and-delegation.md](decisions/concurrency-and-delegation.md) | *How does the plugin delegate to cheaper/parallel agents, what does `run_in_background` actually guarantee, what happened to the transcript-scan mechanism, which tools may a spawned agent hold, where does cost relief for an expensive skill live, what must a spawned agent be told not to run, and where does `done`'s one-message emission rule sit?* (D30, D31, D32, D34, D35, D36, D42, D-agent-verb-ban-shared, D-agent-may-not-redelegate, D-quick-done, D-quick-done-docs-only, D-emission-rule-goes-last) |
 | [decisions/shared-checkout-ownership.md](decisions/shared-checkout-ownership.md) | *How does a skill write a doc another session owns, which ownership guard does a whole-file rewrite need, how do two skills reconcile disagreeing about run-time state, how does a session learn a peer is editing the same files before their bytes land, and why can mtime not see a concurrent writer?* (D-mtime-cannot-see-concurrent-writers, D-guard-the-act-not-the-dispatcher, D53, D-commit-staleness-same-session-carveout, D-cross-session-messaging) |
 

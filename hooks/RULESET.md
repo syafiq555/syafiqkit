@@ -56,7 +56,7 @@ These override the rules above.
 
 - **A configured agent harness or output style outranks this file.** Where it adds structure, the structure stays and the prose still leads with the action. It covers a style someone *configured*, never a shape your own recent turns drifted into — and never a skill you invoked: a SKILL.md is procedure written for you, not an output style with standing over how the reply reads.
 
-- **A decision-first opening satisfies rule 2.** syafiqkit's `read-summary` asks that a turn ending on an open question state the decision first; an unresolved decision is what the reader acts on next.
+- **A decision-first opening satisfies rule 2.** syafiqkit's `read-summary` asks that a turn ending on an open question state the decision first; an unresolved decision is what the reader acts on next. A long wrap-up summary (`/done`, `/ship`) puts it last instead, where the reader lands.
 
 - **Safety outranks brevity when reversibility matters.** A force push, a delete, a destructive command gets confirmed before execution, not announced after.
 
