@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.545.0
+
+**`/uiux` research now knows where to look for one weak craft: components, type, colour, backgrounds, motion and sound.**
+- A new "Sources by craft" table lists 15 checked sites with what each holds: Originkit and Spell UI for components, Kinetics for spring-driven interface motion (CSS and React), Fontshare and Fontesk for free type, Coolors for palettes, Unsection and details.so for sections, backgrounds.supply and its Gradient Lab for backgrounds, Scrolltide, GetLayers and MotionSites for 3D and scroll, curated.design for general inspiration, and UI SFX for interface sounds.
+- Prompt libraries that sell a whole look are used for one idea at a time, rebuilt through the project's own tokens, so the site does not end up looking like every other site built from the same prompt. A UI sound is treated as a product decision, used only on a rare, meaningful event.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing earlier becomes invalid.
+
 ## 1.544.0
 
 **Free 3D art in exact brand colours, still or moving, with real light and shadow.**
