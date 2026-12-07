@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.555.0
+
+**A reply that says "we need to build it" now checks the other system the question named first.**
+- `casual-message` § Speaking for the sender: when the message being answered points at another system (an integration, a vendor, the client's own tool), the draft reads what that system offers before saying the work is ours. A reply told a client lead a product on/off switch had to be built, checked only against our code, while the lead had asked whether it should come from the connected stock system; the check came after the message went out.
+
 ## 1.554.1
 
 - gchat: the server failed to start after 1.553.0 (an unescaped apostrophe in its instructions), so `/mcp reconnect gchat` answered "not connected". Fixed, and a new test starts the real server so a broken `main.ts` fails the suite.
