@@ -1,4 +1,5 @@
 import { existsSync } from 'node:fs'
+import { type AttachedFile, contentOf } from './attach.ts'
 import { ON_DEMAND_HISTORY } from './format.ts'
 import { LockHeldError, releaseLock, takeLock } from './lock.ts'
 import { authDir, retentionDays } from './paths.ts'
@@ -98,7 +99,7 @@ export function messageIdFor(...parts: string[]): string {
   return `3EB0${new Bun.CryptoHasher('sha256').update(parts.join('\u0000')).digest('hex').slice(0, 28).toUpperCase()}`
 }
 
-export async function sendText(target: string, text: string, messageId?: string, log: (line: string) => void = () => {}): Promise<SendResult> {
+export async function sendPayload(target: string, content: Record<string, unknown>, messageId?: string, log: (line: string) => void = () => {}): Promise<SendResult> {
   let outcome: SendResult = { state: 'not-sent', detail: `could not reach WhatsApp within ${CAP_MS / 1000}s` }
   let attempted = false
   const ran = await withConnection(async (store, controller) => {
@@ -121,7 +122,7 @@ export async function sendText(target: string, text: string, messageId?: string,
         }
         outcome = { state: 'unsure', detail: 'the send was started but WhatsApp did not confirm it' }
         sock
-          .sendMessage(to, { text }, messageId ? { messageId } : undefined)
+          .sendMessage(to, content as never, messageId ? { messageId } : undefined)
           .then((sent) => {
             if (!sent?.key?.id) return
             outcome = { state: 'sent', detail: `handed to WhatsApp for ${to}, id ${sent.key.id}` }
@@ -137,6 +138,14 @@ export async function sendText(target: string, text: string, messageId?: string,
   })
   if (ran.held || !ran.ok) return { state: 'not-sent', detail: ran.detail }
   return outcome
+}
+
+export function sendText(target: string, text: string, messageId?: string, log?: (line: string) => void): Promise<SendResult> {
+  return sendPayload(target, { text }, messageId, log)
+}
+
+export async function sendFile(target: string, file: AttachedFile, caption: string, messageId?: string, log?: (line: string) => void): Promise<SendResult> {
+  return sendPayload(target, contentOf(file, caption), messageId, log)
 }
 
 export async function sendToSelf(text: string, log: (line: string) => void = () => {}): Promise<SyncResult> {

@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.548.0
+
+**WhatsApp can now send files and images, show what a reply answers, and list just voice notes; `/setup-tools` now sets WhatsApp up.**
+- `/setup-tools` has a WhatsApp section: a warning that it is an unofficial client, the QR link, a read check, switching it on, and an offer to install a transcriber if you want voice notes read (nothing is installed unless you agree).
+- `message_send_preview` and `message_send` take `file`, a full path up to 25 MB (the text becomes its caption). The approval prompt shows the path, and a file changed after the preview is refused. Keys, credentials, hidden app folders and files whose names look like secrets (for example `.env`, `token.json`) are refused; copy a harmless one to an ordinary folder and ask again. Sending still asks you on every message.
+- A reply now shows the message it answers, in brackets after it. Messages already stored before updating do not gain it; new ones and ones fetched later do.
+- `messages_list` and `messages_search` take `kind` (for example `voice note`), so "the latest voice notes" no longer means scrolling the chat.
+- `/casual-message` knows a draft for the send tool is one plain message and cannot quote.
+- Update with `claude plugin update syafiqkit@syafiqkit`, then reconnect with `/mcp` (no new session needed if WhatsApp is already enabled). Older stored messages keep working; voice notes are still saved but not read unless a transcriber is installed (`/setup-tools` offers one). `auth` now also works on a machine with no `open` command.
+
 ## 1.547.1
 
 **`whatsapp-mcp` now keeps almost nothing on your Mac: old messages are deleted automatically, and `fetch` keeps working.**

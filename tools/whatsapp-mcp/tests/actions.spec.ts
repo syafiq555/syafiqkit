@@ -1,4 +1,7 @@
-import { beforeEach, describe, expect, test } from 'bun:test'
+import { afterAll, beforeEach, describe, expect, test } from 'bun:test'
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { extensionFor, packRaw, unpackRaw } from '../src/format.ts'
 import { ingestChats, ingestMessages } from '../src/ingest.ts'
 import { Store } from '../src/store.ts'
@@ -78,5 +81,59 @@ describe('send guards', () => {
     expect(messageIdFor(GROUP, 'M1', 'ok')).toBe(messageIdFor(GROUP, 'M1', 'ok'))
     expect(messageIdFor(GROUP, 'M1', 'ok')).not.toBe(messageIdFor(GROUP, 'M1', 'ok!'))
     expect(messageIdFor(GROUP, 'M1', 'ok', 'a1')).not.toBe(messageIdFor(GROUP, 'M1', 'ok', 'b2'))
+  })
+})
+
+describe('reply quotes and kind filter', () => {
+  test('a reply shows the message it answers, a plain message shows nothing extra', () => {
+    ingestMessages(store, [
+      msg('Q1', 100, { conversation: 'siapa boleh hantar quotation?' }),
+      msg('Q2', 101, { extendedTextMessage: { text: 'saya', contextInfo: { participant: '60222333444@s.whatsapp.net', quotedMessage: { conversation: 'siapa boleh hantar quotation?' } } } }),
+    ])
+    const [first, reply] = store.messages({ chat: GROUP, limit: 5 })
+    expect(messageLine(store, first!)).not.toContain('replying')
+    expect(messageLine(store, reply!)).toContain('(replying to +60222333444: "siapa boleh hantar quotation?")')
+  })
+
+  test('kind narrows to voice notes', () => {
+    ingestMessages(store, [msg('T1', 100, { conversation: 'hai' }), msg('V1', 101, { audioMessage: { mimetype: 'audio/ogg' } }), msg('V2', 102, { audioMessage: { mimetype: 'audio/ogg' } })])
+    expect(store.messages({ chat: GROUP, kind: 'voice note', limit: 5 }).map((m) => m.id)).toEqual(['V1', 'V2'])
+  })
+})
+
+describe('sending a file', () => {
+  beforeEach(() => {
+    ingestMessages(store, [msg('M1', 100, { conversation: 'hai' })])
+  })
+  const dir = mkdtempSync(join(tmpdir(), 'wa-attach-'))
+  afterAll(() => rmSync(dir, { recursive: true, force: true }))
+  const write = (name: string, body = 'content') => {
+    const path = join(dir, name)
+    writeFileSync(path, body)
+    return path
+  }
+
+  test('a file passes with its sha, and a changed file is refused', () => {
+    const path = write('quote.pdf')
+    const checked = checkSend(store, { chat: GROUP, file: path, afterMessage: 'M1' })
+    expect(checked).toHaveProperty('file.kind', 'document')
+    const sha = (checked as { file: { sha: string } }).file.sha
+    expect(checkSend(store, { chat: GROUP, file: path, fileSha: sha })).toHaveProperty('file.name', 'quote.pdf')
+    writeFileSync(path, 'edited after the preview')
+    expect(checkSend(store, { chat: GROUP, file: path, fileSha: sha })).toHaveProperty('error', expect.stringContaining('changed since the preview'))
+  })
+
+  test('images are sent as images, credentials and relative paths are refused', () => {
+    expect(checkSend(store, { chat: GROUP, file: write('pic.png') })).toHaveProperty('file.kind', 'image')
+    expect(checkSend(store, { chat: GROUP, file: write('.env') })).toHaveProperty('error')
+    for (const name of ['id_rsa', '.env.local', '.npmrc', 'token.json', 'service-account.json', 'api-key.txt', 'kubeconfig']) expect(checkSend(store, { chat: GROUP, file: write(name) })).toHaveProperty('error')
+    expect(checkSend(store, { chat: GROUP, file: write('gif-ok.gif') })).toHaveProperty('file.kind', 'image')
+    expect(checkSend(store, { chat: GROUP, file: write('empty.pdf', '') })).toHaveProperty('error', expect.stringContaining('empty'))
+    expect(checkSend(store, { chat: GROUP, file: 'pic.png' })).toHaveProperty('error', expect.stringContaining('full path'))
+    expect(checkSend(store, { chat: GROUP, file: join(dir, 'missing.pdf') })).toHaveProperty('error', expect.stringContaining('no file'))
+  })
+
+  test('the file hash is part of the message id', () => {
+    expect(messageIdFor(GROUP, 'M1', '', 'n1', 'aaa')).not.toBe(messageIdFor(GROUP, 'M1', '', 'n1', 'bbb'))
   })
 })

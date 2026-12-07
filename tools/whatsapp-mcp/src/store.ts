@@ -14,6 +14,7 @@ export interface MessageRow {
   kind: string
   raw?: string | null
   hasMedia?: boolean
+  quote?: string | null
 }
 
 export interface ChatInfo {
@@ -27,6 +28,7 @@ export interface MessageQuery {
   since?: number
   until?: number
   from?: string
+  kind?: string
   words?: string[]
   limit: number
 }
@@ -46,6 +48,7 @@ interface RawMessage {
   body: string
   kind: string
   raw: string | null
+  quote?: string | null
 }
 
 const VACUUM_AFTER = 1000
@@ -57,7 +60,7 @@ CREATE TABLE IF NOT EXISTS aliases (lid TEXT PRIMARY KEY, pn TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS messages (
   chat TEXT NOT NULL, id TEXT NOT NULL, ts INTEGER NOT NULL, from_me INTEGER NOT NULL,
-  sender TEXT NOT NULL, sender_name TEXT NOT NULL DEFAULT '', body TEXT NOT NULL, kind TEXT NOT NULL, raw TEXT,
+  sender TEXT NOT NULL, sender_name TEXT NOT NULL DEFAULT '', body TEXT NOT NULL, kind TEXT NOT NULL, raw TEXT, quote TEXT,
   PRIMARY KEY (chat, id)
 );
 CREATE INDEX IF NOT EXISTS messages_chat_ts ON messages (chat, ts);
@@ -92,13 +95,7 @@ export class Store {
     this.db.run('PRAGMA busy_timeout = 5000')
     this.db.run(SCHEMA)
     const columns = this.db.query('PRAGMA table_info(messages)').all() as { name: string }[]
-    if (!columns.some((c) => c.name === 'raw')) {
-      try {
-        this.db.run('ALTER TABLE messages ADD COLUMN raw TEXT')
-      } catch (err) {
-        if (!/duplicate column/i.test((err as Error).message)) throw err
-      }
-    }
+    for (const column of ['raw', 'quote']) if (!columns.some((c) => c.name === column)) this.addColumn(column)
     if (path !== ':memory:') for (const file of [path, `${path}-wal`, `${path}-shm`]) if (existsSync(file)) chmodSync(file, 0o600)
   }
 
@@ -157,8 +154,8 @@ export class Store {
 
   addMessage(row: MessageRow): boolean {
     const result = this.db
-      .query('INSERT OR IGNORE INTO messages (chat, id, ts, from_me, sender, sender_name, body, kind, raw) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)')
-      .run(row.chat, row.id, row.ts, row.fromMe ? 1 : 0, row.sender, row.senderName, row.body, row.kind, row.raw ?? null)
+      .query('INSERT OR IGNORE INTO messages (chat, id, ts, from_me, sender, sender_name, body, kind, raw, quote) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)')
+      .run(row.chat, row.id, row.ts, row.fromMe ? 1 : 0, row.sender, row.senderName, row.body, row.kind, row.raw ?? null, row.quote ?? null)
     this.upsertChat(row.chat, null, row.ts)
     if (!row.fromMe && row.senderName) this.upsertContact(row.sender, null, row.senderName)
     return result.changes > 0
@@ -205,6 +202,7 @@ export class Store {
     if (q.chat) add('chat = ?', q.chat)
     if (q.since !== undefined) add('ts >= ?', q.since)
     if (q.until !== undefined) add('ts < ?', q.until)
+    if (q.kind) add('kind = ?', q.kind)
     for (const word of q.words ?? []) add("lower(body) LIKE ? ESCAPE '\\'", `%${word.replace(/[\\%_]/g, '\\$&')}%`)
     const sql = `SELECT * FROM messages ${where.length ? 'WHERE ' + where.join(' AND ') : ''} ORDER BY ts DESC, rowid DESC`
     const needle = q.from?.trim().toLowerCase()
@@ -263,6 +261,14 @@ export class Store {
     return { chats, messages: m.n, oldest: m.oldest, newest: m.newest }
   }
 
+  private addColumn(column: string): void {
+    try {
+      this.db.run(`ALTER TABLE messages ADD COLUMN ${column} TEXT`)
+    } catch (err) {
+      if (!/duplicate column/i.test((err as Error).message)) throw err
+    }
+  }
+
   close(): void {
     this.db.close()
   }
@@ -272,6 +278,6 @@ export class Store {
   }
 
   private toRow(r: RawMessage): MessageRow {
-    return { chat: r.chat, id: r.id, ts: r.ts, fromMe: r.from_me === 1, sender: r.sender, senderName: r.sender_name, body: r.body, kind: r.kind, hasMedia: r.raw != null }
+    return { chat: r.chat, id: r.id, ts: r.ts, fromMe: r.from_me === 1, sender: r.sender, senderName: r.sender_name, body: r.body, kind: r.kind, hasMedia: r.raw != null, quote: r.quote ?? null }
   }
 }

@@ -1,5 +1,5 @@
 <!--LLM-CONTEXT
-Status: ✅ Linked, registered (user scope), syncing on demand; on-demand history fetch, media download and gated send built 07/12/2026 (41 specs), not yet exercised from a fresh session; nothing committed
+Status: ✅ Linked, registered (user scope), syncing on demand; fetch paging and voice-note download verified live 07/12/2026; file send, reply quotes and kind filter built (47 specs), not yet run live; 1.548.0 uncommitted
 Domain: tools / whatsapp-mcp; not here: Google Chat's server → ../../../gchat-mcp/tasks/server/current.md
 Gotchas: one connection per linked device (status 440); Baileys 7.x is days old, pinned 7.1.1; unofficial client, ban risk unquantified; no background process by design
 Related: ../../README.md, ../../CLAUDE.md, ../../../gchat-mcp/tasks/server/current.md
@@ -10,10 +10,10 @@ Last updated: 2026-12-07
 
 ## Quick Start (read this first in next session) {#quick-start}
 
-**Next action**: read a real group ("what did the MT Dev group say this week"), then `messages_list fetch=30` twice on one group (the second page should reach older messages), `media_download` one voice note and transcribe it, and confirm Claude Code's approval prompt appears for `message_send` (the approval prompt appeared and he clicked Send on a test to his own chat, 07/12/2026). New tools load after `/mcp` reconnect, no new session needed.
+**Next action**: after `/mcp` reconnect, exercise the new code from a fresh session: `messages_list kind="voice note"`, a reply line showing its quote (only for messages received after 1.548.0), and a file send to his own chat (`message_send_preview file=<path>` then `message_send`, approving the prompt); then headless-test the `setup-tools` WhatsApp section in a fresh session (score-loop owed for a skill change).
 **Blocked on**: nothing.
-**Current state**: linked 07/12/2026; the store grew to 31,362 messages in one session because each connection receives a batch of WhatsApp history unasked; decided and built 07/12/2026 (Syafiq: nothing kept permanently): unasked history keeps only the newest message of each chat as the fetch anchor, messages older than 30 days are deleted at each connection start (the newest of each chat stays as the fetch anchor; a successful fetch pauses the sweep for a day so repeated fetches page back), saved files go after a day. The first sweep left 10,374 messages and 3.9 MB. A quiet chat now reads as empty beyond its newest message until fetched. Reads sync on demand (`syncIfStale`, 6 s measured); no daemon. Built this session and verified against real WhatsApp: `messages_list fetch=N` (Mr Absorber 1 to 31 messages), `media_download` (a real screenshot saved and opened), `message_send_preview`/`message_send` (gate unit-tested; the send path itself proven only to his own chat, id format matches the hashed `messageId`). `bun test` 42 pass, `tsc` clean; code and product review findings applied (in-process connection queue, UNSURE on a started send, forced sync plus a nonce for `message_send`, size check before download, per-chat gaps stated in `messages_list`). Registered with `bin/enable`. Committed as a8a0e45d (1.546.0, on origin/master) and 1c77a3b4 (1.547.1, retention and review fixes, not pushed).
-**Not done yet**: the `setup-tools` WhatsApp section; a `lid-mapping` check on real chats.
+**Current state**: 1.548.0 built 07/12/2026, uncommitted: file and image sending (`src/attach.ts`; path refused under dot-folders, the config folder and key or credential names; 25 MB cap; bytes read once, 16-hex `fileSha` re-checked at send; `~/Library` refused too), `quote` column and reply display, `kind` filter on list and search, `setup-tools` WhatsApp section (transcriber offered, installed only on agreement), `casual-message` note. `bun test` 47 pass, `tsc` clean after a code-review and simplifier pass; none of it run against real WhatsApp yet. Also `auth` opens the QR page with `xdg-open` off macOS and survives a missing opener. Verified live 07/12/2026: `fetch=30` pages back (Elcca group: 29 then 28 new messages; GB Mart x TSB returned 0 new, WhatsApp had no older ones), and a real voice note was downloaded and transcribed with the local Whisper tool (Malay, readable), then deleted. 1.547.1 was not pushed. Retention, sync and send-gate behaviour as before: nothing kept past 30 days, reads sync on demand, no daemon.
+**Not done yet**: live run of the new code; a `lid-mapping` check on real chats.
 **Success looks like**: in any repo, "what did the MT Dev group say about the docs pane this week" answers from real messages (fetching older ones when the store is thin), a voice note can be opened on request, and a reply goes out only after his approval prompt.
 
 ## Decisions
@@ -22,10 +22,9 @@ Why it is built this way: `../../CLAUDE.md`.
 
 ## Next Steps {#next-steps}
 
-- [ ] Add a WhatsApp section to `skills/setup-tools/SKILL.md` (QR link through `auth`, `bin/enable`, the unofficial-client warning before linking); decided yes 07/12/2026; skill change, so version bump after 1.547.1, a CHANGELOG line and a headless test run in a fresh session
-- [ ] Check that `messages_list fetch=50` run twice on one group reaches older messages the second time (two live runs on Mr Absorber added 0 and the oldest message did not move, cause unknown: WhatsApp may not serve more)
-- [ ] `media_download` one real voice note, then transcribe it with the local Whisper tool (`CLAUDE.local.md` § Voice notes); none has been downloaded yet
+- [ ] Live-run 1.548.0 (see Quick Start), then headless-test the `setup-tools` WhatsApp section in a fresh session with `--plugin-dir` and a score-loop pass
 - [ ] Check `@lid` folding on the 90 unmapped chats once mappings arrive
-- [ ] Open from the product review: a `kind` filter ("latest voice note"), a WhatsApp note in `casual-message` for drafts headed to `message_send`, record downtime gaps, fetch a group's name when none arrives, show what a reply quotes, accented-letter search
-- [ ] Send is text only: no files or images, and no reply-quoting
-- [ ] Audio and video cannot be read by the shipped plugin (no transcriber); decide whether to build a shared `transcribe-audio` skill
+- [ ] Open from the product review: record downtime gaps, fetch a group's name when none arrives, accented-letter search
+- [ ] Send has no reply-quoting (a send is a plain message)
+- [ ] Voice notes: `setup-tools` offers to install a transcriber (decided 07/12/2026: no shared `transcribe-audio` skill); the server still cannot read audio itself
+- [x] Fetch paging, one real voice note, `setup-tools` WhatsApp section, `kind` filter, reply quotes, file sending (07/12/2026)

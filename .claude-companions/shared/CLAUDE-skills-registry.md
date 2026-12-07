@@ -12,7 +12,7 @@ These skills accept explicit user command:
 |-------|----------------|
 | `commit` | Git commits from staged changes; `/commit push` also pushes |
 | `claude-server-token` | One-year `claude setup-token` for a server-side Claude agent, or its renewal, even from the owner's phone |
-| `setup-tools` | Set up the gsheets, gchat, gmail and `remote` tools for whoever runs it, until a real read works |
+| `setup-tools` | Set up the gsheets, gchat, gmail, WhatsApp and `remote` tools for whoever runs it, until a real read works |
 | `write-summary` | Create a task summary document (typed only) |
 | `update-summary` | Update an existing task summary (typed only) |
 | `task-summary` | Create/update task summaries with full machinery |
@@ -99,7 +99,7 @@ These skills accept explicit user command:
 | `sweep-doc-overlaps` | Fleet-wide scan of all `tasks/` domains for cross-domain merge candidates; hands groups to `merge-task-docs` |
 | `ci-ssh-deploy-timeout` | "Deploy keeps timing out" or SSH intermittency in CI |
 | `side-domain` | A side project is asked onto a real address or R2 ("put it on auraa.stream", "move it off sslip.io", "move the photos to R2"), or `ship` verifies a side project still on a temporary host |
-| `setup-tools` | Someone asks how to get or set up the Sheets, Chat or `remote` tools, or one won't connect on their machine |
+| `setup-tools` | Someone asks how to get or set up the Sheets, Chat, WhatsApp or `remote` tools, or one won't connect on their machine |
 | `claude-server-token` | A server's Claude agent reports "credentials expired", "OAuth session expired", a blank `refreshToken` or a 401, or keeps losing its login every few weeks |
 | `setup-playwright` | "E2E tests are flaky", "specs pass alone but fail together" |
 | `uiux` | Design judgement for UI work at any scope: polish, rethink, redesign, critique a screen (no edits), research. Public-facing page looks go to `taste`. Also fires on a screenshot or a report of what someone saw. A pass fixes what it finds, measures with `scripts/check-render.mjs` (Node 22+, Chrome) and shows before and after |

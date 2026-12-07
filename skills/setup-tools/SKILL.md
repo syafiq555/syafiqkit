@@ -1,20 +1,21 @@
 ---
 name: setup-tools
 description: >
-  Set up syafiqkit's Google Sheets, Google Chat, Gmail and remote SSH tools, each with its own Google
-  Cloud project and sign-in, until a read works. Use whenever a tool is missing or will not
-  connect. Phrases: "set up the Google Sheets tool", "the gchat server won't connect", "I want the remote command".
+  Set up syafiqkit's Google Sheets, Chat, Gmail, WhatsApp and remote SSH tools, each with its own sign-in
+  or link, until a read works. Use whenever a tool is missing or will not connect. Phrases: "set up the
+  Google Sheets tool", "link WhatsApp", "the gchat server won't connect", "I want the remote command".
 ---
 
 # Set Up syafiqkit's Tools
 
-Four tools ship inside syafiqkit, all off until each person sets them up:
+Five tools ship inside syafiqkit, all off until each person sets them up:
 
 | Tool | Gives Claude | Needs |
 |---|---|---|
 | gsheets | Read and write Google Sheets, find and fetch Drive files, reply in shared tracker cells without wiping others' colours | Any Google account (Workspace or personal Gmail) and their own Google Cloud project |
 | gchat | Read, search, send and edit Google Chat messages as them, every send behind a permission prompt | A **Google Workspace** (Business or Enterprise) account. Google's Chat API guide lists that as a prerequisite, so a personal Gmail cannot use it |
 | gmail | Search and read their mail, download attachments, and send or reply in a thread as them, every send behind a permission prompt | The Gmail API in the same Cloud project. Its read scope is one Google calls restricted: fine for a Workspace (Internal) client; a personal Gmail must get past the unverified-app screen |
+| whatsapp | Read and search their WhatsApp chats and groups, download files, send after an approval prompt on every message | A WhatsApp account and the phone to scan a QR code; unofficial client, see the WhatsApp section |
 | remote | `remote <server> "command"`, uploads and downloads over SSH | SSH access to their servers, `rsync` for uploads |
 
 Each person uses **their own** Google Cloud project and sign-in; nothing is shared through the plugin. Borrowing someone else's project shows that project's Chat app name beside every message they send, and ties their access to someone else's console.
@@ -25,7 +26,7 @@ The reader is usually a colleague setting this up for the first time, often not 
 
 ## 1. Find the tools
 
-The tools live in the plugin's install folder: read `~/.claude/plugins/known_marketplaces.json`, take `syafiqkit.installLocation`, and the tools are `<installLocation>/tools/gsheets-mcp`, `tools/gchat-mcp`, `tools/gmail-mcp` and `tools/remote-cli`. For a GitHub install that is `~/.claude/plugins/marketplaces/syafiqkit`, and it stays put across plugin updates.
+The tools live in the plugin's install folder: read `~/.claude/plugins/known_marketplaces.json`, take `syafiqkit.installLocation`, and the tools are `<installLocation>/tools/gsheets-mcp`, `tools/gchat-mcp`, `tools/gmail-mcp`, `tools/whatsapp-mcp` and `tools/remote-cli`. For a GitHub install that is `~/.claude/plugins/marketplaces/syafiqkit`, and it stays put across plugin updates.
 
 ⚠️ **Never register a tool from `~/.claude/plugins/cache/...`**, even though this skill's own folder is there. Cache folders are per version and old ones are deleted as soon as a day after an update, so a server registered from one stops starting with no message beyond "failed to connect". If `known_marketplaces.json` has no `syafiqkit` entry, ask how they installed the plugin before guessing a path.
 
@@ -33,7 +34,7 @@ Then check the basics once: `bun` (the launchers also look in `~/.bun/bin`, `/op
 
 ## 2. Ask what they want
 
-One `AskUserQuestion` with two questions: which tools (multi-select: Sheets, Chat, Gmail, remote), and which Google account they will sign in with (company Workspace, or personal Gmail). Skip the account question when only remote was picked.
+One `AskUserQuestion` with two questions: which tools (multi-select: Sheets, Chat, Gmail, WhatsApp, remote), and which Google account they will sign in with (company Workspace, or personal Gmail). Skip the account question when only remote or WhatsApp was picked. WhatsApp alone skips steps 3 to 6 and goes to its own section after step 6.
 
 Gmail plus Chat: say plainly that Google Chat's API is for Workspace accounts only, and carry on with the rest. If Chat was all they wanted, stop here, before any console steps: nothing else would be of use to them. Should a Workspace account still be refused at Chat sign-in, capture Google's exact message rather than guessing.
 
@@ -75,6 +76,19 @@ Then prove each sign-in reads real data, which you can run yourself: `<tools>/gs
 - **gmail**: `<tools>/gmail-mcp/bin/enable` once, also user scope.
 - **gsheets**: registers per folder (local scope), so first ask which folders they start Claude in. `<tools>/gsheets-mcp/bin/enable` from inside each one (from a git repo's subfolder it takes the repo root). A colleague who isn't a developer and wants Sheets everywhere: `claude mcp add gsheets --scope user -- <tools>/gsheets-mcp/bin/gsheets-mcp` instead, after `claude mcp get gsheets` shows no existing one (this skips `enable`'s own checks). Say which they got: with `enable`, Sheets only appears in sessions started in those folders.
 - **remote**: follow `<tools>/remote-cli/README.md` § Setup (bun install, a link in `~/.local/bin`, `~/.config/remote-cli/servers.json`), using the step 1 path wherever it writes `~/.claude/plugins/marketplaces/syafiqkit`. Build `servers.json` with them from their `~/.ssh/config` hosts where they have some: ask which hosts, and write `sshAlias` entries. A password goes in `secrets.json`, which **they** write; never ask for a password in chat, since the transcript keeps it. A password-only server also needs `sshpass` for uploads (`brew install sshpass` on a Mac with Homebrew). Prove it with `~/.local/bin/remote --list`, then `~/.local/bin/remote <id> "hostname"`: the full path, because your shell won't see a PATH change made now. If `command -v remote` is empty in their own terminal, add `export PATH="$HOME/.local/bin:$PATH"` to their shell profile (`~/.zshrc` on a Mac); plain `remote` then works in a new terminal.
+
+### WhatsApp (separate from the Google steps) {#whatsapp}
+
+No Google Cloud project: it links to their WhatsApp as a "linked device" (the feature behind WhatsApp Web) through Baileys, an unofficial client. Run these only when they picked WhatsApp, with the path `<tools>/whatsapp-mcp` from step 1. **Already linked and it stopped working** ("logged out", "session ended", no chats): run `<tools>/whatsapp-mcp/bin/whatsapp-mcp check` first; a logged-out or refused link goes straight to step 2 (they have already accepted the warning), after closing other Claude sessions, since one linked device allows one connection.
+
+1. **Warn before linking, and wait for a yes.** WhatsApp's terms restrict automated access and can restrict a linked account; reading and approved, human-paced sends are the lowest-risk use, and the risk is unquantified. It keeps almost nothing: messages older than 30 days are deleted at each connection, and the store is plain text on this Mac. Offer a spare or less important account if they hesitate.
+2. **Link**: they type `! <tools>/whatsapp-mcp/bin/whatsapp-mcp auth` (a `!` command, so the QR shows in their browser). On the phone: WhatsApp > Settings > Linked devices > Link a device, scan, and leave it until it stops printing history (about 20 quiet seconds). The QR also prints in the terminal and a page `qr.html` opens in the browser by itself (on a machine with no browser it prints the page's path to open by hand). Where they cannot type `!`, run it in the background and read the page's path from its output.
+3. **Prove a read**: `<tools>/whatsapp-mcp/bin/whatsapp-mcp check --read` (prints how much is stored and when it last synced).
+4. **Switch on**: `<tools>/whatsapp-mcp/bin/enable` once (user scope, every folder). "Already registered" means an older registration: `claude mcp remove whatsapp -s <scope>` as printed, then `enable` again.
+5. **Voice notes** download as `.ogg` and the server cannot read them. Ask whether they want Claude to transcribe voice notes. If yes, look for an installed transcriber (`whisper`, `mlx_whisper`, `whisper-cli` from whisper.cpp) and use it; if none, offer to install one that suits their machine (`brew install whisper-cpp ffmpeg` plus a model, or `pip install mlx-whisper` on Apple silicon with `ffmpeg`, which decodes the `.ogg`), say the first run downloads a model of several hundred MB, and install only after they agree. Prove it on one real voice note before calling it done. A colleague who declined can ask again later: the server's own instructions tell a session to transcribe with whatever is installed, or to point back here. If they decline, say a voice note will be saved but not read.
+6. **Sending** is gated: `message_send` asks them to approve every message in Claude Code, so tell them to read the prompt before clicking Send.
+
+Hand over as in step 7: a new session, then ask something real such as "what did <a group> say this week".
 
 ## 7. Hand over
 

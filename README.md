@@ -46,7 +46,7 @@ It draws nothing in the VS Code panel or `claude -p`. It runs with your permissi
 
 ## Shell tools
 
-**To set any of these up, ask Claude "set up the Google Sheets / Google Chat / remote tool for me".** The `/setup-tools` skill walks you through it, including your own Google Cloud project, and checks it works. Google Chat needs a Google Workspace account; Sheets works with personal Gmail too.
+**To set any of these up, ask Claude "set up the Google Sheets / Google Chat / WhatsApp / remote tool for me".** The `/setup-tools` skill walks you through it, including your own Google Cloud project, and checks it works. Google Chat needs a Google Workspace account; Sheets works with personal Gmail too.
 
 | Tool | Description |
 |------|-------------|
@@ -54,7 +54,7 @@ It draws nothing in the VS Code panel or `claude -p`. It runs with your permissi
 | `gsheets-mcp` | MCP server for Google Sheets and Drive, switched on per project with `bin/enable`. It renews its own sign-in and replies in shared tracker cells without changing other people's text colours. Needs Bun and a one-time Google sign-in: see [`tools/gsheets-mcp/README.md`](tools/gsheets-mcp/README.md) |
 | `gchat-mcp` | MCP server for Google Chat as you: list spaces and DMs, read and search messages, download the files people attach (Drive links excepted), and send a message, with files if you like, only after you approve it in Claude Code's permission prompt, which Claude cannot answer and which reaches your phone through Remote Control. Registered for every project with `bin/enable`. Needs Bun, the Chat and People APIs enabled in your OAuth client's Cloud project, and a one-time sign-in: see [`tools/gchat-mcp/README.md`](tools/gchat-mcp/README.md) |
 | `gmail-mcp` | MCP server for Gmail as you: search and read mail (a whole thread as plain text), download attachments, and send a plain-text email or a threaded reply, with files, only after you approve it in Claude Code's permission prompt. A preview shows From, To, Cc, Bcc, subject, body and files first; the send is refused if anything changed since, and the same message is never sent twice within 10 minutes. Registered for every project with `bin/enable`. Needs Bun, the Gmail API in your OAuth client's Cloud project, and a one-time sign-in: see [`tools/gmail-mcp/README.md`](tools/gmail-mcp/README.md) |
-| `whatsapp-mcp` | MCP server for WhatsApp as you: list chats and groups, read one (and fetch older messages of a chat on demand), search across chats, save an image or file from a message, and send a text message only after you approve it in Claude Code's permission prompt. Links as a linked device with a QR scan; catches up on demand (about 6 seconds, nothing runs in the background), so each answer states when it last synced. Unofficial client, so read the limits first. Registered for every project with `bin/enable`. Needs Bun: see [`tools/whatsapp-mcp/README.md`](tools/whatsapp-mcp/README.md) |
+| `whatsapp-mcp` | MCP server for WhatsApp as you: list chats and groups, read one (and fetch older messages of a chat on demand), search across chats, save an image or file from a message, show what a reply answers, filter to voice notes, and send a text message, file or image only after you approve it in Claude Code's permission prompt. Links as a linked device with a QR scan; catches up on demand (about 6 seconds, nothing runs in the background), so each answer states when it last synced. Unofficial client, so read the limits first. Registered for every project with `bin/enable`. Needs Bun: see [`tools/whatsapp-mcp/README.md`](tools/whatsapp-mcp/README.md) |
 
 ## I want to…
 
@@ -120,7 +120,7 @@ Four skills can rewrite a CLAUDE.md, so pick by what you want: `/condense-claude
 | `/brainstorming` | Design exploration before creative/architectural work |
 | `/agent-setup` | Create/update project agents using Bootstrap pattern |
 | `/ci-ssh-deploy-timeout` | Diagnose + fix flaky CI deploys that SSH-timeout to a server (rules out firewall, applies connect-only retry) |
-| `/setup-tools` | Set up the Google Sheets, Google Chat and `remote` tools on your machine: your own Google Cloud project, sign-in and switch-on, step by step, checked with a real read |
+| `/setup-tools` | Set up the Google Sheets, Google Chat, WhatsApp and `remote` tools on your machine: your own Google Cloud project, sign-in and switch-on, step by step, checked with a real read |
 | `/claude-server-token` | Move a server's Claude agent onto a one-year `claude setup-token` token, or renew it, including a phone-only login run from this Mac |
 | `/setup-playwright` | Set up a Playwright E2E suite, or harden a flaky one (per-worker fixtures, seeded test data, throttle-safe auth) |
 | `/setup-tracker` | Set up or fix a shared tracker spreadsheet for a project or for all projects: a status that says whose turn it is, a one-line latest update with history underneath, counts across the top so nobody needs a guide, built in one go from a settings file, plus an optional Gantt timeline tab of milestones and what each department owes by week |

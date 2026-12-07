@@ -1,4 +1,4 @@
-import { describe, mediaPart, packRaw, seconds } from './format.ts'
+import { describe, mediaPart, packRaw, quoteOf, seconds } from './format.ts'
 import type { MessageRow, Store } from './store.ts'
 
 type Loose = Record<string, any>
@@ -36,6 +36,7 @@ export function rowFromMessage(msg: Loose, resolve: Resolve = (jid) => jid): Mes
     body: content.body,
     kind: content.kind,
     raw: media ? packRaw(media) : null,
+    quote: quoteOf(msg.message),
   }
 }
 

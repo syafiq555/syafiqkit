@@ -42,6 +42,21 @@ export function describe(message: Msg): { kind: string; body: string } | null {
   return null
 }
 
+const QUOTE_CHARS = 100
+
+export function quoteOf(message: Msg): string | null {
+  const m = unwrap(message)
+  if (!m) return null
+  for (const part of Object.values(m)) {
+    const info = (part as Record<string, any> | null)?.contextInfo
+    if (!info?.quotedMessage) continue
+    const quoted = describe(info.quotedMessage)
+    if (!quoted) return null
+    return JSON.stringify({ sender: typeof info.participant === 'string' ? info.participant : '', text: quoted.body.replace(LINE_BREAKS, ' ').slice(0, QUOTE_CHARS) })
+  }
+  return null
+}
+
 export function seconds(value: unknown): number {
   if (typeof value === 'number') return value
   if (value && typeof (value as { toNumber?: unknown }).toNumber === 'function') return (value as { toNumber(): number }).toNumber()
