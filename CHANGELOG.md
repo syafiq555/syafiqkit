@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.546.1
+
+**`/casual-message` now offers to fix a client's problem rather than asking the client to fix it.**
+- When a client raises a problem the team can sort out, the reply says "we can sort it for you" (or that it is done), gives the cause in one line, what changed, and only what the client must still do. The comparison that proved the cause (other units, other months) stays out. Before, a draft asked the client's team to add something and trailed an offer of help at the end, and took a "shorten it" to drop from four paragraphs to three lines.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing earlier becomes invalid.
+
 ## 1.546.0
 
 **New `whatsapp-mcp` tool: ask Claude about your WhatsApp chats and groups, open their files, and reply after you approve.**
