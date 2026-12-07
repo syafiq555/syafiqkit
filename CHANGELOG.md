@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.559.0
+
+**3D objects in films now enter once and hold, instead of swaying in a loop.**
+- `product-still` and `motion-clip`: a Blender 3D object plays its entrance and then holds its rest pose, with a slow push-in (about 1% over 10 s) when the hold runs past about 3 s. The looping sway is still there as an option, but no longer the default: a founder found it "really disturbing" and asked for motion "more natural instead of forced".
+- `motion-clip`: a clip folder with a `film2.html` needs `FILM=film2.html` as well as `STORY=`, or stills and video quietly render the older film. New review-lenses note on comparing art options inside a finished film: swap the footage frames in a copy and render stills, never erase old art from a rendered frame.
+- Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.558.0
 
 **Re-send a folder of finished files to Drive without breaking anyone's links, and two lessons from a TikTok batch.**
