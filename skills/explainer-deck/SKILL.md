@@ -15,7 +15,7 @@ The audience is in the room, hearing you talk, and has never read the source. A 
 
 Look at how strong teams present this kind of thing before the first draft. The rules this skill already carries came from that research: one story, then the others (GOV.UK service demos); titles that state the point (assertion-evidence); narration in the notes, not on the slide (Mayer's redundancy principle, Duarte); things compared side by side (Tufte); a progress strip; open points shown where they arise, then gathered once.
 
-Then write the slide-by-slide outline in the reply and get it approved: per slide, its type, its short heading, the one claim, and for a mechanism, which picture and which example. Ask the presenter how they want speaker notes (talking prompts or full script) and whether the audience gets the deck afterwards. A deck read later needs more on the slide.
+Then write the slide-by-slide outline in the reply and get it approved: per slide, its type, its short heading, the one claim, and for a mechanism, which picture and which example. Ask the presenter whether they read speaker notes at all, how they want them (talking prompts or full script), and whether the audience gets the deck afterwards. A deck read later needs more on the slide. A presenter who does not read notes gets each slide's `sub` written as the line they say aloud, ending in the question the room must answer, and that question in `waits_on` on a coloured box (`decideInk`/`decideBg` in `theme`), since the notes will never be seen (08/12/2026: "i don't really read the notes so how ?").
 
 ## 2. Write the deck as data
 

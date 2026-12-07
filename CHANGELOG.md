@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.562.0
+
+**Explainer decks for presenters who don't read notes, with pictures on the dividers and a decision box that stands out.**
+- `explainer-deck`: step 1 now asks whether the presenter reads speaker notes at all. If not, each slide's line under the heading is written as what they say aloud, ending in the question the room must answer, because notes nobody reads carry nothing.
+- New `art` field on `section` and `hero` slides: a PNG drawn at the right (a mascot, a fan of real screens), so a divider shows the subject instead of empty ground.
+- New `decideInk` and `decideBg` theme tokens colour only the "Waiting on / To decide today" box, for example white on deep teal. Setting `open` for this instead also recolours flow branches and "-" table cells, which can then disappear.
+- Existing decks rebuild unchanged. Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.561.0
 
 **`refresh-instructions` now says up front when a CLAUDE.md is already near its smallest, and keeps credential snapshots out of git.**
