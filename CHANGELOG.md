@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.550.0
+
+**Client asks reach the right person first, and Sheets can bin a file it made.**
+- `casual-message`: before drafting a client ask, it checks the project's instructions for who client asks go through, and drafts to that person in the team thread rather than into a client group the client person is in.
+- gsheets `drive_file_trash`: moves a Drive file this sign-in created to the bin, or back with `restore`, after you agree. Reconnect with `/mcp reconnect gsheets` after updating.
+- WhatsApp file sending (1.548.0) reaches a session only after `/mcp reconnect whatsapp`; a server started earlier shows `message_send` without its `file` field.
+
 ## 1.549.0
 
 **WhatsApp can now edit and delete your own messages, each after you approve it.**

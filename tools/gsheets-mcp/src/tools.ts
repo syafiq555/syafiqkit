@@ -238,6 +238,10 @@ export interface ShareRequest {
   emailAddress?: string
 }
 
+export function trashPatch(restore = false): { trashed: boolean } {
+  return { trashed: !restore }
+}
+
 export function sharePermission({ type, role, domain, emailAddress }: ShareRequest): Record<string, string> {
   if (type === 'domain') {
     if (!domain?.trim()) throw new Error('type domain needs domain, e.g. techstrongbox.com')
@@ -768,6 +772,24 @@ export function registerTools(server: McpServer, g: Google): void {
       await g.call('POST', `${url}${query({ supportsAllDrives: true, ...flags })}`, { body: permission })
       return g.call('GET', `${url}${query({ supportsAllDrives: true, fields: 'permissions(id,type,role,domain,emailAddress)' })}`)
     }),
+  )
+
+  server.registerTool(
+    'drive_file_trash',
+    {
+      description:
+        'Move a Drive file this sign-in created (a sheet it made, an upload, a draft nobody picked) to the Drive bin, or bring it back with restore. Drive empties the bin after 30 days, so ask the user before trashing anything they might still want. A file someone else made answers 404 or 403: its owner deletes it in Drive.',
+      inputSchema: {
+        fileId: z.string(),
+        restore: z.boolean().default(false).describe('Take the file back out of the bin'),
+      },
+      annotations: DESTROY,
+    },
+    guarded(async ({ fileId, restore }) =>
+      g.call('PATCH', `${DRIVE}/${encodeURIComponent(fileId)}${query({ supportsAllDrives: true, fields: 'id,name,trashed' })}`, {
+        body: trashPatch(restore),
+      }),
+    ),
   )
 
   server.registerTool(
