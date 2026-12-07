@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.545.2
+
+**`/update-plugin` now checks that a new reference section has a way in.**
+- When it adds a section to a skill's reference notes, a skill step has to point to that section at the moment it is needed. A pointer to the file for some other section does not count. 1.545.0 shipped a sources list nobody would open until a reviewer caught it.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing earlier becomes invalid.
+
 ## 1.545.1
 
 **`/uiux` now finds its craft sources on its own: a request like "the hero background looks flat and the fonts look default" gets answered from the new sources list.**
