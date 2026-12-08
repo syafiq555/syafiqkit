@@ -42,9 +42,10 @@ The rules below fork here, and applying the wrong branch is a correctness bug, n
 
 | Path | Branch |
 |------|--------|
-| Under `tasks/**` (`current.md`, `decisions/*.md`, flat `tasks/<domain>/<feature>.md`) | **Task doc** |
-| Matched by a `taskDocs` glob in the nearest `.claude/syafiqkit.json` (session folder or a parent, never the home folder) | **Task doc** in its own shape: one file, its own headings, no required `current.md` sections |
-| Basename `CLAUDE.md` / `CLAUDE.local.md`, or a `.claude-companions/` file | **CLAUDE.md** |
+| Under `tasks/**`, except a `CLAUDE.md` (`current.md`, `decisions/*.md`, flat `tasks/<domain>/<feature>.md`) | **Task doc** |
+| Matched (a task-doc index excepted) by a `taskDocs` glob in the nearest `.claude/syafiqkit.json` (session folder or a parent, never the home folder) | **Task doc** in its own shape: one file, its own headings, no required `current.md` sections |
+| `tasks/<domain>/CLAUDE.md` (a task-doc index, one row per folder) | **Index**: remove a row only when its folder is gone, and apply neither branch |
+| Basename `CLAUDE.md` / `CLAUDE.local.md` (except a task-doc index), or a `.claude-companions/` file | **CLAUDE.md** |
 
 Classify each path in a batch on its own terms rather than picking one branch for the whole list — a mixed batch is exactly how a task doc ends up with CLAUDE.md's free-form section deletion applied to it.
 
@@ -78,7 +79,7 @@ For each file path provided:
 
 **Task-doc branch — never remove** — these are structural invariants the index needs to function. Read their rationale in `condense-task-doc`; this agent's job is to honor them, not to revisit them:
 
-- **A required section's heading**, even when you empty it — `Task Status`, `Bugs Fixed`, `Critical Gotchas`, `Next Steps` keep their heading and take a pointer row instead of being deleted. A deleted heading is invisible afterward — on a split doc it silently stops the index showing open work. ⚠️ **This is the highest-risk difference from CLAUDE.md**: the CLAUDE.md branch deletes sections freely. The one CLAUDE.md it never prunes by row is a task-doc index (`tasks/<domain>/CLAUDE.md`, one row per folder): a row goes only when its folder is gone. When you reach step 4b's classification table, this rule is your gating criterion — a row that would vanish a heading goes to **Delete** → **STOP** instead.
+- **A required section's heading**, even when you empty it — `Task Status`, `Bugs Fixed`, `Critical Gotchas`, `Next Steps` keep their heading and take a pointer row instead of being deleted. A deleted heading is invisible afterward — on a split doc it silently stops the index showing open work. ⚠️ **This is the highest-risk difference from CLAUDE.md**: the CLAUDE.md branch deletes sections freely. A task-doc index is on neither branch (see the path table). When you reach step 4b's classification table, this rule is your gating criterion — a row that would vanish a heading goes to **Delete** → **STOP** instead.
 - **A MADR block's structure, and `Rejected` above all** — never flatten a Problem/Decision/Rejected/Consequences block to a table row, never touch `Rejected`. Demotion to a plain row happens only via `templates.md`'s demotion rule, never as a pruning step.
 - **The `<!--LLM-CONTEXT-->` header block** — routing metadata, not content.
 - **A `[TBD]` heading, and every `[SOURCED]`/`[INFERRED]`/`[TBD]` tag** — these mark a gap deliberately rather than accidentally, and a project's `docs/PRD.md` / `docs/ARCHITECTURE.md` carry them by design. They present as the purest thing you exist to remove: an empty section and an unverified-looking marker. Deleting one destroys the only record that the gap exists, so the person who could close it in a sentence never learns it is open. Same gating as the required-heading rule above — a row that would strip one goes to **Delete** → **STOP**.

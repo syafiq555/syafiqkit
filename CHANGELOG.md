@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.572.2
+
+**`/agent-setup` templates: the generated reviewers no longer get instructions they cannot follow.**
+- `product-reviewer` does its design research itself, leaves `impeccable critique` alone when it was dispatched as one half of a critique, runs `taste`'s review scripts instead of its build skill, and has a place to report the design score.
+- `claude-md-pruner` treats a task-doc index as its own case.
+- Run `/agent-setup` again to carry these into agents already generated.
+
 ## 1.572.1
 
 **`/agent-setup` templates: two fixes found when a generated set was reviewed.**
