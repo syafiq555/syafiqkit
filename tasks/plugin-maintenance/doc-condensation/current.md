@@ -161,6 +161,7 @@ Defensive traps organized by mechanism. Full context: open the cited decision fi
 - [ ] Confirm `hooks/CLAUDE.md` loads: in a new session, read a file under `hooks/src/` and check `/context` (or the harness's `Loaded` line) lists it. If it does not, move its rules to a `.claude/rules/*.md` with `paths: hooks/**` or back into the root `CLAUDE.md`.
 
 **Pointer reachability (deferred)**
+- [ ] 🟠 `refresh-instructions`: after a pass splits a file, walk 3 to 5 real reader tasks through the split set before reporting (Syafiq chose this 08/12/2026). The `hooks/CLAUDE.md` refresh passed every pass check, then `/done`'s product reviewer, walking tasks such as "pane blank in Desktop", found five pointers that would not fire when needed. Behaviour change: needs a `score-loop` pass before it ships.
 - [ ] Audit whether facts in `_shared/references/` reach the **moment** each skill acts on them. Inlined leak-tag check reached only 1 of 5 files initially — same defect as a pointer nobody opens. Unmeasured since it was written; 18 reference files as of 2026-09-12.
 
 **Verification tooling as tested snippet**
