@@ -253,8 +253,7 @@ leaves out the file lines.
 ### Limits
 
 - **Stills by default, live only when asked (`data-product-mode="live"`), at most one live
-  context:** run `make-posters.mjs` so every view has its still (with none made, `auto` would
-  turn); the one live render, when asked, counts in the page's four contexts (`window.__tpGl`). Phones (max-width 700px or a coarse
+  context:** run `make-posters.mjs` so every view has its still (with none made, `auto` would turn); the one live render, when asked, counts in the page's four contexts (`window.__tpGl`). Phones (max-width 700px or a coarse
   pointer) and reduced motion get one sharp still frame and the context freed. A turning product
   has a pause button in its frame's bottom-right corner.
 - **Cost**: every part is evaluated per ray step (skipped when its bounding sphere is beyond the

@@ -1,7 +1,6 @@
 # Copy
 
-Say what it is and what it does, in words a stranger understands in five seconds. Every sentence is
-one you would say out loud to a customer. No metaphors, poetry, invented terms or ad wording (the one
+Say what it is and what it does, in words a stranger understands in five seconds. No metaphors, poetry, invented terms or ad wording (the one
 brand line of rule 3 aside). Every studied site is a description only: copy how the examples are
 written (plain, category first), never their words, code, pictures or signature effect.
 

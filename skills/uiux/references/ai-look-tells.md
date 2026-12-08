@@ -1,6 +1,6 @@
 # Tells of a generic AI-built UI
 
-Read this when a design feels competent and forgettable, or when reviewing a screen for "does this look defaulted". These are examples of the pattern, not an exhaustive ban list: lists like this date within months, and the real test is the five questions in the `## Five questions` section below. A tell that survives the test because the surface's audience and job asked for it is not a defect.
+Read this when a design feels competent and forgettable, or when reviewing a screen for "does this look defaulted". Examples, not an exhaustive ban list; the real test is the `## Five questions` section below. A tell that survives it because the audience and job asked for it is not a defect.
 
 Each tell is common because it is the statistically safest answer to "make this look designed". That is also why a reader recognises it at a glance and stops trusting the page.
 
@@ -25,6 +25,10 @@ Each tell is common because it is the statistically safest answer to "make this 
 | Screens dense with words (well over about 80 words in a 900px-tall view on a landing page) | Every brief item answered instead of one idea per screen | What is the one idea this screen carries? |
 | `transition-all` or `hover:scale` on cards and buttons; width, height, top or left animated | Motion added by default, and on properties that jank | A colour or surface step on hover, a small press scale, transform and opacity only |
 | Colour, glow and effects spread over the chrome (nav, sidebar, every card) | Richness put where the reader never looks | Keep the chrome quiet; spend richness on one or two content moments |
+
+## Five questions
+
+Five questions test whether something was shaped or defaulted: **Swap** the typeface or layout with a default one, would anyone notice? **Squint**: does hierarchy survive? **Signature**: point to the element carrying this product's character. **Token**: do the variable names belong to this world or any project? **Exclude**: name an audience this direction would be wrong for; a look that suits everyone was chosen by nobody.
 
 ## Using the list
 
@@ -58,10 +62,6 @@ Whole-look defaults, one level above the component tells in the table. Choices c
 - **AI-native gradient** (glowing)
 
 When you recognise one, ask what your audience, subject and job would choose instead.
-
-## Five questions
-
-Five questions test whether something was shaped or defaulted: **Swap** the typeface or layout with a default one, would anyone notice? **Squint**: does hierarchy survive? **Signature**: point to the element carrying this product's character. **Token**: do the variable names belong to this world or any project? **Exclude**: name an audience this direction would be wrong for; a look that suits everyone was chosen by nobody.
 
 ## The tension: where distinctiveness goes {#tension}
 

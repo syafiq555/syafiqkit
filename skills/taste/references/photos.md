@@ -42,8 +42,7 @@ any frame fits, and the `statement` hero is left for a place the library holds n
 (no caption, no note). **The count decides, not the trade:** when `pick`, with each word repeated until it says "no new
 motif left", and a live search (`search --trade <trade>`, below) has added what passes the full-size look, still returns
 under eight frames, the page is the short page (PH-07: 2,700 px at most at 1440; `sections.md`
-section 4, The short page), whatever the trade: a bakery (4 in the library), florist, wellness, office, pottery or a restaurant are examples. No drawn box, grid
-or effect takes the place of a photograph.
+section 4, The short page), whatever the trade: a bakery (4 in the library), florist, wellness, office, pottery or a restaurant are examples. No drawn box, grid or effect takes the place of a photograph.
 
 Two exceptions, both for a draft or the short page and both named in the report as stand-ins to replace:
 
@@ -53,24 +52,6 @@ Two exceptions, both for a draft or the short page and both named in the report 
   Lake District, a town) is dealt that region's landscape as its lead, because a remote place is sold by where it
   stands. `--own-land` adds the land sections (area, road) when the brief says the business is that landscape (a
   tour, a lodge on its own land). Another region's land, a cafe's street and the sky are never dealt (PH-03, PH-50).
-
-## A product without photographs (PH-04)
-
-A maker of a physical thing (a bike, a chair, a lamp, a stroller, a device) with no photographs of its own is dealt
-**no library frame** and **no mood stock**: no forest for "the ride", no groceries for "what it carries", no other
-trade dealt to fill the page. `pick --product-without-photos` (or a maker's, brand's or company's word: "backpack
-brand", "electric scooter") says so and prints the search. **The product is still shown, never hidden, in
-photographs** (in testing: a cargo bike's page that never showed the bike scored 3 of 10): a picture the brief
-supplies first (a cut-out, a CAD view, its own render; one it names but does not supply counts as missing), else
-**stand-ins** from `photos.mjs search "<the thing in plain words>"`: the same kind of thing whole and in use (a cargo
-bicycle for a cargo bike brand, never a wheel for a bicycle), close-ups of the parts the page names, where it lives;
-no maker's name, logo or badge readable, no face passed off as a customer, one light and grade across the set. The
-page is the full product page (`sections.md`, Product), never the short page. Every stand-in is listed in the report
-with the client's photograph to shoot in its place, and nothing on the page says so. A render
-(`effects-objects.md`, Product renders) only when the brief asks for 3D or a render. The report lists the shots to
-take: the product on one plain backdrop, three angles, a detail of each part the page names, the product in use. A
-shop, workshop or rental for every make is a place (`--trade "bike shop"`): it is dealt parts and a basket load for
-those sections only, and its workshop bench and whole bikes come from a live search.
 
 ## Live search (stand-ins for what the library lacks)
 
@@ -184,6 +165,24 @@ node <skill>/scripts/photos.mjs credits --out . --write     # the footer line an
   `rooms` a detail of a room, never the room. When a section's frames exist but these options keep them out (no `--own-land`, another craft, a motif already dealt), `pick` says so instead of "nothing in the library shows it".
 - **Variety:** the seed ranks the deal (a frame rated 8 or more has a head start of 0.3 in a 0-1 draw, not a place at the top), so a cafe's or a bike shop's deals differ from seed to seed; a trade with only a few frames (bakery 4, office 3, the two breakfast frames) returns the same set in every seed, in a different order. `--history` varies the deals of one site: pass it every time, and a frame dealt before goes behind the fresh ones. **Across folders**, set `TASTE_SKILL_RECENT=<file>` to share recent frames and palettes: `pick` and `fetch` then keep the frames of every build in that one small file (unset, the default, nothing is written outside the project; `--no-recent` leaves it out for one run), and a frame another build used lately goes behind the fresh ones of its subject, the most recent furthest back, so two cafes built in two folders show different frames where the library has them; when it has none left `pick` says so, and a live search fills the rest. A frame marked `soft` (the rusty chain on a cassette, bike) is dealt only when no sharper frame of its subject is left, and never leads.
 
+## A product without photographs (PH-04)
+
+A maker of a physical thing (a bike, a chair, a lamp, a stroller, a device) with no photographs of its own is dealt
+**no library frame** and **no mood stock**: no forest for "the ride", no groceries for "what it carries", no other
+trade dealt to fill the page. `pick --product-without-photos` (or a maker's, brand's or company's word: "backpack
+brand", "electric scooter") says so and prints the search. **The product is still shown, never hidden, in
+photographs** (in testing: a cargo bike's page that never showed the bike scored 3 of 10): a picture the brief
+supplies first (a cut-out, a CAD view, its own render; one it names but does not supply counts as missing), else
+**stand-ins** from `photos.mjs search "<the thing in plain words>"`: the same kind of thing whole and in use (a cargo
+bicycle for a cargo bike brand, never a wheel for a bicycle), close-ups of the parts the page names, where it lives;
+no maker's name, logo or badge readable, no face passed off as a customer, one light and grade across the set. The
+page is the full product page (`sections.md`, Product), never the short page. Every stand-in is listed in the report
+with the client's photograph to shoot in its place, and nothing on the page says so. A render
+(`effects-objects.md`, Product renders) only when the brief asks for 3D or a render. The report lists the shots to
+take: the product on one plain backdrop, three angles, a detail of each part the page names, the product in use. A
+shop, workshop or rental for every make is a place (`--trade "bike shop"`): it is dealt parts and a basket load for
+those sections only, and its workshop bench and whole bikes come from a live search.
+
 ## Place them
 
 - A place page uses 4:5, 4:3 and 1:1 only; other kinds add 3:2. One ratio per row, equal sizes in a row, one dominant
@@ -270,7 +269,6 @@ prints the same line and list as plain text for a report. Every word on a page i
 - Mood stock (a curtain, plant shadows, a sky, grass, a forest, fog, an aurora, a waterfall), an animal or a vehicle in
   the frame, a recognisable viewpoint, AI images, composites, Street View, a sight far from the place, a gradient,
   grain, pattern or shader standing in for a photograph.
-- The library's frames repeated across builds: pass `--history` every time, and when one session builds in several
-  folders set `TASTE_SKILL_RECENT` to one file, so a frame another build used lately goes behind the fresh ones.
+- The library's frames repeated across builds: pass `--history` every time, and when one session builds in several folders set `TASTE_SKILL_RECENT` to one file, so a frame another build used lately goes behind the fresh ones.
 - A live search result used without looking at it full size, with another business's name or logo readable, or left
   out of the report's stand-ins.

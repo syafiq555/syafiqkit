@@ -1,3 +1,11 @@
+<!--LLM-CONTEXT
+Status: committed locally as 1.464.0 (21/11/2026), not pushed; score loop stopped after round 2 (20/20)
+Domain: plugin-maintenance/external-guidance (source #12, Emil Kowalski's skills and the three-planes video); not here: building or testing a skill's procedure → ../../skill-authoring/
+Gotchas (critical): the twelve skipped upstream skills are not bundled, so a copied body naming one is a convention, not a defect. `done` decides motion from the diff's added lines, never from recall. The three-planes video is judgement with no data behind its claims; its numbers come from `taste`'s measured figures.
+Related: `../current.md` (index), `source-11-design-skills.md` (`#vendored` routing), `source-13-ui-handling.md` (the later UI-handling record)
+Last updated: 2026-12-09 (theme-file shape: header block added). Before that, 21/11/2026: score loop round 2 (20/20) and the vendored `emil-*` set committed.
+-->
+
 # External Guidance: Emil Kowalski's skills and the three-planes video (source #12)
 
 ## Current state {#current}

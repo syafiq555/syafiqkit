@@ -1,8 +1,19 @@
-# Source #19: inspiration sites by craft {#source-19}
+<!--LLM-CONTEXT
+Status: ✅ Graded 07/12/2026; new sites added to uiux's sources by craft, three not found
+Domain: plugin-maintenance/external-guidance (design references, source #19); not here: the craft table and its motion routing → ../../../../skills/uiux/
+Gotchas (critical):
+  - Kawaii Design, Animation Dictionary and Super Visuals had no address found: ask the user for the link, never guess one
+  - Some names in the reel are different products (originkit.com, gradientlab.co, getlayers.com): add the address the frame shows, not the name's first hit
+  - Prompt libraries sell a whole look: take one idea and rebuild it through tokens
+Related: `../current.md` (index), `source-18-part-galleries-animos.md` and `source-20-mahsa-redesigns.md` (the same design-reference work)
+Last updated: 2026-12-09 (restructured to theme-file shape; no content change)
+-->
+
+# Design references: source #19, inspiration sites by craft {#source-19}
 
 Date: 07/12/2026. Source: an Instagram reel by hugomxnning (20/11/2026, "Why their AI sites look better ... they're better at inspiration"), listing the "best inspiration sites past six months" in nine crafts. The caption names only Scrolltide and Bencho as keeping their best items on a paid plan. Syafiq's ask, through `/update-plugin`: "these are nice". The site names were read from a contact sheet of the 58 s video, since the caption lists none; each address was then checked with curl, `read_page` or the reel's own full-size frames.
 
-## Grading {#grading}
+## Key Technical Decisions {#decisions}
 
 | Craft | Site | Verdict | Evidence (07/12/2026) |
 |---|---|---|---|

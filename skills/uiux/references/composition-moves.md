@@ -11,7 +11,7 @@ Moves for a screen that is correct and still draws a complaint about how it look
 | "can't tell what to tap" | [One signal colour](#signal-colour) |
 | "flat", "stacked boxes", "no depth" | [Three planes](#three-planes) |
 
-**On a working screen** (a dashboard, list, table, form or settings page, where the layout, scale and detail moves are "Not for"), the same complaints get the moves that fit there: one odd element (the figure or action the screen is for), one tap colour, and a pass on spacing, weight and grouping through the app's tokens. **On a page `taste` builds**, a move that staggers, crops or overlaps is marked on its section (`data-move="break-layout"`, `"scale-crop"` or `"three-planes"`) so `taste`'s checker allows it there and nowhere else; its `SKILL.md` has the rule.
+**On a working screen** (a dashboard, list, table, form or settings page, where the layout, scale and detail moves are "Not for"), the same complaints get the moves that fit there: one odd element (the figure or action the screen is for), one tap colour, and a pass on spacing, weight and grouping through the app's tokens. **On a page `taste` builds**, a move that staggers, crops or overlaps is marked on its section (`data-move="break-layout"`, `"scale-crop"` or `"three-planes"`) so `taste`'s checker allows it there and nowhere else (rule in its `SKILL.md`).
 
 **When the user names the symptom, the move this table maps to it leads the answer, by name**, in a fix and in a critique alike: apply or recommend it first, and add other moves after it. If another move fits better, still name the mapped one and say in one line why it loses here, so the complaint is answered in the user's own words. A vague complaint ("it's meh", "make it nicer") is diagnosed before it is fixed: run the blur check below on the before capture and name the symptom it shows, since each fix answers a different failure and the wrong one adds noise.
 
@@ -65,7 +65,7 @@ Sources: two short videos showing each move before and after: @ayoships (21/11/2
 
 **The move:** pick one colour that only ever means "you can tap this": the main button, the active option, a link. Everything else is ink and paper: text in one or two neutrals on a neutral ground.
 
-**How to apply it:** audit where the accent appears and remove it from everything that is not interactive; status colours (error, success) stay, since they mean something else, but never borrow the signal colour. Check the signal colour at 4.5:1 for text on it and 3:1 against its ground. In an existing app, the signal colour is the app's primary token; this move is about where it is used, not a new colour.
+**How to apply it:** audit where the accent appears and remove it from everything that is not interactive; status colours (error, success) stay, since they mean something else, but never borrow the signal colour. Check the signal colour at 4.5:1 for text on it and 3:1 against its ground. In an existing app, the signal colour is the primary token, not a new colour.
 
 **Not for:** data visualisation, where colour encodes series (that is `dataviz`); a brand that already uses colour as a field on purpose (a colour field the brand owns). 📖 `../../taste/references/system.md` § Colour (one accent at most, under 3% of a screen outside the primary button, focus ring and links).
 

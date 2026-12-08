@@ -1,8 +1,19 @@
-# Source #18: single-purpose design galleries and animos.app {#source-18}
+<!--LLM-CONTEXT
+Status: ✅ Graded 05/12/2026; adopted into uiux, carousel-builder, product-still and motion-clip
+Domain: plugin-maintenance/external-guidance (design references, source #18); not here: the gallery routing and per-part notes → ../../../../skills/uiux/
+Gotchas (critical):
+  - Galleries are reference only: a few pages per request, cited with the maker, crawl delays honoured, no bulk download, no images in a repo
+  - styles.refero.design disallows AI crawlers by name: one page a user asks for, never a sweep
+  - animos.app's code is not adopted, only its motion vocabulary
+Related: `../current.md` (index), `source-19-craft-sources-reel.md` and `source-20-mahsa-redesigns.md` (the same design-reference work), `../../motion-clip/current.md` (the showcase beat)
+Last updated: 2026-12-09 (restructured to theme-file shape; no content change)
+-->
+
+# Design references: source #18, single-purpose galleries and animos.app {#source-18}
 
 Date: 05/12/2026. Source: an Instagram reel by heya.ui (22/10/2026) listing nine reference sites, "each one is built for one job, so you stop scrolling 2 hours for the same 10 references", plus animos.app, which Syafiq named. His ask: "these are good design reference also improve all our skills, and also check how animos.app does we can incorporate their designs into our skills, use haiku research design research score loop then try on gb-mart". Researched by four haiku agents (one per site group), every key claim re-checked with curl or by opening the saved images and frames.
 
-## Grading {#grading}
+## Key Technical Decisions {#decisions}
 
 | Item | Verdict | Evidence (05/12/2026) |
 |---|---|---|

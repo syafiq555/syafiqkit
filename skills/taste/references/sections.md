@@ -151,9 +151,7 @@ game's world, feature cards and real platform icons. So:
   `deal.mjs --type software --kind gaming --has film,photo` when the art is supplied.
 - **The world and the crew carry the page, not the hero object** (section 1, One object): the
   hero object whole in the hero and two more sections at most; the world, the crew at their jobs,
-  the trailer frame and the screenshot strip carry the rest. Art the brief names gets its slot
-  either way (section 1, client slots): a trailer frame, the screenshot strip, key art on the
-  stage.
+  the trailer frame and the screenshot strip carry the rest. Art the brief names gets its slot either way (section 1, client slots): a trailer frame, the screenshot strip, key art on the stage.
 - **No art files** (the brief names art it does not supply, or none): the hero is **type-led over
   a photograph of the game's setting**, never an effect or a random object in its place. Search the
   place its world is set in, in plain words (`photos.mjs search "flooded coastal town at dusk"`, a
@@ -332,8 +330,7 @@ The nav is not a screen; `footer.closing` is one; a 2-screen section counts two.
   Lake District, a town) passes that region as `--place "<region as written>"`, and the landscape
   of that region leads, because a remote place is sold by where it stands (in testing: a remote
   guesthouse shown as a type band scored 3.5). The `statement` hero on `.ground-brand` only when
-  the library holds no frame of the region and no lead. Every frame is listed in the report as a
-  stand-in to replace; nothing on the page says so. **The count decides, not the trade:** after
+  the library holds no frame of the region and no lead. Every frame is listed in the report as a stand-in to replace; nothing on the page says so. **The count decides, not the trade:** after
   the words are repeated until `pick` answers "no new motif left" and a live search
   (`photos.mjs search --trade <trade>`, `photos.md`) has added the frames it finds that pass the
   full-size look, under 8 frames in all (the client's own included) is the short page, whatever

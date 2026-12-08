@@ -3,9 +3,7 @@
 Every page loads the micro-interaction layer: `<html data-motion>`, `assets/motion/motion.css`
 after `ui/cards.css`, `assets/motion/motion.js` (module) after `system.js` (`starter.html` has all
 three). **It is not optional:** never remove, skip or override it; if a check complains about it,
-fix the markup, not the layer. A missing or invisible hover layer is a fault on every kind (round
-C: a fintech, a cafe and a guesthouse page lost motion points because a hovered card or button
-showed no change), and since 2.5.1 so is a page without its hero entrance or its dealt moment. Give it markup to act on: a linked card is a `.card`
+fix the markup, not the layer. A missing or invisible hover layer is a fault on every kind, and so is a page without its hero entrance or its dealt moment. Give it markup to act on: a linked card is a `.card`
 holding its link (never `.m-nolift`), a photograph that leads somewhere is `<a class="m-zoom">`
 round its `<img>` (or `img.frame__img` inside a linked frame), buttons are `.btn`, links in
 running text `.link`. Shoot a hovered card and a hovered photograph at 1440 and see
@@ -213,8 +211,7 @@ House rule: a bit faster, and repeating.
 Colours still change; menus fade; a press shows as a deeper tone instead of a move; the tab
 indicator and the switch knob jump to their place; the tick appears at full size; the underline
 appears without travelling (`motion.css`, reduced motion: `transition-property` limited to
-opacity and colours on links, `.m-tab-ind`, `.m-switch::before`, `.m-check::before`). The hero
-stands as written. Every loop, effect, moment and scene shows its finished frame, marquees stand as a still row, numbers show their final text, pause buttons are hidden. On a
+opacity and colours on links, `.m-tab-ind`, `.m-switch::before`, `.m-check::before`). The hero stands as written. Every loop, effect, moment and scene shows its finished frame, marquees stand as a still row, numbers show their final text, pause buttons are hidden. On a
 phone card loops and effects hold their finished picture or poster, heavy canvases become stills,
 there are no hover states and no pointer simulations; the hero still enters, and the moments light
 enough for a phone run there (`moments.md`, The still rule), so a phone page moves in two places too.

@@ -7,8 +7,7 @@ kinds it suits (`types`: software, tech, gaming, product, service); `demo.html` 
 
 ## When a diagram, when a UI fragment
 
-- A diagram, when the point is how things connect: the tools it reads from, one input split into
-  parallel jobs, many sources into one place, two systems in sync, steps in order, regions.
+- A diagram, when the point is how things connect (the layout table below gives each shape).
 - A UI fragment (`assets/ui`), when the point is what the user sees or does: a drafted reply, a
   calendar, a dashboard. Never a diagram of a screen.
 - One diagram a section, two a page at most (tech; a product or service page one, held still). A
@@ -47,6 +46,15 @@ or a quote (`it's`) ends a single-quoted attribute, so then put the spec in a sc
 
 A spec that does not parse logs a `console.error` and leaves only the names it could read.
 
+## Labels plain
+
+- A tool by its name (Gmail, Zendesk), a step by its result (Reply drafted, Label printed), a place by its city. One to three words.
+- Real-looking numbers in `meta` (2,481, 14 ms).
+- No jargon nodes ("Orchestration layer", "AI engine"): the core is called what the product calls it.
+- Up to 8 spokes, up to 12 nodes in a card. Crowded means it should be a list.
+- No caption under the diagram. The card title says what it shows; `alt` in the spec says it for screen readers.
+- Tool marks in their own colours, never a letter in a circle. A core without an icon is a pill with its name.
+
 ## The builder page (the tool for building one fast)
 
 Open `assets/diagrams/lab.html` over http. Pick a page kind and a preset, edit the JSON (it redraws while you type) or use the controls
@@ -84,12 +92,3 @@ moves the folder.
   a section adds `glow`); `ground` sets it. On kind other (the one still diagram of a product or service page) set
   `"ground": "none"` and `"motion": {"pulse": "none"}`: pattern, glow and pulses are tech only. Size: a flat drawing takes the next size up when that fits; `"size": "band"` or `"card"` forces it.
 - Lines: hub spokes are straight rays from the core's rim (`"curve": "curve"`, `"elbow"` or `"swirl"` change them); flows bend in rounded elbows.
-
-## Labels plain
-
-- A tool by its name (Gmail, Zendesk), a step by its result (Reply drafted, Label printed), a place by its city. One to three words.
-- Real-looking numbers in `meta` (2,481, 14 ms).
-- No jargon nodes ("Orchestration layer", "AI engine"): the core is called what the product calls it.
-- Up to 8 spokes, up to 12 nodes in a card. Crowded means it should be a list.
-- No caption under the diagram. The card title says what it shows; `alt` in the spec says it for screen readers.
-- Tool marks in their own colours, never a letter in a circle. A core without an icon is a pill with its name.

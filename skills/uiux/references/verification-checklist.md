@@ -2,7 +2,7 @@
 
 Read this when a surface is about to be called done. A screenshot at one width in one state is where most misses hide.
 
-Take the looks in one batched round, confirm fixes in at most one more, then stop. Polishing past that without a named defect trades the reader's time for the reviewer's unease. The before capture and the approval render are not rounds.
+Take the looks in one batched round, confirm fixes in at most one more, then stop. Polishing past that without a named defect costs the reader time. The before capture and the approval render are not rounds.
 
 ## Scale by blast radius
 
@@ -10,7 +10,7 @@ A single-element fix checks the widths where it can break (usually phone and the
 
 ## Widths
 
-Look at 375px (phone), 768px (tablet) and 1280px (desktop) at minimum. At each: no horizontal overflow, no text truncated unexpectedly, images scale without stretching, navigation reflows (bottom tabs on the phone), touch targets stay at 44px, and long-form text stays within about 65 to 75 characters a line rather than running the width of a wide screen. On the phone, also look in landscape and at the largest system text size; both reflow the layout in ways portrait at default size never shows.
+Look at 375px (phone), 768px (tablet) and 1280px (desktop) at minimum. At each: no horizontal overflow, no unexpected truncation, images scale without stretching, navigation reflows (bottom tabs on the phone), touch targets stay at 44px, and long-form text stays within about 65 to 75 characters a line. On the phone, also look in landscape and at the largest system text size; both reflow layouts that portrait at default size never shows.
 
 **A layout sized to the screen is judged by height as well as width.** A pinned scroll scene, a sticky stage or a `100svh` hero holds fixed content in a box that shrinks with the viewport, and `overflow: hidden` clips the excess silently: a tall test phone (Pixel 7, 839px) passes while a 667px iPhone loses the top of the price and buries the link under a fixed bar. Look at 375×667 and 320×568 on the phone and 1366×650 on a laptop, and have a spec assert the key element sits below the header and the action is hit-testable. Measured 2026-10-20: a cinematic hero passed every width check and clipped its price at 375×667.
 
@@ -54,7 +54,7 @@ Every interactive element shows, visibly and distinctly:
 
 ## Craft states by name
 
-Eight details a vague ask ("make it pop", "polish") never names, so a build misses them unless they are checked by name. Each lives in a token or shared component, so one fix reaches every screen; a fix patched onto one page is the defect. Read when building or judging any screen, and name them in a builder's brief.
+Eight details a vague ask ("make it pop", "polish") never names, so a build misses them unless checked by name. Each lives in a token or shared component; a fix patched onto one page is the defect. Read when building or judging any screen, and name them in a builder's brief.
 
 - **Visual hierarchy**: one thing reads first. At most 3 type sizes, at most 2 elements large enough to dominate, at most 3 contrast steps, never colour alone; the order still reads in the blurred capture. Lives in the type and colour tokens.
 - **Proximity**: the gap between groups is clearly larger than the gap inside one; a label or heading sits nearer its own content than the next block, and an action sits by what it acts on. No source fixes a ratio, so the spacing scale decides; re-check groups at 375px. Lives in the spacing tokens and a layout component's gap options.

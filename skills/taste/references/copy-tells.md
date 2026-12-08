@@ -10,8 +10,7 @@ beside other tells).
 
 ## Why it happens
 
-A model picks the phrasing that fits the most pages, and tuning smooths it toward safe, positive,
-dense prose. The odd true fact gets replaced by a claim that fits any business. So the specific has to
+The odd true fact gets replaced by a claim that fits any business. So the specific has to
 come from the input (the brief, the client's words), never from style rules; and every rule that bans a
 habit needs a positive move beside it, or the model reaches for the nearest substitute.
 
@@ -45,8 +44,6 @@ habit needs a positive move beside it, or the model reaches for the nearest subs
   "the world of", "where X meets Y", "in the heart of" [copy-puffery]. Name the street or the thing.
 
 ## Second generation: the tells now
-
-These look like good copy, which is why they survive review.
 
 - **The house voice** (the meta tell). Warm, wry, modest, a little literary, for every client. Fix:
   a register from `copy-registers.md`, chosen per client.

@@ -1,20 +1,23 @@
 <!--LLM-CONTEXT
 Status: Reference
-Domain: plugin-maintenance/external-guidance/agent-and-edit-traps
+Domain: plugin-maintenance/external-guidance/agent-and-edit-traps; not here: how a rule's wording is judged (D63) → ../../doc-condensation/
+Gotchas (critical): a checker that reports everything broken is measuring itself (D-agent-broke-its-own-pointer-check); `.index()` on a recurring phrase edits the wrong place and still reads correct (D-scripted-anchor-matched-the-wrong-occurrence); self-report cannot measure context membership (D-a-model-that-declines-a-rule-reports-it-as-absent)
 Related: ../current.md (feature index — which file holds which decisions), applying-verdicts.md (sibling theme — verdict and source-grading decisions), reattach-ceiling.md (sibling theme — the ceiling passes these traps were found during), ../../doc-condensation/decisions/unhobble-rule-writing.md (D63, the measured prose-vs-value boundary)
-Last updated: 2026-10-10 — split by topic out of applying-verdicts.md; decision blocks moved verbatim, none reworded
+Last updated: 2026-12-09: restructured to the theme-file shape (Key Technical Decisions wrapper, heading anchors, Gotchas line, Domain not-here); 2026-10-10 — split by topic out of applying-verdicts.md; decision blocks moved verbatim, none reworded
 -->
 
-# External Guidance — Agent and Edit Traps
+# External Guidance — Agent and Edit Traps {#agent-and-edit-traps}
 
 Failures in how a check, an agent report or a scripted edit is trusted, found while applying verdicts to this plugin.
 
 ---
 
-### D-agent-broke-its-own-pointer-check — Three Agents Reported the Same Reference Missing Because Their Extraction Kept the Emoji — committed — 2026-08-20
+## Key Technical Decisions {#decisions}
+
+### D-agent-broke-its-own-pointer-check — Three Agents Reported the Same Reference Missing Because Their Extraction Kept the Emoji — committed — 2026-08-20 {#d-agent-broke-its-own-pointer-check}
 
 **Problem**
-A pointer audit reported 38 of 127 pointers broken, 30% of the corpus, with six named as actionable depth errors. Resolving all six by hand from their citing directories: every one existed. The agent had extracted paths from `` `📖 ../foo.md` `` without stripping the `📖`, then tested a path beginning with an emoji and a space — which cannot exist — and reported the miss as a defect of the file. Its stated reason ("emoji in path breaks resolution") reads as a real finding.
+A pointer audit reported 38 of 127 pointers broken, 30% of the corpus, with six named as actionable depth errors. Resolving all six by hand from their citing directories: every one existed. The agent had extracted paths from `` `📖 <parent>/foo.md` `` without stripping the `📖`, then tested a path beginning with an emoji and a space — which cannot exist — and reported the miss as a defect of the file. Its stated reason ("emoji in path breaks resolution") reads as a real finding.
 
 The first correction attempt had the identical bug, and `agent-setup/SKILL.md:157` already recorded that **two earlier subagents independently reported this same file missing when it exists**. Three separate agents, one cause, and the file was already carrying a note saying not to trust the report.
 
@@ -31,7 +34,7 @@ Second: a `📖` is decoration inside the backticks, not part of the path, so an
 **Status**: committed · **Reversible**: yes
 ---
 
-### D-scripted-anchor-matched-the-wrong-occurrence — A Python Edit Duplicated Half a Doc and Every Section Still Read Correct — committed — 2026-08-20
+### D-scripted-anchor-matched-the-wrong-occurrence — A Python Edit Duplicated Half a Doc and Every Section Still Read Correct — committed — 2026-08-20 {#d-scripted-anchor-matched-the-wrong-occurrence}
 
 **Problem**
 Updating this doc's Quick Start, a `python3` heredoc sliced on `s.index('**Gotchas that will trip you**:')`. That string appears twice — once in Quick Start, once in the body — so the "replacement" inserted a second copy of the front half instead of replacing anything. The file went 174 → 309 lines with `## Overview`, `## Critical Gotchas`, `## Bugs Fixed` and `## Last Session` each appearing twice, and a mangled `## Next Steps\`.` heading where two fragments met.
@@ -55,7 +58,7 @@ Structural repair is bounded by section inventory, not by reading: list every `^
 **Status**: committed · **Reversible**: yes
 ---
 
-### D-a-model-that-declines-a-rule-reports-it-as-absent — Four Probes Concluded a File Never Loaded While the Harness Was Printing "Loaded" — committed — 2026-08-20
+### D-a-model-that-declines-a-rule-reports-it-as-absent — Four Probes Concluded a File Never Loaded While the Harness Was Printing "Loaded" — committed — 2026-08-20 {#d-a-model-that-declines-a-rule-reports-it-as-absent}
 
 **Problem**
 Asked whether D17's five-week-old finding had since been fixed upstream, this session re-tested it and concluded the mechanism had changed for the worse: a `paths:`-scoped rule appeared to load *never*, even when a matching file was read in the same turn. Four headless (`claude -p`) probes agreed, each with a positive control showing a frontmatter-less rule loading normally. The conclusion was wrong, and it was about to be written into three skill files and a changelog correction sent to colleagues.

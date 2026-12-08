@@ -56,7 +56,7 @@ Measured 27/11/2026: the pick waited on "if got items ?". Directions were render
 
 ## Options built as HTML hid the real parts
 
-Measured 05/12/2026 on a shop page redesign: three directions were hand-written HTML on the app's own tokens, the user picked one, and a builder rebuilt it on the real components. The HTML showed a voucher ticket the app did not have. The real page reused the app's striped voucher chip, which the detector had flagged on the prototype; it shipped through three judged rounds until the user said it "looks like ai". The real page also had states the prototype never showed (a one-category shop, an empty shop, a search with no hits). As copies of the real page on a local-only route, the options would have shown the real chip and those states before the pick, and the pick would not have needed a rebuild.
+Measured 05/12/2026 on a shop page redesign: three directions were hand-written HTML on the app's own tokens, the user picked one, and a builder rebuilt it on the real components. The HTML showed a voucher ticket the app did not have. The real page reused the app's striped voucher chip, which the detector had flagged on the prototype; it shipped through three judged rounds until the user said it "looks like ai". The real page also had states the prototype never showed (a one-category shop, an empty shop, a search with no hits). Copies of the real page on a local-only route would have shown the real chip and those states before the pick, so no rebuild.
 
 ## Every design skill runs when asked for all
 

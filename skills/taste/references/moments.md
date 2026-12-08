@@ -135,7 +135,7 @@ The host is a section of the page (or, for the text moments, the headline or the
 mark it as the moment's header comment shows (`data-moment="<id>"`, options in `data-moment-opts`).
 Every section stays one or two screens tall (`layout-v4.md`, `--h`), live and at rest, but the two
 chapters moments: `photo-chapters` is (hold + 1) screens live (three for three chapters, four for
-four or five; write no `--h` and no `data-screen` on it: the checker and the layout check both read a
+four or five; write no `--h` and no `data-screen` on it: the checker reads a
 live photo-chapters section as whole screens, four at most) and both are as tall as their content at rest. A transition's
 host is the whole section that sits on the new ground, a statement moment is one section with its h2
 first, a marquee or counter row merges into the section above as its last row. In `<head>`, the one line plus a `modulepreload` for
@@ -170,7 +170,7 @@ model.
 - **No random effects as you scroll.** A scroll moment is scrubbed to the scrollbar inside its own
   section, which stays one or two screens tall (`photo-chapters` three or four), and does one purposeful thing; at the section's top
   and bottom it shows a finished state (every transition and `letters-assemble` finish before the
-  section's top is a fifth of the screen down), so each judge tile shows one whole section. No card,
+  section's top is a fifth of the screen down). No card,
   row or tile ever enters on scroll. `consistency.mjs` reports a scroll finding inside the dealt
   `[data-moment]` section; that one is expected, any other is a fault.
 - **Content is readable without the motion:** the words are in the HTML, in their finished place; a

@@ -124,8 +124,8 @@ node -e "const fs=require('fs'),f='.taste-skill/scenes-history.json';let h=[];tr
 ```
 
 When the dealt scene's `needs` turn out unmet, deal again without that id; none when no id is
-left. A scene is the hero only when its `restH` is 1; the three hero scenes rest in two screens
-today, so they go below the dealt hero as a two-screen section (`scenes.md`, Who gets one). Never
+left. A scene is the hero only when its `restH` is 1 (`scenes.md`, Who gets one). A scene whose
+`restH` is 2 (today all three hero scenes) goes below the dealt hero as a two-screen section. Never
 a scene with a moment its `avoidMoments` (in `index.json`) lists, or with its twin: pass the scene
 as `--scene <id>` to the moments deal, and `pick` leaves out its avoidMoments and twins itself.
 Markup and checks: `scenes.md`.

@@ -4,6 +4,8 @@ The app-screen pipeline from tasteskill v2.1 by Leonxlnx (https://github.com/Leo
 
 It was copied here on 22/11/2026, byte for byte from syafiqkit's `taste` skill as it stood then, including that skill's local patches (colour-scheme emulation and the Playwright Chromium fallback in `scripts/lib/cdp.mjs`, `scripts/inspect.mjs` and `scripts/scenes.mjs`; the Waterline headline fix in `library/heroes.json`). The `taste` skill moved to upstream 2.5.1 the same day, which rebuilt it around company websites and dropped this pipeline. `uiux` depends on it to deal app directions and inspect app screens, so it lives here now.
 
+`references/app-screens.md` has since been edited in place (condensed, then unhobbled in the 09/12/2026 refresh), so it no longer matches that copy byte for byte. The scripts, library and assets were not changed by that refresh.
+
 ## What is used
 
 - `scripts/draw.mjs --app` (with `scripts/lib/app-draw.mjs` and `library/app.json`): deals two or three directions for screens inside an app. `references/app-screens.md` explains the sheet; where it says `<skill>`, read this `app-kit` folder.

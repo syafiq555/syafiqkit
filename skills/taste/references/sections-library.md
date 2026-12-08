@@ -1,8 +1,8 @@
 # Section library
 
-The recipe of every section id in `sections.md`. Read only the recipes you use. Each gives the job,
-the numbers at 1440 and 390, the copy with an example, the visual, the motion and the mistakes the
-checker or a reviewer catches. A place page follows `sections.md` section 4 wherever it differs.
+The recipe of every section id in `sections.md`; read only the ones you use. Each gives the job, the
+numbers at 1440 and 390, the copy with an example, the visual, the motion and the mistakes a checker
+or reviewer catches. A place page follows `sections.md` section 4 wherever it differs.
 
 ## What every recipe assumes
 
@@ -186,8 +186,8 @@ it, leave proof out; never invent it.
 
 ## logo-row
 
-**Job and use.** Real organisations that use the product, docked under the hero's content (software
-and product only): only the client's real customers whose logos may be shown.
+**Job and use.** Logos of the client's real customers, where they may be shown, docked under the hero's
+content (software and product only).
 
 **At 1440.** The hero's docked row (`layout-v4.md`, at most 96px): `p.t-small.muted` (14px, grey,
 on the left line, 24px above the row), then `.logos`, one row from x 80 to 1360: up to six logos
@@ -1030,7 +1030,7 @@ app-frame (the invoice list in `window` beside the open invoice's thread with it
 features-2x2 (the card ground; `notify` payments matched, `toggles` reminder rules, a lanes
 diagram for one invoice split to three ledgers, `chat` a client's question), the statement with
 `word-highlight` (its own one-screen section), split-text-left (`files` with real receipts, the lit
-ground plain), tabs-tour on the dark band, integrations (a `fanin-warehouse` diagram card with the real icons on its spokes, beside its text),
+ground plain), tabs-tour on the dark band, integrations (the `fanin-warehouse` diagram card, beside its text),
 pricing-three, faq, footer.closing. No logo row: the brief names no
 customers; no quote either.
 
@@ -1087,8 +1087,7 @@ trailer on the store page the brief gives); the world: a second frame full bleed
 the h2 above it; what you do: the screenshot strip as three open cards, each a verb over one
 stand-in frame, 16:9 (client-slots); a section holding the dealt moment; platforms with the real
 store icons; faq; footer.closing. The one effect, when dealt, stands in a section of its own,
-never on a photograph. Nothing says "stand-in"; each slot names the client's file in its comment.
-The report names every stand-in and the art to replace it. A rendered sloop and pier
+never on a photograph. Nothing says "stand-in"; each slot names the client's file in its comment. The report names every stand-in and the art to replace it. A rendered sloop and pier
 (`effects-objects.md`, Product renders) only when the brief asks for 3D.
 
 ## Place

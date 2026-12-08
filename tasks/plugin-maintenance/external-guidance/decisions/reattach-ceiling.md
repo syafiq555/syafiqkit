@@ -1,17 +1,20 @@
 <!--LLM-CONTEXT
 Status: Reference
 Domain: plugin-maintenance/external-guidance/reattach-ceiling
+Gotchas (critical): a pointer correct in a SKILL.md can be one `../` short one directory down, so check it by resolving, not reading; folding a table into prose drops the rows whose case lives only in the table
 Related: ../current.md (feature index — which file holds which decisions), applying-verdicts.md (sibling theme — verdict and source-grading decisions, including the D-source-6 mechanism grading that opened this ceiling work), agent-and-edit-traps.md (sibling theme — agent and scripted-edit traps from the same passes), ../../doc-condensation/decisions/unhobble-rule-writing.md (D63, the measured prose-vs-value boundary)
-Last updated: 2026-10-10 — split by topic out of applying-verdicts.md; decision blocks moved verbatim, none reworded
+Last updated: 2026-12-09 (theme-file shape: title, Key Technical Decisions wrapper, anchors on the six D- headings, Gotchas line; decision text unchanged except the one shared-folder pointer rewritten as code text). Split by topic out of applying-verdicts.md on 2026-10-10, decision blocks moved verbatim
 -->
 
-# External Guidance — The Re-Attach Ceiling
+# External Guidance: The Re-Attach Ceiling
 
 What the 5,000-token post-compaction ceiling does to a skill, and how the corpus was brought back under it.
 
 ---
 
-### D-ceiling-found-not-yet-cleared — Four Skills Exceed the Re-Attach Ceiling and Only One Was Reduced — committed — 2026-08-20
+## Key Technical Decisions {#decisions}
+
+### D-ceiling-found-not-yet-cleared — Four Skills Exceed the Re-Attach Ceiling and Only One Was Reduced — committed — 2026-08-20 {#d-ceiling-found-not-yet-cleared}
 
 **Problem**
 The 5,000-token post-compaction ceiling (D-source-6-harness-drift) was adopted as a fact, and the same pass that adopted it added content to five skills. Measured after: `done` ~9.9k, `update-claude-docs` ~8.2k, `task-summary` ~6.2k, `unhobble-instructions` ~5.9k, `agent-setup` ~5.4k — the last of which this pass pushed over the line itself, from ~4.9k.
@@ -35,7 +38,7 @@ Chosen: state the overage as an open finding rather than clear it here. The rema
 **Status**: committed · **Reversible**: yes · Open: four skills remain over · **Superseded by D-ceiling-cleared** (kept: records what the interim state was and why the staged approach was taken)
 ---
 
-### D-pointers-are-suggestions — Progressive Disclosure Has No Loader, and the Only Levers Are Path and Phrasing — committed — 2026-08-20
+### D-pointers-are-suggestions — Progressive Disclosure Has No Loader, and the Only Levers Are Path and Phrasing — committed — 2026-08-20 {#d-pointers-are-suggestions}
 
 **Problem**
 The corpus routes content behind `📖` pointers on the strength of D55's progressive-disclosure verdict, and D-deferral-is-not-delivery already found the follow-through rate poor. What neither established is the *mechanism*, which turns out to decide everything: there is no loader. Verified against `code.claude.com/docs/en/skills.md` — a SKILL.md has no `@path` import, no frontmatter field, no naming convention that pulls a companion file in. Anthropic's entire recommendation is a markdown link stating what the file holds and when to read it. A subagent's `skills:` field preloads whole SKILL.md bodies and still does not reach their reference files.
@@ -62,7 +65,7 @@ Chosen: treat extraction as a trade of certainty for tokens rather than a free w
 **Status**: committed · **Reversible**: yes · Verified live 2026-08-20
 ---
 
-### D-reorder-beats-extract — Where a Cut Falls Decides More Than How Far Over You Are — committed — 2026-08-20
+### D-reorder-beats-extract — Where a Cut Falls Decides More Than How Far Over You Are — committed — 2026-08-20 {#d-reorder-beats-extract}
 
 **Problem**
 Five skills sit over the 5,000-token ceiling and the obvious response is to extract until each fits. Measured, the overage turned out not to be the thing that hurts. `unhobble-instructions` is 880 over and loses three trailing scope notes; `done` was 3,281 over and lost its exit gate, its output template and Step 5 — the verification *and* the deliverable. Same units, incomparable damage.
@@ -88,7 +91,7 @@ For `done`, that meant stating the contract — the six Output rows, that each r
 **Status**: committed · **Reversible**: yes · Open: four skills still over, none losing a guard
 ---
 
-### D-ceiling-pass-two — Every Over-Ceiling Skill Now Loses Procedure Instead of a Guard — committed — 2026-08-20
+### D-ceiling-pass-two — Every Over-Ceiling Skill Now Loses Procedure Instead of a Guard — committed — 2026-08-20 {#d-ceiling-pass-two}
 
 **Problem**
 D-reorder-beats-extract established the method on `done` and left four skills untreated, each losing something different: `update-claude-docs` lost Steps 3-6 *and* all three alternate modes (a six-step skill keeping two), while `agent-setup` lost a descriptive Output section that costs nothing.
@@ -108,12 +111,12 @@ Chosen: apply the diagnostic per file and let it pick the treatment, rather than
 **Consequences**
 - **All five now lose procedure rather than a guard**, which is the state worth holding. `done` and `update-claude-docs` also tell their reader that a missing back half *is* the compaction, converting a silent loss into a detectable one.
 - **Set totals rose in every case** (`update-claude-docs` 32,651 → 37,155 across its set), so every relocation has a named destination.
-- **The extraction introduced a depth error in the file it created** — a `../_shared/` pointer correct in a SKILL.md and wrong one directory down — written by a session that had just documented that exact trap two hours earlier. Caught by resolving rather than reading. This is the third instance of the shape in this corpus and the argument for the mechanical check over the rule.
+- **The extraction introduced a depth error in the file it created** — a pointer to the shared folder (`skills/_shared/`) correct in a SKILL.md and one `../` short one directory down — written by a session that had just documented that exact trap two hours earlier. Caught by resolving rather than reading. This is the third instance of the shape in this corpus and the argument for the mechanical check over the rule.
 
 **Status**: committed · **Reversible**: yes · Open: five skills over, none losing a guard · **Superseded by D-ceiling-cleared** (kept: records what the interim state was and why the staged approach was taken)
 ---
 
-### D-ceiling-cleared — All 32 Skills Under the Re-Attach Ceiling — committed — 2026-08-20
+### D-ceiling-cleared — All 32 Skills Under the Re-Attach Ceiling — committed — 2026-08-20 {#d-ceiling-cleared}
 
 **Problem**
 Five skills remained over 5,000 tokens after the reordering pass, which had fixed *what* they lost without changing *that* they lost it. Getting under required real relocation, which is where `condense-task-doc`'s over-cutting incident happened.
@@ -145,7 +148,7 @@ Handled inline instead where the gap was small: `agent-setup` (−431) and `unho
 **Status**: committed · **Reversible**: yes · Closes the ceiling work opened by D-source-6-harness-drift
 ---
 
-### D-ceiling-crept-back — `done` and `ship` Grew Back Over the Ceiling and a Three-Pass Refresh Cleared Them — committed — 2026-11-17
+### D-ceiling-crept-back — `done` and `ship` Grew Back Over the Ceiling and a Three-Pass Refresh Cleared Them — committed — 2026-11-17 {#d-ceiling-crept-back}
 
 **Problem**
 D-ceiling-cleared held for three months, then incident-driven additions pushed `done` to 5,018 and `ship` to 5,167 tokens (cl100k_base), with `read-summary` at 4,784. Both overages cut the Output template, the last section and the one that shapes the reply.
@@ -160,6 +163,7 @@ Chosen: `refresh-instructions` on each skill (restructure, condense, unhobble on
 - **Folding a table into prose loses the rows whose case exists only in the table.** `ship`'s Edge Cases row "Sub-repo already pushed but root not: push only unpushed repos" was the only handling of a clean sub-repo beside a dirty root, because Step 1 says "if all are clean". The condense dropped it as covered; the `/done` product reviewer caught it, and Step 1 now checks every repo for unpushed commits.
 - **The unhobble repair "write the exception into the rule's own sentence" can itself write a licence.** On `read-summary`'s decision-first rule the pass added "(A question with no real choice behind it is not one…)" inside the sentence `judgement` quotes, the same softening reverted on 2026-08-14 in another shape. Reverted by hand; a protected rule needs "no exception added beside it", not only "verbatim".
 - **A wording-only refresh still drops reasons that change behaviour at the margin**: the `/quick-done` "say so", "no `remote` CLI", "or team update" on the Chat-space trigger, and the read-summary stash rule's reason for living in a doc-reading skill. The product reviewer, briefed to compare against `git show <commit>^`, found all six; the code reviewer found the same set as low severity.
+- **The 2026-09-11 reopening (five skills over) had three defects in its passes**, each in a report that read careful: a `read-summary` rule loosened, a `haiku` pointer deleted, and a house-style rule dropped as "stated elsewhere" (false off-repo).
 - Headroom is now 440 to 780 tokens per skill. The next incident added to `done` or `ship` should go to a reference with a one-line rule inline.
 - **Recurred 02/12/2026 (1.510.44):** `score-loop` 5,174, `casual-message` 5,171 and `done` 5,006 had crossed again through incident-driven additions; the `/task-docs` list showed each cut landing in its closing section. A three-pass refresh brought them to 3,649, 4,875 and 4,373. A fresh reviewer after condense found 9 deleted reasons that changed behaviour at the margin (3 in `score-loop`, 6 in `casual-message`, such as "a note saying share it first is read after the message has gone"); Pass 3 restored them. `done`'s Output template now lives only in `references/output-structure-rules.md`. `casual-message` has about 125 tokens of headroom, so its next incident goes to `references/incidents.md` with a one-line rule inline.
 

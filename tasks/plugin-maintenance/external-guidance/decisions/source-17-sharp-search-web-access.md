@@ -1,4 +1,14 @@
-# Source #17: sharp-search and how others read blocked sites {#source-17}
+<!--LLM-CONTEXT
+Status: ✅ Graded 04/12/2026; built as `tools/webread-mcp`, on for Syafiq only
+Domain: plugin-maintenance/external-guidance (web access, source #17); not here: the webread tool's code and its own task doc → ../../../../tools/webread-mcp/
+Gotchas (critical):
+  - sharp-search's 66% vs 69% benchmark is one run with a phrase oracle: directional only
+  - Reddit threads answer bot agents with a 344-character stub; `old.reddit.com/<path>/.json` with a bot agent returns the full post
+Related: `../current.md` (index), `../../../../tools/webread-mcp/tasks/server/current.md` (the tool built from this record)
+Last updated: 2026-12-09 (restructured to theme-file shape; no content change)
+-->
+
+# Web access: source #17, sharp-search and how others read blocked sites {#source-17}
 
 Date: 04/12/2026. Source: Syafiq asked to "see how sharp search works", research how others read sites a normal fetch cannot (Shopee, Lazada, TikTok, Reddit and the like), and how to make Claude Code use our own tool instead of the built-in one, with "don't blindly follow, not everything they do is good". Researched by seven haiku agents (three on the sharp-search code, one on our own research flow, three surveys) and one docs agent; every figure below was re-checked by the main session against the code, `gh api` or a curl of the page before it was used. What got built is `tools/webread-mcp/` (its own task doc: `tools/webread-mcp/tasks/server/current.md`).
 
@@ -50,7 +60,9 @@ Paid services (vendor pricing pages, re-checked where noted): Exa "$4 per 1k" an
 
 Mechanism facts are in `.claude-companions/shared/CLAUDE-mechanics.md` § Where a rule goes (plugin `PreToolUse` hooks fire inside subagents; no plugin can ship a deny rule; `alwaysLoad` keeps an MCP tool beside the built-ins). Offered: a plugin hook that refuses WebFetch and WebSearch, the hook plus a user deny rule, or a gentle nudge. Syafiq picked "Gentle nudge only". Result: in three fresh `claude -p --model sonnet` sessions every one called `read_page` first, unprompted.
 
-## Syafiq's decisions (04/12/2026) {#decisions}
+## Key Technical Decisions {#decisions}
+
+Syafiq's decisions of 04/12/2026.
 
 | Question | Answer |
 |---|---|

@@ -1,8 +1,11 @@
 <!--LLM-CONTEXT
 Status: built 22/11/2026; score loop stopped after round 2 (both judges 20/20)
-Domain: plugin-maintenance/external-guidance (source #13: Syafiq's own UI sessions plus a 2026-11 design-skill survey)
+Domain: plugin-maintenance/external-guidance (source #13: Syafiq's own UI sessions plus a 2026-11 design-skill survey); not here: the `uiux` skill's own procedure and checks → ../../skill-authoring/
+Gotchas (critical): `check-render.mjs` marks card-in-card, truncation and uneven cards WARN, so a PASS can hide them (`#rounds`). The polish session in round 1 skipped the probe and never opened its own captures. The owner's "No hook" choice stands (`#decisions`).
 Related: `../current.md`, `source-11-design-skills.md` (`#vendored` routing, the reverted merge), `source-12-motion-and-composition.md`
+Last updated: 2026-12-09 (theme-file shape: header gotchas and last-updated added). Before that, 22/11/2026: 1.465.1 refresh of `uiux/SKILL.md`.
 -->
+
 
 # Source #13: UI handling, from the user's own sessions
 
@@ -22,7 +25,7 @@ In 41 of 106 frontend sessions (39%) no image was read after the last frontend e
 
 Survey gaps found, all four addressed below: no token-governance lint (Tinte's `lint` exits 1 on an untokened colour, github.com/Railly/tinte); vendored `impeccable` 4.8.2 and `taste` 2.1 behind upstream (github.com/pbakaus/impeccable/releases/tag/skill-v4.10.0; github.com/Leonxlnx/taste-skill, 2.5.1); no deterministic project-design probe (shadcn's `info --json`, ui.shadcn.com/docs/skills); render, score, revise not wired to UI (StyleSeed's gate, github.com/bitjaru/styleseed, self-reported: rules alone -3.7, rules plus gate +5.3).
 
-## Decisions {#decisions}
+## Key Technical Decisions {#decisions}
 
 | Decision | Rationale |
 |---|---|

@@ -1,6 +1,6 @@
 <!--LLM-CONTEXT
 Status: Reference
-Domain: plugin-maintenance/external-guidance/grading-method
+Domain: plugin-maintenance/external-guidance (grading-method); not here: density and arrival-rate decisions (D50, D54) → ../../doc-condensation/
 Gotchas (critical — full list in each ADR's Consequences):
   - Generic advice describes a different SYSTEM, not just a different opinion — match assumed dynamics before weighing merits (D55)
   - A raw duplication count is not duplication — a shared FORMAT counts identically to a duplicated RULE; open three (D55)
@@ -8,17 +8,19 @@ Gotchas (critical — full list in each ADR's Consequences):
   - Provenance and staleness are different tests — run both, neither substitutes (D56)
   - An agent's finding is a hypothesis whose line numbers are usually right even when the claim is wrong (D59)
 Related: ../current.md (feature index), applying-verdicts.md (sibling theme — what happens when a verdict is acted on), reattach-ceiling.md, agent-and-edit-traps.md, house-style-ownership.md (sibling themes split out of applying-verdicts.md on 2026-10-10), ../../doc-condensation/current.md (owns D50/D54, the density decisions this method consumes)
-Last updated: 2026-10-10 — Related now names the sibling files split out of applying-verdicts.md; 2026-08-20 — split out of current.md when it reached 294 lines, ahead of grading source #6
+Last updated: 2026-12-09: restructured to the theme-file shape (Key Technical Decisions wrapper, heading anchors, Domain not-here); 2026-10-10 — Related now names the sibling files split out of applying-verdicts.md; 2026-08-20 — split out of current.md when it reached 294 lines, ahead of grading source #6
 -->
 
-# External Guidance — The Grading Method
+# External Guidance — The Grading Method {#grading-method}
 
 How a piece of outside advice becomes a per-claim verdict: the four verdicts, the measure-before-judging step, and the two additions a generated tool report needs.
 
 ---
 
 
-### D55 — Grade External Guidance Per-Claim Against Local Evidence; a Rejected Claim Needs a Named ADR — committed — 2026-07-27
+## Key Technical Decisions {#decisions}
+
+### D55 — Grade External Guidance Per-Claim Against Local Evidence; a Rejected Claim Needs a Named ADR — committed — 2026-07-27 {#d55}
 
 **Problem**
 Anthropic's Claude-5 context-engineering article makes 9 discrete claims, led by "we removed 80%+ of Claude Code's system prompt with no performance loss — let Claude use judgement." Taken as a whole it reads as authoritative and actionable. Taken claim-by-claim, 4 were already adopted here, 1 was false against the installed tooling, 2 were refuted by this plugin's own measurements, and only 2 were genuinely actionable. There was no method for reaching that split, and no home for the result — so the next arrival of similar advice would restart from impressions.
@@ -39,7 +41,7 @@ Chosen: grade each claim discretely with one of four verdicts — **adopt**, **a
 
 **Status**: committed · **Reversible**: yes
 
-### D56 — A Tool's Audit Report Is Graded Like Any Other Guidance; Re-Measure Its Numbers and Check Which Tree It Ran In — committed — 2026-07-27
+### D56 — A Tool's Audit Report Is Graded Like Any Other Guidance; Re-Measure Its Numbers and Check Which Tree It Ran In — committed — 2026-07-27 {#d56}
 
 **Problem**
 An in-session `/doctor` run produced a 10-check health report — memory-file sizes, plugin/MCP usage counts, hooks, context weight, denied commands. Unlike prose advice it arrives already shaped as a to-do list, with a table column literally headed *Verdict* and one row marked **Remove**. Every flag it raised about live state — the global CLAUDE.md trim candidate, its growth rate, the `posthog-mcp` removal — was measured before the report reached this session. Acting on the list as given would have meant trimming a file already fixed and disabling a server used three days earlier.
@@ -61,7 +63,7 @@ Chosen: run a tool report through D55's four verdicts unchanged, with **two addi
 
 **Status**: committed · **Reversible**: yes
 
-### D59 — Point the Method Inward: the Corpus Is Graded Like Any Other Source, and an Agent's Finding Is a Hypothesis Until Its Cited Lines Are Re-Read — committed — 2026-07-27
+### D59 — Point the Method Inward: the Corpus Is Graded Like Any Other Source, and an Agent's Finding Is a Hypothesis Until Its Cited Lines Are Re-Read — committed — 2026-07-27 {#d59}
 
 **Problem**
 Nothing could grade the whole skill corpus. `update-plugin` Step 3a grades ONE file when a session touches it; `/done` Gate B measures only the files that session edited. Both are per-file by construction, so corpus-wide drift is invisible to them — and a request to "audit all our skills" had no method behind it, only impressions. Measured before grading: 24 skills, emphasis 235 corpus-wide, 10 of 24 with a `references/` dir, and a 7-day arrival of **added 833 / removed 346 / net +487 — 2.41:1 across 22 commits**, worse than the +418 that made D50 reject re-condensing.

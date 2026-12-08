@@ -1,16 +1,14 @@
 # Copy voice
 
 The copy layer. `copy.md` holds the rules every page keeps: the five rules, the contacts, nothing
-invented. This file decides what the words say and how they sound, so two pages for two clients never
-read like one writer. Read it at step 2, before the first sentence; `copy-tells.md` and
+invented. This file decides what the words say and how they sound. Read it at step 2, before the first sentence; `copy-tells.md` and
 `scripts/copy-lint.mjs` check the result at step 6. The other three files: `copy-moves.md` (the move for
 each part of the page), `copy-registers.md` (the voices to choose from), `copy-tells.md` (what gives
 model copy away).
 
 ## Why model copy reads as model copy
 
-The old slop is mostly gone: no "elevate", no "seamless", few em dashes. The new slop looks like good
-copy, used the same way on every page:
+The new slop looks like good copy, used the same way on every page:
 
 - **One voice for every client:** warm, wry, modest, a little literary, mildly against big companies. A
   CI tool and a yoga studio sound alike.

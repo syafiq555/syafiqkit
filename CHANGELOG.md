@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.575.6
+
+**`/uiux` and `/taste` tidied: same rules, less to read.** A restructure, condense and unhobble pass over both skills and their references, with fresh reviewers restoring every rule a pass dropped.
+- `/uiux`'s main file is about 350 tokens lighter, so it has room again before the point where a long session drops its tail. Every rule stayed; detail moved into the references it already pointed to.
+- `/uiux` now points screens with figures, charts or tables at its app-screen rules for KPIs, charts and tables, which nothing led to before.
+- `/taste` is vendored and was already tight: four sections moved to reader order, a little repetition cut, nothing a script reads renamed.
+- Nothing to re-run. Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.575.5
 
 **`/uiux`'s layout check measures a whole-row link by its row only when the row really is a row.** The box it covers must be at most one and a half screens tall and hold no other button or link; otherwise the link is measured by its own size, so a tiny link stretched over a whole page is still caught. Nothing to re-run.

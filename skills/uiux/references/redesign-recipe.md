@@ -2,16 +2,6 @@
 
 Every design pass in `uiux` (polish, redesign, new screen, review fix) runs this recipe, on customer screens and on admin screens alike: admin users are people doing a job too, so the thinking is the same and only the extras are trimmed. It is distilled from Mahsa Nasiri's (@uidesignmahsa, mavelo.io) 22 app redesigns catalogued on 08/12/2026 (how often she says each step is counted under the table below), and checked against admin design systems and NN/g research (§ Sources). Her images are not stored here: each example links to her post, so open it to see the before and after.
 
-## Contents
-
-- Find your example (start here)
-- The seven steps, with the admin form of each
-- What admin screens add
-- Her look: when it fits
-- Examples, one block per screen
-- How she shows a redesign
-- Sources
-
 ## Find your example {#find}
 
 Match the screen you are designing to the job it does, then open that block in § Examples. Two or three blocks that agree on a move make it a convention; one is an idea. When two blocks disagree, take the one whose job is nearer yours, then drop any whose "Not when" describes your screen; if both still fit, build both and let the user pick from the pair.
@@ -106,7 +96,7 @@ Her look is in the app-kit library as the `glance-first` style (`../app-kit/libr
 
 ## Examples, one block per screen {#examples}
 
-Each block: the post, the job in her words where she says it, what was wrong, the moves (concrete enough to rebuild), the look, when not to use it, and the admin reading. "Not when" is mostly inferred from the move, since she rarely says.
+Each block: the post, her job (her words, where she says it), what was wrong, the moves (concrete enough to rebuild), the look, not-when, the admin reading. Not-when is mostly inferred: she rarely says it.
 
 ### Shop home: Amazon {#ex-amazon-home}
 [DfxPer4DPgD](https://www.instagram.com/p/DfxPer4DPgD/) · "With the category and price you can read at a glance" · wrong: in the premium row, product names were cut off.
@@ -219,7 +209,7 @@ Each block: the post, the job in her words where she says it, what was wrong, th
 - The trailer plays full screen, title and tags over its bottom edge; a white "Play S7 Episode 1" pill with download and My List in one row under it.
 - Swiping up slides a dark details card over the still-playing, blurred trailer.
 - Episodes as a horizontal row: 16:9 thumbnail, title, runtime, download icon.
-- Sizes (measured on a full frame scaled to a 390pt phone, as in § Her look; plus or minus 2pt): title about 34pt; tag chips about 22pt tall; Play pill about 52pt tall and about 60% of the width, its two round companions about 52pt; description card radius about 20pt; tabs (Episodes, More Like This, Trailers & More) about 17pt with a short red bar under the active one; episode thumbnail about 110 by 62pt.
+- Sizes (measured as in § Her look): title about 34pt; tag chips about 22pt tall; Play pill about 52pt tall and about 60% of the width, its two round companions about 52pt; description card radius about 20pt; tabs (Episodes, More Like This, Trailers & More) about 17pt with a short red bar under the active one; episode thumbnail about 110 by 62pt.
 - Look: dark, 12px cards, pill buttons. Not when: the title has no trailer. Admin reading: a record whose media is the subject (a product listing under review, an uploaded document) leads with that media, its one action as a pill right under it (Approve where Netflix has Play) and the two next-most-used actions as round icon buttons beside it.
 
 ### Media home: Spotify {#ex-spotify}
@@ -244,7 +234,7 @@ Each block: the post, the job in her words where she says it, what was wrong, th
 - Layout, top to bottom: channel photo with name and Subscribed over it · text tabs · Latest grid · featured-series cards · playlist row · podcast card · floating menu bar.
 - A full-bleed channel photo with the name and a Subscribed pill over it; tabs as plain text with no underline bar, a small dot under the active one.
 - Latest as a grid mixing uploads, playlists and the podcast; big featured-series cards; the podcast as its own card with a listen button.
-- Sizes (measured on a full frame scaled to a 390pt phone, as in § Her look; plus or minus 2pt): section titles ("Playlists", "Channels you may like") about 18pt semibold with a chevron at the right; playlist thumbnails about 170 by 95pt, radius about 13pt, item count in a dark chip on the corner; podcast card about 73pt tall with a square listen button at its right; suggested-channel cards about 200 by 240pt on a blur of the channel's colour, a 40pt Subscribe pill at the foot; a floating bottom bar about 260 by 58pt with a dot under the active icon.
+- Sizes (measured as in § Her look): section titles ("Playlists", "Channels you may like") about 18pt semibold with a chevron at the right; playlist thumbnails about 170 by 95pt, radius about 13pt, item count in a dark chip on the corner; podcast card about 73pt tall with a square listen button at its right; suggested-channel cards about 200 by 240pt on a blur of the channel's colour, a 40pt Subscribe pill at the foot; a floating bottom bar about 260 by 58pt with a dot under the active icon.
 - Look: dark, 12px cards. Not when: a brand with nothing to feature. Admin reading: an account page leads with who it is (name, status, plan) at size, not a thin header.
 
 ### Inbox: Gmail {#ex-gmail}
@@ -262,7 +252,7 @@ Each block: the post, the job in her words where she says it, what was wrong, th
 - Round glass buttons in the top corners over a full-width photo; a large "Chats" title with "1 unread from" under it.
 - One glass search bar; filter pills on a tinted fill with no border (All filled green, "Unread 1", Favorites, Groups, "+").
 - The unread chat lifted into a rounded card with a green dot; other chats stay plain rows; a floating tab bar.
-- Sizes (measured on a full frame scaled to a 390pt phone, as in § Her look; plus or minus 2pt): the photo fills about the top 45% of the screen; "Chats" about 40pt in a light weight, its "1 unread from …" line about 22pt light; glass corner buttons about 44pt; search bar about 50pt tall; filter pills about 40pt tall; avatars about 50pt; the unread card's radius about 20pt.
+- Sizes (measured as in § Her look): the photo fills about the top 45% of the screen; "Chats" about 40pt in a light weight, its "1 unread from …" line about 22pt light; glass corner buttons about 44pt; search bar about 50pt tall; filter pills about 40pt tall; avatars about 50pt; the unread card's radius about 20pt.
 - Look: dark, 20px cards, full pills. Not when: a dense inbox that must scan many rows. Admin reading: the one row that needs attention is lifted into a card above the plain rows.
 
 ### Notifications: LinkedIn {#ex-linkedin}

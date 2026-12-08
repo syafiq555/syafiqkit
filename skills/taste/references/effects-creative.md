@@ -44,8 +44,7 @@ A laptop's graphics chip shares about 2 GB with everything else; too many live c
   more than one context at a time. Never leave a still effect mounted with its frame loop running,
   and never give a still to a pause button (Play would start its loop).
 - **Screenshots wait for the stills.** On a CPU renderer each still takes about a second (a new
-  context, its shader compiled, one frame), so a screen captured a fixed time after a scroll catches
-  some blank and a panel cut by two screens comes out half lit. While stills near the screen have no
+  context, its shader compiled, one frame), so a screen captured a fixed time after a scroll catches some blank and a panel cut by two screens comes out half lit. While stills near the screen have no
   picture yet, `<html data-cx-baking="n">` says how many. A screenshot must wait until it is gone;
   `shoot.mjs` and `consistency.mjs` do not wait on it yet, so shoot a page with stills (filled stats,
   type in an effect, painted panels) with `--wait 1500` and look for unfilled digits before judging.
@@ -56,13 +55,12 @@ A laptop's graphics chip shares about 2 GB with everything else; too many live c
   a loop that runs on its own for more than about 5 s has a pause button.
 - What holds a context on a page: `fx-dither-object` (20 fps), `fx-prompt`, `fx-globe`, `fx-avatar`
   and `fx-progress`, each only while near the screen; `fx-button` only while
-  pointed at (freed 4 s later), `fx-search` only while focused. A page carries one of these (the
-  effect). Every other part is a still, and so is the dither object under reduced motion. `fx-map`
+  pointed at (freed 4 s later), `fx-search` only while focused. A page carries one of these (the effect). Every other part is a still, and so is the dither object under reduced motion. `fx-map`
   (plain SVG) and `fx-photo` (the photograph itself) hold no context at all.
 
 ## Feature cards with inset panels (`fx-feature-card`)
 
-The card reviewers point at, as x.ai and Figma build it: a 2x2 of cards, each a title and two grey lines,
+As x.ai and Figma build it: a 2x2 of cards, each a title and two grey lines,
 then an inset panel with its own 8px margin (radius = card radius - margin). The panel holds a bright
 ground and one UI window that runs out through the panel's bottom edge.
 
@@ -156,7 +154,7 @@ colours: the judges marked a contour pattern standing in for a map as a fake dra
 ## A photograph with copy (`fx-photo`)
 
 - The client's photograph in its natural colour, the copy on its calm, dark corner (white type, no
-  scrim), as figma.com and x.ai show theirs; in a link it zooms 1.02 to 1.03 inside its frame
+  scrim); in a link it zooms 1.02 to 1.03 inside its frame
   (`motion.md`). Words on a photograph only in the hero and one band a page, never on a place.
 - No filter over it: no halftone, dither, dissolve, print, duotone or blur (`data-cx-grade` stays
   off).

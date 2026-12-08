@@ -205,8 +205,7 @@ once on load like every hero (`motion.md`, The hero's entrance); no moment in th
   button has scrolled away; without script, H - 24 - bar).
 - The photograph is real and of this place in daylight: the room from the door, the counter with
   the machine, bread on shelves, the shopfront with customers, the workshop stand, an arrangement in
-  a real room, the best room or the house. Never a mood shot, scenery, a cut-out or a hazy file; a
-  florist never opens without flowers. The visit block is screen two, never inside the first.
+  a real room, the best room or the house. Never a mood shot, scenery, a cut-out or a hazy file. The visit block is screen two, never inside the first.
 
 ## 4. Equal edges and the grid
 

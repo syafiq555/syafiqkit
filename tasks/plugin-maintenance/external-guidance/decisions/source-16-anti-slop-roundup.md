@@ -1,3 +1,11 @@
+<!--LLM-CONTEXT
+Status: graded and shipped as 1.515.0 and 1.515.1; score loop stopped at its two-round cap (15 of 20)
+Domain: plugin-maintenance (external-guidance); not here: building or testing a skill → `skill-authoring/`
+Gotchas (critical): headless skill tests need `--allowedTools Skill`, or a refused Skill call makes the run the bare model; the blocked galleries (429/403) were not re-fetched after 03/12/2026
+Related: `../current.md` (index)
+Last updated: 2026-12-09 (LLM-CONTEXT header added; content unchanged)
+-->
+
 # Source #16: anti-slop roundup (design plugins, galleries, social frameworks) {#source-16}
 
 Date: 03/12/2026. Source: a list Syafiq pasted from Threads and Instagram posts (nick_saraev's "5 free plugins", @ux.elena's gallery list, a social-frameworks post), asking to "improve all our skills libraries that kill AI slop". Researched by three Sonnet agents; upstream Hallmark and unslop files fetched and quoted directly before any edit.
@@ -32,4 +40,4 @@ Date: 03/12/2026. Source: a list Syafiq pasted from Threads and Instagram posts 
 
 Stop rule: 17/20 or two rounds (session default; no owner rule given). Rubric: ten criteria 0/1/2 (faithful tells, why/ask columns, direction reachable, galleries accurate and reachable, no clash with `taste`'s deal, grain correct, frameworks sourced, `rules.json` works, credit, house style). Round 1: 16/20 fresh, ceiling 6/10. Round 2: 15/20 fresh (new judge; within noise), ceiling 6/10; the docked "image model" claim was verified at unslop `visuals.md:35`. Stopped at the cap; later `/done` reviewer fixes are unscored.
 
-Headless checks (`--plugin-dir` plus `--add-dir`, Sonnet): a copy-only carousel ask first answered without the skill, then loaded `carousel-builder` once its description named words; a "redesign this dashboard" ask showed five lines (signature: fleet count as a Malaysian number plate) and stopped with no edits; a "polish the spacing" ask edited without stopping; a "looks AI-made, fix it" ask on a single HTML file routed to `taste` and rebuilt directly, but its stream showed the `Skill` call refused (headless `acceptEdits` does not pre-approve `Skill`), so the rebuild was the bare model, not `taste`. After `taste` gained the stop (1.515.3, Syafiq's call), the same ask with `--allowedTools Skill` went `taste` to `uiux` (a dashboard is an app screen), showed the five lines and stopped with no edits. Headless skill tests pass `--allowedTools Skill` and check the stream for a refusal before reading the result.
+Headless checks (`--plugin-dir` plus `--add-dir`, Sonnet): a copy-only carousel ask first answered without the skill, then loaded `carousel-builder` once its description named words; a "redesign this dashboard" ask showed five lines (signature: fleet count as a Malaysian number plate) and stopped with no edits; a "polish the spacing" ask edited without stopping; a "looks AI-made, fix it" ask on a single HTML file routed to `taste` and rebuilt directly, but its stream showed the `Skill` call refused (headless `acceptEdits` does not pre-approve `Skill`), so the rebuild was the bare model, not `taste`. After `taste` gained the stop (1.515.3, Syafiq's call), the same ask with `--allowedTools Skill` went `taste` to `uiux` (a dashboard is an app screen), showed the five lines and stopped with no edits. Headless skill tests need `--allowedTools Skill`, since headless `acceptEdits` does not pre-approve `Skill` and a refused call leaves the run answering as the bare model; the stream shows the refusal, so read it before trusting the result.

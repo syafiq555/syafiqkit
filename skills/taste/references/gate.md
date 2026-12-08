@@ -1,7 +1,7 @@
 # The finish gate
 
 A build is not finished while the checker still finds a FAIL it could fix. `scripts/gate.mjs` runs the
-checks that matter, lists what is open, and counts rounds, so a build iterates for real and still ends.
+checks that matter, lists what is open, and counts rounds.
 
 ## Arm it
 
@@ -20,6 +20,33 @@ node <skill>/scripts/gate.mjs --start index.html --kind <kind> --category "<what
   root, kind, category and primary it checks. `--start --new` begins a new build. `--rounds N` (3 by
   default) is set only when a build begins.
 - `start.mjs deal` arms the folder as well when no build is open there; `css` and `brand` never do.
+
+## The manual gate
+
+```bash
+node <skill>/scripts/gate.mjs index.html
+```
+
+Its last line is exactly one of:
+
+```
+GATE: PASS
+GATE: FAIL <n> (round <k> of <max>)
+GATE: OPEN <n> (rounds used up)
+GATE: QUICK <n> (not a round; run without --quick to finish)
+GATE: SETUP (...)
+GATE: ERROR (...)
+GATE: OFF (no build active)
+GATE: DONE (<the user's words>)      after --done
+```
+
+PASS: finish. FAIL: fix what it lists and run it again. OPEN: stop fixing; the open FAILs and the waivers
+go in the report. QUICK: a look between rounds, never the last line of a build. SETUP (no page yet, a
+framework's source shell, a page that is not local): arm what a browser can open (`--start`, above) and
+run it again. ERROR (the checks themselves could not run) or OFF (no build armed here): put the line in
+the report and finish; do not rerun. Above the line: every open FAIL with where it is and the fix, every
+waiver, the first WARNs. `--quick` (the checker at 1440 and 390, the layout check at 1440) is never a round. The crops are in
+`.taste-skill/gate/consistency`.
 
 ## What it does
 
@@ -105,33 +132,6 @@ node <skill>/scripts/gate.mjs --start index.html --kind <kind> --category "<what
   unchanged page reuses it instead of running the checks again (once more at most, when the agent was
   not yet told). Each check runs with a watchdog that kills it, and its Chrome, if the gate is
   killed; nothing else is ever killed.
-
-## The manual gate
-
-```bash
-node <skill>/scripts/gate.mjs index.html
-```
-
-Its last line is exactly one of:
-
-```
-GATE: PASS
-GATE: FAIL <n> (round <k> of <max>)
-GATE: OPEN <n> (rounds used up)
-GATE: QUICK <n> (not a round; run without --quick to finish)
-GATE: SETUP (...)
-GATE: ERROR (...)
-GATE: OFF (no build active)
-GATE: DONE (<the user's words>)      after --done
-```
-
-PASS: finish. FAIL: fix what it lists and run it again. OPEN: stop fixing; the open FAILs and the waivers
-go in the report. QUICK: a look between rounds, never the last line of a build. SETUP (no page yet, a
-framework's source shell, a page that is not local): arm what a browser can open (`--start`, above) and
-run it again. ERROR (the checks themselves could not run) or OFF (no build armed here): put the line in
-the report and finish; do not rerun. Above the line: every open FAIL with where it is and the fix, every
-waiver, the first WARNs. `--quick` (the checker at 1440 and 390, the layout check at 1440) is never a round. The crops are in
-`.taste-skill/gate/consistency`.
 
 ## As a hook
 

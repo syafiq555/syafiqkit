@@ -1,9 +1,8 @@
 # System
 
 One system for the whole page, in `assets/system.css` and `system.js`. Use its classes and tokens;
-never add a second grid, spacing scale, type scale, radius, button, card, hairline, fade or link
-style. One strict system per page: one button shape, one radius family, one card recipe, one
-hairline, one corner-control size, one link look, one block template repeated. Section heights,
+never add a second grid, spacing scale, type scale, radius, button, card, hairline, fade, link style,
+corner-control size or block template: one of each per page. Section heights,
 the hero frame, edges, splits and type sizes: `layout-v4.md`. Grounds: `backgrounds.md`. Every hover
 and loop number: `motion.md`.
 
@@ -157,7 +156,6 @@ unless the brief gives the accounts.
   `.is-today` by hand. Without `data-tz` the rows read as plain text, and the panel must read right
   without the script. Hours the brief does not give carry `data-assumed` on the `dl` and get no
   open-now line: system.js never fills it from them [open-now].
-- Forms: the recipe below.
 - A `[bracketed placeholder]` or "(sample)" tag left in visible text is outlined in red by
   system.js, as is a visual that fails to draw: fix both.
 

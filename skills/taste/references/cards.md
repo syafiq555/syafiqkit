@@ -10,20 +10,19 @@ Motion: `assets/ui/ui.js`. Objects instead of photographs: `assets/ui/_lab/objec
 ## Why theirs look expensive
 
 1. The card is barely there: one step off the page, a hairline, generous padding. The colour is
-   inside the panel.
+   inside the panel. One thing moves per card group, inside a panel (tech pages). The card never moves by itself; a
+   card with a link lifts 2px on hover (`motion.md`).
 2. The panel holds a real, lit picture (a painted landscape, a grain field, a mesh, satin), never a
    flat two-stop gradient and never a pattern of lines or dots. On a dark page it is the brightest
    thing in the card: x.ai puts a daylight painting behind its dark UI.
 3. The UI on it is a real product at true size, cut by the panel's edge: a glimpse of something
    bigger, not a toy floating in the middle.
-4. One thing moves per card group, inside a panel (tech pages). The card never moves by itself; a
-   card with a link lifts 2px on hover (`motion.md`).
-5. Everything lines up: panel edge with text edge, radii nested, titles level across a row.
+4. Everything lines up: panel edge with text edge, radii nested, titles level across a row.
 
 ## The card
 
 - Fill `--card`, one clear step off the page (light: white on `#f3f3f1`; dark: `#151517` on
-  `#070708`, as x.ai's dark cards read against their page), or no border at all when the photograph
+  `#070708`, or no border at all when the photograph
   or flat fill is the card.
 - Border 1px, ink at 8 to 14%; inner top highlight 1px (white 5-7%, dark only). No blurred shadow at
   rest (a hard zero-blur offset is allowed as the rest style); a card with a link may show a soft
@@ -121,33 +120,33 @@ A card holds a picture, and the picture holds the product. That is all:
     edge like a window; it always runs 64px or more past it.
   - `.to-edge`: the wrapper reaches 72px past the bottom, whatever the panel's height; `chat`,
     `doc`, `stat` (`fill`) and `voice` grow into it, so they are always cut, never a few px short.
-  - Developer tools (tech and software pages only; all three lay themselves out for the width they
-    get, so none is ever sliced):
-    - `diff-review` (a code review on a diff): `.at-corner.fit` (or `.at-rise.fit` in a wide panel)
-      with `--fit-max: 480px` (up to 760px wide), 32-40px in, cut by the bottom with `.stage--fade-b`:
-      the reviewed line, its suggestion, the comment and the Apply button stay in the top 250px, and
-      the diff runs two context lines further, so a 352px panel at 36px down cuts it by 32px or more
-      at every width (never leave less than 24px of it past the edge). Never cut it by the right edge.
-      Under 440px it keeps one gutter and drops the function name from the hunk header; on a phone give
-      its panel 340px or more. The file's real mark (TypeScript) sits on a light tile in its header.
-      The accent is the short bar beside the comment's text, set in from the comment's edge.
-    - `terminal-run` (a test run in a terminal): `.at-rise.fit` with `--fit-max: 440px`, 32-40px in
-      and 32-40px down, always whole with 24px or more of ground under it (a 352px panel at 40px
-      down). Never cut or faded: the status line with its green check sits one row above the bottom.
-      In a wide panel or a split card `--fit-max` goes up to 560px (the path column stops at 28
-      characters). The counts go under 380px; the branch and the repo's parent folder under 300px.
-      The status check is the one green and the strongest mark; the meter's thin bar is the one
-      accent; the per-file ticks stay ink.
-    - `pipeline-board` (a CI run on a rail of steps) sits whole: `.at-rise.fit` with
-      `--fit-max: 420px`, 32-40px down, 24px or more of ground under it and no fade, since the
-      running step reaches the last row. In a large panel or a split card it goes `.at-corner.fit`
-      at its full width (680px or more), where it becomes a row of nodes with a log about 300px
-      tall, and the bottom-right corner stays clear for the pause button. Waiting steps say
-      "Queued" in the markup, so no node is an empty box. Each step names the real mark of its tool
-      (Git, npm, Node.js, Docker, Kubernetes) on a light tile, one treatment for all five. The cycle
-      starts and ends on the markup as written, so write the picture to rest on (the run part done).
 - Vary the placements across a group: a 2x2 shows at least three (rise, corner or device, a low
   stack, right). Never one card layout four times.
+- Developer tools (tech and software pages only; all three lay themselves out for the width they
+  get, so none is ever sliced):
+  - `diff-review` (a code review on a diff): `.at-corner.fit` (or `.at-rise.fit` in a wide panel)
+    with `--fit-max: 480px` (up to 760px wide), 32-40px in, cut by the bottom with `.stage--fade-b`:
+    the reviewed line, its suggestion, the comment and the Apply button stay in the top 250px, and
+    the diff runs two context lines further, so a 352px panel at 36px down cuts it by 32px or more
+    at every width (never leave less than 24px of it past the edge). Never cut it by the right edge.
+    Under 440px it keeps one gutter and drops the function name from the hunk header; on a phone give
+    its panel 340px or more. The file's real mark (TypeScript) sits on a light tile in its header.
+    The accent is the short bar beside the comment's text, set in from the comment's edge.
+  - `terminal-run` (a test run in a terminal): `.at-rise.fit` with `--fit-max: 440px`, 32-40px in
+    and 32-40px down, always whole with 24px or more of ground under it (a 352px panel at 40px
+    down). Never cut or faded: the status line with its green check sits one row above the bottom.
+    In a wide panel or a split card `--fit-max` goes up to 560px (the path column stops at 28
+    characters). The counts go under 380px; the branch and the repo's parent folder under 300px.
+    The status check is the one green and the strongest mark; the meter's thin bar is the one
+    accent; the per-file ticks stay ink.
+  - `pipeline-board` (a CI run on a rail of steps) sits whole: `.at-rise.fit` with
+    `--fit-max: 420px`, 32-40px down, 24px or more of ground under it and no fade, since the
+    running step reaches the last row. In a large panel or a split card it goes `.at-corner.fit`
+    at its full width (680px or more), where it becomes a row of nodes with a log about 300px
+    tall, and the bottom-right corner stays clear for the pause button. Waiting steps say
+    "Queued" in the markup, so no node is an empty box. Each step names the real mark of its tool
+    (Git, npm, Node.js, Docker, Kubernetes) on a light tile, one treatment for all five. The cycle
+    starts and ends on the markup as written, so write the picture to rest on (the run part done).
 
 ## Edges and fades
 
@@ -207,8 +206,7 @@ Every page must run on an integrated laptop GPU (2 GB shared), so:
 - system.js mounts card grounds through `ui.grounds(document, fx)` (a page without system.js calls
   it itself, never `fx.mountAll`): each still ground is drawn once as it nears the screen, at up to
   2 device pixels (sharp on a 1.25-2x laptop), kept as a plain picture, and its WebGL context freed,
-  one at a time, the panel on screen first (a scroll past a group never makes the one in view
-  wait). A ground a fragment drives (the slider) carries `data-fx-live`: it is live near the
+  one at a time, the panel on screen first. A ground a fragment drives (the slider) carries `data-fx-live`: it is live near the
   screen only, at 1 device pixel, and draws only when it changes; under reduced motion it is baked
   like the rest.
 - Live contexts: the page's one effect is the moving hero ground (system.js keeps it live) or one

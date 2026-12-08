@@ -1,9 +1,9 @@
 <!--LLM-CONTEXT
 Status: the 15/11/2026 merge is reverted (`#reverted`): `uiux`, `impeccable` and `taste` are separate skills again, routed by `#vendored`
-Domain: plugin-maintenance/external-guidance (source #11, two design skills)
+Domain: plugin-maintenance/external-guidance (source #11, two design skills); not here: building or testing a skill's procedure → ../../skill-authoring/
 Gotchas (critical): `#vendored`'s routing table applies again since the revert. Plan mode can keep `uiux` from firing on a build request, so trigger tests run outside it. A headless test session names `--model` (a user-level hook refuses `claude -p` without one).
 Related: `../current.md` (index: which file holds which decisions), `applying-verdicts.md` (D-second-pass-on-uiux, D-third-pass-on-uiux: the earlier passes on `uiux`), `skill-survey-2026-10.md`
-Last updated: 2026-11-16: merge reverted (`#reverted`). Before that, 2026-11-15: the fresh-session checks ran (`#checks`). Before that, 2026-11-15: the owner chose to combine `taste-web` and `taste` on public pages (`#modules`); current state at the top, `#vendored` and `#one-entry` marked superseded
+Last updated: 2026-12-09 (theme-file shape: not-here line added). Before that, 2026-11-16: merge reverted (`#reverted`). Before that, 2026-11-15: the fresh-session checks ran (`#checks`). Before that, 2026-11-15: the owner chose to combine `taste-web` and `taste` on public pages (`#modules`); current state at the top, `#vendored` and `#one-entry` marked superseded
 -->
 
 # External Guidance: Two Design Skills (source #11)

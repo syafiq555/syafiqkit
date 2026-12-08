@@ -1,8 +1,19 @@
-# Source #20: Mahsa Nasiri's app redesigns as uiux's standing recipe {#source-20}
+<!--LLM-CONTEXT
+Status: ✅ Shipped as 1.575.0 and 1.575.1; the ceiling ideas under Left are unbuilt
+Domain: plugin-maintenance/external-guidance (app redesign recipe, source #20); not here: the recipe's screen lookup and seven steps → ../../../../skills/uiux/
+Gotchas (critical):
+  - Her images stay out of the repo: examples are written moves plus a post link, since the repo is public
+  - The grid showed 99 of 135 posts; the other 36 were never catalogued, a known limit rather than a coverage gap
+  - Admin screens take the recipe with the extras trimmed (Syafiq's call)
+Related: `../current.md` (index), `source-18-part-galleries-animos.md` and `source-19-craft-sources-reel.md` (the design-reference work this builds on)
+Last updated: 2026-12-09 (restructured to theme-file shape; no content change)
+-->
+
+# App redesign recipe: source #20, Mahsa Nasiri's redesigns as uiux's standing recipe {#source-20}
 
 Date: 08/12/2026. Source: Instagram @uidesignmahsa (Mahsa Nasiri, mavelo.io), 99 of 135 posts reachable from the logged-in grid (the grid stops at 99; her internal API with Syafiq's session was refused by the auto-mode check and not used). Syafiq's ask: "i like this designs lets incorporate everything put the design example and all, make our uiux also enforce these designs, use score loop, /syafiqkit:haiku research what's the best way for us to make 1 skill out of all her videos, that intelligently let the ai to pick which one is the best for any kind of uiux scenarios ... lets apply to one of our systems before and after", then "research also what principle she's using, and lets enforce this kind of style to all of our designs moving forward".
 
-## Decisions {#decisions}
+## Key Technical Decisions {#decisions}
 
 | Decision | Rationale |
 |---|---|

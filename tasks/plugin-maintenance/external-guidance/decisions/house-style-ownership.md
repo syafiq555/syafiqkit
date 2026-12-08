@@ -1,17 +1,20 @@
 <!--LLM-CONTEXT
 Status: Reference
-Domain: plugin-maintenance/external-guidance/house-style-ownership
+Domain: plugin-maintenance/external-guidance/house-style-ownership; not here: how a rule's wording is judged (D63) and density decisions (D50) → ../../doc-condensation/
+Gotchas (critical): consistency proves a pass was uniform, never that it was right, so a shared shape in a file we own is drift, not intent (D-house-style-applies-everywhere); the ownership branch shipped and was reversed within the hour (D-rewrite-skills-branch-on-file-ownership)
 Related: ../current.md (feature index — which file holds which decisions), applying-verdicts.md (sibling theme — verdict and source-grading decisions), ../../doc-condensation/decisions/unhobble-rule-writing.md (D63, the measured prose-vs-value boundary)
-Last updated: 2026-10-10 — split by topic out of applying-verdicts.md; decision blocks moved verbatim, none reworded
+Last updated: 2026-12-09: restructured to the theme-file shape (Key Technical Decisions wrapper, heading anchors, Gotchas line, Domain not-here); 2026-10-10 — split by topic out of applying-verdicts.md; decision blocks moved verbatim, none reworded
 -->
 
-# External Guidance — House Style Ownership
+# External Guidance — House Style Ownership {#house-style-ownership}
 
 Whose CLAUDE.md shape the skills enforce: this plugin's house style on every file they touch, and why an ownership branch was tried and reversed.
 
 ---
 
-### D-rewrite-skills-branch-on-file-ownership — House Style Is Enforced On Our Files and Never Imposed On a Consumer's — committed — 2026-08-20
+## Key Technical Decisions {#decisions}
+
+### D-rewrite-skills-branch-on-file-ownership — House Style Is Enforced On Our Files and Never Imposed On a Consumer's — committed — 2026-08-20 {#d-rewrite-skills-branch-on-file-ownership}
 
 **Problem**
 A gate added earlier the same day told `update-claude-docs` Rewrite mode to adopt any *consistent* convention it found in a target CLAUDE.md, on the reasoning that consistency is evidence a person decided it. That is right for a consumer's repo and wrong for this one: inside syafiqkit, a uniformly-applied wrong shape is what a single bad pass produces, so the gate preserved drift and reported it as respect for authorial intent. The user's report — *"theirs one could be wrong or following outdated one the previous session do it wrong"* — is that failure from the owner's side.
@@ -34,7 +37,7 @@ Task docs are carved out explicitly: `tasks/**` never ships, so there is no cons
 **Status**: superseded by `D-house-style-applies-everywhere` (v1.187.0) · **Reversible**: yes
 ---
 
-### D-house-style-applies-everywhere — The Ownership Branch Was an Answer to a Question Nobody Asked — committed — 2026-08-20
+### D-house-style-applies-everywhere — The Ownership Branch Was an Answer to a Question Nobody Asked — committed — 2026-08-20 {#d-house-style-applies-everywhere}
 
 **Problem**
 The user asked for `update-claude-docs` to "enforce this plugin docs convention," and two consecutive sessions read "this plugin" as *files inside this repo* rather than *the convention this plugin holds*. The result was an ownership branch: enforce inside syafiqkit, defer to the file's own convention everywhere else. Shipped in v1.186.0. The user's correction was immediate — *"i dont want their claude.md keep their convention, it should enforce this plugin style"* — and confirmed against three options, choosing enforcement in every mode.

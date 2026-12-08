@@ -91,7 +91,7 @@ for whom, one or two projects with dates, one sentence of belief, availability a
 
 ## Prices, FAQ, booking: the plain zone
 
-- **The tone drops to facts:** the reader is anxious here.
+- **The tone drops to facts.**
 - **Perks priced and literal:** "Late checkout until 14:00 for 15 euro", "Bike hire 12 euro a day".
 - **A risk reversal beside the button, only when true:** "Cancel up to two days before, free".
 - **Admit limits in the FAQ:** "Android comes next year; today it is iPhone only."

@@ -1,6 +1,6 @@
 # Design pass details
 
-Detail behind the design-pass steps in `SKILL.md`. Each section is read at the moment its pointer in SKILL.md names, not before. Paths are relative to this file's folder (`references/`), as in the other reference files.
+Detail behind the design-pass steps in `SKILL.md`, each section read at the moment its pointer names. Paths are relative to this folder (`references/`).
 
 ## Finding the page (step 0)
 
@@ -40,6 +40,8 @@ A dev-server page of the real components (SKILL.md § Scope and Blast Radius) sh
 ## New look: the deal
 
 Palette, type and layout language come from a script: `app-kit/scripts/draw.mjs --app` for screens inside an app (sheet: `app-kit/references/app-screens.md`), `taste`'s own deal for a public page. A deal that returns the style the app already uses is redealt (`draw.mjs` with another `--kind`). It is shown as two or three real screens beside today's, for the user to pick or reject.
+
+In an app with components, the screens are copies of the real page on a temporary local-only route, built from its real components and data, with new parts as opt-in variants; never shipped. The pick replaces the real page, and the copies and unused variants are deleted. Standalone HTML is only for an app with no components yet or a look they can't express (`design-incidents.md` § Options built as HTML hid the real parts).
 
 ## Captures (step 4)
 

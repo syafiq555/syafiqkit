@@ -8,7 +8,7 @@ A marketing page has one job: persuade one visitor to take one action, usually i
 
 ## Read the brief before choosing a look
 
-Write the design read first (audience, subject, job, how bold vs restrained). Most generic marketing output comes from jumping to the default look instead of reading who is visiting and what they doubt. Name the one doubt the page must remove.
+Write the design read first (audience, subject, job, how bold vs restrained). Generic marketing output comes from jumping to the default look instead of reading who visits and what they doubt. Name the one doubt the page must remove.
 
 ## Three dials, set from the brief
 

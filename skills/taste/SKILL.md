@@ -15,7 +15,7 @@ hooks:
 
 # tasteskill 2.5
 
-App screens and a shop's storefront home belong to `uiux` (the description above), which owns the app-screen kit and may borrow `photos.mjs` and `shoot.mjs` from here.
+App screens and a shop's storefront home belong to `uiux`, which owns the app-screen kit and may borrow `photos.mjs` and `shoot.mjs` from here.
 
 **Asked only to review (another skill's design pass, `done`'s Design row): build nothing.** A public page gets `scripts/consistency.mjs <url>` and `scripts/copy-lint.mjs <file> --kind <kind>`, findings reported, not fixed; a screen inside an app or a shop's storefront gets `../uiux/app-kit/scripts/inspect.mjs --app <page>` and `lint.mjs --app <changed files>` instead, since this skill's checks score a shop on marketing-page rules.
 
@@ -161,7 +161,7 @@ Read `copy.md`, `copy-voice.md`, `system.md`, `layout-v4.md` and `sections.md` i
 6. **Check and look.** Only the skill's scripts, each one headless Chrome with WebGL on the CPU,
    closed by its own PID, one at a time in the foreground with a 10-minute timeout (never in the
    background, a windowed browser or a browser tool). Each serves the page file itself over http on
-   127.0.0.1 (never `file://`), so no server is needed; a built page whose links start at the site
+   127.0.0.1 (never `file://`); a built page whose links start at the site
    root (`/_astro/page.css`) takes `--root` with the build folder (`dist`). `--profile <dir>` is the
    Chrome profile: a folder of its own in the OS temp folder or in `.taste-skill`
    (`.taste-skill/chrome-check`), never outside the project (no `../`); a relative one that leads out

@@ -1,7 +1,6 @@
 # Icons
 
-A page that names a tool shows that tool's real logo, in its own colours. A file card that says Google Docs
-carries the Google Docs icon, a Word file the Word file icon. Never draw a look-alike, never put a letter in a
+A page that names a tool shows that tool's real logo, in its own colours. Never draw a look-alike, never put a letter in a
 circle or a generic page glyph where a real icon exists. A fictional client's own mark is designed, never borrowed.
 
 `scripts/icons.mjs` is the one resolver. Pages, `diagram.js` and every other part read the SVG files it writes;
@@ -66,8 +65,7 @@ recoloured, but a block of violet breaks the palette. By the share of coloured f
 
 - Half or more (Stripe, Twitch, Google Forms, Terraform, Datadog, ClickUp, Loom, Kotlin, C#, .NET, Bootstrap, ESLint ...): flagged
   `[violet]`. A tool the product really works with keeps its own colours: `fetch` or `scan` it with `--colour` (without it the mark
-  prints in the text colour, and a grey stand-in of a known logo is a fault). The violet ban covers the page's
-  palette, never a third-party logo; `--mono` only for a row of customer logos.
+  prints in the text colour, and a grey stand-in of a known logo is a fault). The violet ban covers the page's palette, never a third-party logo; `--mono` only for a row of customer logos.
 - Under half (Figma 20%, Google Drive 14%): printed as drawn; the real logo is what makes the page look official. `--mono` prints it in one colour.
 
 ## How they sit
