@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.575.5
+
+**`/uiux`'s layout check measures a whole-row link by its row only when the row really is a row.** The box it covers must be at most one and a half screens tall and hold no other button or link; otherwise the link is measured by its own size, so a tiny link stretched over a whole page is still caught. Nothing to re-run.
+
 ## 1.575.4
 
 **This plugin's own seven agents now follow the 350-character description rule from 1.575.3.** Their descriptions ran 604 to 1,087 characters; they now run 325 to 347. The Explore template no longer calls itself read-only, since it holds Write for scratch files: it says it never edits project files. The measuring command in `agent-setup`'s verification reference now strips the newline and counts characters (`tr -d '\n' | wc -m`), so a 350-character description no longer reads as 351.
