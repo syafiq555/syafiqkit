@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.571.2
+
+- No change to any skill. For anyone working on this plugin's repo: a `tsconfig.json` at the root now points editors at the mod's type definitions, so they check the mod the same way for everyone.
+
 ## 1.571.1
 
 **Follow-up to 1.571.0's reader-task walk, which runs only after a doc is split or rules move between files.** A fresh agent tries 3 to 5 real reader questions on the result, starting from the main `CLAUDE.md`, `SKILL.md` or task doc, and each dead end is fixed and tried again.
