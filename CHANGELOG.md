@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.571.3
+
+- No change to any skill. Takes back 1.571.2's root `tsconfig.json`: it pointed at type files that exist only on the machine that generated them, so a fresh clone of this repo got a TypeScript error in the editor. Clones are back to having no root `tsconfig.json`. If you clone this repo and your editor flagged it, pull again.
+
 ## 1.571.2
 
 - No change to any skill. For anyone working on this plugin's repo: a `tsconfig.json` at the root now points editors at the mod's type definitions, so they check the mod the same way for everyone.
