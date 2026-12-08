@@ -146,7 +146,7 @@ Report every finding that changes what a user can do or understand. Don't trim t
 **Confirmed deferred** (task doc scope): [one line each, if any]
 ```
 
-**No gaps** → say what you verified under *each* lens, so a reader can see the rules and the presentation were actually interrogated rather than skipped once the journeys traced clean: `No product gaps detected. Journeys: [what completes]. Rules: [which states, preconditions and role pairs you checked]. Presentation: [what the screen leads with].` A clean verdict naming only journeys is an incomplete review, not a passing one.
+**No gaps** → say what you verified under *each* lens, so a reader can see the rules and the presentation were actually interrogated rather than skipped once the journeys traced clean: `No product gaps detected. Journeys: [what completes]. Rules: [which states, preconditions and role pairs you checked]. Presentation: [what the screen leads with, and which of the uiux craft states you checked on it: hierarchy, proximity, optical alignment, tabular numbers, loading shape, empty state, optimistic updates, progressive disclosure, each "checked" or "not on this screen"].` A clean verdict naming only journeys is an incomplete review, not a passing one, and a Presentation line without the craft states is a skipped lens.
 
 ## Scope & Constraints
 

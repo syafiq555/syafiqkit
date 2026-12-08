@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.564.0
+
+**A product review that finds no gaps now says which UI states it checked, so a skipped screen check shows.**
+- `agent-setup`'s `product-reviewer` template: the clean verdict's Presentation line names each `uiux` craft state (hierarchy, proximity, optical alignment, tabular numbers, loading shape, empty state, optimistic updates, progressive disclosure) as "checked" or "not on this screen". A Presentation line without them counts as a skipped lens.
+- No new agent: the product reviewer already invokes `uiux` on visual changes, so it picks up 1.563.0's craft states from there.
+- Run `/agent-setup` to refresh an existing project's `product-reviewer.md`. Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.563.0
 
 **`uiux` now checks every screen against eight craft states by name, each with a rule you can measure.**
