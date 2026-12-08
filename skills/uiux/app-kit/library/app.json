@@ -797,7 +797,7 @@
         "a row of six equal KPI tiles: one deciding figure gets the space",
         "more than two levels of folded detail"
       ],
-      "notes": "Her screens are phones; at desktop width the subject keeps the full width of the content column and the secondary card moves beside it. About half of her screens are dark, chosen by the product (media and night use); deal --theme dark with true-black-flat's tokens when the product is media."
+      "notes": "Her screens are phones; at desktop width the subject keeps the full width of the content column and the secondary card moves beside it. About half of her screens are dark, chosen by the product (media and night use); this style is light only, so a dark product deals true-black-flat and applies this style's moves (subject leads, one action beside it, the rest folded) by hand."
     }
   ],
   "shells": [

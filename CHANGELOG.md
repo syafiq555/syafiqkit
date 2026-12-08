@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.575.1
+
+**`/uiux`'s new `glance-first` style is light only, and now says so.** `draw.mjs --app --kind consumer --options 3` includes it on a light deal; with `--theme dark` it drops out, so a dark product (media, night use) deals `true-black-flat` and applies the redesign recipe's moves by hand. The recipe's deal command is also written from the skill's own folder, as the other `draw.mjs` commands are. Nothing to re-run.
+
 ## 1.575.0
 
 **`/uiux` now runs one redesign recipe on every design pass, customer and admin screens alike.** It is distilled from the 22 app redesigns of designer Mahsa Nasiri (@uidesignmahsa):
@@ -12,7 +16,7 @@
 7. Lighten the menus and tab bars, then show before and after.
 - **Admin screens keep the steps and drop the extras** (photo heroes, glass buttons). They add what design systems and NN/g research ask of dense tools: one main action in the same place on every page, a bulk bar when rows are selected, row density chosen on purpose, undo or confirm on bulk changes, and progress on long waits.
 - **22 worked examples** (Amazon, Monzo, Strava, Netflix, Gmail, Airbnb, Booking and more), indexed by screen and job. Each one links to her post, lists the moves top to bottom with her wording, and says when not to use them and how it reads on an admin screen. Her images are not copied.
-- **Her look is a new style, `glance-first`**, dealt for a new `consumer` kind of app (shop, booking, rewards, media screens) and for `wallet` apps, never for admin kinds unless asked. `draw.mjs --app --kind consumer --options 3` always includes it. Deal it with `--keep palette`: she keeps each product's brand colour and changes only the layout.
+- **Her look is a new style, `glance-first`**, dealt for a new `consumer` kind of app (shop, booking, rewards, media screens) and for `wallet` apps, never for admin kinds unless asked. `draw.mjs --app --kind consumer --options 3` includes it on a light deal. Deal it with `--keep palette`: she keeps each product's brand colour and changes only the layout.
 - **Start from the "Find your example" table** at the top of the reference: it matches your screen and its job to the right examples, and its sizes table gives her measured type and control sizes.
 - **To get it:** run `claude plugin update syafiqkit@syafiqkit`. Nothing earlier becomes invalid. A design pass now writes a "so you can" line for each change it reports.
 

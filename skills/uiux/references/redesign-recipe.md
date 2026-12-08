@@ -36,7 +36,7 @@ Match the screen you are designing to the job it does, then open that block in �
 | Admin settings page | change one thing and see it took | Facebook profile (details folded into one card per group), Gmail (rare items grouped, not scattered); one page header (§ The seven steps, step 7) and immediate feedback after a save (her own principle, § The seven steps) |
 | Admin review or moderation queue | clear it one item at a time | Food concept and Netflix in their admin reading |
 
-To deal her look for a customer screen, run `node ../app-kit/scripts/draw.mjs --app --kind consumer --options 3` (`../app-kit/references/app-screens.md` §2.3): the `consumer` kind holds three styles, so `glance-first` is always among the options. Admin kinds never deal it unasked.
+To deal her look for a customer screen, run `node <skill>/app-kit/scripts/draw.mjs --app --kind consumer --options 3` (`<skill>` is this skill's folder; `../app-kit/references/app-screens.md` §2.3): the `consumer` kind holds three styles, so `glance-first` is always among the options on a light deal. `glance-first` is light only, so `--theme dark` drops it: a dark product (media, night use) deals `true-black-flat` and applies the recipe's moves by hand. Admin kinds never deal it unasked.
 
 ## The seven steps {#steps}
 
