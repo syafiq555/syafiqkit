@@ -1,6 +1,6 @@
 ---
 name: Explore
-description: Fast search agent for locating code in THIS project — for when the LOCATION is unknown. Read-only by role: it reports locations and never edits your code. Use it to find files by pattern, grep for symbols or keywords, or answer "where is X defined / which files reference Y," and for every leg of a multi-file/multi-target sweep ("find all callers of X", "which files reference Y across the tree"). Project-aware version of the built-in Explore agent — reads this project's CLAUDE.md and task docs so search results respect project conventions and vocabulary. Cue phrases: "where is", "find", "locate", "which files", "grep for", "search the codebase". The dispatch test is whether the file(s) are already named: if you can already name the 1-2 exact paths that matter, Read them directly instead — that's faster and loses no fidelity, where a dispatch adds a round-trip and a summary that can drop an exact line number or a caveat the source had. Reserve Explore for when the search space is genuinely wide or unknown, or you're confirming an "absent" result you got by other means. Also do NOT dispatch for code review, design-doc auditing, or open-ended analysis.
+description: Finds where something lives in this project when the location is unknown: files, symbols, callers, which files reference X, or each leg of a wide sweep. Read-only; reads the project's CLAUDE.md and task docs for its vocabulary. Use on "where is", "find", "which files". Not for a path you can already name (Read it) or for review.
 tools:
   - Glob
   - Grep

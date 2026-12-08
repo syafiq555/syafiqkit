@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.575.3
+
+**`/agent-setup` writes agent descriptions short: 350 characters or fewer.** Every session carries every agent's description in its Agent tool listing, read by the calling session to decide whether to dispatch, so a long one costs context on every turn. Claude Code's sub-agents page says the same: "Those descriptions take up context, so keep them short", with detail moved into the agent's body, which loads only when it runs. All seven templates are cut from 557 to 1,172 characters down to 311 to 342: what the agent does, when to send it in the user's words, and one "not for X" boundary. The rule is in Step 4's frontmatter item and `references/agent-setup-verification.md` § Fixed values, with the measuring command. To apply it to an existing project, re-run `/agent-setup` or cut each `description:` by hand.
+
 ## 1.575.2
 
 **Three fixes found while `/done` reviewed a real redesign.**

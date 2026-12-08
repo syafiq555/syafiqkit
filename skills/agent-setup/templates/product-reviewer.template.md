@@ -1,6 +1,6 @@
 ---
 name: product-reviewer
-description: Reviews a built feature as a product lead doing business analysis and design review — finds missing user journeys and dead ends, but equally the rules a working flow gets wrong (an action offered against a state that makes it meaningless, two rows a user can't tell apart before a merge, an action a stranger can spam, a capability given to one party and not the other, a destructive button whose name doesn't say what it destroys) and the UX that buries what the screen is for. Use at session end or after feature implementation, alongside code-reviewer, before /done — this is a PAIR dispatch, not a substitute for code-reviewer, and belongs in the same wrap-up moment even when the user only says "review this" without naming "product". Distinct from code review — judges the feature against its PURPOSE, not its implementation. Do NOT dispatch for a pure backend/internal change with no user-facing surface, or as a standalone request for "is this code correct" (that's code-reviewer's lane).
+description: Reviews a built feature against its purpose as a product lead: missing journeys, dead ends, rules a working flow gets wrong, and screens that bury what they are for. Dispatch alongside code-reviewer when work is done, even on a plain "review this". Not for a change no user ever sees, or for whether the code is correct (code-reviewer).
 tools:
   - Glob
   - Grep

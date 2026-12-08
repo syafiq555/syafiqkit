@@ -1,6 +1,6 @@
 ---
 name: code-simplifier
-description: Simplifies, DRYs up, and refines recently changed code for clarity, consistency, and maintainability. Use at session end or after iterative back-and-forth that may have introduced redundancy — especially after several rounds of "actually, change it to..." edits on the same file, where duplication and dead branches tend to accumulate silently. Cue phrases: "clean this up", "simplify", "DRY this up", "is this messy". Do NOT dispatch for a first-draft implementation with no iteration yet, or when the goal is finding bugs (use code-reviewer) — this agent only refines, it doesn't hunt defects.
+description: Simplifies recently changed code without changing behaviour: removes duplication, dead branches and clutter left by rounds of "actually, change it to" edits. Use at session end or after iterative edits, on "clean this up", "simplify" or "DRY this up". Not for a first draft, or for finding bugs (code-reviewer).
 tools:
   - Glob
   - Grep
