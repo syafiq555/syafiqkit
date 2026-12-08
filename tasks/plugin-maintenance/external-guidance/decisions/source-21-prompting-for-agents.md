@@ -30,7 +30,7 @@ Date: 09/12/2026. Syafiq asked `/read-summary research this <instagram post>`. T
 
 ## Where it landed {#landed}
 
-- `haiku/SKILL.md`, "For research" paragraph: every research brief carries a finish line (what counts as answered, stop there), a budget (under 5 searches simple, 10 to 15 hard), a gap rule (past budget with no good source, report the gap via the "sources look thin" message and stop), and a per-result judgement (trust, corroborate or caveat).
+- `haiku/SKILL.md`, "For research" paragraph: every research brief carries a finish line (what counts as answered, stop there), a budget (under 5 searches simple, 10 to 15 hard), a gap rule (past budget with no good source, report the gap via the "sources look thin" message and stop), and a per-result judgement (`SOLID`, `CHECK` or `DOUBT` per claim, from 1.576.5).
 - `haiku/references/writing-the-prompt.md` § Briefing a research dispatch: plan before the first search, and the source.
 - `haiku/references/verifying-research.md`: a reported gap is a stop, not an absence finding; retest its failed sources, re-brief once at another source kind, or relay it as a gap.
 - Dispatchers name the rule in their own briefs: `uiux/references/case-study-research.md`, `read-summary/references/branches.md#build-plan-research`, `update-plugin/SKILL.md` Step 5.
@@ -44,6 +44,8 @@ Date: 09/12/2026. Syafiq asked `/read-summary research this <instagram post>`. T
 
 - Headless re-run on 1.576.4, same prompt: all three briefs said "Stop once answered, at most 10 searches/fetches". None carried the gap rule or the per-result judgement; "trust only verdict: real" was the only trust line, which is the fetch tool's own check, not a judgement of the source.
 
+- 1.576.5: the rule became three literal lines the brief ends with (`Done when: ... at most N searches`, `GAP: <what is missing>; tried <sources>`, `SOLID` / `CHECK` / `DOUBT` per claim), since the orchestrator copies literal lines (as it already did with `COULD NOT RETRIEVE`) and paraphrases prose rules down to their first clause. Same prompt, headless: all three briefs carried all three lines. Room came from moving the "source that exists only in the chat" procedure to `writing-the-prompt.md`.
+
 ## Left {#left}
 
-- The gap rule and per-result judgement do not reach the briefs (two headless runs, both without them). Open in `../current.md` Next Steps, From source #21.
+- Tested on one research shape only (a pricing comparison). Open in `../current.md` Next Steps, From source #21.

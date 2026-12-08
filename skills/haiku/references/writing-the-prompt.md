@@ -64,6 +64,10 @@ Where you hold a reading of the target, offer it as an observation to test. "Thi
 
 Where the brief does name a large copy (a spec, a contract), name its outline too. A brief that says "grep the spec for X" gets a whole-file keyword sweep (17/11/2026: 136 hits across a 1,490-line requirements file whose outline sat beside it), while `read-summary` follows the decision pointers and reads a large verbatim copy through its outline by line range. Ask for an explicit "COULD NOT RETRIEVE: `<url>`, what happened" line for a blocked fetch, and a label on anything known only from training data. Ask which addresses came from a search and which were guessed; a guessed URL's 404 carries no information.
 
+## A source that exists only in the chat
+
+A pasted transcript, email body or report cannot be opened by an agent, and retyping it into the brief costs as much output as the check saves. Write it to a new `/tmp/<task>/` folder from the session's own log, the newest `~/.claude/projects/<project-slug>/*.jsonl`: find the user message holding a phrase unique to the paste and save that text with a short script, then check the file's line count and last lines against the paste. Brief each agent with the path and its own line range (for a transcript, split at timestamp lines, `grep -n` their numbers first), and delete the folder once the agents report. Measured 02/12/2026: five agents each read a quarter of a 1:47 meeting transcript this way and found about 25 claims the record overstated.
+
 ## Briefing a fill-in shape
 
 Name the decision records to grep before the agent writes a value of its own. A required field with no empty option comes back filled with a plausible guess backed by a real quote on the same topic, which every quote check passes (08/11/2026: seven stop-writing agents invented four "defaults" the sources never set, one of them contradicting a recorded decision). When the result returns, read every such field against its source, not just the quotes.

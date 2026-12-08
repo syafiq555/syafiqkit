@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.576.5
+
+**`/haiku` research agents now get the whole stop rule, not just half.** Test runs showed briefs kept "stop once answered" and the search budget but dropped the rest. `/haiku` now ends every research brief with three fixed lines:
+- `Done when: ...` with a search limit (under 5 for a simple question, 10 to 15 for a hard one).
+- `If N searches find no good source, write "GAP: ..." and stop`, so an agent never searches until it runs out of room.
+- Each claim marked `SOLID` (official source), `CHECK` (one secondary source) or `DOUBT`, and the session checks the `DOUBT` and `CHECK` claims first.
+- Tested: all three briefs in a fresh run carried all three lines (before: none carried the last two).
+- Nothing to re-run. Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.576.4
 
 **Research agents' stop rule now reaches every skill that sends them, and a reported gap is read correctly.** The rule from 1.576.1 still applies: each brief says what counts as answered and to stop there, gives a budget (under 5 searches for a simple question, 10 to 15 for a hard one), says to report the gap and stop when the budget finds no good source, and asks the agent to judge each result before using it.
