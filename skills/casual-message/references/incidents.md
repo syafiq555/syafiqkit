@@ -52,7 +52,7 @@ Measured 18/11/2026: "which point is this assumption for?" got a four-part mappi
 
 ## Promise work the session can do now {#done-before-promise}
 
-Backs: work this session can do now is done before the draft, not promised in it (SKILL.md § Speaking for the sender).
+Backs: work this session can do now is done before the draft, not promised in it (SKILL.md § Speaking for the sender). A promised second round commits the sender to something the recipient waits for, which is why an edit that takes minutes is done now.
 
 Measured 2026-10-14: a draft promised a document revision "in the next version", and the sender asked why it was not simply updated before sending.
 
@@ -82,7 +82,7 @@ Paraphrases, AI summaries and first looks compress events, and a count someone e
 
 ## A link the recipient cannot open {#link-check}
 
-Backs: a link in the draft is checked the way the recipient will open it (SKILL.md § Speaking for the sender).
+Backs: a link in the draft is checked the way the recipient will open it (SKILL.md § Speaking for the sender). A note under the draft saying "share it first" is read after the message has gone, so the access is fixed before the hand-over.
 
 Measured 09/11/2026: a team message pointed at a slide deck only its owner could open, and the sender asked "i dont think the slide able to view ?".
 
@@ -235,3 +235,43 @@ Measured 16/11/2026: a reply to a client's "can it be don't bound by cache?" ope
 Backs: `- ` bullets stay together under their lead line in a Chat send (structured-messages.md#chat-send-markdown).
 
 Measured 27/11/2026: three approved thread replies had their bullets re-spaced at send.
+
+## Colleague draft cut to the ask {#colleague-draft-cut}
+
+Backs: a message to a colleague carries what they must do or know, not the analysis behind it, and never "I drafted it already" (SKILL.md § What this produces).
+
+Measured 07/12/2026: three drafts cut to 191 characters, "dont make it as command, put short details only, can refer to the tracker".
+
+Measured 06/12/2026: a reply built from a council run came back "seems very hard to understand", and the sent version kept two asks.
+
+Measured 07/12/2026: "no need to say i drafted it already, can add towards her cases".
+
+## Repo file sent as a link {#repo-file-link}
+
+Backs: a document the recipient should use goes as the file itself, not a link into the repo (SKILL.md § What this produces).
+
+Measured 07/12/2026: a task doc linked from its GitHub page drew "dont put the link", then "send file md instead".
+
+## Client ask routed through a lead {#client-ask-route}
+
+Backs: a client ask goes to the lead the project's CLAUDE.md names, never straight into a client group (SKILL.md § Speaking for the sender).
+
+Measured 07/12/2026: a rate-card ask drafted for a client WhatsApp group came back "can send to hl, let hl send to them".
+
+## Another system checked before "we need to build" {#other-system-check}
+
+Backs: "we need to build X" is checked in the other system the question names, not only our repo (SKILL.md § Speaking for the sender).
+
+Measured 07/12/2026: "we should add it before launch" went out on our code alone, then "i'm not sure whether sitegiant got or not?".
+
+## Shared folder instead of a link per file {#folder-link}
+
+Backs: several files go as one shared folder link (SKILL.md § Speaking for the sender).
+
+Measured 07/12/2026: seven slide links came back as "can give folder instead lol".
+
+## Clause as a cropped screenshot {#clause-screenshot}
+
+Backs: a clause from a signed document goes as a cropped screenshot, not pasted text (SKILL.md § Speaking for the sender). Pasted clause text reads as the sender's own copy, and a whole-section crop buries the line.
+
+Measured 06/12/2026: "can ss instead of quote from the quotation", then "can crop more".

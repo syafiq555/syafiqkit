@@ -45,6 +45,8 @@ Palette, type and layout language come from a script: `app-kit/scripts/draw.mjs 
 
 `scripts/check-render.mjs` captures 320, 375, 768 and 1280 px in each colour scheme and measures what a model reading a screenshot keeps missing; its check table, with each level, is in `scripts/README.md`. Captures go to a temp folder unless `--out` names one.
 
+Flags for the screens that need them: `--storage-state` behind a login; `--wait-for <css>` on any screen that fetches data after load, naming something only the loaded screen has, or phone captures grade its spinner; a state behind clicks, such as a modal, takes `--steps` with `--selector '[role=dialog]'`, rather than a hand-written capture script. Flags and step format in `scripts/README.md`.
+
 ## Laptop widths and clickthrough (step 4)
 
 Why a shared header or nav also runs `--widths 1024,1366`: the default widths (320 to 1280) and `taste`'s gate (1440, 390) both skip laptop widths, where a desktop menu runs out of room. Every language's labels get their own run, since a longer one collides first. 25/11/2026: a shop menu overlapped its header button at 1024 to 1439 px in English while every default check passed.

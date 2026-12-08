@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.567.0
+
+**`/casual-message`, `/motion-clip`, `/uiux` and `/read-summary` now keep all their rules after a long session is compacted.**
+- After compaction, Claude Code re-attaches only the first 5,000 tokens of a skill. Each of these four had grown past that, so their last rules were silently dropped. All four are now under the limit.
+- Worked examples, past incident stories and rare branches moved into each skill's reference files. Each rule's trigger sentence and a pointer to the detail stay in the skill itself. New reference files: `casual-message` worked cases, `motion-clip` brief research and story starters, `uiux` research dispatch.
+- The skills behave the same: no rule was removed and no step was renamed or renumbered.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing to regenerate.
+
 ## 1.566.0
 
 **The product reviewer now backs each serious finding with how real products handle the same moment, with links.**

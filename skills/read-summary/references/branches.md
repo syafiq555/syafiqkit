@@ -97,3 +97,15 @@ Applied from memory, the rule degrades into narrating working state: what you st
 ## Sibling decision example {#sibling-decision}
 
 A storage rule belongs to the storage domain even when a compliance doc lists it.
+
+## Bare chat screenshot {#bare-screenshot}
+
+The user's own lines in the chat name the job they took on ("bagi idea", "I'll check"), and that job is the work. Read the thread's last lines from the user before drafting anything; the 06/12/2026 case under Skill routing above is the drafted-reply miss. When nothing in the user's own lines names a job, ask.
+
+## Open items in a task doc {#open-items}
+
+Sections that show what is open: `## Next Steps {#next-steps}`, plus the Quick Start's Blocked line and a grep of the folder's `decisions/` for open markers, since older docs keep some open items there.
+
+## Decision shapes {#decision-shapes}
+
+Several paths: list each one's trade-off, then pick the best fit if the trade-offs point one way, or name the dimension the user should decide on. A missing fact: if the decision hinges on something unmeasured, say what to measure and how it would change the decision.
