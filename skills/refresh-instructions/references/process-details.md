@@ -71,7 +71,7 @@ A manager reads its own judgement as an exit: in that run, 3 of the first 6 hand
 
 - a file over budget is never too tight to skip; a hand edit does not replace a pass;
 - if the `Agent` tool is unavailable, say so in the first line and stop, rather than doing the passes by hand;
-- the between-pass reviewer and step 8's final reviewer are fresh agents, not the manager's own read or greps, and the report names each one's dispatch with its finding count; a report missing either is incomplete, and the caller runs the missing reviewer before committing that unit (28/11/2026: four managers replaced both with their own greps; the losses they missed included a deleted "check each sentence against BRS" to-do and a softened "Never");
+- the between-pass reviewer, step 8's final reviewer and, where the unit was split, step 8b's reader-task walker are fresh agents, not the manager's own read or greps, and the report names each one's dispatch with its finding count; a report missing any of them is incomplete, and the caller runs the missing one before committing that unit (28/11/2026: four managers replaced both reviewers with their own greps; the losses they missed included a deleted "check each sentence against BRS" to-do and a softened "Never");
 - both budgets the reader's dashboard checks (for a task doc: about 300 lines for `current.md` and about 40 KB per `decisions/` file), since a unit cut under one can still end over the other (two units ended at 317 and 301 lines);
 - the Edit-only rule and the banned git verbs. One manager still rewrote with `head`/`sed`, so for any shell-touched file, check that every removed line is in its destination before accepting it.
 
@@ -134,6 +134,7 @@ Carry forward the same protected-fact list across all three prompts. Build it on
 
 - **18/11/2026:** six unnamed rules vanished past every count.
 - **20/11/2026:** about 50 facts were lost between a condense and its reviewer, found only by comparing the pre-condense snapshot section by section.
+- **08/12/2026:** both `/done` reviewers found four rules moved behind a pointer, each with the sentence telling the reader they have the problem gone with the detail, that the refresh's own reviewers had passed.
 
 ## When to pause between passes — the real case
 
@@ -178,9 +179,13 @@ Report each move with its loading effect ("root drops 2 KB; loads when work touc
 
 An always-loaded `CLAUDE.md` that is already a pointer router has little left to condense: its lines are rules, Tell lines and pointers. Before writing prompts, sum the bytes of what could move (incident parentheticals, dated quotes, one-moment detail); a pointer costs 40 to 80 bytes, so moving a short quote saves almost nothing. 08/12/2026: a 36.8 KB global CLAUDE.md, protected list of 14 named facts, condensed by 485 bytes; a second round moving every dated quote saved 57 net, since each quote was barely longer than its new pointer. When the movable mass is small, say so in the scope line and offer the real lever: which sections load where (a section one set of repos uses, loaded in every repo). That is a structural choice for the user, not a pass.
 
+## Checking a CLAUDE.local.md {#local-md-check}
+
+`doc_contract.py --companions` flags a shared companion's citations of root anchors when run on a `CLAUDE.local.md`, so step 9 resolves that file's pointers by `ls` and its anchors by grep instead of the script.
+
 ## Budget figures {#budget-figures}
 
-A byte target derived from the 5,000-token re-attach limit let a skill pass `done` at 5,026 tokens (2026-10-27). Count with a tokenizer after the last pass, never bytes.
+A byte target derived from the 5,000-token re-attach limit let a skill pass `done` at 5,026 tokens (2026-10-27). Count with a tokenizer after the last pass, never bytes. A figure in the prompt becomes the floor: on 29/11/2026 two skills told "under 5,000" ended at 4,969 and 4,909 tokens, and with no figure they went to 4,597 and 4,230.
 
 ## Syafiqkit conventions
 

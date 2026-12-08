@@ -22,7 +22,7 @@ A pointer resolving is not the same as a pointer verifying. Four patterns cause 
 
 **Stale content.** A structural skill preserves outdated facts because preservation is what it optimizes for. A gotcha moved verbatim into a companion, stale claim intact, passes structural checks. Spot-check time-sensitive claims (branch names, dates, counts, status) against the live codebase, not the original file alone.
 
-When the dispatched skill MOVED content rather than only rewriting it, read 📖 `../../_shared/references/verifying-a-relocation.md` before reporting clean. Relocation defects are outside the rewritten file — a link whose `../` depth no longer resolves, a documented glob that still matches after it stopped covering, a destination nothing in the project cites.
+When the dispatched skill MOVED content rather than only rewriting it, read 📖 `../../_shared/references/verifying-a-relocation.md` before reporting clean. Relocation defects are outside the rewritten file — a link whose `../` depth no longer resolves, a documented glob that still matches after it stopped covering, a destination nothing in the project cites, and a pointer that resolves but is worded for a different moment, which only that file's reader-task walk finds.
 
 ## Agent reports are unreliable metrics
 

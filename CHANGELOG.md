@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.571.0
+
+**When `/refresh-instructions`, `/condense-claude-md`, `/condense-task-doc` or `/unhobble-instructions` splits a doc into several files, a fresh agent now tries 3 to 5 real reader tasks on the result before it reports.**
+- The tasks are questions a reader would actually bring: a symptom ("the pane is blank in Desktop"), adding something new ("add a new upload flag"), something run from the repo root, or a past incident the doc records. They are not taken from the new headings.
+- The agent starts from the file that loads first and follows a pointer only when its wording matches the task. Each dead end is fixed and tried again, and the report lists every task and where it ended.
+- Why: a split can pass every link check and still leave a reader stuck, because a pointer worded "before drawing" never fires for someone who is debugging. One refresh this week passed all its checks, and a later review found five such dead ends.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing to regenerate. Docs refreshed before this release were not walked; re-run `/refresh-instructions` on one if readers report not finding things in it.
+
 ## 1.570.1
 
 - `/casual-message`: "Hi <name>," is still used when the other person opened with hi or the message starts a conversation; only mid-thread replies drop it.
