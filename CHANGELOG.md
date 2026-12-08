@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.575.8
+
+**`/uiux` keeps the in-app look rule next to its check again.** After 1.575.6's tidy, the warning about writing prototype CSS stayed in the main file while the rule it checks had moved to a reference. The rule is back beside it: in an app with components, new looks are copies of the real page built from those components, and standalone HTML is only for an app with none. Nothing to re-run.
+
 ## 1.575.7
 
 **Agent files from `/agent-setup` now have valid frontmatter.** A description holding a colon was written without quotes, which strict YAML readers reject even though Claude Code loads it.
