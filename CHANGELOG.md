@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.565.0
+
+**The product reviewer now runs all three design skills (`uiux`, `impeccable`, `taste`) on any visual change, not `uiux` alone.**
+- `agent-setup`'s `product-reviewer` template: it invokes the three in review-only form and never fixes. `impeccable critique` scores the screen in the reviewer's own context, with no sub-agent reviewers. `taste`'s review path runs on public pages only; an in-app or shop screen takes `uiux`'s app-screen inspector, since `taste` scores those on marketing-page rules. Findings come back as one merged input in the reviewer's severity tiers, with impeccable's score beside them.
+- `done`'s design review merges the product reviewer's design findings as one more input. Its own isolated `impeccable` critique still sets the score, since a reviewer that has read the code is anchored.
+- Run `/agent-setup` to refresh an existing project's `product-reviewer.md`. Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.564.0
 
 **A product review that finds no gaps now says which UI states it checked, so a skipped screen check shows.**
