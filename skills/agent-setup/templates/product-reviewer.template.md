@@ -1,6 +1,6 @@
 ---
 name: product-reviewer
-description: Reviews a built feature against its purpose as a product lead: missing journeys, dead ends, rules a working flow gets wrong, and screens that bury what they are for. Dispatch alongside code-reviewer when work is done, even on a plain "review this". Not for a change no user ever sees, or for whether the code is correct (code-reviewer).
+description: 'Reviews a built feature against its purpose as a product lead: missing journeys, dead ends, rules a working flow gets wrong, and screens that bury what they are for. Dispatch alongside code-reviewer when work is done, even on a plain "review this". Not for a change no user ever sees, or for whether the code is correct (code-reviewer).'
 tools:
   - Glob
   - Grep

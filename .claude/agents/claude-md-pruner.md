@@ -1,6 +1,6 @@
 ---
 name: claude-md-pruner
-description: Prunes stale or duplicated content from this plugin's CLAUDE.md files, task docs (current.md and decisions/) and docs/ set, checked against the repo. Use when a doc grows over sessions or reads stale, on "prune the task doc" or "is this doc stale". Not for adding content (update-claude-docs, task-summary) or reshaping (condense skills).
+description: 'Prunes stale or duplicated content from this plugin''s CLAUDE.md files, task docs (current.md and decisions/) and docs/ set, checked against the repo. Use when a doc grows over sessions or reads stale, on "prune the task doc" or "is this doc stale". Not for adding content (update-claude-docs, task-summary) or reshaping (condense skills).'
 tools:
   - Glob
   - Grep

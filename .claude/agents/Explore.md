@@ -1,6 +1,6 @@
 ---
 name: Explore
-description: Finds where something lives in this plugin: which skill handles X, where a rule is written, every SKILL.md that mentions Y, or each leg of a wide sweep. Reports locations and never edits skill files; reads the plugin's CLAUDE.md for its vocabulary. Use on "where is", "which skill", "find". Not for a path you already have (Read it) or for review.
+description: 'Finds where something lives in this plugin: which skill handles X, where a rule is written, every SKILL.md that mentions Y, or each leg of a wide sweep. Reports locations and never edits skill files; reads the plugin''s CLAUDE.md for its vocabulary. Use on "where is", "which skill", "find". Not for a path you already have (Read it) or for review.'
 tools:
   - Glob
   - Grep

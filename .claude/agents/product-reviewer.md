@@ -1,6 +1,6 @@
 ---
 name: product-reviewer
-description: Reviews a new or changed skill for whether it works end to end: missing trigger paths, dead-end steps, and gaps between what it claims and what it does. Dispatch alongside code-reviewer when skill work is done, even on a plain "review this". Not for an internal refactor with no workflow change, or for correctness (code-reviewer).
+description: 'Reviews a new or changed skill for whether it works end to end: missing trigger paths, dead-end steps, and gaps between what it claims and what it does. Dispatch alongside code-reviewer when skill work is done, even on a plain "review this". Not for an internal refactor with no workflow change, or for correctness (code-reviewer).'
 tools:
   - Glob
   - Grep

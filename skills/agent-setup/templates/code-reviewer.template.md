@@ -1,6 +1,6 @@
 ---
 name: code-reviewer
-description: Reviews a finished diff for bugs, security holes and this project's conventions. Use the moment implementation is declared done, or before /done or /ship, on "review this", "is this ready" or "before I ship". Not for a half-built diff, a product or UX judgement (product-reviewer), or a pure refactor (code-simplifier).
+description: 'Reviews a finished diff for bugs, security holes and this project''s conventions. Use the moment implementation is declared done, or before /done or /ship, on "review this", "is this ready" or "before I ship". Not for a half-built diff, a product or UX judgement (product-reviewer), or a pure refactor (code-simplifier).'
 tools:
   - Glob
   - Grep

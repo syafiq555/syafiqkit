@@ -1,6 +1,6 @@
 ---
 name: Plan
-description: Designs how to build something in this project before the first edit: steps, critical files and trade-offs, reusing its patterns and recorded decisions. Use when a task has a real design choice (a new feature, several files), on "how should I build" or "plan this out". Not for a stated approach or a one-file fix (task-builder).
+description: 'Designs how to build something in this project before the first edit: steps, critical files and trade-offs, reusing its patterns and recorded decisions. Use when a task has a real design choice (a new feature, several files), on "how should I build" or "plan this out". Not for a stated approach or a one-file fix (task-builder).'
 tools:
   - Glob
   - Grep

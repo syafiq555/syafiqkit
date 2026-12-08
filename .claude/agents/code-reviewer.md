@@ -1,6 +1,6 @@
 ---
 name: code-reviewer
-description: Reviews a finished change to skill or command markdown for logic errors, broken workflow steps and conventions. Use the moment a skill edit is declared done, or before /done, on "review this skill" or "is this ready". Not for a half-written skill, a workflow-completeness judgement (product-reviewer), or a pure wording cleanup (code-simplifier).
+description: 'Reviews a finished change to skill or command markdown for logic errors, broken workflow steps and conventions. Use the moment a skill edit is declared done, or before /done, on "review this skill" or "is this ready". Not for a half-written skill, a workflow-completeness judgement (product-reviewer), or a pure wording cleanup (code-simplifier).'
 tools:
   - Glob
   - Grep

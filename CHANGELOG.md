@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.575.7
+
+**Agent files from `/agent-setup` now have valid frontmatter.** A description holding a colon was written without quotes, which strict YAML readers reject even though Claude Code loads it.
+- The templates quote every description, and the check now parses the file instead of only counting characters.
+- Existing projects: re-run `/agent-setup`, or put single quotes around each agent's `description:`. Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.575.6
 
 **`/uiux` and `/taste` tidied: same rules, less to read.** A restructure, condense and unhobble pass over both skills and their references, with fresh reviewers restoring every rule a pass dropped.

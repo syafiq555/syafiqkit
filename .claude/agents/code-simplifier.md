@@ -1,6 +1,6 @@
 ---
 name: code-simplifier
-description: Simplifies recently changed skill and command markdown without changing behaviour: removes repeated rules and bloat left by rounds of "add this step" edits. Use at session end or after iterative edits, on "clean this skill up" or "this skill feels bloated". Not for a first draft, or for finding logic errors (code-reviewer).
+description: 'Simplifies recently changed skill and command markdown without changing behaviour: removes repeated rules and bloat left by rounds of "add this step" edits. Use at session end or after iterative edits, on "clean this skill up" or "this skill feels bloated". Not for a first draft, or for finding logic errors (code-reviewer).'
 tools:
   - Glob
   - Grep

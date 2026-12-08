@@ -1,6 +1,6 @@
 ---
 name: Plan
-description: Designs a new skill or command, or a non-trivial change to one, before the first edit: steps, critical files and trade-offs, reusing the plugin's patterns. Use on a real design choice (a new skill or extending one), on "how should I build this skill" or "plan this out". Not for a stated approach or a one-line wording fix (task-builder).
+description: 'Designs a new skill or command, or a non-trivial change to one, before the first edit: steps, critical files and trade-offs, reusing the plugin''s patterns. Use on a real design choice (a new skill or extending one), on "how should I build this skill" or "plan this out". Not for a stated approach or a one-line wording fix (task-builder).'
 tools:
   - Glob
   - Grep

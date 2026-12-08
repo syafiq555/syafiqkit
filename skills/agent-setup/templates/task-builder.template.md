@@ -4,7 +4,7 @@ name: task-builder
 # An absent tools: inherits every tool available to subagents; writing any list narrows the
 # agent to exactly that list, so adding one back silently revokes Agent. The Scope Rules
 # below are then the only thing keeping parallel builders out of each other's files.
-description: Builds a planned, scoped slice in its own context, to this project's conventions and with its tests: a feature slice or a multi-file fix. One per disjoint file partition when the work splits, all in one parallel batch. Use on "build this slice" or "implement unit N". Not for deciding what to build (Plan), cleanup, review or a one-line edit.
+description: 'Builds a planned, scoped slice in its own context, to this project''s conventions and with its tests: a feature slice or a multi-file fix. One per disjoint file partition when the work splits, all in one parallel batch. Use on "build this slice" or "implement unit N". Not for deciding what to build (Plan), cleanup, review or a one-line edit.'
 model: sonnet
 color: pink
 memory: project

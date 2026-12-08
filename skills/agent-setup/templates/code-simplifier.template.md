@@ -1,6 +1,6 @@
 ---
 name: code-simplifier
-description: Simplifies recently changed code without changing behaviour: removes duplication, dead branches and clutter left by rounds of "actually, change it to" edits. Use at session end or after iterative edits, on "clean this up", "simplify" or "DRY this up". Not for a first draft, or for finding bugs (code-reviewer).
+description: 'Simplifies recently changed code without changing behaviour: removes duplication, dead branches and clutter left by rounds of "actually, change it to" edits. Use at session end or after iterative edits, on "clean this up", "simplify" or "DRY this up". Not for a first draft, or for finding bugs (code-reviewer).'
 tools:
   - Glob
   - Grep
