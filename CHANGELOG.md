@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.576.0
+
+**New `/learn-designer`: teach `/uiux` from a designer you like.** Paste an Instagram or TikTok profile and say you like their designs. It downloads every post it can reach to a scratch folder, catalogues the redesigns on parallel agents (slides, video frames, and what they say in the voiceover), then merges the moves they repeat into the redesign recipe `/uiux` runs on every screen.
+- Where a new designer disagrees with one already in the recipe, both stay, each tagged with the kind of screen it suits, so `/uiux` picks by situation rather than the newest one winning.
+- The designer is credited by name and every example links to their post; their images are deleted at the end and never stored in the plugin.
+- It reads captions first and downloads only the redesigns. If that is more than 50 posts, it shows you the counts and asks before downloading.
+- Run from an installed copy, it keeps what it learned in your project and offers to send it to the plugin repo, since a plugin update would otherwise erase it.
+- TikTok works logged out. Instagram needs the Chrome extension with you signed in, and its grid shows only about the newest 99 posts.
+- Needs `yt-dlp`, `gallery-dl` and `ffmpeg` (`brew install yt-dlp gallery-dl ffmpeg`) and a speech-to-text tool (`/setup-tools` offers one). TikTok photo slideshows need `gallery-dl`: `yt-dlp` gets only their music.
+- Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.575.8
 
 **`/uiux` keeps the in-app look rule next to its check again.** After 1.575.6's tidy, the warning about writing prototype CSS stayed in the main file while the rule it checks had moved to a reference. The rule is back beside it: in an app with components, new looks are copies of the real page built from those components, and standalone HTML is only for an app with none. Nothing to re-run.

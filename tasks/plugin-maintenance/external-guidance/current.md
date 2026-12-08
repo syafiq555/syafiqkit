@@ -7,7 +7,7 @@ Related:
   - ../agent-architecture/current.md (sibling feature — agent delegation + verification rigor)
   - ../madr-structure/current.md (sibling feature — the MADR format itself)
   - ../output-style-hook/current.md (sibling feature — the ayghri/i-have-adhd source: findings adopted, structure rejected)
-Last updated: 2026-12-08: source #20, @uidesignmahsa's 22 app redesigns made `uiux`'s standing redesign recipe, 1.575.0 and 1.575.1 (`decisions/source-20-mahsa-redesigns.md`). Earlier dated entries are under Sources graded, and each dated decision is in its decisions file.
+Last updated: 2026-12-09: the `learn-designer` skill built from source #20's method (1.576.0; decisions, measurements and score rounds in `decisions/source-20-mahsa-redesigns.md#learn-designer`). 2026-12-08: source #20, @uidesignmahsa's 22 app redesigns made `uiux`'s standing redesign recipe, 1.575.0 and 1.575.1. Earlier dated entries are under Sources graded, and each dated decision is in its decisions file.
 -->
 
 # Plugin Maintenance — Evaluating External Guidance
@@ -19,7 +19,7 @@ Last updated: 2026-12-08: source #20, @uidesignmahsa's 22 app redesigns made `ui
 **Immediate next actions** (independent of each other; take them in whatever order the session allows):
 0. **A "cleared" ceiling is a dated measurement, not a settled state.** Re-measured 2026-09-12; the drift that reopened it was partly a bad ruler. Superseded: four skills were over it again on 2026-09-29, so the current state lives in `../doc-condensation/current.md` blocker 5. All **38** skills are under 5,000 real `cl100k_base` tokens; the largest are `haiku` 4,837, `agent-setup` 4,655, `unhobble-instructions` 4,566. So `agent-setup` is **not** "marginally over" as recorded here, and the 2026-09-11 report of five skills drifting back over was inflated by estimating tokens as `bytes/4`, which over-reports this corpus by ~12% (more on denser files) and flags three non-breaches. The underlying point survives and is the reason to keep this row: **"cleared" is a measurement with a date, not a settled state** — files do grow, `unhobble-instructions` really did reach 5,119 (119 over) before a reorder pass, and no check reports a re-crossing. What this wants is a recurring measurement **taken with a tokenizer**, since the estimator's error is one-directional and therefore always presents as a breach to fix rather than as a ruler to doubt.
 1. Reply to the consumer on their sequencing question (companion dirs first). Draft in `## Next Steps`; Syafiq sends it, since who they are is not recorded here.
-2. Build the approved "learn a designer's feed" skill (Next Steps, From source #20).
+2. `learn-designer` is built (1.576.0) and met its stop rule; before or after shipping, re-run the headless test on the final version (Next Steps, From source #20).
 3. Re-read source #6's facts against the live pages before relying on them in a future session — each carries its page and the date it was read, because that is the only thing that ages.
 
 **Gotchas that will trip you**: see the [quick gotcha list](#quick-gotchas) under Critical Gotchas.
@@ -202,7 +202,9 @@ Re-attach ceiling re-opened (five skills over), four returned under via `unhobbl
 - [ ] Offered, not built: turn `ai-look-tells.md`'s grep into a script `uiux` runs, and add carousel structure checks (slide 1 a hook, last slide an action).
 
 **From source #20**
-- [ ] Build the "learn a designer's feed" skill Syafiq approved 09/12 (`decisions/source-20-mahsa-redesigns.md#decisions`): `skill-creator`, then a score loop and a fresh headless trigger test. The method is that record's § Catalogue; the fetch gotchas are in `~/.claude/.claude-companions/shared/CLAUDE-local-tooling-gotchas.md` § Media (profile listing broken in `yt-dlp`, the logged-in grid stops at 99, carousel slides come as thumbnails, Whisper needs audio not `.mp4`, the Instagram API through the user's session is refused). The designer's images never enter this public repo.
+- [ ] `learn-designer` (built 09/12/2026, 1.576.0; `decisions/source-20-mahsa-redesigns.md#learn-designer`): re-run the headless test on the final version, since the passing run (@johnathan.ux) predates the over-50 pause, the installed-copy handling and the round-2 fixes. Load the plugin from a throwaway copy (`rsync` the checkout to `/tmp`, `--plugin-dir` there), since the run edits the recipe.
+- [ ] The recipe still holds one designer: the headless run's 29 Johnathan blocks lived only in its throwaway copy. Run `learn-designer` for real on a designer Syafiq picks to make the first merge (it also exercises `merging.md` § The first merge after Mahsa).
+- [ ] Ceiling idea from round 2, not chosen 09/12 (Syafiq kept "send to the plugin repo"): a project-local recipe `uiux` reads, so a colleague's run changes their `uiux` at once.
 - [ ] The ceiling ideas (wireframes, a "pick in 30 seconds" opener, missing block sizes, a second admin example) and the 36 uncatalogued posts are unbuilt: `decisions/source-20-mahsa-redesigns.md#left`. `uiux/SKILL.md` sat at 4,972 tokens when it shipped, so the next rule added there needs a condense first.
 
 **Ceiling maintenance**

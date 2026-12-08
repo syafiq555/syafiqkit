@@ -1,6 +1,6 @@
 # The redesign recipe {#recipe}
 
-Every design pass in `uiux` (polish, redesign, new screen, review fix) runs this recipe, on customer screens and on admin screens alike: admin users are people doing a job too, so the thinking is the same and only the extras are trimmed. It is distilled from Mahsa Nasiri's (@uidesignmahsa, mavelo.io) 22 app redesigns catalogued on 08/12/2026 (how often she says each step is counted under the table below), and checked against admin design systems and NN/g research (§ Sources). Her images are not stored here: each example links to her post, so open it to see the before and after.
+Every design pass in `uiux` (polish, redesign, new screen, review fix) runs this recipe, on customer screens and on admin screens alike: admin users are people doing a job too, so the thinking is the same and only the extras are trimmed. It is distilled from Mahsa Nasiri's (@uidesignmahsa, mavelo.io) 22 app redesigns catalogued on 08/12/2026 (how often she says each step is counted under the table below), and checked against admin design systems and NN/g research (§ Sources). Her images are not stored here: each example links to her post, so open it to see the before and after. To add another designer's feed to this recipe, run `learn-designer`.
 
 ## Find your example {#find}
 
