@@ -24,7 +24,7 @@ A builder agent cannot spawn the lens agents, so its own look at the sheet is no
 - Does something new happen every two to four seconds?
 - Is the product on screen by 3 s (10 s for Google Play)? `render.mjs check` reports the time for the story as it stands now.
 - Does the voice, where there is one, leave each caption up long enough, and does the music hit where the picture changes?
-- Is the ending short: a logo and a call to action, not a recap?
+- Is the ending short and does it continue the film's own picture (📖 `premium-motion.md#ending`), not a separate card that starts from an empty frame?
 
 ## Brand {#brand}
 - Are the colours, fonts and logo the brand's own, with nothing the brief bans?
@@ -51,11 +51,13 @@ A builder agent cannot spawn the lens agents, so its own look at the sheet is no
 
 The bands are the platforms' published ones and leave a tall middle strip: in 9:16 that rules out subtitles low in the frame.
 
-The starter story's vertical layout predates these bands and fails `PRESET=tiktok` as shipped, so a TikTok film moves its hook, captions and subtitles inside x 120 to 780 (960 above y 840) and y 240 to 1260 from the first draft, and gives the freed bottom third to a picture (the phone running off the bottom edge, a photo), never to text.
+The starter story's vertical layout predates these bands and fails `PRESET=tiktok` as shipped, so a TikTok film moves its hook, captions and subtitles inside x 120 to 780 (960 above y 840) and y 240 to 1260 from the first draft, and gives the freed bottom third to a picture (the phone running off the bottom edge, a photo) or a colour block, never to text. "Fill the frame" means fill it with pictures: a builder given that line put captions in the band and `check` failed.
 
 ### Screens and rings {#screens-and-rings}
 
 A platform preset passes screens that run into the bottom band (a screen is a picture), so enlarging a screen there is allowed (a full-width screen's own text can still sit under the buttons on a tall phone: check a still with `../../carousel-builder/scripts/in-app.py`), but the subtitle pill then lands on its text: end the screen above the pill slot or keep the pill on blank page, show one cue at a time (`subtitles: { single: true }`), and keep each on screen at least 0.8 s.
+
+**A brief that says "redraw the screens" does not mean an HTML copy of the screenshot.** A replica keeps all the app chrome, comes out small and off-centre and leaves the lower frame empty. A redrawn screen is a simplified view, centred, about 840 px wide inside the 120 px side margins, showing only what the current voice line is about (for a payment line: the name, the code, the amount and the status chip). Its values and labels are copied from the capture, nothing invented. Give it a short proof beat of the real screen (about 1 s) that enters with a move (push, slide or morph), never a hard cut, so the viewer sees the simplified view is the real one.
 
 A ring goes round one line big enough to read (28 px cap or more on the 1080 frame) with a gap around it, never round a block whose labels are small.
 

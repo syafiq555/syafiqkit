@@ -46,7 +46,7 @@ Ported from the Autorentic TikTok films' own copies of the engine (weeks 2 to 4)
 | `lockup` with a solid square logo | Found automatically, no key. A logo solid to the middle of all four edges (an app icon exported full-square for Apple and Google Play, or already rounded) draws at 0.72 of the logo box, about 2.7 times the name's cap height, under a phone's rounded mask (corner 22.37% of the side), with a gap of 0.28 of the icon above the name |
 | `lockup` with a logo that reaches the name | Found automatically. A logo that is not solid but whose artwork reaches down into the name's space (a tall emblem) moves the name down to clear it, unmasked. With `logoBlend: 'multiply'` (the default) white counts as margin, so a white-bordered square takes this path, not the mask. Logos with at least a sixth of the box empty below their artwork render as before |
 | Solid logo on the cover | `cover.mjs` gives a solid square PNG or JPEG the same mask and size, at the bottom of the logo's slot so its gap to the hook matches a padded logo's. Covers draw with no blend, so a white border shows: export a transparent PNG. Other formats (SVG, WebP) keep the old fixed-height slot. |
-| `lockup: { lines: ['text', { text, scale, color }] }` | Several small lines under the logo, each optionally smaller or tinted; they enter 0.12 s apart. `line`, `lineScale` and `lineColor` still work when `lines` is absent |
+| `lockup: { lines: ['text', { text, scale, color }] }` | Lines under the logo, each optionally smaller or tinted (size them as a hierarchy, 📖 `#ending`); they enter 0.12 s apart. `line`, `lineScale` and `lineColor` still work when `lines` is absent |
 | `bubbles: { size, x, fill, color, align, items: [{ text, in, out, y, x, align, fill, color }] }` | Chat message bubbles that pop in at `in` and leave at `out`. `y` and `x` are fractions of the frame; `align: 'right'` anchors the bubble's right edge (a reply from the other side). Drawn behind the device. Defaults: `size` 54 (at 1080 wide), `x` 0.09 (0.91 when right-aligned), `fill` `surface`, `color` `ink` |
 | `screens: [{ hideStatus: true }]` | A phone screen keeps its status band colour but loses the clock and battery (a screenshot that already carries its own) |
 | `screens: [{ via: 'cut' }]` | An instant cut to the screen: no push, fade or whoosh |
@@ -72,6 +72,15 @@ Ported from the Autorentic TikTok films' own copies of the engine (weeks 2 to 4)
 `opening: { logo, out }` draws the client's logo above the hook from frame 0 (it shrinks to fit the space above the hook; without `out` it stays). A film made for a client by a studio that signs its work takes `credit: { file, label: 'Prepared by', windows: [[0, 2.6], [lockupAt + 1, null]] }`: the studio's logo bottom-centre, at least 35 px tall (`minHeight`), in each window (`null` holds to the end). The studio's own end card after the client's lockup is `outro: { at, bg, ink, logo, font: { family, file, weight }, tagline, lines: [['Label:', 'value'], ...] }`: a full-frame panel in the studio's colour slides up, then its logo, tagline and contact groups rise in, with a whoosh and chime added to the cues. Extend `duration` by about 4 s for it, end the `credit`'s last window before `at`, and take colour, font and logo from the studio's brand guide: a logo whose accent mark is the panel's colour vanishes, so use an all-white version on a coloured panel.
 
 A studio branding rule usually asks for both a credit on the first and last screens and an end card, so tick each part of it against the story before the board (the brief's story table carries it as beats).
+
+## The ending continues the film {#ending}
+
+The ending is the last beat of the film's own visual idea, not a template bolted on. A separate lockup on a new ground (a mascot popping into an empty frame, then small centred lines held for seconds) reads as a different film ("Why the end like that tho?", 08/12/2026). Ask what the film has been showing and let that settle into the ending: tiles that turn the brand colour and sit as a compact grid under the wordmark, the screen the viewer just watched shrinking to the logo's place. `lockup` stays the engine's tool for the wordmark, with `lines` for the text; the judgement is what surrounds it.
+
+- Text has hierarchy: the closer largest and bold (about 80 px on 1080), the call-to-action pill the strongest block, note and question smaller. Entrances stagger.
+- Centre the stack near the frame's middle (about y 780 on 1920), not crammed at the top, and hold the final composition about 2.5 to 3 s.
+- Nothing empty pops in before its content: no frame, arch or card that arrives ahead of what it holds. A mascot appears only if it enters as part of the composition.
+- On TikTok the safe zone applies (`review-lenses.md#platform-zones`).
 
 ## Counters for before and after {#counters}
 
@@ -111,7 +120,7 @@ A composed still (claim text beside the screens, built with `product-still`) car
 
 A client walkthrough of a web app watched on a phone uses full-frame `photos`, not a device beside captions, as the room-presentation films do. Capture desktop at a real laptop width (1440x900) and phone at 390, never an in-between viewport the client would not recognise as either. A browser-frame walkthrough scoring 16/20 (20/11/2026) was replaced by this format at the user's ask.
 
-Each beat is a composed still from `product-still`: the claim, a tight desktop crop and, on customer beats, the real phone screen, phone-first in 9:16, with a voice-over and word-timed subtitles.
+Each beat is a composed still from `product-still`: the claim, a tight desktop crop and, on customer beats, the real phone screen, phone-first in 9:16, with a voice-over (word-timed subtitles only if the brief asks).
 
 ## Personal photo films {#photo-film}
 

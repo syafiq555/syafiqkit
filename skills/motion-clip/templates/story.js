@@ -10,6 +10,7 @@ window.STORY = {
   shot: { w: 2880, h: 1800 },
   browser: { url: 'example.com' },
   music: { bpm: 120, groove: [2.0, 11.0], hatsFrom: 1.0 },
+  subtitles: false,
 
   hook: [
     { text: 'Your hook,', color: 'ink', in: -1, out: 2.0 },

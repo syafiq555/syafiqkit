@@ -10,6 +10,7 @@ window.STORY = {
   logo: 'placeholder/logo.png',
   shot: { w: 1170, h: 2532 },
   music: { bpm: 120, groove: [1.9, 13.0], hatsFrom: 1.0 },
+  subtitles: false,
 
   photos: [
     { file: 'placeholder/screen-1.png', from: 1.9, to: 6.2, focus: [0.5, 0.22], zoom: [1.0, 1.18] },

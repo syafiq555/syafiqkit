@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.572.0
+
+**`/motion-clip` films no longer carry word subtitles unless the brief asks, and their endings continue the film instead of switching to a separate card.**
+- Subtitles are now opt-in. The starter stories ship `subtitles: false`; turn them on for a store clip, a room presentation or an accessibility need. On TikTok, Reels and Shorts the on-screen headlines and the pictures carry a muted viewer, and the platform adds its own captions at upload if wanted.
+- A new "The ending continues the film" section: the last beat is built from the film's own picture (for example the tiles from the middle of the film settling under the logo), with a real hierarchy (closer large and bold, the call-to-action pill the strongest block), staggered entrances, the stack centred in the frame and a final hold of about 2.5 to 3 s. No empty frame or arch pops in before its content.
+- "Redraw the screens" now has a definition: a simplified, centred view about 840 px wide showing only what the current line is about, with real values and labels from the capture, plus about 1 s of the real screen as proof that moves in rather than cutting.
+- On TikTok, "fill the frame" means pictures and colour below y 1260, never text.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Films already made are unchanged; set `subtitles: true` in a story to keep them.
+
 ## 1.571.3
 
 - No change to any skill. Takes back 1.571.2's root `tsconfig.json`: it pointed at type files that exist only on the machine that generated them, so a fresh clone of this repo got a TypeScript error in the editor. Clones are back to having no root `tsconfig.json`. If you clone this repo and your editor flagged it, pull again.
