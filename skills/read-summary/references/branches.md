@@ -36,7 +36,7 @@ An auto-summary's action item naming a screen, button or field is checked agains
 
 ## Build-plan research brief {#build-plan-research}
 
-Each item's haiku brief also asks for the code it would touch with file:line, and how strong products handle it, with a URL per claim. Spot-check the claims against the files, fold what holds into the plan, then build. A plan drafted from the task docs alone reads as researched because it cites them. The user asked for this pass on every build.
+Each item's haiku brief also asks for the code it would touch with file:line, and how strong products handle it, with a URL per claim and `haiku`'s finish line, budget and gap rule (📖 `../../haiku/SKILL.md`, its "For research" paragraph). Spot-check the claims against the files, fold what holds into the plan, then build. A plan drafted from the task docs alone reads as researched because it cites them. The user asked for this pass on every build.
 
 Open decisions that research surfaces get their own pass on how others handle each choice (📖 `../../_shared/references/decision-first-output.md` § Earning the decision).
 

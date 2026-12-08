@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.576.4
+
+**Research agents' stop rule now reaches every skill that sends them, and a reported gap is read correctly.** The rule from 1.576.1 still applies: each brief says what counts as answered and to stop there, gives a budget (under 5 searches for a simple question, 10 to 15 for a hard one), says to report the gap and stop when the budget finds no good source, and asks the agent to judge each result before using it.
+- 1.576.3's shortening had dropped "what counts as answered"; it is back.
+- `/uiux` case studies, `/read-summary` build-plan research and `/update-plugin` research now name this rule in their own briefs, rather than relying on `/haiku` being loaded.
+- When an agent comes back with "budget spent, no good source", that is treated as a stop, not as proof the answer doesn't exist: the failed sources are retested, then one more search at a different kind of source, or the gap is reported as a gap.
+- Nothing to re-run. Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.576.3
 
 **`/haiku` fits its compaction limit again.** 1.576.1's new research-brief rule pushed the skill 55 tokens past the 5,000 that survive a long session's compaction, and 1.576.2's first trim still left it 13 over. The wording is now shorter with the same rule. Nothing to re-run. Update with `claude plugin update syafiqkit@syafiqkit`.
