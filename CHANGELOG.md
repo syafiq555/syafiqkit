@@ -1,8 +1,12 @@
 # Changelog
 
+## 1.576.3
+
+**`/haiku` fits its compaction limit again.** 1.576.1's new research-brief rule pushed the skill 55 tokens past the 5,000 that survive a long session's compaction, and 1.576.2's first trim still left it 13 over. The wording is now shorter with the same rule. Nothing to re-run. Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.576.2
 
-**`/haiku` fits its compaction limit again.** 1.576.1's new research-brief rule pushed the skill 55 tokens past the 5,000 that survive a long session's compaction; the wording is shorter with the same rule. Nothing to re-run. Update with `claude plugin update syafiqkit@syafiqkit`.
+A first trim of `/haiku`'s research-brief rule, still 13 tokens over the limit; finished in 1.576.3.
 
 ## 1.576.1
 
