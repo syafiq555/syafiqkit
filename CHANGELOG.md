@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.568.0
+
+**`/refresh-instructions` now catches rules that were moved into a reference with nothing left in the main file to send a reader there.**
+- The reviewer that runs after the trimming pass now also flags any rule left only behind a pointer, where the sentence telling a reader they have the problem moved out along with the detail. Before, only send, post, commit and delete steps were checked for this, so in 1.567.0 four such moves got past the refresh and were caught only by `/done`'s reviewers.
+- For anyone committing to this plugin's repo: the pre-commit check now warns, without blocking, when a staged skill file is over the 5,000-token limit. It names the file and how far over it is. Needs `git config core.hooksPath .githooks`.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing to regenerate.
+
 ## 1.567.1
 
 **Follow-up to 1.567.0: a few rules that had moved entirely into reference files are back in the skills themselves.**

@@ -72,6 +72,16 @@ if echo "$staged" | grep -qE '(^skills/[^/]+/SKILL\.md|^commands/[^/]+\.md)$' &&
 	fi
 fi
 
+staged_skills=$(echo "$staged" | grep -E '^skills/[^/]+/SKILL\.md$' || true)
+if [ -n "$staged_skills" ] && command -v python3 >/dev/null 2>&1; then
+	over=$(cd "$root" && python3 skills/ship/scripts/skill-limits.py $staged_skills 2>/dev/null | grep 'OVER' || true)
+	if [ -n "$over" ]; then
+		echo "pre-commit: warning, a staged SKILL.md is over a limit (not blocking):" >&2
+		echo "$over" >&2
+		echo "Only a skill's first 5,000 tokens re-attach after compaction; move detail into its references/ (/refresh-instructions)." >&2
+	fi
+fi
+
 duplicate_ids=$(git grep --cached -hoE '^### D([0-9]+|-[A-Za-z0-9-]+)' -- 'tasks/**/*.md' | sort | uniq -d)
 if [ -n "$duplicate_ids" ]; then
 	echo "pre-commit: these decision ids appear more than once under tasks/:" >&2
