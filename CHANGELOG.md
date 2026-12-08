@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.576.2
+
+**`/haiku` fits its compaction limit again.** 1.576.1's new research-brief rule pushed the skill 55 tokens past the 5,000 that survive a long session's compaction; the wording is shorter with the same rule. Nothing to re-run. Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.576.1
 
 **`/haiku` research agents now know when to stop.** Every research brief it writes says what counts as answered and to stop there, gives a rough search budget (under 5 for a simple question, 10 to 15 for a hard one), and says to report the gap and stop when the budget finds no good source. Agents also judge each result before using it: trust it, find a second source, or report it with a caveat. Taken from Anthropic's "Prompting for Agents" talk, where their own research agent kept searching after it had the answer.
