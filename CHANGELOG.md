@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.572.1
+
+**`/agent-setup` templates: two fixes found when a generated set was reviewed.**
+- The `product-reviewer` agent now runs `uiux`'s critique views itself instead of starting two more agents, which its own rules forbid.
+- The `task-builder` template no longer names one project's formatter or its whole-number money rule, so generated agents follow your project's own.
+- Run `/agent-setup` again to carry these into agents already generated.
+
 ## 1.572.0
 
 **`/motion-clip` films no longer carry word subtitles unless the brief asks, and their endings continue the film instead of switching to a separate card.**
