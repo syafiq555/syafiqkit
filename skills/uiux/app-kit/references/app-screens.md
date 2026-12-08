@@ -195,7 +195,7 @@ node <skill>/scripts/draw.mjs --app --kind <kind> --brief "<one line about the p
 This deals up to three styles from `library/app.json` (fewer when only two suit the kind and the
 theme). `draw.mjs --app --list kinds` (or `styles`, `screens` or `signatures`) prints the choices; the
 screens are `overview`, `analytics`, `list`, `detail`, `settings`, `wallet`,
-`builder`, `inbox`, `home` and `report`. The library holds seven styles, each distilled from the
+`builder`, `inbox`, `home` and `report`. The library holds eight styles, each distilled from the
 studied screens that share its move:
 
 | Style | Theme | For | The move |
@@ -207,6 +207,7 @@ studied screens that share its move:
 | `pastel-consumer` | light | wallets, budgeting | Pale same-hue tiles under one large radius; quiet money polarity |
 | `true-black-flat` | dark | community, events, media | Elevation by lightness alone; colour only on data |
 | `data-terminal` | dark | markets, monitoring | Every selection is the same 1px accent line; signs, not colour, on numbers |
+| `glance-first` | light | customer phone screens (kind `consumer`): shop, booking, rewards, media | The subject takes the space, the one action beside it, the rest folded into one card; deal with `--keep palette` (`../../references/redesign-recipe.md`) |
 
 Choose by how the product is used (long sessions or a quick look, money or media, a team or one
 person, day or night), not by what is most familiar, and write one line on why. Then deal the sheet:

@@ -12,7 +12,7 @@ Five failures recur: inconsistent UI (surface-by-surface, unaware of what the ap
 
 An image referenced by position ("this one", "the second") needs its target surface named before work starts; the pointer otherwise attaches to whatever you worked on last. 📖 `../design-handoff/references/handoff-incident-patterns.md` for a worked case.
 
-Read a screenshot as a rendered interface even when the question is about an API or a bug: overflow, collision or contrast defects still show. Answer what was asked, note what else you saw and offer the fix; do not silently fix the layout. A complaint about the screen itself is a design pass: fix it (§ A design pass ends in a better screen, shown).
+Read a screenshot as a rendered interface even when asked about an API or a bug: answer that, note any overflow, collision or contrast defect and offer the fix, never fixing it silently. A complaint about the screen itself is a design pass (§ A design pass ends in a better screen, shown).
 
 ## First decide which job this is
 
@@ -54,6 +54,8 @@ A redesign, a revamp, a "not nice" or "looks AI-made" goes to the deal rule firs
 
 **After the probe (step 1; with nothing to probe, before the first deal or edit), show the five lines and stop for the user's yes or correction before anything is dealt or edited**: a direction nobody confirmed is the template's. Character and world then steer the deal; a dealt look that contradicts them is redealt. A polish, critique or one-element fix never stops for them, and a run nobody can answer (headless, `/goal`, scheduled) states them in its report and proceeds. **Tell: your first redesign edit or deal ran and the user never saw the five lines.** Steps 3 to 6 then run on the chosen direction, never on today's look. Each rendered direction is scored against `../impeccable/reference/critique-rubric.md` before any is offered, each option carrying its score and top finding (📖 `references/direction-approval.md`). Directions for one state of a screen are rendered beside its busy state and on a real role's data (`references/design-incidents.md` § A pick waits on a thin fixture). **Tell: you are offering directions and no `impeccable detect` ran on them (commands: `references/direction-approval.md`).**
 
+**Every pass runs the redesign recipe, customer and admin screens alike** (📖 `references/redesign-recipe.md`, from § Find your example): name what is wrong, give each fix a "so you can ___" job, and let the subject, its one action and the deciding figure lead while the rest folds away. Admin drops photo heroes and glass. **Tell: a change you report has no "so you can" line or example block.**
+
 The pass, in order. Paths are relative to this skill's folder (`${CLAUDE_SKILL_DIR}`), and sibling skills sit beside it (`${CLAUDE_SKILL_DIR}/../impeccable`, `${CLAUDE_SKILL_DIR}/../taste`); never resolve them against the project. Without Node 22+ and Chrome, Edge or Playwright's Chromium (`CHROME_PATH` overrides), say so in the reply, read screenshots instead and label the pass unmeasured.
 
 0. **Find the page.** Measuring needs a URL a browser can open, started if it isn't running; a signed-in screen needs a saved login. Steps, login recipes and the `Run locally:` lines: `references/design-pass-details.md` § Finding the page (step 0) and § Saved login. With no openable page, write "check-render: not run: <reason>", never skip silently.
@@ -70,15 +72,11 @@ The pass, in order. Paths are relative to this skill's folder (`${CLAUDE_SKILL_D
 
 A UI change is verified by looking, not by the diff. The rendering carries meaning the source never does. `scripts/check-render.mjs` (step 4) captures 320 to 1280 px in each colour scheme and measures what a screenshot reader misses (`references/design-pass-details.md` § Captures (step 4)).
 
-Reproduce only what you can fully read, and name what stays unverified (📖 `references/verification-checklist.md` § Reproduction limits).
-
-Before trusting a capture, 📖 `references/verification-traps.md`: stale bundles, fixed elements and phone bottom bars all look like defects.
+Reproduce only what you can fully read, and name what stays unverified (📖 `references/verification-checklist.md` § Reproduction limits). Before trusting a capture, 📖 `references/verification-traps.md`: stale bundles, fixed elements and phone bottom bars look like defects.
 
 **A builder's screenshots are a set to grade, not a sample.** Open every one, and grade them on a fresh invocation of this skill (📖 `references/verification-checklist.md` § Grading a builder's set: the rules and the wrap-up grade `done` runs). **Tell: your verdict cites fewer screenshots than the builder produced.**
 
-Ask for screenshots after proposals; the first render is a second approval gate (📖 `references/verification-checklist.md` § Flows and recordings).
-
-Verification scales with blast radius: the widths and states per 📖 `references/verification-checklist.md` § Scale by blast radius, in batched rounds.
+Ask for screenshots after proposals (the first render is a second approval gate), and scale widths and states to the blast radius (📖 `references/verification-checklist.md` § Flows and recordings; § Scale by blast radius).
 
 ## The States Beyond the Happy Path
 
@@ -86,13 +84,13 @@ A populated, working interface is what gets reviewed; shallow UI breaks silently
 
 **Render the extremes users will reach, not the seed data**: the longest text each form allows (read its validation limit), 20+ items, one, none, a section switched off, and every size or layout option staff can pick. Directions and graded rounds show them beside the busy state, and a judge's brief names them (📖 `references/design-incidents.md` § Demo data hid the extreme case). **Tell: every capture you are about to show or judge uses the demo data, and none shows a form's longest text or a list of 20.**
 
-**Loading**: stale content feels broken rather than pending, and users can't tell fetching from a hang. Show a pending state in its place (skeleton, spinner or gray), at the final size (📖 `references/design-incidents.md`, the stale slider).
+**Loading**: stale content reads as broken, not pending; show a pending state (skeleton, spinner or gray) at the final size (📖 `references/design-incidents.md`, the stale slider).
 
-**Empty states invite action; errors explain and show the path forward.** Naming the absence is not enough.
+**Empty states invite action; errors explain and show the way forward**, not just name the absence.
 
 **Lazy-loading is design, not just performance**: what you defer decides what users find (📖 `references/designing-for-scanners.md` § Lazy-loading is design).
 
-**A populated interface needs the same question.** Accurate figures with nowhere to go answer "what is true", never "what do I do". Ask what the reader does next with each figure and give them a way to act. Where there's no honest next step, state the meaning rather than invent a destination.
+**A populated interface needs the same question**: figures with nowhere to go answer "what is true", never "what do I do", so give each a way to act; with no honest next step, state its meaning rather than invent a destination.
 
 ## The Tension
 
@@ -100,9 +98,9 @@ A populated, working interface is what gets reviewed; shallow UI breaks silently
 
 A one-word theme names a direction, not a costume: spend it on one element and keep everything around it quiet (📖 `references/design-incidents.md` § A one-word theme is a direction, not a costume).
 
-Five questions test whether something was shaped or defaulted: 📖 `references/ai-look-tells.md` § Five questions.
+Five questions test shaped against defaulted: 📖 `references/ai-look-tells.md` § Five questions.
 
-The real logo goes in a logo slot; where none exists, leave it empty or set the product name as text, and say the logo is missing; a stand-in mark ships silently as a finished decision (📖 `references/design-incidents.md` § A fabricated logo reads as a finished decision).
+Never draw a stand-in logo: use the real one, or set the name as text and say the logo is missing (📖 `references/design-incidents.md` § A fabricated logo reads as a finished decision).
 
 ## Mobile-first is the default, not a viewport check
 
@@ -114,7 +112,7 @@ People look for one thing and act, so design for scanning: one bold action per s
 
 **Wording is half the design, and every pass edits it as hard as the layout.** Use the fewest words a first-time reader needs to act correctly: cut what the screen already says, and let structure carry the rest. Never cut the fact that changes what the reader does: a deadline, a fee, who will see it, what cannot be undone. 📖 `references/designing-for-scanners.md` § Words. **Tell: your design diff changed classes and no strings, or a sentence you cut held the only mention of a consequence.**
 
-**A gap-list brief produces a crowded page:** each gap gets its own element and together they bury the one figure the reader came for, so rank the list itself (📖 `references/designing-for-scanners.md` § Gap-list briefs).
+**A gap-list brief produces a crowded page:** rank the list, or its elements bury the one figure the reader came for (📖 `references/designing-for-scanners.md` § Gap-list briefs).
 
 **A control belongs in the same container as what it changes**: open the detail inside the thing clicked, or put selector and detail in one card; a chevron on a distant control labels the gap without closing it (📖 `references/design-incidents.md`).
 
@@ -136,4 +134,4 @@ A design principle the user supplied (a screenshot, a reel) is a source to read,
 
 ## When asked to review a screen
 
-"Critique", "audit" or "what's wrong with this" is a judging job, not a fixing job: score it, rank what the reader loses, and hand the findings back before touching anything. 📖 `references/critique-mode.md` for the two isolated reviews and the 0-4 scoring.
+"Critique", "audit" or "what's wrong with this" is judging, not fixing: score it, rank what the reader loses, hand findings back before touching anything (📖 `references/critique-mode.md`: two isolated reviews, 0-4 scoring).

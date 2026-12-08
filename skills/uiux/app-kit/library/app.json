@@ -698,6 +698,106 @@
         "green and red on every number; the one column whose job is \"what moved today\" and a negative headline figure may carry the polarity colours"
       ],
       "notes": "The studied screen's muted grey #82848a and red #d4405d were lifted to #8a8c92 and #e5566f so text passes 4.5:1 on the card. Its card list rows sit on a 28px pitch and its table rows on 42px."
+    },
+    {
+      "id": "glance-first",
+      "name": "Glance first",
+      "theme": "light",
+      "basis": "22 phone redesigns by Mahsa Nasiri (@uidesignmahsa), catalogued 08/12/2026: shop, deals, product, food, bank, rewards, travel, listing, place, media, inbox and profile screens (references/redesign-recipe.md)",
+      "suits": [
+        "consumer",
+        "wallet"
+      ],
+      "idea": "The screen's subject (a photo, a map, a balance) takes the space, the one action sits beside it on the first screen, and everything secondary folds into one card or one chip row, so the screen answers its job at a glance.",
+      "colourBudget": "the product's own brand hue, kept (deal with --keep palette); on small marks and the one primary action, everything else ink on a warm off-white",
+      "tokens": {
+        "ground": "#f4f3ef",
+        "surface": "#ffffff",
+        "raised": "#efeeea",
+        "active": "#e7e5e0",
+        "border": "#e6e4df",
+        "rule": "#efede9",
+        "control": "#cfccc6",
+        "text": "#141414",
+        "muted": "#5e5e5b",
+        "accent": "#1f3a5f",
+        "accentSoft": "#e3e9f1",
+        "accentInk": "#13253d",
+        "positive": "#1e7b4f",
+        "negative": "#c4242a",
+        "warning": "#92400e",
+        "chart": [
+          "#1f3a5f",
+          "#b45309",
+          "#2a8798"
+        ],
+        "pills": {
+          "positive": [
+            "#dcf5e6",
+            "#0f4a2c"
+          ],
+          "negative": [
+            "#ffe9e7",
+            "#8a1c1f"
+          ],
+          "warning": [
+            "#fff4dc",
+            "#7a3608"
+          ],
+          "neutral": [
+            "#efeeea",
+            "#2e2e2c"
+          ],
+          "accent": [
+            "#e3e9f1",
+            "#13253d"
+          ]
+        },
+        "radius": {
+          "card": 20,
+          "control": 999
+        },
+        "font": {
+          "family": "Plus Jakarta Sans",
+          "second": null,
+          "fallback": "system-ui, sans-serif",
+          "sizes": {
+            "title": 30,
+            "section": 20,
+            "kpi": 40,
+            "body": 16,
+            "small": 13
+          },
+          "weights": [
+            400,
+            500,
+            700
+          ],
+          "note": "Titles bold and short, with a grey second line that says why to stay ('Up to 82% off today', '7 new this morning'); the deciding figure at 36-44px bold with tabular figures; body regular."
+        },
+        "density": "medium",
+        "rowHeight": 64,
+        "sidebarWidth": 0,
+        "gap": 16,
+        "pad": 20,
+        "controlHeight": 44
+      },
+      "shell": "no-sidebar",
+      "shellAlternatives": [],
+      "signature": "The subject leads at full width (a photo, map, trailer or balance card) with the title and its grey reason line over or under it; the primary action is one full pill beside the subject on the first screen; secondary detail folds into one merged card or one row of pills that carry counts ('All 7'); the tab bar is light (icons, or a floating pill). Over a photo, round glass buttons (white at 20% with a blur) float in the corners.",
+      "identity": [
+        "The product's own brand hue kept on the primary pill and small marks, as she kept Netflix red and Booking yellow while changing only the structure.",
+        "The product's own subject as the hero: its real photos, map or balance, never a stock image; with weak or missing photos, lead with the deciding figure instead.",
+        "A title that follows the user's moment ('Tonight', 'Good evening, where to next?') or says why to stay, set bold at 28-32px."
+      ],
+      "avoid": [
+        "a photo-led hero on a dense admin table or settings page (keep the recipe there, drop the photo)",
+        "a full-bleed photo when the product's photos are weak or missing",
+        "glass buttons on a plain background (they belong over a photo)",
+        "a row of six equal KPI tiles: one deciding figure gets the space",
+        "more than two levels of folded detail"
+      ],
+      "notes": "Her screens are phones; at desktop width the subject keeps the full width of the content column and the secondary card moves beside it. About half of her screens are dark, chosen by the product (media and night use); deal --theme dark with true-black-flat's tokens when the product is media."
     }
   ],
   "shells": [
@@ -1166,6 +1266,19 @@
     }
   ],
   "kinds": {
+    "consumer": {
+      "note": "customer-facing app screens: shop home, product detail, booking, rewards, profile, media",
+      "styles": [
+        "glance-first",
+        "pastel-consumer",
+        "true-black-flat"
+      ],
+      "screens": [
+        "home",
+        "detail",
+        "list"
+      ]
+    },
     "finance": {
       "note": "money homes, budgeting, accounting, seller balances",
       "styles": [
@@ -1182,7 +1295,8 @@
       "note": "consumer wallets, crypto, personal finance on the go",
       "styles": [
         "pastel-consumer",
-        "achromatic-ledger"
+        "achromatic-ledger",
+        "glance-first"
       ],
       "screens": [
         "wallet",
