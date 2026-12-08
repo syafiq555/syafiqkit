@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.574.0
+
+**`/motion-clip` and `/carousel-builder` add a "phone proof" style for product explainers and setup series.** Each claim gets a phone that proves it.
+- **The look.**
+  - A speech bubble sits on top: neutral for a question or belief, accent for the answer. A wrong belief gets a small ✕ badge, never a strike through the words.
+  - An upright phone below shows a complete redrawn real screen. Tilted screens read weirdly, and a capture strip under the notch looks unfinished.
+  - The one proof element lifts out in front as a card.
+- **Films:** `skills/motion-clip/references/phone-proof.md` and `templates/phone-proof/`, a standalone engine with its own `render.mjs` (`check`, `stills`, `video`, `cues`).
+  - The motion rules are built in as defaults:
+    - a lifted card never shows its value twice
+    - screen changes and bubble swaps never overlap
+    - first motion by 1.5 s
+    - the film ends 0.7 s after the last word
+  - `check` warns when a schedule breaks one of these rules.
+- **Slides:** `skills/carousel-builder/templates/examples/phone-proof/build.mjs` builds belief, answer and proof slides.
+- **Brand settings:** colours, fonts, the logo and the closer are all settings, and the demo uses a made-up product.
+- **Where it came from.** It was lifted from a real TikTok series. Look options built only from the project's earlier patterns came back as "flat"; options taken from case studies of UI explainers (Linear, Notion, Framer, Figma) landed. The reference says to start there.
+- **To get it:** run `claude plugin update syafiqkit@syafiqkit`. Nothing earlier becomes invalid.
+
 ## 1.573.1
 
 **`/uiux`: the email pointer is shorter, so the whole skill stays under 5,000 tokens and survives compaction intact.** No behaviour change.

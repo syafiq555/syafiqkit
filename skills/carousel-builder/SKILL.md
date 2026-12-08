@@ -28,7 +28,7 @@ The script is copied, not imported from the plugin, so a series keeps rendering 
 
 `rules.json` holds `banned` (words or phrases the project's copy rules forbid: claims the product can't make, legal words its site doesn't use; the template starts it with common AI-sounding words, which a series extends, removing one only where the product uses it literally) and two switches, `dashes` and `emoji`, both on by default; turn one off only when the project's style allows it.
 
-`templates/examples/autorentic/` is a worked series: a real brand sheet, its rules, and TT-W2-02 (7 slides, Malay copy, a real app screenshot on the last slide). Read its `NOTES.md` first: its copy rules belong to that product, and the post fails one contrast check, kept so it matches what was previewed.
+`templates/examples/autorentic/` is a worked series: a real brand sheet, its rules, and TT-W2-02 (7 slides, Malay copy, a real app screenshot on the last slide). Read its `NOTES.md` first: its copy rules belong to that product, and the post fails one contrast check, kept so it matches what was previewed. `templates/examples/phone-proof/build.mjs` is a belief, answer and proof post (a speech bubble per claim, an upright phone with a redrawn real screen, the proof lifted out as a card) that reads only the brand sheet's tokens; for when it fits, the look and the film version, 📖 `../motion-clip/references/phone-proof.md`.
 
 ## 2. Write the slides
 
