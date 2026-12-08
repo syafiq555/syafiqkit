@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.566.0
+
+**The product reviewer now backs each serious finding with how real products handle the same moment, with links.**
+- `agent-setup`'s `product-reviewer` template: for every 🔴 or 🟠 finding, and the screen's main pattern, it looks up at least two products in the project's own market and two renowned for UX elsewhere (Apple, Airbnb, Stripe, Linear), plus a guideline source (NN/g, Baymard, Carbon, Material), following `uiux`'s research rules. Every claim carries a URL it opened; "not found" is allowed, and a failed fetch is named as a gap.
+- Each finding gains an **Others** line: which products do it, how, and the link.
+- Pages are read with the `webread` page reader (`read_page`) first, which returns the page's own text, gets past shop and Reddit bot walls, and says whether it got the real page. `WebFetch` is the fallback only, because it answers the prompt rather than quoting the page.
+- The template's `tools:` list gains `WebSearch`, `read_page` and `WebFetch`. A `tools:` list narrows what an agent can use, so without them the reviewer could not research at all. `agent-setup`'s verification now checks for them.
+- Run `/agent-setup` to refresh an existing project's `product-reviewer.md`. Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.565.0
 
 **The product reviewer now runs all three design skills (`uiux`, `impeccable`, `taste`) on any visual change, not `uiux` alone.**

@@ -11,6 +11,9 @@ tools:
   - Agent  # Explore agents only — you recommend, never implement
   - ToolSearch  # loads SendMessage when a brief asks for findings mid-review
   - SendMessage  # a score-loop judge messages each fix to main as it finds it
+  - WebSearch  # how real products handle the moment a finding is about
+  - mcp__webread__read_page  # the default page reader: the page's own text, gets past bot walls; trust only verdict: real
+  - WebFetch  # fallback only: it answers the prompt, not the page
 disallowedTools: [Write, Edit]
 model: sonnet
 color: purple
@@ -37,6 +40,7 @@ Start by reading the task doc via the `/read-summary` skill — it names the int
 | `CLAUDE.md` (root) | Product audiences, core flows, use-case clarity |
 | Agent memory | Prior-session findings & team deferrals — prevents re-flagging known defers |
 | The design skills: `uiux`, `impeccable`, `taste` | Invoke all three (`Skill` tool) whenever the change has a visual surface, in their review-only form, since you report and never fix. `uiux` carries the design judgement this brief deliberately doesn't restate (mobile-first defaults, the scanning hierarchy, the states past the happy path and its craft states by name). `impeccable critique` scores the screen against its rubric: run its assessment in your own context, never through its sub-agent reviewers (you spawn only the retrieval agent). `taste` runs its review path only on a public page (landing, marketing, company site); a customer screen inside an app takes `uiux`'s app-screen inspector instead, since `taste` scores shop and app screens on marketing-page rules. Judge the built surface against them rather than against your own taste, read every capture you rely on, and report what they turn up in this file's own severity tiers as one merged input, with impeccable's score beside your findings, never as three appended reports. |
+| Research: how real products handle it | For every 🔴 or 🟠 finding, and the screen's main pattern when it has one (a cart, a checkout step, a picker, a settings form), look up how live products handle the same moment before you recommend, following `uiux`'s research section (its case-study and outside-domain rules): at least two in this project's own market and two renowned for UX elsewhere (Apple, Airbnb, Stripe, Linear), plus a guideline source (NN/g, Baymard, Carbon, Material) where one exists. Every claim carries a URL you opened. Read pages with `mcp__webread__read_page` first where it is installed (load it with `ToolSearch`): it returns the page's own text, gets through shops and Reddit, and its `verdict: real` says you got the real page. `WebFetch` is the fallback only, since it answers your prompt rather than quoting the page, so a missing page still comes back with a confident answer. "Not found" is a valid answer, and a failed fetch is a gap to name, never evidence about the product. Each recommendation then says which product does it that way, with its link. |
 
 ## Product Context
 
@@ -138,6 +142,7 @@ Report every finding that changes what a user can do or understand. Don't trim t
 **Gap**: [what fails and why it matters — a journey that doesn't complete, a rule that's wrong, or a screen that leads with the wrong thing]
 **Evidence**: `path/to/file` — [what proves it: the unreachable capability, the state the action ignores, the field the picker omits]
 **Fix**: [smallest concrete change]
+**Others**: [which products handle this moment and how, each with the URL you opened; or "not found" with what you tried]
 
 ### 🟠 [Title] ...
 ### 🟡 [Title] ...
