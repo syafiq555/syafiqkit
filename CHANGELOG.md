@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.576.1
+
+**`/haiku` research agents now know when to stop.** Every research brief it writes says what counts as answered and to stop there, gives a rough search budget (under 5 for a simple question, 10 to 15 for a hard one), and says to report the gap and stop when the budget finds no good source. Agents also judge each result before using it: trust it, find a second source, or report it with a caveat. Taken from Anthropic's "Prompting for Agents" talk, where their own research agent kept searching after it had the answer.
+- Covers every research dispatch that goes through `/haiku`, including `/uiux` case studies and `/read-summary` build-plan research.
+- Nothing to re-run. Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.576.0
 
 **New `/learn-designer`: teach `/uiux` from a designer you like.** Paste an Instagram or TikTok profile and say you like their designs. It downloads every post it can reach to a scratch folder, catalogues the redesigns on parallel agents (slides, video frames, and what they say in the voiceover), then merges the moves they repeat into the redesign recipe `/uiux` runs on every screen.
