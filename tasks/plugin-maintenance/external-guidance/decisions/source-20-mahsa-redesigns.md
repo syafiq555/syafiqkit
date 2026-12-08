@@ -21,6 +21,7 @@ Date: 08/12/2026. Source: Instagram @uidesignmahsa (Mahsa Nasiri, mavelo.io), 99
 | The recipe is enforced on every pass, admin screens included, with the extras trimmed there | Syafiq: "Admin user is a human too ... for system admin side can reduce abit the extra things, but still some of the principle still can be used". Admin forms sourced from Carbon, Atlassian, Shopify and NN/g |
 | Examples are written moves plus a post link; her images stay out of the repo | Public repo; source #18's rule (no images in a repo, cite the maker) |
 | Index (judgement, with not-when) in markdown; tokens as an `app.json` style dealt by `draw.mjs` | Haiku research on the skill shape; D-third-pass-on-uiux rejected category-to-look rows ("the stock-look machinery the skill exists to interrupt") |
+| **Build a reusable "learn a designer's feed" skill** (Syafiq, 09/12/2026, at `/done`'s Gate C: "Build it"; built in a fresh session, his pick) | Pull every post of a public profile, catalogue each with haiku agents (carousel images, 12-frame reel sheets, Whisper transcripts of the voiceover) into this record's schema (§ Catalogue), then turn the recurring moves into `uiux` rules with examples; this source did it by hand and the next designer should not need the session's trial and error |
 | `glance-first` is dealt with `--keep palette` | In all 22 she kept the product's brand hue and changed only structure |
 
 ## Catalogue {#catalogue}
