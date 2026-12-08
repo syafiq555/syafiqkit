@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.573.0
+
+**`/uiux` now covers emails: a reminder, receipt or order update gets a design pass with rendered options, as a screen does.**
+- New reference `skills/uiux/references/email-templates.md`, pointed to from the skill's job routing. The look deal script only knows app screens, so email directions come from email galleries and two renowned-UX products, plus the five lines the user confirms.
+- Options are built through the app's own mail renderer (for Laravel, a theme copy per option and temporary Markdown views), never standalone HTML, so the pick is what ships.
+- Email-safe rules learned the hard way: explicit cell widths (two 50% cells squeeze the gap between cards to nothing), `colspan` on full-width rows, `word-break: normal` on short names, and what Outlook drops.
+- A content check: every block must be something the reader can act on. A "spend your points" email showing sale items the points cannot pay for was caught by both reviewers.
+- Steps to turn an email into a client picture: swap the logo to a local file, capture at 375 and 1280, compare with `contact-sheet.mjs`, add the sender's branding, and replace a shared file in place so the client's link stays current.
+- Run `claude plugin update syafiqkit@syafiqkit` to get it.
+
 ## 1.572.2
 
 **`/agent-setup` templates: the generated reviewers no longer get instructions they cannot follow.**
