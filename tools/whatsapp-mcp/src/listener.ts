@@ -16,7 +16,7 @@ export interface ListenerOptions {
   onOpen?: (selfId: string) => void
   onHistory?: (messages: number, syncType?: number | null) => void
   onCaughtUp?: () => void
-  onSocket?: (sock: ReturnType<typeof baileys>) => void
+  onSocket?: (sock: ReturnType<typeof baileys>) => void | Promise<void>
   log: (line: string) => void
 }
 

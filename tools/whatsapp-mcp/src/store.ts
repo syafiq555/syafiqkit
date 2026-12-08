@@ -146,6 +146,11 @@ export class Store {
     })()
   }
 
+  aliasesOf(jid: string): string[] {
+    const rows = this.db.query('SELECT lid, pn FROM aliases WHERE lid = ?1 OR pn = ?1').all(jid) as { lid: string; pn: string }[]
+    return rows.flatMap((r) => [r.lid, r.pn])
+  }
+
   canonical(jid: string): string {
     if (!jid.endsWith('@lid')) return jid
     const row = this.db.query('SELECT pn FROM aliases WHERE lid = ?1').get(jid) as { pn: string } | null

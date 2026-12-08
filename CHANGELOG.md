@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.569.0
+
+**The WhatsApp tool can now reply to a specific message and @ tag people in a group.**
+- `message_send_preview` takes `quote` (words from the message, or its id) and `mentions` (names, written `@name` in the text). The send prompt shows what is being quoted and who is tagged.
+- `/casual-message` uses both instead of opening with the person's name.
+- Not yet run against real WhatsApp.
+- Update with `claude plugin update syafiqkit@syafiqkit`, then reconnect the WhatsApp server in `/mcp`.
+
 ## 1.568.0
 
 **`/refresh-instructions` now catches rules that were moved into a reference with nothing left in the main file to send a reader there.**

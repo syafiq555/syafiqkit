@@ -4,6 +4,7 @@ import { type AttachedFile, describeFile, inspectFile } from './attach.ts'
 import { chatKind, flatten, localTime, parseWhen, terms } from './format.ts'
 import { downloadMedia } from './media.ts'
 import { retentionDays } from './paths.ts'
+import { type Reply, clip, findMentions,findQuoted, quotingLine, taggingLine } from './reply.ts'
 import type { MessageRow, Store } from './store.ts'
 import { type SendResult, FETCH_MAX, deleteMessage, editMessage, fetchHistory, messageIdFor, sendFile, sendText } from './sync.ts'
 
@@ -52,7 +53,7 @@ const SEND_MAX = 1000
 
 const KIND = z.enum(['text', 'image', 'video', 'voice note', 'document', 'sticker', 'contact', 'location', 'poll']).optional().describe('Only this kind of message, e.g. "voice note" for the latest voice notes')
 
-export type SendCheck = { error: string } | { jid: string; label: string; newest: string; file?: AttachedFile }
+export type SendCheck = { error: string } | { jid: string; label: string; newest: string; file?: AttachedFile; reply?: Reply; quoting?: string; quoteId?: string; tagging?: string }
 
 interface SendArgs {
   chat: string
@@ -61,9 +62,13 @@ interface SendArgs {
   file?: string
   fileSha?: string
   afterMessage?: string
+  quote?: string
+  quoting?: string
+  mentions?: string[]
+  tagging?: string
 }
 
-export function checkSend(store: Store, { chat, recipient, text = '', file: path, fileSha, afterMessage }: SendArgs): SendCheck {
+export function checkSend(store: Store, { chat, recipient, text = '', file: path, fileSha, afterMessage, quote, quoting, mentions, tagging }: SendArgs): SendCheck {
   if (!path && !text.trim()) return { error: 'NOT SENT: the text is empty.' }
   let file: AttachedFile | undefined
   if (path) {
@@ -79,17 +84,32 @@ export function checkSend(store: Store, { chat, recipient, text = '', file: path
   if (recipient !== undefined && recipient !== label) return { error: `NOT SENT: recipient "${recipient}" does not match this chat ("${label}"). Run message_send_preview again.` }
   const newest = store.newestId(target.jid) ?? 'none'
   if (afterMessage !== undefined && afterMessage !== newest) return { error: `NOT SENT: ${label} has a newer message than the preview saw. Read it with messages_list and preview again with the same text.` }
-  return { jid: target.jid, label, newest, file }
+  const reply: Reply = {}
+  let previewed: { quoting: string; quoteId: string } | undefined
+  if (quote) {
+    const found = findQuoted(store, target.jid, quote)
+    if ('error' in found) return { error: `NOT SENT: ${found.error}` }
+    const { id, fromMe, sender, body } = found.row
+    previewed = { quoting: quotingLine(store, found.row), quoteId: id }
+    if (quoting !== undefined && quoting !== previewed.quoting) return { error: 'NOT SENT: the quoted message no longer reads as the preview showed. Preview again.' }
+    reply.quoted = { id, fromMe, sender, body }
+  }
+  if (mentions?.length) {
+    const found = findMentions(store, target.jid, mentions, text)
+    if ('error' in found) return { error: `NOT SENT: ${found.error}` }
+    reply.mentions = found.mentions
+  }
+  const tags = reply.mentions ? taggingLine(store, reply.mentions) : undefined
+  if (tagging !== undefined && tagging !== tags) return { error: 'NOT SENT: the tagged people no longer match the preview. Preview again.' }
+  return { jid: target.jid, label, newest, file, ...(tags ? { tagging: tags } : {}), ...previewed, ...(reply.quoted || reply.mentions ? { reply } : {}) }
 }
-
-const EXCERPT = 80
 
 const CHANGE_RULES = {
   edit: { failed: 'NOT EDITED', seconds: 14 * 60, limit: 'older than 14 minutes, which this tool allows for editing (WhatsApp allows 15, and the send itself takes seconds)' },
   delete: { failed: 'NOT DELETED', seconds: 48 * 3600, limit: 'older than 2 days, which this tool allows for deleting for everyone' },
 } as const
 
-export const excerptOf = (row: MessageRow): string => `[${localTime(row.ts)}] ${flatten(row.body).slice(0, EXCERPT).trim()}`
+export const excerptOf = (row: MessageRow): string => `[${localTime(row.ts)}] ${clip(row.body)}`
 
 interface ChangeArgs {
   chat: string
@@ -284,16 +304,19 @@ export function registerTools(server: McpServer, open: () => Store, prepare: Pre
     {
       title: 'Preview a WhatsApp message',
       description:
-        'Step 1 of sending: checks the recipient and text without sending, and returns the recipient, the newest message id (afterMessage), a nonce and the last few messages for context. Show the user its recipient line and the full text in your reply, then call message_send. Draft the text through casual-message first; a message holds up to 1000 characters. To send a file or image, pass `file` (a full path, up to 25 MB) and the text becomes its caption (may be empty): the preview returns the file name, size and fileSha, which you show to the user and pass to message_send. Credentials, keys and app-private folders are refused.',
-      inputSchema: { chat: z.string(), text: z.string().optional(), file: z.string().optional().describe('Full path of a file or image to send, text is then its caption') },
+        'Step 1 of sending: checks the recipient and text without sending, and returns the recipient, the newest message id (afterMessage), a nonce and the last few messages for context. Show the user its recipient line and the full text in your reply, then call message_send. Draft the text through casual-message first; a message holds up to 1000 characters. To send a file or image, pass `file` (a full path, up to 25 MB) and the text becomes its caption (may be empty): the preview returns the file name, size and fileSha, which you show to the user and pass to message_send. Credentials, keys and app-private folders are refused. To reply to one message (WhatsApp\'s quoted reply) pass `quote`: words copied from it, or its id. To tag people in a group so they are notified, write @name in the text and list the same names in `mentions`. The preview returns `quote`, `quoting` and `tagging` lines, which message_send takes.',
+      inputSchema: { chat: z.string(), text: z.string().optional(), file: z.string().optional().describe('Full path of a file or image to send, text is then its caption'), quote: z.string().optional().describe('Words from the message being replied to, or its id'), mentions: z.array(z.string()).optional().describe('Names to tag in a group; each appears as @name in the text') },
       annotations: READ,
     },
-    guarded(open, prepare, (store, { chat, text: body = '', file }: { chat: string; text?: string; file?: string }, syncError) => {
-      const checked = checkSend(store, { chat, text: body, file })
+    guarded(open, prepare, (store, { chat, text: body = '', file, quote, mentions }: { chat: string; text?: string; file?: string; quote?: string; mentions?: string[] }, syncError) => {
+      const checked = checkSend(store, { chat, text: body, file, quote, mentions })
       if ('error' in checked) return refuse(checked.error)
       const recent = store.messages({ chat: checked.jid, limit: 3 }).map((m) => messageLine(store, m))
       const attachment = checked.file ? [`File: ${describeFile(checked.file)}`, `fileSha: ${checked.file.sha}`] : []
-      return text([`To: ${checked.label} (${checked.jid})`, `recipient: ${checked.label}`, `afterMessage: ${checked.newest}`, `nonce: ${crypto.randomUUID().slice(0, 8)}`, ...attachment, checked.file ? 'Caption:' : 'Text:', body || '(none)', '', 'Last messages there:', ...(recent.length ? recent : ['none stored']), '', freshness(store, syncError)].join('\n'))
+      const quotedLines = checked.quoteId ? [`quote: ${checked.quoteId}`, `quoting: ${checked.quoting}`] : []
+      const tagLines = checked.tagging ? [`tagging: ${checked.tagging}`] : []
+      if (checked.reply?.quoted && /^\[(image|video|voice note|document|sticker)/.test(checked.reply.quoted.body)) quotedLines.push('Note: the quoted media shows to the chat as text only.')
+      return text([`To: ${checked.label} (${checked.jid})`, `recipient: ${checked.label}`, `afterMessage: ${checked.newest}`, `nonce: ${crypto.randomUUID().slice(0, 8)}`, ...attachment, ...quotedLines, ...tagLines, checked.file ? 'Caption:' : 'Text:', body || '(none)', '', 'Last messages there:', ...(recent.length ? recent : ['none stored']), '', freshness(store, syncError)].join('\n'))
     }),
   )
 
@@ -310,6 +333,10 @@ export function registerTools(server: McpServer, open: () => Store, prepare: Pre
         file: z.string().optional().describe('The same full file path the preview checked; omit for a text message'),
         fileSha: z.string().optional().describe('The fileSha the preview returned; required with file'),
         afterMessage: z.string().describe('The afterMessage id the preview returned ("none" for an empty chat)'),
+        quote: z.string().optional().describe('The quote id the preview returned; omit when not replying to a message'),
+        quoting: z.string().optional().describe('The quoting line the preview returned, shown to the user in the permission prompt; required with quote'),
+        mentions: z.array(z.string()).optional().describe('The same names the preview tagged'),
+        tagging: z.string().optional().describe('The tagging line the preview returned, shown to the user in the permission prompt; required with mentions'),
         nonce: z.string().describe('The nonce the preview returned; a retry after UNSURE passes the same one, a new message gets a new preview'),
       },
       annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: true },
@@ -317,12 +344,14 @@ export function registerTools(server: McpServer, open: () => Store, prepare: Pre
     },
     guarded(open, prepare, async (store, a: SendArgs & { recipient: string; afterMessage: string; nonce: string }, syncError) => {
       if (a.file && !a.fileSha) return refuse('NOT SENT: pass the fileSha the preview returned.')
+      if (Boolean(a.quote) !== Boolean(a.quoting)) return refuse('NOT SENT: pass quote and quoting together, as the preview returned them.')
+      if (Boolean(a.mentions?.length) !== Boolean(a.tagging)) return refuse('NOT SENT: pass mentions and tagging together, as the preview returned them.')
       if (syncError) return refuse(`NOT SENT: could not confirm the chat has not moved (${syncError}). Try again shortly.`)
       const checked = checkSend(store, a)
       if ('error' in checked) return refuse(checked.error)
       const body = a.text ?? ''
-      const id = messageIdFor(checked.jid, checked.newest, body, a.nonce, ...(checked.file ? [checked.file.sha] : []))
-      const result = checked.file ? await actions.sendFile(checked.jid, checked.file, body, id) : await actions.sendText(checked.jid, body, id)
+      const id = messageIdFor(checked.jid, checked.newest, body, a.nonce, ...(checked.file ? [checked.file.sha] : []), ...(checked.quoteId ? [checked.quoteId] : []), ...(a.mentions ?? []))
+      const result = checked.file ? await actions.sendFile(checked.jid, checked.file, body, id, checked.reply) : await actions.sendText(checked.jid, body, id, checked.reply)
       if (result.state === 'sent') return text(`Sent to ${checked.label}: ${result.detail}. Confirm it on the phone if it matters.`)
       if (result.state === 'unsure') return refuse(`UNSURE WHETHER SENT: ${result.detail}. It may have gone through. Re-read ${checked.label} with messages_list before offering to send again.`)
       return refuse(`NOT SENT: ${result.detail}`)
@@ -347,7 +376,8 @@ export function registerTools(server: McpServer, open: () => Store, prepare: Pre
     guarded(open, prepare, (store, { chat, id, text: body }: { chat: string; id: string; text: string }, syncError) => {
       const checked = checkChange(store, { chat, id, text: body }, 'edit')
       if ('error' in checked) return refuse(checked.error)
-      return text([...previewHeader(checked, id), 'Old text:', checked.row.body, 'New text:', body, '', freshness(store, syncError)].join('\n'))
+      const tagNote = /@\d{6,}/.test(checked.row.body) ? ['Warning: this message tags someone; editing sends plain text, so the tag is dropped and the number shows. Delete and send again to keep the tag.'] : []
+      return text([...previewHeader(checked, id), ...tagNote, 'Old text:', checked.row.body, 'New text:', body, '', freshness(store, syncError)].join('\n'))
     }),
   )
 
