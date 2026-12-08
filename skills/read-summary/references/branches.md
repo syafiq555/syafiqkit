@@ -100,7 +100,7 @@ A storage rule belongs to the storage domain even when a compliance doc lists it
 
 ## Bare chat screenshot {#bare-screenshot}
 
-The user's own lines in the chat name the job they took on ("bagi idea", "I'll check"), and that job is the work. Read the thread's last lines from the user before drafting anything; the 06/12/2026 case under Skill routing above is the drafted-reply miss. When nothing in the user's own lines names a job, ask.
+The user's own lines in the chat name the job they took on ("bagi idea", "I'll check"), and that job is the work: read the thread's last lines from the user before drafting anything (the 06/12/2026 miss is under Skill routing above). When none of them names a job, ask.
 
 ## Open items in a task doc {#open-items}
 

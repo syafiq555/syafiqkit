@@ -45,7 +45,7 @@ Palette, type and layout language come from a script: `app-kit/scripts/draw.mjs 
 
 `scripts/check-render.mjs` captures 320, 375, 768 and 1280 px in each colour scheme and measures what a model reading a screenshot keeps missing; its check table, with each level, is in `scripts/README.md`. Captures go to a temp folder unless `--out` names one.
 
-Flags for the screens that need them: `--storage-state` behind a login; `--wait-for <css>` on any screen that fetches data after load, naming something only the loaded screen has, or phone captures grade its spinner; a state behind clicks, such as a modal, takes `--steps` with `--selector '[role=dialog]'`, rather than a hand-written capture script. Flags and step format in `scripts/README.md`.
+Flags for the screens that need them: `--storage-state` behind a login, checking the final URL is not the sign-in page; `--wait-for <css>` on any screen that fetches data after load, naming something only the loaded screen has, or phone captures grade its spinner; a state behind clicks, such as a modal, takes `--steps` with `--selector '[role=dialog]'`, rather than a hand-written capture script. Flags and step format in `scripts/README.md`.
 
 ## Laptop widths and clickthrough (step 4)
 

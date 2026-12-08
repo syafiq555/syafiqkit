@@ -12,3 +12,4 @@
 - [Vendored skill review checks](vendored-skill-review-checks.md) — desc cap on neighbour, compaction ceiling, changelog order, stale build rules after handoff
 - [One metric split into several](single-metric-split-checks.md): check stop rule, report line, named scale and unattended path in one pass
 - [Mod pane dedup set misses sibling fields](mod-pane-covered-set-misses-sibling-fields.md) — Other docs 'covered' set lacked decisions; measure on a real repo, not a 1-file fixture
+- [Token-limit condense review checks](token-limit-condense-review-checks.md) — anchor grep, tiktoken without -I, re-count working tree for peer edits

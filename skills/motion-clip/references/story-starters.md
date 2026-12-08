@@ -1,6 +1,6 @@
 # Story starters and engine features {#story-starters}
 
-Moved out of SKILL.md section 2. The story rules that must hold while writing (no timers or state between frames, frame 0 complete, one stills render first) stay in SKILL.md.
+Detail for SKILL.md section 2. The story rules that must hold while writing (no timers or state between frames, frame 0 complete, one stills render first) stay in SKILL.md.
 
 ## Starters and examples {#starters}
 

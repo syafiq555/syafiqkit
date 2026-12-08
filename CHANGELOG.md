@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.567.1
+
+**Follow-up to 1.567.0: a few rules that had moved entirely into reference files are back in the skills themselves.**
+- `/read-summary`: when asked what is open on a task, it again names all three places to look (Next Steps, the Quick Start's Blocked line and open markers in older `decisions/` files) instead of only pointing at a reference.
+- `/motion-clip`: a studio credit means the first and last screens plus an end card; an older film's engine silently ignores a newer setting; a 3D object enters once and then holds.
+- `/uiux` and `/casual-message`: two smaller clauses restored (why a data-loading screen needs the wait flag; a council's or reviewer's analysis counts as work leaking into a colleague message).
+- 1.567.0 said no rule was removed. That was not quite true: these clauses had moved behind pointers. This release puts them back.
+- `/read-summary` now has almost no room left under the 5,000-token limit, so its next new rule has to move something out first.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing to regenerate.
+
 ## 1.567.0
 
 **`/casual-message`, `/motion-clip`, `/uiux` and `/read-summary` now keep all their rules after a long session is compacted.**

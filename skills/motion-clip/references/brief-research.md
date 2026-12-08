@@ -1,6 +1,6 @@
 # Research and shape for the brief {#brief-research}
 
-Moved out of SKILL.md section 1. The brief itself still notes what the film borrowed.
+Detail for SKILL.md section 1. The brief itself still notes what the film borrowed.
 
 ## Starting points {#research}
 

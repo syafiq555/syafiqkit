@@ -8,7 +8,7 @@ Research about the subject is brief input, a third agent that never substitutes 
 
 ## Outside the user's domain {#outside-domain}
 
-Measured 22/11/2026 and 25/11/2026, both times the user had to ask for products from other domains: a grocery redesign, and a shop's page-system decision briefed as "fashion brands" only. Every product in the brief sold what the user's product sold. The reasoning (same-category products show the market's baseline; renowned-UX products from other domains carry the move worth making) is stated in `case-study-research.md` § The brief, not repeated here.
+Measured 22/11/2026 and 25/11/2026, both times the user had to ask for products from other domains: a grocery redesign, and a shop's page-system decision briefed as "fashion brands" only. Every product in the brief sold what the user's product sold. The reasoning is in `case-study-research.md` § The brief.
 
 ## Research is the first half {#build-later}
 

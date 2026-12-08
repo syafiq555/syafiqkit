@@ -22,9 +22,9 @@ When scope changes (a new domain, a second repo, a host another repo owns, or a 
 
 **A domain index answers first.** Where `tasks/<domain>/CLAUDE.md` exists (one row per folder: what it owns, where mix-ups belong), pick the folder from its rows; search only when no row fits. Otherwise folder names rarely match a user's words, so search doc bodies and headers under `tasks/` by content (§ Agents) and rank the hits yourself.
 
-**Read every task doc in layers, however you reached it and however short it is**: knowing the folder skips the search, never the layers, and "explain how X works" reads the sections the outline shows describe X. `grep -n '^## '` for its outline, then a ranged `Read` of the `<!--LLM-CONTEXT` block and `## Quick Start {#quick-start}`, which decide whether this is the doc; then only the sections the question needs (📖 `references/branches.md#open-items` for what is open; a decision record for why). Read whole only to build there, or when the Quick Start contradicts what you saw. **Tell: your first read of a `current.md` covers the whole file (a `cat`, or a `Read` whose range spans it) with no outline before it.** Name a missing or overlong Quick Start as a defect.
+**Read every task doc in layers, however you reached it and however short it is**: knowing the folder skips the search, never the layers, and "explain how X works" reads the sections the outline shows describe X. `grep -n '^## '` for its outline, then a ranged `Read` of the `<!--LLM-CONTEXT` block and `## Quick Start {#quick-start}`, which decide whether this is the doc; then only the sections the question needs (what is open: Next Steps, the Blocked line, `decisions/` open markers; 📖 `references/branches.md#open-items`; a decision record for why). Read whole only to build there, or when the Quick Start contradicts what you saw. **Tell: your first read of a `current.md` covers the whole file (a `cat`, or a `Read` whose range spans it) with no outline before it.** Name a missing or overlong Quick Start as a defect.
 
-Once a doc lands, confirm it addresses the user's symptom, not a nearby topic mentioned in passing. An empty search is usually a search error: search for something you know is there before concluding no doc exists. When a doc *points at* a file you can't find, check the upstream before reporting it missing (📖 `references/branches.md#upstream` for the commands).
+Once a doc lands, confirm it addresses the user's symptom, not a nearby topic. An empty search is usually a search error: search for something you know is there before concluding no doc exists. When a doc *points at* a file you can't find, check the upstream before reporting it missing (📖 `references/branches.md#upstream` for the commands).
 
 ⚠️ **A matched line that answers your question is the strongest reason to open its file, and it reads as the reason you no longer need to.** It fires hardest on an unexpected match, dismissed as coincidence. **Tell: you reasoned from a grep's output, and the files it named are still unread.**
 
@@ -32,7 +32,7 @@ Once a doc lands, confirm it addresses the user's symptom, not a nearby topic me
 
 ## Agents
 
-When no doc is named and no domain index row fits, dispatch the `Explore` agent, batching its searches rather than one per pattern. A named path is read directly. While it runs, do other work, but don't re-grep its files: verification happens after the report. 📖 `../_shared/references/explore-delegation.md` covers the rest.
+When no doc is named and no domain index row fits, dispatch the `Explore` agent, batching its searches rather than one per pattern. A named path is read directly. While it runs, do other work, but don't re-grep its files: verification happens after the report. 📖 `../_shared/references/explore-delegation.md`.
 
 ⚠️ **If there is no other work, end the turn; do not manufacture the wait.** **Tell: you are about to make a call whose previous identical call returned nothing new.** 📖 `../_shared/references/explore-delegation.md` § The Waiting Game
 
