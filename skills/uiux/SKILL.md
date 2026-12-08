@@ -30,7 +30,7 @@ Read a screenshot as a rendered interface even when the question is about an API
 
 Design the branch that renders on the active route, not the file that names it: components hold several layouts behind flags (📖 `references/reading-live-branches.md`).
 
-**An email (a reminder, receipt or order update) is a design pass here, but the look deal does not fit it**: 📖 `references/email-templates.md` before the first option, for where directions come from, building in the app's own mail pipeline, email-safe rules and the render-to-picture steps.
+**An email (reminder, receipt, order update) is a design pass here, but the look deal does not fit it**: 📖 `references/email-templates.md` before the first option.
 
 **When starting from nothing:** there is no app language to read, so name what you're designing FOR (audience, subject, job, asked in that order), then decide the smallest system that keeps the second screen consistent with the first (📖 `references/greenfield-minimum-system.md`).
 

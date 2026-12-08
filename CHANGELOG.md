@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.573.1
+
+**`/uiux`: the email pointer is shorter, so the whole skill stays under 5,000 tokens and survives compaction intact.** No behaviour change.
+
 ## 1.573.0
 
 **`/uiux` now covers emails: a reminder, receipt or order update gets a design pass with rendered options, as a screen does.**
