@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.569.1
+
+- `/casual-message` is back under its size limit after 1.569.0's wording. Behaviour is unchanged.
+
 ## 1.569.0
 
 **The WhatsApp tool can now reply to a specific message and @ tag people in a group.**
