@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.571.1
+
+**Follow-up to 1.571.0's reader-task walk, which runs only after a doc is split or rules move between files.** A fresh agent tries 3 to 5 real reader questions on the result, starting from the main `CLAUDE.md`, `SKILL.md` or task doc, and each dead end is fixed and tried again.
+- Inside `/refresh-instructions` the walk now runs once, at the end, rather than after each pass.
+- On a large refresh split across several helper agents, one extra walk now runs at the end from the main `CLAUDE.md`, so a rule moved between two parts is still checked.
+- When `/condense-claude-md`, `/condense-task-doc` or `/unhobble-instructions` runs on its own, the session makes the fixes and re-checks the file's size limit afterwards.
+- A README or runbook is walked from the doc itself.
+- Each walk is one extra agent run per question, so a split refresh takes a few minutes longer.
+- For anyone changing this plugin's skills: the testing checklist now describes a replay test. Check out the commit where a past run's mistakes are already known, have a fresh session resume at your new step, and count how many of those mistakes it now catches.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing to regenerate.
+
 ## 1.571.0
 
 **When `/refresh-instructions`, `/condense-claude-md`, `/condense-task-doc` or `/unhobble-instructions` splits a doc into several files, a fresh agent now tries 3 to 5 real reader tasks on the result before it reports.**
