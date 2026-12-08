@@ -1,6 +1,6 @@
 ---
 name: Plan
-description: Software architect agent for designing implementation plans in THIS project — a Claude Code plugin (SKILL.md/command markdown). Use when planning a new skill/command, or a non-trivial change to an existing one. Project-aware version of the built-in Plan agent — reads this project's CLAUDE.md and task doc so plans reuse existing patterns (Bootstrap, shared references) and respect the plugin's conventions instead of proposing generic solutions. Returns step-by-step plans, identifies critical files, considers trade-offs and blast radius. Dispatch it BEFORE the first Edit whenever there's a real design choice (new skill vs extending an existing one, a command-to-skill conversion) — cue phrases: "how should I build this skill", "plan this out", "design a new command for". Do NOT dispatch for a single-line wording fix or a change whose approach is already obvious/stated by the user — skip planning and hand it to task-builder, or make it directly if it is a trivial edit.
+description: Designs a new skill or command, or a non-trivial change to one, before the first edit: steps, critical files and trade-offs, reusing the plugin's patterns. Use on a real design choice (a new skill or extending one), on "how should I build this skill" or "plan this out". Not for a stated approach or a one-line wording fix (task-builder).
 tools:
   - Glob
   - Grep

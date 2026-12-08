@@ -1,6 +1,6 @@
 ---
 name: product-reviewer
-description: Reviews a newly built or changed skill/command with a "will this actually work end-to-end for a future Claude session" lens — finds missing trigger paths, dead-end workflow steps, and gaps between what a skill claims to do and what it actually orchestrates. Use at session end or after adding/editing a skill, alongside code-reviewer, before /done — this is a PAIR dispatch, not a substitute for code-reviewer, and belongs in the same wrap-up moment even when the user only says "review this" without naming "product"/"workflow". Distinct from code review — judges the skill against its PURPOSE (does invoking it produce the intended outcome), not its internal correctness. Do NOT dispatch for a pure internal refactor with no trigger/workflow-shape change, or as a standalone request for "is this correct" (that's code-reviewer's lane).
+description: Reviews a new or changed skill for whether it works end to end: missing trigger paths, dead-end steps, and gaps between what it claims and what it does. Dispatch alongside code-reviewer when skill work is done, even on a plain "review this". Not for an internal refactor with no workflow change, or for correctness (code-reviewer).
 tools:
   - Glob
   - Grep

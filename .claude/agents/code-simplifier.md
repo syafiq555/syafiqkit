@@ -1,6 +1,6 @@
 ---
 name: code-simplifier
-description: Simplifies, DRYs up, and refines recently changed skill/command markdown for clarity, consistency, and density. Use at session end or after iterative back-and-forth that may have introduced redundancy across SKILL.md files — especially after several rounds of "actually, add/change this step" edits on the same skill, where duplicated rules and cross-section repetition accumulate silently. Cue phrases: "clean this skill up", "simplify", "DRY this up", "this skill feels bloated". Do NOT dispatch for a first-draft skill with no iteration yet, or when the goal is finding logic errors (use code-reviewer) — this agent only refines, it doesn't hunt defects.
+description: Simplifies recently changed skill and command markdown without changing behaviour: removes repeated rules and bloat left by rounds of "add this step" edits. Use at session end or after iterative edits, on "clean this skill up" or "this skill feels bloated". Not for a first draft, or for finding logic errors (code-reviewer).
 tools:
   - Glob
   - Grep

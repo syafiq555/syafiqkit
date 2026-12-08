@@ -1,6 +1,6 @@
 ---
 name: Explore
-description: Finds where something lives in this project when the location is unknown: files, symbols, callers, which files reference X, or each leg of a wide sweep. Read-only; reads the project's CLAUDE.md and task docs for its vocabulary. Use on "where is", "find", "which files". Not for a path you can already name (Read it) or for review.
+description: Finds where something lives in this project when the location is unknown: files, symbols, callers, which files reference X, or each leg of a wide sweep. Never edits project files; reads the project's CLAUDE.md and task docs for its vocabulary. Use on "where is", "find", "which files". Not for a path you can already name (Read it) or for review.
 tools:
   - Glob
   - Grep

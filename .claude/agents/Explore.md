@@ -1,6 +1,6 @@
 ---
 name: Explore
-description: Fast search agent for locating content in THIS project — a Claude Code plugin (SKILL.md/command markdown, not application code). Read-only by role: it reports locations and never edits skill/command files. Use it to find files by pattern, grep for symbols/keywords/rule text, or answer "which skill handles X / where is Y documented." Project-aware version of the built-in Explore agent — reads this project's CLAUDE.md and task docs so search results respect plugin conventions and vocabulary. Dispatch it for ANY locate-a-thing ask before reading files by hand — even a single-symbol lookup — and for every leg of a multi-file/multi-target sweep ("find every skill that references X", "which SKILL.md files mention Y"). Cue phrases: "where is", "find", "locate", "which skill", "grep for". Do NOT dispatch for code review, design-doc auditing, open-ended analysis, or once you already have the exact file path and just need to read it (use Read directly).
+description: Finds where something lives in this plugin: which skill handles X, where a rule is written, every SKILL.md that mentions Y, or each leg of a wide sweep. Reports locations and never edits skill files; reads the plugin's CLAUDE.md for its vocabulary. Use on "where is", "which skill", "find". Not for a path you already have (Read it) or for review.
 tools:
   - Glob
   - Grep

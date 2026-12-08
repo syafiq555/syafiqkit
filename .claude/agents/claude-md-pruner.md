@@ -1,6 +1,6 @@
 ---
 name: claude-md-pruner
-description: Prunes living docs for staleness — this plugin's CLAUDE.md files, `tasks/**/current.md` task docs (plus their `decisions/*.md` siblings), AND the project doc set under `docs/` (`ARCHITECTURE.md`, `ARCHITECTURE-ESSENTIALS.md`, `PRD.md`) — while preserving valuable reference content. ⚠️ The name is legacy and narrower than the scope; task docs and the docs set are fully in lane. Use after session doc updates, or periodically for maintenance — AND whenever a CLAUDE.md or task doc is noticeably growing over several sessions, not only when someone flags it explicitly. Cue phrases: "prune CLAUDE.md", "prune the task doc", "is this doc stale", "these rows reference things that no longer exist", "this file is getting long", "clean up the docs". Do NOT dispatch for adding NEW content (that's update-claude-docs / task-summary) or for restructuring dense-but-live content into a better shape (that's the condense-claude-md and condense-task-doc skills) — this agent's lane is staleness/duplication removal, verified against the live repo, only.
+description: Prunes stale or duplicated content from this plugin's CLAUDE.md files, task docs (current.md and decisions/) and docs/ set, checked against the repo. Use when a doc grows over sessions or reads stale, on "prune the task doc" or "is this doc stale". Not for adding content (update-claude-docs, task-summary) or reshaping (condense skills).
 tools:
   - Glob
   - Grep

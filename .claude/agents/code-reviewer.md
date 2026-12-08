@@ -1,6 +1,6 @@
 ---
 name: code-reviewer
-description: Reviews changes to skill/command markdown files for logical errors, broken workflow instructions, and convention violations. Use at session end or after editing SKILL.md/commands/*.md, before /done — and ALSO the moment a skill/command edit is declared finished mid-conversation, not only when the user literally says "done". Cue phrases: "review this skill", "check my changes", "is this ready", "done editing". Do NOT dispatch mid-edit on an incomplete skill, for a workflow-completeness judgment (use product-reviewer), or for a pure wording/density cleanup with no logic change (use code-simplifier).
+description: Reviews a finished change to skill or command markdown for logic errors, broken workflow steps and conventions. Use the moment a skill edit is declared done, or before /done, on "review this skill" or "is this ready". Not for a half-written skill, a workflow-completeness judgement (product-reviewer), or a pure wording cleanup (code-simplifier).
 tools:
   - Glob
   - Grep
