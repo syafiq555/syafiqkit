@@ -94,7 +94,7 @@ Verification scales with blast radius: the widths and states per 📖 `reference
 
 ## The States Beyond the Happy Path
 
-A populated, working interface is what gets reviewed; shallow UI breaks silently in loading, zero-row, one-row, error, disabled and text-overflow states. Build for those too.
+A populated, working interface is what gets reviewed; shallow UI breaks silently in loading, zero-row, one-row, error, disabled and text-overflow states. Build for those too, and check every screen (and every builder's brief) against the eight craft states by name: hierarchy, proximity, optical alignment, tabular numbers, skeleton, empty state, optimistic UI, progressive disclosure (📖 `references/verification-checklist.md` § Craft states by name).
 
 **Render the extremes users will reach, not the seed data**: the longest text each form allows (read its validation limit), 20+ items, one, none, a section switched off, and every size or layout option staff can pick. Directions and graded rounds show them beside the busy state, and a judge's brief names them (the user, 05/12/2026, on a home seeded with 3 categories: "for any uiux should see extreme case instead of test data too"). **Tell: every capture you are about to show or judge uses the demo data, and none shows a form's longest text or a list of 20.**
 

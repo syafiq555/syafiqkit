@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.563.0
+
+**`uiux` now checks every screen against eight craft states by name, each with a rule you can measure.**
+- New § Craft states by name in `uiux/references/verification-checklist.md`: visual hierarchy (at most 3 type sizes, 2 dominant elements, readable when blurred), proximity, optical alignment (±1px nudges, `text-box` trim), tabular numbers (`tabular-nums` plus a right-aligned column, and a font that has `tnum`), skeleton loaders (containers only, nothing under 1 s, a progress bar past 10 s, same structure as the loaded layout), empty states (first use, no results and error told apart, never "No records" while loading), optimistic UI (reversible actions only; money, payment and stock wait for the server) and progressive disclosure (at most 2 levels).
+- Each rule names where it lives (a token or shared component), so one fix reaches every screen, and its sources (NN/g, Carbon, Vercel, MDN, Smashing, Baymard), all opened 08/12/2026.
+- The skill's "States beyond the happy path" section now points there, and a builder's brief names the eight states.
+- Nothing to regenerate. Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.562.0
 
 **Explainer decks for presenters who don't read notes, with pictures on the dividers and a decision box that stands out.**
