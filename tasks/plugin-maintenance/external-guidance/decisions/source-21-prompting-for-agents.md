@@ -42,6 +42,8 @@ Date: 09/12/2026. Syafiq asked `/read-summary research this <instagram post>`. T
 - `/done` reviewers: the code reviewer found 1.576.3's trim had dropped "what counts as answered" and the link to the SendMessage rule; the product reviewer found three dispatchers restating the old evidence rules and no reading for a reported gap. Both fixed in 1.576.4.
 - Token slip: 1.576.1 put `haiku/SKILL.md` at 5,055 of 5,000; 1.576.2's changelog said it fit while it was still 5,013. Measure with `skills/ship/scripts/skill-limits.py` before writing a changelog claim about size.
 
+- Headless re-run on 1.576.4, same prompt: all three briefs said "Stop once answered, at most 10 searches/fetches". None carried the gap rule or the per-result judgement; "trust only verdict: real" was the only trust line, which is the fetch tool's own check, not a judgement of the source.
+
 ## Left {#left}
 
-- The final 1.576.4 wording has not had its own headless run (n=1, on 1.576.1's wording).
+- The gap rule and per-result judgement do not reach the briefs (two headless runs, both without them). Open in `../current.md` Next Steps, From source #21.
