@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.570.0
+
+- `/casual-message`: a reply to a client explaining a data problem names what our side did (an import, a sync) as the cause, never a slip by their customer or staff, which read as blame in a group the client's people read. Replies also stop opening with "Hi <name>,": they start on the answer, with a bare name only where a busy group needs it.
+
 ## 1.569.1
 
 - `/casual-message` is back under its size limit after 1.569.0's wording. Behaviour is unchanged.
