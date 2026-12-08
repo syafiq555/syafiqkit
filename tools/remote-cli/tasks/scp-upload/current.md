@@ -18,7 +18,7 @@ Last updated: 2026-12-08: condensed; Severity column and the Bugs Fixed rows tha
 
 **Immediate next actions (in order)**:
 1. Nothing is in flight. Open items are in Next Steps.
-2. Before touching upload code, read D6 to D9 in `decisions/upload-decisions.md`: `--scp` stays an alias, `--dry-run` stays offline, and no upload relies on `--relative`.
+2. Before touching upload code, read D2 and D6 to D9 in `decisions/upload-decisions.md`: a new flag joins `SYNC_FLAGS`, which `ALL_FLAGS` is built from, `--scp` stays an alias, `--dry-run` stays offline, and no upload relies on `--relative`.
 
 **Key facts for cold start**:
 - `bun test` and `bun run typecheck`. Prove a path change with a live spec: offline specs only assert the command string.

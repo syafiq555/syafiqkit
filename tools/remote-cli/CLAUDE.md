@@ -140,9 +140,10 @@ Only `--help`/`-h` prints the help page, with exit 0. Misuse that printed help m
 - **New server property**: schema in `src/types.ts` and in `servers.schema.json`, then handle it in the module that uses it.
 - **New execution module**: `src/<module>/executor.ts` plus `index.ts`, following `ssh/` and `sync/`.
 - **New error type**: a class in `src/errors.ts`, thrown where needed.
+- **New upload flag**: add it to `SYNC_FLAGS` in `src/cli/parser.ts` (`ALL_FLAGS` is built from it, so another flag cannot swallow it as a value) and to `VALUE_FLAGS` if it takes a value, and keep `--dry-run` offline with it (`tasks/scp-upload/decisions/upload-decisions.md` D2, D7).
 
 ---
 
 ## Task Tracking {#tasks}
 
-Multi-step feature work lives in `tasks/<feature>/current.md`. Session start reads it when referenced.
+Multi-step feature work lives in `tasks/<feature>/current.md`; `tasks/CLAUDE.md` says which folder owns a question. Session start reads it when referenced.

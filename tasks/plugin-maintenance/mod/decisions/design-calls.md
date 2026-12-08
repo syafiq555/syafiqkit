@@ -176,7 +176,7 @@ Decisions with their reasoning, most of them the user's calls. Routed from `../c
 - Prompted by: the user reported the band gone with a pasted ~18-row prompt.
 - What happened: four builds moved the band under the prompt.
 - Who decided: the user. Offered a status text on the host's footer line instead, the user chose to undo everything and use ctrl+g.
-- Why: a forced draw showed rows under the prompt are cut too, so no mod row survives (mechanism in `hooks/CLAUDE.md` § Drawing). Research: no product or design system checked keeps a full toolbar while an input grows; lazygit hides its options line but still shows a loader for a running action, and Brad Frost's priority+ argues for a visible trace of hidden items.
+- Why: a forced draw showed rows under the prompt are cut too, so no mod row survives (mechanism in `hooks/.claude-companions/shared/CLAUDE-mod-drawing.md#band`). Research: no product or design system checked keeps a full toolbar while an input grows; lazygit hides its options line but still shows a loader for a running action, and Brad Frost's priority+ argues for a visible trace of hidden items.
 
 ### D-prompt-covered-unused: The band does not use `isPromptCovered`; the host sends it to panes only · 2026-11-16
 - Prompted by: Claude Code 2.1.323 "Added `isPromptCovered` to the props a mod's pane is drawn with"; the user wanted the band to step aside under a dialog.

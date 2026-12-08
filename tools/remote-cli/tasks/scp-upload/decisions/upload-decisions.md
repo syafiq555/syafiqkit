@@ -6,7 +6,7 @@ Gotchas (critical):
   - `--dry-run` stays offline on both commands; a connecting dry run slows the offline suite 3.5x (D7)
   - Never mirror with `--relative`: macOS openrsync ignores the `/./` marker (D8)
 Related: `../current.md` (index)
-Last updated: 2026-12-08 (moved from current.md, unchanged text)
+Last updated: 2026-12-08 (moved from current.md; headings reformatted, text otherwise unchanged)
 -->
 
 # remote-cli: SCP/Sync Upload Decisions
@@ -89,7 +89,7 @@ D6 deleted the argv-shaped `hostKeyOptions()` with `src/scp/`, leaving one shape
 Chosen: route `--scp` through rsync with `--rsync-path="mkdir -p <dir> && rsync"`, deleting `src/scp/` entirely, and **allow directories** so `--scp` is an alias rather than a second near-identical path. The mkdir target is the destination itself for a directory source, `dirname()` for a file: `dirname()` on a directory destination creates the parent and rsync still fails on the missing leaf.
 
 **Rejected**
-- The framing this doc previously carried (that `--rsync-path` was a small shared fix) rests on a false premise: `--sync` never called `ensureRemoteDirectory` at all, so the bug class was `--scp`-only, and `scp` has no `--rsync-path` equivalent.
+- The earlier framing, that `--rsync-path` was a small shared fix, rests on a false premise: `--sync` never called `ensureRemoteDirectory` at all, so the bug class was `--scp`-only, and `scp` has no `--rsync-path` equivalent.
 - Keeping `scp` as a fallback when rsync is missing: preserves Windows support but keeps the bug class alive, so it delivers no simplification. Moot for now: this is a macOS machine.
 
 **Consequences**

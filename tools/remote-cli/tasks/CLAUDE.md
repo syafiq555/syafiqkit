@@ -1,6 +1,6 @@
 # remote-cli: Task Index {#index}
 
-Each folder below holds one `current.md`. Read the row that matches your question, then that folder's Quick Start.
+Each folder below holds one `current.md`, with any `decisions/` files it routes to. Read the row that matches your question, then that folder's Quick Start.
 
 ## Folders {#folders}
 

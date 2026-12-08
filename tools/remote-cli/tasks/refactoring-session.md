@@ -92,10 +92,10 @@ index.ts (entry)
 - [x] JSON Schema provides autocomplete in VS Code
 - [x] `remote --sync <server> ./src --dry-run` — Dry run shows file list
 - [x] `remote --sync <server> ./src` — Actually uploads files via rsync
-- [x] Path validation rejects absolute paths with helpful error — superseded 2026-07-30: an absolute path is now accepted when paired with `--to` (`tasks/scp-upload/current.md` D1)
+- [x] Path validation rejects absolute paths with helpful error: superseded 2026-07-30, an absolute path is now accepted when paired with `--to` (`tasks/scp-upload/decisions/upload-decisions.md` D1)
 
 ## 🔮 Future Considerations
 
-- [x] Test coverage — landed 2026-07-30 as **feature** tests (`bun test`, 28 cases), not unit tests; internals are covered through the CLI's public surface (`tasks/scp-upload/current.md` D3)
+- [x] Test coverage: landed 2026-07-30 as **feature** tests (`bun test`, 28 cases), not unit tests; internals are covered through the CLI's public surface (`tasks/scp-upload/decisions/upload-decisions.md` D3)
 - [ ] Add command execution timeout — a max-runtime cap still does not exist. Idle detection landed separately (`tasks/ssh/session-lifetime/current.md`); a live-but-slow command is still unbounded.
 - [ ] Consider `commander` or `yargs` if CLI grows more complex

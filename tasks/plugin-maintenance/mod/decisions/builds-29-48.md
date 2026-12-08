@@ -60,7 +60,7 @@ Status: ✅ built; seen live in iTerm2 2026-10-23
 
 ### 39. Band revamp (1.410.0)
 
-Rules in `hooks/CLAUDE.md#drawing`; chips joined by ` › `, no terminal background (tints kept in Desktop), wordmark cut to `▤`; one-time toast "The menu moved off the line: type /sk" (`$.store` key `bandMovedNoticeShown`); ship holds blue past a turn that started a background `Bash` or `Monitor` and goes green on the next finished turn (owner's call 2026-10-23: green means confirmed); a turn ending on a question keeps the hold; the notice swallows store or toast failures so session start never stops
+Rules in `hooks/.claude-companions/shared/CLAUDE-mod-drawing.md#band`; chips joined by ` › `, no terminal background (tints kept in Desktop), wordmark cut to `▤`; one-time toast "The menu moved off the line: type /sk" (`$.store` key `bandMovedNoticeShown`); ship holds blue past a turn that started a background `Bash` or `Monitor` and goes green on the next finished turn (owner's call 2026-10-23: green means confirmed); a turn ending on a question keeps the hold; the notice swallows store or toast failures so session start never stops
 
 Status: ✅ built; ⏳ iTerm2 and Desktop **New** unseen, narrow-window wrap unseen, and whether a live `tool.call` carries `run_in_background` unverified
 
@@ -84,7 +84,7 @@ Status: ✅ built, kit-tested; ⏳ not seen live
 
 ### 43. Docs pane opens before reading (1.463.44)
 
-The list opens at once and `fillDocMeta` reads each task doc once behind a `Reading N of M` line, with a path + mtime + size cache (`hooks/CLAUDE.md#drawing`, docs-list bullet; why: `decisions/design-calls.md` § D-docs-open-first). Row restored 26/11/2026: it was referenced as row 43 but missing from this table
+The list opens at once and `fillDocMeta` reads each task doc once behind a `Reading N of M` line, with a path + mtime + size cache (`hooks/.claude-companions/shared/CLAUDE-mod-drawing.md#docs-list`; why: `decisions/design-calls.md` § D-docs-open-first). Row restored 26/11/2026: it was referenced as row 43 but missing from this table
 
 Status: ✅ built, kit-tested; ⏳ live
 
