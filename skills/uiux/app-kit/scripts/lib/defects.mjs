@@ -414,7 +414,9 @@ export function defects(opts) {
           const p = el.parentElement;
           if (p && [...p.childNodes].some((n) => n.nodeType === 3 && n.nodeValue.trim().length > 3)) continue;
         }
-        const r = el.getBoundingClientRect();
+        let r = el.getBoundingClientRect();
+        const stretched = ['::after', '::before'].some((p) => { const s = getComputedStyle(el, p); return s.content && s.content !== 'none' && s.position === 'absolute' && s.top === '0px' && s.left === '0px' && s.right === '0px' && s.bottom === '0px'; });
+        if (stretched) { let box = el.parentElement; while (box && box !== document.body && cs(box).position === 'static') box = box.parentElement; if (box && box !== document.body) r = box.getBoundingClientRect(); }
         const w = Math.round(r.width), h = Math.round(r.height);
         if (Math.min(w, h) < 24) add('tap-target', 'FAIL', el, 'Tap target ' + w + 'x' + h + 'px is under the 24x24 WCAG 2.2 minimum: "' + snip(el.innerText || el.value || el.getAttribute('aria-label')) + '"', 'Pad it to at least 44x44 (min-h / min-w or padding), keeping the glyph size.');
         else if (Math.min(w, h) < 44) add('tap-target', 'WARN', el, 'Tap target ' + w + 'x' + h + 'px is under 44x44: "' + snip(el.innerText || el.value || el.getAttribute('aria-label')) + '"', 'Pad it to 44x44 for thumbs.');
@@ -516,6 +518,7 @@ export function defects(opts) {
     for (const el of document.body.querySelectorAll('div, section, article, li, aside, form, fieldset, details, a, p')) {
       if (!inScope(el) || !isVisible(el) || !isCard(el)) continue;
       if (/^(absolute|fixed)$/.test(cs(el).position)) continue;
+      if (el.tagName === 'A' && el.getBoundingClientRect().height < 80 && !el.querySelector('div, p, li, section, article, h1, h2, h3, h4, h5, h6, img, picture')) continue;
       let anc = el.parentElement;
       for (let hop = 0; anc && hop < 2; anc = anc.parentElement, hop++) {
         if (anc === document.body) break;

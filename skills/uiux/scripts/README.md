@@ -38,10 +38,10 @@ Renders the page at each width (default 320, 375, 768, 1280) and colour scheme (
 | `truncated` | WARN | ellipsis or line-clamp with no `title` / `aria-label` to read the full text |
 | `overlap` | FAIL / WARN | a control intersects another control (FAIL) or text (WARN) by more than 4px |
 | `covered` | FAIL / WARN | something sits over the centre of a control at the top or bottom of the page; a fixed or sticky cover is FAIL |
-| `tap-target` | FAIL / WARN | widths up to 430px: under 24x24 FAIL, under 44x44 WARN; measures the element's own box, so an `::after` hit area does not count |
+| `tap-target` | FAIL / WARN | widths up to 430px: under 24x24 FAIL, under 44x44 WARN; measures the element's own box, except a stretched link (an `::after` or `::before` pinned to all four edges), which is measured by the positioned box it covers |
 | `cursor` | FAIL / WARN | clickable element without a pointer cursor (FAIL for `button` and `a[href]`) |
 | `sibling-size`, `sibling-align`, `uneven-gap` | WARN | three or more consecutive look-alike siblings with uneven heights, off-grid edges or unequal gaps; the odd one is named |
-| `card-in-card` | WARN | a bordered or shadowed rounded box inside another within two levels, both over 120px wide |
+| `card-in-card` | WARN | a bordered or shadowed rounded box inside another within two levels, both over 120px wide; a link styled as a button (under 80px tall, no heading, paragraph, list or image inside) is a control, not a card |
 | `h-overflow` | FAIL | the page scrolls sideways, or text runs past the edge under a hidden `overflow-x` |
 | `em-dash` | FAIL | an em dash in visible text, a placeholder or a pseudo-element |
 | `modal-open` | WARN | a dialog is open at load, so the screenshots show it and the page behind is only partly checked |

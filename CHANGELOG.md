@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.575.2
+
+**Three fixes found while `/done` reviewed a real redesign.**
+- **`/taste` now says what to do when another skill asks it only to review** (the design review in `/done`, or `/uiux` when every design skill is asked for). A public page gets its two checkers, findings reported, nothing built; a screen inside an app or a shop goes to `/uiux`'s app-screen checks instead. Before, an agent told to run "taste's review path" found none and improvised.
+- **`/uiux`'s layout check stops flagging two normal patterns:** a link styled as a button inside a card is no longer "card in card", and a row whose link stretches an invisible layer over the whole row is measured by the row, not the link's own box. A card-shaped link (with a heading, text or image) inside a card, and a genuinely small link, are still caught.
+- **Running the design deal from inside the plugin no longer dirties the repo:** `.taste-skill/` is ignored, and a sample sheet committed by accident in 1.465.0 is untracked.
+- **To get them:** run `claude plugin update syafiqkit@syafiqkit`. Nothing earlier becomes invalid.
+
 ## 1.575.1
 
 **`/uiux`'s new `glance-first` style is light only, and now says so.** `draw.mjs --app --kind consumer --options 3` includes it on a light deal; with `--theme dark` it drops out, so a dark product (media, night use) deals `true-black-flat` and applies the redesign recipe's moves by hand. The recipe's deal command is also written from the skill's own folder, as the other `draw.mjs` commands are. Nothing to re-run.

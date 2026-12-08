@@ -17,6 +17,8 @@ hooks:
 
 App screens and a shop's storefront home belong to `uiux` (the description above), which owns the app-screen kit and may borrow `photos.mjs` and `shoot.mjs` from here.
 
+**Asked only to review (another skill's design pass, `done`'s Design row): build nothing.** A public page gets `scripts/consistency.mjs <url>` and `scripts/copy-lint.mjs <file> --kind <kind>`, findings reported, not fixed; a screen inside an app or a shop's storefront gets `../uiux/app-kit/scripts/inspect.mjs --app <page>` and `lint.mjs --app <changed files>` instead, since this skill's checks score a shop on marketing-page rules.
+
 A page that draws a complaint about how it looks (boring, plain, flat, busy, "doesn't stand out", "no focal point") is diagnosed before it is rebuilt: read `../uiux/references/composition-moves.md` (relative to this skill's folder), name the symptom and the move its table maps it to, and carry that move into the plan at run step 3 ("Plan the page as screens"). Rebuilding without naming the symptom deals a new page with the same failure. One odd element, detail from the subject, one tap colour and a bigger heading that stays inside the page's lines need nothing more; three moves break `layout-v4.md`'s "nothing staggered, cut off or overlapping" on purpose, so their section is marked. The marker, what a marked section lets through and what still FAILs are in `references/data-move.md`; open it when the plan uses a `data-move` section.
 
 Build the website a good company would ship: it says plainly what is sold, shows the real thing on
