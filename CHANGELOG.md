@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.576.8
+
+**`/update-plugin` research briefs say where `/haiku`'s three research lines live.** 1.576.7 told it to copy them without naming the paragraph. Nothing to re-run. Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.576.7
 
 **Research briefs from `/uiux`, `/read-summary` and `/update-plugin` now copy `/haiku`'s three research lines, with a search limit set.** Before, they only named the rule, which risked the same paraphrase 1.576.5 fixed. Limits: 12 searches for a `/uiux` case-study leg, 8 for a build-plan item, 5 for `/update-plugin` research.

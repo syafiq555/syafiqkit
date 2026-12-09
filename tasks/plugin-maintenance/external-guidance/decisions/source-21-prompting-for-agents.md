@@ -30,7 +30,7 @@ Date: 09/12/2026. Syafiq asked `/read-summary research this <instagram post>`. T
 
 ## Where it landed {#landed}
 
-- `haiku/SKILL.md`, "For research" paragraph: every research brief carries a finish line (what counts as answered, stop there), a budget (under 5 searches simple, 10 to 15 hard), a gap rule (past budget with no good source, report the gap via the "sources look thin" message and stop), and a per-result judgement (`SOLID`, `CHECK` or `DOUBT` per claim, from 1.576.5).
+- `haiku/SKILL.md`, "For research" paragraph: every research brief carries a finish line (what counts as answered, stop there), a budget (5 searches simple, up to 15 hard), a gap rule (past budget with no good source, report the gap via the "sources look thin" message and stop), and a per-result judgement (`SOLID`, `CHECK` or `DOUBT` per claim, from 1.576.5).
 - `haiku/references/writing-the-prompt.md` § Briefing a research dispatch: plan before the first search, and the source.
 - `haiku/references/verifying-research.md`: a reported gap is a stop, not an absence finding; retest its failed sources, re-brief once at another source kind, or relay it as a gap.
 - Dispatchers name the rule in their own briefs: `uiux/references/case-study-research.md`, `read-summary/references/branches.md#build-plan-research`, `update-plugin/SKILL.md` Step 5.
