@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.578.10
+
+**`/watch-sheets` now tells you when the next check really runs.** The scheduler delays each job by a fixed few minutes, so a watch set for :13, :33 and :53 actually fired at :00, :20 and :40, and the reply promised checks that never came at those times. The skill now quotes the next-run time the scheduler returns, and each quiet check counts forward from when it actually fired. It also stops saying a session watch expires after 7 days and gives the expiry the scheduler states instead.
+- Update with `claude plugin update syafiqkit@syafiqkit`. A watch already running keeps going; only how its times are reported changes.
+
 ## 1.578.9
 
 **`/agent-setup` fits back under the size that survives compaction.** 1.578.8's new row about retired agents pushed the skill 43 tokens past the 5,000 that stay loaded after a long session, so its last lines were being dropped; the row now says the same thing in fewer words.
