@@ -454,9 +454,10 @@ const LAYOUT = {
     slide.addText(String(s.section || n).padStart(2, '0'), txt({ x: M, y: 1.0, w: 4, h: 2.2, fontSize: 120, bold: true, color: D.big, valign: 'bottom' }));
     slide.addText(s.heading, txt({ x: M, y: 3.35, w: tw, h: 0.9, fontSize: fit(s.heading, tw, 0.9, 44, 30), bold: true, color: D.head, valign: 'middle' }));
     if (s.sub) slide.addText(s.sub, txt({ x: M, y: 4.25, w: sw, h: s.art ? 0.8 : 0.6, fontSize: fit(s.sub, sw, s.art ? 0.8 : 0.6, 20, 14), color: D.soft }));
-    (s.items || []).forEach((it, i) => {
+    const chips = s.items || [], pitch = Math.min(2.45, (tw + 0.15) / Math.max(chips.length, 1)), cw = pitch - 0.15;
+    chips.forEach((it, i) => {
       const c = partyIn(it);
-      slide.addText(it, txt({ x: M + i * 2.45, y: 5.4, w: 2.3, h: 0.6, fontSize: fit(it, 2.1, 0.5, 14, 10), bold: true, align: 'center', valign: 'middle', color: c ? c[1] : D.head, fill: { color: c ? c[0] : D.chip }, shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.08 }));
+      slide.addText(it, txt({ x: M + i * pitch, y: 5.4, w: cw, h: 0.6, fontSize: fit(it, cw - 0.2, 0.5, 14, 10), bold: true, align: 'center', valign: 'middle', color: c ? c[1] : D.head, fill: { color: c ? c[0] : D.chip }, shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.08 }));
     });
   },
   hero(slide, s) {

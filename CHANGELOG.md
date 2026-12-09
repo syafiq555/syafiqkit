@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.578.6
+
+**`/explainer-deck` section dividers keep their name chips clear of the picture.** With a screenshot on a divider (`art`), three or four coloured chips used to run under it; they now shrink to fit the space beside it. Asking to polish a deck now runs a design critique on Google's render rather than a rebuild alone, and a deck that may reach a client gets the sender's logo from the start.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Rebuild a deck that has divider art to pick up the fix.
+
 ## 1.578.5
 
 **`/haiku` wording tidied.** Two sentences from 1.578.3 and 1.578.4 say the same thing in fewer words, leaving a little more room under the size limit.

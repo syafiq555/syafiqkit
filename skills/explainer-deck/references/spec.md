@@ -30,7 +30,7 @@ Every slide may carry `notes` (1 to 5 lines, the presenter's prompts), `id`, `se
 - `title`: `title` (max 12 words), optional `tagline` (max 14 words, the running example in one line), `subtitle`. Drawn on a dark ground.
 - `section`: a divider, dark ground with the big section number (`section`, else its count). `heading` (max 5 words), `sub`, optional `items` (1 to 5, max 6 words; a party name shows as a chip in its colour), optional `art` (below).
 - `hero`: one big figure or date (`big`, max 3 words, e.g. "27/11") with `heading` (max 6 words), `sub` and up to 4 `bullets` (max 14 words), optional `art`. Use it to open on the thing the deck builds to, or to close on it.
-- `art` (on `section` and `hero` only): a PNG beside the spec drawn at the right, up to 6 in tall and 42% of the width, bottom-aligned, with the text narrowing to make room. Use the product's own pictures (a mascot with a transparent ground, a fan of real screens), so a divider shows the subject instead of empty ground.
+- `art` (on `section` and `hero` only): a PNG beside the spec drawn at the right, up to 6 in tall and 42% of the width, bottom-aligned, with the text and a `section`'s party chips narrowing to make room (four chips beside art shrink to about 1.6 in each). Use the product's own pictures (a mascot with a transparent ground, a fan of real screens), so a divider shows the subject instead of empty ground.
 - `text`: `heading` (max 5 words), `sub`, `bullets` (1 to 6, max 18 words each). Use sparingly: the running example's set-up, a close.
 - `table`: `heading`, `sub`, `columns` (3 to 5), `rows` (2 to 7, cells max 8 words), optional `total` row.
 - `mechanism`: the core slide. Fields:
