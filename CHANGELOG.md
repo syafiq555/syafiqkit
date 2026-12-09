@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.577.0
+
+**`/watch-sheets` can watch a team Chat space beside the sheets.** Before, a request like "watch uat 2 and the gb mart gchat and tracker every 30m" left the chat part improvised.
+- The 30-minute job checks the space for a message newer than the last one seen, and stays quiet when nothing new arrived.
+- It raises only a message that tags you or everyone, asks you something, or needs your answer with none from you yet; a thread a teammate can carry is one report line.
+- Before any reply goes out, it reads the thread again, since teammates keep posting.
+- Update with `claude plugin update syafiqkit@syafiqkit`, then start a new watch to use it.
+
 ## 1.576.8
 
 **`/update-plugin` research briefs say where `/haiku`'s three research lines live.** 1.576.7 told it to copy them without naming the paragraph. Nothing to re-run. Update with `claude plugin update syafiqkit@syafiqkit`.

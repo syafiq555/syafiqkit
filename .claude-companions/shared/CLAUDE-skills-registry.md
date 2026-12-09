@@ -36,7 +36,7 @@ These skills accept explicit user command:
 | `product-still` | Designed still from real captured screens, a branded bar chart from data (`scripts/bar-chart.mjs`), or a designer layout pack PDF of a built site's pages (`scripts/layout-pack.mjs`), rendered to PNG with phone and transparent variants. Video is `motion-clip` |
 | `carousel-builder` | TikTok or Instagram photo carousel as HTML slides rendered to JPEG, with measured safe-zone, cap-height, clipping, font and copy checks that fail the build. One image is `product-still` |
 | `setup-tracker` | Shared tracker sheet for a project or master, built from a JSON config. UAT scripts and huddles are out of scope |
-| `watch-sheets` | One check of shared sheets on a repeating loop; `AskUserQuestion` only when it is our turn. Building a tracker is `setup-tracker` |
+| `watch-sheets` | One check of shared sheets (and a team Chat space beside them) on a repeating loop; `AskUserQuestion` only when it is our turn. Building a tracker is `setup-tracker` |
 | `weekly-report` | The user's feed for a lead's weekly report to the boss: one haiku per project verifies a draft, last week's items carried forward, sent in Chat format. Sources in `~/.claude/references/weekly-report/` |
 | `headless-watch` | Scheduled check with Claude closed: launchd runs `claude -p`, alerts by Telegram `sendMessage` or ntfy (never `--channels`, which steals the bot's poller). A session-only repeat is `/loop`; a cloud agent is `schedule` |
 | `understanding-guide` | Large text the user must understand → offline question-and-answer page, every claim checked. Decisions wait until the reader understands |
