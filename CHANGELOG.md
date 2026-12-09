@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.578.12
+
+**New `/learn-feed`: keep what a creator's feed teaches, for decisions later.** Give it an Instagram, TikTok or YouTube account that is not about design (a business explainer account, for example). It lists the posts, skips any you already filed, fetches the ones you choose (it asks first above 50), writes one note per post (the idea to take away, one worked example and the one claim to check, never a table of figures that go stale), and files them in a private `~/.claude/knowledge/` folder on your machine, never in a repo. Each note says in one line when it helps, marks its example as the creator's claim, and carries an agent's fact-check as a lead to confirm, not proof.
+- The folder's `INDEX.md` lists every note with its "when it helps" line, so a plain search finds notes by the question you ask. A feed on a new subject needs no plugin edit.
+- `/read-summary` now checks that index for questions about what a sector earns, costs or pays back, before reaching for a web search or memory. It opens the store for questions in the feed's subject and skips it for plugin questions. A question phrased the way a consumer would ask it (how much of a beer's price is tax) can miss the store. Where the folder is missing, it skips silently.
+- `/learn-designer`'s description points other feeds to `/learn-feed`, and its fetch notes gained a YouTube listing line and the retry fact for Instagram reels.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Start a new session so the new skill's description loads. Nothing to re-run; the store is empty until you run `/learn-feed` on a feed.
+
+## 1.578.11
+
+**`/casual-message` no longer asks again what you already asked in the same chat.** When a follow-up draft would repeat a question you posted earlier and nobody has answered, the draft leaves it out, even if your request listed that question. Two fresh test runs left it out; the old version repeated it.
+
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing to re-run.
+- Two explanations were trimmed from the skill to stay under the size that survives a long session. Behaviour is unchanged.
+
 ## 1.578.10
 
 **`/watch-sheets` now tells you when the next check really runs.** The scheduler delays each job by a fixed few minutes, so a watch set for :13, :33 and :53 actually fired at :00, :20 and :40, and the reply promised checks that never came at those times. The skill now quotes the next-run time the scheduler returns, and each quiet check counts forward from when it actually fired. It also stops saying a session watch expires after 7 days and gives the expiry the scheduler states instead.

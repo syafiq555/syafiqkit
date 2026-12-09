@@ -1,0 +1,62 @@
+<!--LLM-CONTEXT
+Status: ✅ Built in 1.578.12 (uncommitted); score-loop 19/20 fresh judge (round 2, from 14); 53 notes, principle plus one example plus one claim each
+Domain: plugin-maintenance / knowledge-store; not here: a designer's feed feeding uiux's redesign recipe → external-guidance
+Gotchas (critical; full list in ## Gotchas below):
+  - Agent fact-check verdicts are snippet-level leads: 2 of 2 hand-checked DIFFERS were wrong (09/12/2026)
+  - The store holds third-party content and lives in `~/.claude/knowledge/`, never in this public repo
+Related: tasks/plugin-maintenance/external-guidance/current.md (learn-designer, the sibling feed skill); tasks/plugin-maintenance/doc-routing/current.md (how read-summary finds docs)
+Last updated: 2026-12-09
+-->
+
+# syafiqkit: knowledge store for creator feeds
+
+## Quick Start (read this first in next session) {#quick-start}
+
+**Next action**: run `/learn-feed` on a second feed on another subject to test the `Subjects:` update path.
+**Current state**: `learn-feed` skill, its schema reference, a `read-summary` Reading Order bullet and registry rows exist in 1.578.12, uncommitted. The store holds 53 notes from a Malaysian business-explainer account (25 with transcripts, the rest captions only).
+**Success looks like**: a later session asked about a sector's pricing or margins reads the index unprompted, quotes the figures as the creator's claims, and skips the store for code, deploy and UI questions.
+**Blocked**: nothing blocked.
+**Gotchas**: agent verdicts are leads, not proof; the whisper `small` model misspells company names, so the caption's spelling wins.
+
+## Overview
+
+`learn-feed` turns a non-design creator's feed into one note per post (a principle, one example, one claim to check) under `~/.claude/knowledge/sources/<creator>/`, plus `INDEX.md`, a one-line-per-note index with the gate rules at its top. `read-summary` greps the index only when a question's subject matches.
+
+## Key Technical Decisions
+
+| Decision | Rationale |
+|----------|-----------|
+| Store in `~/.claude/knowledge/`, outside every repo | Someone else's content and a public plugin; mirrors `~/.claude/notes/` |
+| Plain-markdown index, grep, no embeddings | Under ~500 notes one grep is enough and an index has nothing to go stale; Claude Code's own memory is an index plus topic files read on demand. Revisit past 500 notes or when questions stop sharing words with titles |
+| A note keeps the principle plus ONE example and at most one claim to check, never every figure (user, 09/12/2026) | The goal is how to think about a situation; a table of numbers goes stale and buries the idea. A post that is only a news figure is not filed. The 54 first notes were rewritten this way (53 kept, 1 removed), 27% smaller overall and 40% smaller outside the unchanged verdict lists |
+| Each note carries `use_when`, `as_of`, `source_kind`, `verification`, `status` | Provenance and a relevance line are what a later reader needs to decide whether and how far to trust a note |
+| Gate: one inline bullet in `read-summary`'s Reading Order (`head -12` the index, before WebSearch or memory) and a `Subjects:` line in the index header | A short pointer to a reference failed 3 of 3 fresh runs; the bullet naming the moment (before WebSearch or memory) worked 2 of 2 and skipped a code question. The subject list lives in the header, so a new feed never edits the plugin |
+| `Check later` is the one claim the Example's figure rests on (or a real-world input to a modelled one); the agent verdict list keeps only that line; a model note's Principle ends with one sentence naming the calculation's shape (user, 09/12/2026) | The earlier shape verified a side fact, left 77 verdicts describing claims the note no longer states, and lost the recipe a session needs to rebuild a break-even. Notes with no matching claim say `- none (no claim checked behind the example)` and carry no verdict list. Notes shrank from 2,776 to 1,405 bytes on average |
+| Index plus one note per post, grep over embeddings, provenance fields on every note | Researched 09/12/2026 by Haiku agents, pages read by them, not re-opened by me: Claude Code's memory is an index of one-liners with topic files read on demand ([docs](https://code.claude.com/docs/en/memory)); its team found agentic search beat vector RAG, with stale indexes the cost of embeddings ([Pragmatic Engineer](https://newsletter.pragmaticengineer.com/p/building-claude-code-with-boris-cherny), [Cline](https://cline.bot/blog/why-cline-doesnt-index-your-codebase-and-why-thats-a-good-thing)); Cursor kept embeddings at codebase scale ([Cursor](https://cursor.com/blog/semsearch)); source, creator, published and captured dates on a note follow the Reel2MD plugin ([listing](https://community.obsidian.md/plugins/reel-to-md)); separating source-backed facts from inference follows a second-brain write-up ([Towards AI](https://pub.towardsai.net/claude-second-brain-build-a-memory-that-can-prove-what-it-knows-2a3f9d2d203a)); the collector's fallacy is the failure to avoid ([zettelkasten.de](https://www.zettelkasten.de/posts/collectors-fallacy)) |
+| Separate skill from `learn-designer`, sharing its `fetching.md` | The deliverable differs (notes against a recipe merge); the fetch mechanics are identical and stay in one file |
+
+## Gotchas
+
+| Issue | Rule |
+|-------|------|
+| Agent fact-check verdicts, 29 of 129 `DIFFERS` | Two of two hand-checked were wrong: one compared a different fact (station margin against a price cut), one compared a 2024 page with a 2026 figure. Store as "agent, snippet level"; check at the primary source before a decision |
+| 7 of 25 reels failed the first download | "Empty media response" on first try; all downloaded on retry |
+| "Exactly ONE example" in a brief | Agents returned 2 to 3 bullet fragments of figures, a table in disguise. The schema now says ONE sentence, no bullets, only figures the post states; a second pass collapsed all 53 |
+| A reframed claim in an Example | A rewrite turned "cost of matching the RM3,400 floor for 20 staff" into "cost of raising the floor". Check a sample of rewritten Examples against the old note's wording, not only its numbers |
+| Transcriber started before retries | `transcribe.py` takes only the files present at start; rerun it on the late ones |
+| `read-summary` sits at 4,999 of 5,000 tokens | Any growth in that file pushes its tail past compaction: move text to `references/` or cut first (the knowledge bullet cost four trims) |
+| A feed on a new subject | Add it to the index header's `Subjects:` line when filing (step 7), or the gate skips the feed |
+
+## Next Steps {#next-steps}
+
+- [ ] A consumer-phrased money question ("how much of a beer is tax") bypassed the store twice; widen the `read-summary` bullet's trigger only if it recurs, since the file has 1 token of headroom
+- [ ] Try a second feed on a different subject; confirm the header and bullet update path works
+- [ ] `status` flips by hand today (`needs-recheck` on a failed primary-source check, `superseded` on replacement); decide whether a step or script should do it
+- [ ] Product review gaps not built: a recheck route from `/done` or `update-claude-docs` into the store, and scaling step 6 to the claim count on a re-run
+- [ ] Product review gaps still open (user's calls): `DguBRYzSazA` lost the pay benchmarks its `use_when` promises; a few Principles are platitudes (`DgHvto3STgF`, `Df60uBmMNpB`); the pre-rewrite notes exist only in a temp folder, so copy them somewhere durable if a restore may be wanted
+
+## Score loop (09/12/2026) {#score-loop}
+
+Rubric out of 20, frozen from the brief ("extract a non-design creator's feed into our knowledge; research how people build personal knowledge; best way to store and retrieve; integrate with read-summary so it knows when it is needed and when not"): (1) extraction end to end incl. fetch failures, big feeds, re-runs, missing tools [4]; (2) storage: provenance, as_of, relevance line, claim vs verified, index rebuildable by script [4]; (3) retrieval: store opened for money/sector questions, skipped for code questions, graceful skip when absent [5]; (4) trust: creator-claim quoting, agent checks never proof, stale notes flagged [3]; (5) grounded in researched practice, within the 5,000-token and 22,000 listing limits [2]; (6) colleague without store or tools not harmed, no third-party content in the repo [2]. Stop rule (the user's): 18/20 from a fresh judge plus one fresh headless session whose tool calls are read. Conventions: the second-feed run and a `status` flip step are known open items (judge how the skill handles their absence); agent verdicts are leads by decision; `casual-message` edits are a peer's and out of scope.
+
+Round 1: 14/20 (fresh judge; gaps: status flips not reaching the index, header not created by the script, YouTube unmeasured, thin research record, a creator handle in this doc). Round 2: 19/20 fresh judge after fixes, plus fresh headless sessions: store opened for 4 of 6 money questions (misses: both phrasings of the beer-tax question), skipped for 3 of 3 plugin questions. Stop rule met.

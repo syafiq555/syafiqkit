@@ -18,6 +18,8 @@ yt-dlp --flat-playlist --print "%(url)s" "https://www.tiktok.com/@<handle>" > po
 
 It listed 250 of 250 requested on a large profile, with no cap seen. Some profiles refuse ("This user's account is either private or has embedding disabled" then "Unable to extract secondary user ID"). The same error comes back for an account that no longer exists, so open the profile in Chrome first: "Couldn't find this account" ends the run there (09/12/2026, a 1.9M-follower designer's old handle). For a live one, take any one of their video links (the user's, or one from the profile page in Chrome), run `yt-dlp -J <link>`, read `channel_id`, and list `tiktokuser:<channel_id>` instead. Its links put that long id where the handle goes (`/@MS4wLjAB.../video/<id>`); swap the handle back in before fetching. A photo slideshow is listed as an ordinary `/video/` link whose duration is its music's, so the list cannot tell slideshows from videos: fetch every post the same way (below).
 
+**YouTube** (a channel for `learn-feed`; no login): `yt-dlp --flat-playlist --print "%(url)s" "https://www.youtube.com/@<handle>/videos"` listed videos (measured 09/12/2026, two entries). Per video, `--skip-download --write-info-json --write-auto-subs --sub-langs en` wrote the description (`description` in the `.info.json`, 395 characters on the test video) and an English auto-caption `.vtt` that stands in for the transcript (measured 09/12/2026, one video); a video without auto-captions needs Whisper like any other.
+
 ## Captions first {#captions-first}
 
 Before downloading any media, get every caption in one pass:
@@ -52,7 +54,7 @@ A slideshow comes down as `<id>_01.jpg`, `_02.jpg`... plus its `.mp3`; a video a
 
 ## When a fetch fails {#failures}
 
-One failed post never stops the run. Retry it once after the batch; if it fails again, put it on a "could not fetch" list with the error's last line, and carry on. Several in a row failing the same way ("login required", HTTP 429, "rate-limit") means the site is throttling you: pause ten minutes, then continue one post at a time with `--sleep-requests 3`. If it persists, stop fetching and catalogue what you have, stating the count reached. File names from `gallery-dl` include the caption, so quote paths in every command, or rename to the post id first.
+One failed post never stops the run. Retry it once after the batch (09/12/2026: 7 of 25 Instagram reels failed first with "Instagram sent an empty media response", and all 7 downloaded on the retry); if it fails again, put it on a "could not fetch" list with the error's last line, and carry on. Several in a row failing the same way ("login required", HTTP 429, "rate-limit") means the site is throttling you: pause ten minutes, then continue one post at a time with `--sleep-requests 3`. If it persists, stop fetching and catalogue what you have, stating the count reached. File names from `gallery-dl` include the caption, so quote paths in every command, or rename to the post id first.
 
 ## Size and time {#cost}
 

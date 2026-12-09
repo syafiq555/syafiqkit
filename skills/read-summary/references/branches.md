@@ -109,3 +109,7 @@ Sections that show what is open: `## Next Steps {#next-steps}`, plus the Quick S
 ## Decision shapes {#decision-shapes}
 
 Several paths: list each one's trade-off, then pick the best fit if the trade-offs point one way, or name the dimension the user should decide on. A missing fact: if the decision hinges on something unmeasured, say what to measure and how it would change the decision.
+
+## The knowledge store {#knowledge-store}
+
+The index (`~/.claude/knowledge/INDEX.md`, built by `learn-feed`) holds one line per note: `as_of | creator/id | status | type | title | use_when | [topics]`; the note is `sources/<creator>/<id>.md`. `grep -iw` the question's nouns against it (never read it whole; a creator's folder name is in every line, so a noun that is part of it matches all), open at most 5 notes, the ones matching the most nouns, newest first on ties, and read each note's Principle and Example. Quote a figure as "per <creator>, as of <date>": it is the creator's claim, so a decision (a price, a quote, a go/no-go) re-checks the primary source first. The `Checked` list is an agent's snippet-level lead (two of two hand-checked disagreements were wrong), so it never upgrades a claim. A note whose `as_of` is over 90 days old is a lead (over 12 months, say so); a figure found wrong at its primary source sets that note's `status: needs-recheck`, and `learn-feed`'s `scripts/build-index.py` is rerun so the index line shows it. A `needs-recheck` or `superseded` note is a lead only, whatever else it says.

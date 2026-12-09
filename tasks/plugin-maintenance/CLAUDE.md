@@ -10,6 +10,7 @@ Read this first, then open only the folder whose row matches your question.
 | `doc-to-md/` | Converting Word, PDF, scans and photos to Markdown, including the Apple Vision OCR path |
 | `external-guidance/` | Judging a vendor article, blog post or audit report claim by claim against this plugin's measured evidence, and the record of each evaluation |
 | `headless-watch/` | Read-only checks that run from launchd with Claude closed, the `SKILL=` convention and the installed jobs |
+| `knowledge-store/` | The private `~/.claude/knowledge/` store built by `learn-feed` from creator feeds: note schema, the index gate `read-summary` follows, and how far agent fact-checks can be trusted |
 | `madr-structure/` | The MADR decision-record format itself: when to use it, what it costs, how doc skills must treat it |
 | `mod/` | The Claude Code mod under `hooks/src/` (band, `/task-docs`, `/changes`, image gallery, Enhance button) |
 | `motion-clip/` | The `motion-clip` skill: promo and explainer films from real screens |
@@ -29,4 +30,5 @@ Read this first, then open only the folder whose row matches your question.
 - **Agents:** the shape of generated project agents is `agent-architecture/`; spawning haiku or other cheap agents from a skill is also `agent-architecture/`; reviewing a skill's workflow is `skill-authoring/`.
 - **Project docs against task docs:** the `docs/` set of a repo is `project-docs/`; the `tasks/` doc contract is `doc-routing/`.
 - **Tool setup against watching:** connecting Sheets, Chat or `remote` is `setup-tools/`; polling them on a timer is `headless-watch/`.
+- **A designer's feed against any other feed:** a designer's moves merged into `uiux`'s recipe, and the evaluation of that source, are `external-guidance/`; notes from any other creator's feed and the index `read-summary` greps are `knowledge-store/`.
 - **New skill against outside advice about skills:** building and testing a skill is `skill-authoring/`; deciding whether a vendor's skill advice applies here is `external-guidance/`.

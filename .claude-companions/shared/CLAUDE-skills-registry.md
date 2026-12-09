@@ -47,6 +47,7 @@ These skills accept explicit user command:
 | `uat-script` | Client UAT script rendered to a workbook, each check quoting the screen it proves. Trackers are `setup-tracker`, watching testers is `watch-sheets` |
 | `design-handoff` | Brief for someone ELSE to design a screen, layout decisions withheld. Designing it yourself is `uiux` |
 | `learn-designer` | "Learn from this designer": list and fetch every post of an Instagram or TikTok profile, catalogue the redesigns on haiku agents, merge the recurring moves into `uiux`'s redesign recipe (clashes kept as scenario choices). Their images never enter the repo |
+| `learn-feed` | "Extract the information from this account": list and fetch a non-design creator's posts, write one note per post on haiku agents, spot-check agent-verified claims, file the notes in the private `~/.claude/knowledge/` store with a one-line-per-note index that `read-summary` greps when a question's subject matches |
 | `taste` | Build, redesign or polish a public-facing page, any verb, with a browser-inspected look-and-fix loop. Needs Node 22+ and Chrome |
 | `impeccable` | Only when the user names it (`/impeccable polish`, `audit`…). A bare "polish" or "critique" is `uiux`'s |
 | `emil-design-eng` · `emil-animate` · `emil-choreograph` · `emil-gestures` · `emil-mobile-native` · `emil-remove-animations` · `emil-review-animations` | Emil Kowalski's motion and interaction skills (MIT, vendored): what should move and how, building one animation, several moving together, drag and sheets, phone feel, cutting motion, a strict motion review. `uiux` calls them for motion inside a polish; `done` runs the reviewer when a diff adds motion. `emil-pick-ui-library` is support only (read by path, not invoked) |
@@ -105,6 +106,7 @@ These skills accept explicit user command:
 | `setup-playwright` | "E2E tests are flaky", "specs pass alone but fail together" |
 | `uiux` | Design judgement for UI work at any scope: polish, rethink, redesign, critique a screen (no edits), research. Public-facing page looks go to `taste`. Also fires on a screenshot or a report of what someone saw. A pass fixes what it finds, measures with `scripts/check-render.mjs` (Node 22+, Chrome) and shows before and after |
 | `learn-designer` | Fires on a pasted Instagram or TikTok designer profile or post with "I like these designs, use them", even without the word "learn". One screen to fix is `uiux` |
+| `learn-feed` | Fires on a pasted Instagram, TikTok or YouTube account or reel that is not about design, with "extract the information", "keep what they teach" or "help us make decisions from it". A designer's feed is `learn-designer` |
 | `taste` | Asked to build, redesign or polish a public-facing page, or told one looks generic, cheap or "AI-made" |
 | `design-handoff` | About to volunteer a layout or component list for a screen someone else designs, or asked for "the prompt" for another designer |
 | `gchat-format` | Asked to send, post or format anything for Google Chat |

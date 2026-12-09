@@ -6,8 +6,6 @@ description: >
 
 # Read Summary
 
-Task docs carry decisions and gotchas the code alone doesn't show. Reading them first prevents confident-but-wrong answers.
-
 **When the arguments ask what is open, blocked or left across every doc, naming no one feature or doc ("this one" names one)**, call `Skill(syafiqkit:unblock)` now, before reading any Quick Start: one read first becomes the answer and misses what the user then points out.
 
 When scope changes (a new domain, a second repo, a host another repo owns, or a claim that shifts mid-conversation), reread the docs for that scope before asking anything; session-start docs cover only their domain. A regression starts fresh discovery: the doc that explained the original behaviour rarely owns why it broke.
@@ -32,11 +30,11 @@ Once a doc lands, confirm it addresses the user's symptom, not a nearby topic. A
 
 ## Agents
 
-When no doc is named and no domain index row fits, dispatch the `Explore` agent, batching its searches rather than one per pattern. A named path is read directly. While it runs, do other work, but don't re-grep its files: verification happens after the report. 📖 `../_shared/references/explore-delegation.md`.
+When no doc is named and no domain index row fits, dispatch the `Explore` agent, batching its searches. While it runs, do other work without re-grepping its files; verify after the report. 📖 `../_shared/references/explore-delegation.md`.
 
 ⚠️ **If there is no other work, end the turn; do not manufacture the wait.** **Tell: you are about to make a call whose previous identical call returned nothing new.** 📖 `../_shared/references/explore-delegation.md` § The Waiting Game
 
-**Open the files a report names before concluding anything from it.** A report reads like a deliverable and evades the matched-line rule above (📖 `explore-delegation.md`'s ⚠️ on the returning report).
+**Open the files a report names before concluding anything from it.** A report evades the matched-line rule above (📖 `explore-delegation.md`'s ⚠️ on the returning report).
 
 **A generated agent's `.md` is frozen at its template's generation day**, yet reports normally: validate its safety constraints on first use (📖 `references/validating-generated-agents.md`).
 
@@ -53,6 +51,7 @@ Follow every pointer whose trigger names your question's subject or the work you
 - Decisions and related files: follow `📖` pointers and `Related:` sections. A large verbatim copy (a contract, quotation or policy) is read by line range from its outline, never whole or from a keyword grep's hits (📖 `references/doc-authority.md` § Reading a large verbatim copy through its outline). A document that exists only as a PDF, scan, photo or screenshot gets a `doc-to-md` copy before any claim is quoted (📖 `references/branches.md#scanned-copies`). **Tell: you are quoting a name, amount or clause from a scanned or photographed document you read by eye, or from a converted copy you never checked for empty pages.**
 - CLAUDE.md files auto-load additively by directory, but a folder's loads only once a file under it is read, and refreshes move rules into folder files on purpose. Before answering or acting on an area you haven't opened a file in, `Read` that folder's `CLAUDE.md` and follow the root's 📖 pointers into it. `.claude/rules/*.md` loads every session. Check `/context` for what actually loaded, not what should have.
 - Sibling repos' `CLAUDE.md` and `CLAUDE.local.md` when the question spans repos; `~/.claude/notes/` when the answer hinges on interpersonal or commercial context.
+- A question on business money (margins, wages, tax, payback): `head -12 ~/.claude/knowledge/INDEX.md 2>/dev/null` before WebSearch or memory; a `Subjects:` match opens 📖 `references/branches.md#knowledge-store`.
 
 ⚠️ **Companion files are found by following pointers, not by search**, since grep omits `📖` references. Verify a pointer's path with `ls`: a broken one reads silently as a missing fact.
 
@@ -117,7 +116,7 @@ Plan mode's first phase allows only `Explore` agents, a limit on code search: it
 
 ⚠️ **A question a delegated agent hands back is still the user's question, and writing it into the plan as a default is not asking it.** A `Plan` agent often ends with "decisions for you" and a recommended answer for each. Copied in as "defaults, overridable at approval", they become decisions nobody made, since a long plan gets approved unread. Put each through `AskUserQuestion` before `ExitPlanMode`. **Tell: your plan contains "overridable", "default unless", or an agent's question with its answer filled in.**
 
-⚠️ **A subagent inherits plan mode, so one dispatched to MEASURE returns a plan to measure.** Searching and reading still work, which is why the limit goes unnoticed. Exit plan mode first, or defer the measurement until after approval and say which. 📖 `../_shared/references/explore-delegation.md` § How to Spawn. **Tell: you are about to spawn an agent to find out a fact about the world while the session cannot act on the world.**
+⚠️ **A subagent inherits plan mode, so one dispatched to MEASURE returns a plan to measure.** Exit plan mode first, or defer the measurement until after approval and say which. 📖 `../_shared/references/explore-delegation.md` § How to Spawn. **Tell: you are about to spawn an agent to find out a fact about the world while the session cannot act on the world.**
 
 ---
 

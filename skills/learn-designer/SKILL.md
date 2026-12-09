@@ -1,7 +1,7 @@
 ---
 name: learn-designer
 description: >
-  Learn a UI designer's Instagram or TikTok feed: pull each post, catalogue the redesigns, merge recurring moves into uiux's redesign recipe. Use whenever someone likes a designer's posts and wants our screens built that way, even if they never say "learn". Phrases: "incorporate her designs", "learn from his videos". One screen fix is uiux.
+  Learn a UI designer's Instagram or TikTok feed: pull each post, catalogue the redesigns, merge recurring moves into uiux's redesign recipe. Use whenever someone likes a designer's posts and wants our screens built that way. Phrases: "incorporate her designs", "learn from his videos". Other feeds: learn-feed; one screen: uiux.
 ---
 
 # Learn a designer's feed
