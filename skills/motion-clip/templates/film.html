@@ -1979,6 +1979,7 @@ function validateAnnounce(a) {
     for (const part of [k, k.tall || {}]) for (const key of ['x', 'y']) if (part[key] != null && !Number.isFinite(Number(part[key]))) throw new Error(`STORY.announce.camera[${i}].${key} must be a number (a fraction of the frame)`);
     for (const part of [k, k.tall || {}]) if (part.z != null && !(Number(part.z) > 0)) throw new Error(`STORY.announce.camera[${i}].z must be a number above 0 (1 is the whole frame)`);
   });
+  if (a.drift != null && !Number.isFinite(Number(a.drift))) throw new Error('STORY.announce.drift must be a number (the share of extra zoom over the beat, default 0.04)');
   if (!Array.isArray(a.labels) || !a.labels.length) throw new Error('STORY.announce.labels is required: list every real label the product shows on a piece (feature name, button text), so the render can refuse invented words');
   a.pieces.forEach((p, i) => {
     if (!p || !ANN_KINDS.includes(p.kind) || !Number.isFinite(Number(p.at))) throw new Error(`STORY.announce.pieces[${i}] needs a kind (${ANN_KINDS.join(', ')}) and a numeric at`);
@@ -1990,11 +1991,10 @@ function validateAnnounce(a) {
     if (p.items != null && !Array.isArray(p.items)) throw new Error(`STORY.announce.pieces[${i}].items must be a list of strings`);
     if (p.kind === 'photo' && !p.file) throw new Error(`STORY.announce.pieces[${i}] is a photo and needs a file`);
     const spoken = [p.kind === 'sticker' ? null : p.text, p.label, p.title, ...(p.items || []), ...(p.rows || []).flatMap((r) => [r.label, r.cta, r.badge])].filter(Boolean);
-    const words = spoken.join(' ');
     for (const word of spoken) if (!a.labels.includes(word)) throw new Error(`STORY.announce.pieces[${i}] shows "${word}", which is not in announce.labels; a piece may only carry a real label from the product, so add it to labels if the product really says it, or turn it into a skeleton bar`);
     if (p.kind === 'count' && !String(p.source || '').trim()) throw new Error(`STORY.announce.pieces[${i}] is a count and needs a source: where the figure ${p.to} comes from (a number the user gave or the product shows)`);
     if (p.kind === 'count' && /^placeholder/i.test(String(p.source))) console.warn(`STORY.announce.pieces[${i}] counts to ${p.to} with a placeholder source: replace it with a figure the user gave or the product shows before this film goes out`);
-    if (ANN_EMOJI.test(words) && a.emoji !== true) throw new Error(`STORY.announce.pieces[${i}] uses an emoji; platform emoji look different on every app, so draw a sticker shape instead, or set announce.emoji to true only when the brief says the film is for WhatsApp or chat`);
+    if (ANN_EMOJI.test(spoken.join(' ')) && a.emoji !== true) throw new Error(`STORY.announce.pieces[${i}] uses an emoji; platform emoji look different on every app, so draw a sticker shape instead, or set announce.emoji to true only when the brief says the film is for WhatsApp or chat`);
   });
 }
 
@@ -2007,10 +2007,28 @@ function annCamera(a, t) {
   let s = { x: 0.5, y: 0.5, z: 1 };
   a.camera.forEach((key, i) => {
     const k = L.vertical && key.tall ? { ...key, ...key.tall } : key;
-    const p = i === 0 && Number(k.at) <= Number(a.from) ? 1 : smooth(t - Number(k.at));
+    const p = i === 0 && Number(k.at) <= Number(a.from) ? 1 : (k.snap ? snappy : smooth)(t - Number(k.at));
     s = { x: lerp(s.x, k.x ?? 0.5, p), y: lerp(s.y, k.y ?? 0.5, p), z: Math.exp(lerp(Math.log(s.z), Math.log(k.z ?? 1), p)) };
   });
   return s;
+}
+
+function annDot(x, y, r) {
+  g.beginPath();
+  g.arc(x, y, r, 0, Math.PI * 2);
+  g.fill();
+}
+
+function annStroke(colour, width) {
+  g.strokeStyle = colour;
+  g.lineWidth = width;
+  g.lineCap = 'round';
+  g.lineJoin = 'round';
+}
+
+function annCoverCentered(pic, w, h) {
+  const k = Math.max(w / pic.naturalWidth, h / pic.naturalHeight);
+  g.drawImage(pic, -pic.naturalWidth * k / 2, -pic.naturalHeight * k / 2, pic.naturalWidth * k, pic.naturalHeight * k);
 }
 
 function annBlock(w, h, r, fill) {
@@ -2047,13 +2065,12 @@ function annCard(p) {
   if (p.title) {
     annText(p.title, -w / 2 + pad * 1.4, y + titleH / 2, w * 0.1, color('ink'));
     if (p.plus) {
+      const px = w / 2 - pad * 1.4 - w * 0.04, py = y + titleH / 2;
       g.fillStyle = color('accent');
-      g.beginPath();
-      g.arc(w / 2 - pad * 1.4 - w * 0.04, y + titleH / 2, w * 0.045, 0, Math.PI * 2);
-      g.fill();
-      g.fillStyle = color('surface');
-      g.fillRect(w / 2 - pad * 1.4 - w * 0.04 - w * 0.02, y + titleH / 2 - w * 0.004, w * 0.04, w * 0.008);
-      g.fillRect(w / 2 - pad * 1.4 - w * 0.04 - w * 0.004, y + titleH / 2 - w * 0.02, w * 0.008, w * 0.04);
+      annDot(px, py, w * 0.045);
+      annStroke(color('surface'), w * 0.008);
+      g.lineCap = 'butt';
+      annGlyph('plus', px, py, w * 0.02);
     }
     y += titleH;
   }
@@ -2072,9 +2089,7 @@ function annCard(p) {
       roundRect(left, mid - side / 2, side, side, side * 0.22);
       g.fill();
       g.fillStyle = color('surface');
-      g.beginPath();
-      g.arc(left + side * 0.5, mid - side * 0.08, side * 0.16, 0, Math.PI * 2);
-      g.fill();
+      annDot(left + side * 0.5, mid - side * 0.08, side * 0.16);
       g.beginPath();
       g.ellipse(left + side * 0.5, mid + side * 0.34, side * 0.26, side * 0.16, 0, Math.PI, 0);
       g.fill();
@@ -2119,10 +2134,7 @@ function annTabs(p) {
   annBlock(w, h, h * 0.3, color('surface'));
   items.forEach((label, i) => {
     const cx = -w / 2 + step * (i + 0.5), on = i === (p.active ?? -1);
-    g.strokeStyle = on ? color('accent') : color('inkMuted');
-    g.lineWidth = Math.max(2, w * 0.006);
-    g.lineCap = 'round';
-    g.lineJoin = 'round';
+    annStroke(on ? color('accent') : color('inkMuted'), Math.max(2, w * 0.006));
     annGlyph((p.icons || [])[i], cx, -h * 0.13, h * 0.17);
     annText(label, cx, h * 0.27, h * 0.15, on ? color('ink') : color('inkMuted'), { align: 'center', heading: on });
   });
@@ -2162,22 +2174,16 @@ function annPersonFace(r, tone, index = 0) {
   g.fill();
   g.fillStyle = skin;
   g.fillRect(-r * 0.14, r * 0.2, r * 0.28, r * 0.3);
-  g.beginPath();
-  g.arc(0, -r * 0.1, r * 0.46, 0, Math.PI * 2);
-  g.fill();
+  annDot(0, -r * 0.1, r * 0.46);
   g.fillStyle = hair;
   g.beginPath();
   g.arc(0, -r * 0.18, r * 0.5, Math.PI * 1.02, Math.PI * 1.98);
   g.closePath();
   g.fill();
   g.fillStyle = color('ink');
-  g.beginPath();
-  g.arc(-r * 0.17, -r * 0.08, r * 0.045, 0, Math.PI * 2);
-  g.arc(r * 0.17, -r * 0.08, r * 0.045, 0, Math.PI * 2);
-  g.fill();
-  g.strokeStyle = color('ink');
-  g.lineWidth = Math.max(1.5, r * 0.045);
-  g.lineCap = 'round';
+  annDot(-r * 0.17, -r * 0.08, r * 0.045);
+  annDot(r * 0.17, -r * 0.08, r * 0.045);
+  annStroke(color('ink'), Math.max(1.5, r * 0.045));
   g.beginPath();
   g.arc(0, r * 0.03, r * 0.17, 0.2 * Math.PI, 0.8 * Math.PI);
   g.stroke();
@@ -2195,16 +2201,12 @@ function annBubbles(p, t, index) {
     g.translate(spot[0] * W, spot[1] * H + bob);
     g.scale(clamp(e, 0, 1.15), clamp(e, 0, 1.15));
     g.fillStyle = annShadow;
-    g.beginPath();
-    g.arc(r * 0.06, r * 0.06, r, 0, Math.PI * 2);
-    g.fill();
+    annDot(r * 0.06, r * 0.06, r);
     g.beginPath();
     g.arc(0, 0, r, 0, Math.PI * 2);
     g.clip();
-    if (pic) {
-      const k = Math.max(r * 2 / pic.naturalWidth, r * 2 / pic.naturalHeight);
-      g.drawImage(pic, -pic.naturalWidth * k / 2, -pic.naturalHeight * k / 2, pic.naturalWidth * k, pic.naturalHeight * k);
-    } else annPersonFace(r, color(tones[i % tones.length]), i);
+    if (pic) annCoverCentered(pic, r * 2, r * 2);
+    else annPersonFace(r, color(tones[i % tones.length]), i);
     g.restore();
   });
 }
@@ -2228,7 +2230,7 @@ function annShapePath(shape, s) {
   }
 }
 
-function annSticker(p) {
+function annSticker(p, t) {
   const s = (p.size ?? 90) * K / 2, fill = color(p.color || 'accent');
   if (p.text) {
     g.font = `${s * 2}px sans-serif`;
@@ -2241,13 +2243,16 @@ function annSticker(p) {
   const shape = p.shape || 'star';
   if (shape === 'confetti') {
     const tones = p.colors || ['accent', 'ink', 'surface', 'danger'];
+    const age = Math.max(0, t - Number(p.at));
+    const burst = 0.35 + 0.65 * easeOutCubic(age / 0.6);
     for (let i = 0; i < 9; i++) {
-      const a = (i / 9) * Math.PI * 2 + 0.4, d = s * (0.55 + 0.45 * ((i * 7) % 3) / 2);
+      const a = (i / 9) * Math.PI * 2 + 0.4, d = s * (0.55 + 0.45 * ((i * 7) % 3) / 2) * burst;
       g.save();
-      g.translate(Math.cos(a) * d, Math.sin(a) * d);
-      g.rotate(a * 2);
+      g.translate(Math.cos(a) * d, Math.sin(a) * d + age * s * (0.1 + 0.03 * (i % 3)));
+      g.rotate(a * 2 + age * (1.2 + 0.4 * (i % 3)));
       g.fillStyle = color(tones[i % tones.length]);
-      if (i % 3 === 0) { g.beginPath(); g.arc(0, 0, s * 0.15, 0, Math.PI * 2); g.fill(); } else g.fillRect(-s * 0.22, -s * 0.08, s * 0.44, s * 0.16);
+      if (i % 3 === 0) annDot(0, 0, s * 0.15);
+      else g.fillRect(-s * 0.22, -s * 0.08, s * 0.44, s * 0.16);
       g.restore();
     }
     return;
@@ -2262,10 +2267,7 @@ function annSticker(p) {
   g.fillStyle = fill;
   g.fill();
   if (shape === 'tick') {
-    g.strokeStyle = color('surface');
-    g.lineWidth = s * 0.22;
-    g.lineCap = 'round';
-    g.lineJoin = 'round';
+    annStroke(color('surface'), s * 0.22);
     g.beginPath();
     g.moveTo(-s * 0.4, 0);
     g.lineTo(-s * 0.1, s * 0.3);
@@ -2273,8 +2275,7 @@ function annSticker(p) {
     g.stroke();
   }
   if (shape === 'badge') {
-    g.strokeStyle = color('surface');
-    g.lineWidth = s * 0.1;
+    annStroke(color('surface'), s * 0.1);
     g.beginPath();
     g.arc(0, 0, s * 0.72, 0, Math.PI * 2);
     g.stroke();
@@ -2289,15 +2290,14 @@ function annPhoto(p, index) {
   g.save();
   roundRect(-w / 2, -h / 2, w, h, w * 0.05);
   g.clip();
-  const k = Math.max(w / pic.naturalWidth, h / pic.naturalHeight);
-  g.drawImage(pic, -pic.naturalWidth * k / 2, -pic.naturalHeight * k / 2, pic.naturalWidth * k, pic.naturalHeight * k);
+  annCoverCentered(pic, w, h);
   g.restore();
 }
 
 function annPiece(p, i, t) {
   const at = Number(p.at);
   if (t < at) return;
-  const out = p.out != null ? easeIn((t - Number(p.out)) / 0.25) : 0;
+  const out = p.out != null ? easeOutCubic((t - Number(p.out)) / 0.25) : 0;
   const e = playful(t - at), alpha = clamp(e * 2) * (1 - out);
   if (alpha <= 0.02) return;
   if (p.kind === 'bubbles') {
@@ -2324,7 +2324,7 @@ function annPiece(p, i, t) {
   else if (p.kind === 'tabs') annTabs(p);
   else if (p.kind === 'tag') annTag(p);
   else if (p.kind === 'count') annCount(p, t);
-  else if (p.kind === 'sticker') annSticker(p);
+  else if (p.kind === 'sticker') annSticker(p, t);
   else if (p.kind === 'photo') annPhoto(p, i);
   g.restore();
 }
@@ -2336,18 +2336,20 @@ function announce(t) {
   annShadow = a.shadow ? color(a.shadow) : mixColor(bg, 'ink', 0.16);
   const leave = easeIn((t - Number(a.to)) / 0.4);
   const enter = Number(a.from) <= 0 ? 1 : clamp(smooth(t - Number(a.from)));
+  const fade = enter * (1 - leave);
   g.save();
-  g.globalAlpha = enter * (1 - leave);
+  g.globalAlpha = fade;
   g.fillStyle = bg;
   g.fillRect(0, 0, W, H);
   const cam = annCamera(a, t);
+  const zoom = cam.z * (1 + (a.drift ?? 0.04) * clamp((t - Number(a.from)) / (Number(a.to) - Number(a.from))));
   g.translate(W / 2, H / 2);
-  g.scale(cam.z, cam.z);
+  g.scale(zoom, zoom);
   g.translate(-cam.x * W, -cam.y * H);
   a.pieces.forEach((p, i) => { if (!p.fixed) annPiece(p, i, t); });
   g.restore();
   g.save();
-  g.globalAlpha = enter * (1 - leave);
+  g.globalAlpha = fade;
   a.pieces.forEach((p, i) => { if (p.fixed) annPiece(p, i, t); });
   g.restore();
 }

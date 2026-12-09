@@ -278,7 +278,7 @@ Chosen by the user on 2026-10-23, after watching both clips ("seems like no chan
 - [ ] 🔴 Trigger test in a session started after the upgrades ship ("make a launch clip for X" without the skill name)
 
 ### Next build
-- [ ] 🟡 Illustrated announcement gaps from round 4 (14 and 12 of 20): the 9:16 frame leaves empty bands above and below (a vertical stack layout), no photo sample in the starter, `labels` is self-declared so a placeholder listed there passes, confetti touches an avatar in the closing scene at 9:16, confetti has no burst or fall (motion review)
+- [ ] 🟡 Illustrated announcement gaps from round 4 (14 and 12 of 20): the 9:16 frame leaves empty bands above and below (a vertical stack layout), no photo sample in the starter, `labels` is self-declared so a placeholder listed there passes. Built in 1.578.21 from the `/done` motion and simplify reviews: confetti burst and fall, `drift`, per-key `snap`, ease-out exits, shared drawing helpers; not re-judged
 - [ ] 🟡 Not run for 1.578.18: a headless `/read-summary` session with Syafiq's own line, a full video render with music of the announcement starter, a real brand film
 - [ ] 🟡 `references/overlay-on-footage.md` (1.505.4) is a recipe, not a script: the next overlay job writes its own renderer from it. If a second job comes, lift the video-zikry engine into `skills/motion-clip/scripts/` as a tested script
 - [ ] 🟡 Read the Neuron cost of one Klein 4B still in the Cloudflare dashboard (first `image.mjs` run worked 2026-10-21)

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.578.21
+
+**Drawn-announcement films in `/motion-clip` now keep moving: confetti bursts out and drifts down, held scenes slowly push in, and pieces leave with a quick fade instead of a slow one.** The starter also no longer lets the confetti land on an avatar.
+- New options on the `announce` block: `drift` (extra slow zoom over the whole film, default 4%) and, on a camera key, `snap: true` for a quicker cut-like move; the starter uses it for the move from the tab bar to the card. Films that do not use `announce` render exactly as before (checked).
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing to re-run. A film already made in this style gains the slow push-in and the confetti motion on its next render; set `drift: 0` to keep the old look.
+
 ## 1.578.20
 
 **`/motion-clip` now offers the drawn-pieces announcement style when you ask for a feature announcement, and says plainly what is still unfinished.** 1.578.18 added the style but a request like "make an announcement clip for our new feature" would have gone down the real-screens path.
