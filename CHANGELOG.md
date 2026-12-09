@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.578.24
+
+**`/refresh-instructions` now stops a condense pass from quietly dropping reminder lines, and `/ship` again names the skill-listing total when it is over.**
+- `/refresh-instructions`: a condense agent may drop a "Tell" reminder line only where the rule beside it names the same symptom, with both quoted in its report, and the reviewer between passes judges each dropped one as a duplicate or a distinct check. In a recent run one agent dropped 9 of 13 on a keep-by-default brief, and the reviewer restored the 3 that mattered.
+- `/ship`: the size check before a commit says again, in the skill itself, that the commit row names the skill-listing total when it is over the limit (a refresh had moved that sentence to a reference).
+- A stale line in `/taste`'s reference about bullets that moved out of the skill now describes what the file holds.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing to re-run.
+
 ## 1.578.23
 
 **`/update-plugin`, `/emil-mobile-native` and `/unhobble-instructions` are shorter, which finishes the pass over every skill that was above 4,000 tokens.** They now come to 3,962, 3,968 and 4,245 (from 4,116, 4,087 and 4,399).
