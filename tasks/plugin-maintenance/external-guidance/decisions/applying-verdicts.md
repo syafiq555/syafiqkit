@@ -1,19 +1,17 @@
 <!--LLM-CONTEXT
 Status: Reference
 Domain: plugin-maintenance/external-guidance (applying a verdict); not here: how a verdict is reached → external-guidance/
-Gotchas (critical — full list in each ADR's Consequences):
-  - A verdict records which LEVER was rejected, not which outcome — a compressed restatement is what gets read (D-verdict-records-lever)
+Gotchas (critical; the full list sits in each ADR's Consequences):
+  - A verdict records which LEVER was rejected, not which outcome: a compressed restatement is what gets read (D-verdict-records-lever)
   - A source that is a working artifact gets a build decision per capability: depend / adapt / build (D-fork-the-gap-not-the-source)
-  - An official plugin's DEFAULT can be inverted for your use even when its content is good — a wrapper inherits it (D-fork-the-gap-not-the-source)
-  - A new skill's trigger is a claim about every sibling trigger, and nothing checks that automatically (D-fork-the-gap-not-the-source)
-  - A growth ranking counts a file created in the window as having grown by its whole length (D61)
-  - An instruction naming a path under `tasks/` is unfollowable off this checkout (D61)
   - A consumer's findings age at the corpus's arrival rate: graded four months late, 10 of 14 plugin findings were already gone (D-consumer-22-graded)
-Related: ../current.md (feature index — which file holds which decisions), grading-method.md (sibling theme — how a verdict is reached in the first place), reattach-ceiling.md (sibling theme — the re-attach ceiling cluster), agent-and-edit-traps.md (sibling theme — agent and scripted-edit traps), house-style-ownership.md (sibling theme — whose CLAUDE.md shape the skills enforce), ../../doc-condensation/decisions/unhobble-rule-writing.md (D63, the measured prose-vs-value boundary every adoption pass needs)
-Last updated: 2026-11-16: D-consumer-22-graded added (the consumer's 22 findings graded). Before that, 2026-10-10 — split by topic into four files; this one keeps the verdict, fork and grading-applied decisions (8 after D-consumer-22-graded), decision blocks moved verbatim. Before that, 2026-08-20 — split out of current.md when it reached 294 lines, ahead of grading source #6
+  - An official plugin's DEFAULT can be inverted for your use even when its content is good, and a new skill's trigger is a claim about every sibling trigger that nothing checks automatically (D-fork-the-gap-not-the-source)
+  - A growth ranking counts a file created in the window as having grown by its whole length, and an instruction naming a path under `tasks/` is unfollowable off this checkout (D61)
+Related: `../current.md` (index), `grading-method.md` (how a verdict is reached), `reattach-ceiling.md` (the re-attach ceiling cluster), `agent-and-edit-traps.md` (agent and scripted-edit traps), `house-style-ownership.md` (whose CLAUDE.md shape the skills enforce), `../../doc-condensation/decisions/unhobble-rule-writing.md` (D63, the measured prose-vs-value boundary every adoption pass needs)
+Last updated: 2026-12-09 (condensed: LLM-CONTEXT history trimmed to the latest change; decision text unchanged)
 -->
 
-# External Guidance — Applying a Verdict {#top}
+# External Guidance: Applying a Verdict {#top}
 
 What happens after a claim is graded: how a verdict gets restated without inverting it, what a source that is a usable artifact demands beyond a score, and how a consumer's run grades the grader.
 
@@ -21,7 +19,7 @@ What happens after a claim is graded: how a verdict gets restated without invert
 
 ## Key Technical Decisions {#decisions}
 
-### D-fork-the-gap-not-the-source — Grading an Official Plugin Ends in a Build Decision, and the Verdict Is Per-Capability — committed — 2026-08-11 {#D-fork-the-gap-not-the-source}
+### D-fork-the-gap-not-the-source: Grading an Official Plugin Ends in a Build Decision, and the Verdict Is Per-Capability · committed · 2026-08-11 {#D-fork-the-gap-not-the-source}
 
 **Problem**
 Anthropic's official `frontend-design` plugin was installed and the ask was whether to route syafiqkit's frontend work through it. It arrives with maximum authority — first-party, Apache-2.0, actively maintained — and the obvious readings are both wrong: adopt it wholesale, or dismiss it and write everything fresh. Neither is a verdict. The prior four sources were all *advice* (an article, a report, a corpus); this is the first source that is a **working artifact you could depend on**, so the four verdicts needed a build decision attached rather than a claim-by-claim score.
@@ -45,7 +43,7 @@ Chosen: grade it per *capability*, then let each verdict pick its own dispositio
 **Status**: committed · **Reversible**: yes
 ---
 
-### D-verdict-records-lever — A Verdict Records Which Lever Was Rejected, Not Which Outcome — committed — 2026-08-09 {#D-verdict-records-lever}
+### D-verdict-records-lever: A Verdict Records Which Lever Was Rejected, Not Which Outcome · committed · 2026-08-09 {#D-verdict-records-lever}
 
 **Problem**
 D55 rejects the article's 80%-cut claim, and the entry reads as settled. A session working from the same article four hours without opening D55 then wrote "its headline claim is **rejected here**" into `unhobble-instructions/SKILL.md` — a sentence that would stop the next reader from performing a large cut, which is the opposite of what D55 argues. D55's actual claim is about durability: for a file edited ~22 times a week, cutting stock without changing admission just refills, so the lever is arrival rate. It says nothing against the cut itself. The D50 regression cited as evidence was two skills *hand-condensed* — prose squeezed for bytes, `condense-claude-md`'s operation — not rules deleted and rewritten as principle, which is what the article describes and what this session actually did (192 table rows → 6 paragraphs in the global CLAUDE.md, every mechanism retained).
@@ -65,11 +63,13 @@ Chosen: a rejection records the **lever**, and any downstream restatement names 
 **Status**: committed · **Reversible**: yes
 ---
 
-### D61 — A consumer's audit run graded the skill: two defects, and the recording step was unreachable by construction {#D61}
+### D61: A consumer's audit run graded the skill: two defects, and the recording step was unreachable by construction · consumer run 2026-07-28 {#D61}
 
-**Problem**: A real consumer (marketplace install, not this checkout) ran `audit-instructions` and returned a complete 25-skill report — then stopped at Step 5 to ask where to record verdicts, because it named `tasks/plugin-maintenance/external-guidance/current.md` relatively. Their report also carried an undetected measurement artifact.
+**Problem**
+A real consumer (marketplace install, not this checkout) ran `audit-instructions` and returned a complete 25-skill report — then stopped at Step 5 to ask where to record verdicts, because it named `tasks/plugin-maintenance/external-guidance/current.md` relatively. Their report also carried an undetected measurement artifact.
 
-**Decision**: Fix both, and take the destination out of the skill entirely. Step 5 hands verdicts to `update-plugin`, which owns the ownership gate; Step 1 disqualifies files created inside the measurement window.
+**Decision**
+Fix both, and take the destination out of the skill entirely. Step 5 hands verdicts to `update-plugin`, which owns the ownership gate; Step 1 disqualifies files created inside the measurement window.
 
 **Rejected**
 - Naming an absolute install path. Why not: **measured — there is none that works.** `tasks/` is not shipped to installs at all, and installs are version-scoped (`plugins/cache/<marketplace>/<plugin>/<version>/`), so any literal path is stale on the user's next update. `${CLAUDE_PLUGIN_ROOT}` does not expand in markdown ([#9354](https://github.com/anthropics/claude-code/issues/9354)), `~` does not resolve on native Windows, and a `~/.claude` shared with WSL stores paths broken on the other side ([#36575](https://github.com/anthropics/claude-code/issues/36575)).
@@ -126,7 +126,7 @@ The two retirement rows (an `advisor()` tool and a boost MCP key, graded `unveri
 **Status**: committed · **Reversible**: yes
 ---
 
-### D-source-6-harness-drift — A Mechanism Fact Goes Stale Without Anyone Editing the File, and the Corpus Cannot Tell — committed — 2026-08-20 {#D-source-6-harness-drift}
+### D-source-6-harness-drift: A Mechanism Fact Goes Stale Without Anyone Editing the File, and the Corpus Cannot Tell · committed · 2026-08-20 {#D-source-6-harness-drift}
 
 **Problem**
 Sources #1–#5 were all *advice or artifacts* — a claim to weigh, a plugin to depend on. Source #6 is a different kind: the official reference pages for the three mechanisms these skills write (`memory.md`, `skills.md`, `sub-agents.md`). Guidance can be rejected on local evidence; **a mechanism fact cannot** — when the harness changes, a correct rule becomes a wrong one with no edit, no diff and no failing check, and every downstream verdict built on it inherits the error while still reading as measured.
@@ -167,7 +167,7 @@ Where the plugin's conclusion was right and its stated reason false (`allowed-to
 **Status**: committed · **Reversible**: yes · Verified against live docs 2026-08-20
 ---
 
-### D-paths-glob-readopted-from-the-docs-that-were-already-rejected — A Verdict Table Graded a Claim `adopt` That a Canary Test Here Had Disproved — committed — 2026-08-20 {#D-paths-glob-readopted-from-the-docs-that-were-already-rejected}
+### D-paths-glob-readopted-from-the-docs-that-were-already-rejected: A Verdict Table Graded a Claim `adopt` That a Canary Test Here Had Disproved · committed · 2026-08-20 {#D-paths-glob-readopted-from-the-docs-that-were-already-rejected}
 
 **Problem**
 Source #6's grading pass recorded `.claude/rules/` with `paths:` globs as **adopt**, sourced from `memory.md` calling it the recommended fix for a growing CLAUDE.md. D17 (2026-07-12, `doc-condensation/decisions/bloat-generator-fixes.md`) had already tested that exact claim with a canary — a secret string in a path-scoped rule, probed from a session touching nothing matching — and found the file loads in full regardless. The glob changes whether the model *acts* on the rule, not whether the rule is in context.
@@ -190,7 +190,7 @@ Chosen: reverse the verdict in place rather than delete it, and record the re-ad
 **Status**: committed · **Reversible**: yes (re-test the canary if Anthropic ships a fix)
 ---
 
-### D-second-pass-on-uiux — A Survey of Community Skills Widens a Fork Already Taken, and the Retrieving Agent's Own Figures Are the Claims to Grade — committed — 2026-09-05 {#D-second-pass-on-uiux}
+### D-second-pass-on-uiux: A Survey of Community Skills Widens a Fork Already Taken, and the Retrieving Agent's Own Figures Are the Claims to Grade · committed · 2026-09-05 {#D-second-pass-on-uiux}
 
 **Problem**
 `uiux` was built (D-fork-the-gap-not-the-source) by adapting one capability of the official `frontend-design` plugin. Three weeks of use showed three gaps the source could never have filled: nothing on mobile, no way to say an existing design language or stack was dated, and a greenfield path that stalled on "read the app language" (the last already named in that decision's Consequences). The user asked for a survey of published UI/UX skills and primary design guidance, run on two haiku research agents, and for the skill to be redesigned from it — with the outdated-stack verdict reaching the framework and build tooling, the widest of three scopes offered.
@@ -213,7 +213,7 @@ Chosen: grade per capability again, and adopt three as inline judgement (a green
 **Status**: committed · **Reversible**: yes
 ---
 
-### D-third-pass-on-uiux — A Catalog Source Is Graded for the Judgements Its Rows Encode, and a Figure Found on the Page Can Be the Row's Counter-Example — committed — 2026-09-07 {#D-third-pass-on-uiux}
+### D-third-pass-on-uiux: A Catalog Source Is Graded for the Judgements Its Rows Encode, and a Figure Found on the Page Can Be the Row's Counter-Example · committed · 2026-09-07 {#D-third-pass-on-uiux}
 
 **Problem**
 The user pointed at `ui-ux-pro-max-skill.com` and asked for three haiku agents to research it and take what is good for `uiux`. The site is an unofficial, client-rendered translation of the `nextlevelbuilder/ui-ux-pro-max-skill` repo, which source #7 had already cited for two items. The repo is catalog-first: a Python search over CSVs (88 styles, 192 palettes, 74 font pairings, 119 UX guidelines, 34 landing patterns, 22 stack files) that turns a product category into a design system, persists it as `design-system/<slug>/MASTER.md` with per-page override files, and ends on a fixed checklist. `uiux` is procedure-first.

@@ -3,12 +3,16 @@ Status: graded and shipped as 1.487.0; score loop met its stop rule (both judges
 Domain: plugin-maintenance (external-guidance); not here: building or testing a skill → `skill-authoring/`
 Gotchas (critical): the header figures are one vendor case study with no published sample size; phone use is inference, since the reel showed phones and the source tested desktop and tablet only
 Related: `../current.md` (index)
-Last updated: 2026-12-09 (LLM-CONTEXT header added; content unchanged)
+Last updated: 2026-12-09 (LLM-CONTEXT header added; Key Technical Decisions pointer section added; other content unchanged)
 -->
 
 # Source #15: three reels (store header, type ratio, ten animation hacks) {#source-15}
 
 Date: 27/11/2026. Sources: three Instagram reels the owner shared (@levilayernn store header; @aevyvideoschool golden-ratio type scale; a "10 niche animation hacks" reel). Audio transcribed with local Whisper, frames read.
+
+## Key Technical Decisions {#decisions}
+
+Each adopt or already-covered call is a row of the grade table in § Grading; its Why column holds the reasoning, so it is not repeated here.
 
 ## Grading {#grading}
 

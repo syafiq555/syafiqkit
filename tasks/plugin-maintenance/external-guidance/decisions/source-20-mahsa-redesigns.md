@@ -1,12 +1,12 @@
 <!--LLM-CONTEXT
-Status: ✅ Shipped as 1.575.0 and 1.575.1; the ceiling ideas under Left are unbuilt
+Status: ✅ Shipped as 1.575.0, 1.575.1 and learn-designer (1.576.0); the ceiling ideas under Left are unbuilt
 Domain: plugin-maintenance/external-guidance (app redesign recipe, source #20); not here: the recipe's screen lookup and seven steps → ../../../../skills/uiux/
 Gotchas (critical):
   - Her images stay out of the repo: examples are written moves plus a post link, since the repo is public
   - The grid showed 99 of 135 posts; the other 36 were never catalogued, a known limit rather than a coverage gap
   - Admin screens take the recipe with the extras trimmed (Syafiq's call)
 Related: `../current.md` (index), `source-18-part-galleries-animos.md` and `source-19-craft-sources-reel.md` (the design-reference work this builds on)
-Last updated: 2026-12-09 (restructured to theme-file shape; no content change)
+Last updated: 2026-12-09 (restructured to theme-file shape; status names learn-designer at 1.576.0)
 -->
 
 # App redesign recipe: source #20, Mahsa Nasiri's redesigns as uiux's standing recipe {#source-20}

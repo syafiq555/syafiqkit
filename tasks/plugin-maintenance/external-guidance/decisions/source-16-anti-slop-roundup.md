@@ -3,12 +3,16 @@ Status: graded and shipped as 1.515.0 and 1.515.1; score loop stopped at its two
 Domain: plugin-maintenance (external-guidance); not here: building or testing a skill → `skill-authoring/`
 Gotchas (critical): headless skill tests need `--allowedTools Skill`, or a refused Skill call makes the run the bare model; the blocked galleries (429/403) were not re-fetched after 03/12/2026
 Related: `../current.md` (index)
-Last updated: 2026-12-09 (LLM-CONTEXT header added; content unchanged)
+Last updated: 2026-12-09 (LLM-CONTEXT header added; Key Technical Decisions pointer section added; other content unchanged)
 -->
 
 # Source #16: anti-slop roundup (design plugins, galleries, social frameworks) {#source-16}
 
 Date: 03/12/2026. Source: a list Syafiq pasted from Threads and Instagram posts (nick_saraev's "5 free plugins", @ux.elena's gallery list, a social-frameworks post), asking to "improve all our skills libraries that kill AI slop". Researched by three Sonnet agents; upstream Hallmark and unslop files fetched and quoted directly before any edit.
+
+## Key Technical Decisions {#decisions}
+
+The verdict on each item is in the table under § Grading below; what was adopted into which skill is under § Where it landed.
 
 ## Grading {#grading}
 

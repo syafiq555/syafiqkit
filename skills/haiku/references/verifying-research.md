@@ -14,9 +14,9 @@ Ask the report to separate what was retrieved from what was not. An agent that m
 
 ## An honest wall of failures still needs checking
 
-The dangerous failure is not a claim invented in place of a retrieval — it is a conclusion drawn *from* the retrieval failures. The discipline works exactly as designed, and then the agent reasons from its own empty result: "these sources 404, therefore the literature has moved offline." That arrives as a genuine-looking finding about the world, sourced to nothing, and reads as *more* trustworthy than a normal answer because it is visibly self-critical.
+The dangerous failure is not a claim invented in place of a retrieval: it is a conclusion drawn *from* the retrieval failures. The discipline works exactly as designed, and then the agent reasons from its own empty result: "these sources 404, therefore the literature has moved offline." That arrives as a genuine-looking finding about the world, sourced to nothing, and reads as *more* trustworthy than a normal answer because it is visibly self-critical.
 
-Measured 2026-09-01: a research agent filed eleven dead URLs and concluded that no major company publishes guidance on a mainstream practice. Three of the four load-bearing ones returned 200 on retest — the agent had guessed URLs rather than searched.
+Measured 2026-09-01: a research agent filed eleven dead URLs and concluded that no major company publishes guidance on a mainstream practice. Three of the four load-bearing ones returned 200 on retest. The agent had guessed URLs rather than searched.
 
 A negative finding is the one kind of claim whose evidence *is* the absence itself, so retest before relaying. Retry a couple of the named failures with a browser `User-Agent`, since vendor and marketing pages routinely 403 a bare agent while serving a browser:
 

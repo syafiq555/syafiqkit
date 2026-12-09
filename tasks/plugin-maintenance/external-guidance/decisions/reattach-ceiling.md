@@ -1,9 +1,9 @@
 <!--LLM-CONTEXT
 Status: Reference
-Domain: plugin-maintenance/external-guidance/reattach-ceiling
+Domain: plugin-maintenance/external-guidance (reattach-ceiling); not here: shrinking a skill to fit the ceiling → doc-condensation/
 Gotchas (critical): a pointer correct in a SKILL.md can be one `../` short one directory down, so check it by resolving, not reading; folding a table into prose drops the rows whose case lives only in the table
-Related: ../current.md (feature index — which file holds which decisions), applying-verdicts.md (sibling theme — verdict and source-grading decisions, including the D-source-6 mechanism grading that opened this ceiling work), agent-and-edit-traps.md (sibling theme — agent and scripted-edit traps from the same passes), ../../doc-condensation/decisions/unhobble-rule-writing.md (D63, the measured prose-vs-value boundary)
-Last updated: 2026-12-09 (theme-file shape: title, Key Technical Decisions wrapper, anchors on the six D- headings, Gotchas line; decision text unchanged except the one shared-folder pointer rewritten as code text). Split by topic out of applying-verdicts.md on 2026-10-10, decision blocks moved verbatim
+Related: `../current.md` (index), applying-verdicts.md and agent-and-edit-traps.md (sibling themes), ../../doc-condensation/decisions/unhobble-rule-writing.md (D63, the measured prose-vs-value boundary)
+Last updated: 2026-12-09 (Domain gained its not-here line; decision text unchanged except the one shared-folder pointer rewritten as code text). Split by topic out of applying-verdicts.md on 2026-10-10, decision blocks moved verbatim
 -->
 
 # External Guidance: The Re-Attach Ceiling

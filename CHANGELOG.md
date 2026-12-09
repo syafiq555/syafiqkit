@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.576.6
+
+**`/haiku` tidied, no change in what it does.** A full refresh (restructure, condense, unhobble, each checked by a fresh reviewer) reordered its verification guide in the order a checker works through it, trimmed repeated wording and removed most em dashes. The three fixed research-brief lines from 1.576.5 are unchanged. Nothing to re-run. Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.576.5
 
 **`/haiku` research agents now get the whole stop rule, not just half.** Test runs showed briefs kept "stop once answered" and the search budget but dropped the rest. `/haiku` now ends every research brief with three fixed lines:

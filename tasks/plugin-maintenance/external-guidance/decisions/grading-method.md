@@ -1,22 +1,19 @@
 <!--LLM-CONTEXT
 Status: Reference
 Domain: plugin-maintenance/external-guidance (grading-method); not here: density and arrival-rate decisions (D50, D54) → ../../doc-condensation/
-Gotchas (critical — full list in each ADR's Consequences):
+Gotchas (critical, full list in each ADR's Consequences):
   - Generic advice describes a different SYSTEM, not just a different opinion — match assumed dynamics before weighing merits (D55)
   - A raw duplication count is not duplication — a shared FORMAT counts identically to a duplicated RULE; open three (D55)
   - A report's numbers are a snapshot of its run time; 3 of 3 live-state flags failed re-measurement (D56)
   - Provenance and staleness are different tests — run both, neither substitutes (D56)
   - An agent's finding is a hypothesis whose line numbers are usually right even when the claim is wrong (D59)
 Related: ../current.md (feature index), applying-verdicts.md (sibling theme — what happens when a verdict is acted on), reattach-ceiling.md, agent-and-edit-traps.md, house-style-ownership.md (sibling themes split out of applying-verdicts.md on 2026-10-10), ../../doc-condensation/current.md (owns D50/D54, the density decisions this method consumes)
-Last updated: 2026-12-09: restructured to the theme-file shape (Key Technical Decisions wrapper, heading anchors, Domain not-here); 2026-10-10 — Related now names the sibling files split out of applying-verdicts.md; 2026-08-20 — split out of current.md when it reached 294 lines, ahead of grading source #6
+Last updated: 2026-12-09: restructured to the theme-file shape (Key Technical Decisions wrapper, heading anchors, Domain not-here); 2026-10-10: Related now names the sibling files split out of applying-verdicts.md; 2026-08-20: split out of current.md when it reached 294 lines, ahead of grading source #6
 -->
 
-# External Guidance — The Grading Method {#grading-method}
+# External Guidance: The Grading Method {#grading-method}
 
 How a piece of outside advice becomes a per-claim verdict: the four verdicts, the measure-before-judging step, and the two additions a generated tool report needs.
-
----
-
 
 ## Key Technical Decisions {#decisions}
 

@@ -1,5 +1,5 @@
 <!--LLM-CONTEXT
-Status: shipped 1.468.0 to 1.468.3; the 1.468.0 loop met 20 of 20, the 1.468.3 (taste bends) loop stopped at 19 and 18 by the owner's call
+Status: shipped 1.468.0 to 1.468.17; the 1.468.0 loop met 20 of 20, the 1.468.3 (taste bends) loop stopped at 19 and 18 by the owner's call, and its fixes shipped as 1.468.5 to 1.468.17 (`#score-loop-bend`)
 Domain: plugin-maintenance (external-guidance); not here: building or testing a skill → `skill-authoring/`
 Gotchas (critical): `taste` bends only for a section marked `data-move` (values `break-layout`, `scale-crop`, `three-planes`); grouped findings match by text, so an identical-word element in another section can slip through
 Related: `../current.md` (index)

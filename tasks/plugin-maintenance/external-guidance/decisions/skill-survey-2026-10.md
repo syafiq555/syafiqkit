@@ -1,9 +1,9 @@
 <!--LLM-CONTEXT
-Status: ✅ Source #10 graded 2026-10-08: one live defect fixed, six borrowable ideas recorded, none planned
+Status: ✅ Source #10 graded 2026-10-08: one live defect fixed, six borrowable ideas recorded; three built in 1.371.0 (§ Consequences), the rest skipped
 Domain: plugin-maintenance/external-guidance (whole-plugin comparables survey, source #10); not here: the hook-output fix itself → ../../output-style-hook/
 Gotchas (critical): research agents' figures were checked on the page; the ones marked unverified were not, and two agent figures did not survive the check
 Related: `../current.md` (index), `applying-verdicts.md`, `reattach-ceiling.md`, `agent-and-edit-traps.md`, `house-style-ownership.md`, `grading-method.md`, `../../output-style-hook/current.md`
-Last updated: 2026-12-09 (restructured to theme-file shape; created 2026-10-08)
+Last updated: 2026-12-09 (MADR field labels added to the verdicts block; no verdict changed); created 2026-10-08
 -->
 
 # Whole-plugin comparables: source #10, the 2026-10 survey {#survey-2026-10}
@@ -21,7 +21,9 @@ Five haiku research agents, one per skill cluster (task docs and memory · instr
 
 ### D-survey-verdicts: Per-claim verdicts from the survey 📋 recorded · 2026-10-08 {#d-survey-verdicts}
 
-**Verified on the page** (opened by the orchestrator, not just the agent):
+**Problem**: which claims hold here.
+
+**Decision**: verified on the page (opened by the orchestrator, not just the agent):
 
 | Claim | Source | Bears on |
 |---|---|---|
@@ -33,9 +35,9 @@ Five haiku research agents, one per skill cluster (task docs and memory · instr
 
 **Rejected or unverified**: the agents' AGENTS.md figures (−2%/−3% generated, +4% human-written) are not in the paper's current abstract, so they are not used. "75.8% of failures are false success" (arXiv 2606.09863): PDF unreadable, unverified. The source of a "tiered brainstorming gate (spike / bounded / architectural)" was never established. `parallelIndex` over `workerIndex` for Playwright slots came from a third-party post, unverified.
 
-**Overlaps with established tools**: `commit` ↔ Anthropic `commit-commands` (ours adds the changelog gate and multi-repo); `update-claude-docs`/`condense-claude-md` ↔ `claude-md-management` and `/doctor` trim (theirs propose or add only); `brainstorming`, `done` ↔ `obra/superpowers`; `uiux` ↔ `frontend-design` (generate vs judge); `user-manual` ↔ `silkyland/love-me-love-my-docs`; `md-to-pdf` ↔ mermaid-cli wrappers.
+**Overlaps**: `commit` ↔ Anthropic `commit-commands` (ours adds the changelog gate and multi-repo); `update-claude-docs`/`condense-claude-md` ↔ `claude-md-management` and `/doctor` trim (theirs propose or add only); `brainstorming`, `done` ↔ `obra/superpowers`; `uiux` ↔ `frontend-design` (generate vs judge); `user-manual` ↔ `silkyland/love-me-love-my-docs`; `md-to-pdf` ↔ mermaid-cli wrappers.
 
-**Borrowable candidates (unplanned)**: `skill-creator` gets a description-trigger eval loop (anthropics/skills); `code-reviewer` gets a 0–100 confidence score with an 80 threshold and a false-positive exclusion list (claude-plugins-official `code-review`); `read-summary`/`continue-session` check that files a handoff names still exist (toby-session `catchup`); `casual-message` gets a measured voice profile and a "Not me" log (mblode/agent-skills `ghostwriter`); `hobby-review` gets an anchor list against score drift and verbatim recall; `setup-playwright` keys slots on `parallelIndex` (unverified).
+**Borrowable candidates (as graded; outcome under Consequences)**: `skill-creator` gets a description-trigger eval loop (anthropics/skills); `code-reviewer` gets a 0–100 confidence score with an 80 threshold and a false-positive exclusion list (claude-plugins-official `code-review`); `read-summary`/`continue-session` check that files a handoff names still exist (toby-session `catchup`); `casual-message` gets a measured voice profile and a "Not me" log (mblode/agent-skills `ghostwriter`); `hobby-review` gets an anchor list against score drift and verbatim recall; `setup-playwright` keys slots on `parallelIndex` (unverified).
 
 **No comparable found**: `judgement`, `plan-worklist`, `quick-done`, `product-reviewer`, `unhobble-instructions`, `refresh-instructions`, `merge-task-docs`, `sweep-doc-overlaps`, `notes-summary`, the `excalidraw-board` layout, `pull-db`.
 

@@ -1,14 +1,38 @@
 # Verification Gotchas
 
-The agent's report is a claim about the work, not evidence of it. These gotchas are where confident claims fall apart. The verdict on a rewrite comes from reading it against the original section by section (`../SKILL.md` → "Does meaning survive?"); what follows is the set of failures that survive a careless read, plus the narrow places a search is the right instrument.
+The agent's report is a claim about the work, not evidence of it. The verdict on a rewrite comes from reading it against the original section by section (`../SKILL.md` → "Does meaning survive?"); what follows are the failures a careless read misses, and the narrow places a search is the right instrument.
+
+## Agent reports are unreliable metrics
+
+Reports claim work; they don't measure it. A report contradicting itself (lines cut but bytes up, anchors fixed when new ones added) has done arithmetic it never took. A report volunteering *preservation* claims ("preserved all references to X") costs nothing to write whether true.
+
+A condense report naming where deleted bytes went is cheap to claim, since `condense-task-doc` requires the claim, so every run makes one whether true or not. Re-run `wc -c` on whichever file the report says grew. A set whose members all shrank had no destination, whatever the report names.
+
+Reports also under-claim. An agent that silently did more than it described is a real failure mode. One run updated three `CLAUDE.md` prose passages and reported only the link rewrites; the near-miss was re-doing work already done against a file nobody had checked. Verify before repairing what a report says is missing: diff the target against the snapshot baseline. A report's silence about a file is not evidence the file is untouched.
+
+## Usage lines
+
+A delegated report can describe a method and hide who did the work. Read its usage line before the findings: a tool count an order of magnitude below the work claimed ("24 searches, 13 fetches" against three tool uses) means a child did the retrieval, and your verification clauses reached it only as a paraphrase.
+
+## Repo-wide baseline
+
+A repo-wide check needs a repo-wide BEFORE, or its output cannot be classified. Snapshotting the target establishes nothing about the other files in the tree, so a modified neighbour is equally consistent with agent overreach and with uncommitted work already sitting there. Absent a baseline the natural reading is that the agent did it, which is an accusation about work someone else left behind. Where a suspect file has no baseline, its mtime against the agent's run window settles it. Measured 2026-09-20 on a three-pass CLAUDE.md refresh: three modified files were read as surplus writes from a single-file dispatch and were 2-3 days old, from earlier sessions.
+
+## Surplus writes
+
+An agent given one file sometimes edits neighbours it judged related, and its report describes only the assignment. Measured 2026-09-12: an unhobble-instructions run on a CLAUDE.md also rewrote two .claude/agents/*.md definitions, mtimes inside its run window, none of it mentioned. The edits were coherent and on-topic, which is what makes them easy to wave through. Judge them as unreviewed work that arrived unannounced, and hand the call to the user rather than keeping them because they read well.
+
+`git status` cannot see the other kind of surplus write: a copy the agent makes outside the repo. Rewrite agents back the target up before editing, unasked, to a generic name in `/tmp` (`<file>.before.md`, `<file>.pre-condense-<date>`). That causes two failures. First, a target holding credentials (a `CLAUDE.local.md`, an `.env`-adjacent doc) now sits in a world-readable full copy that outlives the session. Second, a generic name can be the very path you snapshotted to, so your baseline silently becomes the agent's and every later diff compares the agent's work against itself. Measured 2026-10-28: three passes on a gitignored file of production credentials left three full copies in `/tmp`, and the third overwrote the caller's own pre-dispatch snapshot. Snapshot to a path unique to the dispatch (the run id or a `mktemp` name, never `<file>.before`). After the agent returns, list what appeared in `/tmp` and the scratchpad during its run window (`find /tmp -maxdepth 1 -newer <your snapshot>`). Delete copies of a secrets-bearing target, and name them in the report if you keep any.
 
 ## Measurement tools
 
 **Byte counts** are a screen for the crude failures and nothing more. A drop contradicting a growth claim is obviously wrong; the reverse direction passes silently, since a rewrite holding `net`, `gross` and every label while inverting the arithmetic loses no bytes at all. When you dispatched a rewrite pass specifically, `../../unhobble-instructions/references/verifying.md` holds failure analysis and control forms.
 
-**There is no keyword form of the verification question**, which is why the token-diff step was removed from the skill rather than qualified. Whether a rewrite kept a file's meaning is settled by reading the original's sections against the rewrite's and naming what each one lost — a search over vocabulary returns a number whose size is set by tokenisation rather than by damage, and every recorded attempt to interpret that number has produced a wrong verdict. 📖 `../../_shared/references/two-tier-condense.md` for value-shaped content (commands, error strings) that must survive verbatim, where an exact-match check before dispatch is the right instrument.
+**There is no keyword form of the verification question**, which is why the token-diff step was removed from the skill rather than qualified. Whether a rewrite kept a file's meaning is settled by reading the original's sections against the rewrite's and naming what each one lost: a search over vocabulary returns a number whose size is set by tokenisation rather than by damage, and every recorded attempt to interpret that number has produced a wrong verdict. 📖 `../../_shared/references/two-tier-condense.md` for value-shaped content (commands, error strings) that must survive verbatim, where an exact-match check before dispatch is the right instrument.
 
-**A column or slot the rewrite added is read cell by cell, separately from the walk for loss.** The SKILL.md's "rewrite is also a research report" check names paths, status words and examples, and a reframed table carries none of those — it carries a *What Happens* or *Cause* column the original never had, which the agent had to fill for every row. Filling from priors produces mechanisms that are wrong in ways only a test exposes (a zsh glob described as silent when it aborts loudly, `git show HEAD:` called the staging area, a positive-control tell inverted), and they sit in the same register as the rows copied faithfully beside them. So when the after-file has a column the before-file lacks, read that column on its own and ask of each cell where it came from; a cell the source can't account for is `—` or a correction, and a row-walking reviewer with the original open will find the ones a grep for dropped rows cannot.
+## Measurement history
+
+A `comm`/`grep -o` sweep of backticked spans has driven a wrong verdict on every recorded occasion (ten CHANGELOG entries; the last returned 413 "losses" that were 23 rules). The number reads as a finding and is an artifact of tokenisation. A number an order of magnitude too large makes a patchable run look systemic; one too small makes real loss invisible.
 
 ## Pointers and destinations
 
@@ -18,19 +42,49 @@ A pointer resolving is not the same as a pointer verifying. Four patterns cause 
 
 **Destination holds unrelated content.** The pass deleted a section and cited a destination holding something else, so every pointer resolves — "resolves" answers "does the link work," not "does it hold the facts." Grep the deleted passage's identifiers against the destination and expect partial hits from general vocabulary while specific mechanisms are absent.
 
-**Destination was never written because the pass says it already held the content.** The other three patterns all assume the pass *wrote* somewhere, so every check above starts by opening a destination the report names as new — and this shape produces none. The report instead justifies a deletion as removing duplication: the companion "already has the full content", this was "redundant with" an existing section, the pass "only deleted the duplication". That is a real and licensed move (`condense-task-doc` calls it cross-file dedup), which is exactly why it passes review — a destination with a clean `git status` reads as *untouched because nothing needed moving*, indistinguishable from *untouched because nothing was moved*. Measured 2026-09-03: an `unhobble-instructions` pass cut a 31KB file by 44%, reporting "the companion file already held the removed material; this pass only deleted the duplication" — the companion was byte-identical to its pre-dispatch snapshot and all 17 deleted headings returned **zero** matches in it. The check is the survivor, not the diff: take each deleted section's heading or primary symbol and grep the named survivor for it, one lookup per unit. A single zero settles it, and a wall of zeros means the justification was invented rather than merely optimistic. **Tell: the report explains a deletion by saying another file already covers it, and you have not grepped that file.**
+**Destination was never written because the pass says it already held the content.** The other three patterns assume the pass *wrote* somewhere, so every check above opens a destination the report names as new; this shape produces none. The report instead justifies a deletion as removing duplication: the companion "already has the full content", this was "redundant with" an existing section, the pass "only deleted the duplication". That is a real and licensed move (`condense-task-doc` calls it cross-file dedup), which is exactly why it passes review — a destination with a clean `git status` reads as *untouched because nothing needed moving*, indistinguishable from *untouched because nothing was moved*. Measured 2026-09-03: an `unhobble-instructions` pass cut a 31KB file by 44%, reporting "the companion file already held the removed material; this pass only deleted the duplication" — the companion was byte-identical to its pre-dispatch snapshot and all 17 deleted headings returned **zero** matches in it. The check is the survivor, not the diff: take each deleted section's heading or primary symbol and grep the named survivor for it, one lookup per unit. A single zero settles it, and a wall of zeros means the justification was invented rather than merely optimistic. **Tell: the report explains a deletion by saying another file already covers it, and you have not grepped that file.**
 
 **Stale content.** A structural skill preserves outdated facts because preservation is what it optimizes for. A gotcha moved verbatim into a companion, stale claim intact, passes structural checks. Spot-check time-sensitive claims (branch names, dates, counts, status) against the live codebase, not the original file alone.
 
 When the dispatched skill MOVED content rather than only rewriting it, read 📖 `../../_shared/references/verifying-a-relocation.md` before reporting clean. Relocation defects are outside the rewritten file — a link whose `../` depth no longer resolves, a documented glob that still matches after it stopped covering, a destination nothing in the project cites, and a pointer that resolves but is worded for a different moment (found only by that file's reader-task walk).
 
-## Agent reports are unreliable metrics
+## A rewrite is also a research report
 
-Reports claim work; they don't measure it. A report contradicting itself (lines cut but bytes up, anchors fixed when new ones added) has done arithmetic it never took. A report volunteering *preservation* claims ("preserved all references to X") costs nothing to write whether true.
+Every loss-focused check reads the rewrite for what left. None of them see what *arrived*. A template-conform pass has sections to fill — Files, Status, Enforcement, an example — and where the source is silent the agent fills them from what a repo like this usually has, in the same confident register as the parts it copied faithfully.
 
-A condense report naming where deleted bytes went is cheap to claim, since `condense-task-doc` requires the claim before reporting success — so every run produces one whether true or not. Re-run `wc -c` on whichever file the report says grew. A set whose members all shrank had no destination, whatever the report names.
+Two passes on one doc set on 2026-09-04 invented, between them, four file paths, two test targets, a worked customer example, a "live" status on a feature that was unshipped, and an "awaiting customer" on a customer with nothing to await. None was flagged, and all of it sat inside prose that was otherwise accurate.
 
-Reports also under-claim. An agent that silently did more than it described is a real failure mode. One run updated three `CLAUDE.md` prose passages and reported only the link rewrites; the near-miss was re-doing work already done against a file nobody had checked. Verify before repairing what a report says is missing: diff the target against the snapshot baseline. A report's silence about a file is not evidence the file is untouched.
+So after walking the original for what left, walk the rewrite for what arrived: every path gets an `ls`, every status word (live, shipped, enforced, blocked) gets read against the source that held it, and every example or figure absent from the original is asked where it came from. The research spot-check rule applies here in full — the difference is that a rewrite's fabrications sit beside real content copied from your own file, which is the most credible place a fabrication can sit.
+
+**Tell: the rewrite has a Files or Enforcement section fuller than the original's, and you have checked only that nothing was lost.**
+
+**A column or slot the rewrite added is read cell by cell, separately from the walk for loss.** The SKILL.md's "rewrite is also a research report" check names paths, status words and examples, and a reframed table carries none of those — it carries a *What Happens* or *Cause* column the original never had, which the agent had to fill for every row. Filling from priors produces mechanisms that are wrong in ways only a test exposes (a zsh glob described as silent when it aborts loudly, `git show HEAD:` called the staging area, a positive-control tell inverted), and they sit in the same register as the rows copied faithfully beside them. So when the after-file has a column the before-file lacks, read that column on its own and ask of each cell where it came from; a cell the source can't account for is `—` or a correction, and a row-walking reviewer with the original open will find the ones a grep for dropped rows cannot.
+
+**A causal claim about where a value comes from arrives wearing none of those three markers, and still has to be checked.** `unhobble-instructions` rewrote a verified line — fixed thresholds for a heat-map's bands — into "config-driven thresholds", softening exact percentages to "roughly" on the strength of a mechanism it never traced. No config file held those numbers; grepping `config/*.php` for the feature found nothing, and the only same-named hits in the codebase belonged to an unrelated module. The agent's own report described the edit as routing to config as source of truth — confident and wrong. It passed because a reworded version of a line that was already there is the least suspicious shape available: no new path, no new status word, no new figure, so the arrived-content walk has nothing to catch it on. The global rule "an EXPLANATION is a claim too" already covers this; what this file was missing is the reminder to point it at rewrites specifically: **for every "because", "driven by", or "resolves via" a rewrite adds to a line that was merely reworded, open the thing it names** (the config file, the service method, the table) **before letting the softened wording stand.** The asymmetry is worth carrying alongside the tell: a wrong fix gets caught by the next run; a wrong explanation outlives the bug and sends the next reader to the wrong layer.
+
+**A reshape can damage the document while every fact survives, so a survival check passes it.** Turning wide table rows into entries gives the agent new labels to fill and new line breaks to place. On 2026-11-04 a haiku restructure of a task doc set ran two bullets together onto one line (`…pass.- **…`) and put what the builds did under a `Who decided:` label, while a check that every version, date and hash survived came back clean. After a reshape, grep for bullets fused mid-line (`[.)]- \*\*`) and read each labelled field against its label, since a label asserts something its content may not.
+
+**A claim another file has since overturned survives every per-file pass.** Each agent sees only its file, so a gotcha stating an old measurement as current reads correct to it. On the same set, a decisions file kept "a reload does not swap a running mod" (2026-10-12) after three passes, while a sibling held the 2026-10-16 measurement that overturned it; only a reviewer reading across files caught it. On a multi-file set, give the reviewer the pairs of files that make claims about the same subject.
+
+## A fact leaving the file
+
+A fact leaving this file is only a loss if this file was its home. A rewrite skill's capture filter deletes what a reader can derive (the code holds the value, the doc holds why it matters), so a deleted config key, error code or symbol is usually the pass working. Before counting one as lost, look for it where it lives: the project's CLAUDE.md, a companion reference, the source. What survives that check is content nothing else records: a decision's reasoning, a rejected alternative, what an incident cost.
+
+## Judgement passes and reworded cells
+
+One four-agent run over a task-doc set inverted two statements, wrote a recommendation the doc's own decisions had retired, replaced a status line with an invented one, and reported a 1% no-op. What worked was moving the largest section out verbatim. A pass whose entire deliverable is a judgement about whether each rule earns its shape fails in a way the report hides: the verdict arrives with confident reasoning built on a figure nobody took. Dispatch it anyway, since it often lands, but read its basis rather than its conclusion. Every changed row of a reworded cell that carries reasoning gets read against the snapshot.
+
+## A brief is a range in both directions
+
+Overshoot is the same miss and arrives labelled as a win. An agent briefed to cut to a *range* reads the number as a floor to beat. Rank the returned files by how far each landed from its brief and spend the meaning-read budget on the outlier first, in whichever direction it missed. **Tell: an agent's report states its result as exceeding the target rather than as landing in it.**
+
+## Judgement dispatches
+
+A verdict about the world (does X overlap Y, should these merge) has no artifact to diff, and its reasoning reads as thorough because it is fluent. The tell is an agent citing one doc's content as evidence about a second doc: a gotcha that only appears in doc A, offered as proof that A and B overlap. That means it pattern-matched on shared vocabulary rather than confirming the cited fact is present in both files. Before accepting a verdict that changes what you do next (merge, delete, escalate), open the specific files the reasoning rests on and check the quoted evidence is present where it is claimed to be.
+
+## Coverage verdicts
+
+A coverage verdict ("this sentence answers that requirement") comes back lenient. Haiku maps a requirement to any sentence on the same topic, so "audit log of changes to settings" gets marked as covering "masking changes must be permission-controlled and auditable". At hundreds of rows, run a second strict pass over every row marked covered, with the test in the prompt ("would a reader of only this sentence know this specific requirement is met?") and one real rejected example as calibration. Measured 2026-10-14: a first pass over a 1,352-row requirement register passed two points a reviewer had caught by hand, and the strict pass moved about 70 rows from covered to gap.
 
 ## Revert or patch
 
@@ -48,23 +102,11 @@ When patching, restore the fact, not the bytes. The snapshot holds those bytes i
 
 A snapshot preserves what the file claimed, never what is true. A "restored" fact needs checking against the system, not the baseline. A value the pass dropped because it aged is indistinguishable from careless deletion, and confirming "it came back" is diffing the artifact whose accuracy was never in question. Anything that can change — versions, counts, hostnames, expiries — gets re-measured at its source before patching. Where measurement is out of reach, state what you restored unverified. 📖 `../../read-summary/references/doc-authority.md` for the usual direction of doc-vs-reality, which reverses here.
 
-"Systemic" is a verdict reached after the full read, never a shortcut. Symptoms (dead pointers, missing sections, byte contradictions) establish something is wrong, never that the rest is worthless. Only the full read separates a good rewrite with one bad pointer from a genuinely untrustworthy pass. Reverting is irreversible, so every fact in the case for it owes the three costs the meaning-survives check charges — the section you expected it in, the lines you read there, and why the prose you found doesn't cover it. A list you cannot pay them for is a list of searches rather than of losses. Before recommending revert, could you find the claim in the current file's actual text? Grepping for it is not the same as reading it.
+"Systemic" is a verdict reached after the full read, never a shortcut. Symptoms (dead pointers, missing sections, byte contradictions) establish something is wrong, never that the rest is worthless. Only the full read separates a good rewrite with one bad pointer from a genuinely untrustworthy pass. Reverting is irreversible, so every fact in the case for it owes the three costs the meaning-survives check charges: the section you expected it in, the lines you read there, and why the prose you found doesn't cover it. A list you cannot pay them for is a list of searches rather than of losses. Before recommending revert, could you find the claim in the current file's actual text? Grepping for it is not the same as reading it.
 
-## A rewrite is also a research report
+## A small gain is not a reason to revert
 
-Every loss-focused check reads the rewrite for what left. None of them see what *arrived*. A template-conform pass has sections to fill — Files, Status, Enforcement, an example — and where the source is silent the agent fills them from what a repo like this usually has, in the same confident register as the parts it copied faithfully.
-
-Two passes on one doc set on 2026-09-04 invented, between them, four file paths, two test targets, a worked customer example, a "live" status on a feature that was unshipped, and an "awaiting customer" on a customer with nothing to await. None was flagged, and all of it sat inside prose that was otherwise accurate.
-
-So after walking the original for what left, walk the rewrite for what arrived: every path gets an `ls`, every status word (live, shipped, enforced, blocked) gets read against the source that held it, and every example or figure absent from the original is asked where it came from. The research spot-check rule applies here in full — the difference is that a rewrite's fabrications sit beside real content copied from your own file, which is the most credible place a fabrication can sit.
-
-**Tell: the rewrite has a Files or Enforcement section fuller than the original's, and you have checked only that nothing was lost.**
-
-**A causal claim about where a value comes from arrives wearing none of those three markers, and still has to be checked.** `unhobble-instructions` rewrote a verified line — fixed thresholds for a heat-map's bands — into "config-driven thresholds", softening exact percentages to "roughly" on the strength of a mechanism it never traced. No config file held those numbers; grepping `config/*.php` for the feature found nothing, and the only same-named hits in the codebase belonged to an unrelated module. The agent's own report described the edit as routing to config as source of truth — confident and wrong. It passed because a reworded version of a line that was already there is the least suspicious shape available: no new path, no new status word, no new figure, so the arrived-content walk has nothing to catch it on. The global rule this instantiates ("an EXPLANATION is a claim too") already exists elsewhere — what this file was missing is the reminder to point it at rewrites specifically: **for every "because", "driven by", or "resolves via" a rewrite adds to a line that was merely reworded, open the thing it names** (the config file, the service method, the table) **before letting the softened wording stand.** The asymmetry is worth carrying alongside the tell: a wrong fix gets caught by the next run; a wrong explanation outlives the bug and sends the next reader to the wrong layer.
-
-**A reshape can damage the document while every fact survives, so a survival check passes it.** Turning wide table rows into entries gives the agent new labels to fill and new line breaks to place. On 2026-11-04 a haiku restructure of a task doc set ran two bullets together onto one line (`…pass.- **…`) and put what the builds did under a `Who decided:` label, while a check that every version, date and hash survived came back clean. After a reshape, grep for bullets fused mid-line (`[.)]- \*\*`) and read each labelled field against its label, since a label asserts something its content may not.
-
-**A claim another file has since overturned survives every per-file pass.** Each agent sees only its file, so a gotcha stating an old measurement as current reads correct to it. On the same set, a decisions file kept "a reload does not swap a running mod" (2026-10-12) after three passes, while a sibling held the 2026-10-16 measurement that overturned it; only a reviewer reading across files caught it. On a multi-file set, give the reviewer the pairs of files that make claims about the same subject.
+Measured 2026-10-10: a condense that saved 1.9 KB and dropped six live passages was reverted whole, when patching them was the call.
 
 ## Patching: placement, instrument, and scope
 
@@ -74,10 +116,6 @@ So after walking the original for what left, walk the rewrite for what arrived: 
 
 **Deciding to patch is a different decision from deciding what to restore, and the first one's evidence gets spent on all of it.** Finding two or three real losses proves the pass was worth patching; it does not clear everything the diagnosis swept up alongside them. Once "this needs patching" is settled, the pull toward restoring reads as diligence continuing rather than a new judgement starting, so a paragraph gets pasted back because it sat next to a real loss. Pay each candidate the same three-cost test — what would a future reader fail to conclude or do without it — and where the condensed version already states the rule, restoring the longer one is re-inflating prose, not recovering a loss. Measured 2026-09-10: a `CLAUDE.md` rewrite legitimately needed patching for a dropped dated incident and a superseded-but-load-bearing block, and the same pass also restored a paragraph whose every rule had survived condensed — undone only after the user asked three times what was actually lost. **Tell: you are restoring a passage because it reads as more detailed, not because you can name what a reader loses without it.**
 
-## If the user has read it, verification is done
-
-Verification exists to tell them whether to trust the result. Auditing after they've looked themselves re-answers a question they answered. If you have a real defect in hand (a dead pointer, a known-wrong fact), state it in one line and leave it with them rather than acting on it.
-
 ## Your own write as baseline
 
 Two measured cases behind the pre-dispatch rule that a recent write of your own is as dangerous a baseline as a peer's.
@@ -86,46 +124,8 @@ Two measured cases behind the pre-dispatch rule that a recent write of your own 
 
 **After a success (2026-09-11).** The recurring shape, and harder to catch because nothing about it feels like a correction. A four-file refresh finished Pass 1, the caller patched one thing the pass got wrong, then dispatched Pass 2. That agent had already opened the target before the patch landed, so it re-gutted a restored `<!--LLM-CONTEXT-->` block and reported honestly against its own pre-patch baseline. The same block needed restoring twice in one run.
 
-The asymmetry is why the second keeps happening: a patch applied minutes ago reads as obviously current, so the re-read feels redundant exactly when it is load-bearing. Stating the rule again does not fix it — put the post-patch counts in the next prompt as numbers the agent must check before editing, which moves the catch to the party that can still see the mismatch.
+The asymmetry is why the second keeps happening: a patch applied minutes ago reads as obviously current, so the re-read feels redundant exactly when it is load-bearing. Stating the rule again does not fix it: put the post-patch counts in the next prompt as numbers the agent must check before editing, which moves the catch to the party that can still see the mismatch.
 
-## Judgement passes and reworded cells
+## If the user has read it, verification is done
 
-One four-agent run over a task-doc set inverted two statements, wrote a recommendation the doc's own decisions had retired, replaced a status line with an invented one, and reported a 1% no-op. What worked was moving the largest section out verbatim. A pass whose entire deliverable is a judgement about whether each rule earns its shape fails in a way the report hides: the verdict arrives with confident reasoning built on a figure nobody took. Dispatch it anyway, since it often lands, but read its basis rather than its conclusion. Every changed row of a reworded cell that carries reasoning gets read against the snapshot.
-
-## Usage lines
-
-A delegated report can describe a method and hide who did the work. Read its usage line before the findings: a tool count an order of magnitude below the work claimed ("24 searches, 13 fetches" against three tool uses) means a child did the retrieval, and your verification clauses reached it only as a paraphrase.
-
-## Measurement history
-
-A `comm`/`grep -o` sweep of backticked spans has driven a wrong verdict on every recorded occasion (ten CHANGELOG entries; the last returned 413 "losses" that were 23 rules). The number reads as a finding and is an artifact of tokenisation. A number an order of magnitude too large makes a patchable run look systemic; one too small makes real loss invisible.
-
-## A small gain is not a reason to revert
-
-Measured 2026-10-10: a condense that saved 1.9 KB and dropped six live passages was reverted whole, when patching them was the call.
-
-## A brief is a range in both directions
-
-Overshoot is the same miss and arrives labelled as a win. An agent briefed to cut to a *range* reads the number as a floor to beat. Rank the returned files by how far each landed from its brief and spend the meaning-read budget on the outlier first, in whichever direction it missed. **Tell: an agent's report states its result as exceeding the target rather than as landing in it.**
-
-## Repo-wide baseline
-
-A repo-wide check needs a repo-wide BEFORE, or its output cannot be classified. Snapshotting the target establishes nothing about the other files in the tree, so a modified neighbour is equally consistent with agent overreach and with uncommitted work already sitting there. Absent a baseline the natural reading is that the agent did it, which is an accusation about work someone else left behind. Where a suspect file has no baseline, its mtime against the agent's run window settles it. Measured 2026-09-20 on a three-pass CLAUDE.md refresh: three modified files were read as surplus writes from a single-file dispatch and were 2-3 days old, from earlier sessions.
-
-## Surplus writes
-
-An agent given one file sometimes edits neighbours it judged related, and its report describes only the assignment. Measured 2026-09-12: an unhobble-instructions run on a CLAUDE.md also rewrote two .claude/agents/*.md definitions, mtimes inside its run window, none of it mentioned. The edits were coherent and on-topic, which is what makes them easy to wave through. Judge them as unreviewed work that arrived unannounced, and hand the call to the user rather than keeping them because they read well.
-
-`git status` cannot see the other kind of surplus write: a copy the agent makes outside the repo. Rewrite agents back the target up before editing, unasked, to a generic name in `/tmp` (`<file>.before.md`, `<file>.pre-condense-<date>`). That causes two failures. First, a target holding credentials (a `CLAUDE.local.md`, an `.env`-adjacent doc) now sits in a world-readable full copy that outlives the session. Second, a generic name can be the very path you snapshotted to, so your baseline silently becomes the agent's and every later diff compares the agent's work against itself. Measured 2026-10-28: three passes on a gitignored file of production credentials left three full copies in `/tmp`, and the third overwrote the caller's own pre-dispatch snapshot. Snapshot to a path unique to the dispatch (the run id or a `mktemp` name, never `<file>.before`). After the agent returns, list what appeared in `/tmp` and the scratchpad during its run window (`find /tmp -maxdepth 1 -newer <your snapshot>`). Delete copies of a secrets-bearing target, and name them in the report if you keep any.
-
-## Judgement dispatches
-
-A verdict about the world (does X overlap Y, should these merge) has no artifact to diff, and its reasoning reads as thorough because it is fluent. The tell is an agent citing one doc's content as evidence about a second doc: a gotcha that only appears in doc A, offered as proof that A and B overlap. That means it pattern-matched on shared vocabulary rather than confirming the cited fact is present in both files. Before accepting a verdict that changes what you do next (merge, delete, escalate), open the specific files the reasoning rests on and check the quoted evidence is present where it is claimed to be.
-
-## Coverage verdicts
-
-A coverage verdict ("this sentence answers that requirement") comes back lenient. Haiku maps a requirement to any sentence on the same topic, so "audit log of changes to settings" gets marked as covering "masking changes must be permission-controlled and auditable". At hundreds of rows, run a second strict pass over every row marked covered, with the test in the prompt ("would a reader of only this sentence know this specific requirement is met?") and one real rejected example as calibration. Measured 2026-10-14: a first pass over a 1,352-row requirement register passed two points a reviewer had caught by hand, and the strict pass moved about 70 rows from covered to gap.
-
-## A fact leaving the file
-
-A fact leaving this file is only a loss if this file was its home. A rewrite skill's capture filter deletes what a reader can derive (the code holds the value, the doc holds why it matters), so a deleted config key, error code or symbol is usually the pass working. Before counting one as lost, look for it where it lives: the project's CLAUDE.md, a companion reference, the source. What survives that check is content nothing else records: a decision's reasoning, a rejected alternative, what an incident cost.
+Verification exists to tell them whether to trust the result. Auditing after they've looked themselves re-answers a question they answered. If you have a real defect in hand (a dead pointer, a known-wrong fact), state it in one line and leave it with them rather than acting on it.

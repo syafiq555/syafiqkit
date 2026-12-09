@@ -3,10 +3,10 @@ Status: Reference
 Domain: plugin-maintenance/external-guidance/house-style-ownership; not here: how a rule's wording is judged (D63) and density decisions (D50) → ../../doc-condensation/
 Gotchas (critical): consistency proves a pass was uniform, never that it was right, so a shared shape in a file we own is drift, not intent (D-house-style-applies-everywhere); the ownership branch shipped and was reversed within the hour (D-rewrite-skills-branch-on-file-ownership)
 Related: ../current.md (feature index — which file holds which decisions), applying-verdicts.md (sibling theme — verdict and source-grading decisions), ../../doc-condensation/decisions/unhobble-rule-writing.md (D63, the measured prose-vs-value boundary)
-Last updated: 2026-12-09: restructured to the theme-file shape (Key Technical Decisions wrapper, heading anchors, Gotchas line, Domain not-here); 2026-10-10 — split by topic out of applying-verdicts.md; decision blocks moved verbatim, none reworded
+Last updated: 2026-12-09: restructured to the theme-file shape; 2026-10-10: split by topic out of applying-verdicts.md, decision blocks moved verbatim, none reworded
 -->
 
-# External Guidance — House Style Ownership {#house-style-ownership}
+# External Guidance: House Style Ownership {#house-style-ownership}
 
 Whose CLAUDE.md shape the skills enforce: this plugin's house style on every file they touch, and why an ownership branch was tried and reversed.
 

@@ -1,12 +1,12 @@
 <!--LLM-CONTEXT
 Status: Reference
-Domain: plugin-maintenance/external-guidance/agent-and-edit-traps; not here: how a rule's wording is judged (D63) → ../../doc-condensation/
+Domain: plugin-maintenance/external-guidance (agent-and-edit-traps); not here: how a rule's wording is judged (D63) → ../../doc-condensation/
 Gotchas (critical): a checker that reports everything broken is measuring itself (D-agent-broke-its-own-pointer-check); `.index()` on a recurring phrase edits the wrong place and still reads correct (D-scripted-anchor-matched-the-wrong-occurrence); self-report cannot measure context membership (D-a-model-that-declines-a-rule-reports-it-as-absent)
-Related: ../current.md (feature index — which file holds which decisions), applying-verdicts.md (sibling theme — verdict and source-grading decisions), reattach-ceiling.md (sibling theme — the ceiling passes these traps were found during), ../../doc-condensation/decisions/unhobble-rule-writing.md (D63, the measured prose-vs-value boundary)
-Last updated: 2026-12-09: restructured to the theme-file shape (Key Technical Decisions wrapper, heading anchors, Gotchas line, Domain not-here); 2026-10-10 — split by topic out of applying-verdicts.md; decision blocks moved verbatim, none reworded
+Related: `../current.md` (index), `applying-verdicts.md` (sibling theme), `reattach-ceiling.md` (sibling theme), `../../doc-condensation/decisions/unhobble-rule-writing.md` (D63, the measured prose-vs-value boundary)
+Last updated: 2026-12-09 (restructured to the theme-file shape)
 -->
 
-# External Guidance — Agent and Edit Traps {#agent-and-edit-traps}
+# External Guidance: Agent and Edit Traps {#agent-and-edit-traps}
 
 Failures in how a check, an agent report or a scripted edit is trusted, found while applying verdicts to this plugin.
 

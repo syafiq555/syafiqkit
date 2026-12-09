@@ -12,6 +12,19 @@ Last updated: 2026-12-09 (restructured to theme-file shape; no content change)
 
 Date: 04/12/2026. Source: Syafiq asked to "see how sharp search works", research how others read sites a normal fetch cannot (Shopee, Lazada, TikTok, Reddit and the like), and how to make Claude Code use our own tool instead of the built-in one, with "don't blindly follow, not everything they do is good". Researched by seven haiku agents (three on the sharp-search code, one on our own research flow, three surveys) and one docs agent; every figure below was re-checked by the main session against the code, `gh api` or a curl of the page before it was used. What got built is `tools/webread-mcp/` (its own task doc: `tools/webread-mcp/tasks/server/current.md`).
 
+## Key Technical Decisions {#decisions}
+
+Syafiq's decisions of 04/12/2026.
+
+| Question | Answer |
+|---|---|
+| Use sharp-search's disguises? | Asked "will it cause problem for the platforms… we are not gonna abuse"; told the risk is ours (a temporary IP block, a civil terms breach on paper, never mixed with his cookies); allowed with guardrails: per-host limit, stop after a 429, no cookies |
+| Rate limit shape | "Use basket for the limit instead of block the whole minute": token bucket, 8 burst, one back every 7.5 s |
+| Enforcement | Gentle nudge only; WebFetch and WebSearch stay |
+| Exa | Not used |
+| Rollout | "just me first when all tested okay then we can release when i say so" |
+| Search | Stays on WebSearch; only fetching was built, since every recorded research failure was a fetch |
+
 ## sharp-search graded {#sharp-search}
 
 `github.com/Belluxx/sharp-search`, commit `0bd6550` (02/12/2026), MIT, Python, 501 stars: "Search MCP that passes bot checks. No browser, no API keys."
@@ -59,16 +72,3 @@ Paid services (vendor pricing pages, re-checked where noted): Exa "$4 per 1k" an
 ## Steering Claude to our tool {#steering}
 
 Mechanism facts are in `.claude-companions/shared/CLAUDE-mechanics.md` § Where a rule goes (plugin `PreToolUse` hooks fire inside subagents; no plugin can ship a deny rule; `alwaysLoad` keeps an MCP tool beside the built-ins). Offered: a plugin hook that refuses WebFetch and WebSearch, the hook plus a user deny rule, or a gentle nudge. Syafiq picked "Gentle nudge only". Result: in three fresh `claude -p --model sonnet` sessions every one called `read_page` first, unprompted.
-
-## Key Technical Decisions {#decisions}
-
-Syafiq's decisions of 04/12/2026.
-
-| Question | Answer |
-|---|---|
-| Use sharp-search's disguises? | Asked "will it cause problem for the platforms… we are not gonna abuse"; told the risk is ours (a temporary IP block, a civil terms breach on paper, never mixed with his cookies); allowed with guardrails: per-host limit, stop after a 429, no cookies |
-| Rate limit shape | "Use basket for the limit instead of block the whole minute": token bucket, 8 burst, one back every 7.5 s |
-| Enforcement | Gentle nudge only; WebFetch and WebSearch stay |
-| Exa | Not used |
-| Rollout | "just me first when all tested okay then we can release when i say so" |
-| Search | Stays on WebSearch; only fetching was built, since every recorded research failure was a fetch |
