@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.578.0
+
+**`/uiux` now designs desktop app shells and admin menus from a second designer, Ariakit (@ariakitjs).** Before, every example in its redesign recipe was a phone screen. Ariakit's 8 designs joined Mahsa Nasiri's 22:
+- New examples to start from: a desktop app shell (sidebar and open tabs), nine side menu and setup-step styles, an activity history, a search-first picker, booked-slot stripes and a striped "Danger zone" for deletes.
+- A checklist of small things a first draft misses: dead gaps between menu links, a toggle or scroll button that moves when something opens, a close button shown only on hover, off-centre pill buttons, nested corners that don't fit.
+- Where the two designers disagree (a row of tabs too long for the screen), `/uiux` picks by the screen: fit the row for a short fixed set on a phone, let it scroll with a fade and side buttons for a list the user grows.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing to re-run; the next `/uiux` pass uses it. To add another designer the same way, run `/learn-designer <their Instagram or TikTok link>`.
+
 ## 1.577.0
 
 **`/watch-sheets` can watch a team Chat space beside the sheets.** Before, a request like "watch uat 2 and the gb mart gchat and tracker every 30m" left the chat part improvised.

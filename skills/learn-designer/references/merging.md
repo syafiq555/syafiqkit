@@ -10,7 +10,7 @@ Check whose copy you are editing first. A **source checkout** is a git repositor
 
 ## The first merge after Mahsa {#first-merge}
 
-The recipe was written from one designer, so parts of it say "her" and "she". Before adding a second, rename the single-designer sections to hold several, keeping every anchor so `uiux`'s pointers still resolve: § Her look becomes a look section with one sub-block per designer, each holding its own fits, marks, not-for and sizes (the paragraph headed "**Her sizes**" and its table move under hers); § How she shows a redesign becomes how each one shows it; the opening line names both designers. Do this as its own edit before adding any new content, and check that `grep -c '{#' redesign-recipe.md` is no lower afterwards.
+Done on 09/12/2026 when Ariakit joined: § Each designer's look holds one sub-block per designer (`{#look-mahsa}`, `{#look-ariakit}`), § How each designer shows a redesign one paragraph each, and a block whose heading names no designer is Mahsa's. A third designer adds a look sub-block and a showing paragraph in the same shape and names their designer in every block heading; check that `grep -c '{#' redesign-recipe.md` is no lower afterwards.
 
 ## Sorting each recurring move {#sorting}
 
