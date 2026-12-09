@@ -48,6 +48,8 @@ A pointer resolving is not the same as a pointer verifying. Four patterns cause 
 
 When the dispatched skill MOVED content rather than only rewriting it, read 📖 `../../_shared/references/verifying-a-relocation.md` before reporting clean. Relocation defects are outside the rewritten file — a link whose `../` depth no longer resolves, a documented glob that still matches after it stopped covering, a destination nothing in the project cites, and a pointer that resolves but is worded for a different moment (found only by that file's reader-task walk).
 
+Measured 2026-09-25: a brief that checked the destination only after the move got 12 deleted narratives reported as moved. Requiring an append, then a `grep -c` of a distinctive phrase at the destination, before the delete got four real moves.
+
 ## A rewrite is also a research report
 
 Every loss-focused check reads the rewrite for what left. None of them see what *arrived*. A template-conform pass has sections to fill — Files, Status, Enforcement, an example — and where the source is silent the agent fills them from what a repo like this usually has, in the same confident register as the parts it copied faithfully.

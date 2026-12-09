@@ -26,7 +26,7 @@ $PY words.py cues.json          # only with subtitles: true
 
 `voice.mjs` prints each line's start and end. It warns when a line runs into the next one, outlasts the caption it starts under, or runs past the end of the film. Move the line or shorten its words; the voice sets the pace and the picture follows. `score.py` lowers the music under each line and puts the voice on top.
 
-Lines are cached in `assets/voice/` and remade only when the text, provider, `VOICE`, `VOICE_MODEL`, `VOICE_STYLE` or (Kokoro) `VOICE_SPEED` changes, so a re-run with the same settings doesn't pay twice; one without the same `VOICE_PROVIDER` replaces paid audio with the default voice. A later retime means rewriting the cues and re-rendering what they touched, since the music hits come from the same cues.
+Lines are cached in `assets/voice/` and remade only when the text, provider, `VOICE`, `VOICE_MODEL`, `VOICE_STYLE` or (Kokoro) `VOICE_SPEED` changes, so a re-run with the same settings doesn't pay twice; one without the same `VOICE_PROVIDER` replaces paid audio with the default voice, and one without `VOICE_SPEED` re-records every line at speed 1. A later retime means rewriting the cues and re-rendering what they touched, since the music hits come from the same cues.
 
 ## Spoken-word captions {#subtitles}
 

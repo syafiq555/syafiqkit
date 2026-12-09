@@ -62,7 +62,7 @@ A scoped write that deletes content whose real home is outside its scope loses t
 
 **Ask the agent to plan before its first search**: how hard the question is, which sources fit it, and what a finished answer looks like. The finish line, budget and gap rule in `SKILL.md` come from Anthropic's own research agent, which kept searching after it had the answer, and ran until its context filled when told to find the highest-quality source and none existed; the fix was a stop condition and a tool-call count per query size ("Prompting for Agents | Code w/ Claude", Anthropic applied AI team, https://www.youtube.com/watch?v=XSZP9GhhuAc).
 
-Where the brief does name a large copy (a spec, a contract), name its outline too. A brief that says "grep the spec for X" gets a whole-file keyword sweep (17/11/2026: 136 hits across a 1,490-line requirements file whose outline sat beside it), while `read-summary` follows the decision pointers and reads a large verbatim copy through its outline by line range. Ask for an explicit "COULD NOT RETRIEVE: `<url>`, what happened" line for a blocked fetch, and a label on anything known only from training data. Ask which addresses came from a search and which were guessed; a guessed URL's 404 carries no information.
+Where the brief does name a large copy (a spec, a contract), name its outline too. A brief that says "grep the spec for X" gets a whole-file keyword sweep (17/11/2026: 136 hits across a 1,490-line requirements file whose outline sat beside it), while `read-summary` follows the decision pointers and reads a large verbatim copy through its outline by line range. Ask for an explicit "COULD NOT RETRIEVE: `<url>`, what happened" line for a blocked fetch, and a label on anything known only from training data. Ask which addresses came from a search and which were guessed; a guessed URL's 404 carries no information. Measured 09/12/2026 across all six test briefs: each paraphrased the closing block, and a paraphrase kept the stop and dropped the rest.
 
 ## A source that exists only in the chat
 
@@ -71,3 +71,15 @@ A pasted transcript, email body or report cannot be opened by an agent, and rety
 ## Briefing a fill-in shape
 
 Name the decision records to grep before the agent writes a value of its own. A required field with no empty option comes back filled with a plausible guess backed by a real quote on the same topic, which every quote check passes (08/11/2026: seven stop-writing agents invented four "defaults" the sources never set, one of them contradicting a recorded decision). When the result returns, read every such field against its source, not just the quotes.
+
+## Splitting a long list
+
+The user, 10/11/2026: "always utilize haiku for this kind of bruteforcing thing or too many information, because there's limited capability if 1 agent only do it". That is why an audit of every UAT case or register row goes out in disjoint slices by default, rather than to one agent reading the whole list.
+
+## Briefing an agent to message back
+
+Measured 14/11/2026: a `SendMessage` to `main` from a running agent lands in the parent's context while the agent still runs. A research agent aimed at pages that carried the rule but not the answer spent 31 calls before anyone knew, which is why the brief names the moment to message rather than only a report at the end.
+
+## Loading a named skill first
+
+Measured 2026-10-07: haiku agents restructured from their own idea of the pass until the user told them to load the skill. Measured 2026-10-01: one returned "waiting for the skill to complete" after two tool calls, with the target untouched.

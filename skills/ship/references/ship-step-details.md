@@ -97,3 +97,9 @@ Read `git log <pre-push-SHA>..<pushed-SHA> --format=%B` for `Task:` lines; most 
 ## Step 5 item 11: Re-reading the row
 
 When the user asked to fix a client tracker row or a tester's Fail, only that row reaches the reporter; the post and card reach the team. Once the deploy is verified where it landed, re-read the row first (someone may have written since), then add one line on what they can now do and where it is live (staging only, or production), and set the status.
+
+## Step 2: Size checks before `/commit`
+
+`skill-limits.py --changed` (from the repo root, with this skill's base directory) prints the Commit row's skill lines: each skill it reports OVER (past the 5,000 tokens kept after compaction, or a description past 1,536 characters), "may be over" or "long" (a listed description past 350), plus its closing skill-listing total when that says OVER. Its fix: move rare branches into `references/`, or install tiktoken for an exact count.
+
+CLAUDE.md check: `wc -l -c` on each `CLAUDE.md` and `CLAUDE.local.md` in the commits this ship pushes, in every repo, skills folder or not. A file past 200 lines or 40 KB is `condense-claude-md`'s trigger; the fix is `/condense-claude-md <file>`.

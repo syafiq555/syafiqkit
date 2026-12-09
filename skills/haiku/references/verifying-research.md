@@ -26,6 +26,8 @@ curl -sL -o /dev/null -w '%{http_code}' -H 'User-Agent: Mozilla/5.0 …' '<url>'
 
 A guessed URL 404s for reasons that say nothing about whether the page exists.
 
+Measured 09/12/2026: four runs turned a WebSearch refusal of reddit.com into "no Reddit evidence", a tool gap read as a finding.
+
 **Tell: the report concludes something does not exist, and your evidence for that is the report's own failed fetches.**
 
 ## "The plugin can't" is not "the platform can't"

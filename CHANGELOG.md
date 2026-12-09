@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.578.14
+
+**`/haiku`, `/motion-clip` and `/ship` are shorter, so their last steps are no longer dropped in a long session.** Claude keeps only the first 5,000 tokens of a skill once a conversation is compacted. `/haiku` was over that line (5,136), and `/motion-clip` (5,000) and `/ship` (4,984) sat on it, so a long session could lose the end of the skill. They now come to 4,957, 4,847 and 4,944.
+- What moved: dated incident stories and rare-branch detail now sit in each skill's reference files, opened only when needed. Every rule, warning and command stays in the skill itself. `/ship` still keeps its push, post and card-closing rules and its release-capture check (only seeded demo data) at the step that acts.
+- What changed in wording: a few rules now say why (for example `/haiku` on shared machine resources, `/ship` on holding a push while CI runs). `/motion-clip` now says twenty seconds "usually" fits about five beats, where it used to state it flat. Two `/ship` and one `/haiku` reminder lines that repeated the rule beside them were removed.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing to re-run; the next run follows the shorter files.
+
 ## 1.578.13
 
 **Research briefs that name Reddit now say how to read it, and `/gchat-format` stops turning a thread reply into a document.**

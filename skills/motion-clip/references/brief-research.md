@@ -2,6 +2,10 @@
 
 Detail for SKILL.md section 1. The brief itself still notes what the film borrowed.
 
+## Refreshing an existing clip {#refresh}
+
+A refresh, re-record or improvement starts from the brief, not from a patch to the capture script. Incident (01/12/2026): a hand-patched refresh had to be redone once the brief was written.
+
 ## Starting points {#research}
 
 recent.design's `/launch-videos` section is a credited, plain-HTML start.

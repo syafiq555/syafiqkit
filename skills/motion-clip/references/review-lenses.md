@@ -91,4 +91,5 @@ The review page is the approver's tool: an approver who would otherwise answer "
 - **Stills and missing files.** The renderer logs any file it cannot load; screens draw as "missing" until they are captured.
 - **Picture paths.** Renderer paths are relative to the folder `render.mjs` sits in, not the shell's, and the render server serves only that folder: a `../` picture 404s and draws as "missing", so copy pictures in.
 - **A background run** only reports that it exited, so `ffprobe` it for size and frame count before trusting it.
+- **Render slots.** Several builders rendering on one machine each take a slot: `mkdir /tmp/<project>-render-slot-1` (else `-2`), and `rmdir` only the slot they made, when their render ends.
 - **Frame 0 is the thumbnail.** WhatsApp, Chat and most feeds show the first frame before anyone presses play, so a hook that reveals from a blank page shares as an empty square (18/11/2026: a client's launch clip went round WhatsApp blank). The first hook line takes an `in` below 0.

@@ -10,6 +10,8 @@ Three rounds of 2C2P fixes and a new customer page shipped to staging with "no r
 
 Four peer sessions' commits shipped with only a caveat in the Ship Summary. The review run afterwards found that a unit-detach fix had become a silent loss of rent, and a wrong changelog line, so the fixes went out as a second production release the same day.
 
+Neither git author nor `Claude-Session:` trailer shows who reviewed a peer's commit, which is why the reviewer is dispatched on the range before the push (Supports Prerequisites, peer-commit rule).
+
 ## Version drift (more than ten recorded drifts)
 
 The version-bump instruction has existed in some form through more than ten recorded drifts. Each was caught by a person opening both files. Every file is independently valid JSON and the plugin installs, so the mismatch surfaces only when someone later reads the pair. A printed list makes the comparison the deliverable.
