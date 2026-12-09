@@ -1,6 +1,6 @@
 <!--LLM-CONTEXT
 Status: 🔄 1.578.18 committed 10/12/2026 (9dfa6a8a, not pushed): illustrated-announcement style (D-illustrated-announcement), score loop 12 to 14 of 20 at its four-round cap; 1.514.0 shipped 02/12/2026 (7de75786), 1.514.1 /done review fixes (storyboard Ask line in SKILL.md, cover logo and JPEG fixes) in the tree: storyboard asks before title cards share a size (`cardSize: 'shared'`), solid square app icons masked on end screen and cover; 1.513.0 shipped 02/12/2026 (origin/master at 39ba4479, read back through the GitHub API): TikTok-safe centring, launch starter, one-command cover; 1.511.0 shipped the same day (fcdc20da): opt-in centred text, Three.js scenes, title cards, product-still covers and 3D heroes; earlier: approval gates, local voice, word captions, depth backdrops, then reading-time/first-seconds/store checks and a four-lens review, all shipped in 1.406.17 (pushed 0da7044, 2026-10-21); OpenFilm rework dropped; HyperFrames trial 2026-10-22: own engine kept, parallel render shipped in 1.407.4 (D-hyperframes-trial)
-Domain: plugin-maintenance / motion-clip skill
+Domain: plugin-maintenance / motion-clip skill; not here: how skills are authored and verified to fire → skill-authoring/
 Gotchas (critical; full list in ## Critical Gotchas below):
   - A trigger test only means something in a session started after the skill was written
   - film.html is the engine and is never edited per film; each film is a story.js
@@ -12,7 +12,7 @@ Last updated: 2026-12-10
 
 # syafiqkit: motion-clip skill
 
-## Quick Start (read this first in next session)
+## Quick Start (read this first in next session) {#quick-start}
 
 **Where we are**: `/motion-clip` makes 15 to 30 second promo videos for any product (app, website, physical product, brand) from real pictures, as code, in three formats, with an original music bed and an optional voice-over. Built from one real run (the Autorentic tenant-app launch clip). Every `~/herd/...` folder named in this doc exists only on Syafiq's machine; another reader has the facts recorded here, not the folders. On 2026-10-21 four upgrades were built, verified and shipped in 1.406.17: storyboard and sound-draft approvals, a free local Kokoro voice, captions timed to the spoken words, and full-frame backgrounds (stock or Cloudflare-generated) that move in depth (decisions/media-and-approvals.md). The user dropped the OpenFilm move the same day; our engine is the only path. A second research round the same day added, in the same release: `check` warnings for text on screen too briefly to read, a fast voice and a product first seen after 3 s; App Store and Google Play presets (`PRESET`); a four-lens contact-sheet review (decisions/media-and-approvals.md D-text-store-checks). As of 1.513.0 (02/12/2026) new films are centred (`align: 'center'`, TikTok via `safeZone: 'tiktok'`), can use Three.js devices and title cards (`cards`), start from `story.js` or the launch-film `launch.story.js`, and get covers from `scripts/cover.mjs`; product-still makes 3D hero stills (decisions table, 1.511.0 and 1.513.0 rows). 1.514.0 adds the storyboard's card-size question and solid-icon handling (decisions table, 1.514.0 row).
 
@@ -271,7 +271,7 @@ Chosen by the user on 2026-10-23, after watching both clips ("seems like no chan
 
 ---
 
-## Next Steps
+## Next Steps {#next-steps}
 
 ### Blocking release to colleagues
 - [x] Shipped the 2026-10-21 upgrades as 1.406.17 (`0da7044` on origin/master; installed copy reports 1.406.17); changelog tells colleagues to run `setup-local.sh <parts>`
