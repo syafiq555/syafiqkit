@@ -1,5 +1,7 @@
 # Banning repo-wide verbs in a spawned agent's prompt
 
+The ban goes in the prompt's own text, not in a rules file the agent is told to read: on 28/11/2026 a haiku agent briefed "read common.md and follow it", where the ban lived, committed and pushed.
+
 Every agent this plugin spawns holds `Bash`, including the ones whose role reads as read-only — `Explore` carries `Bash Write Edit`, `claude-md-pruner` carries `Bash Edit`, and the reviewers carry `Bash`. Verify with:
 
 ```bash
