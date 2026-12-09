@@ -19,3 +19,5 @@ Check whether the agent file has a corresponding template by searching `agent-se
 ## Roles built from the fix's words (14/11/2026)
 
 The roles come from the artifact's life (`SKILL.md` Step 2), never from grepping the fix's words. A "don't split a verbatim copy read by scripts" fix built its roles from grepping "split", "verbatim" and "40 KB", patched five prescribing files and missed `doc-to-md`, which creates such copies, and `read-summary`, the reader an outline exists for, until the user asked "are u sure there are no skills needed left?"
+
+A second instance (07/12/2026): a sources table shipped with no step leading to it. `SKILL.md` Step 2 holds the rule that a new `references/` section needs a skill step that names it.

@@ -13,3 +13,7 @@ Read from `SKILL.md` Step 1a when a rule was in the codebase and the session sti
 **It was contradicted by another skill.** Two files give opposite instructions and the session followed the other one. Find the frame each is right in and scope them; re-wording either leaves the conflict unresolved.
 
 **The remedy was unfalsifiable.** The rule required a check inside a delegated agent's context, leaving the orchestrator with a claim rather than evidence. Move the check to whoever can still verify it after the agent returns.
+
+## Score-loop pass skipped (27/11/2026, 02/12/2026)
+
+The score-loop rule sits in `SKILL.md` Step 5, not in a reference. Missed: `/ship` rules pushed first (27/11/2026); a `/motion-clip` change built until the user asked for "score loop, design skills, research" (02/12/2026).

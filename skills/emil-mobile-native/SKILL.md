@@ -222,7 +222,7 @@ A horizontal swipe on a carousel is ambiguous to the browser — it doesn't know
 
 The values name what the *browser* may still do. `pan-y` on a horizontal carousel means "browser, you keep vertical panning; I'm handling horizontal". `none` means the element handles everything — use it only on elements that really do, or the user won't be able to scroll past them.
 
-If the carousel is native scroll rather than a JS gesture, prefer `scroll-snap-type: x mandatory` on the track and `scroll-snap-align: start` on slides — the browser's own physics beat a hand-rolled spring, and `touch-action` becomes unnecessary.
+If the carousel is native scroll rather than a JS gesture, prefer `scroll-snap-type: x mandatory` on the track and `scroll-snap-align: start` on slides, which makes `touch-action` unnecessary (`references/rare-branches.md` § Native-scroll carousel has the reason).
 
 ### 10. Status bar color doesn't match
 
@@ -234,18 +234,13 @@ The status bar and the browser chrome take their color from `theme-color`. One v
 <meta name="color-scheme" content="light dark" />
 ```
 
-Match the value to the color at the very top of your page — the header background, not the brand color. In Next.js set it through the `viewport` export (`themeColor: [{ media, color }]`). If the app switches theme with a class rather than the OS setting, update the tag from JavaScript on toggle. For an installed PWA, set the manifest's `theme_color`/`background_color` to the same colors; `apple-mobile-web-app-status-bar-style` picks `default`, `black`, or `black-translucent`.
+Match the value to the color at the very top of your page — the header background, not the brand color. In Next.js set it through the `viewport` export (`themeColor: [{ media, color }]`). If the app switches theme with a class rather than the OS setting, update the tag from JavaScript on toggle. For an installed PWA, open `references/rare-branches.md` § Installed PWA theme colour.
 
 ### 11. Right in Chrome, wrong on phone
 
 Nothing above reproduces in device emulation. Sticky hover, the tap highlight, the URL bar's effect on `vh`, input zoom, the click delay, overscroll, safe areas, the software keyboard — every one is a real-hardware behavior.
 
-- Connect the phone over USB, run the dev server on `0.0.0.0`, open it by the machine's LAN IP.
-- iOS: Safari → Develop → the device. Android: `chrome://inspect`.
-- Test on a phone that's a few years old, not the newest one on your desk. Test with the keyboard open. Test in landscape once.
-- Test as an installed PWA if that's a target; standalone mode changes viewport, safe areas, and status bar behavior.
-
-The Xcode Simulator is a step up from emulation but still misses touch feel. Real hardware is the bar.
+Open `references/rare-branches.md` § Device test procedure for the cable, inspector and phone-choice steps. Real hardware is the bar.
 
 ## Baseline
 
@@ -282,7 +277,7 @@ button, [role="button"] {
 }
 ```
 
-`interactive-widget=resizes-content` makes the software keyboard shrink the layout viewport on Android Chrome, so `100dvh` and bottom-pinned inputs react to it. Drop `overscroll-behavior: none` from `html` if the app is a scrolling document where pull-to-refresh is welcome.
+`interactive-widget=resizes-content` makes the software keyboard shrink the layout viewport on Android Chrome, so `100dvh` and bottom-pinned inputs react to it. For a scrolling document where pull-to-refresh is welcome, open `references/rare-branches.md` § Scrolling document overscroll.
 
 ## Never Ship
 

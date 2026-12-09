@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.578.23
+
+**`/update-plugin`, `/emil-mobile-native` and `/unhobble-instructions` are shorter, which finishes the pass over every skill that was above 4,000 tokens.** They now come to 3,962, 3,968 and 4,245 (from 4,116, 4,087 and 4,399).
+- What moved: dated incident stories now sit in each skill's reference files, opened only when needed. `/emil-mobile-native` gains one for its rare cases (the phone test procedure, the installed-app theme colour, native-scroll carousels and scrolling-document overscroll), with its source notes updated. Every rule, warning and command stays in the skill, including all the reminder lines.
+- What changed in wording: a few repeated sentences in `/unhobble-instructions` were removed, and `/update-plugin` now points to the research-brief wording in `/haiku` instead of repeating it.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing to re-run; the next run follows the shorter files.
+
 ## 1.578.22
 
 **`/setup-playwright` is shorter, and `/uiux` and `/taste` are checked and kept almost as they were.** `/setup-playwright` now comes to 4,082 tokens (from 4,459), `/uiux` to 4,609 (from 4,644) and `/taste` to 4,782 (from 4,839). The last two are mostly must-run commands and rules, so only a few detail lines moved.

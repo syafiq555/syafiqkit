@@ -21,7 +21,7 @@ Fewest tokens for the same or better meaning, never fewer at the cost of meaning
 
 ## What This Skill Is
 
-This pass judges whether instruction files state facts or constraints, and whether the balance trains readers to reason or to reach for instruments. A file accumulates constraints one patched worst-case at a time until it reads as a manual rather than guidance, though every rule was earned by a real incident. Restore the judgement: collapse enumerations into mechanisms, route reference material away from resident prose, and reorder content so rules meet readers when they apply, not before.
+This pass judges whether instruction files state facts or constraints, and whether the balance trains readers to reason or to reach for instruments. A file built this way reads as a manual rather than guidance, though every rule in it was earned by a real incident. Restore the judgement: collapse enumerations into mechanisms, route reference material away from resident prose, and reorder content so rules meet readers when they apply, not before.
 
 A rule is a constraint when a reader could derive it from context. A fact is something only the file teaches. The test is checkable: a missed fact leaves damage a reader couldn't have prevented by reasoning alone; a missed constraint is a mistaken process the reader would have caught anyway. **Keep facts; turn constraints into reasoning.**
 
@@ -52,7 +52,7 @@ Shape questions can pass for a thorough read: reordering and regrouping answer t
 
 ⚠️ **When you are a dispatched agent, your prompt's "must survive" list is an input to this step, not a boundary around it, and a clause protecting a CLASS by its form has already answered the question you were dispatched to ask.** "Keep every `**Tell:**`" and "all dated incidents stay" quantify over a pattern, so they cannot be tested or argued with. The failure is silent both ways: obeying leaves the pass a no-op on the rules most likely to need it, while disagreeing silently produces the report measured 2026-09-11 (story in verifying.md). Treat a form-based clause as the dispatcher's statement of what they VALUE, judge each member on its merits, and **say in your report which protected items you judged against and why**, one line each. A named instance ("the 2026-09-06 chunk-load incident, the only evidence this rule exists") is a genuine constraint and stays; a pattern is a preference to surface, not to honour or break quietly. Cross-file contracts are the exception that really is absolute: `{#anchor}`s and `📖` pointers are named by files you cannot see.
 
-The heart of this step is **distinguishing facts from constraints**. A fact has a checkable consequence if missed: a harness quirk, a binary with a silent-failure cost, a structural detail of this repo. No amount of reasoning gets a reader there; it has to be told. A constraint restates what a competent read would conclude anyway, made rigid because a past mistake got patched with a rule instead of trust.
+A fact has a checkable consequence if missed: a harness quirk, a binary with a silent-failure cost, a structural detail of this repo. No amount of reasoning gets a reader there; it has to be told. A constraint restates what a competent read would conclude anyway, made rigid because a past mistake got patched with a rule instead of trust.
 
 Its tells: a trip-wire naming one specific way to have failed, a bolded imperative, a numeric threshold standing in for "does this feel right", two callouts making the same point, a worked incident sitting in the instructions instead of git history.
 
@@ -67,7 +67,7 @@ For what remains after clusters convert:
 
 **A verbatim copy under `decisions/` (a contract, quotation, policy, or captured spec whose header or owning doc says so) is not an instruction file at all.** Leave it untouched even when the set you were handed includes it: its wording is the deliverable, and scripts or `git diff` history often read it at its path. Report it as skipped.
 
-**A task doc's skeleton is also a contract.** (A doc the project's `.claude/syafiqkit.json` `taskDocs` names keeps its own skeleton instead: 📖 `../_shared/references/task-doc-setting.md`.) Other skills and sessions find content by its frame: the LLM-CONTEXT block, the template's section headings (`current.md` uses the Full Template; a `decisions/*.md` theme file uses its own shape, `task-summary/references/templates.md`), and required sections kept as pointer rows. Rewrite and regroup freely inside a section, and move material to a `decisions/<theme>.md` theme file. Renaming headings, deleting the header block or dropping a required section changes the template, which a single-file pass must not do; a move you judge right but cannot make is reported, not carried out as a deletion. Measured 2026-10-01: three of six haiku passes did exactly that (story in target-types.md).
+**A task doc's skeleton is also a contract.** (A doc the project's `.claude/syafiqkit.json` `taskDocs` names keeps its own skeleton instead: 📖 `../_shared/references/task-doc-setting.md`.) Other skills and sessions find content by its frame: the LLM-CONTEXT block, the template's section headings (`current.md` uses the Full Template; a `decisions/*.md` theme file uses its own shape, `task-summary/references/templates.md`), and required sections kept as pointer rows. Rewrite and regroup freely inside a section, and move material to a `decisions/<theme>.md` theme file. Renaming headings, deleting the header block or dropping a required section changes the template, which a single-file pass must not do; a move you judge right but cannot make is reported, not carried out as a deletion. Haiku passes have done exactly that (story in target-types.md).
 
 📖 `${CLAUDE_SKILL_DIR}/references/target-types.md`: what counts as a genuine fact per target class, and where the boundary runs through a file rather than around it. Read it when the target isn't an obvious SKILL.md; the fact-vs-constraint test is constant, but what it protects differs by class.
 
@@ -85,11 +85,11 @@ Safety-critical prohibitions ("never edit generated files", "never push to main"
 
 ## Rewriting
 
-List the genuine facts first, marking which are stated absolutely; that list is what verification checks against later. Then write it. Structural findings are the ones that go unexecuted most often, because moving a section feels like a bigger claim than softening a callout, but a file whose shape is wrong stays wrong when only its wording changes.
+List the genuine facts first, marking which are stated absolutely; that list is what verification checks against later. Then write it. A file whose shape is wrong stays wrong when only its wording changes.
 
 **Don't propose; execute.** There is no approval step: asking costs more than reverting would.
 
-Make the rewrite as a series of `Edit`s, even when it touches many rules: a revert to the last commit also discards whatever earlier, uncommitted passes or other sessions left in the file, and `Edit` refuses a stale anchor where a whole-file `Write` silently overwrites. A full `Write` is for a file whose uncommitted diff is entirely your own, after copying it aside, and never when your brief says `Edit` only (20/11/2026: a `refresh-instructions` Pass 3 agent replaced a root `CLAUDE.md` holding two earlier passes' uncommitted output with one `Write`, against its brief).
+Make the rewrite as a series of `Edit`s, even when it touches many rules: a revert to the last commit also discards whatever earlier, uncommitted passes or other sessions left in the file, and `Edit` refuses a stale anchor where a whole-file `Write` silently overwrites. A full `Write` is for a file whose uncommitted diff is entirely your own, after copying it aside, and never when your brief says `Edit` only (story in verifying.md).
 
 **When moving content to a companion:**
 
@@ -109,7 +109,7 @@ Read the rewritten file from the top, whole: the same read as the one that opene
 
 **A count answers "how many survived", never "does this still work".** Identifiers, anchors, rows and bytes all survive a rewrite that reversed the claim around them, and a search for a dropped fact returns zero just as readily when the fact was merely reworded. Empty headings are the same defect in miniature: the heading is exactly what a structural pass preserves.
 
-**Read each rule you wrote against the fact it came from, for certainty.** A hedge ("likely", "not proven", "untested") dropped on the way from a recorded fact to a rule states more than the file measured, and it is a defect to fix before reporting, not a judgement call to flag and keep (03/12/2026: "likely source, not proven" became a bold "Give the client the SiteGiant fix", and the report noted the overreach and kept it). Research on LLM rewrites finds a dropped qualified claim the commonest distortion (66%), with surviving claims drifting toward certainty, and better prompting gaining little: the check, not the brief, catches it (Nnamdi et al., "Epistemic Erosion", https://aclanthology.org/2026.aacl-long.223).
+**Read each rule you wrote against the fact it came from, for certainty.** A hedge ("likely", "not proven", "untested") dropped on the way from a recorded fact to a rule states more than the file measured, and it is a defect to fix before reporting, not a judgement call to flag and keep (story in verifying.md). Research on LLM rewrites finds a dropped qualified claim the commonest distortion (66%), with surviving claims drifting toward certainty, and better prompting gaining little: the check, not the brief, catches it (Nnamdi et al., "Epistemic Erosion", https://aclanthology.org/2026.aacl-long.223).
 
 **Moving content invalidates pointers at both ends.** Inside the file, every "see the X section below" now aims at nothing. Outside it, a fact you pulled up leaves its citation stranded, so after inlining anything, ask which files this one no longer cites, and whether any absorbed fact had machinery behind it. A reference cited by nothing is either content to fold in and delete or a pointer to restore.
 
@@ -121,7 +121,7 @@ Finding the file well-shaped is a legitimate outcome and the one case where the 
 
 ## Authoring Under This Lens
 
-Authoring under this lens differs only in what verification measures against: there is no baseline to diff, so the six-question read runs as you draft and again on the finished file, judged against the file itself. A run ending in an outline has not delivered, the same as an audit ending in strategy.
+Authoring under this lens differs only in what verification measures against: there is no baseline to diff, so the six-question read runs as you draft and again on the finished file, judged against the file itself.
 
 ## Syafiqkit Conventions
 
