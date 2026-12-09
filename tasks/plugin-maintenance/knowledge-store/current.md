@@ -1,5 +1,5 @@
 <!--LLM-CONTEXT
-Status: ✅ Built in 1.578.12 (uncommitted); score-loop 19/20 fresh judge (round 2, from 14); 53 notes, principle plus one example plus one claim each
+Status: ✅ Shipped in 1.578.12 (ea958bf9 on origin/master, 09/12/2026); score-loop 19/20 fresh judge (round 2, from 14); 53 notes, principle plus one example plus one claim each
 Domain: plugin-maintenance / knowledge-store; not here: a designer's feed feeding uiux's redesign recipe → external-guidance
 Gotchas (critical; full list in ## Gotchas below):
   - Agent fact-check verdicts are snippet-level leads: 2 of 2 hand-checked DIFFERS were wrong (09/12/2026)
@@ -13,7 +13,7 @@ Last updated: 2026-12-09
 ## Quick Start (read this first in next session) {#quick-start}
 
 **Next action**: run `/learn-feed` on a second feed on another subject to test the `Subjects:` update path.
-**Current state**: `learn-feed` skill, its schema reference, a `read-summary` Reading Order bullet and registry rows exist in 1.578.12, uncommitted. The store holds 53 notes from a Malaysian business-explainer account (25 with transcripts, the rest captions only).
+**Current state**: `learn-feed` skill, its schema reference, a `read-summary` Reading Order bullet and registry rows exist in 1.578.12, pushed to master as ea958bf9. The store holds 53 notes from a Malaysian business-explainer account (25 with transcripts, the rest captions only).
 **Success looks like**: a later session asked about a sector's pricing or margins reads the index unprompted, quotes the figures as the creator's claims, and skips the store for code, deploy and UI questions.
 **Blocked**: nothing blocked.
 **Gotchas**: agent verdicts are leads, not proof; the whisper `small` model misspells company names, so the caption's spelling wins.
