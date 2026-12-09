@@ -1,6 +1,6 @@
 # Catalogue schema and rubric {#schema}
 
-The schema is the shape of an example block in `../../uiux/references/redesign-recipe.md` § Examples, so a catalogue row can be pasted into the recipe with light editing. Give each haiku agent this file whole.
+The schema is the shape of an example block in `../../uiux/references/redesign-examples.md`, so a catalogue row can be pasted into the recipe with light editing. Give each haiku agent this file whole.
 
 ## Every post: one type line {#types}
 

@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.578.1
+
+**`/uiux` now actually reaches the Ariakit examples from 1.578.0.** A test showed a session reads only the top of the redesign recipe, where those examples were named but not described.
+- The top of the recipe now lists the six details a first draft misses, and says which apply to any screen and which only to desktop and admin screens.
+- The 28 example screens moved out of the recipe into their own file beside it, so the part every `/uiux` pass reads is less than half its old size.
+- It also says to open the example a screen starts from before building. Phone customer screens still start from Mahsa Nasiri's examples; Ariakit's apply to desktop and admin screens.
+- Where the two designers disagree (a tab row too long for the screen, where a delete button lives, corner radius, how the active menu item is marked), `/uiux` picks by the kind of screen.
+- `/learn-designer` handles Instagram carousels and music-only reels correctly, knows which parts of the recipe to update when a third designer is added, and tidies the recipe itself when a merge makes it too long.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing to re-run.
+
 ## 1.578.0
 
 **`/uiux` now designs desktop app shells and admin menus from a second designer, Ariakit (@ariakitjs).** Before, every example in its redesign recipe was a phone screen. Ariakit's 8 designs joined Mahsa Nasiri's 22:

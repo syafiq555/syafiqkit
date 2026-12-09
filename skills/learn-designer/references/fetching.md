@@ -8,7 +8,7 @@ Measured on this plugin's author's Mac: Instagram on 08/12/2026 (one designer, 9
 
 ## Listing {#listing}
 
-**Instagram.** `yt-dlp`'s profile extractor is broken ("Unable to extract data") and the logged-out page lists 12 posts. List from the user's signed-in Chrome instead (`claude-in-chrome` tools): open `https://www.instagram.com/<handle>/`, scroll to the end of the grid, and collect the hrefs matching `a[href*="/p/"], a[href*="/reel/"]`, de-duplicated. The grid stopped at 99 of a stated 135 posts on 08/12/2026: record the profile's post count beside your list and report the gap; it is a limit of the grid, not a coverage miss. Do not call `/api/v1/...` from that page to get the rest (see the skill's ground rules). A profile page reading "Sorry, this page isn't available" is gone or renamed, and "This account is private" shows no grid: either ends the run with that line, since a private feed is not ours to learn from.
+**Instagram.** `yt-dlp`'s profile extractor is broken ("Unable to extract data") and the logged-out page lists 12 posts. List from the user's signed-in Chrome instead (`claude-in-chrome` tools): open `https://www.instagram.com/<handle>/`, scroll to the end of the grid, and collect the hrefs matching `a[href*="/p/"], a[href*="/reel/"]`, de-duplicated. The grid stopped at 99 of a stated 135 posts on 08/12/2026: record the profile's post count beside your list and report the gap; it is a limit of the grid, not a coverage miss. Do not call `/api/v1/...` from that page to get the rest: it routes the traffic through the user's account, and an auto-mode safety check refused it once (08/12/2026). A profile page reading "Sorry, this page isn't available" is gone or renamed, and "This account is private" shows no grid: either ends the run with that line, since a private feed is not ours to learn from.
 
 **TikTok.** No login needed:
 
@@ -23,7 +23,7 @@ It listed 250 of 250 requested on a large profile, with no cap seen. Some profil
 Before downloading any media, get every caption in one pass:
 
 - **TikTok:** `yt-dlp --flat-playlist --print "%(url)s	%(duration)s	%(description)s" "https://www.tiktok.com/@<handle>" > captions.tsv` (tab-separated; use `description`, since `title` cuts the caption at about 70 characters). A caption with line breaks spills onto extra lines: a line not starting with `https://` belongs to the post above it.
-- **Instagram:** `yt-dlp -i --ignore-no-formats-error --sleep-requests 1 --skip-download --write-thumbnail --write-info-json -o "%(id)s/%(playlist_index)s.%(ext)s" <link>` per post link, then read `description` from any `.info.json` in the post's folder. This pass is cheap (about 120 KB a post, 09/12/2026) and already holds a carousel's slides as its thumbnails, so for Instagram the full fetch below only adds the video of reels. `NA` in a file name is a single post with no slide index.
+- **Instagram:** `yt-dlp -i --ignore-no-formats-error --sleep-requests 1 --skip-download --write-thumbnail --write-info-json -o "%(id)s/%(playlist_index)s.%(ext)s" <link>` per post link, then read `description` from any `.info.json` in the post's folder. This pass is cheap (about 120 KB a post, 09/12/2026) and already holds a carousel's slides as its thumbnails, so for Instagram the full fetch below only adds the video of reels. `NA` in a file name is a single post with no slide index. A carousel's slides do not land in the post's folder: each comes down in a folder named after its own slide id, and the post's folder holds only a `0.info.json` (09/12/2026). Regroup them before cataloguing by each slide's `playlist_id` (the post code) and `playlist_index` (its order) in its `.info.json`, or a carousel reads as empty and its slides as unknown posts.
 
 ## Per post {#per-post}
 
@@ -33,7 +33,7 @@ Before downloading any media, get every caption in one pass:
 yt-dlp -i --ignore-no-formats-error --write-thumbnail --write-info-json -o "%(id)s/%(playlist_index)s.%(ext)s" <link>
 ```
 
-An image carousel errors "No video formats found" once per slide, but the thumbnails it writes are the slides. A reel downloads as `.mp4`. The caption is `description` in the `.info.json`.
+An image carousel errors "No video formats found" once per slide, but the thumbnails it writes are the slides, each in its own folder (§ Captions first). A reel downloads as `.mp4`. The caption is `description` in the `.info.json`.
 
 **TikTok**, every post link, slideshow or video:
 
@@ -48,6 +48,7 @@ A slideshow comes down as `<id>_01.jpg`, `_02.jpg`... plus its `.mp3`; a video a
 - **Contact sheet**: 12 frames, evenly spaced, in one image: `ffmpeg -i v.mp4 -vf "fps=12/<seconds>,scale=360:-1,tile=4x3" -frames:v 1 sheet.jpg` (get `<seconds>` from `ffprobe -v error -show_entries format=duration -of csv=p=0 v.mp4`). This `ffmpeg` may lack `drawtext`, so label frames by grid position, not on-frame text. For measuring sizes, pull single full-resolution frames instead (`-ss <t> -frames:v 1`).
 - **Transcript**: pull the audio first (`ffmpeg -i v.mp4 -vn -ac 1 -ar 16000 v.wav`; some transcribers reject `.mp4`), then transcribe the whole file, never slices under about 5 seconds, which come back as invented text. A slideshow's `.mp3` is usually music: skip it unless it has speech.
 - Check a transcribed quote against the frames before using it: Whisper misheard "row" as "role" on 08/12/2026.
+- **A reel set to music has no voiceover**: Whisper returns nothing or a made-up line (a music-only reel came back as "Oct. 20, 2020 you", 09/12/2026). The words on screen are then the designer's voice, so the agents read them from the frames, and the brief says so. A feed where most reels are music (a component library's) needs larger frames for small on-screen text than the 360px contact sheet gives.
 
 ## When a fetch fails {#failures}
 

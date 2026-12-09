@@ -1,5 +1,5 @@
 <!--LLM-CONTEXT
-Status: ✅ Grading method proven on sources #1 to #21; verdicts live in the decisions files
+Status: ✅ Grading method proven on sources #1 to #22; verdicts live in the decisions files
 Domain: plugin-maintenance/external-guidance; not here: skill-density and condense decisions → ../doc-condensation/
 Gotchas (critical; full list in ## Critical Gotchas below):
   - A generic-advice claim describes a different system: match its assumed dynamics before weighing it (D55)
@@ -9,18 +9,18 @@ Related:
   - ../agent-architecture/current.md (sibling feature: agent delegation + verification rigor)
   - ../madr-structure/current.md (sibling feature: the MADR format itself)
   - ../output-style-hook/current.md (sibling feature: the ayghri/i-have-adhd source: findings adopted, structure rejected)
-Last updated: 2026-12-09 (source #21 graded; index condensed, pass 2)
+Last updated: 2026-12-09 (source #22: Ariakit merged into the redesign recipe)
 -->
 
 # Plugin Maintenance: Evaluating External Guidance
 
 ## Quick Start (read this first in next session) {#quick-start}
 
-**Where we are**: Outside guidance is judged per claim against measured local evidence: adopt, already adopted, reject or unverified, each with the command or ADR that decided it. A usable artifact also gets a build decision (depend / adapt / build) per capability. Sources #1 to #21 are graded; the record is under Sources graded and in the decisions files.
+**Where we are**: Outside guidance is judged per claim against measured local evidence: adopt, already adopted, reject or unverified, each with the command or ADR that decided it. A usable artifact also gets a build decision (depend / adapt / build) per capability. Sources #1 to #22 are graded; the record is under Sources graded and in the decisions files.
 
 **Immediate next actions** (independent; any order):
 1. Reply to the consumer on their sequencing question (companion dirs first). Draft under Next Steps; Syafiq sends it, since who they are is not recorded here. It is ready to send (1.437.1 shipped long ago).
-2. Re-run the `learn-designer` headless test on the final version (Next Steps, From source #20).
+2. Test `learn-designer`'s over-50 pause and installed-copy handling headless (Next Steps, Checks to run); the rest was exercised by the Ariakit run (source #22).
 3. Re-read source #6's facts against the live pages before relying on them; each carries its page and read date, the only part that ages.
 
 **Blocked**: none recorded.
@@ -66,6 +66,8 @@ Source #18 (2026-12-05) was a reel listing nine single-purpose galleries, plus a
 Source #19 (2026-12-07) was a reel of inspiration sites in nine crafts (components, text animation, fonts, 3D and scroll, colours, sections, backgrounds, general, sounds). 15 new sites went into `uiux/references/case-study-research.md` § Sources by craft, which `uiux`'s research dispatch and its motion routing now point to; five were already listed, and three (Kawaii Design, Animation Dictionary, Super Visuals) had no address found. A headless Sonnet run of `uiux` on a landing-page prompt opened the section. Nothing is open (`decisions/source-19-craft-sources-reel.md`).
 
 Source #20 (2026-12-08) was a designer's whole Instagram, @uidesignmahsa: 99 of 135 posts pulled (22 app redesigns, the rest tools, tips and personal), catalogued by eight haiku agents from images, reel frames and Whisper transcripts. Her method became a standing rule in `uiux` for every pass, admin screens included with the extras trimmed (Syafiq's call): name what is wrong, a "so you can" job per fix, the subject, its one action and the deciding figure lead. `uiux/references/redesign-recipe.md` holds a screen-and-job lookup, the seven steps with admin forms (Carbon, Atlassian, NN/g quoted), her measured sizes, the 22 examples and a worked admin example; her look is the light-only `glance-first` style for the `consumer` and `wallet` kinds. Shipped as 1.575.0 and 1.575.1; score loop fresh 20/20 in round 8, then applied to four GB Mart screens. Open: the ceiling ideas in the decision record's § Left. Details in `decisions/source-20-mahsa-redesigns.md`.
+
+Source #22 (2026-12-09) was the first real `learn-designer` run, on Ariakit's Instagram (@ariakitjs, a React component library): 47 of 47 posts listed from signed-in Chrome, typed by caption, 12 fetched (most reels are music with the words on screen), catalogued by two haiku agents into 8 designs (2 fixes of a Claude draft, 6 concepts). It made the recipe's first merge: look and showing sections per designer, 7 desktop and admin blocks, a "Details a first pass misses" table (their fixing-Claude series), and four "Choose by scenario" lines where the designers disagree (tab overflow, where a delete lives, radius, active item). Fresh judges 17, 15, 18/20; a headless `uiux` run on a test admin page read the recipe's first 70 lines only, yet switched to Ariakit's scrolling tabs "because open records can keep growing", so the checklist got a pointer near the top. Shipped as 1.578.0; 1.578.1 then listed the six details above the steps table and, through a `refresh-instructions` pass, split the 28 example blocks into `uiux/references/redesign-examples.md` (recipe 58 KB to 26 KB, examples file 34 KB), checked by a four-task reader walk (all pass). Open: 35 posts typed from captions alone, among them component reels that may hold screens.
 
 Source #21 (2026-12-09) was two Anthropic talks: "Prompting 101" (reached through an Instagram repost that mislabelled it as Claude Code tips; beginner material, nothing graded) and "Prompting for Agents", read whole from its captions. Ten of its eleven claims were already covered. The gap: research-agent briefs had no stop. `haiku` now briefs every research agent with a finish line, a search budget (5 simple, up to 15 hard), a gap rule and a per-result judgement, and `uiux`, `read-summary` and `update-plugin` name it in their own briefs (1.576.1 to 1.576.4). Details in `decisions/source-21-prompting-for-agents.md`.
 
@@ -207,8 +209,8 @@ Step 2's corpus measurement is where a verdict is won or lost, and its traps (a 
 - [ ] Their sequencing call (build companion dirs first, as the prerequisite unblocking 5 of 6 routing verdicts) is sound and unanswered. Reply to them (grading of their findings: `decisions/applying-verdicts.md#D-consumer-22-graded`). Draft: "Your pick was right: create `.claude-companions/` first, then run `condense-claude-md` on each of your three CLAUDE.md files, which moves sections into companions. Of your 14 findings on the plugin itself, 10 were already handled by later releases, two we kept on purpose, and two were real and are now fixed (`hobby-review`'s gate count, `brainstorming`'s over-broad trigger). Update the plugin to 1.437.1 or later to pick those up." 1.437.1 has shipped, so it can go now.
 
 ### Checks to run
-- [ ] `learn-designer` (built 09/12/2026, 1.576.0; `decisions/source-20-mahsa-redesigns.md#learn-designer`): re-run the headless test on the final version, since the passing run (@johnathan.ux) predates the over-50 pause, the installed-copy handling and the round-2 fixes. Load the plugin from a throwaway copy (`rsync` the checkout to `/tmp`, `--plugin-dir` there), since the run edits the recipe.
-- [ ] The recipe still holds one designer: the headless run's 29 Johnathan blocks lived only in its throwaway copy. Run `learn-designer` for real on a designer Syafiq picks to make the first merge (it also exercises `merging.md` § The first merge after Mahsa).
+- [ ] `learn-designer` (built 09/12/2026, 1.576.0; `decisions/source-20-mahsa-redesigns.md#learn-designer`): the real Ariakit run (source #22) exercised the final version on a source checkout with 12 posts to fetch, so the over-50 pause and the installed-copy handling are still untested. Test them headless from a throwaway copy (`rsync` the checkout to `/tmp`, `--plugin-dir` there), since the run edits the recipe.
+- [ ] Ariakit's 35 caption-typed posts (tabs in detail, checkbox and checkbox-card recipes, text field, breadcrumbs, tooltips) were never opened; a follow-up `learn-designer` run on those codes may add screens to the recipe.
 - [ ] The research-agent rule holds on one test prompt only (n=1 per version, a pricing comparison). Worth one more headless run on a different research shape (a `/uiux` case study) before calling it settled; `haiku/SKILL.md` sits at 4,997 of 5,000 tokens, so the next rule there needs a trim first (`decisions/source-21-prompting-for-agents.md#checks`).
 
 ### Unbuilt ideas
