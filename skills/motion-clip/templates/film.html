@@ -103,6 +103,7 @@ function start() {
     if (sc.ratio != null && !(Number(sc.ratio) > 0)) throw new Error('STORY.showcase.ratio must be a positive number (width over height)');
     if (sc.to - sc.from < 2) throw new Error('STORY.showcase needs at least 2 s between from and to');
   }
+  if (STORY.announce) validateAnnounce(STORY.announce);
   STORY.photos.forEach((p, i) => {
     if (!p || !p.file || !(Number(p.to) > Number(p.from))) throw new Error(`STORY.photos[${i}] needs a file, and numeric from and to with to after from`);
   });
@@ -168,6 +169,10 @@ function start() {
   STORY.photos.forEach((p, i) => loads.push(load(`photo${i}`, p.file)));
   if (STORY.products) STORY.products.files.forEach((f, i) => loads.push(load(`product${i}`, f)));
   if (STORY.showcase) STORY.showcase.files.forEach((f, i) => loads.push(load(`showcase${i}`, f)));
+  (STORY.announce?.pieces || []).forEach((p, i) => {
+    if (p.kind === 'photo') loads.push(load(`announce${i}`, p.file));
+    if (p.kind === 'bubbles') (p.files || []).forEach((f, j) => { if (f) loads.push(load(`announce${i}_${j}`, f)); });
+  });
   if (STORY.opening?.logo) loads.push(load('openingLogo', STORY.opening.logo));
   if (STORY.credit?.file) loads.push(load('creditLogo', STORY.credit.file));
   if (STORY.outro?.logo) loads.push(load('outroLogo', STORY.outro.logo));
@@ -1954,6 +1959,384 @@ function showcaseCards(t, { sc, pics, n, ratio, enter, leave, kind }) {
   }
 }
 
+const ANN_KINDS = ['card', 'tabs', 'tag', 'count', 'bubbles', 'sticker', 'title', 'photo'];
+const ANN_SHAPES = ['star', 'burst', 'heart', 'tick', 'confetti', 'badge'];
+const ANN_EMOJI = /(?![©®™])\p{Extended_Pictographic}|\p{Regional_Indicator}|[0-9#*]\uFE0F?\u20E3/u;
+let annShadow = '#000000';
+
+function mixColor(a, b, p) {
+  const x = rgbOf(color(a)), y = rgbOf(color(b));
+  return `rgb(${x.map((v, i) => Math.round(lerp(v, y[i], p))).join(',')})`;
+}
+
+function validateAnnounce(a) {
+  if (!Number.isFinite(Number(a.from)) || !(Number(a.to) > Number(a.from))) throw new Error('STORY.announce needs numeric from and to with to after from');
+  if (!Array.isArray(a.pieces) || !a.pieces.length) throw new Error('STORY.announce.pieces must be a list with at least one piece');
+  a.camera = a.camera || [];
+  a.camera.forEach((k, i) => { if (!k || !Number.isFinite(Number(k.at))) throw new Error(`STORY.announce.camera[${i}] needs a numeric at (and optional x, y as fractions of the frame, z as zoom)`); });
+  if (!Array.isArray(a.labels) || !a.labels.length) throw new Error('STORY.announce.labels is required: list every real label the product shows on a piece (feature name, button text), so the render can refuse invented words');
+  a.pieces.forEach((p, i) => {
+    if (!p || !ANN_KINDS.includes(p.kind) || !Number.isFinite(Number(p.at))) throw new Error(`STORY.announce.pieces[${i}] needs a kind (${ANN_KINDS.join(', ')}) and a numeric at`);
+    if (p.out != null && !(Number(p.out) > Number(p.at))) throw new Error(`STORY.announce.pieces[${i}].out must come after at`);
+    if (p.kind === 'sticker' && p.shape != null && !ANN_SHAPES.includes(p.shape)) throw new Error(`STORY.announce.pieces[${i}].shape must be one of ${ANN_SHAPES.join(', ')}, got "${p.shape}"`);
+    if (p.kind === 'photo' && !p.file) throw new Error(`STORY.announce.pieces[${i}] is a photo and needs a file`);
+    const spoken = [p.text, p.label, p.title, ...(p.items || []), ...(p.rows || []).flatMap((r) => [r.label, r.cta, r.badge])].filter(Boolean);
+    const words = spoken.join(' ');
+    for (const word of spoken) if (!a.labels.includes(word)) throw new Error(`STORY.announce.pieces[${i}] shows "${word}", which is not in announce.labels; a piece may only carry a real label from the product, so add it to labels if the product really says it, or turn it into a skeleton bar`);
+    if (p.kind === 'count' && !String(p.source || '').trim()) throw new Error(`STORY.announce.pieces[${i}] is a count and needs a source: where the figure ${p.to} comes from (a number the user gave or the product shows)`);
+    if (p.kind === 'count' && /^placeholder/i.test(String(p.source))) console.warn(`STORY.announce.pieces[${i}] counts to ${p.to} with a placeholder source: replace it with a figure the user gave or the product shows before this film goes out`);
+    if (ANN_EMOJI.test(words) && a.emoji !== true) throw new Error(`STORY.announce.pieces[${i}] uses an emoji; platform emoji look different on every app, so draw a sticker shape instead, or set announce.emoji to true only when the brief says the film is for WhatsApp or chat`);
+  });
+}
+
+function annCamera(a, t) {
+  let s = { x: 0.5, y: 0.5, z: 1 };
+  a.camera.forEach((key, i) => {
+    const k = L.vertical && key.tall ? { ...key, ...key.tall } : key;
+    const p = i === 0 && Number(k.at) <= Number(a.from) ? 1 : smooth(t - Number(k.at));
+    s = { x: lerp(s.x, k.x ?? 0.5, p), y: lerp(s.y, k.y ?? 0.5, p), z: Math.exp(lerp(Math.log(s.z), Math.log(k.z ?? 1), p)) };
+  });
+  return s;
+}
+
+function annBlock(w, h, r, fill) {
+  const d = Math.max(3 * K, Math.min(w, h) * 0.05);
+  g.fillStyle = annShadow;
+  roundRect(-w / 2 + d, -h / 2 + d, w, h, r);
+  g.fill();
+  g.fillStyle = fill;
+  roundRect(-w / 2, -h / 2, w, h, r);
+  g.fill();
+}
+
+function annBar(x, y, w, h) {
+  g.fillStyle = color('line');
+  roundRect(x, y - h / 2, w, h, h / 2);
+  g.fill();
+}
+
+function annText(text, x, y, size, fill, opts = {}) {
+  g.font = font(size, opts.heading !== false);
+  g.textAlign = opts.align || 'left';
+  g.textBaseline = 'middle';
+  g.fillStyle = fill;
+  g.fillText(text, x, y);
+}
+
+function annCard(p) {
+  const w = (p.w ?? 560) * K, pad = w * 0.045, rowH = w * 0.2;
+  const rows = p.rows || [];
+  const titleH = p.title ? w * 0.19 : 0;
+  const h = pad * 2 + titleH + rows.length * rowH;
+  annBlock(w, h, w * 0.06, color('surface'));
+  let y = -h / 2 + pad;
+  if (p.title) {
+    annText(p.title, -w / 2 + pad * 1.4, y + titleH / 2, w * 0.1, color('ink'));
+    if (p.plus) {
+      g.fillStyle = color('accent');
+      g.beginPath();
+      g.arc(w / 2 - pad * 1.4 - w * 0.04, y + titleH / 2, w * 0.045, 0, Math.PI * 2);
+      g.fill();
+      g.fillStyle = color('surface');
+      g.fillRect(w / 2 - pad * 1.4 - w * 0.04 - w * 0.02, y + titleH / 2 - w * 0.004, w * 0.04, w * 0.008);
+      g.fillRect(w / 2 - pad * 1.4 - w * 0.04 - w * 0.004, y + titleH / 2 - w * 0.02, w * 0.008, w * 0.04);
+    }
+    y += titleH;
+  }
+  rows.forEach((row, i) => {
+    const top = y + i * rowH, mid = top + rowH / 2;
+    if (row.highlight) {
+      g.fillStyle = color('accent');
+      roundRect(-w / 2 + pad * 0.5, top + rowH * 0.06, w - pad, rowH * 0.88, rowH * 0.3);
+      g.fill();
+    }
+    const ink = row.highlight ? color('surface') : color('ink');
+    let left = -w / 2 + pad * 1.4;
+    if (row.thumb) {
+      const side = rowH * 0.66;
+      g.fillStyle = color(row.thumb);
+      roundRect(left, mid - side / 2, side, side, side * 0.22);
+      g.fill();
+      g.fillStyle = color('surface');
+      g.beginPath();
+      g.arc(left + side * 0.5, mid - side * 0.08, side * 0.16, 0, Math.PI * 2);
+      g.fill();
+      g.beginPath();
+      g.ellipse(left + side * 0.5, mid + side * 0.34, side * 0.26, side * 0.16, 0, Math.PI, 0);
+      g.fill();
+      left += side + pad * 0.9;
+    }
+    const bars = row.bars ?? (row.label ? 1 : 2);
+    annText(row.label || '', left, row.label && bars ? mid - rowH * 0.14 : mid, rowH * 0.27, ink, { heading: false });
+    for (let b = 0; b < bars; b++) annBar(left, mid + rowH * (row.label ? 0.17 : -0.1) + b * rowH * 0.2, w * (b ? 0.26 : 0.38), rowH * 0.09);
+    if (row.cta) {
+      const cw = w * 0.2, ch = rowH * 0.42;
+      g.fillStyle = color('accent');
+      roundRect(w / 2 - pad * 1.4 - cw, mid - ch / 2, cw, ch, ch / 2);
+      g.fill();
+      annText(row.cta, w / 2 - pad * 1.4 - cw / 2, mid, ch * 0.46, color('surface'), { align: 'center' });
+    }
+    if (row.badge) annText(row.badge, w / 2 - pad * 1.4, mid, rowH * 0.2, color('accent'), { align: 'right', heading: false });
+  });
+}
+
+function annGlyph(name, x, y, r) {
+  g.beginPath();
+  if (name === 'home') {
+    g.moveTo(x - r, y + r * 0.1); g.lineTo(x, y - r); g.lineTo(x + r, y + r * 0.1);
+    g.moveTo(x - r * 0.7, y - r * 0.1); g.lineTo(x - r * 0.7, y + r); g.lineTo(x + r * 0.7, y + r); g.lineTo(x + r * 0.7, y - r * 0.1);
+  } else if (name === 'search') {
+    g.arc(x - r * 0.15, y - r * 0.15, r * 0.7, 0, Math.PI * 2);
+    g.moveTo(x + r * 0.38, y + r * 0.38); g.lineTo(x + r, y + r);
+  } else if (name === 'plus') {
+    g.moveTo(x - r, y); g.lineTo(x + r, y); g.moveTo(x, y - r); g.lineTo(x, y + r);
+  } else if (name === 'chat') {
+    roundRectPath(x - r, y - r * 0.85, r * 2, r * 1.5, r * 0.45);
+    g.moveTo(x - r * 0.3, y + r * 0.65); g.lineTo(x - r * 0.6, y + r); g.lineTo(x - r * 0.05, y + r * 0.65);
+  } else if (name === 'person') {
+    g.arc(x, y - r * 0.4, r * 0.45, 0, Math.PI * 2);
+    g.moveTo(x - r * 0.9, y + r); g.quadraticCurveTo(x, y - r * 0.3, x + r * 0.9, y + r);
+  } else g.arc(x, y, r, 0, Math.PI * 2);
+  g.stroke();
+}
+
+function annTabs(p) {
+  const w = (p.w ?? 640) * K, h = w * 0.17, items = p.items || [], step = w / Math.max(1, items.length);
+  annBlock(w, h, h * 0.3, color('surface'));
+  items.forEach((label, i) => {
+    const cx = -w / 2 + step * (i + 0.5), on = i === (p.active ?? -1);
+    g.strokeStyle = on ? color('accent') : color('inkMuted');
+    g.lineWidth = Math.max(2, w * 0.006);
+    g.lineCap = 'round';
+    g.lineJoin = 'round';
+    annGlyph((p.icons || [])[i], cx, -h * 0.13, h * 0.17);
+    annText(label, cx, h * 0.27, h * 0.15, on ? color('ink') : color('inkMuted'), { align: 'center', heading: on });
+  });
+}
+
+function annTag(p) {
+  const size = (p.size ?? 64) * K;
+  g.font = font(size, true);
+  const w = g.measureText(p.text).width + size * 1.1, h = size * 1.5;
+  annBlock(w, h, h * 0.3, color(p.bg || 'ink'));
+  annText(p.text, 0, size * 0.04, size, color(p.color || 'accent'), { align: 'center' });
+}
+
+function annCount(p, t) {
+  const size = (p.size ?? 56) * K, from = p.from ?? 0, to = p.to ?? 10;
+  const run = easeInOut((t - Number(p.at) - 0.4) / (p.dur ?? 1.6));
+  const value = Math.round(lerp(from, to, run));
+  g.font = font(size, true);
+  const label = p.label || '';
+  const widest = g.measureText(String(Math.max(from, to))).width;
+  const gap = size * 0.9, w = g.measureText(label).width + gap + widest + size * 1.2, h = size * 1.55;
+  annBlock(w, h, h / 2, color(p.bg || 'surface'));
+  annText(label, -w / 2 + size * 0.6, size * 0.04, size, color(p.color || 'ink'));
+  annText(String(value), w / 2 - size * 0.6, size * 0.04, size, color(p.numberColor || 'ink'), { align: 'right', heading: false });
+}
+
+const ANN_SKIN = ['#F2C6A0', '#C98A5B', '#8D5A3B', '#E8B98A'];
+const ANN_HAIR = ['#2B1B12', '#5A3825', '#141414', '#B5651D'];
+
+function annPersonFace(r, tone, index = 0) {
+  const skin = ANN_SKIN[index % ANN_SKIN.length], hair = ANN_HAIR[(index * 3 + 1) % ANN_HAIR.length];
+  g.fillStyle = mixColor(tone, 'surface', 0.45);
+  g.fillRect(-r, -r, r * 2, r * 2);
+  g.fillStyle = tone;
+  g.beginPath();
+  g.ellipse(0, r * 0.95, r * 0.8, r * 0.55, 0, 0, Math.PI * 2);
+  g.fill();
+  g.fillStyle = skin;
+  g.fillRect(-r * 0.14, r * 0.2, r * 0.28, r * 0.3);
+  g.beginPath();
+  g.arc(0, -r * 0.1, r * 0.46, 0, Math.PI * 2);
+  g.fill();
+  g.fillStyle = hair;
+  g.beginPath();
+  g.arc(0, -r * 0.18, r * 0.5, Math.PI * 1.02, Math.PI * 1.98);
+  g.closePath();
+  g.fill();
+  g.fillStyle = color('ink');
+  g.beginPath();
+  g.arc(-r * 0.17, -r * 0.08, r * 0.045, 0, Math.PI * 2);
+  g.arc(r * 0.17, -r * 0.08, r * 0.045, 0, Math.PI * 2);
+  g.fill();
+  g.strokeStyle = color('ink');
+  g.lineWidth = Math.max(1.5, r * 0.045);
+  g.lineCap = 'round';
+  g.beginPath();
+  g.arc(0, r * 0.03, r * 0.17, 0.2 * Math.PI, 0.8 * Math.PI);
+  g.stroke();
+}
+
+function annBubbles(p, t, index) {
+  const spots = p.spots || [];
+  const tones = p.colors || ['accent', 'accentSoft', 'highlight'];
+  spots.forEach((spot, i) => {
+    const e = playful(t - Number(p.at) - i * (p.every ?? 0.14));
+    if (e <= 0) return;
+    const r = (spot[2] ?? 62) * K, bob = Math.sin(t * 2.2 + i * 1.7) * r * 0.05;
+    const pic = img[`announce${index}_${i}`];
+    g.save();
+    g.translate(spot[0] * W, spot[1] * H + bob);
+    g.scale(clamp(e, 0, 1.15), clamp(e, 0, 1.15));
+    g.fillStyle = annShadow;
+    g.beginPath();
+    g.arc(r * 0.06, r * 0.06, r, 0, Math.PI * 2);
+    g.fill();
+    g.beginPath();
+    g.arc(0, 0, r, 0, Math.PI * 2);
+    g.clip();
+    if (pic) {
+      const k = Math.max(r * 2 / pic.naturalWidth, r * 2 / pic.naturalHeight);
+      g.drawImage(pic, -pic.naturalWidth * k / 2, -pic.naturalHeight * k / 2, pic.naturalWidth * k, pic.naturalHeight * k);
+    } else annPersonFace(r, color(tones[i % tones.length]), i);
+    g.restore();
+  });
+}
+
+function annShapePath(shape, s) {
+  g.beginPath();
+  if (shape === 'star' || shape === 'burst') {
+    const points = shape === 'star' ? 5 : 12, inner = shape === 'star' ? 0.45 : 0.72;
+    for (let i = 0; i < points * 2; i++) {
+      const rad = s * (i % 2 ? inner : 1), a = -Math.PI / 2 + (i * Math.PI) / points;
+      g[i ? 'lineTo' : 'moveTo'](Math.cos(a) * rad, Math.sin(a) * rad);
+    }
+    g.closePath();
+  } else if (shape === 'heart') {
+    g.moveTo(0, s * 0.85);
+    g.bezierCurveTo(-s * 1.3, s * 0.1, -s * 0.8, -s * 0.9, 0, -s * 0.35);
+    g.bezierCurveTo(s * 0.8, -s * 0.9, s * 1.3, s * 0.1, 0, s * 0.85);
+    g.closePath();
+  } else {
+    g.arc(0, 0, s, 0, Math.PI * 2);
+  }
+}
+
+function annSticker(p) {
+  const s = (p.size ?? 90) * K / 2, fill = color(p.color || 'accent');
+  if (p.text) {
+    g.font = `${s * 2}px sans-serif`;
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.fillText(p.text, 0, 0);
+    return;
+  }
+  const shape = p.shape || 'star';
+  if (shape === 'confetti') {
+    const tones = p.colors || ['accent', 'ink', 'surface', 'danger'];
+    for (let i = 0; i < 9; i++) {
+      const a = (i / 9) * Math.PI * 2 + 0.4, d = s * (0.55 + 0.45 * ((i * 7) % 3) / 2);
+      g.save();
+      g.translate(Math.cos(a) * d, Math.sin(a) * d);
+      g.rotate(a * 2);
+      g.fillStyle = color(tones[i % tones.length]);
+      if (i % 3 === 0) { g.beginPath(); g.arc(0, 0, s * 0.15, 0, Math.PI * 2); g.fill(); } else g.fillRect(-s * 0.22, -s * 0.08, s * 0.44, s * 0.16);
+      g.restore();
+    }
+    return;
+  }
+  g.save();
+  g.translate(s * 0.07, s * 0.07);
+  annShapePath(shape, s);
+  g.fillStyle = annShadow;
+  g.fill();
+  g.restore();
+  annShapePath(shape, s);
+  g.fillStyle = fill;
+  g.fill();
+  if (shape === 'tick') {
+    g.strokeStyle = color('surface');
+    g.lineWidth = s * 0.22;
+    g.lineCap = 'round';
+    g.lineJoin = 'round';
+    g.beginPath();
+    g.moveTo(-s * 0.4, 0);
+    g.lineTo(-s * 0.1, s * 0.3);
+    g.lineTo(s * 0.45, -s * 0.28);
+    g.stroke();
+  }
+  if (shape === 'badge') {
+    g.strokeStyle = color('surface');
+    g.lineWidth = s * 0.1;
+    g.beginPath();
+    g.arc(0, 0, s * 0.72, 0, Math.PI * 2);
+    g.stroke();
+  }
+}
+
+function annPhoto(p, index) {
+  const pic = img[`announce${index}`];
+  const w = (p.w ?? 520) * K, h = (p.h ?? 340) * K;
+  annBlock(w, h, w * 0.05, color('surface'));
+  if (!pic) return;
+  g.save();
+  roundRect(-w / 2, -h / 2, w, h, w * 0.05);
+  g.clip();
+  const k = Math.max(w / pic.naturalWidth, h / pic.naturalHeight);
+  g.drawImage(pic, -pic.naturalWidth * k / 2, -pic.naturalHeight * k / 2, pic.naturalWidth * k, pic.naturalHeight * k);
+  g.restore();
+}
+
+function annPiece(p, i, t) {
+  const at = Number(p.at);
+  if (t < at) return;
+  const out = p.out != null ? easeIn((t - Number(p.out)) / 0.25) : 0;
+  const e = playful(t - at), alpha = clamp(e * 2) * (1 - out);
+  if (alpha <= 0.02) return;
+  if (p.kind === 'bubbles') {
+    g.save();
+    g.globalAlpha = 1 - out;
+    annBubbles(p, t, i);
+    g.restore();
+    return;
+  }
+  if (p.kind === 'title') {
+    const size = (p.size ?? 120) * K;
+    revealLine(p.text, p.x != null ? p.x * W : W / 2, (p.y ?? 0.5) * H, size, color(p.color || 'ink'), at, p.out ?? null, t, { align: 'center', maxWidth: W * 0.88 });
+    return;
+  }
+  const lift = p.kind === 'sticker' || p.kind === 'tag' ? 0.02 : 0.05;
+  g.save();
+  g.globalAlpha = alpha;
+  g.translate((p.x ?? 0.5) * W, (p.y ?? 0.5) * H + (1 - clamp(e)) * H * lift);
+  g.rotate(((p.rot ?? 0) * Math.PI) / 180 * (0.4 + 0.6 * clamp(e)));
+  const s = (p.scale ?? 1) * (0.7 + 0.3 * clamp(e, 0, 1.2));
+  const fit = L.vertical ? 1.3 : 1;
+  g.scale(s * fit, s * fit);
+  if (p.kind === 'card') annCard(p);
+  else if (p.kind === 'tabs') annTabs(p);
+  else if (p.kind === 'tag') annTag(p);
+  else if (p.kind === 'count') annCount(p, t);
+  else if (p.kind === 'sticker') annSticker(p);
+  else if (p.kind === 'photo') annPhoto(p, i);
+  g.restore();
+}
+
+function announce(t) {
+  const a = STORY.announce;
+  if (!a || t < Number(a.from) || t > Number(a.to) + 0.4) return;
+  const bg = color(a.bg || 'page');
+  annShadow = a.shadow ? color(a.shadow) : mixColor(bg, 'ink', 0.16);
+  const leave = easeIn((t - Number(a.to)) / 0.4);
+  const enter = Number(a.from) <= 0 ? 1 : clamp(smooth(t - Number(a.from)));
+  g.save();
+  g.globalAlpha = enter * (1 - leave);
+  g.fillStyle = bg;
+  g.fillRect(0, 0, W, H);
+  const cam = annCamera(a, t);
+  g.translate(W / 2, H / 2);
+  g.scale(cam.z, cam.z);
+  g.translate(-cam.x * W, -cam.y * H);
+  a.pieces.forEach((p, i) => { if (!p.fixed) annPiece(p, i, t); });
+  g.restore();
+  g.save();
+  g.globalAlpha = enter * (1 - leave);
+  a.pieces.forEach((p, i) => { if (p.fixed) annPiece(p, i, t); });
+  g.restore();
+}
+
 function motionAt(t) {
   const d = 1 / 60;
   const a = camera(t), b = camera(t + d);
@@ -1962,6 +2345,10 @@ function motionAt(t) {
   m += Math.abs(smooth(t + d - STORY.device.enter) - smooth(t - STORY.device.enter));
   m += Math.abs(easeIn((t + d - STORY.device.leave) / 0.45) - easeIn((t - STORY.device.leave) / 0.45));
   for (const p of STORY.photos) if (t > p.from && t < p.from + 0.8) m += Math.abs(spring(t + d - p.from, 120, 22) - spring(t - p.from, 120, 22));
+  if (STORY.announce && t >= Number(STORY.announce.from) && t <= Number(STORY.announce.to)) {
+    const c0 = annCamera(STORY.announce, t), c1 = annCamera(STORY.announce, t + d);
+    m += Math.abs(Math.log(c0.z / c1.z)) * 2 + Math.abs(c0.x - c1.x) + Math.abs(c0.y - c1.y);
+  }
   return m;
 }
 
@@ -3097,6 +3484,7 @@ function drawFrame(t) {
   bubbles(t);
   drawDevice(t);
   showcase(t);
+  announce(t);
   captions(t);
   counters(t);
   photos(t);
@@ -3161,6 +3549,14 @@ function buildCues() {
     ending: s.lockup ? s.lockup.at : undefined,
   };
   for (const c of s.cards) cues.whooshes.push({ at: Math.max(0, Number(c.from) - 0.1), length: 0.3, rising: true, gain: 0.05, pan: 0.15 });
+  if (s.announce) {
+    const a = s.announce;
+    for (const p of a.pieces) {
+      if (['tag', 'sticker', 'photo'].includes(p.kind)) cues.taps.push(Math.round(Number(p.at) * 1000) / 1000);
+      if (p.kind === 'count') cues.chimes.push({ at: Number(p.at) + 0.4 + (p.dur ?? 1.6), note: 79, gain: 0.08, length: 1.2 });
+    }
+    for (const k of a.camera) if (Number(k.at) > Number(a.from) + 0.2) cues.whooshes.push({ at: Number(k.at) - 0.1, length: 0.4, rising: true, gain: 0.06 });
+  }
   if (s.outro) {
     cues.whooshes.push({ at: s.outro.at - 0.15, length: 0.55, rising: true, gain: 0.09 });
     cues.chimes.push({ at: s.outro.at + 0.45, note: 84, gain: 0.08, length: 1.4 });

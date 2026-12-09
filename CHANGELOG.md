@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.578.18
+
+**`/motion-clip` can make a casual feature-announcement film from drawn UI pieces instead of captured screens, in the style of WhatsApp's Events launch clip.** One flat brand colour, simplified cards with grey placeholder bars, tilted stickers such as a NEW tag, a counter that counts up, floating avatars and a camera that slides from piece to piece. Everything stays opt-in: films without the new `announce` block render exactly as before (checked, same pictures and sound cues).
+- How to use it: ask for an announcement or "what's new" clip; the skill reads `references/illustrated-announcement.md` and starts from `templates/examples/announcement.story.js` (square or 9:16). List the real words the product shows in `announce.labels`; a piece carrying any other word stops the render, and so does a counter with no stated `source` for its number.
+- The starter shows a close-up on a tab bar, a menu row with a NEW tag, a big "Events" headline, an event card with thumbnails and a counter surrounded by avatars with faces; in a 9:16 frame a camera key can carry `tall: { x, y, z }` to frame differently there.
+- Emoji are off by default: stickers are drawn shapes in your brand colours (star, burst, heart, tick, badge, confetti), and tab icons and your own SVGs can be shown as pictures. A piece containing an emoji stops the render unless the story sets `announce.emoji: true`, meant for a film that goes out on WhatsApp or in chat.
+- Real-screen films keep their rule: UI is never drawn for them. The announcement style is the one exception and the brief must call it "illustrated".
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing to re-run; existing stories are untouched.
+
 ## 1.578.17
 
 **`/watch-sheets`, `/emil-design-eng` and `/task-summary` are shorter, so the rules at the end of each are less likely to be dropped in a long session.** They now come to 3,782, 3,422 and 4,088 tokens (from 4,411, 4,029 and 4,189).

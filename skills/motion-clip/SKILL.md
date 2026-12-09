@@ -16,7 +16,7 @@ The engine needs only pictures and a story. Three frames cover most films:
 | `browser` | Web apps, SaaS, websites | Screens at 2880x1800 (1440x900 at 2x) |
 | `none` | Physical products, places, brand imagery, slides | Photos or images; each is cropped to fill the story's `shot` size |
 
-What it does not do: character animation, scrolling a long page (capture viewport shots at several offsets and push between them), long-form teaching videos, or editing footage someone already shot. Captions, stickers or titles meant to sit on another video are not this output (every render is an opaque full frame): say so before promising a `motion-clip` result, then 📖 `references/overlay-on-footage.md` (separate renderer, ProRes and green-screen deliverables). An app not yet built is filmed from the team's design exports, labelled as a preview in the brief, never from UI Claude draws. Name the missing part rather than improvising.
+What it does not do: character animation, scrolling a long page (capture viewport shots at several offsets and push between them), long-form teaching videos, or editing footage someone already shot. Captions, stickers or titles meant to sit on another video are not this output (every render is an opaque full frame): say so before promising a `motion-clip` result, then 📖 `references/overlay-on-footage.md` (separate renderer, ProRes and green-screen deliverables). An app not yet built is filmed from the team's design exports, labelled as a preview in the brief, never from UI Claude draws. The one exception is a casual feature announcement built from drawn UI pieces, stickers and a flat colour: 📖 `references/illustrated-announcement.md`. Name the missing part rather than improvising.
 
 ## 0. Check the tools
 

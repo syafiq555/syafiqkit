@@ -85,6 +85,22 @@ Fixture data shows on screen, so fake-looking values (`INV-1`) are fixed in the 
 
 **Status**: committed · **Reversible**: yes
 
+### D-illustrated-announcement: drawn UI pieces allowed for casual feature announcements [committed] · 2026-12-10
+
+**Problem**
+Syafiq shared WhatsApp's Events announcement (21 s, 1080x1080, read 09/12/2026): one flat mint field, a tab bar, a menu row, an event card and a "Going 2 to 23" counter rebuilt as clean cards with grey skeleton bars, tilted NEW and count stickers, bobbing avatars, platform emoji, one cut in 21 s. He wanted that casual, exciting register for feature announcements, "all is good except the emoji" (suited to WhatsApp, not most apps). It conflicts with D-real-pixels, which rejects UI Claude draws.
+
+**Decision**
+Chosen: an opt-in `announce` beat in `film.html` (pieces `card`, `tabs`, `tag`, `count`, `bubbles`, `sticker`, `title`, `photo`, a spring camera between world positions, hard offset shadows), starter `templates/examples/announcement.story.js`, detail in `references/illustrated-announcement.md`. The exception holds only if every word on a piece is a real product label, colours and fonts are the brand's, the brief says "illustrated announcement", and no figure is invented. Emoji off by default: a piece containing one stops the render unless `announce.emoji: true` (brief names WhatsApp or chat); stickers are drawn shapes or SVG from the design skills (Syafiq, 10/12/2026: "drawn brand stickers/real icons/svg probably can use design skills").
+- Real-screen films keep D-real-pixels untouched; SKILL.md line 19 names the one exception.
+- Checked: HEAD and new engine render the launch starter's 10 stills and the cues JSON identically (sha256); `check` clean at 1080x1080 and 1080x1920; the emoji guard throws without the flag and renders with it.
+
+**Rejected**
+- Copying WhatsApp's assets or photos. Why not: their brand, not ours.
+- An emoji warning in `check` only. Why not: a warning is skipped, and the glyph differs per machine, so the engine refuses it.
+
+**Status**: committed · **Reversible**: yes
+
 ### D-engine-and-story: one engine, one story file per film [committed] · 2026-10-15
 
 **Problem**
@@ -242,6 +258,8 @@ Chosen by the user on 2026-10-23, after watching both clips ("seems like no chan
 ---
 
 ## Last Session
+
+- 10/12/2026 (1.578.18): the `announce` beat (D-illustrated-announcement), built from Syafiq's WhatsApp Events clip. Verified: launch starter stills and cues identical to HEAD (sha256), `check` clean at 1080x1080 and 1080x1920, emoji and unlisted-label and sourceless-count guards throw. Score loop against a frozen 10-criterion rubric, fresh sonnet judges: round 1 12 and 12, round 2 14 and 14 (composition, 9:16 size, an optional `labels` guard), fixes built each round; round 3 13 and 11, so the stop rule (two fresh judges at 18+) was NOT met. Built after round 3: required `labels`, `source` on counts, bigger 9:16 scale, tab icons, confetti moved off the counter. Open from the judges: no hero-type moment or photo in the starter, no per-aspect camera (the tab bar is small at 9:16 z 1), `labels` is self-declared so placeholders pass, `motionAt` ignores the announce camera (motion blur and the draft's motion test). A `uiux` pass after round 3 (user asked for more): tighter camera (z 1.3 on cards), avatars with faces, card thumbnails, a hero "Events" headline, a `tall` camera override, `motionAt` counts the announce camera; round 4 (two fresh judges) 14 and 12, so the loop ended at its four-round cap short of 18+. Their open asks: the "You" tab clipped in the opening close-up, a duplicate 0 and 0.8 s frame, the closing counter scene mostly empty field (and 9:16 dead bands above and below), a `source` that only has to be non-empty, the piece table missing `thumb`, `bars`, `highlight`, an "adapt for a new brand" recipe, no photo sample. Not run: a headless `/read-summary` session with Syafiq's own line, a full video render with music, a real brand film. Starter strings "Item one", "Item two" and "Product name" are placeholders.
 
 - 05/12/2026 (1.523.0 to 1.523.2): the `showcase` beat (D-showcase), first used on a 9:16 GB Mart film of nine shopper screens. Score loop 18/20 from a fresh judge; `/done` code review then fixed a top-left crop on mixed-size captures and a short-beat zoom collision, and motion review moved the grid entrance off scale 0.
 - 02/12/2026 (1.511.0): centred text, Three.js scenes, title cards, product-still covers and 3D heroes (decisions table above). Score loop out of 20 with a fresh judge each round, stop rule two fresh judges in a row at 18+ (Syafiq): 14, 19, 19; ceiling 7 to 8 of 10. Reviews: code-reviewer found 9:16 `wide` explainer builds pushed right under `align` (fixed with `buildStart`), product-reviewer found the series centre line and the cover render steps missing, motion review moved the demo's device turn out of the beats. A headless `/read-summary` run with Syafiq's own line reached motion-clip and loaded the new SKILL.md. Those three judges' asks were built the same day as 1.513.0 (decisions table).

@@ -1,0 +1,41 @@
+window.STORY = {
+  duration: 16,
+  frame: 'none',
+  align: 'center',
+  colors: { page: '#F7F7F5', ink: '#10231A', inkMuted: '#6B7A72', accent: '#1FB36B', accentSoft: '#CFF3DF', highlight: '#1FB36B', surface: '#FFFFFF', line: '#DCE3DF', mint: '#E4F8DC', danger: '#F0614F', sun: '#FFC83D' },
+  fonts: {
+    heading: { family: 'Helvetica Neue', weight: 800 },
+    body: { family: 'Helvetica Neue', weight: 600 },
+  },
+  logo: 'placeholder/logo.png',
+  music: { bpm: 120, groove: [1.0, 12.5], hatsFrom: 0.5 },
+  subtitles: false,
+
+  announce: {
+    from: 0,
+    to: 13.4,
+    bg: 'mint',
+    labels: ['Home', 'Search', 'Create', 'Inbox', 'You', 'Events', 'NEW', 'Item one', 'Item two', 'Join', 'Going'],
+    pieces: [
+      { kind: 'tabs', at: -0.4, x: 0.5, y: 0.5, w: 760, items: ['Home', 'Search', 'Create', 'Inbox', 'You'], icons: ['home', 'search', 'plus', 'chat', 'person'], active: 3 },
+      { kind: 'card', at: 1.9, out: 4.9, x: 1.6, y: 0.5, w: 700, rows: [{ bars: 2, thumb: 'accentSoft' }, { label: 'Events', highlight: true }, { bars: 2, thumb: 'accentSoft' }, { bars: 2, thumb: 'accentSoft' }] },
+      { kind: 'tag', at: 2.6, out: 4.9, x: 1.78, y: 0.4, text: 'NEW', rot: -9, size: 72 },
+      { kind: 'title', at: 5.0, out: 6.1, x: 2.2, y: 0.52, text: 'Events', size: 300, color: 'accent' },
+      { kind: 'card', at: 6.4, x: 2.8, y: 0.5, w: 700, title: 'Events', plus: true, rows: [{ label: 'Item one', cta: 'Join', thumb: 'accent' }, { label: 'Item two', badge: 'Going', thumb: 'sun' }, { bars: 2, thumb: 'accentSoft' }] },
+      { kind: 'count', at: 9.3, x: 4.0, y: 0.52, label: 'Going', from: 2, to: 23, source: 'placeholder: replace with a figure the user gave or the product shows', rot: -6, size: 88 },
+      { kind: 'bubbles', at: 9.5, spots: [[3.78, 0.38, 80], [4.2, 0.36, 62], [3.74, 0.66, 66], [4.22, 0.68, 86], [3.98, 0.25, 46]] },
+      { kind: 'sticker', at: 10.4, x: 4.36, y: 0.2, shape: 'confetti', size: 210 },
+      { kind: 'sticker', at: 10.7, x: 3.62, y: 0.4, shape: 'burst', color: 'sun', size: 110, rot: 10 },
+    ],
+    camera: [
+      { at: 0, x: 0.64, y: 0.5, z: 2.0, tall: { x: 0.72, z: 1.7 } },
+      { at: 0.5, x: 0.5, y: 0.5, z: 1.5, tall: { z: 1.2 } },
+      { at: 1.7, x: 1.62, y: 0.5, z: 1.3, tall: { z: 1.0 } },
+      { at: 4.7, x: 2.2, y: 0.5, z: 1.0 },
+      { at: 6.0, x: 2.8, y: 0.5, z: 1.3, tall: { z: 1.0 } },
+      { at: 9.2, x: 4.0, y: 0.5, z: 1.25, tall: { z: 1.1 } },
+      { at: 12.0, x: 4.0, y: 0.5, z: 0.92 },
+    ],
+  },
+  lockup: { at: 13.6, name: 'Product name', line: 'Events, now in the app' },
+};
