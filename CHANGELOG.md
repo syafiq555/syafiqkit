@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.578.17
+
+**`/watch-sheets`, `/emil-design-eng` and `/task-summary` are shorter, so the rules at the end of each are less likely to be dropped in a long session.** They now come to 3,782, 3,422 and 4,088 tokens (from 4,411, 4,029 and 4,189).
+- What moved: dated incident stories and rare-branch detail now sit in each skill's reference files, opened only when needed. `/watch-sheets` gains one for its chat-channel setup, and `/emil-design-eng` gains four (code examples for blur, stagger and the older mount-flag fallback, the wrong-format review example, perceived-speed notes and its design philosophy). Every rule, warning and command stays in the skill, including the sentences other skills quote.
+- What changed in wording: a few short illustrations were removed from `/emil-design-eng` (the upstream copy is untouched), and the "Sonner" list there now has three items instead of four.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing to re-run; the next run follows the shorter files.
+
 ## 1.578.16
 
 **`/casual-message`, `/unblock` and `/score-loop` are shorter, and `/casual-message` is no longer on the edge of the 5,000-token line Claude keeps after a long conversation is compacted.** They now come to 4,880, 3,751 and 4,077 (from 4,989, 4,032 and 4,085).

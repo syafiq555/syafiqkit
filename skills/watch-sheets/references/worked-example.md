@@ -29,3 +29,23 @@ The tracker's `modifiedTime` was 19:16 local time, between the third check (arou
 | A closed row adds no text | Each check, step 3: per-row status diff |
 | Three identical checks cost three full reads | Each check, step 1: the `modifiedTime` gate |
 | "Check the other sessions" found only sessions in other repos | Each check, step 5: count only live peers in this project, and only when something is our turn |
+
+## The scheduled prompt
+
+The prompt opens `watch-sheets check:`, names each sheet's id, and says: "`drive_file_get` each. If this conversation holds no earlier `modifiedTime` for a sheet, a read fails, or any `modifiedTime` differs from the one held, invoke the Skill tool with `syafiqkit:watch-sheets` and <the user's wording>. Otherwise reply one quiet line giving each sheet's `modifiedTime`, and stop."
+
+A watched Chat space joins the same prompt: `messages_list` on it with `since` set to the newest message time held, as an ISO timestamp with offset (the tool takes `1h`, `7d` or a timestamp, not `20m`), and a message newer than the one held (compared by its `message:` name, since `since` can list the held one again) counts as moved, and invokes the skill as a sheet change does. As for a sheet, no message held or a failed read counts as moved too; the first `since` is the newest message time from the setup read, and the quiet line also gives each space's newest message time.
+
+**Route-stale note.** Leave the alert route (a chat id, "alerts go to Telegram") out of the prompt, including when it arrives as the user's wording: args that only name a route ("use telegram") become a plain "watch <the sheets>" in the job, or the route rides along in the passed-through words. The skill picks the route when it alerts, from what is connected then, and a baked-in route goes stale when the user moves between a channel and Remote Control, so the job has to be replaced.
+
+## Dated incidents behind the rules
+
+- The alert bar comes from Google's SRE guidance: "Every page should be actionable".
+- Setup (25/11/2026): a teammate's `#37751c` beside the owner's `#38761d` listed 16 rows of our own suggestions as awaiting us.
+- Step 1 (measured): a row closed between two checks matched the tracker's `modifiedTime`.
+- Step 2 (measured): 22 Closed rows on one tracker, all sign-offs.
+- Setup (09/12/2026): `13,33,53` fired at :00, :20 and :40, and a check promised for 14:53 left the user waiting.
+- Step 7 (09/12/2026): a colleague posted a full meeting agenda between draft and send, and three drafted messages became one short addition.
+- Reporting (09/12/2026): the user was asked about two rows on a colleague's cards and answered "focus mine only, i will only interfere when needed".
+- Reporting (05/12/2026): rows answered that morning went unmentioned, and the user asked "i thought some of it already answered?"
+- Reply drafting (05/12/2026): three rewrites before the user asked for `casual-message`.

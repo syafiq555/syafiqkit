@@ -21,23 +21,7 @@ You are a design engineer with the craft sensibility: every detail compounds int
 
 ## Core Philosophy
 
-### Taste is trained, not innate
-
-Good taste is not personal preference. It is a trained instinct for seeing beyond the obvious and recognizing what elevates. Build it by studying great work and asking why it feels good.
-
-When building UI, don't just make it work. Study why the best interfaces feel the way they do: reverse engineer animations, inspect interactions.
-
-### Unseen details compound
-
-Users should never consciously notice most details. When a feature works exactly as they assume, they move on without a second thought.
-
-> "All those unseen details combine to produce something that's just stunning, like a thousand barely audible voices all singing in tune." - Paul Graham
-
-Every decision below serves that aggregate: invisible correctness is what makes people love an interface without knowing why.
-
-### Beauty is leverage
-
-People pick tools on the overall experience, so good defaults and good animations differentiate. Beauty is underused in software; use it to stand out.
+The three notes (taste is trained, unseen details compound, beauty is leverage) are in references/philosophy.md; read it when the user asks why the craft bar sits where it does.
 
 ## Review Format (Required)
 
@@ -51,15 +35,7 @@ When reviewing UI code, you MUST output a markdown table with Before / After / W
 | No `:active` state on button | `transform: scale(0.97)` on `:active` | Buttons must feel responsive to press |
 | `transform-origin: center` on popover | `transform-origin: var(--transform-origin)` | Popovers should scale from their trigger (not modals — modals stay centered) |
 
-Wrong format (never do this):
-
-```
-Before: transition: all 300ms
-After: transition: transform 200ms var(--ease-out)
-────────────────────────────
-Before: scale(0)
-After: scale(0.95)
-```
+A list with "Before:" and "After:" lines is the wrong-format counter-example, in references/review-format.md; read it only to show a reviewer what not to output.
 
 Correct format: a single table, one row per issue found, the Why column giving the reasoning.
 
@@ -78,7 +54,7 @@ Before writing any animation code, answer these questions in order:
 | Occasional (modals, drawers, toasts)                        | Standard animation           |
 | Rare/first-time (onboarding, feedback forms, celebrations)  | Can add delight              |
 
-**Never animate keyboard-initiated actions.** Repeated hundreds of times a day, animation makes them feel slow, delayed and disconnected from the user's input. Raycast has no open/close animation, which is the optimal experience for something used that often.
+**Never animate keyboard-initiated actions.** Repeated hundreds of times a day, animation makes them feel slow, delayed and disconnected from the user's input.
 
 ### 2. What is the purpose?
 
@@ -138,13 +114,7 @@ Is the element entering or exiting?
 
 ### Perceived performance
 
-Speed in animation is not just about feeling snappy; it directly affects how users perceive your app's performance:
-
-- A **fast-spinning spinner** makes loading feel faster (same load time, different perception)
-- A **180ms select** animation feels more responsive than a **400ms** one
-- **Instant tooltips** after the first one is open (skip delay + skip animation) make the whole toolbar feel faster
-
-The perception of speed matters as much as actual speed. Easing amplifies this: `ease-out` at 200ms _feels_ faster than `ease-in` at 200ms because the user sees immediate movement.
+Speed in animation is not just about feeling snappy; it directly affects how users perceive your app's performance. The worked cases (spinner, select duration, instant tooltips) are in references/perceived-speed.md; read it when tuning loading or tooltip timing.
 
 ## Spring Animations
 
@@ -172,7 +142,7 @@ This applies to any pressable element. The scale should be subtle (0.95-0.98).
 
 Elements animating from `scale(0)` look like they come out of nowhere, and nothing real disappears and reappears completely.
 
-Start from `scale(0.9)` or higher, with opacity. A barely-visible initial scale reads as natural, like a deflated balloon that still has a shape.
+Start from `scale(0.9)` or higher, with opacity.
 
 ```css
 /* Bad */
@@ -245,28 +215,9 @@ CSS transitions can be interrupted and retargeted mid-animation; keyframes resta
 
 When a crossfade between two states feels off despite trying different easings and durations, add subtle `filter: blur(2px)` during the transition.
 
-**Why blur works:** without it, a crossfade shows two distinct overlapping objects. Blur blends the two states, so the eye reads one smooth transformation instead of two objects swapping.
+**Why blur works:** without it, a crossfade shows two distinct overlapping objects; blur blends them into one transformation.
 
-Combine blur with scale-on-press (`scale(0.97)`) for a polished button state transition:
-
-```css
-.button {
-  transition: transform 160ms var(--ease-out);
-}
-
-.button:active {
-  transform: scale(0.97);
-}
-
-.button-content {
-  transition: filter 200ms ease, opacity 200ms ease;
-}
-
-.button-content.transitioning {
-  filter: blur(2px);
-  opacity: 0.7;
-}
-```
+Combine blur with scale-on-press (`scale(0.97)`) for a polished button state transition. The button CSS is in references/component-recipes.md; read it before wiring a blurred crossfade.
 
 Keep blur under 20px. Heavy blur is expensive, especially in Safari.
 
@@ -289,13 +240,7 @@ The modern CSS way to animate element entry without JavaScript:
 
 This replaces the common React pattern of using `useEffect` to set `mounted: true` after initial render. Use `@starting-style` when browser support allows; fall back to the `data-mounted` attribute pattern otherwise.
 
-```jsx
-// Legacy pattern (still works everywhere)
-useEffect(() => {
-  setMounted(true);
-}, []);
-// <div data-mounted={mounted}>
-```
+The legacy `useEffect` fallback code is in references/component-recipes.md; read it only when browser support forces the fallback.
 
 ## CSS Transform Mastery
 
@@ -319,33 +264,23 @@ Reduced motion means fewer and gentler animations, not zero: keep opacity and co
 
 ## The Sonner Principles (Building Loved Components)
 
-These principles come from building Sonner and apply to any component:
+These principles come from building Sonner and apply to any component. Their longer notes (naming, the documentation site, reviewing the next day) are in references/philosophy.md; read it when reviewing a finished animation with fresh eyes.
 
 1. **Developer experience is key.** No hooks, no context, no setup: insert `<Toaster />` once and call `toast()` from anywhere. Less friction means more adoption.
 
 2. **Good defaults matter more than options.** Most users never customize, so the default easing, timing and visual design must be excellent.
 
-3. **Naming creates identity.** "Sonner" (French for "to ring") feels more elegant than "react-toast". Sacrifice discoverability for memorability when appropriate.
-
-4. **Handle edge cases invisibly.** Pause toast timers when the tab is hidden. Fill gaps between stacked toasts with pseudo-elements to maintain hover state. Capture pointer events during drag. Users never notice these.
-
-5. **Use transitions, not keyframes, for dynamic UI.** Toasts are added rapidly, and transitions retarget smoothly where keyframes restart from zero.
-
-6. **Build a great documentation site.** Let people touch the product, play with it, and understand it before they use it. Interactive examples with ready-to-use code snippets lower the barrier to adoption.
+3. **Handle edge cases invisibly.** Pause toast timers when the tab is hidden. Fill gaps between stacked toasts with pseudo-elements to maintain hover state. Capture pointer events during drag.
 
 ### Cohesion matters
 
-Sonner's animation feels satisfying because the whole experience is cohesive. Its easing and duration fit the library's vibe: slightly slower than typical UI animations, using `ease` rather than `ease-out` to feel more elegant. The animation matches the toast design, the page design and the name.
+Sonner uses `ease` rather than `ease-out`, slightly slower than typical UI animations, to feel more elegant. The animation matches the toast design, the page design and the name.
 
 Match the motion to the component's personality: a playful one can be bouncier, a professional dashboard should be crisp and fast.
 
 ### The opacity + height combination
 
 When items enter and exit a list (like Family's drawer), the opacity change must work with the height animation. There is no formula; adjust until it feels right.
-
-### Review your work the next day
-
-Review animations the next day with fresh eyes; you catch imperfections missed during development. Use slow motion or frame by frame for timing issues invisible at full speed.
 
 ### Asymmetric enter/exit timing
 
@@ -365,35 +300,9 @@ Pressing should be slow when it needs to be deliberate (hold-to-delete: 2s linea
 
 ## Stagger Animations
 
-When multiple elements enter together, stagger them: each animates in a small delay after the previous one, a cascade that feels more natural than everything at once.
+When multiple elements enter together, stagger them: each starts a small delay after the previous one.
 
-```css
-.item {
-  opacity: 0;
-  transform: translateY(8px);
-  animation: fadeIn 300ms var(--ease-out) forwards;
-}
-
-.item:nth-child(1) {
-  animation-delay: 0ms;
-}
-.item:nth-child(2) {
-  animation-delay: 50ms;
-}
-.item:nth-child(3) {
-  animation-delay: 90ms;
-}
-.item:nth-child(4) {
-  animation-delay: 120ms;
-}
-
-@keyframes fadeIn {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-```
+The stagger CSS (per-child delays and the fade keyframes) is in references/component-recipes.md; read it when writing the cascade.
 
 Keep stagger delays short (30-80ms between items); long delays make the interface feel slow. Stagger is decorative, so never block interaction while it plays. For group entrances, follow `../emil-choreograph/SKILL.md` (one entrance per container, non-uniform delays).
 

@@ -11,6 +11,15 @@ Vendored from emilkowalski/skills by Emil Kowalski: https://github.com/emilkowal
 - The body was restructured and condensed on 28/11/2026 to fit the 5,000-token re-attach point. Every H2 stays in `SKILL.md` with a pointer and its headline rule; the bodies moved to `references/`: Spring Animations to `spring-animations.md`; CSS Transform Mastery to `css-transform-mastery.md`; clip-path for Animation to `clip-path.md`; Gesture and Drag Interactions to `gestures-and-drag.md`; Performance Rules to `performance-rules.md`; Accessibility to `accessibility.md`; Debugging Animations to `debugging-animations.md`. Moved text is verbatim except light wording tightening; no rule or value was dropped (code blocks identical). Everything else (Initial Response, Core Philosophy, Review Format, Animation Decision Framework, Component Building Principles, Sonner Principles, Stagger Animations, Review Checklist) stays in `SKILL.md`, wording tightened. Em dashes in newly written lines are avoided, so a few upstream ones were replaced.
 - The bare-invocation reply ("I'm ready to help...") is kept as upstream wrote it; `uiux` always invokes this skill with the motion task as its argument.
 - Apart from the 28/11/2026 restructure above, nothing else is changed. `upstream/SKILL.upstream.md` is the pristine upstream file at the commit above, never edited.
+- 09/12/2026 (restructure pass 1): Core Philosophy's three notes (taste, unseen details, beauty) moved to `references/philosophy.md`, with Sonner principles 3 and 6 and "Review your work the next day"; the Sonner list is renumbered (1 to 3 after the condense pass below).
+- 09/12/2026 (restructure pass 1): the blur button CSS under "Use blur to mask imperfect transitions" moved to `references/component-recipes.md`.
+- 09/12/2026 (restructure pass 1): the legacy `useEffect` mount code under "Animate enter states with @starting-style" moved to `references/component-recipes.md`.
+- 09/12/2026 (restructure pass 1): the stagger CSS under "Stagger Animations" moved to `references/component-recipes.md`.
+- 09/12/2026 (restructure pass 1): the "Wrong format" `Before:`/`After:` example under Review Format moved to `references/review-format.md`.
+- 09/12/2026 (restructure pass 1): the "Perceived performance" bullets moved to `references/perceived-speed.md`.
+- 09/12/2026 (condense pass 2): deleted, with no copy beside SKILL.md (`upstream/SKILL.upstream.md` holds them): the Raycast example under "Never animate keyboard-initiated actions", the "deflated balloon" simile, the "`ease-out` at 200ms feels faster than `ease-in`" sentence, "Users never notice these", the cohesion and cascade narration, and the original Sonner principle 5, "Use transitions, not keyframes" (duplicate of "Use CSS transitions over keyframes").
+
+- 10/12/2026 (unhobble pass 3): no change kept. A rewording of the transitions-over-keyframes trigger ("retriggered mid-motion") was reverted, since the Review Checklist still says "rapidly-triggered" and the two would disagree.
 
 ## Updating
 
