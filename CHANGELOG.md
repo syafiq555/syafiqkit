@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.578.15
+
+**`/agent-setup`, `/refresh-instructions` and `/read-summary` are shorter, so their last steps are no longer dropped in a long session.** Claude keeps only the first 5,000 tokens of a skill once a conversation is compacted, and all three sat within 21 tokens of that line. They now come to 4,202, 4,949 and 4,943.
+- What moved: dated incident stories and rationale now sit in each skill's reference files (`/agent-setup` gains one, opened only when a rule's reason is needed). Every rule, warning and command, and every reminder line that names a symptom its rule does not, stays in the skill. A few rules now say why, each backed by a line in the repo; one reminder line that repeated the rule beside it was removed from `/refresh-instructions`.
+- `/refresh-instructions` now tells each pass agent to quote a repo source for any reason it adds, and to avoid an edit that removes text with an empty replacement, which can join two list items.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing to re-run; the next run follows the shorter files.
+
 ## 1.578.14
 
 **`/haiku`, `/motion-clip` and `/ship` are shorter, so their last steps are no longer dropped in a long session.** Claude keeps only the first 5,000 tokens of a skill once a conversation is compacted. `/haiku` was over that line (5,136), and `/motion-clip` (5,000) and `/ship` (4,984) sat on it, so a long session could lose the end of the skill. They now come to 4,957, 4,847 and 4,944.

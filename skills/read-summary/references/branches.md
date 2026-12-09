@@ -1,6 +1,6 @@
 # Read-Summary Branches
 
-Opened from the SKILL.md pointer that names each section. Each rule's **Tell** stays in SKILL.md.
+Opened from the SKILL.md pointer that names each section. A Tell that names a symptom its rule does not stays in SKILL.md.
 
 ## Scanned and image-only copies {#scanned-copies}
 

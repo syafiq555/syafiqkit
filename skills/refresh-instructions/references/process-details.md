@@ -118,6 +118,9 @@ Carry forward the same protected-fact list across all three prompts. Build it on
 
 ### Incidents behind the restore and sweep rules {#restore-sweep-incidents}
 
+**Codebase claims.** The condense prompt re-checks each open-state claim against the code, not only those being cut. Every parallel agent gets the verified current-state facts, and each new "absent / does not exist / design-only" correction is grepped before the next pass builds on it.
+
+
 - **Restore without a destination check (04/11/2026):** a frontend `CLAUDE.md` went 38.7 to 41.7 KB when Pass 3 restored relocated text as lost, duplicating its companions.
 - **Condense trims inside decision records (2026-10-10):** on two decisions files, Pass 3 restored 12 and 4 passages condense had cut.
 - **Restore on a wrong "not there" (23/11/2026):** a Pass 3 agent restored an effort-level bullet into a global `CLAUDE.md` because "the companion did not hold it"; it did, word for word. A grep at the destination shows the hit.
@@ -182,6 +185,14 @@ An always-loaded `CLAUDE.md` that is already a pointer router has little left to
 ## Checking a CLAUDE.local.md {#local-md-check}
 
 `doc_contract.py --companions` flags a shared companion's citations of root anchors when run on a `CLAUDE.local.md`, so step 9 resolves that file's pointers by `ls` and its anchors by grep instead of the script.
+
+## Measurement by file type {#measurement-by-type}
+
+Step 9's commands, by the condense skill that owns each file. Run them after the last write, for the file type the target is.
+
+- A `CLAUDE.md`: lines and bytes, plus `doc_contract.py --companions <that CLAUDE.md>` at 0 errors where it has companions (pointers, anchors, orphans; a `CLAUDE.local.md` is checked by hand, see § Checking a CLAUDE.local.md), with no heading-anchor warning in a file the passes wrote.
+- A task doc index: lines without Next Steps (over only by open Next Steps passes, reported with the backlog size, since `/task-docs` still flags the whole file) plus `python3 -I ${CLAUDE_SKILL_DIR}/../task-summary/scripts/doc_contract.py tasks/<domain>` at 0 errors (Quick Start size, both anchors, `not here:` targets, index rows), since readers stop there.
+- A skill: `python3 ${CLAUDE_SKILL_DIR}/../ship/scripts/skill-limits.py <SKILL.md>`.
 
 ## Budget figures {#budget-figures}
 

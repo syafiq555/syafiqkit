@@ -14,6 +14,8 @@ After a skill is invoked, Claude re-attaches only its first 5,000 tokens on late
 python3 -c "import tiktoken,sys; print(len(tiktoken.get_encoding('cl100k_base').encode(open(sys.argv[1]).read())))" <file>
 ```
 
+Run it without `-I`: `tiktoken` lives in the user's site-packages, which isolated mode skips, so an agent run with `python3 -I` reports "not installed" and falls back to a byte estimate (09/12/2026: three audit agents did).
+
 The mod's `/task-docs` list shows this count for every skill (`4998/5k`; a `~` marks a fallback estimate, used when no `python3` with tiktoken is found), so a glance there replaces running it per skill. Run the command above to check one file, and always before trusting a `~` figure, which can read low as well as high.
 
 Bytes suit prose density and before/after deltas within one file. The ceiling is stated in tokens, and converting between the two is where the wrong number enters.
