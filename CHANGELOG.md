@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.578.4
+
+**`/haiku` fits its size limit again.** The 1.578.3 rule pushed it just past the part that survives a long session; two old incident notes moved out to keep it whole.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing to re-run.
+
 ## 1.578.3
 
 **`/haiku` research about anything people will see now sends a design agent in the same batch.** Asking whether a site or screen can be built used to get only technical agents, so the design side (real examples, motion, accessibility, risks in the design) waited until you asked for it. `/read-summary`'s build-plan research points at the same rule.
