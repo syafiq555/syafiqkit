@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.578.16
+
+**`/casual-message`, `/unblock` and `/score-loop` are shorter, and `/casual-message` is no longer on the edge of the 5,000-token line Claude keeps after a long conversation is compacted.** They now come to 4,880, 3,751 and 4,077 (from 4,989, 4,032 and 4,085).
+- What moved: dated stories behind `/unblock`'s and `/score-loop`'s rules now sit in their reference files, and each rule keeps a short reason beside it. `/unblock` points to them. Every rule, warning and command stays in the skill.
+- What changed in wording: two reminder lines in `/casual-message` that repeated the rule beside them were removed (14 of 16 remain), and a few rules now say why, each backed by a line in the repo. `/casual-message` states outright that a message takes bullets for three or more alternatives, which it already required.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing to re-run; the next run follows the shorter files.
+
 ## 1.578.15
 
 **`/agent-setup`, `/refresh-instructions` and `/read-summary` are shorter, so their last steps are no longer dropped in a long session.** Claude keeps only the first 5,000 tokens of a skill once a conversation is compacted, and all three sat within 21 tokens of that line. They now come to 4,202, 4,949 and 4,943.

@@ -86,3 +86,14 @@ For work a company will publish (an article, a social post, a video, a client de
 For code, the headroom reviewer is asked about design before lines. Google's review guide calls the overall design "the most important thing to cover in a review".
 
 Which critique fits which work: for screens and motion, `impeccable` critique and `emil-review-animations`. For a document or proposal, one agent asked what a reader who stops after the first page misses and what the clearest rewrite of the weakest section is. For code, the reviewer described above.
+
+## Where each rule came from
+
+The dated attributions behind rules in `../SKILL.md`, kept here so the rule lines stay short. Each entry names the rule it backs.
+
+- **Settled list holds only the user's decisions** (Syafiq, 21/11/2026): a fix the retained judge accepted stays open to fresh judges, so the drift check can see it. The rule is in SKILL.md step 1, pair rules.
+- **Round 1 docks for things no fix can move** when the conventions are not written first (the rubric's "Before round 1" section): a later round that adds those conventions looks like progress it isn't.
+- **Plateau research runs unasked** (the user, 05/12/2026: "if plateu can always do this in any score loop"): the loop starts the research itself rather than waiting to be asked.
+- **Polish inside a picked direction is not a new pick** (the user, 05/12/2026: "Uiux design research and skills", after being handed three prototypes to choose from). Full incident in `worked-example.md` § Incident notes behind the rules.
+- **Minimal capture fixtures can fake a broken layout** (the 27/11/2026 capture). Full incident in `worked-example.md` § Incident notes behind the rules.
+- **One suite run and one heavy process at a time** has its incidents in § Shared test suite and § Shared machine above, so no second copy is kept here.
