@@ -16,9 +16,9 @@ The ask usually settles it: "Reply to Ana" or "tell the team that…" names a re
 
 ## Replying to their message
 
-When there is a message being replied to, answer it rather than summarising it back. Find it first: it may be pasted, screenshotted, or have arrived turns earlier as the user's prompt to a different skill. Relayed text in someone else's first person reads as the user's own words, so check before treating it as context.
+When there is a message being replied to, answer it rather than summarising it back. Find it first: it may be pasted, screenshotted, or have arrived turns earlier as the user's prompt to a different skill. Relayed text in someone else's first person reads as the user's own words, so check before treating it as context. **A question the sender already asked in this chat stays asked once: leave it out of the follow-up, even when the request lists it.**
 
-Before replying, open `references/structured-messages.md#reply-to-their-message`: restating their point, answering past their doubt, the shortest answer to a question about their own draft, and a non-technical reader's own word for a mechanism (their "cache" for a cookie) each have a rule there.
+Before replying, open `references/structured-messages.md#reply-to-their-message`: restating their point, answering past their doubt, the shortest answer to a question about their own draft, and a non-technical reader's own word for a mechanism each have a rule there.
 
 **Before telling or replying to a client about a problem they raised or something the team fixed, or to a colleague who asked for a task, open `references/client-messages.md#client-replies`.** The reply reports the result, not how the system works, offers to make a fix the team can make rather than asking the client to, and the team's build state stays out of it; when asked about effort, price or scope, answer truly, and a limitation, risk or dependency still goes in.
 
@@ -26,7 +26,7 @@ Before replying, open `references/structured-messages.md#reply-to-their-message`
 
 ## Register is inferred, not asked
 
-Do not ask about formality: a second gate only moves the failure one question later.
+Do not ask about formality.
 
 Read the register off the phrasing (📖 `references/worked-cases.md#register-from-phrasing`). The judgement left is degree: a daily colleague differs from a senior manager, and both are casual next to a client announcement. When the relationship isn't established, ask about the relationship, not formality.
 
@@ -42,7 +42,7 @@ Match the language already in use: the user's draft, the thread, or how they phr
 
 **If the user's own instructions (their global CLAUDE.md or a companion it points to) have a section on how they write messages, read it before this one; it overrides every default below.** Read it even when the thread shows the register: that section carries rules no thread shows, such as how an ask to a client is worded. A personal section never opened loses to shared examples.
 
-Casual Malay is its own register, not formal Malay made shorter: a trimmed formal sentence still reads like a letter. Manglish follows the same rule: code-switch if the user does.
+Casual Malay is its own register, not formal Malay made shorter. Manglish follows the same rule: code-switch if the user does.
 
 **The sender's own sent messages are the style guide; read them before drafting.** Where they are in the session, the thread or memory, copy their spelling, pronouns and bubble shape. Without any, draft from the defaults below and say outside the draft that a couple of their sent messages would let you match them (📖 `references/incidents.md#sent-messages-style`).
 
@@ -52,7 +52,7 @@ The defaults suit a short conversational reply to a peer, and the sender's own m
 - **Say only what the peer's message asked for.** No greeting beyond answering theirs (`wsalam` to their salam, plus the name they call the recipient), no closing line, and no numbered offers or time estimate unless the peer asked: those read as AI.
 - **Lowercase, almost no punctuation, no emoji.** Tech nouns and verbs stay English and lowercase (issue, dashboard, check, fix). Test each word: would the sender say it aloud? Proof goes in brackets as names ("(db1, db2, db3)"), not links or tables.
 
-📖 `references/casual-malay.md`: a fallback spelling list when the sender's own are unknown, plus particles, code-switching and a register table. Read it before drafting any Malay message.
+📖 `references/casual-malay.md`: fallback spellings, particles, code-switching and a register table. Read it before drafting any Malay message.
 
 ## What this produces
 
