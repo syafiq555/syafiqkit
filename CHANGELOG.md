@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.578.3
+
+**`/haiku` research about anything people will see now sends a design agent in the same batch.** Asking whether a site or screen can be built used to get only technical agents, so the design side (real examples, motion, accessibility, risks in the design) waited until you asked for it. `/read-summary`'s build-plan research points at the same rule.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing to re-run.
+
 ## 1.578.2
 
 **`/watch-sheets` asks you only about your own rows.** When a project gives each tracker row an owner (the person whose build card it is), a check now asks only about rows you own; a teammate's row shows as one count line in the report, even when your line is the last of your side's on it.
