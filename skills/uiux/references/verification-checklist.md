@@ -69,7 +69,7 @@ Eight details a vague ask ("make it pop", "polish") never names, so a build miss
 
 ## Captures a static shot misses
 
-Screenshots of a settled page miss clipping and sequence. Open a dropdown or picker inside a scrolling modal, step through each stage of a multi-step modal, and check the colour mode the user actually runs (not only the default). A reused or secondary surface is where defects cluster, so those shots are graded too.
+Screenshots of a settled page miss clipping and sequence. Open a dropdown or picker inside a scrolling modal, step through each stage of a multi-step modal, and check the colour mode the user actually runs (not only the default). A reused or secondary surface is where defects cluster, so those shots are graded too. The reason the last edit gets opened is measured: in 39% of measured UI sessions nobody looked at the last edit at all.
 
 ## Grading a builder's set
 

@@ -8,9 +8,9 @@ description: >
 
 # Set Up / Harden a Playwright E2E Suite
 
-Two entry points: **scaffolding** a suite that doesn't exist yet, or **hardening** one that isn't trusted. Read the section you need.
+Two entry points: **scaffolding** a suite that doesn't exist yet, or **hardening** one that isn't trusted.
 
-The hardening half matters more. A suite that passes locally and nowhere else is the common state, and the causes are almost always one of five: workers sharing rows, fixture data nobody seeds, auth that trips a rate limit, a local server that can't serve the requests parallel browsers make, or the browser/environment itself differing from wherever it's failing.
+A suite that passes locally and nowhere else is the common state, and the causes are almost always one of five: workers sharing rows, fixture data nobody seeds, auth that trips a rate limit, a local server that can't serve the requests parallel browsers make, or the browser/environment itself differing from wherever it's failing.
 
 ## Establish first
 
@@ -23,7 +23,7 @@ Before either path, these facts decide most of what follows:
 | Is the login endpoint throttled? | Grep the route's middleware for a throttle/rate-limit | Decides whether auth can drive the UI form at all, see Auth below |
 | Does the failure reproduce with no data race, no missing fixture, and no throttle? | Rule out the other three first | Points at environment/browser drift, see below |
 
-Read the app's own conventions rather than assuming a stack. A test suite that ignores them produces specs nobody maintains.
+Read the app's own conventions rather than assuming a stack.
 
 ## Scaffolding a new suite
 
@@ -33,7 +33,7 @@ Set these explicitly even at Playwright's defaults, since they stay invisible un
 
 Keep local `retries` at 0. A retry re-runs a whole `describe.serial` block from the start, so it converts exactly the fixture races this skill exists to remove into intermittent passes.
 
-Write the first spec against a flow the user actually cares about, and follow the assertion rules below from the start, since they are much cheaper to adopt now than to retrofit. A suite that will compare screenshots pixel for pixel reads the zero-tolerance note under "Environment and browser drift" before its first baseline.
+Write the first spec against a flow the user actually cares about, and follow the assertion rules below from the start. A suite that will compare screenshots pixel for pixel reads the zero-tolerance note under "Environment and browser drift" before its first baseline.
 
 ## Hardening an existing suite
 
@@ -41,7 +41,7 @@ Write the first spec against a flow the user actually cares about, and follow th
 
 A suite with a single desktop project silently has no coverage of any layout that changes below a breakpoint, so a mobile-only break ships looking tested. 📖 `references/hardening-incidents.md#viewport-coverage` for the examples and why the gap stays quiet.
 
-Add a second project with a device descriptor when the app has responsive layout swaps, and tag only the specs that assert them. Most specs assert data, not layout, so re-running everything at a second viewport buys nothing.
+Add a second project with a device descriptor when the app has responsive layout swaps, and tag only the specs that assert them.
 
 The half that's easy to miss: **the tag needs both a `grep` and a `grepInvert`.** Restricting the mobile project alone leaves desktop still matching those files, so they run at desktop width, where the mobile-only markup does not exist, and fail for the wrong reason. The result is a red suite that looks like the new specs are broken:
 
@@ -52,17 +52,17 @@ The half that's easy to miss: **the tag needs both a `grep` and a `grepInvert`.*
 
 Verify by running each project separately and checking the counts differ, since a tag typo yields a mobile project that silently matches nothing and reports as a pass.
 
-A device descriptor fixes the height too, and that height is taller than most phones. Where a layout is sized to the screen (a pinned scroll scene, a sticky stage, a `100svh` hero), add specs inside the mobile project that call `page.setViewportSize` to 375×667 and 320×568 and assert the key element and action still fit. The descriptor alone passes while a shorter phone clips. 📖 `references/hardening-incidents.md#viewport-coverage` for the Pixel 7 measurement.
+Where a layout is sized to the screen (a pinned scroll scene, a sticky stage, a `100svh` hero), add specs inside the mobile project that call `page.setViewportSize` to 375×667 and 320×568 and assert the key element and action still fit. The descriptor alone passes while a shorter phone clips. 📖 `references/hardening-incidents.md#viewport-coverage` for the Pixel 7 measurement.
 
 ### Failures that grow with the worker count
 
-The signature: element-not-found and page-load timeouts spread across unrelated specs, rare at one worker and common at several. Before changing any setting, **load one page the way a spec does and count its requests by host and path** (a short script with `page.on('request')`, grouped). That count names the mechanism in half a minute; a theory tested by a full-suite run costs an hour per guess and returns timeouts that fit every theory. The usual culprits show in that count, and the wrong theories a suite tends to get blamed for are at 📖 `references/hardening-incidents.md#worker-count-signature`.
+The signature: element-not-found and page-load timeouts spread across unrelated specs, rare at one worker and common at several. Before changing any setting, **load one page the way a spec does and count its requests by host and path** (a short script with `page.on('request')`, grouped). That count names the mechanism in half a minute. The usual culprits show in that count, and the wrong theories a suite tends to get blamed for are at 📖 `references/hardening-incidents.md#worker-count-signature`.
 
 Stub what no spec reads in the shared fixture, serve static files from disk, and pick the worker count from a measured pass rate rather than the core count.
 
 ⚠️ **A fix that consists of stopping a process is not a fix until you know what starts it.** Re-check before every run that it is still stopped (port listener, the hot file it writes), or guard the run with a watchdog, because a process restarted mid-run turns the second half of the suite into noise that reads as fresh failures. **Tell: you stopped something earlier in the session and the current run never checked it is still down.**
 
-When what starts it is the local host's own tooling (a site manager that relaunches the project's dev command after it dies), stop fighting it and make the run immune instead: the developer keeps hot reload and the tests get the build. Measured: a killed dev command came back on its own twice in one evening. 📖 `references/hardening-incidents.md#hot-file-immunity` for the Laravel/Vite switch and the guard change, read when a run serves the dev server again.
+When what starts it is the local host's own tooling (a site manager that relaunches the project's dev command after it dies), stop fighting it and make the run immune instead: the developer keeps hot reload and the tests get the build. 📖 `references/hardening-incidents.md#hot-file-immunity` for the Laravel/Vite switch and the guard change, read when a run serves the dev server again.
 
 Make each failure carry its cause, so the next diagnosis reads rather than guesses: a shared fixture that fails a test the moment the app shows its crash screen (a page binding plus `page.close({ reason })` interrupts the pending wait with that message), attaches the same-origin failed and 5xx requests, and `trace: 'retain-on-failure'` (`'on-first-retry'` with local retries at 0 never saves one).
 
@@ -72,7 +72,7 @@ The signature: two spec files that each pass alone fail together, on assertions 
 
 `test.describe.serial` orders tests only *within* one file. Under `fullyParallel`, two files touching the same rows land on different workers and interleave, and no Playwright construct serialises them, because the database is external to the runner and workers are separate processes.
 
-Reproduce it before fixing it, or you cannot tell the fix worked. Establish the failure RATE, not one captured instance: a single failure supports a plausible story that survives the fix, so take a baseline over enough runs that the failure appears more than once, then require the fix to move that same number.
+Reproduce it before fixing it, or you cannot tell the fix worked. Establish the failure RATE, not one captured instance: take a baseline over enough runs that the failure appears more than once, then require the fix to move that same number.
 
 Loop whole runs and count; `--repeat-each` yields no rate on a `describe.serial` file. Confirm a collision with `--reporter=json` by comparing `parallelIndex` (not `workerIndex`) and start times, writing the JSON to a file rather than piping it. 📖 `references/hardening-incidents.md#race-repro` for the mechanism.
 
@@ -80,7 +80,7 @@ Establish the mechanism, not just the correlation. Before acting on any "X fails
 
 **Fix by partitioning, not locking.** Give each worker its own data (its own account/tenant/org and everything hanging off it) so no two can collide. A lockfile mutex does work, but it becomes a global bottleneck and fails in ways that read as unrelated bugs. 📖 `references/hardening-incidents.md#partition-not-lock` for the stale-lock and hook-timeout failures.
 
-Partition on `workerInfo.parallelIndex`, **not** `workerIndex`, which keeps climbing as replacement workers spawn after a failure and can map two *concurrent* workers onto one fixture. `parallelIndex` is the slot number, bounded by the live worker count and reused only after its holder exits. 📖 `references/hardening-incidents.md#parallel-index` for the measured collision.
+Partition on `workerInfo.parallelIndex`, **not** `workerIndex`. 📖 `references/hardening-incidents.md#parallel-index` for the measured collision.
 
 Then cap `workers` at the number of fixture sets you seeded, and assert it, since a machine with more cores silently re-creates the race:
 
@@ -94,7 +94,7 @@ if (workerInfo.parallelIndex >= FIXTURE_COUNT) {
 
 Specs that hardcode local row ids work on one machine until someone resets the database, then fail as confusing assertion errors far from the cause.
 
-Write a seeder that builds N self-contained fixture sets, one per worker, idempotent so a re-run repairs a partial wipe. Guard it to local/dev/test environments, since it writes known-password accounts and would be destructive against real data. Verify that guard with a negative control (run it with the env var flipped and confirm it refuses). An unproven guard on a destructive script is worth little.
+Write a seeder that builds N self-contained fixture sets, one per worker, idempotent so a re-run repairs a partial wipe. Guard it to local/dev/test environments, since it writes known-password accounts and would be destructive against real data. Verify that guard with a negative control (run it with the env var flipped and confirm it refuses).
 
 **`firstOrCreate`-style helpers apply their defaults only on insert**, so a re-run never repairs a column a killed worker left mutated: re-assert those fields explicitly after the create, or the "just re-run it" recovery silently does nothing. 📖 `references/hardening-incidents.md#seeder-mechanics` for the parent-FK scoping rule.
 
@@ -102,15 +102,15 @@ Seed the untidy shapes real data holds (an empty JSON column, a legacy row missi
 
 Prove idempotence by running it twice and diffing row counts, and prove self-healing by sabotaging a field, re-running, and reading the field back.
 
-Pair it with a precondition check that fails naming the missing rows and the exact seeder command. That converts a database reset from a debugging session into one line of output.
+Pair it with a precondition check that fails naming the missing rows and the exact seeder command.
 
 ### A local dev server that serves the dev database
 
-When the app runs locally under a server that reads one env file (Herd, Valet, a Docker app container), specs pointed at it write into the developer's working database, and rows the schema protects (append-only tables, records that can only be deactivated) pile up for good. CI already avoids this with its own database; give local runs the same thing rather than another cleanup script. Run a second app process on its own port with the database overridden in that process's environment, point `BASE_URL` at it, and keep the plain run against the dev server untouched for quick checks. The runner must refuse any database name that isn't the test one, start its servers so stopping it stops everything they spawned, and keep login state in its own folder, since a state file is only valid for the database that issued it. 📖 `references/isolated-database-run.md` for the runner's shape and the traps a first run hits (leftover server workers, a stale frontend build, a spec that adds a row every run).
+When the app runs locally under a server that reads one env file (Herd, Valet, a Docker app container), specs pointed at it write into the developer's working database. CI already avoids this with its own database; give local runs the same thing rather than another cleanup script. Run a second app process on its own port with the database overridden in that process's environment, point `BASE_URL` at it, and keep the plain run against the dev server untouched for quick checks. The runner must refuse any database name that isn't the test one, start its servers so stopping it stops everything they spawned, and keep login state in its own folder. 📖 `references/isolated-database-run.md` for the runner's shape and the traps a first run hits.
 
 ### Auth, and the throttle that breaks it
 
-Driving the login **form** once per identity is the obvious approach, and it stops working once the suite needs more than a handful, because login routes are commonly rate-limited per IP. The SPA swallows the 429, so the spec hangs on a login page that never navigates and reads as a broken selector.
+Driving the login **form** once per identity is the obvious approach, and it stops working once the suite needs more than a handful, because login routes are commonly rate-limited per IP, and the SPA swallows the 429, so the spec hangs on a login page that reads as a broken selector.
 
 Grep the login route's middleware for a throttle before choosing. If there is one, authenticate through the API (one request per identity) and write `storageState` by hand, then reuse a still-fresh state file instead of re-authenticating every run.
 
@@ -120,36 +120,34 @@ Build that state from what the app actually persists, not from assumption: log i
 
 Cap the setup project's parallelism (`fullyParallel: false` on that project, since `workers` is not a per-project option) so a cold start doesn't burst.
 
-⚠️ **Caching the state and still paying for it every run is the common end state: `dependencies: [setup]` re-runs the whole setup project whether or not the cached state is fresh.** Nothing looks wrong, the run just passes slowly. When iterating, run with `--no-deps`, and drop it when auth genuinely changed (a seeded reset, an expired token, a login failing at the app layer) or when a failure implicates the session. 📖 `references/hardening-incidents.md#no-deps` for the measured cost. **Tell: you are waiting on a login you already have on disk.**
+⚠️ **Caching the state and still paying for it every run is the common end state: `dependencies: [setup]` re-runs the whole setup project whether or not the cached state is fresh.** When iterating, run with `--no-deps`, and drop it when auth genuinely changed (a seeded reset, an expired token, a login failing at the app layer) or when a failure implicates the session. 📖 `references/hardening-incidents.md#no-deps` for the measured cost. **Tell: you are waiting on a login you already have on disk.**
 
 ### Environment and browser drift
 
-The signature: "works on my machine," with no data race, no missing fixture, and no throttle. The three checks above all come back clean.
+The signature: "works on my machine", with the three checks above all clean.
 
 Confirm the installed browser binary matches what's failing elsewhere: `npx playwright install --with-deps` pins the exact Chromium/WebKit/Firefox build the test was written against, so a machine that ran `playwright install` at a different time can silently diverge from CI or a teammate's machine. Also check timezone/locale (date and currency assertions), and installed system fonts (layout-sensitive screenshot/pixel assertions). Both differ by machine, and neither shows up as a Playwright error, just a wrong value or a failed visual diff.
 
-⚠️ **A screenshot assertion with zero tolerance (`toHaveScreenshot` or `toMatchSnapshot` at threshold 0, `maxDiffPixels: 0`) can fail on the same machine with the same code, because Chrome's GPU rendering is not deterministic.** Gradients and soft edges shift a few pixels from run to run (3 to 134 pixels measured, 3 of 4 runs failing on one page), which looks like a flaky app. Before trusting such a suite, run it twice with no change and confirm the images are identical. If they differ, launch Chromium (these flags are Chromium-only, and they do not make a baseline taken on one OS match another) with `launchOptions: { args: ['--disable-gpu', '--force-color-profile=srgb', '--disable-lcd-text', '--font-render-hinting=none'] }`. Re-run that check yourself: a setting that makes every run match is also what a check that cannot fail looks like. 📖 `references/hardening-incidents.md#zero-tolerance-proof` for the repeat-run result that showed it. Do not loosen the threshold instead, since that hides real one-pixel regressions. **Tell: a pixel test fails on a rerun with no code change, and you are reaching for `maxDiffPixels`.**
+⚠️ **A screenshot assertion with zero tolerance (`toHaveScreenshot` or `toMatchSnapshot` at threshold 0, `maxDiffPixels: 0`) can fail on the same machine with the same code, because Chrome's GPU rendering is not deterministic.** Gradients and soft edges shift a few pixels from run to run, which looks like a flaky app. Before trusting such a suite, run it twice with no change and confirm the images are identical. If they differ, launch Chromium (these flags are Chromium-only, and they do not make a baseline taken on one OS match another) with `launchOptions: { args: ['--disable-gpu', '--force-color-profile=srgb', '--disable-lcd-text', '--font-render-hinting=none'] }`. Re-run that check yourself: a setting that makes every run match is also what a check that cannot fail looks like. 📖 `references/hardening-incidents.md#zero-tolerance-proof` for the repeat-run result that showed it. Do not loosen the threshold instead, since that hides real one-pixel regressions. **Tell: a pixel test fails on a rerun with no code change, and you are reaching for `maxDiffPixels`.**
 
 ### Recording the run as video
 
-Worth wiring even when nothing is failing: a recorded pass shows what no assertion encodes. Offer it once a suite covers real user journeys. A designed launch or promo video is `motion-clip`. 📖 `references/recording-video.md#why-record`.
+Worth wiring even when nothing is failing. Offer it once a suite covers real user journeys. A designed launch or promo video is `motion-clip`. 📖 `references/recording-video.md#why-record`.
 
 Video is a **context-creation** option: `use.video` reaches only the runner's own `page` fixture, so hand-built contexts (a multi-party flow with two sessions open) need the context-level `recordVideo` option. Setting only one leaves half the suite silently unrecorded. 📖 `references/recording-video.md#context-creation` for the two-directory gather.
 
 - **Encoding stops the moment a context closes**, so hold each context open briefly behind the recording flag. 📖 `references/recording-video.md#encoding-naming`.
-- **Name the file after the test** from inside the test while the page is open, through one close helper. A context that closes by itself is the unnamed, truncated one.
+- **Name the file after the test** from inside the test while the page is open, through one close helper.
 
-⚠️ **Verify a recording by looking at a frame, not by the run being green.** Extract a frame near the end and view it before the file reaches the user; a green suite masks stale code, stale build output and a recording of the wrong half of the page. 📖 `references/recording-video.md#verify-frame` for the ffmpeg command and each trap, including the rebuild before grading.
+⚠️ **Verify a recording by looking at a frame, not by the run being green.** Extract a frame near the end and view it before the file reaches the user. 📖 `references/recording-video.md#verify-frame` for the ffmpeg command and each trap, including the rebuild before grading.
 
-Config placement is a trap: `test.use({launchOptions: {slowMo}})` cannot sit inside a `describe` block, since it forces a new worker. Put it at file top level, gated by the recording flag. A per-test timeout raise is legal inside the block via `describe.configure`. 📖 `references/recording-video.md#placement` for the exact error text.
+Config placement is a trap: `test.use({launchOptions: {slowMo}})` cannot sit inside a `describe` block. Put it at file top level, gated by the recording flag. A per-test timeout raise is legal inside the block via `describe.configure`. 📖 `references/recording-video.md#placement` for the exact error text.
 
 **Gate the framing, never the claim**: reveal, pace and hold go behind the flag, an `expect` never does. An API read verifies state; the rendering needs its own assertion. 📖 `references/recording-video.md#gate-framing`.
 
-A recording is a viewport, not the page: scroll the subject into shot and perform any interaction the spec skips, both behind the same flag. 📖 `references/recording-video.md#viewport-framing` for the cropped-modal case.
+Scroll the subject into shot and perform any interaction the spec skips, both behind the same flag. 📖 `references/recording-video.md#viewport-framing` for the cropped-modal case.
 
 ### Assertion and locator conventions
-
-Worth adopting early; retrofitting is tedious.
 
 Prefer role/label/text locators over CSS. Use web-first assertions (`await expect(locator).toBeVisible()`), never `expect(await locator.isVisible()).toBe(true)`, since the latter does not retry. Never `waitForTimeout` as a substitute for waiting on a condition.
 
@@ -159,7 +157,7 @@ Two that repeatedly catch real bugs:
 - Before any absence assertion, assert something that *must* be present. A blank or errored page satisfies every `toHaveCount(0)` in the file, so an absence-only spec passes hardest exactly when the app is most broken.
 - A save is proven by reloading and reading the value back, never by the success toast, since a form can serialise a field away while the server answers 200. 📖 `references/hardening-incidents.md#save-proof`. A spec that stubs the API with `page.route` proves only that the screen renders a given reply; keep at least one unstubbed round-trip per write path.
 
-**A spec that asserts state it never establishes is the highest-value thing to check for, because it passes.** Prove a spec is not vacuous by inverting its fixture in the database and re-running: it must fail. This is also how you check a gate is live: remove the guard and confirm something goes red. When a probe still passes, confirm the mutation landed before concluding the spec is vacuous. 📖 `references/hardening-incidents.md#vacuity`.
+**A spec that asserts state it never establishes passes vacuously.** Prove a spec is not vacuous by inverting its fixture in the database and re-running: it must fail. This is also how you check a gate is live: remove the guard and confirm something goes red. When a probe still passes, confirm the mutation landed before concluding the spec is vacuous. 📖 `references/hardening-incidents.md#vacuity`.
 
 ## CI
 

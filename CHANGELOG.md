@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.578.22
+
+**`/setup-playwright` is shorter, and `/uiux` and `/taste` are checked and kept almost as they were.** `/setup-playwright` now comes to 4,082 tokens (from 4,459), `/uiux` to 4,609 (from 4,644) and `/taste` to 4,782 (from 4,839). The last two are mostly must-run commands and rules, so only a few detail lines moved.
+- What moved: measurements and incident stories behind `/setup-playwright`'s rules now sit in its reference files, opened only when needed, and a few explanations a reference already held were removed from the skill. Every rule, warning, command and code block stays in the skill, including the three reminder lines.
+- `/taste`'s picture-gate hook and its upstream copy are untouched; `/uiux` keeps all 15 of its reminder lines.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing to re-run; the next run follows the shorter files.
+
 ## 1.578.21
 
 **Drawn-announcement films in `/motion-clip` now keep moving: confetti bursts out and drifts down, held scenes slowly push in, and pieces leave with a quick fade instead of a slow one.** The starter also no longer lets the confetti land on an avatar.

@@ -19,7 +19,7 @@ App screens and a shop's storefront home belong to `uiux`, which owns the app-sc
 
 **Asked only to review (another skill's design pass, `done`'s Design row): build nothing.** A public page gets `scripts/consistency.mjs <url>` and `scripts/copy-lint.mjs <file> --kind <kind>`, findings reported, not fixed; a screen inside an app or a shop's storefront gets `../uiux/app-kit/scripts/inspect.mjs --app <page>` and `lint.mjs --app <changed files>` instead, since this skill's checks score a shop on marketing-page rules.
 
-A page that draws a complaint about how it looks (boring, plain, flat, busy, "doesn't stand out", "no focal point") is diagnosed before it is rebuilt: read `../uiux/references/composition-moves.md` (relative to this skill's folder), name the symptom and the move its table maps it to, and carry that move into the plan at run step 3 ("Plan the page as screens"). Rebuilding without naming the symptom deals a new page with the same failure. One odd element, detail from the subject, one tap colour and a bigger heading that stays inside the page's lines need nothing more; three moves break `layout-v4.md`'s "nothing staggered, cut off or overlapping" on purpose, so their section is marked. The marker, what a marked section lets through and what still FAILs are in `references/data-move.md`; open it when the plan uses a `data-move` section.
+A page that draws a complaint about how it looks (boring, plain, flat, busy, "doesn't stand out", "no focal point") is diagnosed before it is rebuilt: read `../uiux/references/composition-moves.md` (relative to this skill's folder), name the symptom and the move its table maps it to, and carry that move into the plan at run step 3 ("Plan the page as screens"). Rebuilding without naming the symptom deals a new page with the same failure. The marker, what a marked section lets through, what still FAILs and which moves need no marker are in `references/data-move.md`; open it when the plan uses a `data-move` section.
 
 Build the website a good company would ship: it says plainly what is sold, shows the real thing on
 every screen, and looks made for this client, not from a template and not like an art piece.
@@ -163,9 +163,8 @@ Read `copy.md`, `copy-voice.md`, `system.md`, `layout-v4.md` and `sections.md` i
    background, a windowed browser or a browser tool). Each serves the page file itself over http on
    127.0.0.1 (never `file://`); a built page whose links start at the site
    root (`/_astro/page.css`) takes `--root` with the build folder (`dist`). `--profile <dir>` is the
-   Chrome profile: a folder of its own in the OS temp folder or in `.taste-skill`
-   (`.taste-skill/chrome-check`), never outside the project (no `../`); a relative one that leads out
-   is replaced by `.taste-skill/chrome-<script>`. Then:
+   Chrome profile, its own folder in the OS temp folder or `.taste-skill` (`.taste-skill/chrome-check`),
+   never outside the project (no `../`); a relative one that leads out is replaced by `.taste-skill/chrome-<script>`. Then:
 
    ```bash
    node <skill>/scripts/copy-lint.mjs index.html --kind <kind>

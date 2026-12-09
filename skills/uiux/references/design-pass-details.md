@@ -57,4 +57,4 @@ Clickthrough: `node ../scripts/record-clickthrough.mjs <url> --steps steps.json`
 
 ## Showing on a phone (step 6)
 
-A path or Markdown image sent to a user on a phone (Remote Control, the mobile app) renders as "Load Image", and tapping it asks to open a Mac path as a web link. The gallery pane is desktop-only. Send the pictures with `SendUserFile` (`display: render`). 22/11/2026: the user asked twice to see the shots.
+A path or Markdown image sent to a user on a phone (Remote Control, the mobile app) renders as "Load Image", and tapping it asks to open a Mac path as a web link. The gallery pane is desktop-only. Send the pictures with `SendUserFile` (`display: render`). 22/11/2026: the user asked twice to see the shots. Show the step-6 pictures through `show_image` where that tool exists; otherwise name their four file paths in the reply.

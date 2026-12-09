@@ -12,7 +12,7 @@ Most specs assert data, not layout, so re-running the whole suite at a second vi
 
 ## Cross-file race: reproducing it {#race-repro}
 
-`--repeat-each` does not give the failure rate on a `describe.serial` file: the first failure aborts the block's remaining repeats, so the run reports "N did not run" and yields no rate. Loop whole runs instead and count.
+`--repeat-each` does not give the failure rate on a `describe.serial` file: the first failure aborts the block's remaining repeats, so the run reports "N did not run" and yields no rate. Loop whole runs instead and count. A single failure supports a plausible story that survives the fix, which is why the baseline spans enough runs for the failure to appear more than once.
 
 Write the JSON to a file rather than piping it. With a second reporter configured, the streams interleave and `jq` dies on the non-JSON lines, which reads as "no failures found" when it means the parse failed.
 
@@ -28,7 +28,7 @@ A killed worker leaves a stale lock that wedges every later run. If the lock's a
 
 ## Throttle mechanics {#throttle}
 
-Laravel's `throttle:<name>` (Fortify adds it when `fortify.limiters.login` is set, as Jetstream and the starter kits do) counts every request to the route, not only failures. Each form-login spec spends attempts on its account on every run, and rapid reruns hit the limit within the limiter's per-minute budget. It looks like a flake that worsens the more you iterate, and the 429 often surfaces only as an error modal over the login page.
+Laravel's `throttle:<name>` (Fortify adds it when `fortify.limiters.login` is set, as Jetstream and the starter kits do) counts every request to the route, not only failures. Each form-login spec spends attempts on its account on every run, and rapid reruns hit the limit within the limiter's per-minute budget. It looks like a flake that worsens the more you iterate, and the 429 often surfaces only as an error modal over the login page. The SPA swallows that 429, so the spec hangs on a login page that never navigates and reads as a broken selector.
 
 Clear the key exactly as the limiter builds it: Laravel's named limiters store `md5(name . key)`, while the app's own limiter stores the raw key. Prove the fix by looping rapid runs until the baseline fails twice, then confirming zero after.
 
@@ -54,9 +54,11 @@ A suite was blamed in turn on the PHP pool size, the socket queue and a static-f
 
 What a count usually shows, largest first: a dev server (Vite and the like) answering instead of the build, which some local hosts start by themselves; static files routed through the app runtime rather than served from disk; console-log or analytics beacons the specs never assert on.
 
+A theory tested by a full-suite run costs an hour per guess and returns timeouts that fit every theory.
+
 ## Hot-file immunity {#hot-file-immunity}
 
-In a Laravel app on Vite, the testing environment points `Vite::useHotFile()` at a path that never exists, and a middleware active only in local does the same when Playwright sends a marker header (`use.extraHTTPHeaders`). The suite's guard then checks that the build manifest exists, not that the hot file is absent. The per-request switch held through every later run.
+In a Laravel app on Vite, the testing environment points `Vite::useHotFile()` at a path that never exists, and a middleware active only in local does the same when Playwright sends a marker header (`use.extraHTTPHeaders`). The suite's guard then checks that the build manifest exists, not that the hot file is absent. The per-request switch held through every later run. Measured: a killed dev command came back on its own twice in one evening.
 
 ## Seeder mechanics {#seeder-mechanics}
 
@@ -66,4 +68,4 @@ Seed the untidy shapes real data holds, not only the tidy ones: an empty JSON co
 
 ## Zero-tolerance proof {#zero-tolerance-proof}
 
-In the reported case three repeat runs then matched across 15 images, and a 1-pixel edit and a 1/255 colour change were still caught.
+In the reported case three repeat runs then matched across 15 images, and a 1-pixel edit and a 1/255 colour change were still caught. Measured on one page: 3 to 134 pixels differed between runs, and 3 of 4 runs failed.
