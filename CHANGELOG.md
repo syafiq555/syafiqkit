@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.578.2
+
+**`/watch-sheets` asks you only about your own rows.** When a project gives each tracker row an owner (the person whose build card it is), a check now asks only about rows you own; a teammate's row shows as one count line in the report, even when your line is the last of your side's on it.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing to re-run.
+
 ## 1.578.1
 
 **`/uiux` now actually reaches the Ariakit examples from 1.578.0.** A test showed a session reads only the top of the redesign recipe, where those examples were named but not described.
