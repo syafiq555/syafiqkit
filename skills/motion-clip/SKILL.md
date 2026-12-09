@@ -1,7 +1,7 @@
 ---
 name: motion-clip
 description: >
-  Make or re-record a promo or explainer film from real screens, as MP4s with music or voiceover. Use whenever someone wants a film, even if they never say "video". Phrases: "make a launch clip", "promo video", "improve the video", "re-record the clip", "add music". Not for editing footage or test runs (setup-playwright).
+  Make or re-record a promo, explainer or casual feature-announcement film (real screens or drawn UI), as MP4s with music or voiceover. Use whenever someone wants a film, even if they never say "video". Phrases: "make a launch clip", "announce a feature", "re-record the clip", "add music". Not for editing footage or test runs (setup-playwright).
 ---
 
 # Motion clip
@@ -16,7 +16,7 @@ The engine needs only pictures and a story. Three frames cover most films:
 | `browser` | Web apps, SaaS, websites | Screens at 2880x1800 (1440x900 at 2x) |
 | `none` | Physical products, places, brand imagery, slides | Photos or images; each is cropped to fill the story's `shot` size |
 
-What it does not do: character animation, scrolling a long page (capture viewport shots at several offsets and push between them), long-form teaching videos, or editing footage someone already shot. Captions, stickers or titles meant to sit on another video are not this output (every render is an opaque full frame): say so before promising a `motion-clip` result, then 📖 `references/overlay-on-footage.md` (separate renderer, ProRes and green-screen deliverables). An app not yet built is filmed from the team's design exports, labelled as a preview in the brief, never from UI Claude draws. The one exception is a casual feature announcement built from drawn UI pieces, stickers and a flat colour: 📖 `references/illustrated-announcement.md`. Name the missing part rather than improvising.
+What it does not do: character animation, scrolling a long page (capture viewport shots at several offsets and push between them), long-form teaching videos, or editing footage someone already shot. Captions, stickers or titles meant to sit on another video are not this output (every render is an opaque full frame): say so before promising a `motion-clip` result, then 📖 `references/overlay-on-footage.md` (separate renderer, ProRes and green-screen deliverables). An app not yet built is filmed from the team's design exports, labelled as a preview in the brief, never from UI Claude draws. The exception is a casual feature announcement from drawn pieces (step 1). Name the missing part rather than improvising.
 
 ## 0. Check the tools
 
@@ -26,7 +26,7 @@ A voice-over, spoken captions or a depth background need the local tools, instal
 
 ## 1. Brief before pixels
 
-A personal film (anniversary, birthday, family) is `none` with full-frame `photos`: 📖 `references/premium-motion.md#photo-film` before writing the story. A film with no pictures (a logo animation, a type-only teaser) leaves out `screens` and runs on the hook, a stat and the lockup.
+A personal film (anniversary, birthday, family) is `none` with full-frame `photos`: 📖 `references/premium-motion.md#photo-film` before writing the story. A film with no pictures (a logo animation, a type-only teaser) leaves out `screens` and runs on the hook, a stat and the lockup. **A feature announcement or what's-new clip in a casual register asks "real screens or drawn pieces?" in the same `AskUserQuestion`; drawn pieces means 📖 `references/illustrated-announcement.md` and no step 3 captures.**
 
 A request to refresh, re-record or improve an existing clip starts here too, not with a patch to its capture script: what the viewer should take away, sound (silent, music, voice), length and devices go to the user in one `AskUserQuestion` before research, since each answer reshapes the story (incident: 📖 `references/brief-research.md#refresh`).
 

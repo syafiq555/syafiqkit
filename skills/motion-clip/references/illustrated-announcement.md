@@ -28,7 +28,7 @@ Real-screen films never show UI Claude draws (SKILL.md, D-real-pixels). This sty
 
 Stickers are drawn shapes in the brand's colours: `sticker` with `shape` `star`, `burst`, `heart`, `tick`, `badge` or `confetti`, plus `tag` (a tilted label such as NEW) and `count` (a pill that counts up). For a motif the shapes do not cover, draw an SVG with the design skills, save it under `assets/`, and show it as a `photo` piece (an image file drawn as a card) or a `bubbles` entry.
 
-**Platform emoji are off by default.** An emoji looks different on every phone and reads as WhatsApp's own voice. A piece whose text contains an emoji stops the render with an error unless `announce.emoji: true`, which is for a brief that says the film goes out on WhatsApp or in chat. An emoji `sticker` uses `text`.
+**Platform emoji are off by default.** An emoji looks different on every phone and reads as WhatsApp's own voice. A piece whose text contains an emoji stops the render with an error unless `announce.emoji: true`, which is for a brief that says the film goes out on WhatsApp or in chat. An emoji `sticker` uses `text` (not checked against `labels`, only against the emoji flag).
 
 ## Pieces {#pieces}
 
@@ -39,7 +39,7 @@ Every piece has `kind`, `at` (seconds it pops in), optional `out`, `x` and `y` (
 | `card` | `w`, `title`, `plus`, `rows: [{ label, bars, cta, badge, highlight, thumb }]`: `bars` skeleton bars under or instead of a label (default 1 with a label, 2 without), `cta` a filled button, `badge` small status text, `highlight` fills the row in the accent colour, `thumb` a colour name for a drawn picture square |
 | `tabs` | `w`, `items`, `icons`, `active` |
 | `tag` | `text`, `size` (in 1080 units), `bg`, `color`, `rot` |
-| `count` | `label`, `from`, `to`, `source`, `dur`, `size`, `bg`, `color` |
+| `count` | `label`, `from`, `to`, `source`, `dur`, `size`, `bg`, `color`, `numberColor` |
 | `bubbles` | `spots: [[x, y, radius]]`, `colors`, `files`, `every` |
 | `sticker` | `shape`, `size`, `color`, `colors` (confetti), `text` (emoji) |
 | `title` | `text`, `size`, `color`, `x`, `y` |

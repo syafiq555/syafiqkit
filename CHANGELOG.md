@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.578.20
+
+**`/motion-clip` now offers the drawn-pieces announcement style when you ask for a feature announcement, and says plainly what is still unfinished.** 1.578.18 added the style but a request like "make an announcement clip for our new feature" would have gone down the real-screens path.
+- Asking for an announcement or "what's new" clip now asks "real screens or drawn pieces?" and, for drawn pieces, skips the screen-capture step. The storyboard lists every drawn piece, camera move and counter (with the number's source) so you approve what will actually appear.
+- The render now stops, with a message, on a tag or headline with no text, a camera zoom of 0 or less, an unknown colour name, a malformed card row or a zero-length count-up. Text stickers draw in their colour, and avatars and headlines scale up in 9:16 like the cards.
+- Clip folders made before 1.578.18 keep their own old `film.html`, which draws nothing for the new style: copy the new `film.html` in. The starter's "Item one", "Item two", "Product name" and its counter source are placeholders to replace; a placeholder source prints a warning, and `announce.labels` is a list you write yourself, so it only catches words you left out.
+- Still short of the bar we set: four rounds of fresh judges scored the starter 12 to 14 out of 20 (target 18+). Known gaps: tall 9:16 frames leave empty bands above and below, the starter has no photo, and confetti does not move after it appears.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing to re-run for films made without `announce`; they render exactly as before.
+
 ## 1.578.19
 
 **`/gchat-format` is shorter, and `/condense-task-doc` and `/done` are checked and kept as they were, so the rules at the end of a skill are less likely to be dropped in a long session.** `/gchat-format` now comes to 4,317 tokens (from 4,687); `/condense-task-doc` (4,720) and `/done` (4,722) were already almost all rules, so only a few repeated clauses moved.

@@ -4,7 +4,7 @@ Detail for SKILL.md section 2. The story rules that must hold while writing (no 
 
 ## Starters and examples {#starters}
 
-`story.js` is a 15 s browser starter, `launch.story.js` an 18 s launch film (for TikTok add `safeZone: 'tiktok'`); `templates/examples/autorentic.story.js` is a finished 20-second phone film for timing and camera work. An old engine ignores a newer key without an error.
+`story.js` is a 15 s browser starter, `launch.story.js` an 18 s launch film (for TikTok add `safeZone: 'tiktok'`); `templates/examples/autorentic.story.js` is a finished 20-second phone film for timing and camera work. `announcement.story.js` (same folder) is the drawn-pieces starter (📖 `illustrated-announcement.md`). An old engine ignores a newer key without an error. A clip folder made before 1.578.18 needs the new `film.html` copied in, or `announce` renders a blank film.
 
 Files to copy into the clip folder, with `assets/` beside them: `templates/film.html`, `templates/story.js` (or `launch.story.js` saved as `story.js`, with `placeholder/`), `scripts/render.mjs`, `scripts/score.py`, `../_shared/scripts/review-page.mjs`, and whichever of `voice.mjs`, `kokoro_tts.py`, `words.py`, `image.mjs` and `depth.py` the brief needs. For `three: true`, also `../_shared/vendor/three/three.module.js`, `three.core.js` and `../_shared/scripts/device3d.js`.
 

@@ -418,6 +418,11 @@ try {
       s.voice.forEach((v) => list.push([+v.at, span(v.at), 'Voice', v.text]));
       if (s.number) list.push([+s.number.from, span(s.number.from, s.number.to), 'Number', `${s.number.count} cards become "${s.number.pillText}"`]);
       if (s.stat) list.push([+s.stat.at, span(s.stat.at, s.stat.out), 'Number', `${s.stat.prefix || ''}${s.stat.value}${s.stat.suffix || ''} ${s.stat.label || ''}${s.stat.source ? ` (source: ${s.stat.source})` : ''}`]);
+      if (s.announce) {
+        const piece = (p) => [p.text, p.title, p.label, ...(p.items || []), ...(p.rows || []).map((r) => r.label || r.cta)].filter(Boolean).join(' / ');
+        s.announce.camera.forEach((k) => list.push([+k.at, span(k.at), 'Camera', `to x ${k.x ?? 0.5}, y ${k.y ?? 0.5}, zoom ${k.z ?? 1}`]));
+        s.announce.pieces.forEach((p) => list.push([+p.at, span(p.at, p.out), 'Drawn piece', `${p.kind}${piece(p) ? `: ${piece(p)}` : ''}${p.kind === 'count' ? ` counts ${p.from ?? 0} to ${p.to} (source: ${p.source})` : ''}${p.shape ? ` (${p.shape})` : ''}`]));
+      }
       if (s.lockup) list.push([+s.lockup.at, span(s.lockup.at, s.duration), 'Logo and call to action', `${s.lockup.name}${s.lockup.line ? `: ${s.lockup.line}` : ''}`]);
       return { duration: s.duration, subtitles: !!s.subtitles, rows: list.sort((a, b) => a[0] - b[0]).map((r) => r.slice(1)) };
     });

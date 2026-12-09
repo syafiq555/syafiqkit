@@ -144,6 +144,7 @@ function start() {
     highlight: '#2F6FEB', surface: '#FFFFFF', line: '#D9D9D6', bezel: '#111111', danger: '#E5484D', ...STORY.colors,
   };
   Object.values(C).forEach(rgbOf);
+  if (STORY.announce) validateAnnounceColours(STORY.announce);
   STORY.cards.forEach((c) => {
     rgbOf(color(c.bg || 'ink'));
     rgbOf(color(c.color || 'surface'));
@@ -1973,20 +1974,33 @@ function validateAnnounce(a) {
   if (!Number.isFinite(Number(a.from)) || !(Number(a.to) > Number(a.from))) throw new Error('STORY.announce needs numeric from and to with to after from');
   if (!Array.isArray(a.pieces) || !a.pieces.length) throw new Error('STORY.announce.pieces must be a list with at least one piece');
   a.camera = a.camera || [];
-  a.camera.forEach((k, i) => { if (!k || !Number.isFinite(Number(k.at))) throw new Error(`STORY.announce.camera[${i}] needs a numeric at (and optional x, y as fractions of the frame, z as zoom)`); });
+  a.camera.forEach((k, i) => {
+    if (!k || !Number.isFinite(Number(k.at))) throw new Error(`STORY.announce.camera[${i}] needs a numeric at (and optional x, y as fractions of the frame, z as zoom)`);
+    for (const part of [k, k.tall || {}]) for (const key of ['x', 'y']) if (part[key] != null && !Number.isFinite(Number(part[key]))) throw new Error(`STORY.announce.camera[${i}].${key} must be a number (a fraction of the frame)`);
+    for (const part of [k, k.tall || {}]) if (part.z != null && !(Number(part.z) > 0)) throw new Error(`STORY.announce.camera[${i}].z must be a number above 0 (1 is the whole frame)`);
+  });
   if (!Array.isArray(a.labels) || !a.labels.length) throw new Error('STORY.announce.labels is required: list every real label the product shows on a piece (feature name, button text), so the render can refuse invented words');
   a.pieces.forEach((p, i) => {
     if (!p || !ANN_KINDS.includes(p.kind) || !Number.isFinite(Number(p.at))) throw new Error(`STORY.announce.pieces[${i}] needs a kind (${ANN_KINDS.join(', ')}) and a numeric at`);
     if (p.out != null && !(Number(p.out) > Number(p.at))) throw new Error(`STORY.announce.pieces[${i}].out must come after at`);
     if (p.kind === 'sticker' && p.shape != null && !ANN_SHAPES.includes(p.shape)) throw new Error(`STORY.announce.pieces[${i}].shape must be one of ${ANN_SHAPES.join(', ')}, got "${p.shape}"`);
+    if (['tag', 'title'].includes(p.kind) && !String(p.text || '').trim()) throw new Error(`STORY.announce.pieces[${i}] is a ${p.kind} and needs text`);
+    if (p.kind === 'count' && p.dur != null && !(Number(p.dur) > 0)) throw new Error(`STORY.announce.pieces[${i}].dur must be a number of seconds above 0`);
+    if (p.kind === 'card' && (!Array.isArray(p.rows || []) || (p.rows || []).some((r) => !r || typeof r !== 'object'))) throw new Error(`STORY.announce.pieces[${i}].rows must be a list of { label, bars, cta, badge, highlight, thumb } objects`);
+    if (p.items != null && !Array.isArray(p.items)) throw new Error(`STORY.announce.pieces[${i}].items must be a list of strings`);
     if (p.kind === 'photo' && !p.file) throw new Error(`STORY.announce.pieces[${i}] is a photo and needs a file`);
-    const spoken = [p.text, p.label, p.title, ...(p.items || []), ...(p.rows || []).flatMap((r) => [r.label, r.cta, r.badge])].filter(Boolean);
+    const spoken = [p.kind === 'sticker' ? null : p.text, p.label, p.title, ...(p.items || []), ...(p.rows || []).flatMap((r) => [r.label, r.cta, r.badge])].filter(Boolean);
     const words = spoken.join(' ');
     for (const word of spoken) if (!a.labels.includes(word)) throw new Error(`STORY.announce.pieces[${i}] shows "${word}", which is not in announce.labels; a piece may only carry a real label from the product, so add it to labels if the product really says it, or turn it into a skeleton bar`);
     if (p.kind === 'count' && !String(p.source || '').trim()) throw new Error(`STORY.announce.pieces[${i}] is a count and needs a source: where the figure ${p.to} comes from (a number the user gave or the product shows)`);
     if (p.kind === 'count' && /^placeholder/i.test(String(p.source))) console.warn(`STORY.announce.pieces[${i}] counts to ${p.to} with a placeholder source: replace it with a figure the user gave or the product shows before this film goes out`);
     if (ANN_EMOJI.test(words) && a.emoji !== true) throw new Error(`STORY.announce.pieces[${i}] uses an emoji; platform emoji look different on every app, so draw a sticker shape instead, or set announce.emoji to true only when the brief says the film is for WhatsApp or chat`);
   });
+}
+
+function validateAnnounceColours(a) {
+  for (const name of [a.bg, a.shadow]) if (name != null) rgbOf(color(name));
+  for (const p of a.pieces) for (const name of [p.bg, p.color, p.numberColor, ...(p.colors || []), ...(p.rows || []).map((r) => r.thumb)]) if (name != null) rgbOf(color(name));
 }
 
 function annCamera(a, t) {
@@ -2175,7 +2189,7 @@ function annBubbles(p, t, index) {
   spots.forEach((spot, i) => {
     const e = playful(t - Number(p.at) - i * (p.every ?? 0.14));
     if (e <= 0) return;
-    const r = (spot[2] ?? 62) * K, bob = Math.sin(t * 2.2 + i * 1.7) * r * 0.05;
+    const r = (spot[2] ?? 62) * K * (L.vertical ? 1.3 : 1), bob = Math.sin(t * 2.2 + i * 1.7) * r * 0.05;
     const pic = img[`announce${index}_${i}`];
     g.save();
     g.translate(spot[0] * W, spot[1] * H + bob);
@@ -2218,6 +2232,7 @@ function annSticker(p) {
   const s = (p.size ?? 90) * K / 2, fill = color(p.color || 'accent');
   if (p.text) {
     g.font = `${s * 2}px sans-serif`;
+    g.fillStyle = fill;
     g.textAlign = 'center';
     g.textBaseline = 'middle';
     g.fillText(p.text, 0, 0);
@@ -2293,7 +2308,7 @@ function annPiece(p, i, t) {
     return;
   }
   if (p.kind === 'title') {
-    const size = (p.size ?? 120) * K;
+    const size = (p.size ?? 120) * K * (L.vertical ? 1.3 : 1);
     revealLine(p.text, p.x != null ? p.x * W : W / 2, (p.y ?? 0.5) * H, size, color(p.color || 'ink'), at, p.out ?? null, t, { align: 'center', maxWidth: W * 0.88 });
     return;
   }
