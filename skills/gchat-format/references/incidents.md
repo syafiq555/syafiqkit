@@ -59,3 +59,15 @@ Measured 19/11/2026: a plan post drafted as a `Decided` list was turned back fou
 ## Security research post refused {#security-research-post}
 
 03/12/2026: a security research post was refused until it said its data-protection part closed an earlier post's open check and listed what the legal duty involves.
+
+## Colleague reply in a live thread {#colleague-thread-reply}
+
+09/12/2026: a six-point reply to two colleagues in their live thread came out as headings and bullets and was rejected with "try with /casual-message first". The sender approved one plain paragraph per topic, with bullets only on the closing questions.
+
+## Repo working file sent, not linked {#repo-file-attached}
+
+07/12/2026: the sender asked for a repo working file to go as a file rather than a GitHub link: "send file md instead".
+
+## Repeated caveat in a follow-up {#open-line-follow-up}
+
+09/12/2026: the sender's answer to a follow-up that restated "nothing confirmed yet" in a thread already treating the topic as open: "mmg obvious".

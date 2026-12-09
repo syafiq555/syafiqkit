@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.578.19
+
+**`/gchat-format` is shorter, and `/condense-task-doc` and `/done` are checked and kept as they were, so the rules at the end of a skill are less likely to be dropped in a long session.** `/gchat-format` now comes to 4,317 tokens (from 4,687); `/condense-task-doc` (4,720) and `/done` (4,722) were already almost all rules, so only a few repeated clauses moved.
+- What moved: dated incident stories in `/gchat-format` now sit in its reference files, and a wide-table example moved to the example release note. The client-post rules it restated are read from `/casual-message` instead. Every rule and warning stays in the skill; 7 of its 13 reminder lines remain, each one a duplicate of the rule beside it that was cut.
+- What changed in wording: the tagging rule in `/gchat-format` now carries its reason beside it, and `/done` and `/condense-task-doc` have a few clauses reworded where a reference already held the detail.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing to re-run; the next run follows the shorter files.
+
 ## 1.578.18
 
 **`/motion-clip` can make a casual feature-announcement film from drawn UI pieces instead of captured screens, in the style of WhatsApp's Events launch clip.** One flat brand colour, simplified cards with grey placeholder bars, tilted stickers such as a NEW tag, a counter that counts up, floating avatars and a camera that slides from piece to piece. Everything stays opt-in: films without the new `announce` block render exactly as before (checked, same pictures and sound cues).

@@ -42,3 +42,25 @@ Landlords now get platform fee invoices generated automatically when a tenant pa
 | The unrelated sidebar change is demoted | A catch-all keeps it present without competing with the headline. |
 
 **The before-state sentence is the one a changelog never gives you.** "Previously these were raised by hand at month end" came from the task doc, not the source. It is what makes the rest legible.
+
+## Wide table, four or more columns {#wide-table}
+
+Open this when a table has four or more columns and SKILL.md's Tables rule sends you here. Each row becomes a bold label line with no bullet, then one dash sub-line per remaining column.
+
+Input:
+
+```markdown
+| Agency | Platform fee | Gateway fee | Net now | Impact |
+|--------|-------------:|------------:|--------:|-------:|
+| Acme   | 771.45       | 75.00       | 673.45  | -RM 10 |
+```
+
+Output:
+
+```
+*Acme*
+- Platform fee: 771.45
+- Gateway fee: 75.00
+- Net now: 673.45
+- Impact: -RM 10
+```
