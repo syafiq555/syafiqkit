@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.578.9
+
+**`/agent-setup` fits back under the size that survives compaction.** 1.578.8's new row about retired agents pushed the skill 43 tokens past the 5,000 that stay loaded after a long session, so its last lines were being dropped; the row now says the same thing in fewer words.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing to re-run.
+
 ## 1.578.8
 
 **`/done`'s Design row now needs the design skills' measurements, not a read of screenshots.** Handing uiux, impeccable and taste to one agent, or counting a builder that "invoked uiux", used to pass as a design review while `check-render`, the click-through recording and impeccable's two separate reviewers never ran. A Design row with no `check-render` report path now reads as a skipped step. When they did run, they found a greyed button that looked disabled, a total colliding with a label at 320 px, and clipped text.
