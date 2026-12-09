@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.578.5
+
+**`/haiku` wording tidied.** Two sentences from 1.578.3 and 1.578.4 say the same thing in fewer words, leaving a little more room under the size limit.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing to re-run.
+
 ## 1.578.4
 
 **`/haiku` fits its size limit again.** The 1.578.3 rule pushed it just past the part that survives a long session; two old incident notes moved out to keep it whole.
