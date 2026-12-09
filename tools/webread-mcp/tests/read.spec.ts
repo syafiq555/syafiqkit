@@ -322,4 +322,23 @@ describe('output', () => {
     const gone = renderResult('u', await new PageReader(deps()).read(`${base}/missing`, 0), 0)
     expect(gone.trimEnd().split('\n').pop()).toBe('Next step: The URL does not exist; do not answer from elsewhere.')
   })
+
+  test('a non-real GitHub result points at gh api, other hosts and a GitHub 404 do not', async () => {
+    const reader = new PageReader(deps())
+    const wall = await reader.read(`${base}/always-wall`, 0)
+    const limited = await new PageReader(deps()).read(`${base}/limited`, 0)
+    expect(limited.verdict).toBe('rate_limited')
+    const lines = renderResult('https://github.com/acme/tool/releases', limited, 0).trimEnd().split('\n')
+    expect(lines.at(-2)).toStartWith('Next step: This is GitHub.')
+    expect(lines.at(-2)).toContain('gh api repos/OWNER/REPO/releases')
+    expect(lines.at(-1)).toStartWith('The reason line says which limit')
+    for (const url of ['https://www.GitHub.com/acme/tool', 'https://github.com./acme/tool']) {
+      expect(renderResult(url, wall, 0)).toContain('Next step: This is GitHub.')
+    }
+    for (const url of [`${base}/always-wall`, 'https://gist.github.com/acme/1', 'https://notgithub.com/a/b', 'https://github.com.evil.example/a/b']) {
+      expect(renderResult(url, wall, 0)).not.toContain('gh api')
+    }
+    const gone = renderResult('https://github.com/acme/missing', await reader.read(`${base}/missing`, 0), 0)
+    expect(gone).not.toContain('gh api')
+  })
 })

@@ -1,5 +1,6 @@
 import type { Candidate } from './read.ts'
 import type { Shot } from './screenshot.ts'
+import { hostKey } from './limits.ts'
 
 export const PAGE_CHARS = 20_000
 const BREAK_WINDOW = 1_000
@@ -19,6 +20,17 @@ export const NEXT_STEP: Record<string, string> = {
   rate_limited: `Next step: The reason line says which limit: "next token in N s" means wait N seconds and call read_page again for this URL; a 429 stop means no request to this host for 10 minutes, so ${CHROME}. ${NO_ONE}.`,
   too_thin: `Next step: The page builds itself in JavaScript, so this is not the page. ${OG_NOTE}. ${SHOT_HINT}For the body as text, ${CHROME}. ${NO_ONE}.`,
   error: 'Next step: Nothing usable came back. Say so; do not answer from memory.',
+}
+
+const GITHUB_HINT =
+  "Next step: This is GitHub. With Bash and `gh`, read the repository through GitHub's API instead (signed in, its own far higher limit, private repos too): `gh api repos/OWNER/REPO --jq '{stars: .stargazers_count, licence: .license.spdx_id, pushed: .pushed_at}'`; releases with `gh api repos/OWNER/REPO/releases --jq '.[:3][] | {tag_name, published_at, prerelease}'` (empty means none: check `gh api repos/OWNER/REPO/tags`); README with `gh api -H 'Accept: application/vnd.github.raw' repos/OWNER/REPO/readme`. OWNER/REPO are the URL's first two path segments. Cite the github.com page URL. Without them:"
+
+function isGitHub(raw: string): boolean {
+  try {
+    return hostKey(new URL(raw).hostname) === 'github.com'
+  } catch {
+    return false
+  }
 }
 
 export function pageSlice(text: string, offset: number): { slice: string; next: number | null; start: number } {
@@ -95,6 +107,7 @@ export function renderResult(requestedUrl: string, candidate: Candidate, offset:
   const parts = [header.join('\n'), '', `<untrusted_page_content source="${url}">`, inside, '</untrusted_page_content>']
   const nextStep = NEXT_STEP[candidate.verdict]
   const step = shot ? nextStep?.replace(SHOT_HINT, '') : nextStep
-  if (step) parts.push('', step)
+  if (step && candidate.verdict !== 'not_found' && isGitHub(requestedUrl)) parts.push('', GITHUB_HINT, step.replace(/^Next step: /, ''))
+  else if (step) parts.push('', step)
   return parts.join('\n')
 }

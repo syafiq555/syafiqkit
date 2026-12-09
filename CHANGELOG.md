@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.578.7
+
+**`/haiku` research on tools that make video, animation, images or slides now sends a design agent too.** Comparing animation tools used to get only technical agents, so nobody looked at what each tool's best output looks like next to ours. That agent now goes out in the same batch.
+- The web page reader (`read_page`, still in testing) now points Claude at `gh api` when a GitHub page is blocked or rate limited, so research across many repositories gets release dates, stars and READMEs instead of stopping.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing to re-run.
+
 ## 1.578.6
 
 **`/explainer-deck` section dividers keep their name chips clear of the picture.** With a screenshot on a divider (`art`), three or four coloured chips used to run under it; they now shrink to fit the space beside it. Asking to polish a deck now runs a design critique on Google's render rather than a rebuild alone, and a deck that may reach a client gets the sender's logo from the start.

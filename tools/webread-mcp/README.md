@@ -20,6 +20,8 @@ the page as Markdown (links kept), at most 20,000 characters
 Next step: ...   (only when the verdict is not real)
 ```
 
+On a github.com page that did not come back real (except a 404), an extra `Next step: This is GitHub.` line comes first, naming `gh api` commands for stars, licence, releases and the README, since webread allows only a short burst of requests per site.
+
 | Verdict | Meaning |
 |---|---|
 | `real` | The page's own content. The only verdict to quote from |
