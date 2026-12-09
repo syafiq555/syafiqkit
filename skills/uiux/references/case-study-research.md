@@ -17,7 +17,7 @@ Split by source kind, one haiku per kind, so the two never fetch the same pages:
 
 Ask both for the same cells, so the answers compare, and derive the cells from the situation. For a line-item row they were: (a) how an optional secondary field is revealed, (b) how a per-row binary flag is chosen (toggle, chip, menu), (c) where the destructive action sits, (d) how repeated rows stay distinguishable, (e) stated tap-target sizes. For a grouped list they would be: does an item repeat across sections or sit once with a flag, header versus per-row scope, inline flag versus warning section, collapse default. Put the pattern's real shape in the prompt (which fields, what is on which line today) and say what the user finds wrong with it.
 
-Evidence rules go in the prompt, per `haiku`'s research guidance: a fetched URL per claim, `COULD NOT RETRIEVE` lines, training-data claims labelled, which URLs came from a search versus guessed, and no quotes that were not read on the page. Each leg also gets `haiku`'s finish line, search budget and gap rule, since a "find every strong example" leg has no natural end.
+Evidence rules go in the prompt, per `haiku`'s research guidance: a fetched URL per claim, `COULD NOT RETRIEVE` lines, training-data claims labelled, which URLs came from a search versus guessed, and no quotes that were not read on the page. Each leg's brief also ends with `haiku`'s three research lines (its "For research" paragraph), copied as written with N at 12, since a "find every strong example" leg has no natural end.
 
 ## What comes back, and what to check
 

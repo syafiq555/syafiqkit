@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.576.7
+
+**Research briefs from `/uiux`, `/read-summary` and `/update-plugin` now copy `/haiku`'s three research lines, with a search limit set.** Before, they only named the rule, which risked the same paraphrase 1.576.5 fixed. Limits: 12 searches for a `/uiux` case-study leg, 8 for a build-plan item, 5 for `/update-plugin` research.
+- A claim known only from training data is marked `DOUBT`. `COULD NOT RETRIEVE` stays per web address, `GAP` per question.
+- A gap reaches you in plain words ("not found: X; tried Y"), never as a raw `GAP:` line.
+- Nothing to re-run. Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.576.6
 
 **`/haiku` tidied, no change in what it does.** A full refresh (restructure, condense, unhobble, each checked by a fresh reviewer) reordered its verification guide in the order a checker works through it, trimmed repeated wording and removed most em dashes. The three fixed research-brief lines from 1.576.5 are unchanged. Nothing to re-run. Update with `claude plugin update syafiqkit@syafiqkit`.

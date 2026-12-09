@@ -19,7 +19,7 @@ Last updated: 2026-12-09 (source #21 graded; index condensed, pass 2)
 **Where we are**: Outside guidance is judged per claim against measured local evidence: adopt, already adopted, reject or unverified, each with the command or ADR that decided it. A usable artifact also gets a build decision (depend / adapt / build) per capability. Sources #1 to #21 are graded; the record is under Sources graded and in the decisions files.
 
 **Immediate next actions** (independent; any order):
-1. Reply to the consumer on their sequencing question (companion dirs first). Draft under Next Steps; Syafiq sends it, since who they are is not recorded here (the draft says "Send once 1.437.1 is pushed"; the plugin is now at 1.576.5).
+1. Reply to the consumer on their sequencing question (companion dirs first). Draft under Next Steps; Syafiq sends it, since who they are is not recorded here. It is ready to send (1.437.1 shipped long ago).
 2. Re-run the `learn-designer` headless test on the final version (Next Steps, From source #20).
 3. Re-read source #6's facts against the live pages before relying on them; each carries its page and read date, the only part that ages.
 
@@ -28,7 +28,7 @@ Last updated: 2026-12-09 (source #21 graded; index condensed, pass 2)
 **Success looks like**: every claim in a piece of guidance carries a verdict (adopt / already adopted / reject / unverified) and the command or ADR that decided it, with no claim left as an impression.
 
 **Key facts for cold start**:
-- Plugin is at 1.576.5, committed. `haiku/SKILL.md` is at 4,976 of its 5,000-token re-attach ceiling, so the next rule added there needs a trim first.
+- `haiku/SKILL.md` is at 4,997 (measured 09/12/2026, 1.576.7) of its 5,000-token re-attach ceiling, so the next rule added there needs a trim first.
 - A "cleared" ceiling is a dated tokenizer measurement, not a settled state: re-count with a tokenizer before calling a skill under it (the ceiling row in Critical Gotchas).
 
 **Gotchas that will trip you**: see the [quick gotcha list](#quick-gotchas) under Critical Gotchas.
@@ -209,7 +209,7 @@ Step 2's corpus measurement is where a verdict is won or lost, and its traps (a 
 ### Checks to run
 - [ ] `learn-designer` (built 09/12/2026, 1.576.0; `decisions/source-20-mahsa-redesigns.md#learn-designer`): re-run the headless test on the final version, since the passing run (@johnathan.ux) predates the over-50 pause, the installed-copy handling and the round-2 fixes. Load the plugin from a throwaway copy (`rsync` the checkout to `/tmp`, `--plugin-dir` there), since the run edits the recipe.
 - [ ] The recipe still holds one designer: the headless run's 29 Johnathan blocks lived only in its throwaway copy. Run `learn-designer` for real on a designer Syafiq picks to make the first merge (it also exercises `merging.md` § The first merge after Mahsa).
-- [ ] The research-agent rule holds on one test prompt only (n=1 per version, a pricing comparison). Worth one more headless run on a different research shape (a `/uiux` case study) before calling it settled; `haiku/SKILL.md` sits at 4,976 of 5,000 tokens, so the next rule there needs a trim first (`decisions/source-21-prompting-for-agents.md#checks`).
+- [ ] The research-agent rule holds on one test prompt only (n=1 per version, a pricing comparison). Worth one more headless run on a different research shape (a `/uiux` case study) before calling it settled; `haiku/SKILL.md` sits at 4,997 of 5,000 tokens, so the next rule there needs a trim first (`decisions/source-21-prompting-for-agents.md#checks`).
 
 ### Unbuilt ideas
 - [ ] Offered, not built: turn `ai-look-tells.md`'s grep into a script `uiux` runs, and add carousel structure checks (slide 1 a hook, last slide an action).

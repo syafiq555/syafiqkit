@@ -3,7 +3,7 @@ Status: ✅ Graded 09/12/2026; one gap built (research-agent stop rule, 1.576.1 
 Domain: plugin-maintenance/external-guidance (Anthropic talks, source #21); not here: spawning haiku agents in general → ../../agent-architecture/
 Gotchas (critical):
   - The Instagram post that led here (getintoai, 02/12/2026) labels Anthropic's "Prompting 101" talk as "Claude Code's hidden features"; its own audio says "prompting best practices". Identify a reposted talk from its audio and title slide, never its caption
-  - `/haiku/SKILL.md` sits at about 4,980 of 5,000 tokens: the next rule there needs a trim first
+  - `/haiku/SKILL.md` sits at 4,997 of 5,000 tokens: the next rule there needs a trim first
 Related: `../current.md` (index), `grading-method.md` (how claims are graded)
 Last updated: 2026-12-09 (restructured to theme-file shape; status names the 1.576.5 headless check)
 -->
