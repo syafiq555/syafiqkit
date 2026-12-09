@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.578.8
+
+**`/done`'s Design row now needs the design skills' measurements, not a read of screenshots.** Handing uiux, impeccable and taste to one agent, or counting a builder that "invoked uiux", used to pass as a design review while `check-render`, the click-through recording and impeccable's two separate reviewers never ran. A Design row with no `check-render` report path now reads as a skipped step. When they did run, they found a greyed button that looked disabled, a total colliding with a label at 320 px, and clipped text.
+- `/agent-setup` now flags a project's leftover copy of a retired plugin agent (`browser-verifier`) for removal instead of treating it as someone's own agent, and uiux's checklist sends flow checks to a Playwright spec rather than a browser-clicking agent.
+- Update with `claude plugin update syafiqkit@syafiqkit`. A project still holding `.claude/agents/browser-verifier.md` can delete it; re-run `/agent-setup` to be told which.
+
 ## 1.578.7
 
 **`/haiku` research on tools that make video, animation, images or slides now sends a design agent too.** Comparing animation tools used to get only technical agents, so nobody looked at what each tool's best output looks like next to ours. That agent now goes out in the same batch.

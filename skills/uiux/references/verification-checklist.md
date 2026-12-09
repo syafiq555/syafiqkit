@@ -77,7 +77,7 @@ Grade each of the builder's screenshots against its siblings on the same page (d
 
 ## Flows and recordings
 
-Verify flows with `browser-verifier` only on an explicit ask this turn, otherwise run the flow yourself. Screenshots verify static state (spacing, alignment, readability, contrast); E2E recordings catch what assertions miss (markup rendering as text, copy the product never delivers). Ask for screenshots after proposals; the first render is a second approval gate. A cut-off edge at the viewport is a boundary, not a layout bug.
+Verify a flow with a Playwright spec (`setup-playwright`), never a browser-clicking agent: a spec reruns in seconds and keeps guarding the regression. Screenshots verify static state (spacing, alignment, readability, contrast); E2E recordings catch what assertions miss (markup rendering as text, copy the product never delivers). Ask for screenshots after proposals; the first render is a second approval gate. A cut-off edge at the viewport is a boundary, not a layout bug.
 
 ## Parallel builders and specs
 
