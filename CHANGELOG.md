@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.578.13
+
+**Research briefs that name Reddit now say how to read it, and `/gchat-format` stops turning a thread reply into a document.**
+- `/haiku`: a research brief that mentions Reddit tells the agent to open it with `read_page` on the Reddit URL, not WebSearch, which refuses reddit.com and made four agents report "no Reddit evidence" when the tool had simply not reached it. Reddit slows `read_page` after about five requests, so the brief also says to space them and to report a blocked read as a gap.
+- `/gchat-format`: a bare `/gchat-format` on a reply to colleagues in a thread they are already talking in now counts as a message, however many points it carries, so it comes out as plain paragraphs (bullets only for questions answered one by one), not headings and bullets. The "nothing confirmed yet" opener belongs on the first post of a research or plan topic, and a follow-up in a live thread leaves it out.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing to re-run; the next brief or thread reply follows the new wording.
+
 ## 1.578.12
 
 **New `/learn-feed`: keep what a creator's feed teaches, for decisions later.** Give it an Instagram, TikTok or YouTube account that is not about design (a business explainer account, for example). It lists the posts, skips any you already filed, fetches the ones you choose (it asks first above 50), writes one note per post (the idea to take away, one worked example and the one claim to check, never a table of figures that go stale), and files them in a private `~/.claude/knowledge/` folder on your machine, never in a repo. Each note says in one line when it helps, marks its example as the creator's claim, and carries an agent's fact-check as a lead to confirm, not proof.
