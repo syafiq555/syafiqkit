@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.578.41
+
+**The summary-reading instructions are shorter again, so less of them is lost in a long session.**
+
 ## 1.578.40
 
 **Claude now re-reads a chat that is still active before telling you what someone wants or what to reply.**

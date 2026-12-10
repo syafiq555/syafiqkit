@@ -92,7 +92,7 @@ Once the docs are read, the request decides what happens next, in one of five sh
   - **A screenshot shown as evidence: identify what it is evidence *of*.** A video's soundtrack is evidence too: extract and transcribe the audio before diagnosing (📖 `references/branches.md#investigation` for the transcriber choice). **Tell: you are reasoning from a video's frames and have not checked whether it has an audio track.** A chat message's attached image is evidence too: view it (`attachment_download`, then `Read`) before answering from its description. **Tell: you copy a thread's visual from its text and opened no attachment.**
   - **A "where do I get X" or "is there a way to" question gets every place the product offers X, not the first one a doc names.** (📖 `references/branches.md#investigation`).
   - **Any question about where work stands now, and any ask the user forwards from someone else, also reads the team's chat and the remote** (📖 `references/branches.md#investigation`; `references/branches.md#upstream` for the remote). **Tell: your answer lists what someone can do next, or names who a reply or file goes to, and no chat message was read.** A project-wide "what's blocked / what's left" is `unblock`'s question: invoke it next.
-  - **A chat whose newest message is minutes old is still moving**: read it again, with a forced refresh where the tool has one, just before reporting what the sender wants or asking the user what to reply.
+  - **A chat with a minutes-old message is re-read (forced refresh) before you report or ask from it.**
   - **A chat check leads with the user's items** (tagged, asked, or said they'd look), then the rest, each with its owner or "unclear"; offer next steps only on theirs.
   - **An answer built from chat or tracker text checks each item against its task doc before it is listed or sent.** (📖 `references/branches.md#investigation` for the row and live-system checks)
   - **A screenshot saying something was shared is followed to the tracker row that asked for it before the user is asked.** **Tell: your closing line asks the user for a link or file someone said they shared.**
@@ -147,5 +147,3 @@ The wrap-up skills (`done`, `quick-done`, `ship`, `update-plugin`) are the excep
 ⚠️ **An open item about something nothing uses asks why before what.** Find the answer first (📖 `references/branches.md#unused-item`) and put it in the question. **Tell: your option offers to build or redesign something, and you have not looked up why nothing uses it.**
 
 **Decision shapes**: not every question mark is a decision point. One path: name it and say why it's the one. Several paths or a missing fact: 📖 `references/branches.md#decision-shapes`.
-
-📖 `../_shared/references/decision-first-output.md` for when a question-mark ending needs a decision frame.
