@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.578.46
+
+**A rebuilt tracker no longer turns other people's replies your colour.** Update with `claude plugin update syafiqkit@syafiqkit`.
+- Before, every line after yours in the same cell took your colour, so a client's reply read as yours.
+- Now your colour stops at the next line someone else signed with a name and date. A rebuild still can't restore colours or highlights people added by hand, and the guide now says so.
+
 ## 1.578.45
 
 **A doc refresh now checks for a teammate's push before it reports, and updates questions their new record has answered.** Update with `claude plugin update syafiqkit@syafiqkit`.

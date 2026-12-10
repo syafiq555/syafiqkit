@@ -68,10 +68,18 @@ def person_runs(value, people):
     if not isinstance(value, str) or not people:
         return None
     line_start = re.compile(r'(' + '|'.join(re.escape(n) for n in sorted(people, key=len, reverse=True)) + r') \d{1,2}/\d{1,2}(?:/\d{2,4})?:')
-    runs, pos = [], 0
+    anyone = re.compile(r"\s*([^\W\d_](?:[^\W\d_]|[.'-])*(?:\s+(?:bin|binti|[A-Z](?:[^\W\d_]|[.'-])*)){0,3})(?:\s*\([^)]*\))?\s*[-:]?\s*"
+                        r"(?:0?[1-9]|[12]\d|3[01])/(?:0?[1-9]|1[0-2])(?:/\d{2,4})?\s*:")
+    mine = {n.lower() for n in people}
+    runs, pos, coloured = [], 0, False
     for line in value.split('\n'):
         m = line_start.match(line)
+        other = None if m or not coloured else anyone.match(line)
+        if other and other.group(1).lower() not in mine:
+            runs.append({'startIndex': utf16_len(value[:pos]), 'format': {}})
+            coloured = False
         if m:
+            coloured = True
             colour = {'foregroundColorStyle': {'rgbColor': rgb(people[m.group(1)])}}
             runs.append({'startIndex': utf16_len(value[:pos]), 'format': dict(colour, bold=True)})
             runs.append({'startIndex': utf16_len(value[:pos + m.end()]), 'format': dict(colour, bold=False)})
