@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.578.37
+
+**`/uiux` has new examples for sign-up dialogs, dashboards and landing pages, and checks its own screens for the stock AI look.**
+- Learned from Adrien Ninet's feed (@adrien.ninet): a one-question-at-a-time sign-up, a small business home, a chart that colours only the latest bar, and eight landing pages. Many of their screens were built by AI tools, so `/uiux` treats them as weaker examples. The landing pages are read when `/uiux` handles the page; `/taste` on its own does not open them.
+- Before calling a screen done, `/uiux` now looks for purple gradient heroes, emoji or stock icons and blank empty states.
+- `/learn-designer`: keeps scrolling an Instagram grid until the count stops rising, and also fetches before-and-after posts that read like tool promos.
+- `/uat-script`: updating a shared UAT sheet now merges by check ID and keeps testers' results (a dry run until you apply it).
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing to re-run.
+
 ## 1.578.36
 
 **You can now see what a client's UAT sheet is behind on before publishing.**

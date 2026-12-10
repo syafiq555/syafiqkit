@@ -51,6 +51,6 @@ Ten criteria, 0, 1 or 2 each (2 fully, 1 a visible gap, 0 missing or broken). Fr
 5. **Clashes as choices**: every move that disagrees with an existing one is a scenario choice naming the screen and job each side suits; no existing move was silently replaced.
 6. **Picking**: § Find your example routes a screen and job to the new blocks; a reader given a scenario finds them.
 7. **Judgement**: every move carries not-when and an admin reading.
-8. **Credit and safety**: the designer named in the opening line and § Sources; no image of theirs in the repo; no machine path or private name.
+8. **Credit and safety**: the designer named in the opening line and `redesign-sources.md`; no image of theirs in the repo; no machine path or private name.
 9. **Mechanics**: every anchor and pointer in the recipe resolves; `uiux/SKILL.md` unchanged or still under 5,000 `cl100k_base` tokens.
 10. **Release**: CHANGELOG entry tells a colleague what changed and what to run; both manifests match; no em dashes in added lines.

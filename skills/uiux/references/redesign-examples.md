@@ -2,7 +2,7 @@
 
 Example blocks the redesign recipe (`redesign-recipe.md`) routes to from § Find your example. Open one by its heading words (`grep -n -A12 'Notes concept' redesign-examples.md`); a block with no designer in its heading is Mahsa Nasiri's.
 
-Each block: the post, the designer's job line (their words, where they say it), what was wrong, the moves (concrete enough to rebuild), the look, not-when, the admin reading. Not-when is mostly inferred: neither designer often says it.
+Each block: the post, the designer's job line (their words, where they say it), what was wrong, the moves (concrete enough to rebuild), the look, not-when, the admin reading. Not-when is mostly inferred: the designers seldom say it. "Weaker source" marks a screen an AI tool or skill built.
 
 ### Shop home: Amazon {#ex-amazon-home}
 [DfxPer4DPgD](https://www.instagram.com/p/DfxPer4DPgD/) · "With the category and price you can read at a glance" · wrong: in the premium row, product names were cut off.

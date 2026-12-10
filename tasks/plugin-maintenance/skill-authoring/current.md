@@ -1,6 +1,6 @@
 <!--LLM-CONTEXT
 Status: ✅ Shipped and live — 1.291.0 pushed to master (134631f), both skills verified present on the remote
-Domain: plugin-maintenance
+Domain: plugin-maintenance; not here: whether outside advice about skills applies → external-guidance
 Gotchas (critical — full list in ## Gotchas below):
   - A mid-session reload registers a skill's NAME but not its description, so it cannot auto-fire and a trigger test done then measures nothing
   - A new skill's overlap hides behind CATEGORY words a vocabulary grep never reaches
@@ -14,7 +14,7 @@ Last updated: 01/12/2026
 
 # Plugin Maintenance — Skill Authoring
 
-## Quick Start (read this first in next session)
+## Quick Start (read this first in next session) {#quick-start}
 
 **Next action**: Trigger-test both new skills in a session started AFTER 2026-09-17 — say "reply to syazwan, make it like my standard whatsapp message" and confirm `casual-message` wins over `gchat-format`; (the `tackle` half is retired: `tackle` was deleted 26/11/2026, so "let's continue" now belongs to `read-summary`). Then, interactively, type `/read-summary what's unblocking for me to do ?` in a real project and confirm `unblock` asks its decisions through `AskUserQuestion` (headless runs cannot show that). This cannot be done in the authoring session — a mid-session reload registers the name but not the description (first Gotcha row).
 **Current state**: Live. `134631f` on `origin/master`; `git show origin/master:.claude-plugin/plugin.json` reads 1.291.0 and both manifests agree there. One release covering twelve versions (1.280.0–1.291.0) accumulated across several sessions. Consumers pick it up with `claude plugin update syafiqkit@syafiqkit`.
@@ -91,7 +91,11 @@ How skills in this plugin get created, scoped against their siblings, and verifi
 | A skill reads as registered yet never fires unprompted | `CLAUDE.md` has two tables and it was filed in the direct one only; a sync check passes because it appears *somewhere* | A skill that fires both ways needs a row in each. `gchat-format` had this defect for its whole life |
 | Pre-commit hook blocks the commit | `plugin.json` and `marketplace.json` disagree | Read BOTH working copies (not just against HEAD), take the higher, bump from there. A peer session can claim your intended number mid-session — 1.290.0 was taken this way |
 
-## Next Steps
+## Next Steps {#next-steps}
+
+### "design skills" does not reliably run the design skills
+
+- [ ] Syafiq, 2026-12-10: "when we do ui also we just say design skills, and that one also never trigger any other skills too". Rough count over this Mac's session logs, 26/11 to 10/12/2026: 43 prompts naming "design skills"; in the turns before the next prompt, 25 called none of `uiux`, `impeccable` or `taste`, 12 `uiux` only, 4 `impeccable` only, 2 all three. The count misses skills run inside subagents and counts remarks that were not requests. Two fresh headless runs the same day (`/read-summary use design skills: ...`) loaded all three, so the miss is in longer, mid-session use. `uiux/SKILL.md` already states the run-all-three rule, so rewording is unlikely to help: see root `CLAUDE.md` § Where a rule goes.
 
 ### Blocking issue closure
 
