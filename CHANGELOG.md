@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.578.32
+
+**Checking a team chat now says which items are yours.**
+- `/read-summary`: "check the group" listed every open item together. It now starts with the ones where you were tagged, asked or said you would look, lists the rest with who has each, and only offers next steps for yours.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing to re-run.
+
 ## 1.578.31
 
 **Condensing a file now ends with a check of old against new.**
