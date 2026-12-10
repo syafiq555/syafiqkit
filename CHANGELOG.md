@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.578.40
+
+**Claude now re-reads a chat that is still active before telling you what someone wants or what to reply.**
+- Before, it could answer after one read while the other person was still sending, and miss the messages that settled the question.
+
 ## 1.578.39
 
 **Asking for the latest WhatsApp messages now checks WhatsApp again instead of repeating a read from a minute or two ago.**

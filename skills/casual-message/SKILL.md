@@ -16,7 +16,7 @@ The ask usually settles it ("reply to Ana" names a recipient, "format this relea
 
 ## Read the destination chat first
 
-**Before drafting to a chat, read its recent messages where a tool or file shows them**: whether the point is already answered, and who still waits on the sender. A name from a doc or memory can be stale, so if that chat reads empty or long-quiet, list the chats, or ask; empty is not proof nobody spoke. Outside the draft, say what changes it, or that you couldn't read it. **Tell: you opened none of its messages.**
+**Before drafting to a chat, read its recent messages where a tool or file shows them**: whether the point is already answered, and who still waits on the sender. When their newest message is only minutes old, they may still be typing: read it again (a forced refresh where the tool has one) just before answering, asking the user what to say, or drafting. A name from a doc or memory can be stale, so if that chat reads empty or long-quiet, list the chats, or ask; empty is not proof nobody spoke. Outside the draft, say what changes it, or that you couldn't read it. **Tell: you opened none of its messages.**
 
 ## Replying to their message
 
