@@ -71,6 +71,8 @@ The house-style opinion is what this plugin holds correct (📖 `../_shared/refe
 
 ## Verification {#verify}
 
+**Before reporting, read 📖 `../_shared/references/two-tier-condense.md` § Verify and run it:** a separate pass of old against new, reading for a rule whose scope or force changed. One dropped word can widen a rule while every heading, anchor and pointer still matches. **Tell: your proof that nothing was lost is a count.**
+
 Report `wc -l` and `wc -c` before and after, both, every run. A line drop with bytes flat means content moved, not deleted. These figures say how much to account for, never when to stop: a byte drop past ~10% means content left (name where it went), and past ~33%, name the rules judged non-essential and why. A cut that crosses either figure carries on while narration or movable stories remain (20/11/2026: two condense runs stopped at 9.6% and 8.4%, citing the ~10% line, on files still at 240 and 342 of 200 lines). If an extraction went to a companion or subdir, that destination should have grown by roughly what the source lost: shrink on both sides means content went nowhere.
 
 After any split, cut or move that touched a pointer, anchor or companion, run `python3 -I ${CLAUDE_SKILL_DIR}/../task-summary/scripts/doc_contract.py --companions <root CLAUDE.md>` and fix its errors before reporting: this is where a pointer loses its file or `{#anchor}`, or a companion loses its last pointer.

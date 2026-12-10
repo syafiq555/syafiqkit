@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.578.31
+
+**Condensing a file now ends with a check of old against new.**
+- `/condense-claude-md`: a shorter file could keep every heading and link while a rule quietly covered more or less than before. It now compares the two versions for that before reporting.
+- `/casual-message`: two sentences shortened in the last release could be read two ways, and are clear again.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing to re-run.
+
 ## 1.578.30
 
 **`/casual-message` is shorter, with the same rules.**
