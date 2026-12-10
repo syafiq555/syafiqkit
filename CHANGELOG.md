@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.578.45
+
+**A doc refresh now checks for a teammate's push before it reports, and updates questions their new record has answered.** Update with `claude plugin update syafiqkit@syafiqkit`.
+- Before, a push that arrived mid-refresh could leave the refreshed docs calling answered questions open.
+- It fetches, folds the teammate's lines into the refreshed files and rechecks "open" and "blocked" lines. Committing is still the commit skill's job: if its replay refuses, you get the file names and nothing is pushed.
+
 ## 1.578.44
 
 **A message offering a boss options from their own report now says which options are theirs, and explains a problem by what someone would actually do.**
