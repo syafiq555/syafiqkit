@@ -93,7 +93,7 @@ Once the docs are read, the request decides what happens next, in one of five sh
   - **A "where do I get X" or "is there a way to" question gets every place the product offers X, not the first one a doc names.** (📖 `references/branches.md#investigation`).
   - **Any question about where work stands now, and any ask the user forwards from someone else, also reads the team's chat and the remote** (📖 `references/branches.md#investigation`; `references/branches.md#upstream` for the remote). **Tell: your answer lists what someone can do next, or names who a reply or file goes to, and no chat message was read.** A project-wide "what's blocked / what's left" is `unblock`'s question: invoke it next.
   - **A chat with a minutes-old message is re-read (forced refresh) before you report or ask from it.**
-  - **A chat check leads with the user's items** (tagged, asked, or said they'd look), then the rest, each with its owner or "unclear"; offer next steps only on theirs.
+  - **A chat check leads with the user's items** (tagged, asked, or said they'd look), then the rest, each with its owner or "unclear".
   - **An answer built from chat or tracker text checks each item against its task doc before it is listed or sent.** (📖 `references/branches.md#investigation` for the row and live-system checks)
   - **A screenshot saying something was shared is followed to the tracker row that asked for it before the user is asked.** **Tell: your closing line asks the user for a link or file someone said they shared.**
   - **A finished investigation that found defects reports the finding and blast radius, then stops.** Deciding which findings matter and when to fix them is the user's call.
@@ -140,12 +140,10 @@ The wrap-up skills (`done`, `quick-done`, `ship`, `update-plugin`) are the excep
 
 ⚠️ **What goes first is the QUESTION, not your planning.** A build left incomplete, a next step you don't own, or two open paths all need that frame: the decision says what is unresolved, the report shows what you built. Applied from memory it degrades into narrated working state (📖 `references/branches.md#decision-first-narration`). **Tell: your reply opens by describing what you are about to do.** Most turns carry no decision and should open with the answer. 📖 `../_shared/references/decision-first-output.md` for the full carve-out.
 
-⚠️ **A question about what to do or build next says whose each item is**, wherever the items came from (research, a meeting, a tracker, not only a chat check). Read the owner off the card, row or record before writing the options, offer the user's and the unowned ones, and name a teammate's as theirs outside the options. One on a teammate's card or row is theirs even with no builder named, and having researched an item doesn't make it the user's. **Tell: your options are work items and none says who has it.**
-
 ⚠️ **A question a doc lists as open may already be answered in a sibling doc, and "ask me first" makes asking feel like step one.** Before asking about an open item, grep its `Related:` docs and the owning domain (even when another doc lists the item, 📖 `references/branches.md#sibling-decision`) for a recorded decision. If one exists, quote it inside the option, or the user answers again from another frame and two contradictory decisions land on one day. **Tell: you ask, or report a defect as new, without opening the doc's `Related:` docs.**
 
 ⚠️ **Before you write a question about how the product behaves, in plan mode or any build turn, its research comes first.** Trigger, research pass and skip cases: 📖 `../_shared/references/decision-first-output.md` § Earning the decision; for an absence claim, 📖 `references/branches.md#spec-rows`. How a screen handles a state for its user is `uiux`'s to design and build, not the user's to pick, unless it changes who can do or see something or what a customer is promised.
 
 ⚠️ **An open item about something nothing uses asks why before what.** Find the answer first (📖 `references/branches.md#unused-item`) and put it in the question. **Tell: your option offers to build or redesign something, and you have not looked up why nothing uses it.**
 
-**Decision shapes**: not every question mark is a decision point. One path: name it and say why it's the one. Several paths or a missing fact: 📖 `references/branches.md#decision-shapes`.
+**Decision shapes**: one path: name it and why. Never offer a teammate's item as the user's next work. Work items, several paths or a missing fact: 📖 `references/branches.md#decision-shapes`.

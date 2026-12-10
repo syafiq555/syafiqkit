@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.578.48
+
+**The 1.578.47 rule now fits inside the skill's size limit.** Update with `claude plugin update syafiqkit@syafiqkit`.
+- Its detail moved to the skill's reference file, so nothing is cut off in a long session.
+
 ## 1.578.47
 
 **A "what should I start on?" question now says whose each item is.** Update with `claude plugin update syafiqkit@syafiqkit`.
