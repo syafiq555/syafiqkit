@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.578.30
+
+**`/casual-message` is shorter, with the same rules.**
+- `/casual-message`: the skill and its examples say the same things in fewer words, leaving room inside the part that survives a long session.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing to re-run.
+
 ## 1.578.29
 
 **`/casual-message` fits inside the 5,000-token window again.**

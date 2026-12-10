@@ -33,7 +33,7 @@ Backs: SKILL.md § Register is inferred, not asked (pronouns and the greeting na
 
 Backs: SKILL.md § What this produces, names the session coined.
 
-"designers key in the BOQ themselves", not "option A". A meeting is named by what happened in it, and a tracker row by what it asks.
+"designers key in the BOQ themselves", not "option A".
 
 ## Additions to a colleague's list {#colleague-additions}
 
