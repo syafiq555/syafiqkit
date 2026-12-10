@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.578.26
+
+**`/read-summary` keeps its whole body inside the 5,000-token window that survives compaction.**
+- `/read-summary`: the chat-attachment line added in the previous release is shorter, so the last lines of the skill are no longer dropped after a compaction.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing to re-run.
+
 ## 1.578.25
 
 **`/read-summary` now opens the pictures attached to chat messages before answering from their words, and `/product-still` carries a recipe for a mock-up on the real card.**
