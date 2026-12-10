@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.578.38
+
+**Saying "use design skills" now reminds Claude to run all three of `/uiux`, `/impeccable` and `/taste`.**
+- Before, it often ran only one, or none when the same line also asked for a score loop or a video. A question about the skills, or a request for a handoff prompt, is left alone.
+- `/learn-designer` and `/learn-feed`: Instagram captions are now pulled by a bundled script that can be re-run to retry failures.
+- Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.
+
 ## 1.578.37
 
 **`/uiux` has new examples for sign-up dialogs, dashboards and landing pages, and checks its own screens for the stock AI look.**

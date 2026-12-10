@@ -63,7 +63,7 @@ Re-derive the list with `ls skills commands`; exact counts are deliberately not 
 - **No CI and no deploy chain.** [SOURCED] The push to `master` is the ship.
 - **No `fork` matcher on the hook.** [SOURCED] Unverified behaviour; a bounded, nameable gap was chosen over an unverified matcher.
 - **No `disable-model-invocation` unless the user asks.** [SOURCED] It kills auto-suggestion.
-- **Windows without Git Bash.** [SOURCED] Both startup hooks fail there: shell form falls to PowerShell (Claude Code hooks docs). With Git Bash they run (since 1.488.0, issue #37), not yet seen on a real Windows machine. [TBD] Whether skills work there is untested.
+- **Windows without Git Bash.** [SOURCED] Both startup hooks and the prompt reminder hook fail there: shell form falls to PowerShell (Claude Code hooks docs). With Git Bash they run (since 1.488.0, issue #37), not yet seen on a real Windows machine. [TBD] Whether skills work there is untested.
 
 ## Roadmap {#roadmap}
 

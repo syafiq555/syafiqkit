@@ -25,17 +25,17 @@ It listed 250 of 250 requested on a large profile, with no cap seen. Some profil
 Before downloading any media, get every caption in one pass:
 
 - **TikTok:** `yt-dlp --flat-playlist --print "%(url)s	%(duration)s	%(description)s" "https://www.tiktok.com/@<handle>" > captions.tsv` (tab-separated; use `description`, since `title` cuts the caption at about 70 characters). A caption with line breaks spills onto extra lines: a line not starting with `https://` belongs to the post above it.
-- **Instagram:** `yt-dlp -i --ignore-no-formats-error --sleep-requests 1 --skip-download --write-thumbnail --write-info-json -o "%(id)s/%(playlist_index)s.%(ext)s" <link>` per post link, then read `description` from any `.info.json` in the post's folder. This pass is cheap (about 120 KB a post, 09/12/2026) and already holds a carousel's slides as its thumbnails, so for Instagram the full fetch below only adds the video of reels. `NA` in a file name is a single post with no slide index. A carousel's slides do not land in the post's folder: each comes down in a folder named after its own slide id, and the post's folder holds only a `0.info.json` (09/12/2026). Regroup them before cataloguing by each slide's `playlist_id` (the post code) and `playlist_index` (its order) in its `.info.json`, or a carousel reads as empty and its slides as unknown posts.
+- **Instagram:** write the post links, one per line, to `<scratch>/posts.txt`, then run `bash <learn-designer's folder>/scripts/captions.sh <scratch>`. It writes `captions.tsv` (code, url, date, duration, caption) and `posts/<code>/` holding each post's `.info.json` and thumbnails, a carousel's slides in order; `NA` in a file name is a single post. It skips posts already fetched, pauses ten minutes after five failures in a row, and leaves each failure's error in `errors/`, so run it again to retry. Run it in the background: 502 posts took under an hour on 10/12/2026. This pass is cheap (about 120 KB a post) and already holds the slides, so for Instagram the full fetch below only adds the video of reels.
 
 ## Per post {#per-post}
 
 **Instagram**, logged out, per post link:
 
 ```
-yt-dlp -i --ignore-no-formats-error --write-thumbnail --write-info-json -o "%(id)s/%(playlist_index)s.%(ext)s" <link>
+yt-dlp -i --ignore-no-formats-error -o "posts/<code>/%(playlist_index)s.%(ext)s" <link>
 ```
 
-An image carousel errors "No video formats found" once per slide, but the thumbnails it writes are the slides, each in its own folder (§ Captions first). A reel downloads as `.mp4`. The caption is `description` in the `.info.json`.
+This adds only a reel's `.mp4`, beside what § Captions first already wrote: an image carousel's slides are there as thumbnails, and the caption is `description` in the `.info.json`.
 
 **TikTok**, every post link, slideshow or video:
 

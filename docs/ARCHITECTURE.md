@@ -4,7 +4,7 @@ Frame: arc42 sections, with a C4-style context diagram. Written by adoption on 2
 
 ## 1. Introduction & goals {#goals}
 
-A Claude Code plugin made of markdown. No build step for the skills, and the only runtime code is two small shell hooks (print the ruleset, prune old copies) plus the mod in `hooks/src/` (entry `mod.js`, loaded as ES modules with no build step): [SOURCED] "markdown files are interpreted directly". Its product is instructions a model reads, so the architecture is about *when* each instruction reaches the reader.
+A Claude Code plugin made of markdown. No build step for the skills, and the only runtime code is three small shell hooks (print the ruleset, prune old copies, remind about the design skills) plus the mod in `hooks/src/` (entry `mod.js`, loaded as ES modules with no build step): [SOURCED] "markdown files are interpreted directly". Its product is instructions a model reads, so the architecture is about *when* each instruction reaches the reader.
 
 Quality goals, ranked [INFERRED]:
 
@@ -71,6 +71,8 @@ Skill families and which skills spawn which are in `.claude-companions/shared/CL
 ## 6. Runtime view {#runtime}
 
 **Session start.** Harness fires `SessionStart` on `startup|resume|clear|compact` → an inline shell-form command (`sh -c`, Git Bash on Windows) that `cat`s `hooks/RULESET.md` → stdout becomes context, up to 10,000 characters (past that, a file path and a 2,000-character preview). `fork` is unwired. A missing file prints a restart line and exits 0 (tested from `env -i`; [TBD] not yet seen in a live session).
+
+**Each prompt.** A `UserPromptSubmit` shell line greps the message for "design skills" and prints a reminder to call `uiux`, `impeccable` and `taste`, else nothing.
 
 **Wrap-up and release.** `/done` fans out simplifier, reviewer and product-reviewer agents, cleans temp code, captures knowledge via `update-claude-docs`, updates task docs via `task-summary`, and gates a plugin-learnings pass via `update-plugin`. `/ship` includes its own commit, then changelog, push, CI verify and release note. Consumers pick the release up with `claude plugin update syafiqkit@syafiqkit`.
 
