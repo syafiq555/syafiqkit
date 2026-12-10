@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.578.35
+
+**Publishing a UAT sheet no longer risks a hand-added column going unnoticed, and a doc refresh keeps your section names.**
+- `/uat-script`: before a publish that rebuilds a whole tab, check the sheet for columns added by hand (such as passwords) and keep them or skip the tab.
+- `/refresh-instructions`: restructuring a task doc keeps headings that name its subject instead of swapping in generic template names.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing to re-run.
+
 ## 1.578.34
 
 **A link to people's data that anyone can open is now flagged before the message is written.**

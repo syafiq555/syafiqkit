@@ -26,6 +26,7 @@ Measured on two client projects (a WooCommerce plugin's UAT, October to November
 ## Once testers are in the sheet {#testers-in-sheet}
 
 - **Never overwrite a tester's Status, Tester, Date or Remarks.** Read the sheet for their edits before every publish; a whole-sheet republish would have overwritten seven cells of unknown authorship.
+- A publisher that rebuilds a whole tab (Logins, Read me) from the build erases any column added by hand on the sheet, such as passwords. Before publishing, compare the tab's header row with the build's; a column you do not own means keep it or skip the tab.
 - For a few changed checks, write only their changed cells in your own columns; when rows are added, merge only the changed rows and append new ones at the tab's end.
 - A check marked Fail is answered in its Remarks, under the tester's line, in the team's colour, signed with the team name and date (not a person's), and its Status goes back to Not run, since testers don't read the tracker.
 - A reply that changes what a check waits on also changes the guide and other checks that mention it; grep for the old wording after every such reply.
