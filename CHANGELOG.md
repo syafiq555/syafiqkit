@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.578.33
+
+**`/read-summary` fits its size limit again.**
+- The last release pushed it slightly over, so its closing lines could drop out late in a long session. Wording is shorter; it behaves the same.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing to re-run.
+
 ## 1.578.32
 
 **Checking a team chat now says which items are yours.**
