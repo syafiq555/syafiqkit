@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.578.34
+
+**A link to people's data that anyone can open is now flagged before the message is written.**
+- `/casual-message`: it checked only that the reader could open a link. A file with customer or staff data that opens without signing in is now raised with you first.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing to re-run.
+
 ## 1.578.33
 
 **`/read-summary` fits its size limit again.**

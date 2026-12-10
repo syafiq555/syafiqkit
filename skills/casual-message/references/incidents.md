@@ -86,6 +86,8 @@ Backs: SKILL.md § Speaking for the sender.
 
 Measured 09/11/2026: a team message pointed at a slide deck only its owner could open, and the sender asked "i dont think the slide able to view ?".
 
+**Open to anyone, with people's data.** Ask Google signed out, headers only, so no data lands on the machine: `curl -sIL -o /dev/null -w '%{http_code} %{url_effective}'` on `https://drive.google.com/uc?export=download&id=<id>` for an uploaded file, or on `https://docs.google.com/spreadsheets/d/<id>/export?format=csv` for a Google Sheet. 200 from a `googleusercontent.com` host means anyone with the link can download it. A HEAD of the `/edit` page answers 200 either way, so it proves nothing. Measured 10/12/2026: a sender asked to post a customer data sheet's link in a client group, and the sheet and two earlier lists all downloaded signed out.
+
 ## Third party's words quoted {#third-party-words}
 
 Backs: SKILL.md § Speaking for the sender.
