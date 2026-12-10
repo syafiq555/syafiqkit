@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.578.47
+
+**A "what should I start on?" question now says whose each item is.** Update with `claude plugin update syafiqkit@syafiqkit`.
+- Before, items you had only researched could be offered to you even when they sat with a teammate.
+- Now yours and unowned items are offered, and a teammate's is named as theirs.
+
 ## 1.578.46
 
 **A rebuilt tracker no longer turns other people's replies your colour.** Update with `claude plugin update syafiqkit@syafiqkit`.
