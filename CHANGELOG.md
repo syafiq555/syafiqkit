@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.578.27
+
+**`/setup-project-docs` now checks a "callers must do X" rule in every method it covers.**
+- `/setup-project-docs`: a rule written from the helper class alone claimed every stock method honoured an argument; some ignored it, one defaulted it and one refused without it.
+- Update with `claude plugin update syafiqkit@syafiqkit`. A doc set generated earlier is worth a second look where a rule says "every" or "always".
+
 ## 1.578.26
 
 **`/read-summary` keeps its whole body inside the 5,000-token window that survives compaction.**
