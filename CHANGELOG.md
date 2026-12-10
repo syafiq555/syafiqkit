@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.578.42
+
+**A sheet check now covers your team chat when the project says so, and reports client answers that were already replied to.**
+- Before, the chat was read only if you named it.
+- Before, a client line with a reply under it never showed, so an edited tracker could come back as "nothing" with no explanation.
+
 ## 1.578.41
 
 **The summary-reading instructions are shorter again, so less of them is lost in a long session.**
