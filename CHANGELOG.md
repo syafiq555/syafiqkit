@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.578.36
+
+**You can now see what a client's UAT sheet is behind on before publishing.**
+- `/uat-script`: a read-only check lists the checks that differ between your built workbook and the shared Google Sheet, and any column added by hand there (such as passwords) that a publish would erase. It writes nothing to the sheet.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing to re-run.
+
 ## 1.578.35
 
 **Publishing a UAT sheet no longer risks a hand-added column going unnoticed, and a doc refresh keeps your section names.**

@@ -35,6 +35,8 @@ Split the writing by role tab across parallel `haiku` agents with one shared bri
 
 Keep the CSVs as the only source and copy the scripts into the project (with its config beside the cases) so the project builds without the plugin. Publishing to the client's Google Sheet goes through the `gsheets` MCP; the first publish is client-facing, so it waits for the user's go-ahead.
 
+Before a publish, or when asked what the client's copy is behind on, build the workbook and run `GOOGLE_SHEETS_TOKEN=<token> python3 ${CLAUDE_SKILL_DIR}/scripts/check_published.py <workbook.xlsx> <spreadsheet-id>`. It only reads, and lists checks that differ and columns added by hand on the sheet (a publish that rebuilds that tab erases them). The token is any Sheets read token for an account that can open the sheet.
+
 Once testers write in the shared copy, the script and the sheet stop being the same thing. 📖 `references/lessons.md` § Once testers are in the sheet for merging your changes without overwriting theirs, and answering a Fail.
 
 ## Keeping it current
