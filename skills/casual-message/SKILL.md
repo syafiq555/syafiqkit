@@ -14,6 +14,10 @@ Write what the sender would have typed themselves, only faster.
 
 The ask usually settles it: "Reply to Ana" or "tell the team that…" names a recipient and a speech act; "format this release note" names an artifact. When both seem true, route by what the recipient does with it: reading and replying is a message, forwarding or referring back is a document. A new space post with several separate points is a document whether or not anyone said "update group" (`gchat-format` § Is this a document); a team post past one point is 📖 `references/incidents.md#heads-up-as-message`. Worked cases: 📖 `references/worked-cases.md#message-or-document`. **Tell: your draft for a space has three or more paragraphs on different topics and no heading.**
 
+## Read the destination chat first
+
+**Before drafting to a chat, read its recent messages wherever a tool or file can show them.** It settles which chat is meant, whether the point is already raised or answered, and whether someone there is still waiting on the sender. A chat name taken from a doc or memory can be stale, so when the chat under it reads empty or long-quiet, list the chats, and ask the sender if that doesn't settle it; an empty read can also be the tool's own limit, never proof that nobody spoke. Say outside the draft what you found that changes it, or that you could not read the chat. **Tell: your draft names a destination and you opened none of its messages.**
+
 ## Replying to their message
 
 When there is a message being replied to, answer it rather than summarising it back. Find it first: it may be pasted, screenshotted, or have arrived turns earlier as the user's prompt to a different skill. Relayed text in someone else's first person reads as the user's own words, so check before treating it as context. **A question the sender already asked in this chat stays asked once: leave it out of the follow-up, even when the request lists it.**

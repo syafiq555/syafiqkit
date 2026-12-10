@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.578.28
+
+**`/casual-message` now reads the destination chat before drafting to it.**
+- `/casual-message`: a message for a team group was drafted without opening the group, under an old group name, while someone there was waiting on an answer. It now reads the chat first, checks the name when the chat looks empty, and says outside the draft what it found.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing to re-run.
+
 ## 1.578.27
 
 **`/setup-project-docs` now checks a "callers must do X" rule in every method it covers.**
