@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.578.43
+
+**Test runs of a skill are now told to block writes, not just list what they may read.**
+- Before, a test given a read-only list could still send messages or change files.
+
 ## 1.578.42
 
 **A sheet check now covers your team chat when the project says so, and reports client answers that were already replied to.**
