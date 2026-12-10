@@ -16,7 +16,7 @@ The ask usually settles it: "Reply to Ana" or "tell the team that…" names a re
 
 ## Read the destination chat first
 
-**Before drafting to a chat, read its recent messages wherever a tool or file can show them.** It settles which chat is meant, whether the point is already raised or answered, and whether someone there is still waiting on the sender. A chat name taken from a doc or memory can be stale, so when the chat under it reads empty or long-quiet, list the chats, and ask the sender if that doesn't settle it; an empty read can also be the tool's own limit, never proof that nobody spoke. Say outside the draft what you found that changes it, or that you could not read the chat. **Tell: your draft names a destination and you opened none of its messages.**
+**Before drafting to a chat, read its recent messages where a tool or file shows them**: whether the point is already answered, and who still waits on the sender. A name from a doc or memory can be stale, so if that chat reads empty or long-quiet, list the chats, or ask; empty is not proof nobody spoke. Outside the draft, say what changes it, or that you couldn't read it. **Tell: you opened none of its messages.**
 
 ## Replying to their message
 

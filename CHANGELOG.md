@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.578.29
+
+**`/casual-message` fits inside the 5,000-token window again.**
+- `/casual-message`: the chat-reading line from the previous release is shorter, so the last lines of the skill are no longer dropped after a compaction.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing to re-run.
+
 ## 1.578.28
 
 **`/casual-message` now reads the destination chat before drafting to it.**
