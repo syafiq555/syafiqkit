@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.578.44
+
+**A message offering a boss options from their own report now says which options are theirs, and explains a problem by what someone would actually do.**
+- Before, options from elsewhere were mixed in silently, so the reader had to ask which came from their document.
+- Before, a mechanism came as "asked by number" or an analogy instead of the concrete action, its strongest real example and the condition that limits it.
+
 ## 1.578.43
 
 **Test runs of a skill are now told to block writes, not just list what they may read.**
