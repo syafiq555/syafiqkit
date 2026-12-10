@@ -44,6 +44,10 @@ def raw(row: list, index: int) -> str:
     return '' if index >= len(row) or row[index] is None else str(row[index])
 
 
+def layout(rows: list[list]) -> tuple[list[str], list[str]]:
+    return header(rows), [cell(row, 0) for row in rows]
+
+
 def plan_tab(grid: dict, built: list[list], shared: list[list], today: str) -> dict:
     gid = grid['properties']['sheetId']
     built_header, shared_header = header(built), header(shared)
@@ -56,7 +60,9 @@ def plan_tab(grid: dict, built: list[list], shared: list[list], today: str) -> d
     if any(merge.get('endRowIndex', 0) > 1 for merge in grid.get('merges', [])):
         return {'skip': 'it has merged cells below the header'}
     prefixes = id_prefixes(built)
-    ours, _, _ = check_rows(built, prefixes)
+    ours, _, unread = check_rows(built, prefixes)
+    if unread:
+        return {'skip': f'check ID does not end in a number, workbook row(s): {", ".join(map(str, unread))}'}
     theirs, twice, _ = check_rows(shared, prefixes)
     if twice:
         return {'skip': f'listed twice on the sheet: {", ".join(twice)}'}
@@ -109,7 +115,7 @@ def plan_tab(grid: dict, built: list[list], shared: list[list], today: str) -> d
         'added': added,
         'by_hand': by_hand,
         'kept': [check for check in theirs if check not in ours],
-        'ids': [cell(row, 0) for row in shared],
+        'layout': layout(shared),
     }
 
 
@@ -136,8 +142,8 @@ def main() -> int:
             else:
                 plan = plan_tab(grids[tab], built, tab_values(token, sheet_id, tab), today)
             if apply and plan.get('requests'):
-                if [cell(row, 0) for row in tab_values(token, sheet_id, tab)] != plan['ids']:
-                    plan = {'skip': 'rows moved while publishing, run again'}
+                if layout(tab_values(token, sheet_id, tab)) != plan['layout']:
+                    plan = {'skip': 'rows or columns moved while publishing, run again'}
                 else:
                     sheets_call(token, sheet_id, ':batchUpdate', {'requests': plan['requests']})
             if 'skip' in plan:

@@ -91,7 +91,8 @@ def compare_checks(tab: str, built: list[list], shared: list[list], found: list[
         if name and name not in TESTER_COLUMNS and name not in shared_header:
             found.append(f'{tab}: column missing on the sheet: {name}')
     prefixes = id_prefixes(built)
-    ours, ours_twice, _ = check_rows(built, prefixes)
+    ours, ours_twice, unread = check_rows(built, prefixes)
+    found += [f'{tab} workbook row {number}: check ID does not end in a number, not compared' for number in unread]
     theirs, theirs_twice, stray = check_rows(shared, prefixes)
     found += [f'{tab} {check}: listed twice in the workbook' for check in ours_twice]
     found += [f'{tab} {check}: listed twice on the sheet' for check in theirs_twice]
