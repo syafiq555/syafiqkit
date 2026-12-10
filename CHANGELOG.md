@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.578.39
+
+**Asking for the latest WhatsApp messages now checks WhatsApp again instead of repeating a read from a minute or two ago.**
+- A read that did not check WhatsApp again says how old it is, so "nothing new" is not reported from it.
+- Update with `claude plugin update syafiqkit@syafiqkit`, then run `/mcp` and reconnect `whatsapp`.
+
 ## 1.578.38
 
 **Saying "use design skills" now reminds Claude to run all three of `/uiux`, `/impeccable` and `/taste`.**

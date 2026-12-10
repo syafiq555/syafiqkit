@@ -11,12 +11,14 @@ import { type SendResult, FETCH_MAX, deleteMessage, editMessage, fetchHistory, m
 const READ = { readOnlyHint: true, openWorldHint: false }
 const MAX_HITS = 150
 
-export function freshness(store: Store, syncError?: string): string {
+const JUST_SYNCED_SECONDS = 10
+
+export function freshness(store: Store, syncError?: string, nowSec = Math.floor(Date.now() / 1000)): string {
   const { newest, messages } = store.counts()
   const syncedAt = Number(store.getMeta('synced_at') ?? 0)
   const when = syncedAt ? localTime(syncedAt) : 'never'
   const span = messages ? `Stored messages older than ${retentionDays()} days are deleted on purpose (each chat keeps its newest message); the store is complete only for the last ${retentionDays()} days, and its newest message is from ${localTime(newest)}. No hit in older history means nothing is known, not that nothing was said: for one chat's older history call messages_list with fetch.` : 'The store holds no messages yet.'
-  const state = syncError ? `Could not sync with WhatsApp just now (${syncError}); showing what the last sync (${when}) stored, so newer messages may be missing.` : `Synced with WhatsApp at ${when}.`
+  const state = syncError ? `Could not sync with WhatsApp just now (${syncError}); showing what the last sync (${when}) stored, so newer messages may be missing.` : syncedAt && nowSec - syncedAt > JUST_SYNCED_SECONDS ? `Synced with WhatsApp at ${when}, ${nowSec - syncedAt} seconds ago; this call did not check again, so a newer message would be missing. Before saying nothing is new, call messages_list with refresh: true.` : `Synced with WhatsApp at ${when}.`
   return `${state} ${span}`
 }
 
@@ -175,7 +177,7 @@ type Prepare = (force?: boolean) => Promise<string | undefined>
 
 function guarded<A>(open: () => Store, prepare: Prepare, run: (store: Store, args: A, syncError?: string) => Result | Promise<Result>, force = false): (args: A) => Promise<Result> {
   return async (args) => {
-    const syncError = await prepare(force)
+    const syncError = await prepare(force || (args as { refresh?: boolean } | undefined)?.refresh === true)
     let store: Store
     try {
       store = open()
@@ -217,6 +219,7 @@ export function registerTools(server: McpServer, open: () => Store, prepare: Pre
         kind: KIND,
         limit: z.number().int().min(1).max(300).optional(),
         fetch: z.number().int().min(1).max(FETCH_MAX).optional(),
+        refresh: z.boolean().optional().describe('Check WhatsApp again now, skipping the 2 minute gap: use when asked for the latest or whether anything is new'),
       },
       annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: true },
     },
@@ -226,6 +229,7 @@ export function registerTools(server: McpServer, open: () => Store, prepare: Pre
       const s = whenArg('since', since)
       const u = whenArg('until', until, true)
       if (s.error || u.error) return refuse((s.error ?? u.error)!)
+      const askedAt = Math.floor(Date.now() / 1000)
       let fetchNote: string | undefined
       let untilTs = u.value
       const anchor = store.anchor(target.jid)
@@ -240,7 +244,7 @@ export function registerTools(server: McpServer, open: () => Store, prepare: Pre
       const rows = store.messages({ chat: target.jid, since: s.value, until: untilTs, from, kind, limit: shownLimit })
       const lines = rows.map((m) => messageLine(store, m))
       const cutNote = rows.length >= shownLimit ? `Showing the newest ${rows.length}; there may be older ones: raise limit (up to 300) or set until to the first time shown.` : undefined
-      return text([`${store.labelOf(target.jid)} (${target.jid}), ${rows.length} messages${s.value === undefined && u.value === undefined ? '' : ' in that window'}`, ...(fetchNote ? [fetchNote] : []), ...(cutNote ? [cutNote] : []), ...(lines.length ? lines : ['No messages in that window.']), '', freshness(store, syncError)].join('\n'))
+      return text([`${store.labelOf(target.jid)} (${target.jid}), ${rows.length} messages${s.value === undefined && u.value === undefined ? '' : ' in that window'}`, ...(fetchNote ? [fetchNote] : []), ...(cutNote ? [cutNote] : []), ...(lines.length ? lines : ['No messages in that window.']), '', freshness(store, syncError, askedAt)].join('\n'))
     }),
   )
 

@@ -121,6 +121,12 @@ describe('freshness', () => {
     expect(freshness(store)).toContain('Synced with WhatsApp at never')
     expect(freshness(store)).toContain('deleted on purpose')
   })
+  test('a sync that is not from this call says so', () => {
+    ingestMessages(store, [text('1', PN, 100, 'hi')])
+    store.setMeta('synced_at', '200')
+    expect(freshness(store, undefined, 205)).not.toContain('did not check again')
+    expect(freshness(store, undefined, 260)).toContain('60 seconds ago; this call did not check again')
+  })
   test('a failed sync says newer messages may be missing', () => {
     ingestMessages(store, [text('1', PN, 100, 'hi')])
     store.setMeta('synced_at', '200')
