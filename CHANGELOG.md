@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.578.25
+
+**`/read-summary` now opens the pictures attached to chat messages before answering from their words, and `/product-still` carries a recipe for a mock-up on the real card.**
+- `/read-summary`: an image attached to a chat message is downloaded and viewed before an answer or mockup is built from the message text (a client's "border with the word 12.12" was drawn as a full frame and then a button-like pill; the Shopee screenshots posted beside it showed a corner ribbon).
+- `/product-still`: a new reference, `live-card-mockup.md`, for picturing a change that is not built yet inside the real product card for an internal thread: capture, a Swift Vision cut-out of a real photo on macOS, composing captions in HTML, and the phone-viewer check.
+- Update with `claude plugin update syafiqkit@syafiqkit`. Nothing to re-run.
+
 ## 1.578.24
 
 **`/refresh-instructions` now stops a condense pass from quietly dropping reminder lines, and `/ship` again names the skill-listing total when it is over.**

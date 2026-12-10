@@ -14,6 +14,8 @@ Transcripts live in `~/.claude/projects/<repo-path-with-dashes>/*.jsonl`. List t
 
 Video soundtrack: reuse an installed speech-to-text model before installing another, such as the `mlx_whisper` that `motion-clip`'s setup installs at `~/.local/share/motion-clip/venv/bin/mlx_whisper`. It is not on PATH, so `which` finds nothing (29/11/2026: a second copy was built in `/tmp` after a `which` search).
 
+Chat message with an attachment: the listing shows file names, never the picture. Download each with the chat tool's `attachment_download` (a webp needs converting to PNG before `Read`) and view it before answering or building from the message text (10/12/2026: a client's "border with the word 12.12" was drawn as a full frame, then a rounded pill that read as a button; the Shopee screenshots two teammates had posted in the thread showed a flush corner ribbon at the photo's bottom-left, and the user asked "is it what they wanted? can u research").
+
 Status list built from chat or tracker text (28/11/2026: a stuck-rows list drafted from each tracker cell's last lines had 4 of 9 rows wrong, one a "list all products" row whose products had been live for 11 days; the user stopped the send with "when reading chat always verify via task docs").
 
 Screenshot saying something was shared (26/11/2026: a turn closed asking the user to paste a link that sat on the tracker row, and the user answered "u didnt check i think this got inside the tracker").
