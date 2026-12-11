@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
 
 const BRAND = 'Brand name';
+const URL_LABEL = 'example.com';
 const VARIANTS = [
   { key: 'a', n: 1, name: 'Option name' },
 ];
@@ -16,7 +17,7 @@ for (const v of VARIANTS) {
     if (files !== m.n) throw new Error(`${v.key}-${part}: meta says ${m.n} frames, folder has ${files}: re-run capture.mjs ${v.key} ${part}`);
     return [part, m];
   }));
-  const design = { ...v, of: VARIANTS.length, brand: BRAND, phoneFrames: parts.phone.n, laptopFrames: parts.laptop.n, tap: parts.phone.tap };
+  const design = { url: URL_LABEL, ...v, of: VARIANTS.length, brand: BRAND,phoneFrames: parts.phone.n, laptopFrames: parts.laptop.n, tap: parts.phone.tap };
   writeFileSync(`stories/${v.key}.js`, `window.DESIGN = ${JSON.stringify(design)};\n${rig}`);
 }
 console.log('stories:', VARIANTS.map((v) => `stories/${v.key}.js`).join(' '));

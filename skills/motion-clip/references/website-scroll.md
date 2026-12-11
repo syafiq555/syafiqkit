@@ -2,7 +2,7 @@
 
 Read when: a film must show a website or web app *moving* (its scroll, a tap, scroll-linked motion such as a scrubbed video, pinned chapters or sections that slide over each other), or a client must compare several design options of one page. Screenshots pushed one after another lose all of that motion, which is usually what makes a design feel like itself.
 
-The engine does not scroll a page, so this route records one: `templates/website-scroll/` holds a recorder, a shared rig and a story writer, first built 11/12/2026 for three design options of a driving agent's info page.
+The engine does not scroll a page, so this route records one: `templates/website-scroll/` holds a recorder, a shared rig and a story writer, first built 11/12/2026 for three design options of one info page.
 
 ## How it works {#how}
 
@@ -28,7 +28,7 @@ When the viewer picks between options, use one rig for all of them: same ground,
 
 ## Adapting the template {#adapting}
 
-1. Copy `templates/website-scroll/*` beside `film.html`, `render.mjs` and the fonts.
+1. Copy `templates/website-scroll/*` beside `film.html` and `render.mjs`. Add the three files `rig.js` loads and the template does not ship: `assets/fonts/PlusJakartaSans-800.woff2`, `assets/fonts/DMSans-600.woff2` and `assets/logo.png` (or change those paths in `rig.js`).
 2. In `capture.mjs`, set `VARIANTS` (key and URL; behind a login, add the storage state to `newContext`), `READY` (a JS expression the page sets once hydrated, or `null`), `TAP`, `MARKS` and each part's keys.
-3. In `make-stories.mjs`, set `BRAND` and the variants' display names. `rig.js` takes `stops` per variant for its captions; its colours, title and ending are the brief's to change.
+3. In `make-stories.mjs`, set `BRAND`, `URL_LABEL` (the address the laptop frame shows) and the variants' display names. The title reads "DESIGN n OF m" unless a variant sets `label`, so a single-site film sets one. `rig.js` takes `stops` per variant for its captions; its colours, title and ending are the brief's to change.
 4. Run `node capture.mjs`, look at a frame sheet per part (every 24th frame tiled), then run `node make-stories.mjs` and continue at SKILL.md step 4. A re-record after a content change reruns `capture.mjs` and `make-stories.mjs` together.

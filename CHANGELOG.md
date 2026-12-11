@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.578.59
+
+**Two fixes: website-scroll films show your own address, and a rebuilt tracker handles date-first replies.** Update with `claude plugin update syafiqkit@syafiqkit`.
+- `motion-clip`: set `URL_LABEL` in `make-stories.mjs`; before, the laptop frame showed a fixed address whatever site you recorded. Films already made from the template need re-rendering. The setup steps now name the two fonts and the logo you must add.
+- `setup-tracker`: your colour now also stops at a reply written "9/12 Ana:", not only "Ana 9/12:".
+
 ## 1.578.58
 
 **`/learn-designer` instructions are easier to follow: dense paragraphs are now lists.** Update with `claude plugin update syafiqkit@syafiqkit`.

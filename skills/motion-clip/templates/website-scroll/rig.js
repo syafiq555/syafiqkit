@@ -97,7 +97,7 @@
     g.fillStyle = '#5C6574';
     g.font = `600 ${ph * 0.56}px ${BODY}`;
     g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillText('info.azlandrive.com', x + w / 2, y + bar / 2 + ph * 0.03);
+    g.fillText(D.url ?? '', x + w / 2, y + bar / 2 + ph * 0.03);
     g.beginPath(); g.roundRect(x, y + bar, w, h, [0, 0, r, r]); g.clip();
     if (im) g.drawImage(im, x, y + bar, w, h); else { g.fillStyle = '#333'; g.fillRect(x, y + bar, w, h); }
     g.restore();
