@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.578.50
+
+**When a task names the design skills, they now run before the first screen edit, not at a later plan step.** Update with `claude plugin update syafiqkit@syafiqkit`.
+- `read-summary`: a build plan whose first step edits a page, even only its words, and whose design-skills step comes later is now caught. Before, naming the design skills anywhere in the plan counted, so copy edits landed before any design review and the user had to say "use design skills" mid-build.
+
 ## 1.578.49
 
 **Redesign options are now whole designs, not one layout in three fonts.** Update with `claude plugin update syafiqkit@syafiqkit`.
