@@ -18,8 +18,7 @@ Last updated: 2026-12-11 (this doc restructured and condensed; source #24: @ale.
 
 **Where we are**: Outside guidance is judged per claim against measured local evidence: adopt, already adopted, reject or unverified, each with the command or ADR that decided it. A usable artifact also gets a build decision (depend / adapt / build) per capability. Sources #1 to #24 are graded; the record is under Sources graded and in the decisions files.
 
-**Immediate next actions** (item 0 first; the rest in any order):
-0. Ship source #24's follow-up (Next Steps, Deferred from source #24; the refresh and doc fixes are done).
+**Immediate next actions** (any order):
 1. Reply to the consumer on their sequencing question (companion dirs first). Draft under Next Steps; Syafiq sends it, since who they are is not recorded here. It is ready to send (1.437.1 shipped long ago).
 2. Test `learn-designer`'s installed-copy handling headless (Next Steps, Checks to run).
 3. Re-read source #6's facts against the live pages before relying on them; each carries its page and read date, the only part that ages.
@@ -201,14 +200,10 @@ The other gotchas here live in the Grading a claim table above, in Bugs Fixed (`
 ## Last Session (2026-12-11) {#last-session}
 
 - Source #24 graded and merged (Sources graded).
+- Its follow-up shipped: refresh of the redesign files, `learn-designer` and this doc, plus `doc_contract.py tasks/plugin-maintenance` from 30 errors to 0. Pushed at `58bb1957` (1.578.59), and the release note for 1.578.40 to 1.578.59 went to the colleagues' group.
+- A review of that range before the note found a client's web address hardcoded in `motion-clip`'s website-scroll template; fixed in 1.578.59. The address stays in earlier public git history.
 
 ## Next Steps {#next-steps}
-
-### Deferred from source #24
-- [ ] Asked for 11/12/2026 ("i forgot to run refresh before done include the 2 errors to and ship"), in this order:
-  1. Done 11/12: `refresh-instructions` on `skills/uiux/references/redesign-{recipe,examples-ale,sources}.md`, `learn-designer` (with its three references) and this doc. The redesign files did not shrink: designer records, all under 40 KB.
-  2. Done 11/12: `doc_contract.py tasks/plugin-maintenance` went from 30 errors and 2 warnings to 0 and 0.
-  3. `/ship`, with the release note covering everything since the last one posted to the colleagues' group.
 
 ### Reply owed
 - [ ] Their sequencing call (build companion dirs first, as the prerequisite unblocking 5 of 6 routing verdicts) is sound and unanswered. Reply to them (grading of their findings: `decisions/applying-verdicts.md#D-consumer-22-graded`). Draft: "Your pick was right: create `.claude-companions/` first, then run `condense-claude-md` on each of your three CLAUDE.md files, which moves sections into companions. Of your 14 findings on the plugin itself, 10 were already handled by later releases, two we kept on purpose, and two were real and are now fixed (`hobby-review`'s gate count, `brainstorming`'s over-broad trigger). Update the plugin to 1.437.1 or later to pick those up." 1.437.1 has shipped, so it can go now.
