@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.578.70
+
+**`/motion-clip` can now make a launch film that moves like a studio's reel, in your product's own look.** Update with `claude plugin update syafiqkit@syafiqkit`.
+- Ask for it as usual, for example "make a launch film for our app, our clips look flat next to studios' reels". Have ready the product's screens, its logo and font, and a voice (the free narrator works). The skill first looks in your product's repo for the video look your team already approved and reuses it, then builds in layers you approve one at a time: script, stills, rough cut, motion, sound.
+- The motion is one camera flying through the film: it whips between scenes, dives into a number or a button and lands on the next scene, flips from dark to a bright "paid" moment, and key phrases type into highlighted chips. A worked page to copy renders with real motion blur: `PLAYWRIGHT_DIR=<folder with playwright> node scripts/world.mjs world.html 15.2 out.mp4 --audio score.wav`. It runs as shipped with a placeholder logo; swap in your font, logo, scenes and times.
+- A finished film can be scored from frames by fresh judges through `score-loop` (`scripts/judge-pack.sh` makes the pictures). Sound still needs your ears.
+- How-to videos, setup walkthroughs and small announcements keep the slower styles.
+- Measured: in a fresh headless session with "our app promo videos look basic and flat next to the launch reels studios post" and no skill named, the skill was picked and the first step named was finding the team's approved video look.
+
 ## 1.578.69
 
 **A design pass now fails a check when one of its measuring steps was skipped, instead of waiting for you to ask.** Update with `claude plugin update syafiqkit@syafiqkit`.

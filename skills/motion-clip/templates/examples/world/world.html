@@ -1,0 +1,274 @@
+<!doctype html>
+<!-- Worked example for the travelling-world style (references/travelling-world.md). Copy this folder, then:
+  ENGINE, leave alone: the camera (K, camera, place), depth layers (#far, #near), the type engine (TYPES, typeAt), ring bursts (RINGS), seek().
+  STORY, replace: the scene markup in scene('s1'..'s6') and the phone screens (home, pay, paidScreen: draw them in HTML or put a capture in `<img src="assets/screens/x.png">`),
+  the station positions AT, the typed phrases TYPES, the card and counter times in seek(), and the camera keys K and RINGS times to match your voice.
+  ASSETS, put beside this page: assets/Manrope-800.ttf (or your brand font), assets/logo-white.svg (and logo-dark.svg for the bright scene); a missing logo shows a "Your logo" placeholder.
+  Preview a frame: PLAYWRIGHT_DIR=<dir> node scripts/world.mjs world.html --stills 4.4 9.0 -->
+<meta charset="utf-8">
+<style>
+@font-face { font-family: Manrope, 'Helvetica Neue', Arial, sans-serif; font-weight: 800; src: url('assets/Manrope-800.ttf'); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 1080px; height: 1920px; overflow: hidden; background: #00302b; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: Manrope, 'Helvetica Neue', Arial, sans-serif; font-weight: 800;
+  background: radial-gradient(800px 700px at 0% 0%, rgba(122,218,209,.5), transparent 65%), radial-gradient(900px 700px at 100% 100%, rgba(0,184,166,.35), transparent 70%), linear-gradient(170deg, #005c53 0%, #00302b 70%, #001f1c 100%); }
+.layer { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; }
+.st { position: absolute; width: 1080px; height: 1920px; }
+.st > * { position: absolute; }
+.logo { position: absolute; left: 120px; top: 250px; height: 62px; z-index: 30; }
+.ty { left: 150px; top: 330px; width: 780px; font-size: 104px; line-height: 1.34; letter-spacing: -3px; color: #fff; z-index: 5; text-shadow: 0 10px 50px rgba(0,30,26,.45); }
+.ty .c { visibility: hidden; }
+.ty .c.on { visibility: visible; }
+.ty .chip { color: #fff; white-space: nowrap; margin-left: -4px; }
+.ty .chip .c.on { background: #00b8a6; padding: 2px 0 12px; box-shadow: 1px 0 0 #00b8a6, -1px 0 0 #00b8a6; }
+.ty .chip .c.on:first-child { padding-left: 22px; border-radius: 26px 0 0 26px; }
+.ty .chip .c.on:last-child { padding-right: 22px; border-radius: 0 26px 26px 0; }
+.ty .cur { box-shadow: 8px 0 0 -0px #7adad1; margin-right: 8px; }
+.ty.dark { color: #14322e; text-shadow: none; }
+.bub { left: 100px; top: 340px; width: 880px; border-radius: 70px; padding: 46px 60px 52px; font-size: 80px; line-height: 1.05; letter-spacing: -2px; box-shadow: 0 30px 80px rgba(0,0,0,.4); transform-origin: 140px 100%; z-index: 5; }
+.bub::after { content: ''; position: absolute; bottom: -54px; width: 80px; height: 70px; background: inherit; }
+.q { background: #fff; color: #131a26; } .q em { font-style: normal; color: #fff; background: #00b8a6; padding: 0 20px 6px; border-radius: 24px; margin-left: -6px; box-decoration-break: clone; -webkit-box-decoration-break: clone; } .q::after { left: 96px; clip-path: polygon(0 0,100% 0,0 100%); }
+.a { background: #7adad1; color: #005c53; left: 140px; width: 840px; transform-origin: 700px 100%; } .a::after { right: 96px; clip-path: polygon(0 0,100% 0,100% 100%); }
+.phone { left: 220px; top: 690px; width: 700px; height: 1500px; background: #08110f; border-radius: 120px; padding: 26px; box-shadow: 0 0 0 3px rgba(122,218,209,.55), 0 -30px 140px rgba(122,218,209,.4), 0 40px 120px rgba(0,0,0,.6); }
+.scr { position: relative; width: 100%; height: 100%; border-radius: 96px; background: #f8fdfd; overflow: hidden; font-family: -apple-system, 'SF Pro Text', Inter, sans-serif; color: #1c3b3a; padding: 130px 24px 0; font-weight: 600; }
+.fade { left: -300px; top: 1500px; width: 1680px; height: 480px; background: linear-gradient(transparent, #002722 70%); z-index: 4; }
+#s6 .phone { top: 1100px; }
+.island { position: absolute; left: 229px; top: 22px; width: 190px; height: 44px; border-radius: 22px; background: #000; }
+.time { position: absolute; left: 56px; top: 28px; font-size: 24px; }
+.title { font-size: 34px; font-weight: 800; margin-bottom: 20px; }
+.box { background: #fff; border: 2px solid #e0eeec; border-radius: 30px; padding: 22px 26px; margin-bottom: 18px; }
+.lab { font-size: 21px; font-weight: 700; letter-spacing: 1px; color: #34605d; }
+.big { font-size: 60px; font-weight: 800; line-height: 1.25; }
+.od { font-size: 23px; color: #b42318; }
+.btn { height: 84px; border-radius: 42px; background: #2f7f77; color: #fff; font-size: 30px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; }
+.two { display: flex; justify-content: space-between; align-items: center; font-size: 25px; }
+.two small { display: block; font-size: 21px; color: #34605d; font-weight: 500; }
+.dim { opacity: .6; }
+.lift { position: absolute; left: 150px; width: 640px; background: #fff; border-radius: 48px; box-shadow: 0 0 0 7px rgba(122,218,209,.95), 0 0 80px 16px rgba(122,218,209,.65), 0 40px 90px rgba(0,0,0,.55); font-family: -apple-system, 'SF Pro Text', Inter, sans-serif; color: #14322e; z-index: 6; padding: 34px 40px; font-weight: 600; }
+.lift .lab { font-size: 28px; } .lift .big { font-size: 86px; letter-spacing: -2px; white-space: nowrap; } .lift .od { font-size: 30px; }
+.row { display: flex; align-items: center; justify-content: space-between; border-top: 2px solid #e0eeec; padding: 22px 0; font-size: 36px; }
+.row .who { display: flex; align-items: center; gap: 22px; }
+.spin { width: 56px; height: 56px; border-radius: 50%; border: 8px solid #d5ebe8; border-top-color: #00b8a6; }
+.tick { width: 56px; height: 56px; border-radius: 50%; background: #00b8a6; display: grid; place-items: center; }
+.cursor { width: 150px; height: 170px; z-index: 9; filter: drop-shadow(0 16px 20px rgba(0,0,0,.45)); }
+.ripple { width: 120px; height: 120px; border-radius: 50%; border: 10px solid #fff; z-index: 8; }
+.pill { background: #fff; color: #005c53; font-size: 50px; padding: 24px 48px; border-radius: 99px; box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+.rc { left: 150px; width: 640px; height: 170px; background: #fff; border-radius: 44px; padding: 0 36px; display: flex; align-items: center; justify-content: space-between; font-family: -apple-system, Inter, sans-serif; color: #14322e; font-size: 38px; font-weight: 700; box-shadow: 0 0 0 6px rgba(122,218,209,.9), 0 40px 70px rgba(0,0,0,.45); z-index: 6; }
+.rc small { display: block; font-size: 28px; color: #34605d; font-weight: 600; }
+#flash2 { position: absolute; inset: 0; z-index: 24; background: #fff; opacity: 0; }
+.ring { position: absolute; border-radius: 50%; border: 10px solid #7adad1; z-index: 3; }
+.light { background: linear-gradient(160deg, #f9fffe, #d6f3ee 70%, #bfe9e2); border-radius: 80px; z-index: 0; }
+.giant { font-size: 300px; letter-spacing: -10px; line-height: 1; color: #00b8a6; z-index: 2; white-space: nowrap; text-align: center; width: 1080px; left: 0; }
+#flash { position: absolute; inset: 0; z-index: 25; background: radial-gradient(1100px 1100px at 50% 55%, #eafffa, rgba(0,184,166,.55) 55%, transparent); opacity: 0; }
+</style>
+<body>
+<div id="stage">
+  <div class="layer" id="far"></div>
+  <div class="layer" id="world"></div>
+  <div class="layer" id="near"></div>
+  <div id="flash"></div><div id="flash2"></div>
+</div>
+<script>
+const clamp = (x) => Math.min(1, Math.max(0, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const out = (k) => 1 - Math.pow(1 - clamp(k), 3);
+const inOut = (k) => { k = clamp(k); return k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+const spring = (k) => { k = clamp(k); return k === 1 ? 1 : 1 - Math.exp(-6 * k) * Math.cos(10 * k); };
+const $ = (s) => document.querySelector(s);
+
+const ROOF = '<polygon points="0 38 79 0 158 38 146 38 146 62 12 62 12 38"/>';
+const tickSvg = '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.2 5L20 6.5"/></svg>';
+const cursorSvg = '<svg viewBox="0 0 15 17" width="150" height="170"><path d="M1 1v13l3.6-3 2.4 5 2.6-1.2-2.3-4.8 4.9-.3z" fill="#fff" stroke="#131a26" stroke-width=".8" stroke-linejoin="round"/></svg>';
+const phone = (inner) => `<div class="fade"></div><div class="phone"><div class="scr"><span class="time">9:41</span><span class="island"></span>${inner}</div></div>`;
+const bill = (m, due, late) => `<div class="box two"><div>Monthly Rental · ${m}<small style="${late ? 'color:#b42318' : ''}">${due}</small></div><b>RM 549.97</b></div>`;
+const home = `<div class="title">Hi, Aina</div><div class="box dim"><div class="lab">TO PAY</div><div class="big">RM 1,649.91</div><div class="od">Overdue. Oldest was due 06 Jun 2026</div></div><div class="btn">Pay RM 1,649.91</div><div class="box two"><div>Latest receipt<small>Paid 24 Jun 2026 · REC027-000001</small></div><b>RM 549.97</b></div>`;
+const pay = `<div class="title" style="text-align:center">Pay</div><div class="box"><div class="lab">AMOUNT DUE</div><div class="big">RM 1,649.91</div>to Bilik Sewa Pandan Indah</div>${bill('Jun 2026', 'Overdue. Was due 06 Jun 2026', true)}${bill('Jul 2026', 'Overdue. Was due 06 Jul 2026', true)}${bill('Aug 2026', 'Due 06 Aug 2026 · in 5 days', false)}<div class="btn">Pay RM 1,649.91</div>`;
+const paidTop = `<div class="title" style="text-align:center">Pay</div><div style="text-align:center;font-size:25px;line-height:1.5;padding-top:70px"><div style="width:96px;height:96px;margin:0 auto 18px;border-radius:50%;background:#00b8a6;display:grid;place-items:center"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.2 5L20 6.5"/></svg></div><div style="font-size:40px;font-weight:800">Payment received</div><b>RM 1,649.91 paid to Bilik Sewa Pandan Indah.</b><br>For 3 invoices<br><br>Your 3 receipts are in Bills, under Receipts.</div>`;
+const paidScreen = `<div class="title" style="text-align:center">Pay</div><div style="text-align:center;font-size:25px;line-height:1.5;padding-top:520px"><div style="font-size:40px;font-weight:800">Payment received</div><b>RM 1,649.91 paid to Bilik Sewa Pandan Indah.</b><br>For 3 invoices</div>`;
+
+// Where each scene lives in the world. Inside a scene, coordinates are screen coordinates at zoom 1.
+const AT = { s1: [0, 0], s2: [1750, 250], s3: [3500, -150], s4: [5400, 500], s5: [3700, 2900], s6: [1100, 3300] };
+const scene = (id, html) => `<div class="st" id="${id}" style="left:${AT[id][0]}px;top:${AT[id][1]}px">${html}</div>`;
+$('#world').innerHTML =
+  scene('s1', `${phone(home)}<div class="ty" id="t1"></div>
+    <div class="lift" id="owe" style="top:930px"><div class="lab">TO PAY</div><div class="big" id="oweN">RM 1,649.91</div><div class="od" id="oweD">Overdue. Oldest was due 06 Jun 2026</div></div>`) +
+  scene('s2', `${phone(pay)}<div class="ty" id="t2"></div>
+    <div class="lift" id="list" style="top:760px"><div class="lab">TO PAY</div><div class="big" id="total">RM 0.00</div>${['June', 'July', 'August'].map((m, i) => `<div class="row" id="r${i}"><span class="who"><span id="ic${i}"></span>${m}</span><span>RM 549.97</span></div>`).join('')}</div>`) +
+  scene('s3', `${phone(pay)}<div class="ty" id="t3"></div>
+    <div class="lift" id="paybtn" style="top:1000px;padding:18px"><div class="btn" style="height:136px;border-radius:68px;font-size:46px;margin:0">Pay RM 1,649.91</div></div>
+    <div class="ripple" id="rip" style="left:790px;top:1045px"></div><div class="cursor" id="cur">${cursorSvg}</div>`) +
+  scene('s4', `<div class="light" style="left:-700px;top:-500px;width:2480px;height:2800px"></div>
+    <div class="ty dark" id="t4"></div>
+    <div class="giant" id="giant" style="top:520px;left:150px;width:780px">Paid.</div>
+    <svg id="okc" width="400" height="400" viewBox="0 0 100 100" style="left:310px;top:1130px;z-index:6;width:300px;height:300px;filter:drop-shadow(0 30px 40px rgba(0,120,110,.35))"><circle cx="50" cy="50" r="46" fill="#00b8a6"/><path id="okp" d="M27 51l15 15 31-33" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1"/></svg>
+    <div id="paidAmt" style="left:150px;top:1040px;width:660px;text-align:center;font-size:64px;letter-spacing:-2px;color:#14322e;z-index:3;font-variant-numeric:tabular-nums">RM 1,649.91</div>
+`) +
+  scene('s5', `${phone(paidScreen)}<div class="ty" id="t5"></div>
+    ${['June', 'July', 'August'].map((m, i) => `<div class="rc" id="rc${i}" style="top:${770 + i * 215}px"><div>${m} rent receipt<small>RM 549.97</small></div><span class="tick" style="width:72px;height:72px">${tickSvg}</span></div>`).join('')}`) +
+  scene('s6', `${phone(paidTop)}<div class="ty" id="t6"></div>
+    <img id="hero" src="assets/logo-white.svg" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20637%20148%27%3E%3Ctext%20x%3D%27318%27%20y%3D%27112%27%20font-size%3D%27120%27%20font-family%3D%27sans-serif%27%20font-weight%3D%27700%27%20fill%3D%27white%27%20text-anchor%3D%27middle%27%3EYour%20logo%3C%2Ftext%3E%3C%2Fsvg%3E'" style="left:150px;top:620px;width:780px;z-index:4">
+    <div class="pill" id="pill" style="left:150px;top:850px;font-size:42px;padding:20px 38px">Get it on iOS and Android</div>`);
+
+
+const RINGS = [['s2', 4.01, 540, 1000], ['s4', 8.42, 540, 1280], ['s6', 12.5, 540, 760]];
+$('#world').insertAdjacentHTML('beforeend', RINGS.map(([id], i) => `<div class="ring" id="ring${i}" style="left:${AT[id][0]}px;top:${AT[id][1]}px"></div>`).join(''));
+// depth layers: faint logo roofs far behind, soft lights close to the lens
+let seed = 5;
+const rnd = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
+$('#far').innerHTML = Array.from({ length: 40 }, () => `<svg viewBox="0 0 158 62" style="position:absolute;left:${-600 + rnd() * 5200}px;top:${-600 + rnd() * 3800}px;width:${160 + rnd() * 420}px;fill:#7adad1;opacity:${0.05 + rnd() * 0.09}">${ROOF}</svg>`).join('');
+$('#near').innerHTML = Array.from({ length: 70 }, () => { const d = 10 + rnd() * 70; return `<i style="position:absolute;left:${-900 + rnd() * 9500}px;top:${-900 + rnd() * 7200}px;width:${d}px;height:${d}px;border-radius:50%;background:#bff5ec;opacity:${0.1 + rnd() * 0.22};filter:blur(${d * 0.22}px)"></i>`; }).join('');
+
+// Camera route: [time, x, y, zoom, ease into this key]. x,y is the world point at screen centre.
+const c = (id, dx = 0, dy = 0) => [AT[id][0] + 540 + dx, AT[id][1] + 960 + dy];
+const K = [
+  [0.0, ...c('s1', 0, 60), 1.06, inOut],
+  [0.7, ...c('s1'), 1.0, out],
+  [1.1, ...c('s1'), 1.01, inOut],
+  [3.2, ...c('s1', 0, 40), 1.1, inOut],
+  [3.7, ...c('s1', -90, 250), 8.5, (k) => Math.pow(clamp((k - 0.2) / 0.8), 3)],
+  [3.71, ...c('s2', 0, 60), 3.6, inOut],
+  [4.45, ...c('s2'), 1.0, out],
+  [5.75, ...c('s2', 0, 30), 1.06, inOut],
+  [6.45, ...c('s3'), 1.0, inOut, 0.6],
+  [7.75, ...c('s3', 40, 80), 1.14, inOut],
+  [8.42, ...c('s3', 10, 120), 9.0, (k) => Math.pow(clamp((k - 0.25) / 0.75), 3)],
+  [8.43, ...c('s4', 0, 40), 3.2, inOut],
+  [8.72, ...c('s4'), 1.0, out],
+  [10.05, ...c('s4', 0, 20), 1.07, inOut],
+  [10.62, ...c('s5'), 1.0, inOut, 0.58],
+  [12.05, ...c('s5', 0, 30), 1.06, inOut],
+  [12.6, ...c('s6'), 1.0, inOut, 0.52],
+  [15.2, ...c('s6', 0, 20), 1.05, inOut],
+];
+const camera = (t) => {
+  let i = 0;
+  while (i + 2 < K.length && t > K[i + 1][0]) i += 1;
+  const [t0, x0, y0, z0] = K[i], [t1, x1, y1, z1, ease, dip] = K[i + 1];
+  const raw = clamp((t - t0) / (t1 - t0)), k = ease(raw);
+  // a travel pulls back in the middle so the world around it is seen going by
+  let z = Math.exp(lerp(Math.log(z0), Math.log(z1), k));
+  if (dip) z *= 1 - (1 - dip) * Math.sin(k * Math.PI);
+  const hold = z > 1 ? 1 - clamp((z - 1.3) / 0.7) : 0;
+  return [lerp(x0, x1, k), lerp(y0, y1, k) + 620 * (1 / z - 1) * hold, z];
+};
+const place = (el, [x, y, z], depth) => {
+  const zz = 1 + (z - 1) * depth;
+  el.style.transform = `translate(${540 - (x - 540) * (depth - 1) * 0 - x * zz * depth - (1 - depth) * 540 * zz}px, ${960 - y * zz * depth - (1 - depth) * 960 * zz}px) scale(${zz})`;
+};
+
+const TYPES = [
+  ['t1', '3 rent bills\n[[2 already late.]]', -3, -0.3, 'parallax'],
+  ['t2', '[[all in one place.]]', 3.95, 4.7],
+  ['t3', '[[pay together,]]', 6.5, 7.15],
+  ['t4', '[[in one go.]]', 8.55, 8.95],
+  ['t5', '[[in the app.]]', 10.75, 11.3],
+];
+const typeNodes = TYPES.map(([id, src], k) => {
+  const el = $('#' + id), chars = [];
+  if (k > 0) el.style.fontSize = '88px';
+  let html = '';
+  src.split(/(\[\[.*?\]\]|\n)/).forEach((part) => {
+    if (part === '\n') { html += '<br>'; return; }
+    const chip = part.startsWith('[[');
+    const text = chip ? part.slice(2, -2) : part;
+    const spans = [...text].map((ch) => { const i = chars.length; chars.push(i); return `<span class="c" data-i="${i}">${ch === ' ' ? '&nbsp;' : ch}</span>`; }).join('');
+    html += chip ? `<span class="chip off">${spans}</span>` : spans;
+  });
+  el.innerHTML = html.replace(/&nbsp;<\/span><span class="c"/g, '&nbsp;</span><wbr><span class="c"').replace(/(<span class="c" data-i="\d+">&nbsp;<\/span>)/g, '$1<wbr>');
+  el.querySelectorAll('.chip wbr').forEach((w) => w.remove());
+  return { el, n: chars.length, spans: [...el.querySelectorAll('.c')], chips: [...el.querySelectorAll('.chip')] };
+});
+const typeAt = (t) => TYPES.forEach(([id, , a, b], k) => {
+  const { el, n, spans, chips } = typeNodes[k];
+  const tt = Math.round(t * 30) / 30;
+  const shown = Math.round(n * clamp((tt - a) / (b - a)));
+  spans.forEach((sp, i) => sp.classList.toggle('on', i < shown));
+  chips.forEach((c) => c.classList.toggle('off', !c.querySelector('.c.on')));
+  spans.forEach((sp, i) => sp.classList.toggle('cur', i === shown - 1 && t < b + 0.8 && Math.floor(t * 3.2) % 2 === 0));
+  const settle = clamp((t - a) / 0.5);
+  el.style.opacity = shown ? 1 : 0;
+  el.style.transform = `translateX(${(1 - out(settle)) * -30}px)`;
+});
+const pop = (el, t, at) => { const k = clamp((t - at) / 0.55); el.style.opacity = out(k * 3); el.style.transform = `scale(${lerp(0.55, 1, spring(k))})`; };
+const money = (n) => 'RM ' + n.toLocaleString('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+window.seek = (t) => {
+  const tq = Math.round(t * 30) / 30;
+  const cam = camera(t);
+  window.__cam = cam;
+  place($('#world'), cam, 1);
+  place($('#far'), cam, 0.55);
+  place($('#near'), cam, 1.45);
+  $('#flash').style.opacity = t >= 8.42 ? 0 : Math.pow(clamp((t - 8.15) / 0.27), 3) * 0.8;
+  const w = (at, k) => (t >= at ? Math.exp(-(t - at) * k) : 0);
+  $('#flash2').style.opacity = Math.min(1, w(8.42, 6) * 1.1 + Math.pow(clamp((t - 3.55) / 0.15), 3) * (t < 3.72 ? 1 : 0) * 0.7 + w(3.72, 8) * 0.7 + w(12.5, 7) * 0.5);
+  RINGS.forEach(([, at, rx, ry], i) => {
+    const el = $('#ring' + i), kk = clamp((t - at) / 0.9);
+    [0, 0.12, 0.24].forEach(() => {});
+    const r = 60 + out(kk) * 1500;
+    el.style.display = t >= at && kk < 1 ? 'block' : 'none';
+    el.style.width = el.style.height = r * 2 + 'px';
+    el.style.marginLeft = rx - r + 'px'; el.style.marginTop = ry - r + 'px';
+    el.style.borderWidth = (1 - kk) * 34 + 'px';
+    el.style.opacity = 1 - kk;
+    el.style.borderColor = i === 1 ? '#00b8a6' : '#7adad1';
+  });
+
+  typeAt(t);
+  TYPES.forEach(([id], k) => { const st = $('#' + id).parentElement; const base = parseFloat(st.style.left); const dx = Math.max(-10, Math.min(10, (cam[0] - (base + 540)) * -0.03)); const dy = Math.max(-30, Math.min(30, (cam[1] - (parseFloat(st.style.top) + 960)) * -0.04)); $('#' + id).style.translate = `${dx}px ${dy}px`; });
+  pop($('#owe'), t, 0.55);
+  $('#oweN').textContent = money(1649.91 * out((tq - 0.65) / 0.8));
+  $('#oweD').style.opacity = out((t - 1.2) / 0.2);
+  $('#oweD').style.transform = `scale(${t > 1.2 ? 1 + 0.18 * Math.exp(-(t - 1.2) * 7) : 1})`;
+  $('#oweD').style.transformOrigin = '0 50%';
+
+  pop($('#list'), t, 4.8);
+  let total = 0, totalQ = 0;
+  [5.0, 5.3, 5.62].forEach((at, i) => {
+    const k = out((t - at) / 0.35);
+    $('#r' + i).style.opacity = k;
+    $('#r' + i).style.transform = `translateX(${(1 - k) * 260}px)`;
+    const done = t > at + 0.35;
+    const ic = $('#ic' + i);
+    ic.innerHTML = done ? `<span class="tick">${tickSvg}</span>` : '<span class="spin" style="display:block"></span>';
+    ic.firstChild.style.transform = done ? `scale(${spring((t - at - 0.35) / 0.45)})` : `rotate(${t * 720}deg)`;
+    total += 549.97 * out((t - at - 0.05) / 0.3);
+    totalQ += 549.97 * out((tq - at - 0.05) / 0.3);
+  });
+  $('#total').textContent = money(Math.round(totalQ * 100) / 100);
+
+  pop($('#paybtn'), t, 7.25);
+  const k = inOut((t - 6.9) / 0.75), press = Math.exp(-Math.pow((t - 7.79) / 0.07, 2));
+  $('#cur').style.left = `${lerp(1150, 800, k)}px`;
+  $('#cur').style.top = `${lerp(1750, 1075, k) + Math.sin(k * Math.PI) * -120}px`;
+  $('#cur').style.transform = `scale(${1 - press * 0.18})`;
+  $('#paybtn').style.transform += ` scale(${1 - press * 0.07})`;
+  const rk = clamp((t - 7.79) / 0.5);
+  $('#rip').style.opacity = t > 7.79 ? 1 - rk : 0;
+  $('#rip').style.transform = `scale(${0.3 + out(rk) * 4})`;
+
+  const gk = spring((t - 8.95) / 0.75);
+  $('#giant').style.opacity = out((t - 8.95) / 0.15);
+  $('#giant').style.transform = `scale(${lerp(2.2, 1, gk)})`;
+  $('#giant').style.filter = `blur(${(1 - out((t - 8.95) / 0.3)) * 30}px)`;
+  pop($('#okc'), t, 9.25);
+  $('#okp').style.strokeDashoffset = 1 - out((t - 9.4) / 0.4);
+  $('#paidAmt').textContent = money(1649.91 * out((tq - 9.5) / 0.6));
+  $('#paidAmt').style.opacity = out((t - 9.45) / 0.2);
+
+  [11.4, 11.68, 11.98].forEach((at, i) => {
+    const kk = spring((t - at) / 0.7);
+    $('#rc' + i).style.opacity = out((t - at) / 0.15);
+    $('#rc' + i).style.transform = `translateY(${(1 - kk) * -340}px)`;
+  });
+
+  const hk = spring((t - 12.55) / 0.9);
+  $('#hero').style.opacity = out((t - 12.53) / 0.2);
+  $('#hero').style.transform = `scale(${lerp(2.1, 1, hk)})`;
+  $('#hero').style.filter = `blur(${(1 - out((t - 12.53) / 0.45)) * 36}px)`;
+  pop($('#pill'), t, 12.8);
+};
+Promise.all([document.fonts.load('800 80px Manrope').catch(() => {}), ...[...document.images].map((i) => i.decode().catch(() => {}))]).then(() => { window.seek(0); window.done = true; });
+</script>
+</body>
+</html>

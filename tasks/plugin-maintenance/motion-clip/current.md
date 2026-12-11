@@ -18,6 +18,8 @@ Last updated: 2026-12-11
 
 1.578.60 (11/12/2026) adds four launch-film beats (D-launch-beats; `templates/examples/launch-moves.story.js`).
 
+1.578.70 (12/12/2026): travelling-world style, D-travelling-world in decisions/engine-and-voice.md.
+
 **Immediate next actions (in order)**:
 1. The illustrated-announcement style (1.578.18 to 1.578.20, on origin/master): its score loop ended 12 to 14 of 20, so the open gaps under Next Steps are the next build for that style. 1.514.0's score loop ended 16/20 at its 4-round cap, short of two fresh judges in a row at 18+; its one open look gap is a white-bordered logo drawing hard-cornered.
 2. Optional: a fifth fresh score round on 1.513.0 against the frozen rubric (the loop ended 19/20 at its 4-round cap). The rubric lived in a scratch file, so restate it from the 1.513.0 decision row before judging.

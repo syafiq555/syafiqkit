@@ -1,7 +1,7 @@
 ---
 name: motion-clip
 description: >
-  Make or re-record a promo, explainer or casual feature-announcement film (real screens or drawn UI), as MP4s with music or voiceover. Use whenever someone wants a film, even if they never say "video". Phrases: "make a launch clip", "announce a feature", "re-record the clip", "add music". Not for editing footage or test runs (setup-playwright).
+  Make or re-record a promo, launch, ad or explainer film (real screens or drawn UI) as MP4s with music or voiceover. Use whenever someone wants a film, even without "video", or holds ours against a studio's reel. Phrases: "make a launch clip", "announce a feature", "re-record a clip", "add music". Not footage editing or test runs (setup-playwright).
 ---
 
 # Motion clip
@@ -34,11 +34,13 @@ A request to refresh, re-record or improve an existing clip starts here too, not
 
 Make a clip folder outside any product repo with `docs/brief.md`: who is watching, the one idea to leave with, the feeling, visual rules (brand colours, fonts, what's banned, and any opening or closing card the user's own instructions require on files sent outside the team, which then go in the story table as beats rather than as options; studio credit and end card: 📖 `references/premium-motion.md#studio-credit`), a timed story table, and an "open" list. Twenty seconds usually fits about five beats: a hook in a few large words, the product by 3 s, two or three real actions or images of what it does, one number, then logo and call to action, built from the film's own picture (📖 `references/premium-motion.md#ending`).
 
-Every claim on screen must be true. The number beat is the trap: a session wants a metric and invents one. Never invent a metric: use a citable fact (a limit in the code, a figure on the product's site, a number someone gives you), write its source in the brief, and drop the number beat without one. A claim must stay true while the clip circulates: "coming soon" or a date forces a re-render once it passes. Write the call to action as it will read after launch ("on iOS and Android"); a dated line needs a stale-date note in the brief.
+Every claim on screen must be true. The number beat is the trap: sessions invent metrics. Never invent a metric: use a citable fact (a limit in the code, a figure on the product's site, a number someone gives you), write its source in the brief, and drop the number beat without one. A claim must stay true while the clip circulates: "coming soon" or a date forces a re-render once it passes. Write the call to action as it will read after launch ("on iOS and Android"); a dated line needs a stale-date note in the brief.
 
 The five beats are a starting shape; followed blindly they make every film look the same. Ask whether the film could belong to another company with the logo swapped; a hook, caption or number that fits any product is filler, to be replaced with something only this product can say or show. Write the answer as one line in the brief. Who is watching sets the voice: a showcase speaks from its user's side, even when the client paid for it, and a family film keeps the owner's name off screen. Voice and local-language caption rules: 📖 `references/review-lenses.md#brand`.
 
-**Research before the story.** An agent fetches a URL per claim on how strong teams make this kind of film; without web access, it uses examples it knows and says so. The brief notes what it borrowed. An earlier film for the same client is evidence of what worked, not the structure to reuse. Starting points, lit 3D objects and batch variation: 📖 `references/brief-research.md#research`, `#three-d-objects`, `#series`. Shape picks (`showcase` for many screens at once, `montage` for a multi-role system, full-frame `photos` for a room-presented or phone walkthrough film): 📖 `references/brief-research.md#shapes`.
+**Research before the story.** An agent fetches a URL per claim on how strong teams make this kind of film; without web access, it uses examples it knows and says so. The brief notes what it borrowed. An earlier film for the same client is evidence of what worked, not the structure to reuse. Starting points, lit 3D objects, batch variation: 📖 `references/brief-research.md#research`, `#three-d-objects`, `#series`. Shape picks (`showcase` for many screens at once, `montage` for a multi-role system, full-frame `photos` for a room-presented or phone walkthrough film): 📖 `references/brief-research.md#shapes`.
+
+**A film to make strangers want a product, or one held against a studio's reel, is the travelling world** (a how-to or small announcement stays on the slower styles; 📖 `references/travelling-world.md`): first reuse the brand's approved video look from its repo (`#brand-look`), then build in layers, each approved before the next. Score from frames: 📖 `references/film-judging.md`.
 
 **A store listing clip** follows its store's rules from the brief on, not a social clip's (📖 `references/store-presets.md`: the presets for `check`, `video` and `verify`, including the App Store 886x1920 render command; screenshot sizes in `#store-screenshots`).
 
@@ -56,13 +58,12 @@ Number beat: `stat` and `number` scenes, 📖 `references/premium-motion.md#numb
 
 **Frame 0 is the thumbnail.** Give the first hook line an `in` below 0 so it is complete at t = 0 (why: 📖 `references/review-lenses.md#render-pitfalls`; `check` warns on a flat frame 0). A client's logo above the hook, a studio's credit and its end card: 📖 `references/premium-motion.md#studio-credit`.
 
-An uncaptured picture draws as a "missing" card, so the story can be blocked out first. Run one stills render after copying to catch a missing logo, font or backdrop. Take the times from your own beats and clear `out/stills` between rounds or old frames mix into the sheet (📖 `references/review-lenses.md#render-pitfalls`: the `x` argument, `STORY=<path>`, watching while writing).
+An uncaptured picture draws as a "missing" card, so the story can be blocked out first. One stills render after copying catches a missing logo, font or backdrop; clear `out/stills` between rounds (📖 `references/review-lenses.md#render-pitfalls`: the `x` argument, `STORY=<path>`, literal still times). Parallel builders take a render slot (same section).
 
 ```
 node render.mjs stills 1080 1920 x 1.4 4.5 8.5 12.5 16.6 19.9
 ```
 
-Pass the still times literally: zsh does not split a `$TIMES` variable.
 
 **Voice-over (only when the brief asks).** Before the first voice run, open `references/voice-captions-backgrounds.md#voice` (languages the free voice can't speak, pace, paid voices). Make the lines right after the first story draft: `node render.mjs cues 1080 1920 cues.json`, then `node voice.mjs cues.json`. Then time captions and scenes to the spoken lines before the contact sheet (📖 `references/voice-captions-backgrounds.md#voice-timing`). Story `voice` lines and `say` spellings: 📖 `references/voice-captions-backgrounds.md#voice-over`. Pass the same `VOICE_PROVIDER` and `VOICE*` settings on every run (a run without the same `VOICE_PROVIDER` overwrites paid lines with the free voice: 📖 `references/voice-captions-backgrounds.md#voice-timing`). A paid voice runs only with `VOICE_PROVIDER` set, never from a key alone, and only after the user agrees to send the script there. Subtitles are opt-in, off unless the brief asks (platform films lean on headline captions, and the platforms add auto-captions); when on, headline captions differ from the spoken words (📖 `references/voice-captions-backgrounds.md#subtitles`). `check` fails while a voice line has no file, and `score.py` stops on one.
 
@@ -76,7 +77,7 @@ Collect the pictures into `assets/screens/<name>.png` (or give any path as a scr
 - **Web app or website**: Playwright screenshots at the frame's viewport and `deviceScaleFactor` (table above), signed in via the suite's storageState and seeded demo user (`setup-playwright`). Fix an old build, dev overlays or fake-reading fixture names before shooting: 📖 `references/capture-web-ui.md` has the checks and how to record tap points from real buttons.
 - **A screen recording** (a phone or desktop capture of the real flow): crop the device's status bar off before use, since it carries a recording pill and the real clock (📖 `references/capture-real-ui.md#screen-recording`).
 - **Products, places, brands**: photos and logos from the brand kit, shop listing or the user. Ask for them rather than generating them.
-- **Mood backgrounds** (a city at night) behind the hook or lockup, never the product, its UI or people shown as its customers: free stock or `node image.mjs` (📖 `references/voice-captions-backgrounds.md#images`, allowance and fallback). The image prompt goes to Cloudflare, so ask before sending unreleased product names. Depth motion: `$PY depth.py` on the picture now.
+- **Mood backgrounds** behind the hook or lockup, never the product, its UI or its customers: free stock or `node image.mjs` (📖 `references/voice-captions-backgrounds.md#images`). The prompt goes to Cloudflare: ask before sending unreleased product names.
 
 Capturing into the product repo: check `git status` first and remove only what you added afterwards (📖 `references/capture-web-ui.md`). Look at a sheet of every picture: fix fake-reading demo data (`INV-1`) at the source. Check the same sheet for private data (real emails and phone numbers, keys and tokens, notifications, other tabs and bookmarks) and hide it or reshoot; a video gets shared further than a screenshot. Read each picture against the film's own claim too: a real screen can carry the very thing the film says the viewer doesn't need, so crop it out (📖 `references/review-lenses.md#brand`).
 
@@ -101,8 +102,6 @@ Run it with plain `python3`, not `python3 -I`: isolated mode drops the user site
 You cannot hear the result. Check what you can (the beat's start on the waveform, the loudness figure, no clipping) and say a human ear is still needed.
 
 ## 5. Review and render
-
-Several builders rendering on one machine each take a render slot and release only the one they made when the render ends (commands: 📖 `references/review-lenses.md#render-pitfalls`).
 
 Start with the automatic check, once per size you will deliver:
 
