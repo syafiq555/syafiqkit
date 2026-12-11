@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.578.56
+
+**Two small gaps closed.** Update with `claude plugin update syafiqkit@syafiqkit`.
+- `/uiux` dark themes now use neutral greys, not the blue-tinted ones from Ale's example.
+- Running `/learn-designer` with `/learn-feed`, a post that turns out not to be design work now goes to `/learn-feed` instead of being dropped.
+
 ## 1.578.55
 
 **You can run `/learn-designer` and `/learn-feed` on one account in a single message: each takes its own posts without asking you to choose.** Update with `claude plugin update syafiqkit@syafiqkit`.

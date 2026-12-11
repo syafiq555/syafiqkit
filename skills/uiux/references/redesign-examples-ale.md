@@ -60,9 +60,8 @@ Blocks for redesign-recipe.md, from Ale's posts read 11/12/2026. The real-produc
 ### Dark mode: Ale dark mode from a light design {#ex-ale-dark}
 [Dgayat5pgPa](https://www.instagram.com/p/Dgayat5pgPa/) · "don't just invert it" · wrong: "glowing shadows, pure black and neon colours".
 - Layout: the same screen twice, light and dark, "all from colour tokens".
-- Ground a dark grey (#121417), not black; keep the greys neutral rather than slate where the product has no dark tokens.
-- Raised surfaces get lighter (#1C1F24, then #262A31) instead of shadows.
-- Titles #E6E8EB, other text #A0A6AE; at least 4.5:1 for body text.
+- Ground a dark grey, not black: use neutral #111, raised surfaces #222 to #2a2a2a, no shadows (app-screens.md § 9.3: no slate). Ale's own blue-tinted values are #121417, #1C1F24 and #262A31.
+- Titles off-white, other text a clearly quieter grey (Ale: #E6E8EB and #A0A6AE); at least 4.5:1 for body text.
 - Brand colour saturation down (76% to 45%).
 - Look: dark grey ground, lighter cards, off-white titles, a muted brand colour.
 - Not when: the product's dark theme is true black by design (media, OLED), or the brand colour is fixed by contract. Admin reading: the same tokens.

@@ -79,7 +79,7 @@ Mahsa's stated principles for decision screens: show facts progressively, give v
 
 **Choose by scenario (the look, colour):** keep the product's own brand colour and change structure (Mahsa, every redesign of a real product); replace the colour only where there is no brand to keep, such as an AI draft's purple (Adrien's afters: red to lime, purple to peach or amber). Ale keeps the brand too and spends it only on actions (BlaBlaCar: "Blue = actions only"; Netflix red alone), softening its saturation in a dark theme (Ale dark mode).
 
-**Choose by scenario (the look, dark ground):** true black (the `true-black-flat` style) for media, night or OLED screens designed that way; Ale's dark grey `#121417` with lighter raised surfaces for any other dark theme, such as dashboards, forms and money screens (Ale dark mode).
+**Choose by scenario (the look, dark ground):** true black (the `true-black-flat` style) for media, night or OLED screens designed that way; Ale's dark grey rather than black, in neutral values (`#111`, lighter raised surfaces), for any other dark theme, such as dashboards, forms and money screens (Ale dark mode).
 
 **Choose by scenario (the look, corner radius):** Mahsa's one large radius (16 to 20px cards, full pills) for standalone cards and pills on a phone screen; Ariakit's nested radius wherever a rounded item sits inside a padded rounded container, such as a tab in its panel or a button in its card ("The radius of a tab is the outer radius less the padding and the edge"). Most screens need both: the large radius on the outer card, the nested rule for what sits in it. Ale's card posts state the same nesting.
 
