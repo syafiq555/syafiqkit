@@ -33,6 +33,7 @@ What makes a block good, in the order judges dock it:
 2. **Their words.** The job line and the "wrong" line are quoted from the caption, the transcript, or for a slideshow the text on its slides, copied verbatim. Whisper mishears: check a quote against the frames before using it. If they never say the job, write one and mark it `(inferred)`.
 3. **Faithful to who made it.** A post that shows another tool's draft (an AI generator's first pass, a client's version) says so, and is marked a weaker source.
 4. **Not when, admin reading.** Each move earns the line saying when not to use it; inferred is fine when the case is plain.
+5. **The final screen, and their last word.** A video builds in steps, so Layout and Look describe the last frame (pull it at full size), not a middle draft or a style sheet shown on the way. A caption that takes a move back ("Regret the accordions now") is quoted in the block and the move is not recommended.
 
 ## Per-agent output {#output}
 

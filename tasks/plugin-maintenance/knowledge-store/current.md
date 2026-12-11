@@ -1,5 +1,5 @@
 <!--LLM-CONTEXT
-Status: ✅ 1.578.12 shipped (09/12/2026); 1.578.61 widens the read-summary gate to tool-choice and team-process questions (11/12/2026); 83 notes from two feeds
+Status: ✅ 1.578.12 shipped (09/12/2026); 1.578.61 widens the read-summary gate to tool-choice and team-process questions (11/12/2026); 97 notes from three feeds and one research note
 Domain: plugin-maintenance / knowledge-store; not here: a designer's feed feeding uiux's redesign recipe → external-guidance
 Gotchas (critical; full list in ## Gotchas below):
   - Agent fact-check verdicts are snippet-level leads: 3 of 5 hand-checked DIFFERS were wrong (09/12 and 11/12/2026)
@@ -13,7 +13,7 @@ Last updated: 2026-12-11
 ## Quick Start (read this first in next session) {#quick-start}
 
 **Next action**: none owed; open items are in Next Steps.
-**Current state**: two feeds filed, 83 notes (53 Malaysian business explainers, 30 developer tools). `read-summary` consults the index for business-money, tool-choice and team-process questions (1.578.61).
+**Current state**: three feeds filed, 97 notes (53 Malaysian business explainers, 30 developer tools, 13 AI design and video, 1 own research on video model prices in `sources/research/`). `read-summary` consults the index for business-money, tool-choice and team-process questions (1.578.61).
 **Success looks like**: a later session asked about margins or a free replacement reads the index unprompted, quotes figures as the creator's claims, and skips the store for how a project's own code or setup works.
 **Blocked**: nothing blocked.
 **Gotchas**: agent verdicts are leads, not proof; the whisper `small` model misspells company names, so the caption's spelling wins.

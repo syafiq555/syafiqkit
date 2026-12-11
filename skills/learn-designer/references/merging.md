@@ -19,6 +19,8 @@ Check whose copy you are editing first:
   - offer to open an issue or pull request on `syafiq555/syafiqkit` carrying those written blocks as edits to the `skills/uiux/references/redesign-*.md` files, never the images;
   - the version bump and CHANGELOG are the maintainer's.
 
+A new recipe section about public pages is invisible to `taste`, which takes those requests from `uiux`: `taste/SKILL.md` step 1 must name it, as it does § Give it its own identity (11/12/2026: a fresh headless run missed the section until it did).
+
 ## Sorting each recurring move {#sorting}
 
 A move is recurring when it shows in two or more of the designer's redesigns; one post makes an example, not a move. For each:
@@ -63,6 +65,7 @@ The set is these files in `../../uiux/references/`:
 - `redesign-examples.md`: Mahsa's and Ariakit's blocks.
 - `redesign-examples-adrien.md`: Adrien's blocks.
 - `redesign-examples-ale.md`: Ale's blocks and component picks.
+- `redesign-examples-omar.md`: Omar's identity, app and bar blocks.
 - `redesign-sources.md`: post counts, phrase counts, how each designer shows a redesign, source links.
 
 A block whose heading names no designer is Mahsa's.

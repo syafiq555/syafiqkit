@@ -1,32 +1,36 @@
 # The redesign recipe {#recipe}
 
-Every `uiux` design pass (polish, redesign, new screen, review fix) runs this recipe, on customer and admin screens alike: admin users are people doing a job too, so only the extras are trimmed. Four designers distilled it: Mahsa Nasiri's (@uidesignmahsa) phone app redesigns, Ariakit's (@ariakitjs) desktop shell and components, Adrien Ninet's (@adrien.ninet) concept and before-and-after posts (mostly landing pages, many built by AI tools, so a weaker source), and Ale's (@ale.uiux) redesigns and numbered rules for tables, buttons, cards, charts and dark mode (mostly on invented screens, so a working default rather than proof).
+Every `uiux` design pass (polish, redesign, new screen, review fix) runs this recipe, on customer and admin screens alike: admin users are people doing a job too, so only the extras are trimmed. Five designers distilled it: Mahsa Nasiri's (@uidesignmahsa) phone app redesigns, Ariakit's (@ariakitjs) desktop shell and components, Adrien Ninet's (@adrien.ninet) concept and before-and-after posts (mostly landing pages, many built by AI tools, so a weaker source), Ale's (@ale.uiux) redesigns and numbered rules for tables, buttons, cards, charts and dark mode (mostly on invented screens, so a working default rather than proof), and Omar Farook's (@buildwithomar) moves that give a product its own identity (invented products built by AI tools, so a weaker source).
 
 Counts, dates and the admin and NN/g sources are in redesign-sources.md. Images are not stored; each example links to its post. A block with no designer in its heading is Mahsa's. To add another designer's feed, run `learn-designer`.
 
 ## Find your example {#find}
 
-Match the screen to the job it does, then open that block in redesign-examples.md (an "Adrien" name: redesign-examples-adrien.md; an "Ale" name: redesign-examples-ale.md) before step 3: a table name is only a label, and the moves, sizes and "Not when" sit in the block (`grep -n -A12 '^### .*Notes concept' redesign-examples.md` opens Ariakit's app shell; block headings carry the words after the designer's name, or the product name for Mahsa's blocks). Phone customer screens start from Mahsa's blocks, desktop and admin screens from Ariakit's where a row names them; Adrien's blocks add sign-up, dashboard and landing-page examples, Ale's add exact numbers for components; a "Weaker source" block never outvotes another designer's.
+Match the screen to the job it does, then open that block in redesign-examples.md (an "Adrien" name: redesign-examples-adrien.md; an "Ale" name: redesign-examples-ale.md; an "Omar" name: redesign-examples-omar.md) before step 3: a table name is only a label, and the moves, sizes and "Not when" sit in the block (`grep -n -A12 '^### .*Notes concept' redesign-examples.md` opens Ariakit's app shell; block headings carry the words after the designer's name, or the product name for Mahsa's blocks). Phone customer screens start from Mahsa's blocks, desktop and admin screens from Ariakit's where a row names them; Adrien's blocks add sign-up, dashboard and landing-page examples, Ale's add exact numbers for components; a "Weaker source" block never outvotes another designer's.
 
 Two or three blocks agreeing on a move make a convention; one is an idea. When blocks disagree, take the one whose job is nearer yours and drop any whose "Not when" describes your screen; if both fit, build both and let the user pick.
 
 | Your screen | Its job | Start from |
 |---|---|---|
+| App screen that is clean but boring, generic or "AI-made" | look like this product and no other | `../app-kit/references/app-screens.md` § 2 "choose its face", then § Give it its own identity; Omar Atelier isometric cube or dot-matrix orb where there is an agent |
+| Public page that is boring, generic or forgettable | look like this product and no other | § Give it its own identity, then Omar Trail & Tail, drawing slider, content-team hero |
+| Agent or chat screen: start button, thinking state, options, tool log, setup by chat | see what it is doing and pick the next step | Omar agent face, Atelier dot-matrix orb, Studio Agent, Tourly; Omar five-tool floating pill for a canvas toolbar |
+| Site nav bar | stay out of the way of the page | Omar flush Northwind bar, Omar floating Northwind bar |
 | Shop or marketplace home | browse and compare | Amazon home, Uber Eats home |
 | Deals, category or search results grid | see why to stay, compare prices | eBay deals, Trainline results |
 | Product, listing or place detail | trust it, then act | Amazon product, Airbnb listing, Google Maps place; Ale 2009 coffee app |
 | Money home, wallet, seller balance | read the one figure that matters | Monzo home, Starbucks rewards; Adrien finance bento (a concept) where several things need action |
-| Sign-up or invite dialog | join without leaving the page | Adrien sign-up steps; Ale button rules and hierarchy |
+| Sign-up or invite dialog | join without leaving the page | Adrien sign-up steps; Ale button rules and hierarchy; Omar Tourly when setup ends in something built for the person |
 | Paid sign-up or pricing page | see the offer and price before giving anything | Ale Netflix plans first, Ale Amazon Prime trial first |
 | Too many actions on one screen | pick without reading them all | Ale mail reply actions |
 | Capture by camera or photo | get the answer before typing | Ale plant care app |
 | Something moves and feels cheap | make it respond | Ale five motion fixes (`emil-*` own motion) |
 | Task or request card inside a chat | decide and accept in place | Ale GTA 6 phone (a concept) |
-| One component: button, card, toggle, slider, confirm dialog | get its sizes, states and labels right | Ale button rules, Ale card decisions, Ale video and article card, Ale toggle and slider |
+| One component: button, card, toggle, slider, confirm dialog | get its sizes, states and labels right | Ale button rules, Ale card decisions, Ale video and article card, Ale toggle and slider; Omar login and main CTA for a quiet secondary beside one lifted primary |
 | Which pattern: dialog, delete, paging, list update, loader, notification, progress steps, form fields, first run, side menu, tab bar, show more | choose before building | redesign-examples-ale.md § Which component (read it to the end of the file) |
 | Dark theme, charts, spacing or type that looks messy | one scale, readable data | Ale dark mode, Ale dark charts, Ale spacing and type scale |
 | Tablet and desktop layout, foldable | use the width, not stretch the phone | Ale phone, tablet and web |
-| Public landing or product page (`taste` owns these) | make one offer land | Ale AI slop fixes, Adrien run club, jungle villa, padel racket, car model page, wearable hero, hero styles, feature icons; studio phone fixes for faults on a phone. Adrien's order: research, sitemap and style guide before any screen |
+| Public landing or product page (`taste` owns these) | make one offer land | Ale AI slop fixes, Adrien run club, jungle villa, padel racket, car model page, wearable hero, hero styles, feature icons; studio phone fixes for faults on a phone; Omar Trail & Tail, drawing slider, content-team hero. Adrien's order: research, sitemap and style guide before any screen |
 | Booking or search-first home | start the search at once | Booking home, Uber Eats home, Ale BlaBlaCar ride search |
 | Inbox, notifications, order or task queue | see what needs you, act on it | Gmail inbox, LinkedIn notifications, WhatsApp chats |
 | Live status or tracking | read it mid-task | Strava live run |
@@ -40,22 +44,39 @@ Two or three blocks agreeing on a move make a convention; one is an idea. When b
 | Picker over a long list (versions, branches, stores) | find one, or make one, without leaving the page | Ariakit branch switcher |
 | Slot or booking grid; a settings page with a delete | see what is taken; feel the risk before deleting | Ariakit state patterns (booked stripes, danger zone) |
 | Admin table (orders, products, users) | find and act on the rows that need work | § Worked admin example, Ale data table rules, then Gmail inbox and LinkedIn notifications in their admin reading |
-| Admin home or dashboard | see what needs you today | Monzo (one deciding figure gets the space, not six equal tiles), LinkedIn ("12 to pack today" under the title), Starbucks (progress toward a target), Adrien bakery home (today in one sentence, an empty state with its button), Adrien invoice dashboard (the title names what is overdue, those rows beside it), Adrien greenhouse monitor when one site is watched; Adrien founder banner only as a caution (a picture banner pushes the work down), Ale dark charts and chart picking for any chart on it |
+| Admin home or dashboard | see what needs you today | Monzo (one deciding figure gets the space, not six equal tiles), LinkedIn ("12 to pack today" under the title), Starbucks (progress toward a target), Adrien bakery home (today in one sentence, an empty state with its button), Adrien invoice dashboard (the title names what is overdue, those rows beside it), Adrien greenhouse monitor when one site is watched; Adrien founder banner only as a caution (a picture banner pushes the work down), Ale dark charts and chart picking for any chart on it; Omar Kestrel invoicing dashboard for order of work and ⌘K, Omar Kestrel three directions when the brand has no look yet |
 | Admin record page (an order, a customer) | trust it, then act | Amazon product (the deciding facts as three cards at the top, the one action beside them), Airbnb (trust facts merged into one card), Maps (status as a card, not a table cell), Ariakit activity timeline (its history) |
 | Admin create or edit form | finish it without hunting | Booking (every field in one card, one full-width button at its foot), Uber Eats (the field that matters most, first); field types: redesign-examples-ale.md § Which component, form fields |
-| Admin settings page | change one thing and see it took | Facebook profile (details folded into one card per group), Gmail (rare items grouped, not scattered); one page header (§ The seven steps, step 7) and immediate feedback after a save (Mahsa's own principle, below the steps table); a delete in its own striped "Danger zone" card (Ariakit state patterns); Ale toggle and slider for the controls |
+| Admin settings page | change one thing and see it took | Facebook profile (details folded into one card per group), Gmail (rare items grouped, not scattered); one page header (§ The seven steps, step 7) and immediate feedback after a save (Mahsa's own principle, below the steps table); a delete in its own striped "Danger zone" card (Ariakit state patterns); Ale toggle and slider for the controls; Omar security tabs for a long settings feed |
 | Admin app shell or main menu | reach any section without losing your place | Ariakit app shell, then Ariakit menu styles (Edge bar) |
 | Admin review or moderation queue | clear it one item at a time | Food concept and Netflix in their admin reading |
 
 To deal Mahsa's look for a customer screen, run `node <skill>/app-kit/scripts/draw.mjs --app --kind consumer --options 3` (`<skill>` is this skill's folder; `../app-kit/references/app-screens.md` §2.3). The `consumer` kind holds three styles, so `glance-first` is always among the options on a light deal; it is light only, so `--theme dark` drops it, and a dark product (media, night use) deals `true-black-flat` and applies the moves by hand. Admin kinds never deal it unasked.
 
+## Give it its own identity {#identity}
+
+The seven steps make a screen work; they can leave it looking like every other one. On a redesign, a new screen or a "boring / AI-made" complaint, name **one** identity move for this product before building, and say it beside the "so you can" lines. All from Omar's posts unless said, so offer it rendered, as an option.
+
+**On an app screen, `../app-kit/references/app-screens.md` wins:** start from its "One element only this product has" (§ 2, "choose its face"), take no glows, glass, backdrop blur or illustrated banner from the blocks, and use moves 2, 3 and 5 only. Moves 4 and 6 are for public pages.
+
+1. **Start from the mission, not a moodboard.** One sentence of what the product is for, then three or four words to design against ("Turn little walks into adventures for young families": cute, tactile, kid-sized, handmade).
+2. **Swap the default symbol for the trade's own object.** The sparkle or gradient orb becomes something from the work itself: a nested drawing cube for an architects' agent, an architect's line drawing that turns into the finished building on scroll.
+3. **Let that object show state.** Idle, thinking, working, done and "waiting for you" each get their own shape, always with the words beside it (Atelier orb: the dots lock into a cube when it needs an answer).
+4. **Put the product's pictures where its words are.** A small picture of the team or the process sits inline in the headline (content-team hero).
+5. **One signal colour for the live thing** (canvas toolbar: orange only while the agent works). Where a screen has a primary action, see the accent-colour scenario line under the steps.
+6. **A world, placed as surprises.** Characters and scenes in one craft style, a few, tucked behind or beside content, never over it (Trail & Tail: "Place them like surprises, not stickers").
+
+Build the art in the cheapest medium that holds the idea: SVG, CSS or canvas first, then generated images (`../../motion-clip/scripts/image.mjs` makes them on Cloudflare's free tier when its two keys are set; check the model's licence before client use; his posts use Higgsfield, which is paid). Tune an effect in a throwaway page with sliders (density, speed, glow) before it enters the code ([DerOcHhleYW](https://www.instagram.com/reel/DerOcHhleYW/)).
+
+A product or client that already has an identity keeps it: reuse their mark and invent none. Not when: staff scan the screen all day, or it is a dense table or form (take the trade's own icons and words, no characters or loops). Every loop stops under `prefers-reduced-motion`, one that runs past 5 seconds beside content needs a pause ([WCAG 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html)), and `emil-animate` owns whether it moves at all.
+
 ## Examples, one block per screen {#examples}
 
-Blocks live in `redesign-examples.md` beside this file, Adrien's in `redesign-examples-adrien.md`, Ale's in `redesign-examples-ale.md`; open the one a § Find your example row names before step 3.
+Blocks live in the `redesign-examples*.md` files beside this file; § Find your example names the file for each designer and the block to open before step 3.
 
 ## The seven steps {#steps}
 
-Write steps 1 and 2, and the example block you opened for this screen (its heading and what you take from it), into the plan or reply before the first edit, a plan-only answer included; a fix with no "so you can" line is decoration. Before calling a build done, check it for the seven misses a first draft makes (§ Details a first pass misses, for the fix and post behind each): on any screen, the stock AI look (a purple gradient hero, emoji or generic icons, a blank empty state), a pill button's text or icon sitting off-centre and an active menu item that is hard to spot; on a desktop or admin screen also dead gaps between menu links, a control that moves when the thing it controls opens, a close or delete shown only on hover, and a submenu that closes on the way to it.
+Write steps 1 and 2, and the example block you opened for this screen (its heading and what you take from it), into the plan or reply before the first edit, a plan-only answer included (on a redesign or new screen, also the identity move from § Give it its own identity, or why this screen takes none); a fix with no "so you can" line is decoration. Before calling a build done, check it for the seven misses a first draft makes (§ Details a first pass misses, for the fix and post behind each): on any screen, the stock AI look (a purple gradient hero, emoji or generic icons, a blank empty state), a pill button's text or icon sitting off-centre and an active menu item that is hard to spot; on a desktop or admin screen also dead gaps between menu links, a control that moves when the thing it controls opens, a close or delete shown only on hover, and a submenu that closes on the way to it.
 
 | Step | On a customer screen | On an admin screen |
 |---|---|---|
@@ -77,7 +98,13 @@ Mahsa's stated principles for decision screens: show facts progressively, give v
 
 **Choose by scenario (step 5, where a destructive action lives):** the recipe's own fold into one menu (step 5) for a dense list of many rows where the delete is rare (the worked admin example, a test run rather than a designer's post, puts View and Cancel under a "…" so Ship stands alone); Ariakit's always-visible close for a small set the user is managing, such as open tabs, chips or a few cards ("Show destructive actions always", since a close that appears on hover "shows under your pointer, and you close a tab by mistake"). Either way, never a delete that appears on hover alone.
 
-**Choose by scenario (a form):** every field in one card with one button at its foot for a form people fill often or must check whole (Booking); Adrien's one question at a time, answered fields staying above, for a first sign-up or invite done once (Adrien sign-up steps).
+**Choose by scenario (step 4, a button label with feeling):** Omar's label that names the win ("Book my first client") for one marketing call to action where it still says what happens; the plain verb everywhere else, and never a label that swaps on hover.
+
+**Choose by scenario (what the accent colour marks):** the primary action and the deciding figure on most screens (step 6, Ale); the live state only on a tool or canvas where an agent runs and no single action leads (Omar canvas toolbar). A neutral main button works only when it is already the one prominent control in its area (Omar agent face).
+
+**Choose by scenario (a site nav):** Omar's flush, square, full-width bar where the bar should read as structure (a studio or technical site); his floating translucent bar where a content page scrolls under it. Both are his, on the same invented site, so show both when unsure.
+
+**Choose by scenario (a form):** every field in one card with one button at its foot for a form people fill often or must check whole (Booking); Adrien's one question at a time, answered fields staying above, for a first sign-up or invite done once (Adrien sign-up steps); Omar's chat, where an agent asks, pins the answers and ends on a summary to edit, only when the setup produces something for the person (Omar Tourly: "Click-through onboarding is outdated"), never for bulk or legal entry.
 
 **Choose by scenario (step 6, an admin home's figures):** one big figure where one number decides the next action (the recipe's rule, from Monzo); Adrien's row of equal tiles, each with a line saying what its figure means ("3 bikes out at 7:30"), for an owner's once-a-morning home over several separate areas where none outranks the rest (Adrien bakery home, a weaker source). If you cannot tell which this screen is, build both and let the user pick.
 
@@ -180,6 +207,12 @@ His stated order before building: "a brief, research, references and a real styl
 - **Fits:** getting a component or a messy screen right by number: tables, cards, buttons, charts, dark mode, and paid sign-up pages.
 - **Its marks:** an 8, 16, 24 spacing scale; four type sizes and two weights; 48 tall buttons; one accent kept for actions; radius around 12 to 36 with inner corners nested; thin lines instead of grids; ease-out under 300 ms.
 - **Not for:** choosing a product's whole look (Mahsa, Ariakit or Adrien fit that). The 2024 concept reels are decoration with no stated job and never apply to admin. A product's own scale and tokens, `../app-kit/references/app-screens.md` and the `emil-*` motion rules come before these numbers.
+
+### Omar Farook's look (@buildwithomar) {#look-omar}
+
+- **Fits:** a product that works but has no character: landing pages, agent and chat screens, a single hero control. The marks are in § Give it its own identity.
+- **Its marks:** one idea taken from the product's own world, one signal colour, serif display over sans on light pages, motion tied to a state or the scroll.
+- **Not for:** dense tables and daily staff screens (Ariakit and Ale's data table fit those), or a client who has a brand world already.
 
 ## Sources {#sources}
 

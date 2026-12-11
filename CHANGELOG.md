@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.578.62
+
+**`uiux` can now give a screen its own identity, not only tidy it.** Update with `claude plugin update syafiqkit@syafiqkit`.
+- Ask `/uiux this page looks generic, give it its own identity` (or any redesign). The plan now names one identity move for your product: its own object instead of the AI sparkle, states shown by shape, pictures inside the headline, one signal colour, or a small world of characters.
+- `/taste` on a "boring" or "AI-looking" landing page picks its signature idea from the same list.
+- New examples from Omar Farook (@buildwithomar): agent screens, onboarding by chat, nav bars, settings, landing pages.
+- Moves that loop or follow the pointer stop under reduced motion. Dense admin screens get none of the decoration.
+- `/learn-feed <a designer's account>` now sends the redesigns to the design recipe without you naming `/learn-designer`.
+- Generating images stays optional: `/motion-clip`'s image script works on Cloudflare's free tier with its two keys.
+
 ## 1.578.61
 
 **`/read-summary` now checks your saved feed notes for tool questions, not only business money ones.** Update with `claude plugin update syafiqkit@syafiqkit`.

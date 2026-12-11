@@ -1,5 +1,5 @@
 <!--LLM-CONTEXT
-Status: ✅ Grading method proven on sources #1 to #24; verdicts live in the decisions files
+Status: ✅ Grading method proven on sources #1 to #25; verdicts live in the decisions files
 Domain: plugin-maintenance/external-guidance; not here: skill-density and condense decisions → ../doc-condensation/
 Gotchas (critical; full list in ## Critical Gotchas below):
   - A generic-advice claim describes a different system: match its assumed dynamics before weighing it (D55)
@@ -9,14 +9,14 @@ Related:
   - ../agent-architecture/current.md (sibling feature: agent delegation + verification rigor)
   - ../madr-structure/current.md (sibling feature: the MADR format itself)
   - ../output-style-hook/current.md (sibling feature: the ayghri/i-have-adhd source: findings adopted, structure rejected)
-Last updated: 2026-12-11 (this doc restructured and condensed; source #24: @ale.uiux merged into the redesign recipe)
+Last updated: 2026-12-11 (source #25: @buildwithomar merged into the redesign recipe)
 -->
 
 # Plugin Maintenance: Evaluating External Guidance
 
 ## Quick Start (read this first in next session) {#quick-start}
 
-**Where we are**: Outside guidance is judged per claim against measured local evidence: adopt, already adopted, reject or unverified, each with the command or ADR that decided it. A usable artifact also gets a build decision (depend / adapt / build) per capability. Sources #1 to #24 are graded; the record is under Sources graded and in the decisions files.
+**Where we are**: Outside guidance is judged per claim against measured local evidence: adopt, already adopted, reject or unverified, each with the command or ADR that decided it. A usable artifact also gets a build decision (depend / adapt / build) per capability. Sources #1 to #25 are graded; the record is under Sources graded and in the decisions files.
 
 **Immediate next actions** (any order):
 1. Reply to the consumer on their sequencing question (companion dirs first). Draft under Next Steps; Syafiq sends it, since who they are is not recorded here. It is ready to send (1.437.1 shipped long ago).
@@ -81,7 +81,11 @@ Sources graded before #6 are D-ids: the Claude 5 context-engineering article, a 
 
 - **Source #23 (2026-12-10)** was Adrien Ninet's Instagram through `learn-designer`: 502 posts listed, 18 design posts kept in 15 blocks, most screens built by AI tools and so marked weaker evidence (they never outvote another designer), and the recipe split into four files. Lesson for the next feed: an AI-tool creator costs the full run and yields little, so judge the caption counts before fetching. Shipped in 1.578.37. Nothing open in Next Steps; the record notes two headless runs that did not name the example blocks they opened. Full record: `decisions/source-22-24-designer-feeds.md`.
 
-- **Source #24 (2026-12-11)** was @ale.uiux on Instagram, run as `learn-designer` and `learn-feed`: 58 usable posts, 16 pattern captions into a component shortlist, nothing to the knowledge store. Shipped in 1.578.53 and 1.578.54. Open: the deferred refresh, the `doc_contract.py` errors and the ship (Next Steps, Deferred from source #24). Full record: `decisions/source-22-24-designer-feeds.md`.
+- **Source #24 (2026-12-11)** was @ale.uiux on Instagram, run as `learn-designer` and `learn-feed`: 58 usable posts, 16 pattern captions into a component shortlist, nothing to the knowledge store. Shipped in 1.578.53 and 1.578.54. Its follow-up (refresh, `doc_contract.py` errors, ship) shipped in 1.578.59. Full record: `decisions/source-22-24-designer-feeds.md`.
+
+- **Source #25 (2026-12-11)** was @buildwithomar (Omar Farook) on Instagram, run as `learn-feed` with the design share handed to `learn-designer`: 240 of 273 posts listed, the newest 66 read, 18 design posts in 15 blocks (all invented products, weaker evidence), 13 tool notes plus one research note in the knowledge store. Adopted: a "Give it its own identity" section, which app screens use only within `app-screens.md`, and which `taste` reads too (a landing-page request goes to `taste`, so a first headless run never saw the section). Fresh judges 14, 17, 19/20; the product review then found three conflicts with app-screen and `taste` rules the judges missed, as on source #24. Shipped in 1.578.62.
+- **Tools graded for #25 (checked 11/12/2026):** nothing free replaces Higgsfield, Seedance or Kling on an Apple silicon Mac. MAGI-2 is cheapest for video ($0.10 a second on [fal](https://fal.ai/models/sand-ai/magi-2/image-to-video), $0.08 on [Sand AI](https://platform.sand.ai/docs/model-pricing/)); its flagship weights are only promised. "Open Higgsfield" (now Anil-matcha/Open-Generative-AI) needs a paid Muapi key for cloud models. Nothing was wired into a skill.
+
 ---
 
 ## Architecture / Data Model {#architecture}
@@ -115,7 +119,7 @@ Key files where evaluation outcomes landed: `doc-condensation/decisions/structur
 
 | Item | Status |
 |------|--------|
-| Grading method and record of sources #1 to #24 | Recorded; open follow-ups are under Next Steps |
+| Grading method and record of sources #1 to #25 | Recorded; open follow-ups are under Next Steps |
 
 ---
 
@@ -199,9 +203,7 @@ The other gotchas here live in the Grading a claim table above, in Bugs Fixed (`
 
 ## Last Session (2026-12-11) {#last-session}
 
-- Source #24 graded and merged (Sources graded).
-- Its follow-up shipped: refresh of the redesign files, `learn-designer` and this doc, plus `doc_contract.py tasks/plugin-maintenance` from 30 errors to 0. Pushed at `58bb1957` (1.578.59), and the release note for 1.578.40 to 1.578.59 went to the colleagues' group.
-- A review of that range before the note found a client's web address hardcoded in `motion-clip`'s website-scroll template; fixed in 1.578.59. The address stays in earlier public git history.
+- Source #25 graded and merged (Sources graded).
 
 ## Next Steps {#next-steps}
 
