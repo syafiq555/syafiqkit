@@ -7,7 +7,7 @@ import {fileURLToPath} from 'url';
 
 const dir = path.dirname(fileURLToPath(import.meta.url));
 const read = (f) => fs.readFileSync(path.join(dir, '..', f), 'utf8');
-const preset = process.argv[2] || 'tiktok';
+const preset = process.argv[2] || 'tiktok-photo';
 const T = 3;
 const mark = '<div class="logo">Brand<i>.</i></div>';
 

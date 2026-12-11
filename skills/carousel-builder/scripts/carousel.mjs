@@ -24,6 +24,19 @@ export const PRESETS = {
       {name: 'action buttons (x 780 to 960, from y 840)', x0: 780, y0: 840, x1: 960, y1: 1260},
     ],
   },
+  'tiktok-photo': {
+    label: 'TikTok photo post, 9:16 (tall phones zoom the slide ~8%: tabs reach y 330, TikTok adds its own n/N counter top right to y 410)',
+    w: 1080, h: 1920, pad: 60, minCap: 28, noCount: true,
+    safe: {top: 340, bottom: 660, right: 300, left: 120, rightTop: 200},
+    bands: [
+      {name: 'top 340 px (tabs, search)', x0: 0, y0: 0, x1: 1080, y1: 340},
+      {name: 'TikTok\'s own n/N counter (x from 880, to y 420)', x0: 880, y0: 0, x1: 1080, y1: 420},
+      {name: 'bottom 660 px (caption, slide dots, repost)', x0: 0, y0: 1260, x1: 1080, y1: 1920},
+      {name: 'left 120 px', x0: 0, y0: 0, x1: 120, y1: 1920},
+      {name: 'right 120 px', x0: 960, y0: 0, x1: 1080, y1: 1920},
+      {name: 'action buttons (x 780 to 960, from y 840)', x0: 780, y0: 840, x1: 960, y1: 1260},
+    ],
+  },
   'youtube-shorts': {
     label: 'YouTube Shorts, 9:16 (Google universal vertical video ad safe zone)',
     w: 1080, h: 1920, pad: 60, minCap: 28,
@@ -116,6 +129,7 @@ ${presetVars(p)}
 ${brand.replace(importRe, '')}
 ${BASE_CSS}
 ${css.replace(importRe, '')}
+${p.noCount ? '.count{display:none!important}' : ''}
 </style></head><body>${slides.join('')}</body></html>`;
 };
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.578.72
+
+**TikTok photo posts no longer put the logo under TikTok's tabs.** Update with `claude plugin update syafiqkit@syafiqkit`.
+- On a posted photo carousel, TikTok enlarged each slide about 8% on an iPhone. The For You tabs covered the logo, and TikTok added its own "1/7" next to the slide's own counter.
+- `carousel-builder` has a new `tiktok-photo` preset: the top 340 px stays clear, plus TikTok's counter corner on the top right, and the slide's own counter is hidden. New carousels use it by default; `tiktok` stays for slides cut into a video.
+- Rebuild an existing post with `node build.mjs tiktok-photo` (or change `preset:` in its build.mjs). Slides that were full may need smaller type to fit the shorter area.
+
 ## 1.578.71
 
 **A design pass no longer stalls on an old failure elsewhere on the page.** Update with `claude plugin update syafiqkit@syafiqkit`.
