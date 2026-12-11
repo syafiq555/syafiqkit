@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.578.68
+
+**A recorded click-through now taps the control inside an open drawer, not the same-named one behind it.** Update with `claude plugin update syafiqkit@syafiqkit`.
+- Say a drawer has year buttons "2026" and "2027", and the page behind it has its own "2026" button. A `clickLabel` step used to pick the page's one first, so the tap hit the dimmed overlay, the drawer closed, and the recording looked like a product bug. It now searches the open dialog or drawer first and skips any control an overlay covers. This applies to `record-clickthrough` and to `check-render --steps`, which share the step runner. Measured on GB Mart's holiday drawer at 1280: before, the drawer closed on the year tap; now it switches to 2026 and back to 2027.
+- `impeccable`'s critique notes for a signed-in page: size the window on the browser, since `detect --cdp` refuses `--viewport`; and copy `--target` from the URL the page actually loaded, since an app can reorder the address's query and the typed one then matches no page.
+
 ## 1.578.67
 
 **A list of questions to one client now comes out shaped for answering, even in a direct message.** Update with `claude plugin update syafiqkit@syafiqkit`.

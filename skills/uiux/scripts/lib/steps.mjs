@@ -19,15 +19,32 @@ export const FIND = ({ css, label }) => {
     if (visible(target)) return target;
     return target.parentElement?.querySelector('[role=checkbox], [role=switch], [role=radio], button') || el;
   };
+  // An open drawer or modal leaves the page's own controls in the DOM under its overlay, so a label
+  // search starts inside the open dialog: a tap on a same-named control behind it hits the overlay
+  // and closes the dialog.
+  const dialogs = [...document.querySelectorAll('[role=dialog], [role=alertdialog], dialog[open], [aria-modal=true]')].filter(visible);
+  const scope = !css && dialogs.length ? dialogs[dialogs.length - 1] : document;
   const pool = css
     ? [...document.querySelectorAll(css)]
-    : [...document.querySelectorAll('button, a[href], [role=button], [role=checkbox], [role=switch], [role=tab], input, label')]
+    : [...scope.querySelectorAll('button, a[href], [role=button], [role=checkbox], [role=switch], [role=tab], input, label')]
         .filter((el) => textOf(el).startsWith(label))
         .map(controlOf);
-  const el = pool.find(visible);
-  if (!el) return null;
-  el.scrollIntoView({ block: 'center', behavior: 'instant' });
-  const r = el.getBoundingClientRect();
+  // A control can be visible yet covered by an overlay; only one the tap would actually reach counts.
+  const reachable = (el) => {
+    el.scrollIntoView({ block: 'center', behavior: 'instant' });
+    const r = el.getBoundingClientRect();
+    const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+    const wrapper = hit?.closest('label');
+    return hit && (el === hit || el.contains(hit) || hit.contains(el) || wrapper?.contains(el)) ? r : null;
+  };
+  const shown = pool.filter(visible);
+  for (const el of shown) {
+    const r = reachable(el);
+    if (r) return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  }
+  if (!shown.length) return null;
+  shown[0].scrollIntoView({ block: 'center', behavior: 'instant' });
+  const r = shown[0].getBoundingClientRect();
   return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
 };
 
