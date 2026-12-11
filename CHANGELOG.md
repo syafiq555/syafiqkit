@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.578.71
+
+**A design pass no longer stalls on an old failure elsewhere on the page.** Update with `claude plugin update syafiqkit@syafiqkit`.
+- When the app's shared menu or an older part of the same screen fails a contrast check, `uiux`'s pass checker used to refuse "PASS COMPLETE" for a change that never touched it. The pass now keeps that full-page run outside the pass folder as the record of what was left and why, and measures the pass on the changed region only (`check-render.mjs --selector main`, or the new component's own selector).
+- The checker's message says how when it hits this, and `/done`'s Design row names both runs.
+
 ## 1.578.70
 
 **`/motion-clip` can now make a launch film that moves like a studio's reel, in your product's own look.** Update with `claude plugin update syafiqkit@syafiqkit`.

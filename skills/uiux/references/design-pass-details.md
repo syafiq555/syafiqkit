@@ -51,6 +51,8 @@ In an app with components, the screens are copies of the real page on a temporar
 
 Flags for the screens that need them: `--storage-state` behind a login, checking the final URL is not the sign-in page; `--wait-for <css>` on any screen that fetches data after load, naming something only the loaded screen has, or phone captures grade its spinner; a state behind clicks, such as a modal, takes `--steps` with `--selector '[role=dialog]'`, rather than a hand-written capture script. Flags and step format in `scripts/README.md`.
 
+**A FAIL outside the change is exempted by scoping, not by prose.** `check-pass.mjs` fails a pass on any FAIL in a pass folder's `report.json`, so an older shared part on the same page (an app shell's nav label, a neighbouring board) blocks a change that never touched it. Run the full page once into a folder outside the pass (the record of what was left and why), confirm no FAIL selector sits inside the changed region, then capture the pass folder's run with `--selector` on that region: `main` when only the shell fails, the new component's own selector (`section[aria-labelledby=...]`) when its neighbours do. The Design row names both runs (12/12/2026: nav and an older schedule board failed both screens of an Owes redesign whose own regions measured clean).
+
 ## Laptop widths and clickthrough (step 4)
 
 Why a shared header or nav also runs `--widths 1024,1366`: the default widths (320 to 1280) and `taste`'s gate (1440, 390) both skip laptop widths, where a desktop menu runs out of room. Every language's labels get their own run, since a longer one collides first. 25/11/2026: a shop menu overlapped its header button at 1024 to 1439 px in English while every default check passed.
