@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.578.67
+
+**A list of questions to one client now comes out shaped for answering, even in a direct message.** Update with `claude plugin update syafiqkit@syafiqkit`.
+- Say you ask a client seven things on WhatsApp: `casual-message` now groups them under bold topic labels, numbers them straight through so the client can reply "1 ok, 3 nanti", puts any steps they must follow in a second message, and splits at a label when WhatsApp's 1,000-character limit is hit. Before, only posts into a client group got this shape, so a DM came out as a plain chat message.
+
 ## 1.578.66
 
 **After a meeting, `/read-summary` now researches an open "how do we do this" choice before asking you to pick it.** Update with `claude plugin update syafiqkit@syafiqkit`.
