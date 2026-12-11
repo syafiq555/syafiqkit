@@ -16,6 +16,10 @@ A full-page screenshot stitches the whole document into one image, but a `positi
 
 Judge any fixed or sticky element from viewport-sized shots at the scroll positions a user actually sees (top and bottom at minimum), plus a measured overlap check: `getBoundingClientRect()` of the fixed element against the content it might cover, after scrolling to the end. Never call a composite defect "just a capture artefact" without that check, because the dismissal and the real defect produce the same picture. Measured 2026-10-12: a sticky order bar was waved off as a full-page artefact, the user flagged it, and only a viewport capture at both scroll ends settled it.
 
+## Lazy embed: a map or video iframe reads as an empty block
+
+A `loading="lazy"` iframe (a Google Maps or YouTube embed) paints nothing until it is near the viewport and its cross-origin page has loaded, which takes longer than a capture's scroll walk. A full-page capture then shows its frame as a flat coloured block, the same picture a broken embed gives. Before calling an embed broken or missing, scroll it into view, wait for its load, and take a viewport shot; otherwise name it "not loaded in the capture", not a defect. Measured 11/12/2026: a critique told the user a client's contact map was "an empty blue block"; it loaded fine once scrolled to, and the claim had to be retracted.
+
 ## Phone browser chrome: Playwright draws no Safari toolbar
 
 A bottom bar, a safe-area padding or a `100dvh` sheet can pass every Playwright phone viewport and still sit wrong on an iPhone, because Playwright's WebKit renders no Safari toolbar and no home indicator. Two facts decide it:

@@ -69,6 +69,8 @@ Eight details a vague ask ("make it pop", "polish") never names, so a build miss
 
 ## Captures a static shot misses
 
+**A pinned or sticky part is proved by scrolling and measuring, never by a capture or a detector.** Every static check reads a page whose sticky parts never pinned as clean, because at rest a broken sticky and a working one draw the same picture. Scroll a set distance into the section (less than the element's travel: section height minus element height) and assert its `getBoundingClientRect().top` still sits just under the header, in a spec that stays with the page. The usual cause is a sticky grid or flex item without `align-self: start`: stretched to the row's height, it has no room to slide. Measured 11/12/2026: `check-render`, `taste`'s consistency check and `impeccable detect` all passed a page whose FAQ index and dealt pinned-chapters journey never pinned; a 12-line scroll spec caught both.
+
 Screenshots of a settled page miss clipping and sequence. Open a dropdown or picker inside a scrolling modal, step through each stage of a multi-step modal, and check the colour mode the user actually runs (not only the default). A reused or secondary surface is where defects cluster, so those shots are graded too. The reason the last edit gets opened is measured: in 39% of measured UI sessions nobody looked at the last edit at all.
 
 ## Grading a builder's set

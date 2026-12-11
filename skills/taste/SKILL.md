@@ -194,7 +194,11 @@ Read `copy.md`, `copy-voice.md`, `system.md`, `layout-v4.md` and `sections.md` i
    said>"` (`GATE: DONE`) and report the open FAILs. Never edit the kit's files or hide anything from
    the checker. A FAIL you judge false is waived in `.taste-skill/waivers.json` with its reason, never
    fixed by gaming the check; a copy-lint FAIL on the client's own copy is waived hit by hit, the brief
-   as the reason; a word inside the client's own name is not counted: one WARN.
+   as the reason, and so is a `contact` FAIL (phone, postcode, house number) on a live client's own
+   confirmed details, since house rule 9 guards demo pages, not a real business's contact block; a word
+   inside the client's own name is not counted: one WARN. A pinned or sticky part (a pinned-chapters
+   moment, a sticky index) passes every check here even when it never pins: prove it with a scroll-and-measure
+   spec (`../uiux/references/verification-checklist.md` § Captures a static shot misses).
 
 7. **Report:** the `GATE:` line first, then every waiver with its reason and every open FAIL; the
    kind, the deal (palette and why it fits, pairing, hero, grounds, effect, moments, scene); the

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.578.49
+
+**Redesign options are now whole designs, not one layout in three fonts.** Update with `claude plugin update syafiqkit@syafiqkit`.
+- `uiux`: each option shown for a new look has its own hero and layout; type or colour variants come after the pick.
+- `uiux`: a pinned or sticky part is proved by scrolling and measuring, since every screenshot and detector passes one that never pins.
+- `uiux`: a lazy map or video embed that looks empty in a capture is called "not loaded", not broken, until scrolled to.
+- `taste`: a live client's own phone and postcode can be waived like their own copy; "driving school" and tutoring now deal agency palettes.
+
 ## 1.578.48
 
 **The 1.578.47 rule now fits inside the skill's size limit.** Update with `claude plugin update syafiqkit@syafiqkit`.
