@@ -3,22 +3,25 @@
 #
 # Usage:
 #   trigger-ab.sh --prompts cases.tsv --arm old=/path/to/copyA --arm new=/path/to/copyB \
-#                 [--model sonnet] [--runs 3] [--jobs 6] [--installed name@marketplace] [--out DIR]
+#                 [--model sonnet] [--runs 3] [--jobs 6] [--turns 3] [--installed name@marketplace] [--out DIR]
 #
+# A request typed as a skill's arguments ("/plugin:read-summary improve the design") runs that
+# skill's body first, so the hand-off it should make comes after a few reads: give it --turns 8.
 # cases.tsv: one case per line, tab-separated: id <TAB> expected-skill <TAB> request text.
 # expected-skill is the bare skill name (no plugin prefix); write "none" when no skill should fire.
 # Lines starting with # are skipped.
 # Each arm is a plugin directory (a git worktree at the old commit, a copy of the working tree).
 # The installed copy of the plugin is switched off for every run, so only the arm's copy loads,
 # and the skill listing is held at the default 1% of context so a raised personal budget can't flatter a wording.
-# Runs happen in an empty temporary folder with Bash, Edit, Write and NotebookEdit disallowed.
+# Runs happen in an empty temporary folder with Bash, Edit, Write and NotebookEdit disallowed,
+# and SendMessage and ListAgents too: a run following read-summary otherwise messages live sessions.
 # Cost: one model call per case, arm and run.
 
 set -euo pipefail
 
 need() { [ $# -ge 2 ] && [ -n "$2" ] || { echo "$1 needs a value" >&2; exit 2; }; }
 
-prompts="" model="sonnet" runs=3 jobs=6 installed="" out=""
+prompts="" model="sonnet" runs=3 jobs=6 turns=3 installed="" out=""
 arms=()
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -27,6 +30,7 @@ while [ $# -gt 0 ]; do
     --model) need "$@"; model="$2"; shift 2 ;;
     --runs) need "$@"; runs="$2"; shift 2 ;;
     --jobs) need "$@"; jobs="$2"; shift 2 ;;
+    --turns) need "$@"; turns="$2"; shift 2 ;;
     --installed) need "$@"; installed="$2"; shift 2 ;;
     --out) need "$@"; out="$2"; shift 2 ;;
     *) echo "unknown argument: $1" >&2; exit 2 ;;
@@ -62,9 +66,9 @@ results="$out/results.tsv"
 
 run_one() {
   local arm="$1" dir="$2" id="$3" rep="$4" text="$5" stream got
-  stream=$(cd "$work" && ${timeout_cmd:+"$timeout_cmd" 240} claude -p "$text" --model "$model" --max-turns 3 \
+  stream=$(cd "$work" && ${timeout_cmd:+"$timeout_cmd" 240} claude -p "$text" --model "$model" --max-turns "$turns" \
       --plugin-dir "$dir" --settings "$settings" \
-      --disallowedTools "Bash Edit Write NotebookEdit" \
+      --disallowedTools "Bash Edit Write NotebookEdit SendMessage ListAgents" \
       --output-format stream-json --verbose 2>/dev/null) || true
   got=$(printf '%s\n' "$stream" | python3 -c '
 import json, sys
@@ -82,7 +86,7 @@ print("none" if finished else "error")')
   printf '%s\t%s\t%s\t%s\n' "$arm" "$id" "$rep" "$got" >> "$results"
 }
 export -f run_one
-export work model settings results timeout_cmd
+export work model turns settings results timeout_cmd
 
 while IFS=$'\t' read -r id expected text || [ -n "${id:-}" ]; do
   case "${id:-}" in ""|\#*) continue ;; esac

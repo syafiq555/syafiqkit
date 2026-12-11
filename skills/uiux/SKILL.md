@@ -1,7 +1,7 @@
 ---
 name: uiux
 description: >
-  Design judgement for app screens: polish, redesign, critique, research other apps, pre-launch check. Use whenever someone finds a screen ugly, cluttered, confusing or hard to read and wants it fixed, even if they never say "design". Phrases: "use design skills", "this looks boring". Landing pages go to taste; a designer's brief to design-handoff.
+  Improve, polish or redesign an app screen, critique it, research other apps. Use whenever a screen looks off, ugly, cluttered or confusing and should be better, even if they never say "design". Phrases: "improve the design", "this page not nice", "make it nicer", "use design skills". Landing pages go to taste; a designer's brief to design-handoff.
 ---
 
 # Apply Design Judgement

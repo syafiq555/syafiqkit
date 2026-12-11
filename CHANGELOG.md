@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.578.63
+
+**`/read-summary <a design ask>` now reaches `uiux`, even in plan mode.** Update with `claude plugin update syafiqkit@syafiqkit`.
+- Type `/read-summary lets improve the design for the homepage`: after the docs it invokes `uiux`, so the designer-feed redesign recipe runs. Measured in a real project in plan mode, 3 runs each: 0/3 before, 3/3 after.
+- read-summary now hands its arguments to the owning skill by what you want done, not by the words you used: a look complaint to `uiux`, a post to a space to `gchat-format`, a task doc update to `task-summary`, a public page to `taste`.
+- `uiux` now fires on "improve the design", "this page not nice" and "make it nicer".
+- Changing a skill's description through `update-plugin` now needs an old-against-new `trigger-ab.sh` total before the commit.
+- `trigger-ab.sh` takes `--turns` (a request typed as `/read-summary`'s arguments needs about 8), and its test runs can no longer message your live sessions.
+
 ## 1.578.62
 
 **`uiux` can now give a screen its own identity, not only tidy it.** Update with `claude plugin update syafiqkit@syafiqkit`.
