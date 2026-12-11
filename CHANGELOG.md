@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.578.64
+
+**`/read-summary` fits its re-attach limit again** (4,992 of 5,000 tokens after 1.578.63 pushed it to 5,032). The hand-off to `uiux` is unchanged and re-measured: 3/3 in plan mode. Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.578.63
 
 **`/read-summary <a design ask>` now reaches `uiux`, even in plan mode.** Update with `claude plugin update syafiqkit@syafiqkit`.
