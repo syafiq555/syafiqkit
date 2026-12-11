@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.578.51
+
+**The 1.578.50 rule now fits inside `read-summary`'s size limit.** Update with `claude plugin update syafiqkit@syafiqkit`.
+- It is now one clause of the existing "pass before a change ships" sentence, and nearby wording was tightened, so nothing is cut off in a long session. When a task names the design skills, they still run before the first screen edit, copy included.
+
 ## 1.578.50
 
 **When a task names the design skills, they now run before the first screen edit, not at a later plan step.** Update with `claude plugin update syafiqkit@syafiqkit`.
