@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.578.58
+
+**`/learn-designer` instructions are easier to follow: dense paragraphs are now lists.** Update with `claude plugin update syafiqkit@syafiqkit`.
+- How it works is unchanged. A `yt-dlp` 403 while fetching captions now points straight to the fix.
+- The design-example notes `/uiux` reads were tidied; no design advice changed.
+
 ## 1.578.57
 
 **The WhatsApp tool now says which message a reply answers.** Update with `claude plugin update syafiqkit@syafiqkit`.

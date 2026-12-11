@@ -4,13 +4,20 @@ The recipe (`../../uiux/references/redesign-recipe.md`) is one playbook that `ui
 
 ## Where the merge lands {#where}
 
-Edit only the recipe set (§ Adding a designer; a designer who already has a `redesign-examples-<name>.md` stays in it; others go in `redesign-examples.md`, or a new file of their own when they would take it past 40 KB). `uiux/SKILL.md` already sends every pass to it and has almost no room left, so a designer's name or a new rule there is both unneeded and a breach of its size ceiling; the headless test of 09/12/2026 added "name Mahsa's or Johnathan's block" there, which this line exists to stop.
+Edit only the recipe set (§ Adding a designer):
 
-Check whose copy you are editing first. A **source checkout** is a git repository whose root holds `.claude-plugin/plugin.json` naming `syafiqkit`; when the current folder is one, edit its recipe, even if the skill itself loaded from the cache (the plugin owner's machine installs from a copy of its own checkout). Otherwise the recipe sits in an installed copy (its path contains `plugins/cache/`), and the next `claude plugin update` replaces it, losing an in-place merge without a word. There, write the drafted recipe edits and the catalogue to `learn-designer-<handle>.md` in the current folder (SKILL.md step 8), and offer to open an issue or pull request on `syafiq555/syafiqkit` carrying those written blocks as edits to the `skills/uiux/references/redesign-*.md` files, never the images; the version bump and CHANGELOG are the maintainer's.
+- a designer who already has a `redesign-examples-<name>.md` stays in it;
+- others go in `redesign-examples.md`, or in a new file of their own when they would take it past 40 KB.
 
-## Adding a designer to a shared recipe {#first-merge}
+`uiux/SKILL.md` already sends every pass to the recipe set and has almost no room left: a designer's name or a new rule there is unneeded and breaches its size ceiling. The headless test of 09/12/2026 added "name Mahsa's or Johnathan's block" there, which this line exists to stop.
 
-The set is these files in `../../uiux/references/`: `redesign-recipe.md` (the steps, the lookup table, one look sub-block per designer), `redesign-examples.md` (Mahsa's and Ariakit's blocks), `redesign-examples-adrien.md` (Adrien's blocks), `redesign-examples-ale.md` (Ale's blocks and component picks) and `redesign-sources.md` (post counts, phrase counts, how each designer shows a redesign, source links). A block whose heading names no designer is Mahsa's. A new designer adds a look sub-block in the recipe, a showing paragraph and a sources bullet in the sources file, and names themselves in every block heading; check that `grep -c '{#' redesign-*.md` is no lower afterwards. Places that name the designers by hand and must be updated too: the recipe's opening line, § Find your example's opening paragraph (which designer phone and desktop screens start from, and which examples file an "<Designer>" name opens), the recipe's § Examples line and this section's file list when a designer gets their own examples file, every per-designer paragraph of the sources file (Designers, words counted, showing, other posts, read dates, link bullet), each look sub-block's "Not for" line (it names which designer fits instead), the "To deal Mahsa's look" paragraph if the new look becomes a dealt style, and, when the new designer adds a first-pass detail, § Details a first pass misses plus the build check above the seven steps (its count of misses included).
+Check whose copy you are editing first:
+
+- A **source checkout** is a git repository whose root holds `.claude-plugin/plugin.json` naming `syafiqkit`. When the current folder is one, edit its recipe, even if the skill itself loaded from the cache (the plugin owner's machine installs from a copy of its own checkout).
+- An **installed copy** is the other case: its path contains `plugins/cache/`. The next `claude plugin update` replaces the recipe there, losing an in-place merge without a word. Instead:
+  - write the drafted recipe edits and the catalogue to `learn-designer-<handle>.md` in the current folder (SKILL.md step 8);
+  - offer to open an issue or pull request on `syafiq555/syafiqkit` carrying those written blocks as edits to the `skills/uiux/references/redesign-*.md` files, never the images;
+  - the version bump and CHANGELOG are the maintainer's.
 
 ## Sorting each recurring move {#sorting}
 
@@ -23,13 +30,23 @@ A move is recurring when it shows in two or more of the designer's redesigns; on
 | New, and no step owns it | Add a step only if it applies to most screens; otherwise it stays an example-level move inside its blocks |
 | A clash with an existing move | Keep both as a scenario choice (below) |
 
-**Put what a reader needs early.** A headless `uiux` run on 09/12/2026 read only the recipe's first 70 lines (the lookup table and the steps) and never reached the blocks or the look sections, yet acted on what those lines said. So a new designer's move that must change behaviour goes into a step row or a scenario line, and a check that must run goes into the sentence above the steps table; the blocks and look sections hold the detail a reader opens on purpose.
+**Put what a reader needs early.** A headless `uiux` run on 09/12/2026 read only the recipe's first 70 lines (the lookup table and the steps) and never reached the blocks or the look sections, yet acted on what those lines said. So:
+
+- a new designer's move that must change behaviour goes into a step row or a scenario line;
+- a check that must run goes into the sentence above the steps table.
+
+The blocks and look sections hold the detail a reader opens on purpose.
 
 ## Scenario choices {#clashes}
 
-Check a new move against more than the recipe: `../../uiux/app-kit/references/app-screens.md` (tables, cards, dark colours) and `../../emil-animate/SKILL.md` (durations) also bind a screen. Where they disagree, say in the block that they win.
+Check a new move against more than the recipe: `../../uiux/app-kit/references/app-screens.md` (tables, cards, dark colours) and `../../emil-animate/SKILL.md` (durations) also bind a screen. Where a new move disagrees with them, it loses: say so in the block.
 
-A clash is two moves that cannot both apply to one screen: one designer keeps the brand colour and changes only structure, the other recolours; one shrinks the tab bar to icons, the other enlarges labels. Write it where the existing move lives:
+A clash is two moves that cannot both apply to one screen, for example:
+
+- one designer keeps the brand colour and changes only structure, the other recolours;
+- one shrinks the tab bar to icons, the other enlarges labels.
+
+Write it where the existing move lives, as a line under the step it concerns:
 
 ```
 **Choose by scenario:** <designer A>'s <move> for <screen type> where <job> (<example>);
@@ -37,6 +54,36 @@ A clash is two moves that cannot both apply to one screen: one designer keeps th
 ```
 
 Name the screen and job from the posts themselves, not from taste. If the posts don't separate them (both designers used their move on the same kind of screen), say so and offer both as options to the user on that screen, the way § Find your example already handles two disagreeing blocks.
+
+## Adding a designer to a shared recipe {#first-merge}
+
+The set is these files in `../../uiux/references/`:
+
+- `redesign-recipe.md`: the steps, the lookup table, one look sub-block per designer.
+- `redesign-examples.md`: Mahsa's and Ariakit's blocks.
+- `redesign-examples-adrien.md`: Adrien's blocks.
+- `redesign-examples-ale.md`: Ale's blocks and component picks.
+- `redesign-sources.md`: post counts, phrase counts, how each designer shows a redesign, source links.
+
+A block whose heading names no designer is Mahsa's.
+
+A new designer adds:
+
+- a look sub-block in the recipe;
+- a showing paragraph and a sources bullet in the sources file;
+- their name in every block heading.
+
+Then check that `grep -c '{#' redesign-*.md` is no lower afterwards.
+
+Places that name the designers by hand and must be updated too:
+
+- the recipe's opening line;
+- § Find your example's opening paragraph (which designer phone and desktop screens start from, and which examples file an "<Designer>" name opens);
+- the recipe's § Examples line, and this section's file list when a designer gets their own examples file;
+- every per-designer paragraph of the sources file (Designers, words counted, showing, other posts, read dates, link bullet);
+- each look sub-block's "Not for" line (it names which designer fits instead);
+- the "To deal Mahsa's look" paragraph, if the new look becomes a dealt style;
+- when the new designer adds a first-pass detail: § Details a first pass misses, plus the build check above the seven steps (its count of misses included).
 
 ## Lookup rows {#lookup}
 
@@ -50,7 +97,7 @@ A designer with a distinct look (radius, type, density, colour habit) gets a loo
 ### Jo Example's look (@joexample) {#look-joexample}
 - **Fits:** dense finance and admin phone screens where people compare rows.
 - **Its marks:** 8px radius, condensed sans for figures, one accent colour, hairline dividers instead of cards.
-- **Not for:** photo-led consumer screens (Mahsa's look fits those; the clash is written as a "Choose by scenario" line under the step it concerns).
+- **Not for:** photo-led consumer screens (Mahsa's look fits those; the clash is written as a "Choose by scenario" line under the step it concerns, § Scenario choices).
 - **Sizes** (if measured): one table as under Mahsa's, each row naming its posts.
 ```
 
