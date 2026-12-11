@@ -1,0 +1,129 @@
+#!/usr/bin/env node
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { join, basename, dirname } from 'node:path';
+
+const USAGE = `usage: node check-pass.mjs <pass folder> [--screens part,part] [--interactive] [--since file,file] [--no-critique]
+
+Fails a design pass whose folder lacks a required result. Every tool writes into the one pass folder:
+  probe-design-system.mjs <repo> --json > <pass>/probe.json
+  check-render.mjs <url> --out <pass>/<name>        (one per changed screen, phone and desktop widths)
+  record-clickthrough.mjs <url> --out <pass>/<name> (with --interactive: a phone and a desktop width)
+  app-kit inspect.mjs <url> --app --out <pass>/<name>
+  app-kit lint.mjs --app <files> > <pass>/lint.txt
+  impeccable critique: the parent saves each reviewer's report as <pass>/critique-a.md and critique-b.md`;
+
+const args = process.argv.slice(2);
+const dir = args.find((a) => !a.startsWith('--') && !isValue(a));
+function isValue(a) {
+  const i = args.indexOf(a);
+  return i > 0 && ['--screens', '--since'].includes(args[i - 1]);
+}
+const opt = (name) => {
+  const i = args.indexOf(name);
+  return i >= 0 ? args[i + 1] : null;
+};
+if (!dir || args.includes('--help')) {
+  console.log(USAGE);
+  process.exit(dir ? 0 : 2);
+}
+
+const files = [];
+const walk = (d) => {
+  for (const name of readdirSync(d)) {
+    if (name === 'frames' || name.startsWith('.')) continue;
+    const p = join(d, name);
+    const s = statSync(p);
+    if (s.isDirectory()) walk(p);
+    else files.push({ path: p, mtime: s.mtimeMs });
+  }
+};
+try {
+  walk(dir);
+} catch (error) {
+  console.log(`cannot read ${dir}: ${error.message}`);
+  process.exit(2);
+}
+
+const json = (p) => {
+  try {
+    return JSON.parse(readFileSync(p, 'utf8'));
+  } catch {
+    return null;
+  }
+};
+const reports = files.filter((f) => f.path.endsWith('.json')).map((f) => ({ ...f, data: json(f.path) })).filter((f) => f.data);
+const renders = reports.filter((r) => Array.isArray(r.data.runs) && Array.isArray(r.data.widths));
+const inspects = reports.filter((r) => r.data.viewports && Array.isArray(r.data.findings));
+const timelines = reports.filter((r) => typeof r.data.frames === 'number' && Array.isArray(r.data.steps));
+const probes = reports.filter((r) => r.data.stack && r.data.components);
+const text = (name) => files.find((f) => basename(f.path) === name);
+
+const since = (opt('--since') || '')
+  .split(',')
+  .filter(Boolean)
+  .map((p) => {
+    try {
+      return statSync(p).mtimeMs;
+    } catch {
+      console.log(`--since: no such file ${p}`);
+      process.exit(2);
+    }
+  });
+const lastEdit = since.length ? Math.max(...since) : 0;
+const fresh = (r) => !lastEdit || (Date.parse(r.data.at) || r.mtime) >= lastEdit;
+
+const rows = [];
+const need = (ok, item, why) => rows.push({ ok, item, why });
+
+need(probes.length > 0, 'design-system probe', probes.length ? basename(probes[0].path) : 'no probe.json (probe-design-system.mjs --json)');
+
+// A screen starting with "/" names a path exactly ("/admin" is the home, not every page under it);
+// anything else matches as part of the URL.
+const matches = (url, part) => {
+  if (!part.startsWith('/')) return url.includes(part);
+  try {
+    const u = new URL(url);
+    return part.includes('?') ? u.pathname + u.search === part : u.pathname === part;
+  } catch {
+    return false;
+  }
+};
+const widthsOf = (r) => r.data.widths.map(Number);
+const both = (ws) => ws.some((w) => w < 600) && ws.some((w) => w >= 1024);
+const screens = (opt('--screens') || '').split(',').filter(Boolean);
+if (screens.length) {
+  for (const part of screens) {
+    const hit = renders.filter((r) => matches(String(r.data.url), part));
+    const good = hit.filter((r) => both(widthsOf(r)) && fresh(r));
+    need(good.length > 0, `check-render: ${part}`, good.length ? good[0].path : hit.length ? (fresh(hit[0]) ? 'no phone and desktop width in one run' : 'older than the last edit') : 'no report for this screen');
+  }
+} else {
+  const good = renders.filter((r) => both(widthsOf(r)) && fresh(r));
+  need(good.length > 0, 'check-render', good.length ? `${good.length} report(s)` : renders.length ? 'no fresh phone and desktop run' : 'no report');
+}
+const failing = renders.filter((r) => r.data.exit === 1);
+need(failing.length === 0, 'check-render verdicts', failing.length ? `FAIL in ${failing.map((r) => r.path).join(', ')}` : 'no FAIL');
+
+if (args.includes('--interactive')) {
+  const widths = timelines.map((t) => Number((basename(dirname(t.path)).match(/^w(\d+)$/) || [])[1])).filter(Boolean);
+  need(both(widths), 'clickthrough (phone and desktop)', widths.length ? `widths ${[...new Set(widths)].join(', ')}` : 'no timeline.json');
+}
+
+const freshInspects = inspects.filter(fresh);
+need(freshInspects.length > 0, 'taste inspect --app', freshInspects.length ? `${freshInspects.length} report(s)` : inspects.length ? 'older than the last edit' : 'no inspect report');
+const lint = text('lint.txt');
+need(Boolean(lint && readFileSync(lint.path, 'utf8').includes('LINT')), 'taste lint --app', lint ? 'lint.txt' : 'no lint.txt');
+
+if (!args.includes('--no-critique')) {
+  for (const side of ['a', 'b']) {
+    const f = text(`critique-${side}.md`);
+    const ok = Boolean(f && readFileSync(f.path, 'utf8').trim().length > 200);
+    need(ok, `impeccable critique ${side.toUpperCase()} (separate reviewer)`, f ? (ok ? basename(f.path) : 'nearly empty') : `no critique-${side}.md`);
+  }
+}
+
+const width = Math.max(...rows.map((r) => r.item.length));
+for (const r of rows) console.log(`${r.ok ? 'ok  ' : 'MISS'}  ${r.item.padEnd(width)}  ${r.why}`);
+const missing = rows.filter((r) => !r.ok);
+console.log(missing.length ? `\nPASS INCOMPLETE: ${missing.length} missing (${missing.map((r) => r.item).join('; ')})` : '\nPASS COMPLETE');
+process.exit(missing.length ? 1 : 0);

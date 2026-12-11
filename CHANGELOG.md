@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.578.69
+
+**A design pass now fails a check when one of its measuring steps was skipped, instead of waiting for you to ask.** Update with `claude plugin update syafiqkit@syafiqkit`.
+- Say a pass on a drawer runs `uiux`, `impeccable` and `taste` and one check-render, but skips the click-through, both critique reviewers and taste's app checks. New `uiux` script `check-pass.mjs` reads the pass folder and prints `PASS INCOMPLETE` with what is missing, and calls a capture stale when the screen was edited after it. `uiux` runs it before showing the before and after, and `/done`'s Design row must quote its `PASS COMPLETE` line.
+- Measured on GB Mart's holiday drawer: the first pass gets 7 misses, matching what it actually skipped; the re-run gets 2 (the critique reports were never saved to the folder) and then `PASS COMPLETE` once they are. A capture taken before a later edit correctly showed as stale.
+- Why a check and not more wording: the rules for each step already existed, and `taste` alone had been left out three times before (20/10, 08/11, 10/11). Invoking the skills read as the pass; a missing result now fails it.
+
 ## 1.578.68
 
 **A recorded click-through now taps the control inside an open drawer, not the same-named one behind it.** Update with `claude plugin update syafiqkit@syafiqkit`.
