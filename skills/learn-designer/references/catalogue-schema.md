@@ -12,6 +12,8 @@ The schema is the shape of an example block in `../../uiux/references/redesign-e
 - **tip**: a principle or technique shown on a generic example.
 - **personal**: life, career, promotion.
 
+A post showing the designer's own screen before and after is a **concept** (a **redesign** if the product is real), never a tip, even when framed as numbered rules on a generic example ("5 table rules"): each rule becomes a bullet in its block, with any sizes or values shown.
+
 Only redesigns and concepts get a block. A tip that states a principle the designer applies in their redesigns goes in a separate "principles" list with its post link and their exact words.
 
 ## A block (redesigns and concepts) {#block}

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.578.55
+
+**You can run `/learn-designer` and `/learn-feed` on one account in a single message: each takes its own posts without asking you to choose.** Update with `claude plugin update syafiqkit@syafiqkit`.
+- Design posts go to `/learn-designer`, the rest to `/learn-feed`; "which component to use when" advice stays with the design skill.
+- A creator's before-and-after "5 rules" post is now catalogued as a full example, not shrunk to two quotes.
+
 ## 1.578.54
 
 **Ale's examples in `/uiux` no longer contradict the skill's own table, card and motion rules.** Update with `claude plugin update syafiqkit@syafiqkit`.
