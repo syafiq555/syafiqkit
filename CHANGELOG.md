@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.578.66
+
+**After a meeting, `/read-summary` now researches an open "how do we do this" choice before asking you to pick it.** Update with `claude plugin update syafiqkit@syafiqkit`.
+- Say your notes leave open how reminders reach customers: `haiku` agents look into the options first, then the question carries what they found. Price, priority and preference questions are asked straight away.
+- Measured on a made-up transcript: research started in 2 of 2 test sessions with the new wording, 0 of 2 before asking with the old.
+
 ## 1.578.65
 
 **`uiux` can now picture a warning your local data never shows.** A design pass on a banner that appears only for certain server data (a year with no holidays, say) captures it by editing the page's data on the way into the browser, so no shared database is changed. The recipe includes the Chrome setting without which the page loads blank. Update with `claude plugin update syafiqkit@syafiqkit`.

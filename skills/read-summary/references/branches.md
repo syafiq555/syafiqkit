@@ -38,6 +38,8 @@ A question written into a plan as "not discussed" is a question nobody asked (24
 
 An auto-summary's action item naming a screen, button or field is checked against the code first: one asked to remove a download button from two screens that had none. The decision list may be a deck, a board or an agenda; walk the transcript block by block.
 
+A how-to choice the meeting left open (how replies reach customers, which tool holds the data) is researched before it is asked: dispatch `haiku` on the options (📖 `../../haiku/SKILL.md`, "For research"), wait, then ask with what it found inside the options. Your own two or three searches do not count: on 12/12/2026 a reply-route question asked after them drew "/haiku research", and the agents found a remote way to link a device and a privacy cost the question had left out. A choice that is only price, priority or preference needs no research.
+
 ## Build-plan research brief {#build-plan-research}
 
 Each item's haiku brief also asks for the code it would touch with file:line, and how strong products handle it, with a URL per claim, ending with `haiku`'s three research lines copied as written, N at 8 (📖 `../../haiku/SKILL.md`, its "For research" paragraph, which also adds a `uiux` design agent to the batch for any item a person sees). Spot-check the claims against the files, fold what holds into the plan, then build. The user asked for this pass on every build.
