@@ -1,6 +1,6 @@
 <!--LLM-CONTEXT
 Status: 🚀 Built and reviewed (1.442.0); no colleague has run it yet
-Domain: plugin-maintenance / setup-tools
+Domain: plugin-maintenance / setup-tools; not here: polling Sheets or Chat on a timer → headless-watch
 Gotchas: register tools from the plugin's installLocation, never plugins/cache (old versions are deleted as soon as a day after an update)
 Related: ../../../tools/gchat-mcp/tasks/server/current.md, ../../../tools/gsheets-mcp/tasks/server/current.md, ../../../skills/setup-tools/SKILL.md
 Last updated: 2026-11-25
@@ -8,7 +8,7 @@ Last updated: 2026-11-25
 
 # plugin-maintenance: setup-tools
 
-## Quick Start (read this first in next session)
+## Quick Start (read this first in next session) {#quick-start}
 
 **Next action**: hear back from Lyana, asked on 17/11/2026 to run it cold ("set up the google chat tool for me") after updating; note where she stalls.
 **Current state**: `skills/setup-tools/` (SKILL.md plus `references/google-cloud-console.md`) and the supporting tool changes ship in 1.442.0. Both tools' `check --read` passed live on Syafiq's sign-ins 17/11/2026.
@@ -37,7 +37,7 @@ Lets anyone who installs syafiqkit set up the gsheets, gchat and `remote` tools 
 | Headless trigger test answered correctly but never invoked the skill | One `claude -p` run (plan mode, 17/11/2026) found `skills/setup-tools/SKILL.md` by grep and answered from the file | One run proves nothing about auto-firing; test in a normal session started after the update |
 | Sign-in on Linux crashed before printing anything | `Bun.spawn(['open', …])` throws "Executable not found" synchronously | Fixed: `xdg-open` off macOS, inside try/catch with a "open the link above" line |
 
-## Next Steps
+## Next Steps {#next-steps}
 
 ### Blocking a confident rollout
 - [ ] A colleague's first cold run, Workspace account (where do they stall?). Lyana (TSB) was asked by Chat DM on 17/11/2026 to update, start a new session and say "set up the google chat tool for me", then report any issue: follow up with her

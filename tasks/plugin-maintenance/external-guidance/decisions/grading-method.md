@@ -48,7 +48,7 @@ Chosen: run a tool report through D55's four verdicts unchanged, with **two addi
 
 **Rejected**
 - Acting on the `~/.claude/CLAUDE.md` trim flag. Why not: measured live at **12** `⚠️` rules against the report's 52 (D54's emphasis pass took it 53→12), and the 7-day arrival rate is **added 241 / removed 267 / net −26 — 0.90:1**, already below the 1:1 that Gate B exists to reach. The file is shrinking; the report described it growing.
-- Acting on the `posthog-mcp` **Remove** row (its one row marked actionable). Why not: measured **51 calls in 30 days, last used 2026-07-24** against the report's "0 calls, last 18 Jul". This is the flag that proves the rule — the other two only wasted effort, while this one would have disabled a live server. A tool report's *most* actionable-looking row earns the most re-measurement, not the least.
+- Acting on the `posthog-mcp` **Remove** row (its one row marked actionable). Why not: measured **51 calls in 30 days, last used 2026-07-24** against the report's "0 calls, last 18 Jul". This is the flag that proves the rule: the other two only wasted effort, while this one would have disabled a live server (used 3 days earlier). A tool report's *most* actionable-looking row earns the most re-measurement, not the least.
 - Dismissing the report because its flags were stale. Why not: same reasoning as D55's second Rejected. Checks 0/2/5/7/9 came back clean at no cost, and the run itself closed this doc's own open unverified item on `/doctor`.
 - Treating `/doctor` as the `claude doctor` CLI already graded false. Why not: they are different tools sharing a name. The CLI reports installation health only; the slash command runs the 10-check audit. The prior verdict stands for the CLI it named — see Bugs Fixed.
 

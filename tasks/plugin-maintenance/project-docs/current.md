@@ -1,6 +1,6 @@
 <!--LLM-CONTEXT
 Status: ✅ Doc set shipped as 1.363.0 on 2026-10-07 (84fc1b3 on origin/master); git-sourced install checked 29/11/2026 (`docs/` and `tasks/` ship)
-Domain: plugin-maintenance/project-docs
+Domain: plugin-maintenance/project-docs; not here: the `tasks/` doc contract → doc-routing
 Gotchas: `[SOURCED]`/`[INFERRED]`/`[TBD]` tags and `[TBD]` headings in the set are content, not scaffolding — pruners must not strip them
 Related:
   - ../doc-condensation/current.md (sibling — one-fact-one-home; this set must not restate CLAUDE.md rules it already owns)
@@ -11,7 +11,7 @@ Last updated: 2026-11-16
 
 # Plugin Maintenance — Project Docs
 
-## Quick Start (read this first in next session)
+## Quick Start (read this first in next session) {#quick-start}
 
 **Next action**: none blocking; the open items below are 🟡 (agents' task-doc rows, PRD metrics, roadmap).
 **Current state**: All Next Steps from the first pass are done, at 1.363.0 in both manifests. The seven generated agents carry a Bootstrap row to the docs; `claude-md-pruner` also covers `docs/` and protects the tags. `product-reviewer`'s row cites the PRD only, on purpose (completeness reviewer, not a silent-rule checker). Essentials holds 20 entries, each tagged with the `CLAUDE.md` section it extracts. `plugins/vue-lsp/` is removed. A GitHub install ships `docs/` and `tasks/` with the rest of the repo (Key Technical Decisions).
@@ -44,7 +44,7 @@ The plugin's core doc set: `docs/PRD.md` (Shape Up pitch plus standard PRD secti
 | A pruning or condense pass strips the tags | Name them as protected when invoking any pass on `docs/` |
 | Hand-run cleanup obeys no pruner guard | State the tag convention in the invocation |
 
-## Next Steps
+## Next Steps {#next-steps}
 
 ### Blocking handoff
 - [x] 1.363.0 pushed 2026-10-07: `git ls-remote origin master` returned 84fc1b3 matching local HEAD; GitHub's `docs/` listing shows the three files and `plugin.json` reads 1.363.0

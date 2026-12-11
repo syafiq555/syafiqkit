@@ -1,6 +1,6 @@
 <!--LLM-CONTEXT
 Status: 🚀 Built; 1.494.0 watchers read their skill instead of loading it; crp45-sheets live again hourly since 27/11
-Domain: plugin-maintenance / headless-watch
+Domain: plugin-maintenance / headless-watch; not here: connecting Sheets, Chat or `remote` → setup-tools
 Gotchas (critical; full list in ## Critical Gotchas below):
   - Never `--channels` on a scheduled run: the Telegram plugin kills the existing poller on load
   - The installed copy at ~/.claude/watchers/bin/watcher.sh only changes on `install`
@@ -10,7 +10,7 @@ Last updated: 2026-11-27
 
 # syafiqkit: headless-watch Summary
 
-## Quick Start (read this first in next session)
+## Quick Start (read this first in next session) {#quick-start}
 
 **Where we are**: `headless-watch` runs read-only checks from launchd with Claude closed. Since 1.494.0 a run can't use the Skill tool: the job names its skill with `SKILL=<name>` and the run reads that skill's file (Key Technical Decisions table). The one job, `crp45-sheets`, was uninstalled after 18/11; it was migrated to `SKILL=` on 27/11 and reinstalled hourly (owner: "Every 1hr for now"), weekdays 9 to 19; its launchd kick ran a quiet gate (US$0.014).
 
@@ -127,7 +127,7 @@ Alerts are one-way. Answering happens in an interactive session.
 
 ---
 
-## Next Steps
+## Next Steps {#next-steps}
 
 ### Missing failure signals
 - [ ] 🟠 Keychain login under launchd with the screen locked is unverified; if a locked-screen run fails, move the job to a `claude setup-token` token (`claude-server-token`).

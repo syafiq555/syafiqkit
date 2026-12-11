@@ -1,6 +1,6 @@
 <!--LLM-CONTEXT
 Status: Reference (ongoing) — whole-doc MADR log, single decisions file; 2 deferred items open
-Domain: plugin-maintenance/madr-structure
+Domain: plugin-maintenance/madr-structure; not here: running a condense pass that produces MADR → doc-condensation
 Gotchas: see "Gotchas that will trip you" in Quick Start below — this line is a pointer, not a copy
 Related:
   - ../agent-architecture/current.md (sibling feature)
@@ -11,7 +11,7 @@ Last updated: 2026-08-23
 
 # Plugin Maintenance — MADR Structure
 
-## Quick Start (read this first in next session)
+## Quick Start (read this first in next session) {#quick-start}
 
 **Where we are**: Decisions about the MADR (decision-record) format itself — when to use it, how it's priced, and how the doc-editing skills must handle it as a structure distinct from a plain table. 5 committed decisions, no open work.
 
@@ -29,7 +29,7 @@ Last updated: 2026-08-23
 
 ## Overview
 
-Decisions about the MADR (decision-record) format itself: when to use it, how it's priced, and how the doc-editing skills must handle it as a structure distinct from a plain table. Split out of the plugin-maintenance whole-doc MADR (2026-07-24) as its own feature — previously a single flat `decisions/madr-structure.md` file, now nested one level as `madr-structure/decisions/core.md`. Sibling features: [agent-architecture](../agent-architecture/current.md), [doc-condensation](../doc-condensation/current.md).
+Decisions about the MADR (decision-record) format itself: when to use it, how it's priced, and how the doc-editing skills must handle it as a structure distinct from a plain table. Split out of the plugin-maintenance whole-doc MADR (2026-07-24) as its own feature; previously a single flat file, `tasks/plugin-maintenance/decisions/madr-structure.md`, now nested one level as `madr-structure/decisions/core.md`. Sibling features: [agent-architecture](../agent-architecture/current.md), [doc-condensation](../doc-condensation/current.md).
 
 ---
 
@@ -54,7 +54,7 @@ Full ADR content lives in [decisions/core.md](decisions/core.md) — single file
 
 ---
 
-## Next Steps
+## Next Steps {#next-steps}
 
 ### Deferred / accepted
 

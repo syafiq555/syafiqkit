@@ -1,6 +1,6 @@
 <!--LLM-CONTEXT
 Status: ✅ Apple Vision OCR built, reviewed, scored 19/20; shipped in 1.478.0 (756245a on origin/master)
-Domain: plugin-maintenance / doc-to-md
+Domain: plugin-maintenance / doc-to-md; not here: filming and store-screen capture that uses this OCR → motion-clip
 Gotchas (critical; full list in ## Gotchas below):
   - Apple Vision can drop a lone single character (a quantity of 1 in a table cell); quoted figures are checked against the page picture
   - Vision reports box positions in the image's frame even for sideways text; reading direction comes from first/last character boxes (vision_ocr.js dx, dy)
@@ -10,12 +10,12 @@ Last updated: 2026-11-26
 
 # syafiqkit: doc-to-md OCR for scans, photos and screenshots
 
-## Quick Start (read this first in next session)
+## Quick Start (read this first in next session) {#quick-start}
 
 **Where we are**: `doc-to-md` reads scanned PDF pages and images through Apple Vision (macOS built-in, via `osascript`), tesseract elsewhere. Built and tested on an Apple M4 on 26/11/2026 as 1.478.0. Score loop ended at round 2 (both judges 19/20, stop rule 18/20).
 
 **Immediate next actions (in order)**:
-1. Commit only this session's paths and hunks (peer sessions share the checkout), push to `master`, then `claude plugin update syafiqkit@syafiqkit`.
+1. Nothing owed from the OCR build (1.478.0 is on `master`, 756245a8); open items are under Next Steps.
 
 **Blocked**: nothing blocked.
 
@@ -143,7 +143,7 @@ Headless checks, fresh `claude -p` sessions given the user's words:
 | `claude -p ... --allowedTools "A B" "<prompt>"` runs with no prompt | `--allowedTools` swallowed the prompt as a value | Put the prompt right after `-p` |
 | Two PaddleOCR runs at once froze a 24 GB Mac into swap (historical, Paddle removed) | 7 to 9 GB each | Why the engine is Vision |
 
-## Next Steps
+## Next Steps {#next-steps}
 
 ### Deferred / accepted
 - [ ] 🟡 Re-measure speed on an idle machine; the stated ranges were taken at load average about 12
