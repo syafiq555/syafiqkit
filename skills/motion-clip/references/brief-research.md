@@ -20,4 +20,4 @@ A batch of films (a content calendar, a series) varies per film inside one syste
 
 ## Shape picks {#shapes}
 
-A film that must show many screens at once uses `showcase` (📖 `premium-motion.md#showcase`). A film that walks a multi-role system chapter by chapter, with a 3D wall opening and a per-chapter cover flow, uses 📖 `montage.md`. A room-presented film and a client walkthrough watched on a phone use full-frame `photos`, not a device beside captions: 📖 `premium-motion.md#room-presentation` and `#walkthrough` (capture widths).
+A film that must show many screens at once uses `showcase` (📖 `premium-motion.md#showcase`). A film that walks a multi-role system chapter by chapter, with a 3D wall opening and a per-chapter cover flow, uses 📖 `montage.md`. A room-presented film and a client walkthrough watched on a phone use full-frame `photos`, not a device beside captions: 📖 `premium-motion.md#room-presentation` and `#walkthrough` (capture widths). A site whose motion is the point (its scroll, a tap, scrubbed or pinned sections), or design options a client picks between, is recorded scrolling frame by frame: 📖 `website-scroll.md`.

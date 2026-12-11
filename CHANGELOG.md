@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.578.52
+
+**`motion-clip` can now film a real website scrolling on a phone and a laptop, and compare design options in one matching rig.** Update with `claude plugin update syafiqkit@syafiqkit`.
+- New `templates/website-scroll/`: a recorder that captures the page frame by frame, so its scroll, a real tap and scroll-linked motion (scrubbed video, pinned or sliding sections) come out exactly; a rig that plays the recording inside drawn phone and laptop frames and moves from one to the other; and a story writer for each option.
+- New `references/website-scroll.md`: when to use it, how to adapt it, and the first build's lessons (cut rather than whip-scroll through full-screen sections, start footage early, captions that never overlap, one rig for every design option).
+- Before, the skill said it could not scroll a page and pushed between still screenshots, which lost the motion that makes a design feel like itself.
+- An earlier film for the same client is now named as evidence, not a structure to copy.
+
 ## 1.578.51
 
 **The 1.578.50 rule now fits inside `read-summary`'s size limit.** Update with `claude plugin update syafiqkit@syafiqkit`.

@@ -16,7 +16,9 @@ The engine needs only pictures and a story. Three frames cover most films:
 | `browser` | Web apps, SaaS, websites | Screens at 2880x1800 (1440x900 at 2x) |
 | `none` | Physical products, places, brand imagery, slides | Photos or images; each is cropped to fill the story's `shot` size |
 
-What it does not do: character animation, scrolling a long page (capture viewport shots at several offsets and push between them), long-form teaching videos, or editing footage someone already shot. Captions, stickers or titles meant to sit on another video are not this output (every render is an opaque full frame): say so before promising a `motion-clip` result, then 📖 `references/overlay-on-footage.md` (separate renderer, ProRes and green-screen deliverables). An app not yet built is filmed from the team's design exports, labelled as a preview in the brief, never from UI Claude draws. The exception is a casual feature announcement from drawn pieces (step 1). Name the missing part rather than improvising.
+A page seen *moving* (scroll, a tap, scroll-linked motion), or design options a client picks from, is recorded frame by frame: 📖 `references/website-scroll.md` before the brief.
+
+What it does not do: character animation, long-form teaching videos, or editing footage someone already shot. Captions, stickers or titles meant to sit on another video are not this output (every render is an opaque full frame): say so before promising a `motion-clip` result, then 📖 `references/overlay-on-footage.md` (separate renderer, ProRes and green-screen deliverables). An app not yet built is filmed from the team's design exports, labelled as a preview in the brief, never from UI Claude draws. The exception is a casual feature announcement from drawn pieces (step 1). Name the missing part rather than improvising.
 
 ## 0. Check the tools
 
@@ -36,7 +38,7 @@ Every claim on screen must be true. The number beat is the trap: a session wants
 
 The five beats are a starting shape; followed blindly they make every film look the same. Ask whether the film could belong to another company with the logo swapped; a hook, caption or number that fits any product is filler, to be replaced with something only this product can say or show. Write the answer as one line in the brief. Who is watching sets the voice: a showcase speaks from its user's side, even when the client paid for it, and a family film keeps the owner's name off screen. Voice and local-language caption rules: 📖 `references/review-lenses.md#brand`.
 
-**Research before the story.** An agent fetches a URL per claim on how strong teams make this kind of film; without web access, it uses examples it knows and says so. The brief notes what it borrowed. Starting points, lit 3D objects and batch variation: 📖 `references/brief-research.md#research`, `#three-d-objects`, `#series`. Shape picks (`showcase` for many screens at once, `montage` for a multi-role system, full-frame `photos` for a room-presented or phone walkthrough film): 📖 `references/brief-research.md#shapes`.
+**Research before the story.** An agent fetches a URL per claim on how strong teams make this kind of film; without web access, it uses examples it knows and says so. The brief notes what it borrowed. An earlier film for the same client is evidence of what worked, not the structure to reuse. Starting points, lit 3D objects and batch variation: 📖 `references/brief-research.md#research`, `#three-d-objects`, `#series`. Shape picks (`showcase` for many screens at once, `montage` for a multi-role system, full-frame `photos` for a room-presented or phone walkthrough film): 📖 `references/brief-research.md#shapes`.
 
 **A store listing clip** follows its store's rules from the brief on, not a social clip's (📖 `references/store-presets.md`: the presets for `check`, `video` and `verify`, including the App Store 886x1920 render command; screenshot sizes in `#store-screenshots`).
 
