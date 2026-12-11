@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.578.73
+
+**You can now see a whole TikTok photo post the way an iPhone shows it, before you upload.** Update with `claude plugin update syafiqkit@syafiqkit`.
+- `carousel-builder` has a new script: `python3 scripts/photo-post-sim.py <post-folder> <out.png> --account <name>`. It draws every slide on a phone screen zoomed and shifted the way TikTok shows a photo post, with its tabs, its own n/N counter, the buttons and the caption on top, as one contact sheet. No phone screenshot is needed.
+- A build that stops on `unknown preset` means the series' copy of `carousel.mjs` is older than the preset: the skill now says to copy it in again.
+
 ## 1.578.72
 
 **TikTok photo posts no longer put the logo under TikTok's tabs.** Update with `claude plugin update syafiqkit@syafiqkit`.
