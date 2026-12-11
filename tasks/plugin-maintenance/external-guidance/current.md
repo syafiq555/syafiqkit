@@ -18,7 +18,8 @@ Last updated: 2026-12-11 (source #24: @ale.uiux merged into the redesign recipe)
 
 **Where we are**: Outside guidance is judged per claim against measured local evidence: adopt, already adopted, reject or unverified, each with the command or ADR that decided it. A usable artifact also gets a build decision (depend / adapt / build) per capability. Sources #1 to #24 are graded; the record is under Sources graded and in the decisions files.
 
-**Immediate next actions** (independent; any order):
+**Immediate next actions** (item 0 first; the rest in any order):
+0. Refresh what source #24 touched, fix the `doc_contract.py` errors, then ship (Next Steps, Deferred from source #24).
 1. Reply to the consumer on their sequencing question (companion dirs first). Draft under Next Steps; Syafiq sends it, since who they are is not recorded here. It is ready to send (1.437.1 shipped long ago).
 2. Test `learn-designer`'s installed-copy handling headless (Next Steps, Checks to run).
 3. Re-read source #6's facts against the live pages before relying on them; each carries its page and read date, the only part that ages.
@@ -207,6 +208,12 @@ Step 2's corpus measurement is where a verdict is won or lost, and its traps (a 
 - Source #24 graded and merged (Sources graded).
 
 ## Next Steps {#next-steps}
+
+### Deferred from source #24
+- [ ] Asked for 11/12/2026 ("i forgot to run refresh before done include the 2 errors to and ship"), in this order:
+  1. `refresh-instructions` on what source #24 touched: `skills/uiux/references/redesign-{recipe,examples-ale,sources}.md`, `skills/learn-designer/SKILL.md` and this doc.
+  2. Fix the `doc_contract.py tasks/plugin-maintenance` errors. The "2" came from a cut-off check reported as `agent-architecture` and `doc-condensation` only; errors are in 9 files across 8 folders (also `doc-to-md`, `headless-watch`, `madr-structure`, `output-style-hook`, `project-docs`, `setup-tools`).
+  3. `/ship`, with the release note covering everything since the last one posted to the colleagues' group.
 
 ### Reply owed
 - [ ] Their sequencing call (build companion dirs first, as the prerequisite unblocking 5 of 6 routing verdicts) is sound and unanswered. Reply to them (grading of their findings: `decisions/applying-verdicts.md#D-consumer-22-graded`). Draft: "Your pick was right: create `.claude-companions/` first, then run `condense-claude-md` on each of your three CLAUDE.md files, which moves sections into companions. Of your 14 findings on the plugin itself, 10 were already handled by later releases, two we kept on purpose, and two were real and are now fixed (`hobby-review`'s gate count, `brainstorming`'s over-broad trigger). Update the plugin to 1.437.1 or later to pick those up." 1.437.1 has shipped, so it can go now.
