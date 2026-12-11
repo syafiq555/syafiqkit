@@ -52,7 +52,7 @@ export function quoteOf(message: Msg): string | null {
     if (!info?.quotedMessage) continue
     const quoted = describe(info.quotedMessage)
     if (!quoted) return null
-    return JSON.stringify({ sender: typeof info.participant === 'string' ? info.participant : '', text: quoted.body.replace(LINE_BREAKS, ' ').slice(0, QUOTE_CHARS) })
+    return JSON.stringify({ sender: typeof info.participant === 'string' ? info.participant : '', text: quoted.body.replace(LINE_BREAKS, ' ').slice(0, QUOTE_CHARS), id: typeof info.stanzaId === 'string' ? info.stanzaId : undefined })
   }
   return null
 }

@@ -237,6 +237,11 @@ export class Store {
     return removed
   }
 
+  quotedAt(chat: string, id: string): { ts: number; hasMedia: boolean } | null {
+    const row = this.db.query('SELECT ts, raw FROM messages WHERE chat = ?1 AND id = ?2').get(chat, id) as { ts: number; raw: string | null } | null
+    return row ? { ts: row.ts, hasMedia: row.raw != null } : null
+  }
+
   ownMessage(chat: string, id: string): MessageRow | null {
     const r = this.db.query('SELECT * FROM messages WHERE chat = ?1 AND id = ?2 AND from_me = 1').get(chat, id) as RawMessage | null
     return r ? this.toRow(r) : null

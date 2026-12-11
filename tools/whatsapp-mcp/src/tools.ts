@@ -29,12 +29,18 @@ export function messageLine(store: Store, m: MessageRow, withChat = false): stri
   return `[${localTime(m.ts)}] ${where}${store.speaker(m)}: ${flatten(m.body)}${media}${own}${quoteNote(store, m)}`
 }
 
+function quotedRef(store: Store, chat: string, id: string | undefined): string {
+  if (!id || !/^[A-Za-z0-9]+$/.test(id)) return ''
+  const quoted = store.quotedAt(chat, id)
+  return quoted ? `, sent ${localTime(quoted.ts)} {${quoted.hasMedia ? 'media id' : 'id'} ${id}}` : ''
+}
+
 function quoteNote(store: Store, m: MessageRow): string {
   if (!m.quote) return ''
   try {
-    const { sender, text } = JSON.parse(m.quote) as { sender: string; text: string }
+    const { sender, text, id } = JSON.parse(m.quote) as { sender: string; text: string; id?: string }
     const who = sender ? store.labelOf(store.canonical(sender)) : 'a message'
-    return ` (replying to ${who}: "${flatten(text)}")`
+    return ` (replying to ${who}: "${flatten(text)}"${quotedRef(store, m.chat, id)})`
   } catch {
     return ''
   }

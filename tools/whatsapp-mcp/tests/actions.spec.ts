@@ -95,6 +95,16 @@ describe('reply quotes and kind filter', () => {
     expect(messageLine(store, reply!)).toContain('(replying to +60222333444: "siapa boleh hantar quotation?")')
   })
 
+  test('a reply to one of several videos names which one by time and media id', () => {
+    const video = { videoMessage: { mimetype: 'video/mp4', mediaKey: new Uint8Array([1]), directPath: '/v' } }
+    const reply = (id: string, stanzaId: string) => msg(id, 102, { extendedTextMessage: { text: 'yg ni ok', contextInfo: { stanzaId, quotedMessage: { videoMessage: {} } } } })
+    ingestMessages(store, [msg('VID1', 100, video), msg('VID2', 101, video), reply('R1', 'VID2'), reply('R2', 'GONE')])
+    const lines = store.messages({ chat: GROUP, limit: 5 }).map((m) => messageLine(store, m))
+    expect(lines[2]).toContain('{media id VID2})')
+    expect(lines[2]).not.toContain('VID1')
+    expect(lines[3]).toContain('(replying to a message: "[video]")')
+  })
+
   test('kind narrows to voice notes', () => {
     ingestMessages(store, [msg('T1', 100, { conversation: 'hai' }), msg('V1', 101, { audioMessage: { mimetype: 'audio/ogg' } }), msg('V2', 102, { audioMessage: { mimetype: 'audio/ogg' } })])
     expect(store.messages({ chat: GROUP, kind: 'voice note', limit: 5 }).map((m) => m.id)).toEqual(['V1', 'V2'])

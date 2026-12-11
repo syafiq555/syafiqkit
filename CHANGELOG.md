@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.578.57
+
+**The WhatsApp tool now says which message a reply answers.** Update with `claude plugin update syafiqkit@syafiqkit`.
+- A reply to one of several videos or pictures shows when that one was sent and its media id, instead of only "[video]".
+- Messages saved before this update stay as they were.
+
 ## 1.578.56
 
 **Two small gaps closed.** Update with `claude plugin update syafiqkit@syafiqkit`.
