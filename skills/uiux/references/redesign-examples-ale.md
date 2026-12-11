@@ -1,11 +1,11 @@
 # Ale's examples (@ale.uiux) {#examples-ale}
 
-Blocks for redesign-recipe.md, from Ale's posts read 11/12/2026. The real-product redesigns are unofficial concepts, and the rule posts are shown on invented screens: Ale's numbers are working defaults, not measurements from a live product. Images are not stored; each block links to its post.
+Blocks for redesign-recipe.md, from Ale's posts read 11/12/2026. The real-product redesigns are unofficial concepts, and the rule posts are shown on invented screens: Ale's numbers are working defaults, not measurements from a live product. Images are not stored; each block links to its post. Where `../app-kit/references/app-screens.md` or the `emil-*` motion rules disagree with a block, they win.
 
 ## Redesigns of real products {#ale-redesigns}
 
 ### Search home: Ale BlaBlaCar ride search {#ex-ale-blablacar}
-[DgqPMpLpMRj](https://www.instagram.com/p/DgqPMpLpMRj/) · "This is the home screen and it has one job. Find a ride." · wrong: "Green, generic and it pushes everything down."
+[DgqPMpLpMRj](https://www.instagram.com/p/DgqPMpLpMRj/) · "This is the home screen and it has one job. Find a ride." · wrong (the green promo card): "Green, generic and it pushes everything down."
 - Layout, top to bottom: greeting · two-way "Carpool / Bus" toggle · one search card (FROM and TO route, date and return, passengers with a "Stays" chip, Search) · "Recent searches", two rows · tab bar.
 - Two big mode circles become one full-width pill toggle, the new mode keeping its "NEW" badge.
 - The two identical route fields get small "FROM" and "TO" labels and a line joining a dot to a pin; the swap button stays beside them.
@@ -18,7 +18,7 @@ Blocks for redesign-recipe.md, from Ale's posts read 11/12/2026. The real-produc
 [DgdXNbPpLK2](https://www.instagram.com/p/DgdXNbPpLK2/) · job (inferred): pick a plan and start · wrong: "It asks for your email before you see a single plan."
 - Layout, top to bottom: header · headline · "Starts at EUR 7.99. Cancel anytime." · "Pick a plan now. You'll add your email on the next step." · "Get started" · three plan cards · trending row · one compact "More Reasons to Join" row.
 - The three plans sit right under the hero, the middle one tagged "Most popular", so you can compare prices before giving anything.
-- The email field leaves the page; a line says it comes on the next step.
+- The email field leaves the page for the next step.
 - Four large reason cards become one swipeable row of small tiles.
 - The FAQ answers people need (price, "Cancel anytime") are written on the page itself, and the cards get softer, rounder corners.
 - The gradient behind the headline darkens (55% to 82%) so it reads over posters; the brand red is the only accent.
@@ -45,7 +45,7 @@ Blocks for redesign-recipe.md, from Ale's posts read 11/12/2026. The real-produc
 - "Right-align the numbers and use one format" (one date format too: "8 Dec 2026", "€2,400.00").
 - "Status gets a pill: a colour, a dot and one word."
 - Three icon buttons on every row become one "⋯" menu (Edit, Duplicate, Delete in red).
-- Header: small, grey, uppercase, no dark fill (the sticker reads "15 px · grey · uppercase").
+- Header: small, grey, no dark fill. Ale shows it uppercase at 15px; keep 12px sentence case (app-screens.md).
 - Look: white card, no stripes. Not when: one row action is the daily job (keep that one visible, the recipe's worked admin example) or a spreadsheet-like grid people edit cell by cell. Admin reading: this is the admin screen.
 
 ### Dashboard charts: Ale dark charts and chart picking {#ex-ale-charts}
@@ -60,7 +60,7 @@ Blocks for redesign-recipe.md, from Ale's posts read 11/12/2026. The real-produc
 ### Dark mode: Ale dark mode from a light design {#ex-ale-dark}
 [Dgayat5pgPa](https://www.instagram.com/p/Dgayat5pgPa/) · "don't just invert it" · wrong: "glowing shadows, pure black and neon colours".
 - Layout: the same screen twice, light and dark, "all from colour tokens".
-- Ground a dark grey (#121417), not black.
+- Ground a dark grey (#121417), not black; keep the greys neutral rather than slate where the product has no dark tokens.
 - Raised surfaces get lighter (#1C1F24, then #262A31) instead of shadows.
 - Titles #E6E8EB, other text #A0A6AE; at least 4.5:1 for body text.
 - Brand colour saturation down (76% to 45%).
@@ -72,7 +72,7 @@ Blocks for redesign-recipe.md, from Ale's posts read 11/12/2026. The real-produc
 - Layout, booking screen: back and title · doctor card · date strip · time grid · reason select · price row · filled book button · outlined message button. Article screen: header · image · kicker · title · byline · lead and body · "Key points" · two buttons.
 - Space on one scale (8, 16, 24): 8 inside a group, 24 between groups; everything starts on one left line; a card has equal padding on all sides.
 - Buttons 48 tall with 8 between them.
-- Four sizes (14, 16, 20, 28), two weights (400 reading, 700 titles), line height 1.5 body and 1.2 headings (the caption; the reel's panel reads 1.6 for titles), grey details still at 4.5:1, paragraphs left-aligned.
+- Four sizes (14, 16, 20, 28), two weights (400 reading, 700 titles), line height 1.5 body and 1.2 headings (use 1.2; the reel's panel reads 1.6), grey details still at 4.5:1, paragraphs left-aligned.
 - Look: light phone screens, white cards, one brand colour on the selected date and the button.
 - Not when: the product already has its own scale (use that one), or a dense admin table where 48 and 24 cost rows. Admin reading: the same scale with the smaller steps.
 
@@ -87,7 +87,7 @@ Blocks for redesign-recipe.md, from Ale's posts read 11/12/2026. The real-produc
 ### Motion: Ale five motion fixes {#ex-ale-motion}
 [Dgw94UMBJPl](https://www.instagram.com/p/Dgw94UMBJPl/) · "same app, same pixels, but one feels cheap" · wrong: linear, all at once, no press feedback.
 - Layout: one to-do list, cheap and premium side by side.
-- Ease-out, never linear; 200 to 300 ms for anything repeated (the 0.3 to 0.6 s in § Which component is for a dialog that opens rarely).
+- Ease-out, never linear; under 300 ms (Ale: 200 to 300), and faster or none for anything done many times a day.
 - List items stagger about 40 ms apart.
 - A pressed button scales to 0.96 and springs back.
 - A menu opens from the button tapped, not from the screen centre.
@@ -99,7 +99,7 @@ Blocks for redesign-recipe.md, from Ale's posts read 11/12/2026. The real-produc
 - Layout, top to bottom: title · fields · one filled "Create account" · outlined "Log in" · text links for the rest.
 - The label says what happens: "Create account" not "Submit", "Book trip" not "OK".
 - A confirm dialog titled "Delete account?" says what is lost, then a red filled "Delete account" beside a quiet "Keep" or "Cancel", stacked or side by side; never "Yes" and "No".
-- 48 tall, side padding double the top (16/32), label at 4.5:1.
+- 48 tall, 32 at each side, label at 4.5:1.
 - States drawn for each: hover, pressed, loading (locked), disabled, done ("Booked ✓").
 - Look: dark card, light-blue filled primary with a soft glow.
 - Not when: log in is what most visitors came for (make that the filled one). Admin reading: one filled Save per form; desktop rows keep the verb labels but not the 48 height.
@@ -118,7 +118,7 @@ Blocks for redesign-recipe.md, from Ale's posts read 11/12/2026. The real-produc
 - The button is 48 tall.
 - One loud thing: the price heaviest (24 to 28), title 18 bold, meta 14.
 - Inner radius = outer radius less the padding.
-- A 1px edge at white 10% plus a soft shadow (y 8, blur 24); hover lifts 4px in 200 ms.
+- Card radius 32 over an 8 image (or 36 over 12). A 1px edge at white 10%; Ale adds a soft shadow (y 8, blur 24), app-screens.md wants a border or a shadow, not both. Hover lifts 4px in 200 ms.
 - Save becomes an icon on the image; one primary action.
 - Look: dark card on near-black, or white. Not when: two actions are equally the job. Admin reading: record cards keep one action; drop the lift and the 24 padding in dense lists.
 
@@ -185,11 +185,11 @@ Music-only reels with no stated job or fault. Use them as an idea for a look, ne
 
 ## Which component, from Ale's pattern reels {#ale-components}
 
-Ale's captions on one-pattern-per-post reels, read from the caption alone. The reels name the patterns without showing a failed case, so this is a shortlist to choose from. Admin reading: the same choice on a desktop screen; a phone-only pattern (bottom sheet, swipe, pull) has none.
+Ale's one-pattern-per-post reels, read from the caption alone. The reels name the patterns without showing a failed case, so this is a shortlist to choose from. Admin reading: the same choice on a desktop screen; a phone-only pattern (bottom sheet, swipe, pull) has none.
 
 | Choosing | Ale's pick, by situation | Not when | Post |
 |---|---|---|---|
-| Opening a dialog | fade and scale for a calm confirm; bottom sheet for phone actions; top banner when you must not block; grow from the button to keep context; 0.3 to 0.6 s | a flip or spring on anything done many times a day | [DgZ7gWltPDc](https://www.instagram.com/p/DgZ7gWltPDc/) |
+| Opening a dialog | fade and scale for a calm confirm; bottom sheet for phone actions; top banner when you must not block; grow from the button to keep context; 0.2 to 0.5 s (Ale says up to 0.6) | a flip or spring on anything done many times a day | [DgZ7gWltPDc](https://www.instagram.com/p/DgZ7gWltPDc/) |
 | Removing an item | swipe in mail lists; undo snackbar "when deleting can't be confirmed first"; reflow on removing a filter chip; "Always animate the gap closing" | undo for something that cannot be restored (confirm instead) | [DgXdjzSJmE4](https://www.instagram.com/p/DgXdjzSJmE4/) |
 | Paging | dots for short carousels; "2 / 4" for photos; load more to keep control; infinite scroll for feeds; page numbers to jump far in search results | infinite scroll where people must reach the footer or return to a row | [DgCphZFJUtN](https://www.instagram.com/p/DgCphZFJUtN/) |
 | Updating a list | "new posts" pill so readers keep their place; load more; a refresh button on dashboards | live inserts under a row someone is about to click | [DfwavjimeIa](https://www.instagram.com/p/DfwavjimeIa/) |

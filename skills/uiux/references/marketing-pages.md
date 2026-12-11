@@ -10,6 +10,8 @@ A marketing page has one job: persuade one visitor to take one action, usually i
 
 Write the design read first (audience, subject, job, how bold vs restrained). Generic marketing output comes from jumping to the default look instead of reading who visits and what they doubt. Name the one doubt the page must remove.
 
+**A pricing or paid sign-up page**, critique or build: open the two worked examples in `redesign-examples-ale.md` (`grep -n -A10 '^### Sign-up' redesign-examples-ale.md`) before proposing an order of sections. Both put the offer and price ahead of the email field.
+
 ## Three dials, set from the brief
 
 State each as low, middle or high before designing:

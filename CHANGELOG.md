@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.578.54
+
+**Ale's examples in `/uiux` no longer contradict the skill's own table, card and motion rules.** Update with `claude plugin update syafiqkit@syafiqkit`.
+- Table headers stay 12px sentence case, motion stays under 300 ms (dialogs up to 0.5 s), and the skill's screen rules win wherever Ale differs.
+- A pricing or paid sign-up page now opens Ale's two sign-up redesigns too; before, it went to the marketing-page rules and never saw them.
+- The pattern shortlist now lists every case it covers, including form fields and first run. It picks field types; it has no form sizes, which 1.578.53 implied.
+
 ## 1.578.53
 
 **`/uiux` learned a fourth designer, Ale (@ale.uiux): exact numbers for tables, buttons, cards, forms, charts and dark mode.** Update with `claude plugin update syafiqkit@syafiqkit`.

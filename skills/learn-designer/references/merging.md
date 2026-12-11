@@ -27,6 +27,8 @@ A move is recurring when it shows in two or more of the designer's redesigns; on
 
 ## Scenario choices {#clashes}
 
+Check a new move against more than the recipe: `../../uiux/app-kit/references/app-screens.md` (tables, cards, dark colours) and `../../emil-animate/SKILL.md` (durations) also bind a screen. Where they disagree, say in the block that they win.
+
 A clash is two moves that cannot both apply to one screen: one designer keeps the brand colour and changes only structure, the other recolours; one shrinks the tab bar to icons, the other enlarges labels. Write it where the existing move lives:
 
 ```
