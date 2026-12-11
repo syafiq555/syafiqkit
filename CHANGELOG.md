@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.578.53
+
+**`/uiux` learned a fourth designer, Ale (@ale.uiux): exact numbers for tables, buttons, cards, forms, charts and dark mode.** Update with `claude plugin update syafiqkit@syafiqkit`.
+- Ask for a design pass as before; it now opens Ale's example when the screen matches, such as an admin data table, a paid sign-up page or a dark theme.
+- A new shortlist picks between patterns before you build: which dialog, loader, paging, menu or notification fits the situation.
+- Button labels now have to say what happens ("Create account", not "Submit"; "Delete account" and "Keep" or "Cancel", not Yes and No).
+- Treat Ale's numbers as defaults, shown mostly on invented screens: your product's own spacing and colours come first.
+
 ## 1.578.52
 
 **`motion-clip` can now film a real website scrolling on a phone and a laptop, and compare design options in one matching rig.** Update with `claude plugin update syafiqkit@syafiqkit`.

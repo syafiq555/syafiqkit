@@ -1,20 +1,29 @@
 # The redesign recipe {#recipe}
 
-Every `uiux` design pass (polish, redesign, new screen, review fix) runs this recipe, on customer and admin screens alike: admin users are people doing a job too, so only the extras are trimmed. Three designers distilled it: Mahsa Nasiri's (@uidesignmahsa) phone app redesigns, Ariakit's (@ariakitjs) desktop shell and components, and Adrien Ninet's (@adrien.ninet) concept and before-and-after posts (mostly landing pages, many built by AI tools, so a weaker source). Counts, dates and the admin and NN/g sources are in redesign-sources.md. Images are not stored; each example links to its post. A block with no designer in its heading is Mahsa's. To add another designer's feed, run `learn-designer`.
+Every `uiux` design pass (polish, redesign, new screen, review fix) runs this recipe, on customer and admin screens alike: admin users are people doing a job too, so only the extras are trimmed. Four designers distilled it: Mahsa Nasiri's (@uidesignmahsa) phone app redesigns, Ariakit's (@ariakitjs) desktop shell and components, Adrien Ninet's (@adrien.ninet) concept and before-and-after posts (mostly landing pages, many built by AI tools, so a weaker source), and Ale's (@ale.uiux) redesigns and numbered rules for tables, forms, cards, charts and dark mode (mostly on invented screens, so a working default rather than proof). Counts, dates and the admin and NN/g sources are in redesign-sources.md. Images are not stored; each example links to its post. A block with no designer in its heading is Mahsa's. To add another designer's feed, run `learn-designer`.
 
 ## Find your example {#find}
 
-Match the screen to the job it does, then open that block in redesign-examples.md (an "Adrien" name: redesign-examples-adrien.md) before step 3: a table name is only a label, and the moves, sizes and "Not when" sit in the block (`grep -n -A12 '^### .*Notes concept' redesign-examples.md` opens Ariakit's app shell; block headings carry the words after the designer's name, or the product name for Mahsa's blocks). Phone customer screens start from Mahsa's blocks, desktop and admin screens from Ariakit's where a row names them; Adrien's blocks add sign-up, dashboard and landing-page examples, and a "Weaker source" block never outvotes another designer's. Two or three blocks agreeing on a move make a convention; one is an idea. When blocks disagree, take the one whose job is nearer yours and drop any whose "Not when" describes your screen; if both fit, build both and let the user pick.
+Match the screen to the job it does, then open that block in redesign-examples.md (an "Adrien" name: redesign-examples-adrien.md; an "Ale" name: redesign-examples-ale.md) before step 3: a table name is only a label, and the moves, sizes and "Not when" sit in the block (`grep -n -A12 '^### .*Notes concept' redesign-examples.md` opens Ariakit's app shell; block headings carry the words after the designer's name, or the product name for Mahsa's blocks). Phone customer screens start from Mahsa's blocks, desktop and admin screens from Ariakit's where a row names them; Adrien's blocks add sign-up, dashboard and landing-page examples, Ale's add exact numbers for components (and § Which component in that file picks between a dialog, loader, menu or paging pattern); a "Weaker source" block never outvotes another designer's. Two or three blocks agreeing on a move make a convention; one is an idea. When blocks disagree, take the one whose job is nearer yours and drop any whose "Not when" describes your screen; if both fit, build both and let the user pick.
 
 | Your screen | Its job | Start from |
 |---|---|---|
 | Shop or marketplace home | browse and compare | Amazon home, Uber Eats home |
 | Deals, category or search results grid | see why to stay, compare prices | eBay deals, Trainline results |
-| Product, listing or place detail | trust it, then act | Amazon product, Airbnb listing, Google Maps place |
+| Product, listing or place detail | trust it, then act | Amazon product, Airbnb listing, Google Maps place; Ale 2009 coffee app |
 | Money home, wallet, seller balance | read the one figure that matters | Monzo home, Starbucks rewards; Adrien finance bento (a concept) where several things need action |
-| Sign-up or invite dialog | join without leaving the page | Adrien sign-up steps |
-| Public landing or product page (`taste` owns these) | make one offer land | Adrien run club, jungle villa, padel racket, car model page, wearable hero, hero styles, feature icons; studio phone fixes for faults on a phone. Adrien's order: research, sitemap and style guide before any screen |
-| Booking or search-first home | start the search at once | Booking home, Uber Eats home |
+| Sign-up or invite dialog | join without leaving the page | Adrien sign-up steps; Ale button rules and hierarchy |
+| Paid sign-up or pricing page | see the offer and price before giving anything | Ale Netflix plans first, Ale Amazon Prime trial first |
+| Too many actions on one screen | pick without reading them all | Ale mail reply actions |
+| Capture by camera or photo | get the answer before typing | Ale plant care app |
+| Something moves and feels cheap | make it respond | Ale five motion fixes (`emil-*` own motion) |
+| Task or request card inside a chat | decide and accept in place | Ale GTA 6 phone (a concept) |
+| One component: button, card, toggle, slider, confirm dialog | get its sizes, states and labels right | Ale button rules, Ale card decisions, Ale video and article card, Ale toggle and slider |
+| Which pattern: dialog, loader, paging, menu, notification | choose before building | redesign-examples-ale.md § Which component |
+| Dark theme, charts, spacing or type that looks messy | one scale, readable data | Ale dark mode, Ale dark charts, Ale spacing and type scale |
+| Tablet and desktop layout, foldable | use the width, not stretch the phone | Ale phone, tablet and web |
+| Public landing or product page (`taste` owns these) | make one offer land | Ale AI slop fixes, Adrien run club, jungle villa, padel racket, car model page, wearable hero, hero styles, feature icons; studio phone fixes for faults on a phone. Adrien's order: research, sitemap and style guide before any screen |
+| Booking or search-first home | start the search at once | Booking home, Uber Eats home, Ale BlaBlaCar ride search |
 | Inbox, notifications, order or task queue | see what needs you, act on it | Gmail inbox, LinkedIn notifications, WhatsApp chats |
 | Live status or tracking | read it mid-task | Strava live run |
 | Video, film or episode page | play, save or download at once | Netflix show detail |
@@ -26,11 +35,11 @@ Match the screen to the job it does, then open that block in redesign-examples.m
 | Activity or approval history | read who did what, in order | Ariakit activity timeline; Ariakit branch timeline when steps run side by side |
 | Picker over a long list (versions, branches, stores) | find one, or make one, without leaving the page | Ariakit branch switcher |
 | Slot or booking grid; a settings page with a delete | see what is taken; feel the risk before deleting | Ariakit state patterns (booked stripes, danger zone) |
-| Admin table (orders, products, users) | find and act on the rows that need work | § Worked admin example, then Gmail inbox and LinkedIn notifications in their admin reading |
-| Admin home or dashboard | see what needs you today | Monzo (one deciding figure gets the space, not six equal tiles), LinkedIn ("12 to pack today" under the title), Starbucks (progress toward a target), Adrien bakery home (today in one sentence, an empty state with its button), Adrien invoice dashboard (the title names what is overdue, those rows beside it), Adrien greenhouse monitor when one site is watched; Adrien founder banner only as a caution (a picture banner pushes the work down) |
+| Admin table (orders, products, users) | find and act on the rows that need work | § Worked admin example, Ale data table rules, then Gmail inbox and LinkedIn notifications in their admin reading |
+| Admin home or dashboard | see what needs you today | Monzo (one deciding figure gets the space, not six equal tiles), LinkedIn ("12 to pack today" under the title), Starbucks (progress toward a target), Adrien bakery home (today in one sentence, an empty state with its button), Adrien invoice dashboard (the title names what is overdue, those rows beside it), Adrien greenhouse monitor when one site is watched; Adrien founder banner only as a caution (a picture banner pushes the work down), Ale dark charts and chart picking for any chart on it |
 | Admin record page (an order, a customer) | trust it, then act | Amazon product (the deciding facts as three cards at the top, the one action beside them), Airbnb (trust facts merged into one card), Maps (status as a card, not a table cell), Ariakit activity timeline (its history) |
 | Admin create or edit form | finish it without hunting | Booking (every field in one card, one full-width button at its foot), Uber Eats (the field that matters most, first) |
-| Admin settings page | change one thing and see it took | Facebook profile (details folded into one card per group), Gmail (rare items grouped, not scattered); one page header (§ The seven steps, step 7) and immediate feedback after a save (Mahsa's own principle, below the steps table); a delete in its own striped "Danger zone" card (Ariakit state patterns) |
+| Admin settings page | change one thing and see it took | Facebook profile (details folded into one card per group), Gmail (rare items grouped, not scattered); one page header (§ The seven steps, step 7) and immediate feedback after a save (Mahsa's own principle, below the steps table); a delete in its own striped "Danger zone" card (Ariakit state patterns); Ale toggle and slider for the controls |
 | Admin app shell or main menu | reach any section without losing your place | Ariakit app shell, then Ariakit menu styles (Edge bar) |
 | Admin review or moderation queue | clear it one item at a time | Food concept and Netflix in their admin reading |
 
@@ -38,7 +47,7 @@ To deal Mahsa's look for a customer screen, run `node <skill>/app-kit/scripts/dr
 
 ## Examples, one block per screen {#examples}
 
-Blocks live in `redesign-examples.md` beside this file, Adrien's in `redesign-examples-adrien.md`; open the one a § Find your example row names before step 3.
+Blocks live in `redesign-examples.md` beside this file, Adrien's in `redesign-examples-adrien.md`, Ale's in `redesign-examples-ale.md`; open the one a § Find your example row names before step 3.
 
 ## The seven steps {#steps}
 
@@ -49,8 +58,8 @@ Write steps 1 and 2, and the example block you opened for this screen (its headi
 | 1. **Say what is wrong, in plain words** | Amazon: "a long title that reads like a list of keywords, and the photos hide behind small dots" | "Sellers can't see which orders need packing without opening each one." Name the failed job, never "looks dated" |
 | 2. **Every fix gets a "so you can ___" job** | "so you can buy in one tap", "so you can compare trains at a glance" | "so you can pack today's orders from one list". The job is the user's, never the screen's ("so the page has a KPI row" is not a job) |
 | 3. **The subject takes the space** | The map, trailer, photo or balance leads the page (Strava: "so the map gets all that room") | The subject is usually the table or the form itself: full width, with any figures in one slim strip above it (Carbon: tables go in "a page's main content area") |
-| 4. **The main action comes to the first screen, beside its subject** | Add to cart and Buy now on the first screen; Play beside the episode title; lock, pause and finish "under your thumb" | One primary button per page, in the same place on every page (NN/g: the create action "is in the same location (the upper-right corner)"), and in the same place while the page changes (§ Details a first pass misses, row 2; not when: a phone, where the sidebar is a sheet). Row actions sit on the row; bulk actions appear when rows are selected |
-| 5. **Smaller things fold into one card or one chip row** | Gmail's promotions as one stacked card; Facebook's details as three badges; Airbnb's rating, badge and reviews in one card | Filters become a chip row under the title; export, import and rare settings go in one overflow menu. Never more than two levels of hiding (NN/g: beyond 2 levels "typically have low usability") |
+| 4. **The main action comes to the first screen, beside its subject** | Add to cart and Buy now on the first screen; Play beside the episode title; lock, pause and finish "under your thumb". The label says what happens ("Create account", "Book trip"; a confirm offers "Delete account" and "Keep" or "Cancel", not Yes and No: Ale button rules). On a paid sign-up, the offer and price come before the email field (Ale Netflix, Amazon Prime; not when: the price depends on an answer you must collect first) | One primary button per page, labelled with its verb (Ale), in the same place on every page (NN/g: the create action "is in the same location (the upper-right corner)"), and in the same place while the page changes (§ Details a first pass misses, row 2; not when: a phone, where the sidebar is a sheet). Row actions sit on the row, or all go under one "⋯" where none is the daily job (Ale data table); bulk actions appear when rows are selected |
+| 5. **Smaller things fold into one card or one chip row** | Gmail's promotions as one stacked card; Facebook's details as three badges; Airbnb's rating, badge and reviews in one card | Filters become a chip row under the title; export, import and rare settings go in one overflow menu. On a toolbar or message action bar, keep the three most used out and the rest under "More" (Ale mail reply); a table row or media card keeps one action or none and folds the others under "⋯" (Ale data table, media card). Never more than two levels of hiding (NN/g: beyond 2 levels "typically have low usability") |
 | 6. **The deciding number is set big** | "142 Stars", "Spent this month £286.40", distance, pace and time "big enough to read mid-run" | The one figure that decides the next action (orders to pack today, payouts on hold), in tabular figures. One big figure, not a row of six equal KPIs (scenario line below). Let the title line name what is wrong today, list those rows beside it, each with its action (Adrien invoice dashboard: "7 invoices overdue", "Remind" per row; a weaker source). Keep one accent colour for what needs attention: in a one-series chart grey the history and colour and label the one bar that matters (Adrien invoice dashboard, finance bento; not when: several series that colour must separate) |
 | 7. **Lighter chrome, then before and after** | Tab bars become icon-only or a floating pill; every post ends on before and after | Fewer top tabs (navigation tabs; a strip of open records is not navigation and may grow); rare sections merge into one settings hub; one page header per page (Atlassian: "Use one page header per page"); the product logo sits beside the sidebar toggle and becomes the sidebar's header, so the shell has one top bar, not two (Ariakit app shell; not when: a phone, where the menu is a sheet with its own header). Change placement gradually on screens staff use daily (NN/g: users fear "loss of productivity, not change itself") |
 
@@ -58,17 +67,23 @@ Mahsa's stated principles for decision screens: show facts progressively, give v
 
 **Choose by scenario (step 5, a row of tabs or chips that runs off the edge):** Mahsa's fit-the-row for a fixed set you choose, on a phone home where people pick one category (Booking: the tabs that ran off the edge became five round icon buttons that fit one row); Ariakit's scroll-the-row for a set the user grows, such as open records or saved views, where the count is not yours to cap (app shell, and the scrollable-tabs carousel [DgX5GxIFg6V](https://www.instagram.com/p/DgX5GxIFg6V/): "A fade at the edge says that the row goes on", and "With a fine pointer, a button shows on each side that has more tabs"). Admin usually has the second kind.
 
+**Choose by scenario (step 7, a phone tab bar):** Mahsa's icon-only bar or floating pill where the icons are ones people already know in a product they use often; Ale's tab bar with icons and short labels where it replaces a row of text links (Ale 2009 coffee app).
+
+**Choose by scenario (button height):** Ale's 48 for the main action on a touch screen (button rules, spacing); Mahsa's smaller pill of about 40pt for a secondary action inside a card (her sizes table). Neither applies to desktop table rows.
+
 **Choose by scenario (step 5, where a destructive action lives):** the recipe's own fold into one menu (step 5) for a dense list of many rows where the delete is rare (the worked admin example, a test run rather than a designer's post, puts View and Cancel under a "…" so Ship stands alone); Ariakit's always-visible close for a small set the user is managing, such as open tabs, chips or a few cards ("Show destructive actions always", since a close that appears on hover "shows under your pointer, and you close a tab by mistake"). Either way, never a delete that appears on hover alone.
 
 **Choose by scenario (a form):** every field in one card with one button at its foot for a form people fill often or must check whole (Booking); Adrien's one question at a time, answered fields staying above, for a first sign-up or invite done once (Adrien sign-up steps).
 
 **Choose by scenario (step 6, an admin home's figures):** one big figure where one number decides the next action (the recipe's rule, from Monzo); Adrien's row of equal tiles, each with a line saying what its figure means ("3 bikes out at 7:30"), for an owner's once-a-morning home over several separate areas where none outranks the rest (Adrien bakery home, a weaker source). If you cannot tell which this screen is, build both and let the user pick.
 
-**Choose by scenario (the look, colour):** keep the product's own brand colour and change structure (Mahsa, every redesign of a real product); replace the colour only where there is no brand to keep, such as an AI draft's purple (Adrien's afters: red to lime, purple to peach or amber).
+**Choose by scenario (the look, colour):** keep the product's own brand colour and change structure (Mahsa, every redesign of a real product); replace the colour only where there is no brand to keep, such as an AI draft's purple (Adrien's afters: red to lime, purple to peach or amber). Ale keeps the brand too and spends it only on actions (BlaBlaCar: "Blue = actions only"; Netflix red alone), softening its saturation in a dark theme (Ale dark mode).
 
-**Choose by scenario (the look, corner radius):** Mahsa's one large radius (16 to 20px cards, full pills) for standalone cards and pills on a phone screen; Ariakit's nested radius wherever a rounded item sits inside a padded rounded container, such as a tab in its panel or a button in its card ("The radius of a tab is the outer radius less the padding and the edge"). Most screens need both: the large radius on the outer card, the nested rule for what sits in it.
+**Choose by scenario (the look, dark ground):** true black (the `true-black-flat` style) for media, night or OLED screens designed that way; Ale's dark grey `#121417` with lighter raised surfaces for any other dark theme, such as dashboards, forms and money screens (Ale dark mode).
 
-**Choose by scenario (the look, the active item):** Mahsa's filled pill, or a dot or short bar under the active tab, for two to five peer destinations on a phone (Amazon's category pills, YouTube's dot, Netflix's red bar); Ariakit's filled row plus a high-contrast bar for a long desktop or admin menu ("Add a high-contrast bar", then "add room on both sides").
+**Choose by scenario (the look, corner radius):** Mahsa's one large radius (16 to 20px cards, full pills) for standalone cards and pills on a phone screen; Ariakit's nested radius wherever a rounded item sits inside a padded rounded container, such as a tab in its panel or a button in its card ("The radius of a tab is the outer radius less the padding and the edge"). Most screens need both: the large radius on the outer card, the nested rule for what sits in it. Ale's card posts state the same nesting (inner radius is the outer less the padding).
+
+**Choose by scenario (the look, the active item):** Mahsa's filled pill, or a dot or short bar under the active tab, for two to five peer destinations on a phone (Amazon's category pills, YouTube's dot, Netflix's red bar); Ariakit's filled row plus a high-contrast bar for a long desktop or admin menu ("Add a high-contrast bar", then "add room on both sides"). Ale's filled icon is a third option on a tab bar, picked "for the clearest active state" (redesign-examples-ale.md § Which component, tab bar).
 
 ## Details a first pass misses {#first-pass}
 
@@ -120,7 +135,7 @@ Her look is in the app-kit library as the `glance-first` style (`../app-kit/libr
 
 - **Fits:** customer-facing phone screens: shop home, product detail, booking, rewards, profile, media, place pages. About half of her screens are dark, chosen by the product (media and night use dark; shopping, booking and banking light).
 - **Its marks:** one large radius (16 to 20px on cards, full pills on chips and buttons), bold sans headings with plain sans body, medium density, the subject as a full-width photo or figure, round glass buttons floating over a photo, a light tab bar.
-- **Not for:** dense admin tables and settings (keep the recipe, use the admin form above), and any screen whose photos are weak or missing: a photo-led hero with a poor photo is worse than none.
+- **Not for:** dense admin tables and settings (keep the recipe, use the admin form above), and any screen whose photos are weak or missing: a photo-led hero with a poor photo is worse than none. For component numbers, see Ale's.
 
 **Her sizes**, measured 08/12/2026 on full-resolution frames of three redesigns, Strava, Monzo and Starbucks (phone screen 564 to 576px wide, scaled to a 390pt phone; font size taken from cap height at about 0.72 of the em, so read them as plus or minus 2pt; the "Seen in" column names each screen):
 
@@ -150,9 +165,15 @@ Her look is in the app-kit library as the `glance-first` style (`../app-kit/libr
 
 - **Fits:** public landing and product pages (`taste` owns those), and a small product's first screen: sign-up dialog, owner's home.
 - **Its marks:** one accent colour on a plain ground, near-black or warm off-white; heavy display type on landing pages; large radius and pill buttons; custom art or 3D in place of stock icons and gradients.
-- **Not for:** dense tables and long phone app screens (Ariakit and Mahsa fit those). Most of the "after" screens were built by AI tools, several of them Adrien's own products, so treat a move seen only there as an idea.
+- **Not for:** dense tables and long phone app screens (Ariakit, Mahsa and Ale's data table fit those). Most of the "after" screens were built by AI tools, several of them Adrien's own products, so treat a move seen only there as an idea.
 
 His stated order before building: "a brief, research, references and a real style guide before any code" ([Dfug0UCggP8](https://www.instagram.com/reel/Dfug0UCggP8/)).
+
+### Ale's look (@ale.uiux) {#look-ale}
+
+- **Fits:** getting a component or a messy screen right by number: tables, forms, cards, buttons, charts, dark mode, and paid sign-up pages.
+- **Its marks:** an 8, 16, 24 spacing scale; four type sizes and two weights; 48 tall buttons; one accent kept for actions; radius around 12 to 36 with inner corners nested; thin lines instead of grids; 200 to 300 ms ease-out.
+- **Not for:** choosing a product's whole look (Mahsa, Ariakit or Adrien fit that). The 2024 concept reels are decoration with no stated job and never apply to admin. A product's own scale and tokens come before these numbers.
 
 ## Sources {#sources}
 

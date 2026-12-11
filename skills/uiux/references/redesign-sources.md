@@ -2,13 +2,15 @@
 
 Background for redesign-recipe.md: where each designer's posts came from, how often each one says a step's words, and how each designer shows a redesign. The moves and rules stay in the recipe. Open this file when you cite a source or a count, when a move's origin is questioned, when a redesign has to be shown the way a designer shows one, or when adding a designer.
 
-**Designers.** The recipe is distilled from Mahsa Nasiri's (@uidesignmahsa, mavelo.io) 22 phone app redesigns catalogued on 08/12/2026, Ariakit's (@ariakitjs, ariakit.org, a React component library) 8 desktop app shell and component designs catalogued on 09/12/2026, and Adrien Ninet's (@adrien.ninet) 18 concept and before-and-after posts catalogued on 10/12/2026 (mostly landing pages, many built by AI tools), checked against admin design systems and NN/g research.
+**Designers.** The recipe is distilled from Mahsa Nasiri's (@uidesignmahsa, mavelo.io) 22 phone app redesigns catalogued on 08/12/2026, Ariakit's (@ariakitjs, ariakit.org, a React component library) 8 desktop app shell and component designs catalogued on 09/12/2026, Adrien Ninet's (@adrien.ninet) 18 concept and before-and-after posts catalogued on 10/12/2026 (mostly landing pages, many built by AI tools), and Ale's (@ale.uiux) 58 design posts read on 11/12/2026 (2 real-product sign-up redesigns, 1 ride-search redesign, numbered rule posts on invented screens, and 2024 concept reels), checked against admin design systems and NN/g research.
 
 **Mahsa's words, counted.** How often Mahsa says it in words, counted 08/12/2026 as exact phrases (lowercased, whitespace collapsed) in her captions and Whisper transcripts of her voiceovers across the 22: "so you can", "so you see" or "so you know" in 12 (Df493DUj37t, DfxPer4DPgD, Dfz0Uf6jzMS, DfuqqaYHKZA, Df7ioiymTD6, DfsF38iEhsc, DgNkOpiA2_S, DgTCYnjtH5T, Df2ZFefFYsD, DgIamzDlQie, Df-Hcc1iV2b, DgAsOqNglVj), "at a glance" in 11, "under your thumb" in 4, "tab bar" in 6, "before and after" in 17. The rest show a step on screen without naming it, so the steps are her pattern, not a rule she states for every post. Her stated principles (LinkedIn, 24/04/2023, four for decision-making screens): "Present facts progressively to prevent overwhelming consumers" (progressive transparency); give "visual cues" that help people keep track of "their selections and progress toward their objectives" (the article's "Cognitive enables", meaning enablers); "Provide users with immediate feedback"; and use smart defaults. Her progress cues ("58 Stars to your next reward", "45 of 60 XP, 15 XP to go", "3 of 5 stays") are the second of these on screen.
 
 **Ariakit's words, counted.** The words they repeat, counted 09/12/2026 by script over all 47 captions plus the transcripts and slide text of the 12 posts fetched: "pointer" in 6 posts, "radius" in 8, "scroll" in 6, "hover" in 5, "Claude" in 5; Mahsa's "so you can" and "at a glance" in none.
 
 **Adrien's words, counted.** His words across the 18, counted 10/12/2026 by script over captions and transcripts: "premium" in 8 posts, "slop" in 5, "generic" in 3.
+
+**Ale's words, counted.** Counted 11/12/2026 by script over the captions (music credit and hashtags removed) and transcripts of the 26 redesign and rule posts: "don't just" in 7 (Dgx2yHWpc6Z, DgstLLuphih, DgrhpdCpN7m, Dgig3Y7J2PI, DgiPAW0BL4o, Dgayat5pgPa, Df9tq6YpFFS), "contrast" in 6 (Df7gQJcsfBi, DgrhpdCpN7m, Dgayat5pgPa, DgYNq4VJkTj, DgMoCGnp12H, DfjteRwIn3b), "one primary" in 3 (Df7gQJcsfBi, DgHedlfpcUY, Df8GpU_JRPy).
 
 ## How each designer shows a redesign {#showing}
 
@@ -22,7 +24,11 @@ Ariakit's other 39 posts: 4 opened and found to be tips, and 35 typed from their
 
 **Adrien:** short videos of a generic draft, then the rebuilt screen, told as the tool or preparation that got there; faults are named in a line ("purple gradient included"), seldom marked on screen. Adrien's other 484 posts: 475 typed from captions as tool promos, tips or personal and not opened, and 9 opened that give no block: tool walkthroughs, a brand-identity carousel, and a van landing page (DMp8RSKojst) shown too briefly to rebuild.
 
-**Sources read and links.** Read 08/12/2026 (Mahsa), 09/12/2026 (Ariakit) and 10/12/2026 (Adrien); quotes are on the pages.
+**Ale:** one change per beat, drawn on the screen itself as a cursor edits it, with the value shown as it changes ("Radius 16 → 24", "contrast 1.4:1 → 7.6:1"), a short sticker naming the fault ("no labels", "generic ad"), and before and after at the end. For `uiux`'s step 6, put the changed number on the picture. Ale's other posts: 239 typed from captions as tool lists, Figma tutorials, pattern reels, palettes, news and career tips and not opened (16 of their pattern captions feed § Which component, and the chart-picking caption DgSvgQUpALJ feeds Ale's charts block, both unopened), and 3 opened that give no block (a 60-30-10 tip, a contrast tool list, a general-principles carousel).
+
+**Sources read and links.** Read 08/12/2026 (Mahsa), 09/12/2026 (Ariakit), 10/12/2026 (Adrien) and 11/12/2026 (Ale); quotes are on the pages.
+
+- Ale's posts: https://www.instagram.com/ale.uiux/ (300 of 301 reached; by caption 4 redesigns, 22 rule posts, 35 concepts and 239 others; the 61 fetched, 0 failed, giving 58 design posts, one of the 4 redesigns being an invented app).
 
 - Adrien Ninet's posts: https://www.instagram.com/adrien.ninet/ (502 of 502 reached; typed by caption as 0 redesigns, 5 concepts, 8 unclear, 15 tips, 415 tool posts, 59 personal; 27 fetched, 0 failed, giving 18 design posts in 15 blocks).
 
