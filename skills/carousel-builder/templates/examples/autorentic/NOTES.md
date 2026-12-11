@@ -4,7 +4,7 @@ Where it came from: the week 2 TikTok previews (Nov 2026), built in `~/Autorenti
 
 It fails one check, kept so the port matches what was previewed and missed by the score loop's hand measurement: the slide counter (`--brand-700` on `--brand-100`) is 4.40:1 against the 4.5:1 its size needs; `color:var(--brand-800)` on `.count` fixes it.
 
-The pixel match was against the old `tiktok` bands (top 150, bottom 350). Under TikTok's own template, adopted 27/11/2026, the base layout moves the body in from the edges, so a build today no longer matches the previewed JPEGs, and slide 7's "Link di profil" pill sits in the bottom 660 px. The week 2 posts themselves, built with the older `base.mjs`, fail on every slide (text at x 60, under the left 120 px, and lines below y 1260).
+The pixel match was against the old `tiktok` bands (top 150, bottom 350). Under TikTok's own template, adopted 27/11/2026, the base layout moves the body in from the edges, so a build today no longer matches the previewed JPEGs, and slide 7's "Link di profil" pill sits in the bottom 660 px. The week 2 posts themselves, built with the older `base.mjs`, fail on every slide (text at x 60, under the left 120 px, and lines below y 1260). It still builds with `preset: 'tiktok'` to keep that record; a new photo post copies it with `tiktok-photo`, which clears TikTok's tabs and its own n/N counter.
 
 The folder ships without `logo.png` and the screenshots each post's `build.mjs` names, so a build here reports "image did not load" until you copy them in from the week 2 folder (the same before and after the preset change).
 
