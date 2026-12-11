@@ -345,7 +345,7 @@ function onScreenText() {
   const pace = spoken.filter((words) => words.length > 1).map((words) => ({
     text: words.map((x) => x.text).join(' '), from: words[0].start, perSecond: words.length / (words[words.length - 1].end - words[0].start),
   }));
-  const all = [...s.hook.map((x) => x.text), ...s.captions.map((c) => plain(c.rows)), ...(s.cards || []).map((c) => plain(c.rows)), ...(s.explainer || []).map((e) => `${e.kicker || ''} ${e.headline} ${e.source || ''}`), ...s.voice.map((v) => v.text),
+  const all = [...s.hook.map((x) => x.text), ...s.captions.map((c) => plain(c.rows)), ...(s.cards || []).map((c) => plain(c.rows)), ...(s.cards || []).flatMap((c) => (c.items || []).map((x) => (typeof x === 'string' ? x : x.label || ''))), ...(s.explainer || []).map((e) => `${e.kicker || ''} ${e.headline} ${e.source || ''}`), ...s.voice.map((v) => v.text),
     s.lockup ? `${s.lockup.name || ''} ${s.lockup.line || ''}` : '', s.stat ? `${s.stat.prefix || ''}${s.stat.value}${s.stat.suffix || ''} ${s.stat.label || ''}` : ''].join('\n');
   return { items, pace, all, backdrops: s.backdrops.length, device: s.screens.length ? { enter: +s.device.enter, leave: +s.device.leave } : null };
 }
@@ -423,6 +423,9 @@ try {
         s.announce.camera.forEach((k) => list.push([+k.at, span(k.at), 'Camera', `to x ${k.x ?? 0.5}, y ${k.y ?? 0.5}, zoom ${k.z ?? 1}`]));
         s.announce.pieces.forEach((p) => list.push([+p.at, span(p.at, p.out), 'Drawn piece', `${p.kind}${piece(p) ? `: ${piece(p)}` : ''}${p.kind === 'count' ? ` counts ${p.from ?? 0} to ${p.to} (source: ${p.source})` : ''}${p.shape ? ` (${p.shape})` : ''}`]));
       }
+      const cardName = { switch: 'Switch turns on', pill: 'Glowing pill', cloud: 'Logo cloud' };
+      (s.cards || []).forEach((c) => list.push([+c.from, span(c.from, c.to), cardName[c.kind] || 'Title card', `${words(c.rows)}${c.items ? ` [${c.items.map((x) => (typeof x === 'string' ? x : x.label || x.file)).join(' / ')}]` : ''}`]));
+      if (s.showcase) list.push([+s.showcase.from, span(s.showcase.from, s.showcase.to), `Several screens (${s.showcase.kind || 'grid'})`, s.showcase.files.join(', ')]);
       if (s.lockup) list.push([+s.lockup.at, span(s.lockup.at, s.duration), 'Logo and call to action', `${s.lockup.name}${s.lockup.line ? `: ${s.lockup.line}` : ''}`]);
       return { duration: s.duration, subtitles: !!s.subtitles, rows: list.sort((a, b) => a[0] - b[0]).map((r) => r.slice(1)) };
     });
@@ -716,6 +719,9 @@ try {
       s.captions.forEach((c) => list.push({ at: +c.in, t: settle(c.in, c.out), until: c.out, label: 'Caption', detail: words(c.rows) }));
       (s.explainer || []).forEach((e) => list.push({ at: +e.at, t: Math.max(+e.at + 0.2, +e.out - 0.25), until: e.out, label: 'Screen', detail: `${e.kicker ? `${e.kicker}: ` : ''}${e.headline}` }));
       s.photos.forEach((p) => list.push({ at: +p.from, t: settle(p.from, p.to), until: p.to, label: 'Photo', detail: p.rows ? words(p.rows) : p.file }));
+      const cardName = { switch: 'Switch turns on', pill: 'Glowing pill', cloud: 'Logo cloud' };
+      (s.cards || []).forEach((c) => list.push({ at: +c.from, t: Math.max(+c.from + 0.2, +c.to - (c.kind === 'pill' ? 0.5 : 0.2)), until: c.to, label: cardName[c.kind] || 'Title card', detail: words(c.rows) }));
+      if (s.showcase) list.push({ at: +s.showcase.from, t: (+s.showcase.from + +s.showcase.to) / 2, until: s.showcase.to, label: `Several screens (${s.showcase.kind || 'grid'})`, detail: `${s.showcase.files.length} pictures` });
       s.screens.forEach((x, i) => { if (i) list.push({ at: +x.from, t: +x.from + 0.6, until: +x.from + 0.6, label: 'Cut', detail: x.name }); });
       if (s.number) list.push({ at: +s.number.from, t: settle(s.number.from, s.number.to), until: s.number.to, label: 'Number', detail: s.number.pillText });
       if (s.stat) list.push({ at: +s.stat.at, t: Math.min(+s.stat.out - 0.1, +s.stat.at + (s.stat.count ?? 0.9) + 0.4), until: s.stat.out, label: 'Number', detail: `${s.stat.prefix || ''}${s.stat.value}${s.stat.suffix || ''} ${s.stat.label || ''}` });

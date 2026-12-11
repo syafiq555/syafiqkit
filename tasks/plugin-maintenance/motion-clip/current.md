@@ -1,5 +1,5 @@
 <!--LLM-CONTEXT
-Status: 🔄 1.578.18 committed 10/12/2026 (9dfa6a8a, not pushed): illustrated-announcement style (D-illustrated-announcement), score loop 12 to 14 of 20 at its four-round cap; 1.514.0 shipped 02/12/2026 (7de75786), 1.514.1 /done review fixes (storyboard Ask line in SKILL.md, cover logo and JPEG fixes) in the tree: storyboard asks before title cards share a size (`cardSize: 'shared'`), solid square app icons masked on end screen and cover; 1.513.0 shipped 02/12/2026 (origin/master at 39ba4479, read back through the GitHub API): TikTok-safe centring, launch starter, one-command cover; 1.511.0 shipped the same day (fcdc20da): opt-in centred text, Three.js scenes, title cards, product-still covers and 3D heroes; earlier: approval gates, local voice, word captions, depth backdrops, then reading-time/first-seconds/store checks and a four-lens review, all shipped in 1.406.17 (pushed 0da7044, 2026-10-21); OpenFilm rework dropped; HyperFrames trial 2026-10-22: own engine kept, parallel render shipped in 1.407.4 (D-hyperframes-trial)
+Status: 🔄 1.578.60 (11/12/2026): launch beats switch, pill, logo cloud and orbit (D-launch-beats), score loop 18/20; 1.578.18 committed 10/12/2026 (9dfa6a8a, not pushed): illustrated-announcement style (D-illustrated-announcement), score loop 12 to 14 of 20 at its four-round cap; 1.514.0 shipped 02/12/2026 (7de75786), 1.514.1 /done review fixes (storyboard Ask line in SKILL.md, cover logo and JPEG fixes) in the tree: storyboard asks before title cards share a size (`cardSize: 'shared'`), solid square app icons masked on end screen and cover; 1.513.0 shipped 02/12/2026 (origin/master at 39ba4479, read back through the GitHub API): TikTok-safe centring, launch starter, one-command cover; 1.511.0 shipped the same day (fcdc20da): opt-in centred text, Three.js scenes, title cards, product-still covers and 3D heroes; earlier: approval gates, local voice, word captions, depth backdrops, then reading-time/first-seconds/store checks and a four-lens review, all shipped in 1.406.17 (pushed 0da7044, 2026-10-21); OpenFilm rework dropped; HyperFrames trial 2026-10-22: own engine kept, parallel render shipped in 1.407.4 (D-hyperframes-trial)
 Domain: plugin-maintenance / motion-clip skill; not here: how skills are authored and verified to fire → skill-authoring/
 Gotchas (critical; full list in ## Critical Gotchas below):
   - A trigger test only means something in a session started after the skill was written
@@ -7,7 +7,7 @@ Gotchas (critical; full list in ## Critical Gotchas below):
   - SKILL.md is at 4,973 of the 5,000 tokens kept after compaction (02/12/2026): no room left; new detail goes to references/ with a pointer that replaces words
   - The ElevenLabs/OpenAI voices have never run with a real key
 Related: tasks/plugin-maintenance/skill-authoring/current.md, decisions/media-and-approvals.md
-Last updated: 2026-12-10
+Last updated: 2026-12-11
 -->
 
 # syafiqkit: motion-clip skill
@@ -16,8 +16,10 @@ Last updated: 2026-12-10
 
 **Where we are**: `/motion-clip` makes 15 to 30 second promo videos for any product (app, website, physical product, brand) from real pictures, as code, in three formats, with an original music bed and an optional voice-over. Built from one real run (the Autorentic tenant-app launch clip). Every `~/herd/...` folder named in this doc exists only on Syafiq's machine; another reader has the facts recorded here, not the folders. On 2026-10-21 four upgrades were built, verified and shipped in 1.406.17: storyboard and sound-draft approvals, a free local Kokoro voice, captions timed to the spoken words, and full-frame backgrounds (stock or Cloudflare-generated) that move in depth (decisions/media-and-approvals.md). The user dropped the OpenFilm move the same day; our engine is the only path. A second research round the same day added, in the same release: `check` warnings for text on screen too briefly to read, a fast voice and a product first seen after 3 s; App Store and Google Play presets (`PRESET`); a four-lens contact-sheet review (decisions/media-and-approvals.md D-text-store-checks). As of 1.513.0 (02/12/2026) new films are centred (`align: 'center'`, TikTok via `safeZone: 'tiktok'`), can use Three.js devices and title cards (`cards`), start from `story.js` or the launch-film `launch.story.js`, and get covers from `scripts/cover.mjs`; product-still makes 3D hero stills (decisions/engine-and-voice.md, 1.511.0 and 1.513.0 rows). 1.514.0 adds the storyboard's card-size question and solid-icon handling (decisions/engine-and-voice.md, 1.514.0 row).
 
+1.578.60 (11/12/2026) adds four launch-film beats (D-launch-beats; `templates/examples/launch-moves.story.js`).
+
 **Immediate next actions (in order)**:
-1. Push master with 1.578.18 to 1.578.20 (the illustrated-announcement style) once Syafiq says so; its score loop ended 12 to 14 of 20, so the open gaps under Next Steps are the next build for that style. 1.514.0's score loop ended 16/20 at its 4-round cap, short of two fresh judges in a row at 18+; its one open look gap is a white-bordered logo drawing hard-cornered.
+1. The illustrated-announcement style (1.578.18 to 1.578.20, on origin/master): its score loop ended 12 to 14 of 20, so the open gaps under Next Steps are the next build for that style. 1.514.0's score loop ended 16/20 at its 4-round cap, short of two fresh judges in a row at 18+; its one open look gap is a white-bordered logo drawing hard-cornered.
 2. Optional: a fifth fresh score round on 1.513.0 against the frozen rubric (the loop ended 19/20 at its 4-round cap). The rubric lived in a scratch file, so restate it from the 1.513.0 decision row before judging.
 3. The Autorentic re-cut is in `~/herd/autorentic-launch-clips-1406` (Syafiq's machine; the 19/10 version kept in `v1/`, details in its `docs/brief.md`). Its App Store cut is not upload-ready: the captured screens show "RM 1,649.91" and due dates, so recapture with demo data that has neither.
 4. In a new session, run the trigger test ("make a promo video for <product>" without the skill name).
@@ -60,6 +62,7 @@ Came from a third-party PDF playbook ("the prompt is 10%, the harness is 90%": a
 - `skills/motion-clip/scripts/cover.mjs`: covers in three shapes from a story, run in place from the clip folder (it reaches product-still's `film-cover.html` and `render.cjs` through its own location).
 - `skills/motion-clip/references/illustrated-announcement.md` and `templates/examples/announcement.story.js`: the `announce` beat (cards, tabs, tags, counters, avatars, drawn stickers, spring camera with `tall` overrides) for casual feature announcements; `film.html` `validateAnnounce` stops the render on an unlisted label, a counter with no source, or an emoji without `announce.emoji` (D-illustrated-announcement).
 - `skills/motion-clip/templates/launch.story.js` and `templates/placeholder/` (`screen-1.png`, `screen-2.png`, `logo.png`): the launch-film starter and the placeholders it runs on.
+- `skills/motion-clip/templates/examples/launch-moves.story.js` and `references/premium-motion.md` `#launch-cards`, `#showcase`: the switch, pill and cloud card kinds and the `orbit` showcase (D-launch-beats).
 - `skills/setup-playwright/SKILL.md`: recording section points promo-video requests here.
 
 ---
@@ -102,6 +105,18 @@ Chosen: an opt-in `announce` beat in `film.html` (pieces `card`, `tabs`, `tag`, 
 
 **Status**: committed · **Reversible**: yes
 
+### D-launch-beats: four beats learned from a launch-video account [committed] · 2026-12-11
+
+**Problem**: Syafiq sent @wevimotion (Wevi, a paid launch-video tool) "for motion clip or designs" through `/learn-designer`. Its 144 posts held no screen redesign, so nothing went to the `uiux` recipe; the value was motion the engine lacked.
+
+**Chosen** (Syafiq, from options: best 20 reels, then build): `cards[].kind` `switch`, `pill`, `cloud` and `showcase.kind: 'orbit'`, plus the camera rule "One camera only moves one way. No spinning, no chaos." (reel Dfh7vFbCn5-, vendor advice, not research). A story using none of the keys renders byte-identical (stills of the launch starter and showcase example compared with HEAD).
+
+**Rejected**
+- All 144 posts. Why not: most promote their product.
+- Their assets or template names as ours. Why not: only the moves were rebuilt.
+
+**Status**: committed · **Reversible**: yes
+
 Engine and story file, music cues, OpenFilm checks, voice-over, the HyperFrames trial and the one-line decisions table (centring, Three.js, title cards, showcase, store presets, 30 fps and the rest) live in `decisions/engine-and-voice.md`: D-engine-and-story, D-cues-from-film, D-openfilm-borrow, D-voice-over, D-openfilm-default (superseded 2026-10-21), D-hyperframes-trial.
 
 ---
@@ -130,6 +145,7 @@ Engine and story file, music cues, OpenFilm checks, voice-over, the HyperFrames 
 
 ## Last Session
 
+- 11/12/2026 (1.578.60): D-launch-beats built, then the score loop under Next Steps. Review rounds caught faults the first stills did not show: invisible text on a dark palette, a crash on a large switch `size`, TikTok-unsafe chips, a toggle over a long name. `render.mjs` `board` and `review` now list cards and showcase beats. Not run: a real brand film with real screens and logos; nobody has listened to the sound mix.
 - 10/12/2026 (1.578.18): the `announce` beat (D-illustrated-announcement), built from Syafiq's WhatsApp Events clip. Verified: launch starter stills and cues identical to HEAD (sha256), `check` clean at 1080x1080 and 1080x1920, emoji and unlisted-label and sourceless-count guards throw. Score loop against a frozen 10-criterion rubric, fresh sonnet judges: round 1 12 and 12, round 2 14 and 14 (composition, 9:16 size, an optional `labels` guard), fixes built each round; round 3 13 and 11, so the stop rule (two fresh judges at 18+) was NOT met. Built after round 3: required `labels`, `source` on counts, bigger 9:16 scale, tab icons, confetti moved off the counter. Open from the judges: no hero-type moment or photo in the starter, no per-aspect camera (the tab bar is small at 9:16 z 1), `labels` is self-declared so placeholders pass, `motionAt` ignores the announce camera (motion blur and the draft's motion test). 1.578.20 (from `/done`): the product reviewer found the style unreachable from an announcement request (description and step 1 now route it, storyboard `board` lists announce pieces) and the code reviewer found missing-text, camera, colour and sticker bugs (fixed, guards tested). A `uiux` pass after round 3 (user asked for more): tighter camera (z 1.3 on cards), avatars with faces, card thumbnails, a hero "Events" headline, a `tall` camera override, `motionAt` counts the announce camera; round 4 (two fresh judges) 14 and 12, so the loop ended at its four-round cap short of 18+. Their open asks: the "You" tab clipped in the opening close-up, a duplicate 0 and 0.8 s frame, the closing counter scene mostly empty field (and 9:16 dead bands above and below), a `source` that only has to be non-empty, the piece table missing `thumb`, `bars`, `highlight`, an "adapt for a new brand" recipe, no photo sample. Not run: a headless `/read-summary` session with Syafiq's own line, a full video render with music, a real brand film. Starter strings "Item one", "Item two" and "Product name" are placeholders.
 
 - 05/12/2026 (1.523.0 to 1.523.2): the `showcase` beat (D-showcase), first used on a 9:16 GB Mart film of nine shopper screens. Score loop 18/20 from a fresh judge; `/done` code review then fixed a top-left crop on mixed-size captures and a short-beat zoom collision, and motion review moved the grid entrance off scale 0.
@@ -141,6 +157,12 @@ Engine and story file, music cues, OpenFilm checks, voice-over, the HyperFrames 
 ---
 
 ## Next Steps {#next-steps}
+
+### Score loop: launch moves, 1.578.60 (11/12/2026)
+
+Stop rule: 18/20 from a fresh judge, plus one fresh headless session asked for a launch clip that uses a new move. Ten criteria, 0/1/2: (1) each new beat reads cleanly on a phone at 9:16, 1:1, 16:9; (2) motion reads in the rendered video (flip, pop-in, one-way orbit with no jump, pill zoom); (3) real input holds: long labels, 12 items, `safeZone: 'tiktok'`, large `size`, dark brand colours; (4) old films unchanged and `check` passes; (5) bad input gives a clear error; (6) sound lands on the beats; (7) a session asked for a launch clip can find the moves and the storyboard lists them; (8) docs match the code, every key; (9) when to use each and what would be a false claim; (10) CHANGELOG says what a colleague does, manifests match, no em dash, no private name. Not defects: placeholder screens and logo; a long chip name shrinking (documented); the user's pick of these four moves over others on the account.
+
+Scores (fresh judge each round): 14, 15, 17, 18. Round 3 added two readings (contrived input costs no point; hard cuts between beats are not defects), so it restarted the baseline. The fresh headless session passed after round 1: it used switch, cloud and pill and asked whether the feature really has a switch. Round 4's three rendering bugs (white logo on a white chip, wide switch icon cropped, subtitles over a chip) were fixed after the score. Ceiling stayed 6.5/10; open ideas, not built: a bigger orbit on 16:9 and 1:1 with soft shadows, an accent bloom after the switch flips, joined transitions between beats, and a text-overlap test in `render.mjs check`.
 
 ### Blocking release to colleagues
 - [x] Shipped the 2026-10-21 upgrades as 1.406.17 (`0da7044` on origin/master; installed copy reports 1.406.17); changelog tells colleagues to run `setup-local.sh <parts>`

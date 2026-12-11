@@ -4,7 +4,7 @@ A separate page beside the engine, spliced into the story's timeline. Files: `sc
 
 ## When to use it {#when}
 
-A film that must show a whole multi-role system (shopper, seller, operations, finance) and tell it chapter by chapter. The engine's `showcase` (📖 `premium-motion.md#showcase`) is a flat grid, flow or deck inside one beat: it has no tilted wall and no labelled per-chapter flow. One screen per beat, or a single "whole app" moment, stays with `showcase` or plain `photos`.
+A film that must show a whole multi-role system (shopper, seller, operations, finance) and tell it chapter by chapter. The engine's `showcase` (📖 `premium-motion.md#showcase`) is a flat grid, flow or deck, or a turning ring (`orbit`), inside one beat: it has no tilted wall and no labelled per-chapter flow. One screen per beat, or a single "whole app" moment, stays with `showcase` or plain `photos`.
 
 ## What it draws {#shape}
 

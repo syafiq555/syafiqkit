@@ -1,10 +1,10 @@
 # Richer motion: spotlights, cursor, tilt, photos {#premium-motion}
 
-Every field here is optional, and a story that sets none of them renders exactly as before. Reach for them when a plain device beside captions reads as basic, which on a training or launch film it usually does.
+Every field is optional: a story that sets none renders exactly as before. Reach for them when a plain device beside captions reads as basic, as it usually does on training or launch films.
 
 ## Which move does what {#which-move}
 
-Moves that help a viewer follow the screen come first on a training clip; a hype clip can add more of the decorative ones. Research basis (2026-10-22): signalling cues have meta-analytic support for learning (d = .38 over 29 studies; g = .53 for retention over 103), and "if two things move at once, the viewer watches neither", so order each beat as caption, then camera, then tap.
+On a training clip, follow-the-screen moves come first; a hype clip can add more decoration. Research basis (2026-10-22): signalling cues have meta-analytic support for learning (d = .38 over 29 studies; g = .53 for retention over 103), and "if two things move at once, the viewer watches neither", so order each beat as caption, then camera, then tap.
 
 | Field | Helps the viewer follow | What it does |
 |---|---|---|
@@ -15,21 +15,31 @@ Moves that help a viewer follow the screen come first on a training clip; a hype
 | `tilt: { enter, leave, x }` | no, decoration | The device swings in and out in 3D (WebGL perspective; radians, default 0.55 / -0.45 / 0.18). Entry and exit only, because a tilted screen is unreadable mid-step |
 | `ambient: { alpha, colors }` | no, decoration | Slow brand-colour gradients drift behind everything instead of a flat page |
 | `photos: [{ file, from, to, rows, focus, zoom, origin, drift, scrim, accent }]` | context | A full-frame photo opens from a card at `origin`, drifts (`zoom` from-to, `focus` point), and with `rows` carries white captions over a dark scrim. One spanning 0 to `device.enter` replaces the hook |
-| `cards: [{ from, to, rows, bg, via }]` | yes, carries the claim | Full-frame centred words on one colour between product close-ups, the way launch films set text (`#title-cards`) |
+| `cards: [{ from, to, rows, bg, via }]` | yes, carries the claim | Full-frame centred words on one colour between product close-ups, the way launch films set text (`#title-cards`). `kind` makes a card a switch, a glowing pill or a logo cloud (`#launch-cards`) |
 | `products: { from, to, files, y, every }` | context | Packshots on white cards pop in one by one, usually under the lockup |
-| `showcase: { from, to, files, kind, focus, cols, zoomAt, hold, every, ratio }` | context, carries breadth | Several real screens at once, full frame: `grid`, `flow` or `deck` (`#showcase`) |
+| `showcase: { from, to, files, kind, focus, cols, zoomAt, hold, every, ratio, speed, pitch }` | context, carries breadth | Several real screens at once, full frame: `grid`, `flow`, `deck` or `orbit` (`#showcase`) |
+
+**A camera move goes one way.** Pick a direction, ease into it and hold: no reversing mid-move, spinning or bouncing. Wevi's reel on why launch videos look cheap puts it as "One camera only moves one way. No spinning, no chaos." (@wevimotion, instagram.com/reel/Dfh7vFbCn5-, read 11/12/2026; a tool vendor's advice, not research). A push-in that later pulls back, as `showcase` `grid` does, is two moves with a rest between. The rule is about the camera: a chip or pill popping in, and the `orbit` ring turning steadily one way, are not breaches.
 
 ## Several screens at once {#showcase}
 
-A device beside captions shows one screen; a film that must say "the whole app" shows many together, as showcase tools such as animos (animos.app, 70 templates read 05/12/2026) build theirs, from cards not device frames. Three moves keep each screen readable:
+A device beside captions shows one screen; a film that must say "the whole app" shows many together, as showcase tools such as animos (animos.app, 70 templates read 05/12/2026) build theirs, from cards not device frames. The first three keep each screen readable; `orbit` is for breadth:
 
 | `kind` | What happens | Fits | Keys |
 |---|---|---|---|
 | `grid` (default) | Cards pop into a grid, the whole set holds for about a second, the camera pushes into one card, holds, and pulls back out before `to` | "Everything in one app", then one screen that matters | `focus` (index pushed into, default the middle), `cols` (default a square grid, or one or two rows when phone screens sit in a wide frame), `zoomAt` (default after every card has landed plus 0.9 s), `hold` (seconds before `to` the pull-out starts, 0.9) |
 | `flow` | A cover flow: the centre card flat, its neighbours turned 40 degrees and dimmed, stepping one card every `every` seconds on the `snappy` spring | A journey told in order (browse, cart, checkout, order) | `every` (default spreads the set across the beat) |
 | `deck` | A stack with the next cards peeking above; the front card drops away and turns as the next one rises | One screen after another, each replacing the last | `every` |
+| `orbit` | The screens stand in a ring seen slightly from above and turn one way, the far side faded | The closing sweep of "look how much there is", not a screen to be read | `speed` (radians a second, 0.32), `pitch` (how far the ring is seen from above, 0 to 0.8, 0.34) |
 
-Cards take the first picture's shape unless `ratio` (width over height) is set, and crop other shapes from the centre, so pass captures of one size. The beat needs at least 2 s; a short `grid` beat pulls the push-in earlier so it never collides with the pull-out. The beat paints the page colour over the device and draws under captions and subtitles, so on 16:9 leave the caption slot empty for the beat or place one with `captions: [{ y }]`; a lockup or `cards` title after it carries the claim. Give each card at least 0.7 s of rest in `flow` and `deck` and keep a `grid` to nine or fewer, since a phone screen at a ninth of the frame is a shape, not a screen. `templates/examples/showcase.story.js` is a working 9:16 grid, with the `flow` and `deck` lines beside it. Rings, orbits, a fly-through tunnel and isometric stacks are not built.
+- Cards take the first picture's shape unless `ratio` (width over height) is set, and crop other shapes from the centre, so pass captures of one size.
+- The beat needs at least 2 s; a short `grid` beat pulls the push-in earlier so it never collides with the pull-out.
+- The beat paints the page colour over the device and draws under captions and subtitles, so on 16:9 leave the caption slot empty for the beat or place one with `captions: [{ y }]`; a lockup or `cards` title after it carries the claim.
+- Give each card at least 0.7 s of rest in `flow` and `deck` and keep a `grid` to nine or fewer, since a phone screen at a ninth of the frame is a shape, not a screen.
+- `templates/examples/showcase.story.js` is a working 9:16 grid, with the `flow` and `deck` lines beside it.
+- With fewer than eight files, `orbit` repeats them to fill the ring (it accepts at most 14), so pass four or more different screens and never let the copy claim more than were passed; with two, use `flow`.
+- A headline over an orbit is an ordinary `captions` entry, placed at the top unless it sets its own `y`.
+- A fly-through tunnel and isometric stacks are not built.
 
 ## Getting the rectangles {#rectangles}
 
@@ -69,9 +79,12 @@ Ported from the Autorentic TikTok films' own copies of the engine (weeks 2 to 4)
 
 ## Opening logo, studio credit and end card {#studio-credit}
 
-`opening: { logo, out }` draws the client's logo above the hook from frame 0 (it shrinks to fit the space above the hook; without `out` it stays). A film made for a client by a studio that signs its work takes `credit: { file, label: 'Prepared by', windows: [[0, 2.6], [lockupAt + 1, null]] }`: the studio's logo bottom-centre, at least 35 px tall (`minHeight`), in each window (`null` holds to the end). The studio's own end card after the client's lockup is `outro: { at, bg, ink, logo, font: { family, file, weight }, tagline, lines: [['Label:', 'value'], ...] }`: a full-frame panel in the studio's colour slides up, then its logo, tagline and contact groups rise in, with a whoosh and chime added to the cues. Extend `duration` by about 4 s for it, end the `credit`'s last window before `at`, and take colour, font and logo from the studio's brand guide: a logo whose accent mark is the panel's colour vanishes, so use an all-white version on a coloured panel.
+- `opening: { logo, out }` draws the client's logo above the hook from frame 0 (it shrinks to fit the space above the hook; without `out` it stays).
+- A film made for a client by a studio that signs its work takes `credit: { file, label: 'Prepared by', windows: [[0, 2.6], [lockupAt + 1, null]] }`: the studio's logo bottom-centre, at least 35 px tall (`minHeight`), in each window (`null` holds to the end).
+- The studio's own end card after the client's lockup is `outro: { at, bg, ink, logo, font: { family, file, weight }, tagline, lines: [['Label:', 'value'], ...] }`: a full-frame panel in the studio's colour slides up, then its logo, tagline and contact groups rise in, with a whoosh and chime added to the cues.
+- For the outro, extend `duration` by about 4 s, end the `credit`'s last window before `at`, and take colour, font and logo from the studio's brand guide: a logo whose accent mark is the panel's colour vanishes, so use an all-white version on a coloured panel.
 
-A studio branding rule usually asks for both a credit on the first and last screens and an end card, so tick each part of it against the story before the board (the brief's story table carries it as beats).
+A studio branding rule usually asks for a credit on the first and last screens and an end card: tick each part against the story before the board (the brief's story table carries it as beats).
 
 ## The ending continues the film {#ending}
 
@@ -88,7 +101,14 @@ A before/after or app-versus-app film counts effort with `counters: [{ from, to,
 
 ## Camera size and layouts {#camera-size}
 
-A whole screen shown at two-thirds of a 9:16 frame leaves its UI unreadable on a real phone, and a desktop screenshot in a vertical frame is smaller still, so zoom to the part the caption is about. A zoom that runs the device body off at a straight line inside the frame (a phone cut flat across its middle) reads as broken: at that zoom cross-fade the device away and show the screen as a floating rounded card (about 36 px corners, soft shadow), or zoom out until the whole rounded top shows; keep the cut only when neither fits without shrinking ringed text below its size floor (07/12/2026, a TikTok batch: "the cropped phone top looks weird", then "if not enough space then okay"). Side-by-side layouts use smaller captions and less camera zoom (a quarter for `phone`, 60% for the wider frames), or the text runs into the picture. Text too long for its space shrinks to fit, and `check` warns when a caption shrinks below 80%: split that row into shorter ones. A browser shot in widescreen still needs a strong push-in for its UI text to read. One camera rarely frames both shapes well, since the vertical cut uses the full zoom and pan while side-by-side damps them: the renderer sizes the page to the output, so a story wrapped in its IIFE can read `const V = window.innerHeight > window.innerWidth` and give 9:16 its own keyframes (or its own picture files) per beat. A 4:5 frame falls on the side-by-side side of the split; check it with a still before promising one. 9:16, 1:1 and 16:9 are re-composed, not cropped.
+- A whole screen shown at two-thirds of a 9:16 frame leaves its UI unreadable on a real phone, and a desktop screenshot in a vertical frame is smaller still, so zoom to the part the caption is about.
+- A zoom that runs the device body off at a straight line inside the frame (a phone cut flat across its middle) reads as broken: at that zoom cross-fade the device away and show the screen as a floating rounded card (about 36 px corners, soft shadow), or zoom out until the whole rounded top shows; keep the cut only when neither fits without shrinking ringed text below its size floor (07/12/2026, a TikTok batch: "the cropped phone top looks weird", then "if not enough space then okay").
+- Side-by-side layouts use smaller captions and less camera zoom (a quarter for `phone`, 60% for the wider frames), or the text runs into the picture.
+- Text too long for its space shrinks to fit, and `check` warns when a caption shrinks below 80%: split that row into shorter ones.
+- A browser shot in widescreen still needs a strong push-in for its UI text to read.
+- One camera rarely frames both shapes well, since the vertical cut uses the full zoom and pan while side-by-side damps them: the renderer sizes the page to the output, so a story wrapped in its IIFE can read `const V = window.innerHeight > window.innerWidth` and give 9:16 its own keyframes (or its own picture files) per beat.
+- A 4:5 frame falls on the side-by-side side of the split; check it with a still before promising one.
+- 9:16, 1:1 and 16:9 are re-composed, not cropped.
 
 ## Centred text {#centring}
 
@@ -110,11 +130,29 @@ A whole screen shown at two-thirds of a 9:16 frame leaves its UI unreadable on a
 - One colour for every card, or one per section at most; Notion's blue, red and yellow blocks each hold a whole section. `check` warns on a card over eight words and on one too short to read.
 - Each card shrinks its own longest line to fit, so a card with a long line comes out smaller than the rest. When one renders 15% or more smaller than a card with the same `size`, `board` prints an **Ask** line and `check` warns: put that question to the user with the storyboard. The usual fix is shorter copy or a break at a phrase boundary. If the user wants every card the same size, set top-level `cardSize: 'shared'` (`#story-options`), so a hook card set to `size: 1.5` stays one and a half times the others; omit it (or `'each'`) and nothing changes.
 
+## Switch, pill and logo cloud {#launch-cards}
+
+Three full-frame beats from launch-video reels (@wevimotion, read 11/12/2026), each a `cards` entry with `from`, `to`, `rows` and a `kind`, so `via`, `bg`, `color` and `size` work as on a title card (a cloud's headline stops growing at about 1.25 times, to leave room for the chips). Defaults differ: a switch sits on the darker of `ink` and `page`, pill and cloud on `page`. Where the wanted text colour would not read on its fill (a dark palette), the three kinds use white or near-black instead. `templates/examples/launch-moves.story.js` shows all three and `orbit`.
+
+| `kind` | What happens | Fits | Keys |
+|---|---|---|---|
+| `switch` | A name and an off toggle; a cursor arrives and flips it on, with a glow, a tap sound and a chime | The opener for one new feature that can honestly be called "on" | `rows` (one), `at` (the flip; 0.9 s after `from`, or the card's midpoint if sooner), `icon` (picture file), `on` (colour name, `accent`) |
+| `pill` | A pill filled with `ink` (dark on a light palette) with a glow circling it, then a zoom into the words just before `to` | "Now live", just before the lockup | `rows` (one, one to three words), `pill` (fill, `ink`), `on` (one glow colour), `zoom: false` to hold still |
+| `cloud` | A centred line with labelled chips popping in around it and drifting outward | Integrations, channels or modules in one place | `rows` (the line), `items` (3 to 12 names or `{ label, file }`; one or two words each, since a long name shrinks to fit its column). A cloud lasts at least 1.5 s, and subtitles are not drawn over it (its chips use that space), so its `rows` carry the line |
+
+- A switch `icon` reads best square; a wide wordmark is fitted whole and comes out small.
+- On a tall frame a switch stacks its name above the toggle; keep the name to two or three words.
+- A switch for something the product does not let anyone switch, or a "Now live" pill before the launch, is a false claim on screen.
+- A cloud chip with a logo file is white, or near-black for an all-white logo, so either stays visible.
+- Chip logos are the owners' trademarks: name only integrations that exist, with the files the client supplies.
+
 ## Room presentations {#room-presentation}
 
 A film played in a room while someone presents (a pitch, tender or keynote) reads best as full-frame `photos` with a `focus` and `zoom` push-in per screen and short labels. Side by side in 16:9, the screen takes half the frame and the camera zoom is damped, so UI text is unreadable from the back of a room. Keep a `rows` subject above the caption band: a strong `scrim`, and a `focus` that puts the subject in the upper 60% of the frame.
 
-A composed still (claim text beside the screens, built with `product-still`) carries its title inside the picture, because the engine draws `captions` before `photos`, so a caption sits under a full-frame photo and never shows. The push then crops whatever lies at the frame's edge: anchor it at the left with `focus: [1 / (2 * zoom), fy]` and keep the screens inside `1 / zoom` of the width, so a left-hand title cannot leave the frame, and pick `fy` per beat so the top row survives. End each photo about 0.25 s before the next one's `from` on a page of the same colour: overlapping them overprints the two baked titles for half a second (01/12/2026).
+- A composed still (claim text beside the screens, built with `product-still`) carries its title inside the picture, because the engine draws `captions` before `photos`, so a caption sits under a full-frame photo and never shows.
+- The push then crops whatever lies at the frame's edge: anchor it at the left with `focus: [1 / (2 * zoom), fy]` and keep the screens inside `1 / zoom` of the width, so a left-hand title cannot leave the frame, and pick `fy` per beat so the top row survives.
+- End each photo about 0.25 s before the next one's `from` on a page of the same colour: overlapping them overprints the two baked titles for half a second (01/12/2026).
 
 ## Client walkthroughs on a phone {#walkthrough}
 
@@ -136,7 +174,9 @@ The logo blends with `multiply`, which suits white; on a dark page set `logoBlen
 
 ## Three.js scenes {#three-d}
 
-`three: true` loads three.js (r187, MIT) for new films; old films never load it. Copy `../../_shared/vendor/three/three.module.js`, `three.core.js` and `../../_shared/scripts/device3d.js` beside `film.html` (the server reads only the clip folder). If they are missing or WebGL fails, the console warns and each part falls back on its own to the 2D device, the WebGL tilt and the WebGL depth backdrop; `render.mjs` stops a parallel render whose pages disagree.
+- `three: true` loads three.js (r187, MIT) for new films; old films never load it.
+- Copy `../../_shared/vendor/three/three.module.js`, `three.core.js` and `../../_shared/scripts/device3d.js` beside `film.html` (the server reads only the clip folder).
+- If they are missing or WebGL fails, the console warns and each part falls back on its own to the 2D device, the WebGL tilt and the WebGL depth backdrop; `render.mjs` stops a parallel render whose pages disagree.
 
 | Field | What it does |
 |---|---|
@@ -145,7 +185,10 @@ The logo blends with `multiply`, which suits white; on a dark page set `logoBlen
 | `backdrops: [{ depth: true }]` with `three: true` | The same depth push, drawn by three.js (near-identical to the WebGL path, about 89 dB PSNR) |
 | `lockup: { three: true, slabColor, slabDepth, slabRadius }` | The logo on a rounded slab that turns in on the `playful` spring with one light sweep |
 
-Deterministic: every value comes from `t`, so `check`'s shuffled passes and `WORKERS=4` renders match. A 3D frame costs about 0.3 s at 1080x1920. `templates/examples/three-demo.story.js` uses all four (it expects the Autorentic clip's screens, logo and fonts, so swap in your own names). A website hero or OG card of the same device is `product-still`'s `device3d` key.
+- Deterministic: every value comes from `t`, so `check`'s shuffled passes and `WORKERS=4` renders match.
+- A 3D frame costs about 0.3 s at 1080x1920.
+- `templates/examples/three-demo.story.js` uses all four (it expects the Autorentic clip's screens, logo and fonts, so swap in your own names).
+- A website hero or OG card of the same device is `product-still`'s `device3d` key.
 
 ## Pictures and sound for these films {#pictures-sound}
 

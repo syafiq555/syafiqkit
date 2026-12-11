@@ -22,6 +22,8 @@ Say the split up front, and each skill's size question covers its own share.
 - Start `learn-feed` after step 6, when what this skill kept is known (or as soon as this skill ends early). It takes a fetched post the agents retype as neither redesign nor concept, and every unsettled one when this skill ends early.
 - Two things stay here from the other share: tips stating a principle the designer applies (the principles list) and captions saying which component to use when (step 6).
 
+**A motion account the user also wants for films ("for motion clip") goes to `motion-clip`, not nowhere.** When steps 1 and 2 find motion reels rather than screen redesigns, step 2's early end does not end the job: say the recipe gets nothing, open a few of the most instructive reels as contact sheets, then ask through `AskUserQuestion` which moves to build, naming each by what the viewer sees. What they pick is built into `motion-clip` (source checkout only), never into the recipe, and the same ground rules hold: their footage and assets stay out of the repo.
+
 1. **Check the tools, then list every post** (📖 `references/fetching.md` § Tools, § Listing). Report every missing tool in one message before starting, not one failure at a time; for Instagram without the Chrome extension, offer the 12 posts the logged-out page shows as a partial run. Write the list to the scratch folder before downloading anything.
 2. **Sort by caption before downloading.** Fetch captions only (📖 `references/fetching.md` § Captions first; a 403 from `yt-dlp` here or later means it is stale, § Tools) and type each post from them (📖 `references/catalogue-schema.md` § Every post). Transcription is the slow step, so the full fetch goes only to:
    - posts typed redesign or concept;

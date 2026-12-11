@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.578.60
+
+**`motion-clip` has four new launch-film beats: a switch turning on, a glowing "Now live" pill, a logo cloud and screens circling in 3D.** Update with `claude plugin update syafiqkit@syafiqkit`.
+- Ask `/motion-clip` for any of them by name. In a story file: `cards: [{ kind: 'switch' | 'pill' | 'cloud', ... }]` and `showcase: { kind: 'orbit' }`.
+- The storyboard you approve before a render now lists title cards and multi-screen beats too.
+- The review page lists them too.
+- `/learn-designer` given a motion-video account now offers to build its moves into `motion-clip` instead of stopping at "no redesigns".
+- Films you already made render as before. To use these in an older clip folder, ask for the move to be added to that film.
+
 ## 1.578.59
 
 **Two fixes: website-scroll films show your own address, and a rebuilt tracker handles date-first replies.** Update with `claude plugin update syafiqkit@syafiqkit`.

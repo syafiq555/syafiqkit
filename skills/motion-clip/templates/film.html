@@ -98,10 +98,13 @@ function start() {
   if (STORY.showcase) {
     const sc = STORY.showcase;
     if (!Array.isArray(sc.files) || sc.files.length < 2 || !(Number(sc.to) > Number(sc.from))) throw new Error('STORY.showcase needs files (two or more), and numeric from and to with to after from');
-    if (sc.kind && !['grid', 'flow', 'deck'].includes(sc.kind)) throw new Error(`STORY.showcase.kind must be grid, flow or deck, not ${sc.kind}`);
+    if (sc.kind && !['grid', 'flow', 'deck', 'orbit'].includes(sc.kind)) throw new Error(`STORY.showcase.kind must be grid, flow, deck or orbit, not ${sc.kind}`);
     if (sc.focus != null && !(Number.isInteger(sc.focus) && sc.focus >= 0 && sc.focus < sc.files.length)) throw new Error('STORY.showcase.focus must be the index of one of its files');
     if (sc.ratio != null && !(Number(sc.ratio) > 0)) throw new Error('STORY.showcase.ratio must be a positive number (width over height)');
     if (sc.to - sc.from < 2) throw new Error('STORY.showcase needs at least 2 s between from and to');
+    for (const key of ['speed', 'pitch']) if (sc[key] != null && !Number.isFinite(sc[key])) throw new Error(`STORY.showcase.${key} must be a number, got "${sc[key]}"`);
+    if (sc.pitch != null && !(sc.pitch >= 0 && sc.pitch <= 0.8)) throw new Error(`STORY.showcase.pitch must be between 0 and 0.8, got ${sc.pitch}`);
+    if (sc.kind === 'orbit' && sc.files.length > 14) throw new Error(`STORY.showcase.kind orbit draws at most 14 files, got ${sc.files.length}`);
   }
   if (STORY.announce) validateAnnounce(STORY.announce);
   STORY.photos.forEach((p, i) => {
@@ -127,6 +130,13 @@ function start() {
     }
     if (c.via != null && !['cut', 'fade', 'wipe'].includes(c.via)) throw new Error(`STORY.cards[${i}].via must be cut, fade or wipe, got "${c.via}"`);
     if (c.size != null && !(Number(c.size) > 0)) throw new Error(`STORY.cards[${i}].size must be a number above 0, got "${c.size}"`);
+    if (c.kind != null && !['words', 'switch', 'pill', 'cloud'].includes(c.kind)) throw new Error(`STORY.cards[${i}].kind must be words, switch, pill or cloud, got "${c.kind}"`);
+    if ((c.kind === 'switch' || c.kind === 'pill') && c.rows.length !== 1) throw new Error(`STORY.cards[${i}] is a ${c.kind}, which takes exactly one row`);
+    if (c.zoom != null && typeof c.zoom !== 'boolean') throw new Error(`STORY.cards[${i}].zoom must be true or false, got "${c.zoom}"`);
+    if (c.kind === 'switch' && c.at != null && !(Number(c.at) > Number(c.from) && Number(c.at) < Number(c.to))) throw new Error(`STORY.cards[${i}].at must fall between from and to`);
+    if ((c.kind === 'switch' || c.kind === 'pill') && !String(Array.isArray(c.rows[0]) ? c.rows[0][0] : c.rows[0]).trim()) throw new Error(`STORY.cards[${i}] is a ${c.kind}, whose row cannot be empty`);
+    if (c.kind === 'cloud' && c.to - c.from < 1.5) throw new Error(`STORY.cards[${i}] is a cloud, which needs at least 1.5 s for its chips to land and be read`);
+    if (c.kind === 'cloud' && !(Array.isArray(c.items) && c.items.length >= 3 && c.items.length <= 12 && c.items.every((x) => (typeof x === 'string' ? x.trim() : x?.label || x?.file)))) throw new Error(`STORY.cards[${i}] is a cloud, which needs items: 3 to 12 names or { label, file }`);
   });
   if (STORY.cardSize != null && !['each', 'shared'].includes(STORY.cardSize)) throw new Error(`STORY.cardSize must be each or shared, got "${STORY.cardSize}"`);
   if (STORY.subtitles === true) STORY.subtitles = {};
@@ -146,9 +156,11 @@ function start() {
   Object.values(C).forEach(rgbOf);
   if (STORY.announce) validateAnnounceColours(STORY.announce);
   STORY.cards.forEach((c) => {
-    rgbOf(color(c.bg || 'ink'));
-    rgbOf(color(c.color || 'surface'));
-    c.rows.forEach((row) => { if (Array.isArray(row)) rgbOf(color(row[1] || c.color || 'surface')); });
+    rgbOf(color(cardBg(c)));
+    rgbOf(color(cardInk(c)));
+    if (c.on) rgbOf(color(c.on));
+    if (c.pill) rgbOf(color(c.pill));
+    c.rows.forEach((row) => { if (Array.isArray(row)) rgbOf(color(row[1] || cardInk(c))); });
   });
   L = layout();
   document.body.style.background = C.page;
@@ -170,6 +182,10 @@ function start() {
   STORY.photos.forEach((p, i) => loads.push(load(`photo${i}`, p.file)));
   if (STORY.products) STORY.products.files.forEach((f, i) => loads.push(load(`product${i}`, f)));
   if (STORY.showcase) STORY.showcase.files.forEach((f, i) => loads.push(load(`showcase${i}`, f)));
+  STORY.cards.forEach((c, i) => {
+    if (c.kind === 'switch' && c.icon) loads.push(load(`card${i}`, c.icon));
+    if (c.kind === 'cloud') c.items.forEach((x, j) => { if (x.file) loads.push(load(`card${i}_${j}`, x.file)); });
+  });
   (STORY.announce?.pieces || []).forEach((p, i) => {
     if (p.kind === 'photo') loads.push(load(`announce${i}`, p.file));
     if (p.kind === 'bubbles') (p.files || []).forEach((f, j) => { if (f) loads.push(load(`announce${i}_${j}`, f)); });
@@ -936,11 +952,25 @@ function captions(t) {
     const opts = { caption: [c.in, c.out] };
     if (centred() && !L.vertical) opts.region = column(c.in, c.out);
     else if (tiktokCentred()) opts.region = safeRegion();
-    lines(c.rows, c.in, c.out, t, L.cap * (c.scale ?? 1), c.y != null ? H * c.y : tiktokCentred() ? H * 0.18 : L.capY, opts);
+    const overOrbit = !L.vertical && STORY.showcase?.kind === 'orbit' && c.in < STORY.showcase.to && c.out > STORY.showcase.from;
+    if (overOrbit && centred()) opts.region = [L.textX, W - L.textX];
+    lines(c.rows, c.in, c.out, t, L.cap * (c.scale ?? 1), c.y != null ? H * c.y : tiktokCentred() ? H * 0.18 : overOrbit ? H * 0.17 : L.capY, opts);
   }
 }
 
 const CARD_SPAN = { cut: 0, fade: 0.25, wipe: 0.35 };
+const isWordCard = (c) => !c.kind || c.kind === 'words';
+const luminance = (value) => {
+  const [r, gr, b] = rgbOf(color(value)).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
+  return 0.2126 * r + 0.7152 * gr + 0.0722 * b;
+};
+const contrast = (a, b) => (Math.max(luminance(a), luminance(b)) + 0.05) / (Math.min(luminance(a), luminance(b)) + 0.05);
+const readableOn = (fill, wanted) => (contrast(fill, wanted) >= 3 ? color(wanted) : contrast(fill, '#FFFFFF') > contrast(fill, '#111111') ? '#FFFFFF' : '#111111');
+const darkest = () => (luminance('ink') < luminance('page') ? 'ink' : 'page');
+const cardBg = (c) => c.bg || (c.kind === 'pill' || c.kind === 'cloud' ? 'page' : c.kind === 'switch' ? darkest() : 'ink');
+const cardInk = (c) => c.color || (c.kind === 'cloud' ? 'ink' : 'surface');
+const cardRow = (c, row) => (Array.isArray(row) ? [row[0], row[1] || cardInk(c)] : [row, cardInk(c)]);
+const switchAt = (c) => Number(c.at ?? Math.min(Number(c.from) + 0.9, (Number(c.from) + Number(c.to)) / 2));
 
 function cardFit() {
   return tiktokCentred() ? W * TIKTOK_SAFE.width * 0.9 : W * 0.84;
@@ -971,11 +1001,11 @@ function cardSizeFor(c) {
     const base = cardBase(c), widest = cardWidest(c), fit = cardFit();
     return widest > fit ? base * fit / widest : base;
   }
-  sharedCardShrink ??= Math.min(...STORY.cards.map(cardShrink));
+  sharedCardShrink ??= Math.min(1, ...STORY.cards.filter(isWordCard).map(cardShrink));
   return cardBase(c) * sharedCardShrink;
 }
 
-window.cardShrinks = () => STORY.cards.map((c) => ({ from: Number(c.from), size: Number(c.size ?? 1), text: c.rows.map(cardRowText).join(' '), shrink: cardShrink(c) }));
+window.cardShrinks = () => STORY.cards.filter(isWordCard).map((c) =>({ from: Number(c.from), size: Number(c.size ?? 1), text: c.rows.map(cardRowText).join(' '), shrink: cardShrink(c) }));
 
 function cards(t) {
   for (const c of STORY.cards) {
@@ -988,26 +1018,239 @@ function cards(t) {
     if (via === 'wipe') shift = Math.max(0, 1 - snappy(t - from)) * W - easeInOut((t - to) / span) * W;
     if (alpha <= 0) continue;
     if (Math.abs(shift) < 1.5) shift = 0;
-    const fit = cardFit();
-    const cardX = centreX();
-    const size = cardSizeFor(c);
-    const lead = size * 1.12;
-    const firstY = H / 2 - (c.rows.length - 1) * lead / 2 + size * 0.36;
     g.save();
     g.globalAlpha = alpha;
     g.translate(shift, 0);
-    g.fillStyle = color(c.bg || 'ink');
+    g.fillStyle = color(cardBg(c));
     g.fillRect(-1, -1, W + 2, H + 2);
     const push = 1 + 0.04 * clamp((t - from) / (to - from + span));
     g.translate(W / 2, H / 2);
     g.scale(push, push);
     g.translate(-W / 2, -H / 2);
-    c.rows.forEach((row, i) => {
-      const [text, fill] = Array.isArray(row) ? [row[0], row[1] || c.color || 'surface'] : [row, c.color || 'surface'];
-      revealLine(text, cardX, firstY + i * lead, size, color(fill), from + 0.1 + i * 0.08, null, t, { align: 'center', maxWidth: fit });
-    });
+    if (c.kind === 'switch') switchCard(c, t);
+    else if (c.kind === 'pill') pillCard(c, t);
+    else if (c.kind === 'cloud') cloudCard(c, t);
+    else cardWords(c, t, cardSizeFor(c));
     g.restore();
   }
+}
+
+function cardWords(c, t, size, middle = H / 2) {
+  const lead = size * 1.12;
+  const firstY = middle - (c.rows.length - 1) * lead / 2 + size * 0.36;
+  c.rows.forEach((row, i) => {
+    const [text, fill] = cardRow(c, row);
+    revealLine(text, centreX(), firstY + i * lead, size, c.kind === 'cloud' ? readableOn(cardBg(c), fill) : color(fill), Number(c.from) + 0.1 + i * 0.08, null, t, { align: 'center', maxWidth: cardFit() });
+  });
+}
+
+function oneRow(c, size, maxW) {
+  const [text, fill] = cardRow(c, c.rows[0]);
+  g.font = font(size, false);
+  const wide = g.measureText(text).width;
+  if (wide > maxW) { size *= maxW / wide; g.font = font(size, false); }
+  return { text, fill: color(fill), size, width: Math.min(wide, maxW) };
+}
+
+function switchCard(c, t) {
+  const icon = img[`card${STORY.cards.indexOf(c)}`];
+  const stacked = L.vertical;
+  const parts = (s, track = s) => ({ iconW: icon ? s * 1.25 : 0, iconGap: icon ? s * 0.4 : 0, gap: s * 0.55, trackW: track * (stacked ? 3.2 : 2), trackH: track * (stacked ? 1.75 : 1.1) });
+  const widthAt = (s) => { const q = parts(s); return q.iconW + q.iconGap + oneRow(c, s, Infinity).width + (stacked ? 0 : q.gap + q.trackW); };
+  const base = cardBase(c) * (stacked ? 1.25 : 1);
+  const size = base * Math.min(1, cardFit() / widthAt(base));
+  const row = oneRow(c, size, Infinity);
+  const p = parts(size, stacked ? base : size);
+  const total = widthAt(size);
+  const x0 = centreX() - total / 2;
+  const apart = Math.max(size * 1.1, p.trackH / 2 + size * 0.8);
+  const y = stacked ? H / 2 - apart : H / 2;
+  const tx = stacked ? centreX() - p.trackW / 2 : x0 + total - p.trackW;
+  const mid = stacked ? H / 2 + apart : y;
+  const ty = mid - p.trackH / 2;
+  const at = switchAt(c);
+  const on = clamp(snappy(t - at), 0, 1.08);
+  const enter = Number(c.from) <= 0 ? 1 : smooth(t - Number(c.from));
+  const bg = cardBg(c);
+  g.save();
+  g.globalAlpha *= clamp(enter * 2);
+  g.translate(0, (1 - clamp(enter)) * size * 0.6);
+  if (icon) {
+    const square = Math.abs(icon.naturalWidth / icon.naturalHeight - 1) < 0.15;
+    const tone = logoTone(icon);
+    const plated = !square || (tone.clear && contrast(tone.grey, bg) < 3);
+    const pad = plated ? p.iconW * 0.1 : 0;
+    const k = Math.min((p.iconW - pad * 2) / icon.naturalWidth, (p.iconW - pad * 2) / icon.naturalHeight);
+    const dw = icon.naturalWidth * k, dh = icon.naturalHeight * k;
+    g.save();
+    roundRect(x0, y - p.iconW / 2, p.iconW, p.iconW, p.iconW * 0.22);
+    g.clip();
+    if (plated) { g.fillStyle = logoPlate(icon); g.fill(); }
+    g.drawImage(icon, x0 + (p.iconW - dw) / 2, y - dh / 2, dw, dh);
+    g.restore();
+  }
+  g.textAlign = 'left';
+  g.textBaseline = 'middle';
+  g.fillStyle = readableOn(bg, row.fill);
+  g.fillText(row.text, x0 + p.iconW + p.iconGap, y);
+  const onColour = color(c.on || 'accent');
+  roundRect(tx, ty, p.trackW, p.trackH, p.trackH / 2);
+  g.fillStyle = rgba(readableOn(bg, cardInk(c)), 0.22);
+  g.fill();
+  g.save();
+  g.globalAlpha *= clamp(on);
+  g.shadowColor = rgba(onColour, 0.9);
+  g.shadowBlur = size * 0.9;
+  g.fillStyle = onColour;
+  roundRect(tx, ty, p.trackW, p.trackH, p.trackH / 2);
+  g.fill();
+  g.restore();
+  g.beginPath();
+  g.arc(tx + p.trackH / 2 + on * (p.trackW - p.trackH), mid, p.trackH * 0.4, 0, Math.PI * 2);
+  g.fillStyle = '#FFFFFF';
+  g.fill();
+  const reach = easeInOut((t - (at - 0.6)) / 0.55);
+  const away = easeInOut((t - (at + 0.25)) / 0.6);
+  if (reach > 0 && away < 1) {
+    const targetX = tx + p.trackW * 0.4, targetY = mid + p.trackH * 0.1;
+    const press = clamp(1 - Math.abs(t - at) / 0.12);
+    g.globalAlpha *= 1 - away;
+    cursorArrow(lerp(targetX + size * 2.2, targetX, reach) + away * size * 2, lerp(targetY + size * 3.2, targetY, reach) + away * size * 1.6, size / (stacked ? 14 : 17), press);
+  }
+  g.restore();
+}
+
+function pillCard(c, t) {
+  const from = Number(c.from), to = Number(c.to);
+  const row = oneRow(c, cardBase(c) * 1.1, cardFit() * 0.74);
+  const w = row.width + row.size * 2.4, h = row.size * 2.4;
+  const zoom = c.zoom === false ? 0 : easeIn((t - (to - 0.4)) / 0.4);
+  const z = lerp(1, Math.max(1, (W * 0.9) / row.width), zoom);
+  const enter = from <= 0 ? 1 : clamp(playful(t - from - 0.05), 0, 1.08);
+  const turn = (t - from) * 1.4;
+  g.save();
+  g.globalAlpha *= clamp(enter * 2);
+  g.translate(lerp(centreX(), W / 2, zoom), H / 2);
+  g.scale(z * (0.85 + 0.15 * enter), z * (0.85 + 0.15 * enter));
+  [[c.on || 'accent', 0], [c.on || 'highlight', Math.PI]].forEach(([tone, phase]) => {
+    g.save();
+    g.shadowColor = rgba(color(tone), 0.95);
+    g.shadowBlur = h * 0.55;
+    g.shadowOffsetX = Math.cos(turn + phase) * h * 0.14;
+    g.shadowOffsetY = Math.sin(turn + phase) * h * 0.14;
+    g.fillStyle = color(c.pill || 'ink');
+    roundRect(-w / 2, -h / 2, w, h, h / 2);
+    g.fill();
+    g.restore();
+  });
+  g.fillStyle = color(c.pill || 'ink');
+  roundRect(-w / 2, -h / 2, w, h, h / 2);
+  g.fill();
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.fillStyle = readableOn(c.pill || 'ink', row.fill);
+  g.fillText(row.text, 0, 0);
+  g.restore();
+}
+
+const logoTones = new Map();
+function logoTone(picture) {
+  if (!logoTones.has(picture)) {
+    const small = document.createElement('canvas');
+    small.width = small.height = 24;
+    const x = small.getContext('2d', { willReadFrequently: true });
+    x.drawImage(picture, 0, 0, 24, 24);
+    const d = x.getImageData(0, 0, 24, 24).data;
+    let sum = 0, n = 0, clear = 0;
+    for (let i = 0; i < d.length; i += 4) {
+      if (d[i + 3] < 128) { clear++; continue; }
+      sum += 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
+      n++;
+    }
+    const mean = n ? Math.round(sum / n) : 0;
+    logoTones.set(picture, { clear: clear > 24, light: clear > 24 && n > 0 && mean > 215, grey: `rgb(${mean}, ${mean}, ${mean})` });
+  }
+  return logoTones.get(picture);
+}
+
+const logoPlate = (picture) => (logoTone(picture).light ? '#16181C' : '#FFFFFF');
+const cloudCols = () => (L.vertical ? 2 : 3);
+
+function cloudRoom() {
+  if (tiktokCentred()) return { cy: H * 750 / 1920, half: H * 510 / 1920, spread: 0 };
+  return { cy: H / 2, half: H * 0.46, spread: 0.07 };
+}
+
+function cloudSlots(n, textHalf, chipH, room) {
+  const cols = cloudCols();
+  const top = Math.ceil(n / 2);
+  const slots = [];
+  const tallest = 1.35 + (Math.ceil(top / cols) - 1) * 1.75 + 0.55;
+  const step = Math.min(chipH, (room.half / (1 + room.spread) - chipH * 0.7 - textHalf) / tallest);
+  [[top, -1], [n - top, 1]].forEach(([count, side]) => {
+    const rows = Math.ceil(count / cols);
+    for (let i = 0; i < count; i++) {
+      const row = Math.floor(i / cols), inRow = Math.min(cols, count - row * cols);
+      const col = i % cols;
+      const stagger = row % 2 ? 1 : -1;
+      slots.push({
+        x: centreX() + (col - (inRow - 1) / 2) * (cardFit() / cols) + stagger * cardFit() * 0.045,
+        y: room.cy + side * (textHalf + step * (1.35 + (rows - 1 - row) * 1.75 + (col % 2) * 0.55)),
+      });
+    }
+  });
+  return slots;
+}
+
+function cloudCard(c, t) {
+  const index = STORY.cards.indexOf(c);
+  const from = Number(c.from), to = Number(c.to);
+  const size = Math.min(cardSizeFor({ ...c, kind: 'words' }), Math.min(W, H) * 0.095);
+  const textHalf = (c.rows.length * size * 1.12) / 2;
+  const chipSize = Math.min(W, H) * 0.042, chipH = chipSize * 2.2;
+  const room = cloudRoom();
+  const slots = cloudSlots(c.items.length, textHalf, chipH, room);
+  const spread = 1 + room.spread * clamp((t - from) / (to - from));
+  const widest = (cardFit() / cloudCols()) * 0.85;
+  c.items.forEach((item, i) => {
+    const p = playful(t - from + 0.12 - i * 0.07);
+    if (p <= 0) return;
+    const label = typeof item === 'string' ? item : item.label || (img[`card${index}_${i}`] ? '' : item.file.split('/').pop().replace(/\.[^.]+$/, ''));
+    const picture = img[`card${index}_${i}`];
+    g.save();
+    g.font = font(chipSize, false);
+    const textW = label ? g.measureText(label).width : 0;
+    const iconH = chipH * 0.56;
+    const iconW = picture ? iconH * Math.min(5, picture.naturalWidth / picture.naturalHeight) : 0;
+    const gap = picture && label ? chipSize * 0.45 : 0;
+    const content = textW + iconW + gap;
+    const w = Math.max(chipH, content + chipSize * 1.2);
+    const slot = slots[i];
+    g.translate(centreX() + (slot.x - centreX()) * spread, room.cy + (slot.y - room.cy) * spread);
+    const s = (0.85 + 0.15 * clamp(p, 0, 1.2)) * Math.min(1, widest / w);
+    g.scale(s, s);
+    g.globalAlpha *= clamp(p);
+    g.shadowColor = 'rgba(0,0,0,0.14)';
+    g.shadowBlur = chipH * 0.35;
+    g.shadowOffsetY = chipH * 0.1;
+    const plate = picture ? logoPlate(picture) : C.surface;
+    g.fillStyle = plate;
+    roundRect(-w / 2, -chipH / 2, w, chipH, chipH * 0.3);
+    g.fill();
+    g.shadowColor = 'transparent';
+    const x = -content / 2;
+    if (picture) {
+      const k = Math.min(iconW / picture.naturalWidth, iconH / picture.naturalHeight);
+      const dw = picture.naturalWidth * k, dh = picture.naturalHeight * k;
+      g.drawImage(picture, x + (iconW - dw) / 2, -dh / 2, dw, dh);
+    }
+    g.textAlign = 'left';
+    g.textBaseline = 'middle';
+    g.fillStyle = readableOn(plate, C.ink);
+    if (label) g.fillText(label, x + iconW + gap, 0);
+    g.restore();
+  });
+  cardWords(c, t, size, room.cy);
 }
 
 function counters(t) {
@@ -1693,6 +1936,7 @@ function subtitles(t) {
   const s = STORY.subtitles;
   if (!s || !spoken.length || (s.until != null && t > s.until)) return;
   if ((s.hide || []).some(([a, b]) => t >= a && t < b)) return;
+  if (STORY.cards.some((c) => c.kind === 'cloud' && t >= c.from && t < c.to)) return;
   const per = s.words || 3;
   const shown = s.single ? [spoken[activeLine(t)]].filter(Boolean) : spoken;
   for (const words of shown) {
@@ -1873,12 +2117,106 @@ function showcase(t) {
   g.fillStyle = C.page;
   g.fillRect(0, 0, W, H);
   g.restore();
+  if (kind === 'orbit') {
+    orbit(t, { sc, pics, n, ratio, enter, leave });
+    return;
+  }
   const drift = 1 + 0.05 * clamp((t - sc.from) / (sc.to - sc.from));
   g.save();
   g.translate(W / 2, H / 2);
   g.scale(drift, drift);
   g.translate(-W / 2, -H / 2);
   showcaseCards(t, { sc, pics, n, ratio, enter, leave, kind });
+  g.restore();
+}
+
+const orbitFaces = new Map();
+let orbitLayer = null;
+
+function orbitFace(picture, ratio) {
+  if (!orbitFaces.has(picture)) {
+    const face = document.createElement('canvas');
+    face.width = Math.round(ratio >= 1 ? 900 : 900 * ratio);
+    face.height = Math.round(face.width / ratio);
+    const main = g;
+    g = face.getContext('2d');
+    g.translate(face.width / 2, face.height / 2);
+    g.fillStyle = C.surface;
+    const w = face.width, h = face.height, r = Math.min(w, h) * 0.05;
+    roundRect(-w / 2, -h / 2, w, h, r);
+    g.fill();
+    g.clip();
+    drawCover(picture, -w / 2, -h / 2, w, h);
+    g.lineWidth = Math.max(2, w * 0.006);
+    g.strokeStyle = rgba(C.ink, 0.16);
+    roundRect(-w / 2, -h / 2, w, h, r);
+    g.stroke();
+    g = main;
+    orbitFaces.set(picture, face);
+  }
+  return orbitFaces.get(picture);
+}
+
+function orbit(t, { sc, pics, n, ratio, enter, leave }) {
+  const shown = clamp(enter) * (1 - leave);
+  if (shown <= 0) return;
+  const count = Math.min(14, n >= 8 ? n : n * Math.ceil(8 / n));
+  const headed = !L.vertical && STORY.captions.some((c) => c.in < sc.to && c.out > sc.from);
+  const middle = H * (headed ? 0.6 : 0.5);
+  const radius = Math.min(W * (L.vertical ? 0.64 : 0.36), H * (headed ? 0.42 : 0.6)) * lerp(1.7, 1, clamp(enter));
+  const arc = (2 * Math.PI * radius) / count;
+  let pw = arc * 0.84, ph = pw / ratio;
+  const tallest = Math.min(H * (headed ? 0.28 : 0.44), radius * 0.95);
+  if (ph > tallest) { ph = tallest; pw = ph * ratio; }
+  const pitch = sc.pitch ?? 0.34;
+  const eye = radius * 3.4;
+  const spin = (t - sc.from) * (sc.speed ?? 0.32);
+  const project = (x, y, z) => {
+    const down = -y * Math.cos(pitch) + z * Math.sin(pitch);
+    const s = eye / (eye - (z * Math.cos(pitch) + y * Math.sin(pitch)));
+    return { x: W / 2 + x * s, y: middle + down * s };
+  };
+  if (!orbitLayer) { orbitLayer = document.createElement('canvas'); orbitLayer.width = W; orbitLayer.height = H; }
+  const layer = orbitLayer.getContext('2d');
+  layer.setTransform(1, 0, 0, 1, 0, 0);
+  layer.clearRect(0, 0, W, H);
+  const panels = Array.from({ length: count }, (_, i) => {
+    const angle = (i / count) * Math.PI * 2 + spin;
+    return { picture: pics[i % n], angle, depth: Math.cos(angle) };
+  }).sort((a, b) => a.depth - b.depth);
+  for (const { picture, angle, depth } of panels) {
+    if (!picture) continue;
+    const face = orbitFace(picture, ratio);
+    let facing = 1;
+    const point = (u, v) => {
+      const along = (u - 0.5) * pw * facing;
+      return project(Math.sin(angle) * radius + Math.cos(angle) * along, (0.5 - v) * ph, Math.cos(angle) * radius - Math.sin(angle) * along);
+    };
+    if (point(1, 0.5).x < point(0, 0.5).x) facing = -1;
+    const strips = 28;
+    for (let k = 0; k < strips; k++) {
+      const u0 = k / strips, u1 = (k + 1) / strips;
+      const a = point(u0, 0), b = point(u1, 0), cc = point(u0, 1), d = point(u1, 1);
+      const sw = face.width / strips;
+      layer.setTransform((b.x - a.x) / sw, ((b.y - a.y) + (d.y - cc.y)) / 2 / sw, (cc.x - a.x) / face.height, (cc.y - a.y) / face.height, a.x, a.y);
+      const bleed = k < strips - 1 ? 1.5 : 0;
+      layer.drawImage(face, k * sw, 0, sw + bleed, face.height, 0, 0, sw + bleed, face.height);
+    }
+    const haze = (1 - depth) * 0.22;
+    if (haze > 0.01) {
+      layer.setTransform(1, 0, 0, 1, 0, 0);
+      layer.globalCompositeOperation = 'source-atop';
+      layer.fillStyle = rgba(C.page, haze);
+      layer.beginPath();
+      for (let k = 0; k <= strips; k++) { const q = point(k / strips, 0); layer[k ? 'lineTo' : 'moveTo'](q.x, q.y); }
+      for (let k = strips; k >= 0; k--) { const q = point(k / strips, 1); layer.lineTo(q.x, q.y); }
+      layer.fill();
+      layer.globalCompositeOperation = 'source-over';
+    }
+  }
+  g.save();
+  g.globalAlpha = shown;
+  g.drawImage(orbitLayer, 0, 0);
   g.restore();
 }
 
@@ -3566,6 +3904,13 @@ function buildCues() {
     ending: s.lockup ? s.lockup.at : undefined,
   };
   for (const c of s.cards) cues.whooshes.push({ at: Math.max(0, Number(c.from) - 0.1), length: 0.3, rising: true, gain: 0.05, pan: 0.15 });
+  for (const c of s.cards.filter((x) => x.kind === 'cloud')) c.items.forEach((_, i) => { cues.taps.push(Math.round((Number(c.from) + 0.05 + i * 0.07) * 1000) / 1000); });
+  for (const c of s.cards.filter((x) => x.kind === 'pill' && x.zoom !== false)) cues.whooshes.push({ at: Number(c.to) - 0.4, length: 0.45, rising: true, gain: 0.08 });
+  if (s.showcase?.kind === 'orbit') cues.whooshes.push({ at: Math.max(0, Number(s.showcase.from) - 0.1), length: 0.6, rising: true, gain: 0.09, pan: -0.2 });
+  for (const c of s.cards.filter((x) => x.kind === 'switch')) {
+    cues.taps.push(Math.round(switchAt(c) * 1000) / 1000);
+    cues.chimes.push({ at: switchAt(c) + 0.08, note: 84, gain: 0.07, pan: 0.1 });
+  }
   if (s.announce) {
     const a = s.announce;
     for (const p of a.pieces) {
