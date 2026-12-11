@@ -23,7 +23,7 @@ Private store, this machine only (never commit; third-party material).
 Subjects: (add the subject of each feed you file, comma-separated)
 
 ## How a session uses this
-1. Gate by subject: use the store only when the question's subject is on the Subjects line; never for code, deploys, UI or project state.
+1. Gate by subject: use the store only when the question's subject is on the Subjects line; never for how a project's own code, deploys or screens work now, or where it stands.
 2. `grep -iw` the question's nouns against this file (never read it whole); open at most 5 notes, the ones matching the most nouns, newest first on ties.
 3. Figures are the creator's claims: quote "per <creator>, as of <date>". A decision re-checks the primary source first. The `Checked` list is an agent's snippet-level lead, not proof.
 4. A note whose `as_of` is over 90 days old is a lead; over 12 months, say so. A figure found wrong at its primary source sets that note's `status: needs-recheck`, then rerun this script so the index line shows it.

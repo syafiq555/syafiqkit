@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.578.61
+
+**`/read-summary` now checks your saved feed notes for tool questions, not only business money ones.** Update with `claude plugin update syafiqkit@syafiqkit`.
+- Ask `/read-summary any free replacement for <paid service>?` after `/learn-feed` has filed a feed on that subject.
+- If you ran `/learn-feed` before this version, edit rule 1 in `~/.claude/knowledge/INDEX.md`: replace "never for code, deploys, UI or project state" with "never for how a project's own code, deploys or screens work now, or where it stands".
+
 ## 1.578.60
 
 **`motion-clip` has four new launch-film beats: a switch turning on, a glowing "Now live" pill, a logo cloud and screens circling in 3D.** Update with `claude plugin update syafiqkit@syafiqkit`.

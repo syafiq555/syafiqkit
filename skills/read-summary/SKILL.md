@@ -30,11 +30,11 @@ Once a doc lands, confirm it addresses the user's symptom, not a nearby topic. A
 
 ## Agents
 
-When no doc is named and no domain index row fits, dispatch the `Explore` agent, batching its searches, because its search misses, retries and backtracking stay out of this context and only the hit list comes back. While it runs, do other work without re-grepping its files; verify after the report. 📖 `../_shared/references/explore-delegation.md`.
+When no doc is named and no domain index row fits, dispatch the `Explore` agent, batching its searches, because its search misses, retries and backtracking stay out of this context and only the hit list comes back. While it runs, do other work without re-grepping its files. 📖 `../_shared/references/explore-delegation.md`.
 
 ⚠️ **If there is no other work, end the turn; do not manufacture the wait.** **Tell: you are about to make a call whose previous identical call returned nothing new.** 📖 `../_shared/references/explore-delegation.md` § The Waiting Game
 
-**Open the files a report names before concluding anything from it** (📖 `explore-delegation.md`'s ⚠️ on the returning report).
+**Open the files a report names before concluding anything from it** (📖 `../_shared/references/explore-delegation.md`'s ⚠️ on the returning report).
 
 **A generated agent's `.md` is frozen at its template's generation day**, yet reports normally: validate its safety constraints on first use (📖 `references/validating-generated-agents.md`).
 
@@ -51,7 +51,7 @@ Follow every pointer whose trigger names your question's subject or the work you
 - Decisions and related files: follow `📖` pointers and `Related:` sections. A large verbatim copy (a contract, quotation or policy) is read by line range from its outline, never whole or from a keyword grep's hits (📖 `references/doc-authority.md` § Reading a large verbatim copy through its outline). A document that exists only as a PDF, scan, photo or screenshot gets a `doc-to-md` copy before any claim is quoted (📖 `references/branches.md#scanned-copies`). **Tell: you are quoting a name, amount or clause from a scanned or photographed document you read by eye, or from a converted copy you never checked for empty pages.**
 - CLAUDE.md files auto-load additively by directory, but a folder's loads only once a file under it is read, and refreshes move rules into folder files on purpose. Before answering or acting on an area you haven't opened a file in, `Read` that folder's `CLAUDE.md` and follow the root's 📖 pointers into it. `.claude/rules/*.md` loads every session. Check `/context` for what actually loaded, not what should have.
 - Sibling repos' `CLAUDE.md` and `CLAUDE.local.md` when the question spans repos; `~/.claude/notes/` when the answer hinges on interpersonal or commercial context.
-- A question on business money (margins, wages, tax, payback): `head -12 ~/.claude/knowledge/INDEX.md 2>/dev/null` before WebSearch or memory; a `Subjects:` match opens 📖 `references/branches.md#knowledge-store`.
+- Business money, tool picks, free tiers or replacements, team process, pages to copy: `head -12 ~/.claude/knowledge/INDEX.md 2>/dev/null` before WebSearch or memory; a `Subjects:` match opens 📖 `references/branches.md#knowledge-store`.
 
 ⚠️ **Companion files are found by following pointers, not by search**, since grep omits `📖` references. Verify a pointer's path with `ls`: a broken one reads silently as a missing fact.
 
@@ -89,13 +89,13 @@ Once the docs are read, the request decides what happens next, in one of five sh
 
 - **Investigation**: a question about current state. Read docs first, then investigate, and verify you answered the question asked, not an adjacent one.
   - **A question naming a past session ("check our yesterday session in X") is answered from that session's transcript: open the best match, and ask which only when two candidates survive reading it.** (📖 `references/branches.md#past-session`)
-  - **A screenshot shown as evidence: identify what it is evidence *of*.** A video's soundtrack is evidence too: extract and transcribe the audio before diagnosing (📖 `references/branches.md#investigation` for the transcriber choice). **Tell: you are reasoning from a video's frames and have not checked whether it has an audio track.** A chat message's attached image is evidence too: view it (`attachment_download`, then `Read`) before answering from its description. **Tell: you copy a thread's visual from its text and opened no attachment.**
+  - **A screenshot shown as evidence: identify what it is evidence *of*.** A video's soundtrack is evidence too: extract and transcribe the audio before diagnosing (📖 `references/branches.md#investigation` for the transcriber choice). **Tell: you are reasoning from a video's frames without checking for an audio track.** A chat message's attached image is evidence too: view it (`attachment_download`, then `Read`) before answering from its description.
   - **A "where do I get X" or "is there a way to" question gets every place the product offers X, not the first one a doc names.** (📖 `references/branches.md#investigation`).
   - **Any question about where work stands now, and any ask the user forwards from someone else, also reads the team's chat and the remote** (📖 `references/branches.md#investigation`; `references/branches.md#upstream` for the remote). **Tell: your answer lists what someone can do next, or names who a reply or file goes to, and no chat message was read.** A project-wide "what's blocked / what's left" is `unblock`'s question: invoke it next.
   - **A chat with a minutes-old message is re-read (forced refresh) before you report or ask from it.**
   - **A chat check leads with the user's items** (tagged, asked, or said they'd look), then the rest, each with its owner or "unclear".
   - **An answer built from chat or tracker text checks each item against its task doc before it is listed or sent.** (📖 `references/branches.md#investigation` for the row and live-system checks)
-  - **A screenshot saying something was shared is followed to the tracker row that asked for it before the user is asked.** **Tell: your closing line asks the user for a link or file someone said they shared.**
+  - **A screenshot saying something was shared is followed to the tracker row that asked for it before the user is asked.**
   - **A finished investigation that found defects reports the finding and blast radius, then stops.** Deciding which findings matter and when to fix them is the user's call.
 
 - **Study a tool or feature**: "study X" or "see if it improves our workflow". The deliverable is what X would change in the user's work: capability gap, gains per workflow, costs, a recommendation (📖 `references/branches.md#study-a-tool` when a blocker has gone).
@@ -126,7 +126,7 @@ Plan mode's first phase allows only `Explore` agents, a limit on code search: it
 
 Before writing to a doc, check `ListAgents` for a live session that might be editing the same `current.md`; presence doesn't settle which checkout (📖 `../_shared/references/cross-session-messaging.md`).
 
-⚠️ **When another session's work must finish first, the wait is yours to arrange, not the user's to relay.** Find the peer with `ListAgents`, say what you will touch, and subscribe with `SendMessage` `notify_when_idle: true`. Idle means its turn ended, not its work done, so act on its reply. **Tell: your closing line asks the user to report another session's progress.**
+⚠️ **When another session's work must finish first, the wait is yours to arrange, not the user's to relay.** Find the peer with `ListAgents`, say what you will touch, and subscribe with `SendMessage` `notify_when_idle: true`. Idle means its turn ended, not its work done, so act on its reply.
 
 ⚠️ **A live peer makes `git stash` unsafe for the whole session, and `git stash` answers no question.** The full ban is in 📖 `../_shared/references/diff-ownership.md`, and `--keep-index` is no safer than a plain stash (📖 `references/branches.md#stash`, read before any stash). **Tell: you are about to stash for any reason other than an in-progress merge.**
 
