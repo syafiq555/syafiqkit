@@ -5,6 +5,7 @@ Read this first, then open only the folder whose row matches your question.
 | Folder | Read it when you are asking |
 |---|---|
 | `agent-architecture/` | How generated project agents (`.claude/agents/*.md`) inherit conventions, delegate to sibling skills and get invoked, and how the plugin hands work to cheaper or parallel agents |
+| `design-intake/` | How design, still and motion skills work out what the user wants before building (say the goal back, picture options, few questions); open-ended "what should we build" is the `brainstorming` skill |
 | `doc-condensation/` | Why and how docs get shorter: density against overconstraint, `condense-claude-md`, `condense-task-doc`, `unhobble-instructions`, and their verifier defects |
 | `doc-routing/` | How a session finds and reads task docs and CLAUDE.md companions (domain index, layered reading, `doc_contract.py`, the `--companions` check) |
 | `doc-to-md/` | Converting Word, PDF, scans and photos to Markdown, including the Apple Vision OCR path |
