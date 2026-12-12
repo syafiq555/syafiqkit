@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.578.86
+
+**`/refresh-instructions` is short enough again to reload whole in a long session.** Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.578.85
 
 **`/refresh-instructions` now looks across the whole repo for links to text it moved.** Update with `claude plugin update syafiqkit@syafiqkit`.
