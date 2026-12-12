@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.578.83
+
+**`/motion-clip`'s main instructions fit their 5,000-token limit again.** Update with `claude plugin update syafiqkit@syafiqkit`.
+- 1.578.82's pointer to the new voice-cut and still-animation scripts pushed the skill 16 tokens over, so its last line would drop after a long session. The pointer is shorter now; nothing else changed.
+
 ## 1.578.82
 
 **`/motion-clip` can now animate a character from a still with MAGI-2, and cut a narrated film so a new voice-over re-times every shot.** Update with `claude plugin update syafiqkit@syafiqkit`.
