@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.578.75
+
+**The design-pass checker no longer stops on a folder a reviewer left behind, and a new token lint starter comes with `uiux`.** Update with `claude plugin update syafiqkit@syafiqkit`.
+- `uiux`'s `check-pass.mjs` read every file in the pass folder and quit with "cannot read" when a reviewer's leftover browser profile held a broken link. It now skips unreadable entries.
+- `--screens` now also takes the name of a `check-render --out` folder ("menu"), not only part of the page's address, so a screen can be named by what it is. `--help` says so.
+- When a project has no rule stopping raw colours and tiny text, `uiux` can now copy `scripts/token-lint-starter.mjs` into it. It needs no packages, runs first in the build, and checks only the screens a design pass has cleaned, widened as each next one is cleaned. It came from a driving-school app where it now guards the Home screen.
+
 ## 1.578.74
 
 **Learning an Instagram feed now gets the newest posts, not a window of old ones.** Update with `claude plugin update syafiqkit@syafiqkit`.
