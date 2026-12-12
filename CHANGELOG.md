@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.578.89
+
+**`uiux` can now show and check a Flutter app's screens, not only web pages.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.
+- A native app has no URL, so the screenshot and measuring scripts never ran on one and the pass was reported "unmeasured". Step 0 now points to a recipe that draws the app's real screens to pictures from a throwaway widget test: fake data, real fonts, a phone-sized view. It needs no simulator, server or database.
+- Directions are drawn from the app's own building blocks beside today's screen. Empty, single, long and 20+ lists are drawn too: in the session that found this, the empty-library picture caught a layout crash no test had.
+- The recipe also replaces the design-system probe, which finds nothing in a Dart project, with a few searches for hard-coded colours, sizes and durations.
+
 ## 1.578.88
 
 **The "say the goal first" step reaches three more skills, new animations come with clips to pick from, and a reminder backs it up.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.
