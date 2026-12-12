@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.578.85
+
+**`/refresh-instructions` now looks across the whole repo for links to text it moved.** Update with `claude plugin update syafiqkit@syafiqkit`.
+- After splitting a file, it used to check only the files it was refreshing, so task notes and agent files could keep pointing at the old place.
+
 ## 1.578.84
 
 **`/motion-clip`'s new voice-cut and still-animation scripts are safer to re-run and easier to follow end to end.** Update with `claude plugin update syafiqkit@syafiqkit`.
