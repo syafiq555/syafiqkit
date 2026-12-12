@@ -9,6 +9,8 @@ description: >
 
 # Carousel builder
 
+**Step 0, before any tool call: write one line of text, `Goal: for [who scrolls past it], so they [feel or do]: [the post]`, then start.** A vague ask then gets three rough slide-1 drafts to pick from (📖 `../_shared/references/design-intake.md`); the finished post is checked against that line.
+
 A carousel is a program: one `build.mjs` per post writes HTML slides, a headless browser photographs each `.slide` at the platform's exact size, and the same page is then measured. A copy change is an edit plus a re-run, and a slide that breaks a platform rule cannot leave the folder looking finished, because the run exits 1 and writes `check-NN.png` with the bands tinted red and every offender boxed.
 
 Asked only for the words? Skip the folder setup: write them by § 2's frame paragraph, run the `copy` check below on a `post.txt` if Node is at hand (copy only `scripts/carousel.mjs` and `templates/rules.json`), and offer the build after.

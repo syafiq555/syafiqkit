@@ -6,6 +6,8 @@ description: >
 
 # Product still
 
+**Step 0, before any tool call: write one line of text, `Goal: for [who sees the image], so they [feel or do]: [the still]`, then start.** A vague ask then gets three rough first-still drafts to pick from before the set is built (📖 `../_shared/references/design-intake.md`); the finished still is checked against that line.
+
 A product still is a program, the same way a `motion-clip` film is: one HTML page places real screenshots, a headless browser photographs it at 2x, and any change is an edit plus a re-render. That keeps the pictures true (real pixels, never redrawn UI) and makes a whole series cheap to keep current when the product changes.
 
 ## 1. Decide the slot, the claim and the brand

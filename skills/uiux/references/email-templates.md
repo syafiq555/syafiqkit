@@ -9,7 +9,7 @@ Not here: a marketing newsletter's art direction (`taste`), a still of an app sc
 `app-kit/scripts/draw.mjs` deals app-screen looks (sidebar, top bar, chart sheets), and none of its kinds fits an email. Skip the deal and say so. Directions then come from:
 
 - **Case studies:** email galleries (reallygoodemails.com, milled.com, migma.ai/trending) searched for the email's job ("points expire", "order shipped"), plus two renowned-UX products outside the domain (Duolingo's reminders, Stripe's receipts), each with a URL that was opened.
-- **The five lines** (`SKILL.md` § A design pass ends in a better screen), confirmed by the user before any option is built.
+- **The five lines** (`SKILL.md` § A design pass ends in a better screen): the set the user picked from three, before any option is built.
 
 Render two or three options, score them, and let the user pick.
 

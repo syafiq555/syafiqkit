@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.578.87
+
+**Design, still and motion skills now check what you want before they build.** Update with `claude plugin update syafiqkit@syafiqkit`.
+- Nine skills (`uiux`, `taste`, `impeccable`, `motion-clip`, `product-still`, `carousel-builder`, `emil-animate`, `emil-choreograph`, `emil-design-eng`) open by writing one line, `Goal: for [who], so they [feel or do]: [what]`, before any screenshot, render or edit, even on a precise ask, so a wrong reading is caught before the work.
+- A vague ask ("lets do a motion clip for tiktok", "the ui very not nice") then gets three rough directions to pick from: pictures for new work, words beside today's version for a change, plain sentences instead of design labels, one marked as the recommended pick. Replying "ok" or "you decide" takes that pick and says so.
+- A link or screenshot you send as "nice idea" is watched or read first, and Claude says back what it thinks you like in it before building. A link it cannot open (TikTok, Instagram) gets a plain ask for a screenshot or recording.
+- `/read-summary` writes the goal line itself before handing off, and now sends "is the width consistent" to `uiux`, a video link sent as an idea to `motion-clip`, and a press or animation that feels off to the Emil skills.
+- `uiux` and `taste` offer three direction sets for a redesign, where they used to offer one and wait for a yes.
+- Tested on five of your own past requests in fresh sessions: 4 of 5 passed in the last round. The miss (a button-press tweak that edited without the goal line) has a wording fix that is not yet re-tested. Full rule: `skills/_shared/references/design-intake.md`.
+
 ## 1.578.86
 
 **`/refresh-instructions` is short enough again to reload whole in a long session.** Update with `claude plugin update syafiqkit@syafiqkit`.

@@ -1,0 +1,58 @@
+# Design Intake: Catch What They Want Before Building
+
+Read by every design, still and motion skill (`uiux`, `taste`, `impeccable`, `motion-clip`, `product-still`, `carousel-builder`, `emil-animate`, `emil-choreograph`, `emil-design-eng`) before the first pixel, frame or line of styling.
+
+People asking for design work are often not good with words, and a few words undersell what they picture (the owner, 13/12/2026: "sometimes they are not that good with words in order to give the best result"). A client who could not describe the video style he wanted settled it in one message by sending a TikTok link. So find out what they want cheaply: show rather than ask.
+
+Not here: what to build at all, while the product itself is still open, is `brainstorming`'s. A screen someone else will design is `design-handoff`'s.
+
+## 1. Say the goal back, always {#goal-line}
+
+**Step 0, before any tool call that captures, renders, downloads, measures or edits** (reading the task docs may come first), write one line of text in this shape. Each skill carries this line at its top as "Step 0, before any tool call", because a rule met only in this file came too late in testing: three sessions read this file and still captured first.
+
+> **Goal:** for [who sees it], so they [feel or do the one thing]: [what you will make or change].
+
+("Goal: for a driving school's TikTok followers, so they want to book a lesson within 20 seconds: a 9:16 clip of the booking flow.") Both halves are required: a line that says only the change ("the press eases over 100 ms, making it quicker") names no person and no feeling, and fails. Write it before any rendered directions; a line that appears only in the final report is late. It holds for a precise ask too ("make this button 8 px smaller" still gets "so the row stops wrapping on phones"), because a wrong goal caught in one line costs nothing and one caught after the build costs the build. These are the "single message" and "desired behaviour" fields of a creative brief, which practitioners keep even for a small update ([Shopify on creative briefs](https://www.shopify.com/blog/creative-brief): "Even if you have an existing piece of creative that simply needs an update... a creative brief is still important").
+
+Write it once per request, in the user's language, and again only when the goal changes; `read-summary` writing it before a hand-off counts, so the owner skill does not repeat it. A half you had to guess carries "(guess)", so a user who answers "ok" knows what they agreed to. The line is a statement, not a question: write it and carry on unless the ask is vague (below). A half you cannot fill from the request and the chat is your first question.
+
+## 2. Precise or vague {#precise-or-vague}
+
+**Precise**: the ask names the thing and the change (this button, slide 3, the intro; its size, colour, words, timing). After the goal line, build. An example to copy is precise about the look but not about which part they liked, so it takes § 4's say-back first.
+
+**Vague**: new work whose look or feel is unstated ("lets do a motion clip for tiktok", "the ui very not nice, redesign"), or a change described only by a feeling ("make it better", "lagi best"). Lovable's builder uses the same test: it "doesn't ask about the look when your prompt already describes it" ([Lovable prompting docs](https://docs.lovable.dev/prompting/prompting-library)). A vague ask gets § 3 before any build.
+
+## 3. A vague ask: show directions, ask little {#directions}
+
+In one `AskUserQuestion`, after the goal line (when that tool is unavailable or refused, put the same directions and questions in the reply and stop there; that is the normal fallback, not a failure):
+
+- **Three directions, never more than four, each different in kind** (not three shades of one idea). NN/g recommends "a minimum of 3 different design alternatives... 5 is probably the maximum" ([parallel design](https://www.nngroup.com/articles/parallel-and-iterative-design/)); past four, people can no longer say how the options differ.
+- **Pictures for new work** (a new screen, page, video, still or carousel). **A change to something that already exists may use plain-word options, with the current version shown beside them** (the owner's call, 13/12/2026). Words are where it got lost; the picture settles it.
+- **Keep them rough.** A style tile, a wireframe-level render, one style frame per video direction plus the storyboard as a list, never three finished comps. Fully built options make people stitch parts together into a "Frankencomp" ([Samantha Warren, Style Tiles](https://alistapart.com/article/style-tiles-and-how-they-work)); video studios show style frames and a storyboard before any animatic ([Boords](https://boords.com/blog/the-seven-steps-of-animation-production)).
+- **Invite a mix**: "or take A's colours with C's type". In NN/g's study the merged design beat the best single one.
+- **At most three questions**, only ones the request and chat leave open, each carrying an example or a picture rather than an abstract word ("friendly like this, or friendly like that?"). The cap is judgement, not a measured number; what is measured is dropping whatever the chat already answers.
+
+- **Plain words only, in the user's own language and register.** Each option is a picture plus one sentence they could say back ("calm and white, like a clinic"). Internal labels (the five direction lines, scores, rubric words) stay with you. Whatever they need to choose sits in the question text, never only in a preview, and the reply format is theirs: "just say 'the second one', or 'the first but darker'". NN/g's heuristic: "Use words, phrases, and concepts familiar to the user, rather than internal jargon" ([ten heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/)).
+- **Mark one direction as your pick**, with a one-line reason.
+
+Wait for the pick before building the real thing. **"ok", "whatever you think" or "you decide" accepts your marked pick**: say so in one line ("going with B because it reads fastest on a phone; say if you want A") and build it rough first, so a wrong guess stays cheap. An answer to only some questions settles those; the rest take your stated default.
+
+A clip refresh is the same case in `motion-clip`: ask what the viewer should take away before touching its capture script (incident: `../../motion-clip/references/brief-research.md#refresh`).
+
+## 4. An example they send is the strongest brief {#examples}
+
+A link, screenshot or video the user sends outranks their words. Look at it (download a video and watch the frames; read a screenshot as a rendered thing), then say back **what specifically you think they like in it** (the pace, the hook, the colour, the captions) and what you will not copy (its brand, its music), then wait for their yes or correction before the real build: their "nice" is the vaguest word in the request. Route by what the example is for (a screen, a page, a clip, a still), not by the site it came from. A link that will not open (TikTok, Instagram and Reddit block bots): say so plainly and ask for a screenshot, a screen recording or one sentence on what caught their eye. The goal line written before you open it may name the example ("like the clip you sent"). When they gave no example and the ask is vague, one of your questions may ask for one: "got any video or page you like? send me the link". Studios routinely ask for examples and pair each adjective with one (Warren, above).
+
+## 5. When nobody can answer {#headless}
+
+A headless, scheduled or `/goal` run writes the goal line and the directions into its report, picks the one that best fits the goal, says why in one line, and proceeds. Never stall waiting for an answer that cannot come.
+
+## Where the pictures come from {#pictures-per-skill}
+
+| Skill | Rough directions as |
+|---|---|
+| `uiux`, `impeccable` | Three quick renders of the key screen, or annotated captures of three reference products |
+| `taste` | The five direction lines (product, character, world, moments, signature) per option, with one hero capture each |
+| `motion-clip` | One style frame per direction (render one beat) plus its story table as a list |
+| `product-still`, `carousel-builder` | A draft of the first still or slide 1 per direction, rendered at its real slot size |
+| `emil-animate`, `emil-choreograph`, `emil-design-eng` | Words naming a feel plus a reference everyone knows ("snappy like the iOS sheet", "soft like Linear's menus"); a picture rarely helps motion, a reference does |

@@ -6,4 +6,4 @@ Also run, on any screen a customer sees, the app-screen inspector (`../app-kit/s
 
 They catch different things: the critique judges the flow, the inspector what a first glance misses (contrast, foreign field labels, a control that reads as disabled). `uiux`'s routing (§ First decide which job this is in `../SKILL.md`) sends a whole job to either only when it is named, so `taste` was left out three times (2026-10-20, 2026-11-08, 2026-11-10: "how do u know taste is not ? probably got something can improve also"), and each time it found real defects once run.
 
-Use `AskUserQuestion` for genuine branches and inline prose for one direction to confirm. Mockups go in the reply above the question and again in the option `preview`, since either surface can fail to render (📖 `brainstorming` Step 4).
+Use `AskUserQuestion` for the pick among the three direction sets, each named in one plain sentence the user can picture. Mockups go in the reply above the question and again in the option `preview`, since either surface can fail to render (📖 `brainstorming` Step 4).

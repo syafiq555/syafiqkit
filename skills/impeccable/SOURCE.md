@@ -13,6 +13,7 @@ Vendored from Impeccable by Paul Bakaus: https://github.com/pbakaus/impeccable (
 - `SKILL.md` frontmatter `description` re-applied at 4.10.0 with `foundations`, `shot` and `doctor` added to its command list; later cut to syafiqkit's 350-character description limit (1.510.0), so a refresh re-applies the short form, not upstream's.
 - `reference/critique.md` and `reference/new-work.md`: the `product-reviewer` routing and the regex-only-on-component-source notes above were re-applied at 4.10.0 (upstream did not cover them).
 - `reference/critique.md`, the Assessment B exit-code bullet: one sentence on scanning a signed-in page (`detect` takes no storage state and `--cdp` neither navigates nor resizes, so start a debug-port Chromium with the saved login first). Added 22/11/2026 after an Assessment B agent had to work that out.
+- `SKILL.md`: one bold "Step 0" paragraph added on 13/12/2026 after the opening paragraph, above "Core principles:", pointing at syafiqkit's `../_shared/references/design-intake.md` (one `Goal: for [who], so they [feel or do]: [what]` line before any tool call, three rough directions for a vague ask). Not upstream; re-apply on a re-copy.
 - Everything else (scripts, the other references, data) is byte-identical to the commit above.
 
 ## The launcher

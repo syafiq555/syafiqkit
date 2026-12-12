@@ -6,6 +6,8 @@ description: >
 
 # Motion clip
 
+**Step 0, before any tool call: write one text line, `Goal: for [who watches], so they [feel or do]: [the film]`.**
+
 A clip is a program, not a recording: one function draws the exact frame at any time `t`, a headless browser photographs each frame, and ffmpeg joins them. Render one moment, look, fix, re-render.
 
 The engine needs only pictures and a story. Three frames cover most films:
@@ -28,10 +30,9 @@ A voice-over, spoken captions or a depth background need the local tools, instal
 
 ## 1. Brief before pixels
 
+**Vague ask or clip refresh (not a script patch): one `AskUserQuestion`, three rough style-frame directions, sound, length, devices** (📖 `../_shared/references/design-intake.md`).
+
 A personal film (anniversary, birthday, family) is `none` with full-frame `photos`: 📖 `references/premium-motion.md#photo-film` before writing the story. A film with no pictures (a logo animation, a type-only teaser) leaves out `screens` and runs on the hook, a stat and the lockup. **A feature announcement or what's-new clip in a casual register asks "real screens or drawn pieces?" in the same `AskUserQuestion`; drawn pieces means 📖 `references/illustrated-announcement.md` and no step 3 captures.**
-
-A request to refresh, re-record or improve an existing clip starts here too, not with a patch to its capture script: what the viewer should take away, sound (silent, music, voice), length and devices go to the user in one `AskUserQuestion` before research, since each answer reshapes the story (incident: 📖 `references/brief-research.md#refresh`).
-
 Make a clip folder outside any product repo with `docs/brief.md`: who is watching, the one idea to leave with, the feeling, visual rules (brand colours, fonts, what's banned, and any opening or closing card the user's own instructions require on files sent outside the team, which then go in the story table as beats rather than as options; studio credit and end card: 📖 `references/premium-motion.md#studio-credit`), a timed story table, and an "open" list. Twenty seconds usually fits about five beats: a hook in a few large words, the product by 3 s, two or three real actions or images of what it does, one number, then logo and call to action, built from the film's own picture (📖 `references/premium-motion.md#ending`).
 
 Every claim on screen must be true. The number beat is the trap: sessions invent metrics. Never invent a metric: use a citable fact (a limit in the code, a figure on the product's site, a number someone gives you), write its source in the brief, and drop the number beat without one. A claim must stay true while the clip circulates: "coming soon" or a date forces a re-render once it passes. Write the call to action as it will read after launch ("on iOS and Android"); a dated line needs a stale-date note in the brief.

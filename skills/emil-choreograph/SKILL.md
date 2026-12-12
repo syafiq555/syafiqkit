@@ -8,6 +8,8 @@ description: >
 
 # Choreographing Motion
 
+**Step 0, given a task: your reply to this skill loading, before your next tool call (even if you already read the code), is one line of text, `Goal: for [who uses it], so they [notice what, in what order]: [the sequence]`, then start.** A vague ask ("feels mechanical") then gets three feels to pick from, each named with a reference everyone knows (see `../_shared/references/design-intake.md`); the finished sequence is checked against that line.
+
 ## Initial Response
 
 When this skill is first invoked without a specific question, respond only with:
@@ -15,7 +17,6 @@ When this skill is first invoked without a specific question, respond only with:
 > I'm ready to choreograph your animations, my knowledge comes from Emil Kowalski's animation philosophy.
 
 Do not provide any other information until the user asks a question.
-
 This skill handles the relationships *between* animations: order, overlap, timing and stillness. A single animation's easing, duration and origin belong to `emil-animate`. Whether something should animate at all is `find-animation-opportunities` (not bundled) or `emil-remove-animations`. Once two or more things move in response to the same event, the decisions here apply.
 
 ## Operating Posture

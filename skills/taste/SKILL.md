@@ -15,6 +15,8 @@ hooks:
 
 # tasteskill 2.5
 
+**Step 0, before any tool call: write one text line, `Goal: for [who visits], so they [feel or do]: [the page]`** (`<skill>/../_shared/references/design-intake.md`).
+
 App screens and a shop's storefront home belong to `uiux`, which owns the app-screen kit and may borrow `photos.mjs` and `shoot.mjs` from here.
 
 **Asked only to review (another skill's design pass, `done`'s Design row): build nothing.** A public page gets `scripts/consistency.mjs <url>` and `scripts/copy-lint.mjs <file> --kind <kind>`, findings reported, not fixed; a screen inside an app or a shop's storefront gets `../uiux/app-kit/scripts/inspect.mjs --app <page>` and `lint.mjs --app <changed files>` instead, since this skill's checks score a shop on marketing-page rules.
@@ -101,7 +103,7 @@ Read `copy.md`, `copy-voice.md`, `system.md`, `layout-v4.md` and `sections.md` i
    markup and classes, the kit copied to `public/assets` and loaded there as plain files. A Next.js
    brief builds a static export (`output: 'export'`), checked on its built page (`--root out`).
 
-1. **Read the brief.** When the brief is a complaint (the paragraph on complaints above), run `cat <skill>/../uiux/references/composition-moves.md` first and write down the symptom, its mapped move and the section that carries it (with its `data-move` when the move staggers, crops or overlaps). A complaint about an existing page (AI-looking, boring, "not nice") also gets five direction lines (product, character, world, moments, signature; `<skill>/../uiux/references/ai-look-tells.md` § Naming a direction; pick the signature from `sed -n '/{#identity}$/,/{#examples}$/p' <skill>/../uiux/references/redesign-recipe.md`, within the nine rules and the kind's limits): show them and stop for the user's yes before anything is dealt or edited. A fresh build from a brief runs straight through, and a run nobody can answer (headless, `/goal`, scheduled) states them in its report and proceeds. Write down the kind (section 1), what is sold, who buys it, the one main
+1. **Read the brief.** When the brief is a complaint (the paragraph on complaints above), run `cat <skill>/../uiux/references/composition-moves.md` first and write down the symptom, its mapped move and the section that carries it (with its `data-move` when the move staggers, crops or overlaps). A complaint about an existing page (AI-looking, boring, "not nice") also gets three sets of five direction lines, each different (product, character, world, moments, signature; `<skill>/../uiux/references/ai-look-tells.md` § Naming a direction; pick the signature from `sed -n '/{#identity}$/,/{#examples}$/p' <skill>/../uiux/references/redesign-recipe.md`, within the nine rules and the kind's limits): show them and stop for the user's pick before anything is dealt. A fresh build whose look is unstated offers three such direction sets, one with a pinned look runs straight through, and a run nobody can answer (headless, `/goal`, scheduled) states them in its report and proceeds. Write down the kind (section 1), what is sold, who buys it, the one main
    action (the transaction: Book a room, Order a cake, Start a free trial; a place with neither:
    Get directions) and the real material: logo, screens, photographs, prices, address, hours.
    For a layout idea from outside the template, open one or two galleries in

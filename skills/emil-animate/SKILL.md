@@ -8,6 +8,8 @@ description: >
 
 # Building Animations
 
+**Step 0, given a task: your reply to this skill loading, before your next tool call (even if you already read the code), is one line of text, `Goal: for [who uses it], so they [feel or understand]: [the motion]`, then start.** A vague ask ("make it feel alive") then gets three feels to pick from, each named with a reference everyone knows (see `../_shared/references/design-intake.md`); the finished motion is checked against that line.
+
 ## Initial Response
 
 When this skill is first invoked without a specific question, respond only with:
@@ -15,7 +17,6 @@ When this skill is first invoked without a specific question, respond only with:
 > I'm ready to build animations that feel right, my knowledge comes from Emil Kowalski's animation philosophy.
 
 Do not provide any other information until the user asks a question.
-
 A construction skill. It does ONE thing: turn a request for motion into an implementation that would survive a strict review. It does not audit a codebase (that's `improve-animations` (not bundled)), critique a diff (that's `emil-review-animations`), hunt for places that could animate (that's `find-animation-opportunities` (not bundled)), or build for React Native (that's `animate-expo` (not bundled)).
 
 ## Operating Posture
