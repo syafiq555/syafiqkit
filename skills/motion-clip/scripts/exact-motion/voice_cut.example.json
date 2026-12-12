@@ -1,0 +1,19 @@
+{
+  "words": "words.json",
+  "fps": 30,
+  "size": [1080, 1920],
+  "tail": 2.8,
+  "logo": {"image": "assets/logo.png", "text": "BRAND"},
+  "end_card": {"title": "BRAND", "lines": ["Area, City"], "button": "WhatsApp 01x-xxx xxxx"},
+  "subtitles": {"y": 1170, "fix": {"misheardword": "rightword"}, "skip": []},
+  "red_banners": ["MISTAKE = FAIL"],
+  "shots": [
+    {"at": "first words of the hook", "clip": "clips/opening.mp4", "from": 0.3, "to": 3.0, "banner": "THE QUESTION\nON SCREEN", "no_subs": true},
+    {"at": "second line starts here", "still": "stills/scene.jpg", "zoom": [1.0, 1.12], "pan": [0, 0]},
+    {"at": "step one", "clip": "clips/step.mp4", "banner": "1 STEP", "banner_at": "one"},
+    {"at": "step two", "clip": "clips/step2.mp4", "banner": "1 STEP · 2 STEP"},
+    {"at": "the mistake", "clip": "clips/fail.mp4", "from": 1.0, "to": 4.0, "flash": 3, "banner": "MISTAKE = FAIL"},
+    {"at": "most people fail", "freeze": "clips/fail.mp4", "t": 3.5, "tint": [220, 30, 30, 0.08]},
+    {"at": "the closing line", "still": "stills/closing.jpg", "zoom": [1.0, 1.1]}
+  ]
+}

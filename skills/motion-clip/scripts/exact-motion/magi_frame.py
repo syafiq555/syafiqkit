@@ -21,7 +21,7 @@ import uuid
 
 API = "https://api.sand.ai"
 TASKS = "/compatible/ark/api/v3/contents/generations/tasks"
-WAITING = ("queued", "running", "pending")
+FINAL = ("succeeded", "failed", "expired", "cancelled", "canceled")
 
 
 def key():
@@ -31,7 +31,8 @@ def key():
 
 def request(method, path, body=None, ctype="application/json"):
     req = urllib.request.Request(API + path, data=body, method=method,
-                                 headers={"Authorization": f"Bearer {key()}", "Content-Type": ctype})
+                                 headers={"Authorization": f"Bearer {key()}", "Content-Type": ctype,
+                                          "User-Agent": "syafiqkit-motion-clip/1"})
     try:
         with urllib.request.urlopen(req, timeout=300) as r:
             return json.loads(r.read() or b"{}")
@@ -41,9 +42,9 @@ def request(method, path, body=None, ctype="application/json"):
 
 def upload(path):
     boundary = uuid.uuid4().hex
-    data = pathlib.Path(path).read_bytes()
-    body = (f"--{boundary}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"{pathlib.Path(path).name}\"\r\n"
-            f"Content-Type: application/octet-stream\r\n\r\n").encode() + data + f"\r\n--{boundary}--\r\n".encode()
+    file = pathlib.Path(path)
+    body = (f"--{boundary}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"{file.name}\"\r\n"
+            f"Content-Type: application/octet-stream\r\n\r\n").encode() + file.read_bytes() + f"\r\n--{boundary}--\r\n".encode()
     return str(request("POST", "/v1/assets", body, f"multipart/form-data; boundary={boundary}")["id"])
 
 
@@ -51,9 +52,9 @@ def poll(tid):
     for attempt in range(4):
         try:
             return request("GET", f"{TASKS}/{tid}")
-        except SystemExit:
+        except (SystemExit, OSError, ValueError):
             if attempt == 3:
-                raise
+                raise SystemExit(f"polling keeps failing; the task is paid, fetch it later with --resume {tid}")
             time.sleep(15)
 
 
@@ -81,10 +82,10 @@ def main():
     while True:
         time.sleep(10)
         st = poll(tid)
-        if st["status"] not in WAITING:
+        if st.get("status") in FINAL:
             break
         if time.time() > deadline:
-            raise SystemExit(f"still {st['status']}; resume later with --resume {tid}")
+            raise SystemExit(f"still {st.get('status')}; resume later with --resume {tid}")
     if st["status"] != "succeeded":
         raise SystemExit(f"{st['status']}: {st.get('error')}")
     urllib.request.urlretrieve(st["content"]["video_url"], a.out)

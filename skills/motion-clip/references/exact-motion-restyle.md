@@ -1,6 +1,6 @@
 # Exact motion, then AI restyle {#exact-motion}
 
-For a film whose subject must move correctly (a car doing a driving-test manoeuvre, parking, a hill start) in a polished 3D look. The browser engine draws screens, not a car on a test circuit, and AI video alone draws the move wrong. Measured 12/12/2026 on a Malaysian driving-school explainer: Google Flow, asked for a three-point turn, drove the car over the lines and ended facing the wrong way; given a start and an end frame, the car barely moved. AI video is good at the look and bad at a precise path.
+For a film made from generated or rendered clips rather than the browser engine: a subject that must move correctly (a car doing a driving-test manoeuvre, parking, a hill start) in a polished 3D look, characters animated from a still, and any such clips cut to a narrated voice-over (§ Cutting to a voice-over). The browser engine draws screens, not a car on a test circuit, and AI video alone draws the move wrong. Measured 12/12/2026 on a Malaysian driving-school explainer: Google Flow, asked for a three-point turn, drove the car over the lines and ended facing the wrong way; given a start and an end frame, the car barely moved. AI video is good at the look and bad at a precise path.
 
 ## The method
 
@@ -13,18 +13,30 @@ Compute the motion, render it plain, then let AI change only the look. Scripts i
 5. **Check every restyle for direction, frame by frame**, against its plain render: which end of the car leads, forward or reverse. In the first test one low-angle shot came back with the car turned round. Glowing headlights and red tail lights on the plain car (built into `scene_multicam.py`) fixed it: 10 of 10 later restyles kept the right end in front. A flipped shot is re-run or dropped, never used.
 6. **Cut** with `cut.py`: a tab-separated plan (file, start, duration, banner, colour, `flash`), a banner image per shot drawn with PIL (this ffmpeg build may lack `drawtext`), a red wash that blinks for a fail moment, then one joined file. Sound, voice and music come after, through the main skill's steps 4 to 6. A narrated film is cut by `voice_cut.py` instead (§ Cutting to a voice-over).
 
+**Before any MAGI-2 call** (`magi.py` or `magi_frame.py`), tell the user that each picture or clip is uploaded to Sand AI and what the batch costs (shots × seconds × US$0.08, or US$0.05 by batch), and get a yes. Run one shot first and check it before the rest. The key is the user's own: a Sand AI account with prepaid balance, its key in `$SAND_API_KEY` or `~/.config/sand-ai/key`.
+
 Characters and close-ups that need no exact path (hands on the gear lever, a nervous student) are animated from a still in the film's look with `magi_frame.py`: the still is the first frame and the prompt says only what moves. `magi.py` cannot do this, since MAGI-2's native route takes references only; the script uses Sand AI's Ark-compatible route (`role: first_frame`, https://platform.sand.ai/docs/ark-generations/). Measured 13/12/2026: 4 s at 1080x1920 takes about 6.5 minutes, US$0.08 a second, and faces, outfits and props held across the clip on a stylised 3D still. The task id is saved as `<out>.task` before polling, so `--resume <id>` fetches a paid clip after a dropped connection instead of paying again. Pick the still by how the move will read from its camera: a head turn shot from the back seat reads backwards (facing the lens looks like looking back), so a look-back shot starts from a side-on still. Only the moving vehicle needs steps 2 to 5.
 
 ## Cutting to a voice-over {#voice-cut}
 
 `cut.py` takes fixed durations, which suits a silent sequence. A narrated film is cut with `voice_cut.py`, where every shot starts on a spoken phrase from the narration's word timings, so a re-recorded voice re-times every cut, banner and sound cue with no hand edits:
 
-1. Transcribe the final voice with word timings: `$PY -c "import json,mlx_whisper; json.dump(mlx_whisper.transcribe('voice.mp3', path_or_hf_repo='mlx-community/whisper-large-v3-turbo', word_timestamps=True, language='ms')['segments'], open('words.json','w'))"` (`PY` is the local venv from the main skill's step 0; set `language` to the narration's).
-2. Write `plan.json` (keys in the script's header): one shot per spoken phrase, each a clip (a restyled video or frame folder, with `from`/`to` seconds), a still with a slow zoom, or a freeze frame; `banner` and `banner_at` for the on-screen line; `red_banners` for fail lines; `subtitles.fix` for words the transcriber mishears; `logo` and `end_card` for the brand. Write `"at"` as `"new wording|old wording"` while a voice is being re-recorded, so both resolve.
-3. `ONLY=1,15.5 python3 voice_cut.py plan.json out` renders check stills; without `ONLY` it renders every frame plus `out/timeline.json`. A banner that starts with the previous shot's banner carries over without sliding in again, which keeps a numbered list readable across cuts under a second.
-4. `python3 voice_cues.py out/timeline.json voice48.wav cues.json`, then the main skill's `score.py` and loudnorm (step 4): a whoosh per cut, a chime per banner, an alert per red banner, the voice ducking the music.
+1. Transcribe the final voice with word timings into `words.json`, Whisper's `segments` list with words. On Apple Silicon: `$PY -c "import json,mlx_whisper; json.dump(mlx_whisper.transcribe('voice.mp3', path_or_hf_repo='mlx-community/whisper-large-v3-turbo', word_timestamps=True, language='ms')['segments'], open('words.json','w'))"`. Elsewhere, faster-whisper's `transcribe(..., word_timestamps=True)` segments give the same `start`, `end`, `text` and `words` fields once converted to dicts. `PY` is the local venv from the main skill's step 0; set `language` to the narration's.
+2. Write `plan.json`, starting from `voice_cut.example.json` (every key is in the script's header): one shot per spoken phrase, each a clip (a restyled video or frame folder, with `from`/`to` seconds), a still with a slow zoom, or a freeze frame; `banner` and `banner_at` for the on-screen line; `red_banners` for fail lines; `subtitles.fix` for words the transcriber mishears; `logo` and `end_card` for the brand. Write `"at"` as `"new wording|old wording"` while a voice is being re-recorded, so both resolve.
+3. Before rendering, show the user the shot list (each phrase, its clip or still, its banner) and get a yes, as the main skill's storyboard step does for an engine film. `ONLY=1,15.5 python3 voice_cut.py plan.json out` renders check stills; without `ONLY` it renders every frame plus `out/timeline.json`. A banner that starts with the previous shot's banner carries over without sliding in again, which keeps a numbered list readable across cuts under a second.
+4. Sound and the finished file, from the clip folder (`SK` = this skill's `scripts/` folder):
 
-Proven on a 77 s Malay explainer (27 shots, 13/12/2026): swapping the voice moved all 27 cuts with no plan edits.
+```
+ffmpeg -i voice.mp3 -ar 48000 -ac 1 -sample_fmt s16 voice48.wav
+python3 $SK/exact-motion/voice_cues.py out/timeline.json voice48.wav cues.json
+python3 $SK/score.py cues.json score_raw.wav
+ffmpeg -i score_raw.wav -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -y score.wav
+ffmpeg -framerate <the plan's fps, 30 by default> -i out/f_%05d.jpg -i score.wav -map 0:v -map 1:a -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a aac -b:a 256k -ac 2 -shortest -movflags +faststart film.mp4
+```
+
+The cues give a whoosh per cut, a chime per banner, an alert per red banner, and the voice ducking the music. Open frames from the finished file, listen to it, then make the share copy and cover as the main skill's step 6 says. `render.mjs verify` reads an engine story, so it does not apply here.
+
+Measured on one film, a 77 s Malay explainer (27 shots, 13/12/2026): swapping the voice moved all 27 cuts with no plan edits.
 
 ## Shot grammar for a manoeuvre {#shot-grammar}
 

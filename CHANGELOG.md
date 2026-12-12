@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.578.84
+
+**`/motion-clip`'s new voice-cut and still-animation scripts are safer to re-run and easier to follow end to end.** Update with `claude plugin update syafiqkit@syafiqkit`.
+- Re-rendering a film with a shorter voice no longer leaves the old film's last frames in the folder, and a clip you re-render is extracted again instead of reusing its old frames.
+- Before any MAGI-2 clip, the guide now has Claude tell you the cost and that your picture goes to Sand AI, and make one test clip before the rest. It also shows you the shot list for a yes before rendering.
+- The guide gives every command from voice to finished MP4, and a starter plan ships as `voice_cut.example.json`.
+- On machines without Arial or DejaVu, text now renders at the right size. A network drop while waiting for a MAGI-2 clip no longer loses the paid clip.
+
 ## 1.578.83
 
 **`/motion-clip`'s main instructions fit their 5,000-token limit again.** Update with `claude plugin update syafiqkit@syafiqkit`.
