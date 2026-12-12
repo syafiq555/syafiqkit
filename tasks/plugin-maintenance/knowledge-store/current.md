@@ -1,11 +1,11 @@
 <!--LLM-CONTEXT
-Status: ✅ 1.578.12 shipped (09/12/2026); 1.578.61 widens the read-summary gate to tool-choice and team-process questions (11/12/2026); 97 notes from three feeds and one research note
+Status: ✅ 1.578.12 shipped (09/12/2026); 1.578.76 makes the gate topic-free: the index Subjects line is read on demand (12/12/2026); 97 notes from three feeds and one research note
 Domain: plugin-maintenance / knowledge-store; not here: a designer's feed feeding uiux's redesign recipe → external-guidance
 Gotchas (critical; full list in ## Gotchas below):
   - Agent fact-check verdicts are snippet-level leads: 3 of 5 hand-checked DIFFERS were wrong (09/12 and 11/12/2026)
   - The store holds third-party content and lives in `~/.claude/knowledge/`, never in this public repo
 Related: tasks/plugin-maintenance/external-guidance/current.md (learn-designer, the sibling feed skill); tasks/plugin-maintenance/doc-routing/current.md (how read-summary finds docs)
-Last updated: 2026-12-11
+Last updated: 2026-12-12
 -->
 
 # syafiqkit: knowledge store for creator feeds
@@ -30,7 +30,7 @@ Last updated: 2026-12-11
 | Plain-markdown index, grep, no embeddings | Under ~500 notes one grep is enough and an index has nothing to go stale; Claude Code's own memory is an index plus topic files read on demand. Revisit past 500 notes or when questions stop sharing words with titles |
 | A note keeps the principle plus ONE example and at most one claim to check, never every figure (user, 09/12/2026) | The goal is how to think about a situation; a table of numbers goes stale and buries the idea. A post that is only a news figure is not filed. The 54 first notes were rewritten this way (53 kept, 1 removed), 27% smaller overall and 40% smaller outside the unchanged verdict lists |
 | Each note carries `use_when`, `as_of`, `source_kind`, `verification`, `status` | Provenance and a relevance line are what a later reader needs to decide whether and how far to trust a note |
-| Gate: one inline bullet in `read-summary`'s Reading Order (`head -12` the index, before WebSearch or memory) and a `Subjects:` line in the index header | A short pointer to a reference failed 3 of 3 fresh runs; the bullet naming the moment (before WebSearch or memory) worked 2 of 2 and skipped a code question. The subject list lives in the header, but the bullet also names the question kinds, so a feed on a new kind needs the bullet widened too (11/12/2026: the 30 developer-tool notes were unreachable until it was) |
+| Gate: the index's `Subjects:` line is read on demand, by one inline bullet in `read-summary`'s Reading Order (any how-to, choose, price or design question) and by one bullet in the user's global `CLAUDE.md` that fires it outside a project (Syafiq, 12/12/2026); no question kinds are listed anywhere | A short pointer to a reference failed 3 of 3 fresh runs; the bullet naming the moment (before WebSearch or memory) worked. A list of question kinds had to be widened per feed (11/12/2026: the 30 developer-tool notes were unreachable until it was), and a plain logo question never opened the store at all. Headless `claude -p --model haiku`, 2 runs of 5 questions: before, 0 of 6 knowledge questions opened the store; with the global bullet, 6 of 6 did and 4 of 4 controls (a git question, a recipe) skipped it; a temporary new topic added only to `Subjects:` plus one note was found. A SessionStart hook also scored 6 of 6 and was dropped: Syafiq prefers CLAUDE.md |
 | The store may answer tool and process questions, never how a project's own code, deploys or screens work now (user chose widening, 11/12/2026) | The earlier header rule ("never for code, deploys, UI") blocked the developer notes |
 | A URL inside a note is not a page the session saw | A test answer cited a note's old agent-checked URL as its own source |
 | `Check later` is the one claim the Example's figure rests on (or a real-world input to a modelled one); the agent verdict list keeps only that line; a model note's Principle ends with one sentence naming the calculation's shape (user, 09/12/2026) | The earlier shape verified a side fact, left 77 verdicts describing claims the note no longer states, and lost the recipe a session needs to rebuild a break-even. Notes with no matching claim say `- none (no claim checked behind the example)` and carry no verdict list. Notes shrank from 2,776 to 1,405 bytes on average |
@@ -47,7 +47,8 @@ Last updated: 2026-12-11
 | A reframed claim in an Example | A rewrite turned "cost of matching the RM3,400 floor for 20 staff" into "cost of raising the floor". Check a sample of rewritten Examples against the old note's wording, not only its numbers |
 | Transcriber started before retries | `transcribe.py` takes only the files present at start; rerun it on the late ones |
 | `read-summary` sits near its 5,000-token limit (4,943 on 11/12/2026) | Any growth in that file pushes its tail past compaction: move text to `references/` or cut first |
-| A feed on a new subject | Add it to the index header's `Subjects:` line when filing (step 7), and widen the `read-summary` bullet if it names no such kind of question |
+| A feed on a new subject | Add it to the index header's `Subjects:` line when filing (step 7); nothing else, since no skill lists question kinds any more |
+| Testing an unreleased plugin change headless | `claude -p --model haiku --plugin-dir <checkout>` loads the checkout instead of the installed cache copy; count `tool_use` inputs naming `knowledge` in `--output-format stream-json --verbose`. Back up `INDEX.md` before adding a test topic and restore it, since an interrupted run leaves the fixture in the real store |
 | A headless test of `read-summary` writes | A run found a note wrong at its primary source and set `needs-recheck` on the real store despite `--disallowedTools "Edit" "Write"`, and another ran a command on a server. Deny `remote` and `ssh`, and expect store writes through `Bash` |
 
 ## Next Steps {#next-steps}

@@ -33,7 +33,7 @@ The types fit a business-explainer feed. Another kind of feed (recipes, fitness,
 
 `INDEX.md` is a header, then `## Notes` and one line per note, newest `as_of` first: `as_of | creator/id | status | type | title | use_when | [topics]`. Rebuild the lines with `python3 -I <skill base directory>/scripts/build-index.py` (it keeps the header and rewrites everything under `## Notes`), never by hand.
 
-The `Subjects:` line decides what the store covers, but `read-summary` § Reading Order only reads it for the kinds of question it names there (business money; what to use or copy; team process), so a feed outside those kinds is not opened automatically until that `read-summary` bullet is widened through `update-plugin`. On a first run create `~/.claude/knowledge/INDEX.md` with this header:
+The `Subjects:` line decides what the store covers and is what a session reads to decide whether to open it (`read-summary` § Reading Order greps it for any how-to, choose, price or design question), so a feed on a new subject needs only its entry here and no skill edit. On a first run create `~/.claude/knowledge/INDEX.md` with this header:
 
 ```
 # Knowledge index

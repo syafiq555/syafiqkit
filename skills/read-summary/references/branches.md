@@ -40,6 +40,8 @@ An auto-summary's action item naming a screen, button or field is checked agains
 
 A how-to choice the meeting left open (how replies reach customers, which tool holds the data) is researched before it is asked: dispatch `haiku` on the options (📖 `../../haiku/SKILL.md`, "For research"), wait, then ask with what it found inside the options. Your own two or three searches do not count: on 12/12/2026 a reply-route question asked after them drew "/haiku research", and the agents found a remote way to link a device and a privacy cost the question had left out. A choice that is only price, priority or preference needs no research.
 
+The transcript is ground truth. Every question on the decision list gets an outcome with its timestamp; one left undiscussed, parked or ambiguous goes to the user through `AskUserQuestion` before the plan or record is finished. **Tell: a "not discussed" or "open" row with no question sent, or a how-to question with no research agent behind it.**
+
 ## Build-plan research brief {#build-plan-research}
 
 Each item's haiku brief also asks for the code it would touch with file:line, and how strong products handle it, with a URL per claim, ending with `haiku`'s three research lines copied as written, N at 8 (📖 `../../haiku/SKILL.md`, its "For research" paragraph, which also adds a `uiux` design agent to the batch for any item a person sees). Spot-check the claims against the files, fold what holds into the plan, then build. The user asked for this pass on every build.

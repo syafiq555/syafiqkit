@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.578.76
+
+**Saved feed notes are now checked for any topic, not only the kinds the skill listed.** Update with `claude plugin update syafiqkit@syafiqkit`.
+- `read-summary` and `learn-feed` no longer name which kinds of question open the notes store. The store's own `Subjects:` line decides, so a feed on a new topic needs no skill edit. A plain logo question never opened the store before; with the new line in the user's global `CLAUDE.md`, headless Haiku opened it for 11 of 12 how-to questions and for none of 4 unrelated ones.
+- `read-summary`'s meeting-record rule (every question gets an outcome and a timestamp) now sits in `references/branches.md`, and the skill's body is 100 tokens shorter (4,894 of 5,000), so a later edit does not push its tail past the re-attach limit.
+- `learn-feed` listing no longer misses the newest posts on a very large Instagram profile.
+
 ## 1.578.75
 
 **The design-pass checker no longer stops on a folder a reviewer left behind, and a new token lint starter comes with `uiux`.** Update with `claude plugin update syafiqkit@syafiqkit`.
