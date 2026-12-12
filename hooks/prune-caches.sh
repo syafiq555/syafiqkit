@@ -2,6 +2,15 @@
 plugin_root=$(printf '%s' "$1" | /usr/bin/tr '\\' '/')
 plugin_root=${plugin_root%/}
 versions_dir=$(/usr/bin/dirname "$plugin_root")
+case "$versions_dir" in
+  */plugins/cache/syafiqkit/syafiqkit) ;;
+  *)
+    config_dir=${CLAUDE_CONFIG_DIR:-${HOME:+$HOME/.claude}}
+    config_dir=$(printf '%s' "$config_dir" | /usr/bin/tr '\\' '/')
+    config_dir=${config_dir%/}
+    [ -n "$config_dir" ] && versions_dir="$config_dir/plugins/cache/syafiqkit/syafiqkit"
+    ;;
+esac
 
 log=
 if [ -n "$CLAUDE_PLUGIN_DATA" ] && /bin/mkdir -p "$CLAUDE_PLUGIN_DATA" 2>/dev/null; then
@@ -15,6 +24,7 @@ note() {
   printf '%s %s\n' "$(/bin/date '+%Y-%m-%d %H:%M:%S')" "$1" >> "$log"
 }
 note "run ${plugin_root##*/}"
+[ "$versions_dir" = "$(/usr/bin/dirname "$plugin_root")" ] || note "  source checkout, pruning $versions_dir"
 
 case "$versions_dir" in
   */plugins/cache/syafiqkit/syafiqkit)

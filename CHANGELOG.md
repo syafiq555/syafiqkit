@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.578.79
+
+**Old copies of syafiqkit no longer pile up when you run it from a clone of the repo.** Update with `claude plugin update syafiqkit@syafiqkit`.
+- At session start, syafiqkit deletes its own old cached versions (it keeps the newest 10, anything from the last day, and the one you are running). That cleanup only ran when the plugin loaded from Claude Code's cache folder. If you installed from a local folder or run with `--plugin-dir`, it never ran, and on one machine the copies reached 100 GB and filled the disk.
+- It now also cleans the cache folder (`~/.claude/plugins/cache/syafiqkit/syafiqkit`, or the same path under `CLAUDE_CONFIG_DIR`) when the plugin runs from anywhere else. Your clone and the folders beside it are never touched.
+- Nothing to do beyond updating. If your cache is already large, the backlog clears at your next session start.
+
 ## 1.578.78
 
 **`update-plugin` now asks whether a rule must fire before any skill is open, and points such rules at the global `CLAUDE.md`.** Update with `claude plugin update syafiqkit@syafiqkit`.
