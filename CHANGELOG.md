@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.578.78
+
+**`update-plugin` now asks whether a rule must fire before any skill is open, and points such rules at the global `CLAUDE.md`.** Update with `claude plugin update syafiqkit@syafiqkit`.
+- Step 3's table gains the case "before the first tool call, in any repo": it goes in its own top section of the user's global `CLAUDE.md`, not a skill. The reference records the measured gap (13 of 18 runs from a buried bullet, 12 of 12 from a top section) and how to test it.
+
 ## 1.578.77
 
 **`read-summary` now says how to check that something is really absent, and what to do when the notes store has no answer.** Update with `claude plugin update syafiqkit@syafiqkit`.

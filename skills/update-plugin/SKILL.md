@@ -89,6 +89,7 @@ The right target owns the fact, not where the session discovered the gap. **Grep
 |---|---|---|
 | Every turn | `UserPromptSubmit` hook stdout | Once per turn, harness-injected |
 | Every session, past compaction | `hooks/RULESET.md` (SessionStart, **under 10,000 chars** or only a 2,000-char preview loads), project-root `CLAUDE.md` | Start + re-fires on `compact` |
+| Before the first tool call of any session, in any repo (a gate on what to look up, a rule for a topic no skill is open yet) | The user's global `~/.claude/CLAUDE.md`, as its own top section, via `update-claude-docs`; a skill cannot fire here because nothing has invoked it, and a hook is the user's call, not a default | Every session |
 | On touching matching files | `.claude/rules/*.md` with `paths:` | On read of a match |
 | When a task starts | Skill body, first **5,000 tokens** (25,000 shared, most-recent first) | On invoke |
 | Only if chosen | A `📖` reference | Never, unless opened |
