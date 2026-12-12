@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.578.77
+
+**`read-summary` now says how to check that something is really absent, and what to do when the notes store has no answer.** Update with `claude plugin update syafiqkit@syafiqkit`.
+- Before saying "nothing in the spec or code about X", the reference now spells out the check: read the project doc set, confirm the zero with a string you know is there, search by the noun the code acts on, and open the file that would own it. Before, the skill sent you to a section of examples with no steps.
+- When the notes store's subjects fit a question but no note answers it, the reference says to say so in one line and carry on to a web search or memory, instead of leaving that open.
+
 ## 1.578.76
 
 **Saved feed notes are now checked for any topic, not only the kinds the skill listed.** Update with `claude plugin update syafiqkit@syafiqkit`.
