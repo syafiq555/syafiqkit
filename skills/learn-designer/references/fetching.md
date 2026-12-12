@@ -14,6 +14,7 @@ Measured on this plugin's author's Mac: Instagram on 08/12/2026 (one designer, 9
 
 - Open `https://www.instagram.com/<handle>/`.
 - Collect the hrefs matching `a[href*="/p/"], a[href*="/reel/"]`, de-duplicated, scrolling the grid until the count stops rising across several scrolls. One run reached 502 of 502 (10/12/2026), another stopped at 99 of 135 (08/12/2026), so record the profile's post count beside your list and report any gap.
+- The grid is virtualised: after a long scroll the page holds only a window of rows, so a final read returns older posts and the newest are gone (12/12/2026, a 1,670-post profile). Add each step's hrefs to an array kept on `window` and, for the newest N, scroll back to the top first and collect while moving down (6 steps of 700 px, 1.5 s apart, per call: one call looping past about 40 rows timed out at 45 s).
 - The script tool cuts a returned string at about 1,000 characters, so take the codes out as an array of short chunks (60 codes each worked).
 - Do not call `/api/v1/...` from that page to get the rest: it routes the traffic through the user's account, and an auto-mode safety check refused it once (08/12/2026).
 - A profile page reading "Sorry, this page isn't available" is gone or renamed, and "This account is private" shows no grid: either ends the run with that line, since a private feed is not ours to learn from.

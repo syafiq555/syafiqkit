@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.578.74
+
+**Learning an Instagram feed now gets the newest posts, not a window of old ones.** Update with `claude plugin update syafiqkit@syafiqkit`.
+- On a profile with well over a thousand posts, Instagram's grid only keeps the rows on screen, so a read after a long scroll listed older posts and lost the newest. `learn-feed` and `learn-designer` now collect the links at every scroll step, starting from the top, a few steps at a time so the page script does not time out.
+- When you want one topic from a big feed, `learn-feed` now offers "newest N, kept by caption": reading 52 captions took about 8 minutes and picked out the 18 posts that mattered.
+
 ## 1.578.73
 
 **You can now see a whole TikTok photo post the way an iPhone shows it, before you upload.** Update with `claude plugin update syafiqkit@syafiqkit`.
