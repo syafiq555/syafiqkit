@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.578.81
+
+**`/motion-clip` can now film a car doing a manoeuvre exactly right, in a polished 3D look.** Update with `claude plugin update syafiqkit@syafiqkit`.
+- AI video draws a precise move wrong (a three-point turn came back over the lines and facing the wrong way), so the new path computes the car's real path from steering geometry, checks it never crosses the kerbs, renders it plainly in Blender from as many camera angles as the film needs, then has MAGI-2 (Sand AI) restyle each shot while keeping the motion.
+- New scripts in `skills/motion-clip/scripts/exact-motion/`: the path calculator with a worked JPJ three-point-turn example, the multi-camera Blender scene, a MAGI-2 client and a cutter that adds banners and a fail flash. The guide is `references/exact-motion-restyle.md`, with the shot grammar for a manoeuvre (2 to 4 s shots, an angle per spoken fact, top-down only as an insert).
+- What you need: Blender's Python (`bpy`) for the render, and a Sand AI key with prepaid balance for the restyle (about US$0.08 a second). The plain render's glowing headlights matter: without them the AI turned one car round.
+
 ## 1.578.80
 
 **Clearer notes on the cache cleanup from 1.578.79, and `/reclaim-disk` now knows about it.** Installed from GitHub: `claude plugin update syafiqkit@syafiqkit`. Running from a clone: `git pull`, then start a new session.

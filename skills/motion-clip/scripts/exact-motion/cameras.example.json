@@ -1,0 +1,10 @@
+{
+  "top":    {"type": "top", "scale": 25, "center": [-1.0, -0.5], "rotate_deg": 90},
+  "chase":  {"type": "follow", "offset": [-6.5, 0, 3.2], "car_point": [1.4, 0, 0.6]},
+  "track":  {"type": "follow", "offset": [1.2, 7.5, 1.6], "car_point": [1.4, 0, 0.6]},
+  "side":   {"type": "fixed", "pos": [2.4, 9.5, 2.2], "lens": 28},
+  "kerb":   {"type": "fixed", "pos": [10.1, 4.4, 0.5], "lens": 30, "car_point": [3.4, 0, 0.35]},
+  "corner": {"type": "fixed", "pos": [-1.6, -1.6, 0.5], "lens": 30, "look_at_car": false, "target": [0.3, 0.2, 0.2]},
+  "crane":  {"type": "crane", "from": [-20, 15, 13], "to": [-17, 15, 3.5], "lens": 24, "look_at_car": false, "target": [-6, 2.5, 0]},
+  "orbit":  {"type": "orbit", "center": [-8, 2.5], "radius": 9, "degrees": [-70, 30], "lens": 26}
+}

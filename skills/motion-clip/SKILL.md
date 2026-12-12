@@ -18,11 +18,11 @@ The engine needs only pictures and a story. Three frames cover most films:
 
 A page seen *moving* (scroll, a tap, scroll-linked motion), or design options a client picks from, is recorded frame by frame: 📖 `references/website-scroll.md` before the brief.
 
-What it does not do: character animation, long-form teaching videos, or editing footage someone already shot. Captions, stickers or titles meant to sit on another video are not this output (every render is an opaque full frame): say so before promising a `motion-clip` result, then 📖 `references/overlay-on-footage.md` (separate renderer, ProRes and green-screen deliverables). An app not yet built is filmed from the team's design exports, labelled as a preview in the brief, never from UI Claude draws. The exception is a casual feature announcement from drawn pieces (step 1). Name the missing part rather than improvising.
+What it does not do: character animation, long-form teaching videos, or editing footage someone already shot (car manoeuvres: 📖 `references/exact-motion-restyle.md`). Captions, stickers or titles meant to sit on another video are not this output (every render is an opaque full frame): say so before promising a `motion-clip` result, then 📖 `references/overlay-on-footage.md`. An app not yet built is filmed from the team's design exports, labelled as a preview in the brief, never from UI Claude draws. The exception is a casual feature announcement from drawn pieces (step 1). Name the missing part rather than improvising.
 
 ## 0. Check the tools
 
-Confirm `node -v`, `ffmpeg -version`, `python3 -c "import numpy"`, and a folder where `playwright` resolves with Chromium. If none, run `npm i playwright && npx playwright install chromium` in a scratch folder (downloads Chromium), then point `PLAYWRIGHT_DIR` at it.
+Confirm `node -v`, `ffmpeg -version`, `python3 -c "import numpy"`, and a folder where `playwright` resolves with Chromium. If none, run `npm i playwright && npx playwright install chromium` in a scratch folder, then point `PLAYWRIGHT_DIR` at it.
 
 A voice-over, spoken captions or a depth background need the local tools, installed for only the parts the brief names: 📖 `references/voice-captions-backgrounds.md#local-tools` (the setup prints the Python path, `PY` below).
 
@@ -63,7 +63,6 @@ An uncaptured picture draws as a "missing" card, so the story can be blocked out
 ```
 node render.mjs stills 1080 1920 x 1.4 4.5 8.5 12.5 16.6 19.9
 ```
-
 
 **Voice-over (only when the brief asks).** Before the first voice run, open `references/voice-captions-backgrounds.md#voice` (languages the free voice can't speak, pace, paid voices). Make the lines right after the first story draft: `node render.mjs cues 1080 1920 cues.json`, then `node voice.mjs cues.json`. Then time captions and scenes to the spoken lines before the contact sheet (📖 `references/voice-captions-backgrounds.md#voice-timing`). Story `voice` lines and `say` spellings: 📖 `references/voice-captions-backgrounds.md#voice-over`. Pass the same `VOICE_PROVIDER` and `VOICE*` settings on every run (a run without the same `VOICE_PROVIDER` overwrites paid lines with the free voice: 📖 `references/voice-captions-backgrounds.md#voice-timing`). A paid voice runs only with `VOICE_PROVIDER` set, never from a key alone, and only after the user agrees to send the script there. Subtitles are opt-in, off unless the brief asks (platform films lean on headline captions, and the platforms add auto-captions); when on, headline captions differ from the spoken words (📖 `references/voice-captions-backgrounds.md#subtitles`). `check` fails while a voice line has no file, and `score.py` stops on one.
 
