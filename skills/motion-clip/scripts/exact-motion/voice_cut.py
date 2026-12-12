@@ -1,0 +1,289 @@
+"""Cut a narrated film where every shot starts on a spoken phrase, so a new voice-over re-times every cut.
+
+  python3 voice_cut.py plan.json OUT_DIR              # all frames into OUT_DIR, plus OUT_DIR/timeline.json
+  ONLY=1.0,15.5 python3 voice_cut.py plan.json OUT_DIR   # check stills at those seconds only
+  ffmpeg -framerate 30 -i OUT_DIR/f_%05d.jpg ... (then voice_cues.py + score.py for sound)
+
+The word timings come from MLX Whisper (word_timestamps=True) on the voice file, saved as its "segments" list.
+Paths in the plan are relative to the plan file. Plan keys:
+
+  {
+    "words": "voice-segments.json",
+    "fps": 30, "size": [1080, 1920], "tail": 2.8,
+    "logo": {"image": "logo.png", "text": "BRAND"},                     optional top-left badge
+    "end_card": {"title": "BRAND", "lines": ["Area"], "button": "WhatsApp 01x-xxx xxxx"},   optional
+    "subtitles": {"y": 1170, "fix": {"misheard": "right"}, "skip": ["Terima kasih"]},     "y": null = none
+    "red_banners": ["SENTUH = GAGAL"],
+    "shots": [
+      {"at": "kenapa ramai gagal", "clip": "crane.mp4", "from": 0.3, "to": 3.0, "banner": "HOOK TEXT"},
+      {"at": "nampak senang je|kotak dia besar", "still": "a.jpg", "zoom": [1.0, 1.12], "pan": [0, 0]},
+      {"at": "tiga gerakan", "clip": "track.mp4", "banner": "1 DEPAN", "banner_at": "depan undur"},
+      {"at": "undur depan", "clip": "gear.mp4", "from": 2.9, "to": 4.15, "banner": "1 DEPAN · 2 UNDUR"},
+      {"at": "paling ramai", "freeze": "fail.mp4", "t": 4.6, "tint": [220, 30, 30, 0.08]},
+      {"at": "sentuh terus gagal", "still": "tyre.jpg", "flash": 3, "sub_y": 560}
+    ]
+  }
+
+"at" is a phrase from the narration; "a|b" accepts either wording, so an old and a re-recorded voice both
+resolve. Each shot runs from its phrase to the next shot's phrase. A banner that starts with the previous
+shot's banner carries over without sliding in again, so a list can build across fast cuts.
+"""
+from __future__ import annotations
+
+import glob
+import json
+import math
+import os
+import pathlib
+import re
+import subprocess
+import sys
+
+from PIL import Image, ImageDraw, ImageFont
+
+PLAN = pathlib.Path(sys.argv[1]).resolve()
+OUT = pathlib.Path(sys.argv[2]).resolve()
+BASE = PLAN.parent
+P = json.loads(PLAN.read_text())
+W, H = P.get("size", [1080, 1920])
+FPS = P.get("fps", 30)
+FONTS = [p for p in ("/System/Library/Fonts/Supplemental/Arial Black.ttf", "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
+                     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf") if pathlib.Path(p).exists()]
+
+
+def font(size, heavy=True):
+    if not FONTS:
+        return ImageFont.load_default()
+    return ImageFont.truetype(FONTS[0] if heavy else FONTS[min(1, len(FONTS) - 1)], size)
+
+
+def norm(w):
+    return re.sub(r"[^a-z0-9]", "", w.lower())
+
+
+SUB = P.get("subtitles", {})
+segs = [s for s in json.loads((BASE / P["words"]).read_text())
+        if s["text"].strip() and not any(k in s["text"] for k in SUB.get("skip", []))]
+words = [(norm(w["word"]), w["start"]) for s in segs for w in s.get("words", []) if norm(w["word"])]
+VOICE_END = segs[-1]["end"]
+DUR = round(VOICE_END + P.get("tail", 2.8), 2)
+
+
+def find(phrase, after=0.0):
+    hits = []
+    for alt in phrase.split("|"):
+        toks = [norm(x) for x in alt.split()]
+        for i in range(len(words) - len(toks) + 1):
+            if words[i][1] + 1e-6 >= after and all(words[i + k][0] == toks[k] for k in range(len(toks))):
+                hits.append(words[i][1])
+                break
+    if not hits:
+        sys.exit(f"phrase not heard after {after:.2f}s: {phrase!r} (check the transcript or add an alternative with |)")
+    return min(hits)
+
+
+def fit(im, zoom=1.0):
+    iw, ih = im.size
+    s = max(W / iw, H / ih) * zoom
+    im = im.resize((int(iw * s + 0.5), int(ih * s + 0.5)), Image.LANCZOS)
+    x, y = (im.size[0] - W) // 2, (im.size[1] - H) // 2
+    return im.crop((x, y, x + W, y + H))
+
+
+_frames = {}
+
+
+def frames_of(clip):
+    if clip not in _frames:
+        src = BASE / clip
+        if src.is_dir():
+            fs = sorted(glob.glob(str(src / "*.jpg")) + glob.glob(str(src / "*.png")))
+        else:
+            cache = OUT / ".frames" / src.stem
+            if not any(cache.glob("*.jpg")):
+                cache.mkdir(parents=True, exist_ok=True)
+                subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-i", str(src), "-vf", f"fps={FPS}",
+                                "-q:v", "3", str(cache / "%05d.jpg")], check=True)
+            fs = sorted(glob.glob(str(cache / "*.jpg")))
+        if not fs:
+            sys.exit(f"no frames for {clip}")
+        _frames[clip] = fs
+    return _frames[clip]
+
+
+def source(shot):
+    zoom = shot.get("zoom", [1.0, 1.0] if "clip" in shot or "freeze" in shot else [1.0, 1.12])
+    if "clip" in shot:
+        fs = frames_of(shot["clip"])
+        a, b = shot.get("from", 0.0), shot.get("to", (len(fs) - 1) / FPS)
+
+        def f(p):
+            i = int(round((a + p * (b - a)) * FPS))
+            return fit(Image.open(fs[max(0, min(len(fs) - 1, i))]).convert("RGB"), zoom[0] + (zoom[1] - zoom[0]) * p)
+        return f
+    if "freeze" in shot:
+        fs = frames_of(shot["freeze"])
+        im = Image.open(fs[min(len(fs) - 1, int(shot.get("t", 0) * FPS))]).convert("RGB")
+        return lambda p: fit(im, zoom[0] + (zoom[1] - zoom[0]) * p)
+    im = Image.open(BASE / shot["still"]).convert("RGB")
+    iw, ih = im.size
+    base = max(W / iw, H / ih)
+    pan = shot.get("pan", [0, 0])
+
+    def g(p):
+        z = zoom[0] + (zoom[1] - zoom[0]) * p
+        cw, ch = W / (base * z), H / (base * z)
+        cx = min(max(iw / 2 + pan[0] * p * iw * 0.05, cw / 2), iw - cw / 2)
+        cy = min(max(ih / 2 + pan[1] * p * ih * 0.05, ch / 2), ih - ch / 2)
+        return im.resize((W, H), Image.LANCZOS, box=(cx - cw / 2, cy - ch / 2, cx + cw / 2, cy + ch / 2))
+    return g
+
+
+shots = []
+after = 0.0
+for i, s in enumerate(P["shots"]):
+    start = 0.0 if i == 0 else find(s["at"], after) - 0.08
+    bstart = find(s["banner_at"], start) if s.get("banner_at") else start
+    shots.append({**s, "start": start, "bstart": bstart, "src": source(s)})
+    after = start + 0.1
+for i, s in enumerate(shots):
+    s["end"] = shots[i + 1]["start"] if i + 1 < len(shots) else DUR
+
+subs = []
+for s in segs:
+    t = s["text"].strip()
+    for k, v in SUB.get("fix", {}).items():
+        t = re.sub(rf"\b{re.escape(k)}\b", v, t)
+    subs.append((s["start"], s["end"], t))
+
+RED = set(P.get("red_banners", []))
+NAVY, YELLOW, RED_C, INK = (10, 30, 80), (255, 201, 60), (220, 30, 30), (20, 25, 45)
+LOGO = P.get("logo")
+LOGO_IM = Image.open(BASE / LOGO["image"]).convert("RGBA") if LOGO and LOGO.get("image") else None
+
+
+def wrap(text, f, maxw, d):
+    lines = [""]
+    for w in text.split():
+        test = (lines[-1] + " " + w).strip()
+        if d.textlength(test, font=f) <= maxw:
+            lines[-1] = test
+        else:
+            lines.append(w)
+    if len(lines) == 2:
+        ws = text.split()
+        best = min((abs(d.textlength(" ".join(ws[:n]), font=f) - d.textlength(" ".join(ws[n:]), font=f)), n) for n in range(1, len(ws)))
+        cand = [" ".join(ws[:best[1]]), " ".join(ws[best[1]:])]
+        if max(d.textlength(c, font=f) for c in cand) <= maxw:
+            lines = cand
+    return lines
+
+
+def badge(im):
+    d = ImageDraw.Draw(im, "RGBA")
+    f = font(30)
+    tw = d.textlength(LOGO.get("text", ""), font=f)
+    pad = 96 if LOGO_IM else 40
+    d.rounded_rectangle((36, 236, 36 + pad + tw, 316), radius=40, fill=(255, 255, 255, 235))
+    if LOGO_IM:
+        small = LOGO_IM.resize((64, 64), Image.LANCZOS)
+        im.paste(small, (50, 244), small)
+    d.text((36 + pad - 8, 276), LOGO.get("text", ""), font=f, fill=NAVY, anchor="lm")
+
+
+def banner(im, text, age, carried):
+    d = ImageDraw.Draw(im, "RGBA")
+    k = 1.0 if carried else min(1.0, max(0.0, age) / 0.25)
+    lines = text.split("\n")
+    size = 76
+    while size > 40 and max(d.textlength(l, font=font(size)) for l in lines) > W - 220:
+        size -= 4
+    f = font(size)
+    lh = int(size * 1.18)
+    y0 = 380 - int((1 - k) * 60)
+    maxw = max(d.textlength(l, font=f) for l in lines) + 80
+    x0 = (W - maxw) / 2
+    red = text in RED
+    d.rounded_rectangle((x0, y0, x0 + maxw, y0 + lh * len(lines) + 50), radius=28, fill=(RED_C if red else YELLOW) + (int(240 * k),))
+    ink = (255, 255, 255) if red else INK
+    for i, l in enumerate(lines):
+        d.text((W / 2, y0 + 25 + lh * i + lh / 2), l, font=f, fill=ink + (int(255 * k),), anchor="mm")
+
+
+def end_card(im, age):
+    card = P["end_card"]
+    k = min(1.0, max(0.0, age) / 0.4)
+    im = Image.blend(im, Image.new("RGB", im.size, NAVY), 0.55 * k)
+    d = ImageDraw.Draw(im, "RGBA")
+    lines = card.get("lines", [])
+    hgt = (290 if LOGO_IM else 60) + 90 + 60 * len(lines) + (120 if card.get("button") else 0)
+    y = (H - hgt) // 2 + int((1 - k) * 40)
+    d.rounded_rectangle((170, y, W - 170, y + hgt), radius=48, fill=(255, 255, 255, int(245 * k)))
+    cy = y + 40
+    if LOGO_IM and k > 0.5:
+        lg = LOGO_IM.resize((240, 240), Image.LANCZOS)
+        im.paste(lg, ((W - 240) // 2, cy), lg)
+    cy += 250 if LOGO_IM else 20
+    d.text((W / 2, cy + 45), card.get("title", ""), font=font(72), fill=NAVY + (int(255 * k),), anchor="mm")
+    cy += 100
+    for l in lines:
+        d.text((W / 2, cy + 20), l, font=font(40, heavy=False), fill=(60, 70, 95, int(255 * k)), anchor="mm")
+        cy += 60
+    if card.get("button"):
+        bf = font(36)
+        bw = d.textlength(card["button"], font=bf) + 100
+        d.rounded_rectangle(((W - bw) / 2, cy + 10, (W + bw) / 2, cy + 110), radius=50, fill=(37, 211, 102, int(255 * k)))
+        d.text((W / 2, cy + 60), card["button"], font=bf, fill=(255, 255, 255, int(255 * k)), anchor="mm")
+    return im
+
+
+def render(t):
+    i, s = next(((i, s) for i, s in enumerate(shots) if s["start"] <= t < s["end"]), (len(shots) - 1, shots[-1]))
+    p = max(0.0, min(0.999, (t - s["start"]) / (s["end"] - s["start"])))
+    im = s["src"](p)
+    if s.get("tint"):
+        r, g, b, a = s["tint"]
+        im = Image.blend(im, Image.new("RGB", im.size, (r, g, b)), a)
+    if s.get("flash"):
+        k = t - s["start"]
+        a = 0.2 * max(0.0, math.sin(k * math.pi * 4)) if k < s["flash"] * 0.5 else 0.0
+        if a:
+            im = Image.blend(im, Image.new("RGB", im.size, RED_C), a)
+    if LOGO and t < VOICE_END + 0.3:
+        badge(im)
+    if s.get("banner") and t >= s["bstart"] - 0.01:
+        prev = shots[i - 1].get("banner") if i else None
+        carried = bool(prev) and s["banner"].startswith(prev.split("\n")[0])
+        banner(im, s["banner"], (t - s["bstart"]) if s["bstart"] > 0 else 1.0, carried)
+    sy = s.get("sub_y", SUB.get("y", 1170))
+    if sy is not None and not s.get("no_subs"):
+        d = ImageDraw.Draw(im, "RGBA")
+        f = font(60, heavy=False)
+        for a, b, txt in subs:
+            if a <= t < b + 0.05:
+                lines = wrap(txt, f, 820, d)
+                pw = max(d.textlength(l, font=f) for l in lines) + 60
+                d.rounded_rectangle((W / 2 - pw / 2, sy - 50, W / 2 + pw / 2, sy + 78 * (len(lines) - 1) + 50), radius=26, fill=(0, 0, 0, 120))
+                for j, l in enumerate(lines):
+                    d.text((W / 2, sy + j * 78), l, font=f, fill=(255, 255, 255), anchor="mm", stroke_width=7, stroke_fill=(0, 0, 0, 220))
+                break
+    if P.get("end_card") and t > VOICE_END + 0.2:
+        im = end_card(im, t - VOICE_END - 0.2)
+    return im
+
+
+if __name__ == "__main__":
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "timeline.json").write_text(json.dumps({
+        "duration": DUR, "voice_end": VOICE_END,
+        "cuts": [{"start": round(s["start"], 2), "end": round(s["end"], 2), "at": s["at"], "banner": s.get("banner"),
+                  "banner_start": round(s["bstart"], 2), "red": s.get("banner") in RED} for s in shots]}, indent=1))
+    only = os.environ.get("ONLY")
+    if only:
+        for x in only.split(","):
+            render(float(x)).save(OUT / f"still_{float(x):06.2f}.jpg", quality=88)
+        sys.exit()
+    n = int(DUR * FPS)
+    for i in range(n):
+        render(i / FPS).save(OUT / f"f_{i:05d}.jpg", quality=88)
+    print("frames", n, "duration", DUR)

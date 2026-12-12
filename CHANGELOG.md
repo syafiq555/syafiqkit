@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.578.82
+
+**`/motion-clip` can now animate a character from a still with MAGI-2, and cut a narrated film so a new voice-over re-times every shot.** Update with `claude plugin update syafiqkit@syafiqkit`.
+- `magi_frame.py`: the still becomes the first frame of a 4 s clip, and the prompt says only what moves. The guide had claimed the restyle client could do this, but MAGI-2's main route takes reference videos only, so this uses Sand AI's compatible route. Faces and outfits held across the clip in a test of six. A dropped connection no longer pays twice: `--resume` fetches the clip already paid for.
+- `voice_cut.py` and `voice_cues.py`: each shot starts on a phrase from the narration's word timings, not a fixed second. Re-record the voice and every cut, banner and sound effect moves with it. A numbered banner can build up across fast cuts. Proven on a 77 s Malay explainer, where swapping the voice moved all 27 cuts with no edits.
+- The voice guide now records that ElevenLabs' paid plan reads Malay well through its API (`eleven_multilingual_v2`, language `ms`), sending the whole script in one request.
+
 ## 1.578.81
 
 **`/motion-clip` can now film a car doing a manoeuvre exactly right, in a polished 3D look.** Update with `claude plugin update syafiqkit@syafiqkit`.
