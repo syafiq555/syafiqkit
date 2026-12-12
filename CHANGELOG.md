@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.578.80
+
+**Clearer notes on the cache cleanup from 1.578.79, and `/reclaim-disk` now knows about it.** Installed from GitHub: `claude plugin update syafiqkit@syafiqkit`. Running from a clone: `git pull`, then start a new session.
+- What the cleanup deletes: syafiqkit versions Claude Code has already replaced, once they are over a day old and beyond the 10 newest replaced ones, or over a week old. The version you have installed is never deleted. Since 1.578.79 this also runs when you use syafiqkit from a clone or with `--plugin-dir`, where before it never ran.
+- One thing to know: a session left open for over a day on an older version may lose its skills until you restart it. That was already true for GitHub installs; it now applies to clone users too.
+- `/reclaim-disk` checks both places the cleanup logs to, says which folder it cleaned, and expects deleting old plugin copies to free about half of what `du` reports (the copies share disk space).
+
 ## 1.578.79
 
 **Old copies of syafiqkit no longer pile up when you run it from a clone of the repo.** Update with `claude plugin update syafiqkit@syafiqkit`.
