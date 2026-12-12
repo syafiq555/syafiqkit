@@ -18,7 +18,7 @@ The engine needs only pictures and a story. Three frames cover most films:
 
 A page seen *moving* (scroll, a tap, scroll-linked motion), or design options a client picks from, is recorded frame by frame: 📖 `references/website-scroll.md` before the brief.
 
-What it does not do: character animation, long-form teaching videos, or editing footage someone already shot (car manoeuvres, characters animated from a still, and AI or rendered clips cut to a narrated voice-over: 📖 `references/exact-motion-restyle.md`). Captions, stickers or titles meant to sit on another video are not this output (every render is an opaque full frame): say so before promising a `motion-clip` result, then 📖 `references/overlay-on-footage.md`. An app not yet built is filmed from the team's design exports, labelled as a preview in the brief, never from UI Claude draws. The exception is a casual feature announcement from drawn pieces (step 1). Name the missing part rather than improvising.
+What it does not do: character animation, long-form teaching videos, or editing footage someone already shot (manoeuvres, voice-over cuts: 📖 `references/exact-motion-restyle.md`). Captions, stickers or titles meant to sit on another video are not this output (every render is an opaque full frame): say so before promising a `motion-clip` result, then 📖 `references/overlay-on-footage.md`. An app not yet built is filmed from the team's design exports, labelled as a preview in the brief, never from UI Claude draws. The exception is a casual feature announcement from drawn pieces (step 1). Name the missing part rather than improvising.
 
 ## 0. Check the tools
 
