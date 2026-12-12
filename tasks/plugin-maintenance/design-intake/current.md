@@ -1,5 +1,5 @@
 <!--LLM-CONTEXT
-Status: ✅ Built 13/12/2026 (shipped after round 4 of the score loop at 4/5, Syafiq's call); three follow-ups open
+Status: ✅ Shipped 13/12/2026 in 1.578.87 (c55345df on master; installed copy updated; posted to the Syafiqkit WhatsApp group), after round 4 of the score loop at 4/5, Syafiq's call; follow-ups open
 Domain: plugin-maintenance / how design, still and motion skills work out what the user wants before building; not here: open-ended "what should we build" exploration → the brainstorming skill and skill-authoring/
 Gotchas (critical; full list in ## Critical Gotchas below):
   - The goal line fires only from each skill's top ("Step 0, before any tool call"); the same rule in the shared reference alone never fired
