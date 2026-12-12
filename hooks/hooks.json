@@ -1,5 +1,5 @@
 {
-  "description": "Injects syafiqkit's output-style ruleset at session start, reminds Claude to run all three design skills when a message names them, and loads the syafiqkit menu mod.",
+  "description": "Injects syafiqkit's output-style ruleset at session start, reminds Claude to run all three design skills when a message names them, asks for the design-intake Goal line first on any design, still or motion message, and loads the syafiqkit menu mod.",
   "modules": ["./src/mod.js"],
   "hooks": {
     "UserPromptSubmit": [
@@ -7,7 +7,12 @@
         "hooks": [
           {
             "type": "command",
-            "command": "if /usr/bin/grep -qiE '\"prompt\": *\"([^\"\\\\]|\\\\.)*design[ -]+skills?'; then echo 'This message names \"design skills\". If it asks for design work now (not a question about the skills, not a handoff prompt for a later session), call the Skill tool for all three before judging or changing anything: syafiqkit:uiux, syafiqkit:impeccable and syafiqkit:taste (on an app screen taste takes its review path). Another skill named in the same message, such as a score loop, a video or a still, does not replace them. If agents do the work, name all three in their briefs.'; fi",
+            "command": "j=$(cat); printf '%s' \"$j\" | /usr/bin/grep -qE '\"prompt\": *\"[[:space:]]*(<task-notification|<cross-session-message|Another Claude session sent|\\[SYSTEM NOTIFICATION)' && exit 0; if printf '%s' \"$j\" | /usr/bin/grep -qiE '\"prompt\": *\"([^\"\\\\]|\\\\.)*design[ -]+skills?'; then echo 'This message names \"design skills\". If it asks for design work now (not a question about the skills, not a handoff prompt for a later session), call the Skill tool for all three before judging or changing anything: syafiqkit:uiux, syafiqkit:impeccable and syafiqkit:taste (on an app screen taste takes its review path). Another skill named in the same message, such as a score loop, a video or a still, does not replace them. If agents do the work, name all three in their briefs.'; fi",
+            "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "p=$(/usr/bin/grep -oE '\"prompt\": *\"([^\"\\\\]|\\\\.)*\"' | /usr/bin/head -1); printf '%s' \"$p\" | /usr/bin/grep -qE '^\"prompt\": *\"[[:space:]]*(<task-notification|<cross-session-message|Another Claude session sent|\\[SYSTEM NOTIFICATION)' && exit 0; if printf '%s' \"$p\" | /usr/bin/grep -qiE '\\b(design|redesign|ui|ux|video|clip|motion|animation|animate|carousel|slide deck|poster|banner|thumbnail|reel|tiktok|instagram|landing page)\\b|\\.(png|jpe?g|mp4|mov)\\b|not nice'; then echo 'If this message asks for design, still or motion work (a screen, page, video, image, slides or animation), start your reply with one line of text, `Goal: for [who], so they [feel or do]: [what]`, before any tool call other than reading task docs, and write it in the reply, not only inside a Skill argument (syafiqkit design-intake). Skip it for a question about how something works.'; fi",
             "timeout": 5
           }
         ]

@@ -9,6 +9,8 @@ description: >
 
 # Design Handoff
 
+**Step 0: right after the line naming the surface (below), and before any other tool call, write one line of text, `Goal: for [who uses the screen], so they [feel or do]: [what the brief asks for]`, then start.** It heads the brief too, since the designer needs the goal more than any layout. An example the person sends is said back as what they like in it (📖 `../_shared/references/design-intake.md` § 4), but the directions stay the designer's, so this skill offers none.
+
 Someone else is designing. Your job is to give them what they cannot look up, and to stay out
 of the part that is theirs.
 

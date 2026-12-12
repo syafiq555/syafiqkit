@@ -20,7 +20,7 @@ Vendored from emilkowalski/skills by Emil Kowalski: https://github.com/emilkowal
 - 09/12/2026 (condense pass 2): deleted, with no copy beside SKILL.md (`upstream/SKILL.upstream.md` holds them): the Raycast example under "Never animate keyboard-initiated actions", the "deflated balloon" simile, the "`ease-out` at 200ms feels faster than `ease-in`" sentence, "Users never notice these", the cohesion and cascade narration, and the original Sonner principle 5, "Use transitions, not keyframes" (duplicate of "Use CSS transitions over keyframes").
 
 - 10/12/2026 (unhobble pass 3): no change kept. A rewording of the transitions-over-keyframes trigger ("retriggered mid-motion") was reverted, since the Review Checklist still says "rapidly-triggered" and the two would disagree.
-- 13/12/2026, local addition, not upstream: `SKILL.md` gains one bold "Step 0" paragraph right under the title, above § Initial Response: given a task, the reply to the skill loading is one `Goal: for [who], so they [feel or do]: [the change]` line before the next tool call, and a vague ask gets three named directions, pointing at syafiqkit's `../_shared/references/design-intake.md`. Re-apply on a re-copy.
+- 13/12/2026, local addition, not upstream: `SKILL.md` gains one bold "Step 0" paragraph right under the title, above § Initial Response: given a task, the reply to the skill loading is one `Goal: for [who], so they [feel or do]: [the change]` line before the next tool call, and a vague ask gets three directions shown as clips or quick renders, pointing at syafiqkit's `../_shared/references/design-intake.md`. Re-apply on a re-copy.
 
 ## Updating
 

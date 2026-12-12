@@ -1,10 +1,10 @@
 # Design Intake: Catch What They Want Before Building
 
-Read by every design, still and motion skill (`uiux`, `taste`, `impeccable`, `motion-clip`, `product-still`, `carousel-builder`, `emil-animate`, `emil-choreograph`, `emil-design-eng`) before the first pixel, frame or line of styling.
+Read by every design, still and motion skill (`uiux`, `taste`, `impeccable`, `motion-clip`, `product-still`, `carousel-builder`, `emil-animate`, `emil-choreograph`, `emil-design-eng`, `emil-gestures`, `emil-remove-animations`, and `design-handoff` for its goal line and example read) before the first pixel, frame or line of styling.
 
 People asking for design work are often not good with words, and a few words undersell what they picture (the owner, 13/12/2026: "sometimes they are not that good with words in order to give the best result"). A client who could not describe the video style he wanted settled it in one message by sending a TikTok link. So find out what they want cheaply: show rather than ask.
 
-Not here: what to build at all, while the product itself is still open, is `brainstorming`'s. A screen someone else will design is `design-handoff`'s.
+Not here: what to build at all, while the product itself is still open, is `brainstorming`'s. Directions for a screen someone else will design are that designer's: `design-handoff` writes the goal line and reads examples, and offers none.
 
 ## 1. Say the goal back, always {#goal-line}
 
@@ -55,4 +55,5 @@ A headless, scheduled or `/goal` run writes the goal line and the directions int
 | `taste` | The five direction lines (product, character, world, moments, signature) per option, with one hero capture each |
 | `motion-clip` | One style frame per direction (render one beat) plus its story table as a list |
 | `product-still`, `carousel-builder` | A draft of the first still or slide 1 per direction, rendered at its real slot size |
-| `emil-animate`, `emil-choreograph`, `emil-design-eng` | Words naming a feel plus a reference everyone knows ("snappy like the iOS sheet", "soft like Linear's menus"); a picture rarely helps motion, a reference does |
+| `emil-animate`, `emil-choreograph`, `emil-design-eng`, `emil-gestures` | New motion: the same element at three feels as short looping clips, or a toggle in the running app, each named in plain words (the owner's call, 13/12/2026: new motion is new work, so pictures). A change to existing motion, or a run nobody can answer: words plus a reference most people know |
+| `emil-remove-animations`, `design-handoff` | None: the first only subtracts, and the second leaves directions to the designer. Both still write the goal line, and `design-handoff` puts it at the head of the brief |

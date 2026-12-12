@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.578.88
+
+**The "say the goal first" step reaches three more skills, new animations come with clips to pick from, and a reminder backs it up.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.
+- `emil-gestures`, `emil-remove-animations` and `design-handoff` also start with the `Goal: for [who], so they [feel or do]: [what]` line. `design-handoff` puts it at the top of the brief for the designer.
+- A vague ask for a new animation ("make the drawer feel nicer") now gets three short clips of the same element at three feels to pick from, not three descriptions. A change to an existing animation still gets words.
+- A message about design, a video, clip, carousel, a screenshot or a TikTok/Instagram link now gets a one-line reminder to write the goal line first. In tests it fixed a screenshot ask that used to build straight away. Big vague asks sent through `/read-summary` (a whole redesign, a new motion clip) can still skip the line; that is the next fix.
+- The "design skills" reminder no longer fires on background-task notices or messages from other Claude sessions that happen to contain the words.
+
 ## 1.578.87
 
 **Design, still and motion skills now check what you want before they build.** Update with `claude plugin update syafiqkit@syafiqkit`.

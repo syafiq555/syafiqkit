@@ -8,7 +8,7 @@ description: >
 
 # Building Animations
 
-**Step 0, given a task: your reply to this skill loading, before your next tool call (even if you already read the code), is one line of text, `Goal: for [who uses it], so they [feel or understand]: [the motion]`, then start.** A vague ask ("make it feel alive") then gets three feels to pick from, each named with a reference everyone knows (see `../_shared/references/design-intake.md`); the finished motion is checked against that line.
+**Step 0, given a task: your reply to this skill loading, before your next tool call (even if you already read the code), is one line of text, `Goal: for [who uses it], so they [feel or understand]: [the motion]`, then start.** A vague ask ("make it feel alive") then gets three feels to pick from, shown as short clips of the same element (words plus a reference for a change to existing motion) (see `../_shared/references/design-intake.md`); the finished motion is checked against that line.
 
 ## Initial Response
 

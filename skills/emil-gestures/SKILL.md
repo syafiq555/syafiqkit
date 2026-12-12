@@ -8,6 +8,8 @@ description: >
 
 # Gesture-Driven UI
 
+**Step 0, given a task: your reply to this skill loading, before your next tool call (even if you already read the code), is one line of text, `Goal: for [who uses it], so they [feel or do]: [the gesture]`, then start.** A vague ask ("make the drawer feel nicer") then gets three feels to pick from, shown as short clips of the same gesture (see `../_shared/references/design-intake.md`); the finished gesture is checked against that line.
+
 How to build gestures that feel physical. A gesture is direct manipulation: while the finger is down, the UI is the finger; the moment it lifts, physics takes over. Every rule below follows from that split.
 
 ## First decision: build it, or use a solution that exists?

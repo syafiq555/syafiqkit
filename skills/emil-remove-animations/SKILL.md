@@ -9,6 +9,8 @@ description: >
 
 # Removing Animations
 
+**Step 0, given a task: your reply to this skill loading, before your next tool call (even if you already read the code), is one line of text, `Goal: for [who uses it], so they [feel or do]: [what gets removed]`, then start** (see `../_shared/references/design-intake.md`). This skill only subtracts, so it offers no directions; the finished cut is checked against that line.
+
 ## Initial Response
 
 When this skill is first invoked without a specific question, respond only with:

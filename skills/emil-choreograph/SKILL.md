@@ -8,7 +8,7 @@ description: >
 
 # Choreographing Motion
 
-**Step 0, given a task: your reply to this skill loading, before your next tool call (even if you already read the code), is one line of text, `Goal: for [who uses it], so they [notice what, in what order]: [the sequence]`, then start.** A vague ask ("feels mechanical") then gets three feels to pick from, each named with a reference everyone knows (see `../_shared/references/design-intake.md`); the finished sequence is checked against that line.
+**Step 0, given a task: your reply to this skill loading, before your next tool call (even if you already read the code), is one line of text, `Goal: for [who uses it], so they [notice what, in what order]: [the sequence]`, then start.** A vague ask ("feels mechanical") then gets three feels to pick from (new motion: short clips of the same sequence; a change to existing motion: words plus a reference) (see `../_shared/references/design-intake.md`); the finished sequence is checked against that line.
 
 ## Initial Response
 
