@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.580.5
+
+**A large film studio account is no longer offered "captions only" by `/learn-feed`.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.
+- A film's technique is in the pictures, so captions alone would save nothing.
+
 ## 1.580.4
 
 **`/motion-clip`'s instructions are shorter.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.
