@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.578.90
+
+**A logo refresh starts from the logo you have, a Flutter app's design pass has a clear finish line, and the copy check reads Blade pages properly.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.
+- When you ask to improve something people already know (a logo, a name, a colour, a screen used every day), the first set of directions now always includes a refined version of what you have. Before, a logo ask could come back as abstract replacements only: in the session that found this, all nine were turned down and the refinements of the existing mark were picked straight away.
+- A Flutter app can't run the web measuring scripts, so `done` and `uiux` kept asking for a `PASS COMPLETE` line that could never appear. They now accept the native record instead: before and after pictures of each changed screen, two independent critiques on them, contrast worked out from the colour values, and a search of the change for hard-coded colours and sizes.
+- `taste`'s copy check now reads `.blade.php`, `.php`, `.vue`, `.svelte` and `.astro` pages as pages. It used to read them as plain text, so code like `<!DOCTYPE html>` and `!==` showed up as exclamation marks and the word count included scripts. Blade tags such as `@include` and `{{ }}` are skipped.
+
 ## 1.578.89
 
 **`uiux` can now show and check a Flutter app's screens, not only web pages.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.

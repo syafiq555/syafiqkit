@@ -3,7 +3,7 @@
   taste-skill copy-lint.mjs - counts the countable tells of model-written website copy. Node 22, no packages.
   The rules it counts are in references/copy-tells.md.
 
-    node <skill>/scripts/copy-lint.mjs <page.html | folder | .md | .txt> [more files] [--kind <kind>] [--json] [--year 2026]
+    node <skill>/scripts/copy-lint.mjs <page.html | page.blade.php or .vue/.svelte/.astro | folder | .md | .txt> [more files] [--kind <kind>] [--json] [--year 2026]
 
   It reads the copy a visitor reads: headings, text, buttons, the footer, the <title> and the meta description. It
   skips scripts, styles, svg, code, <template>, <noscript>, hidden and aria-hidden parts, and the UI mocks (ui-*
@@ -259,8 +259,12 @@ function sentenceAt(b, i) {
 }
 
 function lint(file) {
-  const raw = fs.readFileSync(file, 'utf8');
-  const isHtml = /\.html?$/i.test(file);
+  let raw = fs.readFileSync(file, 'utf8');
+  const isHtml = /\.(html?|php|vue|svelte|astro)$/i.test(file) || (!/\.(md|txt)$/i.test(file) && /<(html|body)\b/i.test(raw));
+  if (/\.blade\.php$/i.test(file)) {
+    raw = raw.replace(/\{\{--[\s\S]*?--\}\}|\{!![\s\S]*?!!\}|\{\{[\s\S]*?\}\}/g, ' ')
+      .replace(/(?<![\w.])@[a-z]+(\((?:[^()]|\([^()]*\))*\))?/gi, ' ');
+  }
   const R = isHtml ? readHtml(raw) : readText(raw);
   // --kind wins; else the kind the page declares (as the gate reads it), so a game linted by hand keeps its nouns
   const kindNow = KIND || R.kind || '';
