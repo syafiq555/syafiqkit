@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.580.8
+
+**Wanting a tool a colleague uses now gets research and screenshots before any install.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.
+- When you `/read-summary` a chat where you say you will try someone's tool, or ask to try it, the session looks up the rival options and shows you real screens before offering to set anything up.
+- A tool you already picked, or a plain "install X", is not held up by this.
+
 ## 1.580.7
 
 **Your `/learn-feed` notes may now be committed to a private repo.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.
