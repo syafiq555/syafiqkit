@@ -9,7 +9,7 @@ title: <plain words, 8 or fewer, no dashes>
 source_url: <post link>
 creator: "@handle (display name)"
 published_at: YYYY-MM-DD
-media_access: caption+transcript | caption
+media_access: caption+transcript | caption | caption+frames (add +transcript when the speech was used)
 type: unit-economics-model | company-analysis | market-data | policy-macro | how-money-flows | not-knowledge
 topics: [3 to 6 lowercase nouns a reader would search]
 use_when: a task about <the situation the principle applies to, not the sector>
@@ -26,6 +26,8 @@ status: active | superseded | needs-recheck
 ```
 
 A post whose point is only a news figure (a price, a count) with no principle behind it is not filed.
+
+A note on a film's technique is the reader's own observation, not something the creator said: its `Example` ends "(seen in frames, as of <as_of>)" and `as_of` is the post's date.
 
 The types fit a business-explainer feed. Another kind of feed (recipes, fitness, code tips) keeps the same fields and takes its own `type` list; `use_when` is the field that matters, since it is what a later reader matches a question against.
 

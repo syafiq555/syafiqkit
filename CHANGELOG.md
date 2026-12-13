@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.580.1
+
+**`/learn-feed` labels notes from videos honestly.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.
+- When the lesson comes from watching a video (an editor's or studio's reels), the note now says it was seen in the frames, instead of presenting it as something the creator claimed. Notes you already filed stay as they are.
+- `/learn-feed`, `/learn-designer` and `/setup-tools` now find the speech-to-text tool that `/motion-clip` installed, instead of offering to install another.
+
 ## 1.580.0
 
 **New skill: `/store-billing`, for selling subscriptions and top-ups inside an app through Google Play or the App Store.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.

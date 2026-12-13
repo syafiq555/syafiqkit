@@ -5,7 +5,7 @@ Measured on this plugin's author's Mac: Instagram on 08/12/2026 (one designer, 9
 ## Tools {#tools}
 
 - Check in one go: `command -v yt-dlp gallery-dl ffmpeg` (`gallery-dl` is for TikTok only; Instagram instead needs the `claude-in-chrome` tools for § Listing). Install commands: `brew install yt-dlp gallery-dl ffmpeg` on a Mac; `pipx install yt-dlp gallery-dl` and the system's `ffmpeg` elsewhere.
-- Speech-to-text: whichever of `mlx_whisper`, `whisper` or `whisper-cli` (whisper.cpp) is installed. If none is, offer the install that `/setup-tools` offers for voice notes and wait for a yes; the first run downloads a model of several hundred MB.
+- Speech-to-text: whichever of `mlx_whisper`, `whisper` or `whisper-cli` (whisper.cpp) is installed; also check `~/.local/share/motion-clip/venv/bin/mlx_whisper` (`motion-clip`'s setup puts it there, off PATH). If none is, offer the install that `/setup-tools` offers for voice notes and wait for a yes; the first run downloads a model of several hundred MB.
 - Stale tool: a 403 or "Requested format is not available" from `yt-dlp` means it is stale, not that the post is blocked: `brew upgrade yt-dlp` first.
 
 ## Listing {#listing}
