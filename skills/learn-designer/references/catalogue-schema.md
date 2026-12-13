@@ -27,6 +27,8 @@ Only redesigns and concepts get a block. A tip that states a principle the desig
 - Look: <light or dark, radius, type, density>. Not when: <the screen this move would harm>. Admin reading: <the same idea on an admin screen, or "none" with why>.
 ```
 
+The link is copied from the post list, never built from the code (an Instagram carousel is `/p/`, a reel `/reel/`), and a number counted off the screen (dots, rows, steps) is counted on a full-size frame or left out.
+
 What makes a block good, in the order judges dock it:
 
 1. **Rebuildable.** "A cleaner header" cannot be rebuilt; "search shrunk to an icon in a top-right pill" can. Replace every adjective with the move it stands for.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.579.0
+
+**Learning a designer's feed gets post links and counts right.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.
+- `/learn-designer` now copies each post's real link (carousels are not reels) and only states a count it can see on the frame.
+
 ## 1.578.99
 
 **The motion rule no longer gets stuck on phone apps or small fixes.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.
