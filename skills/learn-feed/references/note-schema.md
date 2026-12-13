@@ -27,7 +27,7 @@ status: active | superseded | needs-recheck
 
 A post whose point is only a news figure (a price, a count) with no principle behind it is not filed.
 
-A note on a film's technique is the reader's own observation, not something the creator said: its `Example` ends "(seen in frames, as of <as_of>)" and `as_of` is the post's date.
+A note on a film's technique takes `type: motion-technique` (`motion-clip` searches for it). It is the reader's own observation, not something the creator said: its `Example` ends "(seen in frames, as of <as_of>)" and `as_of` is the post's date.
 
 The types fit a business-explainer feed. Another kind of feed (recipes, fitness, code tips) keeps the same fields and takes its own `type` list; `use_when` is the field that matters, since it is what a later reader matches a question against.
 

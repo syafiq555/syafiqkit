@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.580.2
+
+**`/motion-clip` uses the film notes you saved with `/learn-feed`.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.
+- Before planning a film, it looks through your saved notes for a technique that fits and says which one it borrowed. If you have no notes, nothing changes.
+
 ## 1.580.1
 
 **`/learn-feed` labels notes from videos honestly.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.
