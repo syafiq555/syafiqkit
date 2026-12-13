@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.579.4
+
+**A Flutter app's motion can be checked as a strip of frames without a phone.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.
+- A ready-to-copy test draws an animation at chosen moments side by side in one picture, plus a Reduce Motion still, and fails if a one-off animation never stops.
+- It avoids a trap that made frames paint over each other, so working motion looked broken.
+- The animation-building skill points Flutter apps at it for the frame-by-frame check.
+
 ## 1.579.3
 
 **A release note sent to a WhatsApp group is laid out like a note, not a chat reply.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code and run `/mcp` to reconnect `whatsapp`.
