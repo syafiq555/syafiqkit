@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.579.2
+
+**Recording a screen's motion is one run, not two.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.
+- The instructions said to record the success moment separately into the same folder, which overwrote the first recording and failed the pass.
+
 ## 1.579.1
 
 **The design pass no longer mixes up motion recordings between screens.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.
