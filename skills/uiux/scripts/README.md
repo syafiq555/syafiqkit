@@ -17,7 +17,7 @@ Opens the login page, fills the email and password fields (defaults: an email/`n
 node probe-design-system.mjs [repo-root=.] [--json]
 ```
 
-Read-only. Reports the stack, token sources (Tailwind config keys, `@theme` blocks, CSS custom properties by prefix, theme files), shared component directories with import sites for the top 20, raw-value counts per file (colour literals, Tailwind arbitrary values, inline styles, `!important`, px in style props, literal component props) outside token files, whether a token lint exists (`tokenLint: present|absent` with evidence), and the repo's CLAUDE.md files. Email templates, static exports and fixtures are not counted as leaks.
+Read-only. Reports the stack, token sources (Tailwind config keys, `@theme` blocks, CSS custom properties by prefix, theme files), shared component directories with import sites for the top 20, raw-value counts per file (colour literals, Tailwind arbitrary values, inline styles, `!important`, px in style props, literal component props) outside token files, whether a token lint exists (`tokenLint: present|absent` with evidence), and the repo's CLAUDE.md files. Email templates, static exports and fixtures are not counted as leaks. A Flutter repo (a `pubspec.yaml` with the Flutter SDK) is read too: Dart classes of `static const` tokens count as token sources, `widgets/` and `components/` folders as shared components with import counts from `import '...dart'` lines, and literal `Color(0x..)`, `Colors.x`, `EdgeInsets`, `BorderRadius.circular`, `SizedBox`, `Duration` and `fontSize` numbers as raw values. Generated `*.g.dart` and `*_test.dart` files are skipped.
 
 ## check-render.mjs
 

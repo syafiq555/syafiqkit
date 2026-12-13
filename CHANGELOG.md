@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.578.92
+
+**The design pass now reads a Flutter app's colours, spacing and shared widgets on its own.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.
+- `uiux`'s setup check used to find nothing in a Flutter app ("0 source files", "no token sources"), so the theme had to be read by hand before any screen design. It now finds the theme file and its tokens, every shared widget with how many screens use it, and the screens that type numbers or colours directly instead of using the theme.
+- Measured on a real Flutter app: 102 files read, the theme file with 27 tokens, 18 shared widgets, and 162 typed-in numbers listed by screen.
+- Web projects get exactly the same report as before (checked on two projects).
+
 ## 1.578.91
 
 **A Flutter app's screens can be drawn to pictures from a ready-made test file instead of a recipe.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.

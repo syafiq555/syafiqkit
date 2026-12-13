@@ -16,7 +16,7 @@ if (!existsSync(root) || !statSync(root).isDirectory()) { console.error('Not a d
 
 const SKIP_DIRS = new Set(['node_modules', 'vendor', 'dist', 'build', '.git', '.next', '.nuxt', '.svelte-kit', '.turbo', '.cache', 'coverage', 'storage', 'bootstrap', 'tmp', '.idea', '.vscode', '.claude', '.venv', '__pycache__', 'test-results', 'playwright-report', 'e2e', 'tests', 'test', '__tests__', '__mocks__', 'cypress', 'stories', '.storybook', 'android', 'ios', 'docs', 'tasks', 'wp-admin', 'wp-includes']);
 const SKIP_PATHS = ['public/build', 'public/vendor', 'public/js', 'public/css', 'public/assets', 'public/dist', 'wp-content/plugins', 'wp-content/uploads', 'wp-content/themes/twentytwentythree', 'wp-content/themes/twentytwentyfour', 'wp-content/themes/twentytwentyfive', 'wp-content/themes/astra', 'wp-content/themes/storefront', 'wp-content/themes/hello-elementor', 'wp-includes', 'wp-admin'];
-const SRC_EXT = new Set(['.js', '.jsx', '.ts', '.tsx', '.mjs', '.vue', '.svelte', '.css', '.scss', '.less', '.html', '.astro', '.mdx']);
+const SRC_EXT = new Set(['.js', '.jsx', '.ts', '.tsx', '.mjs', '.vue', '.svelte', '.css', '.scss', '.less', '.html', '.astro', '.mdx', '.dart']);
 const MAX_BYTES = 400 * 1024;
 
 const files = [];
@@ -37,11 +37,11 @@ while (stack.length) {
       continue;
     }
     if (/^(CLAUDE|AGENTS)(\.local)?\.md$/.test(e.name)) claudeDocs.push(rel);
-    if (/^(package\.json|composer\.json|components\.json|tailwind\.config\.[cm]?[jt]s|eslint\.config\.[cm]?[jt]s|\.oxlintrc(\.json)?|oxlint\.config\.[cm]?[jt]s|biome\.jsonc?|\.eslintrc(\.[a-z]+)?|\.stylelintrc(\.[a-z]+)?|stylelint\.config\.[cm]?[jt]s|postcss\.config\.[cm]?[jt]s|vite\.config\.[cm]?[jt]s)$/.test(e.name)) configFiles.push(rel);
+    if (/^(package\.json|pubspec\.yaml|composer\.json|components\.json|tailwind\.config\.[cm]?[jt]s|eslint\.config\.[cm]?[jt]s|\.oxlintrc(\.json)?|oxlint\.config\.[cm]?[jt]s|biome\.jsonc?|\.eslintrc(\.[a-z]+)?|\.stylelintrc(\.[a-z]+)?|stylelint\.config\.[cm]?[jt]s|postcss\.config\.[cm]?[jt]s|vite\.config\.[cm]?[jt]s)$/.test(e.name)) configFiles.push(rel);
     const isBlade = e.name.endsWith('.blade.php');
     const ext = extname(e.name).toLowerCase();
     if (!isBlade && !SRC_EXT.has(ext)) continue;
-    if (/\.min\.|\.d\.ts$|\.map$|\.stories\./.test(e.name) || /\.(test|spec)\.[jt]sx?$/.test(e.name)) continue;
+    if (/\.min\.|\.d\.ts$|\.map$|\.stories\./.test(e.name) || /\.(test|spec)\.[jt]sx?$/.test(e.name) || /\.(g|freezed|mocks|gr)\.dart$|_test\.dart$/.test(e.name)) continue;
     files.push({ rel, full, ext: isBlade ? '.blade' : ext });
   }
 }
@@ -67,6 +67,15 @@ if (has('@refinedev/')) stackInfo.frameworks.add('refine');
 if (composerRequire['livewire/livewire']) stackInfo.frameworks.add('livewire');
 if (composerRequire['laravel/framework']) stackInfo.frameworks.add('laravel');
 if (files.some((f) => f.ext === '.blade')) stackInfo.frameworks.add('blade');
+let dartPackage = null;
+for (const rel of configFiles.filter((f) => /(^|\/)pubspec\.yaml$/.test(f) && f.split('/').length <= 3)) {
+  let text = ''; try { text = readFileSync(join(root, rel), 'utf8'); } catch {}
+  if (!/^\s+flutter:\s*$|sdk:\s*flutter/m.test(text)) continue;
+  dartPackage ??= (text.match(/^name:\s*([\w-]+)/m) || [])[1] || null;
+  const sdk = (text.match(/^\s+flutter:\s*['"]?([^'"\s]+)/m) || [])[1];
+  stackInfo.frameworks.add('flutter' + (sdk && /\d/.test(sdk) ? ' ' + sdk : ''));
+  stackInfo.packageFiles.push(rel);
+}
 if (has('tailwindcss')) stackInfo.tailwind = String(deps.tailwindcss).replace(/^[\^~]/, '');
 else if (has('@tailwindcss/vite') || has('@tailwindcss/postcss')) stackInfo.tailwind = '4 (via plugin)';
 for (const [pkg, label] of [['@chakra-ui/react', 'chakra'], ['@mui/material', 'mui'], ['antd', 'antd'], ['bootstrap', 'bootstrap'], ['@mantine/core', 'mantine'], ['@radix-ui/', 'radix'], ['@headlessui/react', 'headlessui'], ['@shadcn/ui', 'shadcn'], ['@ark-ui/', 'ark'], ['styled-components', 'styled-components'], ['@emotion/react', 'emotion'], ['@tabler/icons-react', 'tabler-icons'], ['lucide-react', 'lucide']]) if (has(pkg)) stackInfo.uiLibs.add(label + (deps[pkg] && !pkg.endsWith('/') ? ' ' + String(deps[pkg]).replace(/^[\^~]/, '') : ''));
@@ -126,6 +135,10 @@ for (const f of files) {
       tokenFileSet.add(f.rel);
     }
   }
+  if (f.ext === '.dart') {
+    const consts = (text.match(/\bstatic\s+const\s+\w+\s*=\s*(?:Color\(|Duration\(|EdgeInsets\.|Cubic\(|BorderRadius\.|Radius\.|-?\d)/g) || []).length;
+    if (consts >= 5 || (consts && /(^|\/)(theme|themes|tokens?)\//i.test(f.rel))) { tokenFileSet.add(f.rel); themeFiles.push({ file: f.rel, via: consts + ' static const tokens' }); }
+  }
   if (THEME_NAME.test(f.rel) || THEME_CALL.test(text)) {
     const call = (text.match(THEME_CALL) || [])[1];
     if (THEME_NAME.test(f.rel) || call) { themeFiles.push({ file: f.rel, via: call ? call.replace(/\(.*/, '') : 'filename' }); tokenFileSet.add(f.rel); }
@@ -135,16 +148,17 @@ customPropFiles.sort((a, b) => b.count - a.count);
 
 // ---- shared component directories ----
 const COMP_DIR = /(^|\/)(components\/ui|components\/atoms|components\/primitives|components\/common|components\/shared|components|Components|ui|atoms|primitives|design-system|views\/components)(\/|$)/;
-const compFileRe = /\.(tsx|jsx|vue|svelte|blade)$/;
+const DART_COMP_DIR = /(^|\/)(widgets|components)(\/|$)/;
+const compFileRe = /\.(tsx|jsx|vue|svelte|blade|dart)$/;
 const components = new Map();
 for (const f of files) {
   if (!compFileRe.test(f.rel) && !f.rel.endsWith('.blade.php')) continue;
-  const m = COMP_DIR.exec(f.rel);
+  const m = (f.ext === '.dart' ? DART_COMP_DIR : COMP_DIR).exec(f.rel);
   if (!m) continue;
   const dirOf = f.rel.slice(0, m.index + m[0].length).replace(/\/$/, '');
   const inner = f.rel.slice(dirOf.length + 1);
   if (inner.split('/').length > 2) continue;
-  let name = basename(f.rel).replace(/\.blade\.php$|\.(tsx|jsx|vue|svelte)$/, '');
+  let name = basename(f.rel).replace(/\.blade\.php$|\.(tsx|jsx|vue|svelte|dart)$/, '');
   if (/^index$/i.test(name)) name = basename(dirname(f.rel));
   if (/\.(test|spec|stories)$/.test(name)) continue;
   const key = dirOf + '::' + name;
@@ -163,6 +177,11 @@ for (const [rel, text] of contents) {
   const seen = new Set();
   if (rel.endsWith('.blade.php')) {
     for (const m of text.matchAll(bladeRe)) seen.add('blade|' + m[1].split('.').pop().toLowerCase().replace(/[-_]/g, ''));
+  } else if (rel.endsWith('.dart')) {
+    for (const m of text.matchAll(/^\s*(?:import|export)\s+['"]([^'"]+\.dart)['"]/gm)) {
+      const local = !m[1].startsWith('package:') || (dartPackage && m[1].startsWith('package:' + dartPackage + '/'));
+      if (local) seen.add('js|' + basename(m[1]).replace(/\.dart$/, '').toLowerCase().replace(/[-_]/g, ''));
+    }
   } else if (/\.(js|jsx|ts|tsx|mjs|vue|svelte|astro)$/.test(rel)) {
     for (const m of text.matchAll(importRe)) {
       const names = m[1].replace(/[{}*]/g, ' ').split(/[\s,]+/).filter((x) => x && x !== 'as' && x !== 'type');
@@ -201,6 +220,14 @@ const perFile = [];
 for (const [rel, text] of contents) {
   if (tokenFileSet.has(rel)) continue;
   if (EXEMPT.test(rel) || (rel.endsWith('.html') && !/(^|\/)(src|app|resources)\//.test(rel))) { exempt.files++; if (exempt.examples.length < 3) exempt.examples.push(rel); continue; }
+  if (rel.endsWith('.dart')) {
+    const colorLiteral = (text.match(/\bColor\(\s*0x[0-9a-fA-F]+\s*\)|\bColor\.fromA?RGBO?\(|\bColors\.\w+/g) || []).length;
+    const styleLiteral = (text.match(/\bEdgeInsets\.(?:all|symmetric|only|fromLTRB)\([^)]*?\d|\bBorderRadius\.circular\(\s*\d|\bRadius\.circular\(\s*\d|\bSizedBox\(\s*(?:width|height):\s*\d|\bDuration\(\s*(?:milliseconds|seconds):\s*\d|\bfontSize:\s*\d/g) || []).length;
+    const sum = colorLiteral + styleLiteral;
+    totals.colorLiteral += colorLiteral; totals.styleLiteral += styleLiteral;
+    if (sum) perFile.push({ file: rel, total: sum, colorLiteral, arbitrary: 0, inlineStyle: 0, important: 0, styleLiteral, propLiteral: 0 });
+    continue;
+  }
   const isCss = /\.(css|scss|less)$/.test(rel);
   let scan = text;
   if (isCss) scan = text.split('\n').filter((l) => !/^\s*--[\w-]+\s*:/.test(l)).join('\n');
@@ -310,6 +337,7 @@ else L.push('  dirs: ' + result.components.dirs.map((d) => d.dir + ' (' + d.coun
 for (const c of componentList) L.push(`  ${String(c.importSites).padStart(4)} import sites  ${c.name}  ${c.dir}`);
 L.push('\nRAW VALUES OUTSIDE TOKEN FILES');
 L.push(`  totals: colour literals ${totals.colorLiteral}, tailwind arbitrary ${totals.arbitrary}, inline style ${totals.inlineStyle}, !important ${totals.important}, px/number in style props ${totals.styleLiteral}, literal component props (bg="#fff", mt="13px") ${totals.propLiteral}`);
+if (dartPackage) L.push('  (Dart: colour = Color(0x..)/Colors.x; px/number = EdgeInsets, BorderRadius.circular, SizedBox, Duration, fontSize with a literal number)');
 if (exempt.files) L.push(`  (not counted: ${exempt.files} email, static-export or fixture files, e.g. ${exempt.examples.join(', ')})`);
 for (const f of perFile.slice(0, 15)) L.push(`  ${String(f.total).padStart(4)}  ${f.file}  (colour ${f.colorLiteral}, props ${f.propLiteral}, arbitrary ${f.arbitrary}, style ${f.inlineStyle}, !important ${f.important}, px ${f.styleLiteral})`);
 L.push('\nTOKEN LINT: ' + tokenLint);
