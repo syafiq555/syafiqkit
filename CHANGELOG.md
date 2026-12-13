@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.578.95
+
+**Rendering a Flutter screen to an image no longer breaks the next screen in the file.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.
+- A screen that listens to a plugin (receiving shared files, for example) threw an error when its test ended, and the error showed up on the following screen's test, which looked broken instead. `uiux`'s capture template now shows how to switch that plugin off for the test, and the design-pass notes point to it.
+
 ## 1.578.94
 
 **The animation review now catches a pulse that moves the whole screen.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.

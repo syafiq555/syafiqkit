@@ -116,6 +116,13 @@ Future<void> captureScreen(
 Widget _noWrap(Widget app) => app;
 
 void main() {
+  // A screen that listens to a plugin's event channel (share intents, sensors)
+  // throws MissingPluginException on teardown, and it fails the NEXT test, not
+  // its own. Mock each such channel by name (an EventChannel cancels through a
+  // MethodChannel of the same name):
+  // setUp(() => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+  //     .setMockMethodCallHandler(const MethodChannel('<plugin>/events'), (_) async => null));
+
   // TODO(screens): one test per screen and state, extremes included:
   // empty, one item, 20+ items, the longest title a form allows, a failure,
   // a loading state, and a small phone (heightPx: 2001).
