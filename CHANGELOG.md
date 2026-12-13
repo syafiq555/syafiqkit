@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.578.96
+
+**`uiux` now treats motion graphics as part of every screen, phone and desktop.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.
+- A screen it builds or improves now moves on state changes, and shows an animated graphic for empty, success, loading, first-use and key-figure moments instead of a line of text alone. It checks them on a phone, gives people who turn motion off the same information, and records the motion playing, not only stills (`uiux`'s recorder now takes `--from-load` and `--reduced-motion`, and its pass check fails without both recordings unless run with `--no-motion`).
+- Keyboard actions, tabs and anything used all day stay still, and a screen or email left without a graphic says why. A one-element fix keeps its size.
+- `/design-handoff` puts the same requirement in designer briefs, and `/done` flags a redesigned screen that has no motion and no reason.
+- If you generated a product reviewer with `/agent-setup`, run it again so the reviewer checks for this too.
+
 ## 1.578.95
 
 **Rendering a Flutter screen to an image no longer breaks the next screen in the file.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.

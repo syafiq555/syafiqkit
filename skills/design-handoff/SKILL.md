@@ -45,6 +45,10 @@ Yours to state: purpose, audience, frequency, the operations involved, business 
 rules, data that must be captured, states that exist in reality, measured failures. Theirs to
 decide: layout, hierarchy, step count, which control, what collapses, what goes first, copy.
 
+One requirement goes in every brief: motion graphics are part of the UX, phone and desktop.
+Empty, success and first use are shown in motion, changes move from where they came, constantly
+used controls stay still, and reduced motion keeps the same information. What moves is theirs.
+
 ⚠️ **A constraint and a solution arrive in the same sentence shape, and the solution is the one
 that feels more helpful.** "Two operations hide behind this screen and a PM needs to know which
 they are doing" is a constraint. "Use a segmented control for new-vs-existing" is a solution

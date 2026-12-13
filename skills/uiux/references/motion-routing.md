@@ -6,6 +6,31 @@ A case with a ready recipe is built from it rather than designed again: a refuse
 
 For how a real app moves the same thing, look at 60fps.design (top iOS apps' interactions recorded frame by frame) before choosing, then build the idea with the Emil skills' values, never the recording's timings; other galleries are in `case-study-research.md` § Galleries and component sources, and spring and text animation snippets (Kinetics) in § Sources by craft.
 
+## Motion every screen ships
+
+A finished screen explains itself by moving, not only by saying so.
+
+**Frequency wins over this floor.** Whatever `emil-remove-animations` or `emil-design-eng`'s should-it-move table would cut (keyboard actions, tab switches, rows and controls used many times a day, figures or charts replaying on every visit) stays still, and the press answer is enough there.
+
+| Moment, when it is not one of those | What ships |
+|---|---|
+| Something appears, leaves or reorders | It animates from where it came; a press answers at once |
+| Empty, success, first use | An animated graphic of what happened or what to do, beside the fewest words that still say what to do |
+| Loading longer than 1 s | The animated skeleton or progress for that wait; nothing under 1 s |
+| The screen's key figure | It moves when the value changes or is first earned, not on each visit |
+
+- **Build it once** in the shared empty-state, success or figure component, from the app's duration and easing tokens. Draw it with what the app already has (CSS or SVG, Flutter's implicit animations, React Native's `Animated` or Reanimated); add an animation library only when nothing else can draw it.
+- **Phone**: check on a small phone (375px wide) by touch. Press states, never hover alone; the graphic leaves the primary action on the first screen; it moves by transform and opacity, and stops once played or off screen.
+- **Reduced motion** (`prefers-reduced-motion`, Flutter's `MediaQuery.disableAnimations`, React Native's `AccessibilityInfo`): the same information as a still or a plain fade.
+- **No motion graphic** on a screen with none of those moments (a dense staff table) or in an email: say why in one line.
+- **Show it**, since stills cannot prove motion, then read the frames and show them:
+  - Web: `scripts/record-clickthrough.mjs <url> --steps steps.json --from-load` (entrance and loading), steps for success, and a `--reduced-motion` run, each with its own `--out` folder. Steps that change saved data take one width per run.
+  - Flutter: in the scratch copy of the capture test, replace the settle with short `tester.pump(Duration(...))` calls and save a picture after each, then once more with `disableAnimations`. SwiftUI (`accessibilityReduceMotion`) and Compose (animator duration scale 0) record from the simulator as below.
+  - React Native: a simulator screen recording (`xcrun simctl io booted recordVideo`, `adb shell screenrecord`; stop with Ctrl-C), tiled with `ffmpeg -i clip.mp4 -vf fps=6,scale=190:-1,tile=10x4 -frames:v 1 sheet.png`.
+  - Where none can run, report "motion unverified".
+
+`emil-animate` builds one moment, `emil-choreograph` several, and `emil-review-animations` judges them before the screen is called done.
+
 ## Cases nobody calls motion
 
 Transitions, press and hover feel, popovers, drawers, toasts, drag and swipe, page-load motion, a mobile web app that feels like a website, a refused submit such as a wrong password, an accordion that snaps open, and a page that flashes when light/dark is toggled. All of them go to the Emil skills, even inside a polish or redesign that never says "animate".

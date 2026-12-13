@@ -239,7 +239,7 @@ drawing your own, so each swatch is the mark it explains. Format every figure by
 
 For every block, build its empty, zero, loading and error state (§11); for every row and control, its hover, selected, focus and disabled state. Look at each in the browser. A screen that only works with full data is half built.
 
-App screens have no motion floor. Motion is feedback: press, hover, focus, a menu or a sheet opening, a row arriving. Nothing on the screen performs an entrance (house rule).
+App motion explains, it never performs: press, hover, focus, a menu or a sheet opening, a row arriving, and an animated graphic at empty, success or first use (`uiux`'s `references/motion-routing.md` § Motion every screen ships). A working screen's content does not stage an entrance on each visit (house rule).
 
 ### 2.7 The check
 

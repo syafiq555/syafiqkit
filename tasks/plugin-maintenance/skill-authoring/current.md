@@ -93,6 +93,10 @@ How skills in this plugin get created, scoped against their siblings, and verifi
 | A skill reads as registered yet never fires unprompted | `CLAUDE.md` has two tables and it was filed in the direct one only; a sync check passes because it appears *somewhere* | A skill that fires both ways needs a row in each. `gchat-format` had this defect for its whole life |
 | Pre-commit hook blocks the commit | `plugin.json` and `marketplace.json` disagree | Read BOTH working copies (not just against HEAD), take the higher, bump from there. A peer session can claim your intended number mid-session — 1.290.0 was taken this way |
 
+### Motion is mandatory in uiux (13/12/2026, 1.578.96) {#motion-floor}
+
+Syafiq: motion graphics are a required part of UI in every project, phone included; colleagues get it too. Frequency rules (`emil-remove-animations`) win over the floor. Judged 12, 17, 16 /20 over three fresh rounds (bar 18, not met); the last round's gaps were then fixed, including the missing `check-pass` motion gate, and not re-scored.
+
 ## Next Steps {#next-steps}
 
 ### "design skills" does not reliably run the design skills
