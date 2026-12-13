@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.580.9
+## 1.580.10
 
 **`/read-summary` is back inside its size limit.** No change in what it does; update with `claude plugin update syafiqkit@syafiqkit`.
 
