@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.580.3
+
+**A small follow-up to 1.580.2.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.
+- `/motion-clip`'s instructions are trimmed back under Claude Code's size limit, so their last lines are no longer dropped in a long session.
+
 ## 1.580.2
 
 **`/motion-clip` uses the film notes you saved with `/learn-feed`.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.
