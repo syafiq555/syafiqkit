@@ -51,6 +51,8 @@ A protection list separates facts (teachable only by this file) from constraints
 
 Judge a split from the first read, by the readers each section serves. A 46 KB companion ran three passes down to 41 KB (14/11/2026); the split was knowable from the start, and condense alone could not bring it under the trigger.
 
+Splitting a gitignored file (a `CLAUDE.local.md`) into new files: run `git check-ignore` on the destination path before the pass writes there, and add the folder to `.gitignore` when it prints nothing. An ignore line naming only the source file leaves `.claude-companions/local/` publishable (13/12/2026), credentials or not.
+
 ## File-type specifics: When Pass 1 has no owning skill
 
 Where no skill owns restructure (a README, runbook or design doc; a CLAUDE.md companion is not one, since `update-claude-docs` rewrite owns it and its anchor, house-style and pointer rules are the companion's contract), restructure against the document's own contract (what a reader opens it to answer), never a template borrowed from a different file type.

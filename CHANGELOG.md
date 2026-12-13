@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.578.93
+
+**A doc refresh now tests the new files, not the copy its helper already had in memory.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.
+- After splitting a `CLAUDE.md`, a fresh helper tries real tasks to see whether the answers can still be found. It was answering from the old file it had been given at the start, so the test passed without reading the new one. It is now told to read the file from disk.
+- Splitting a private, never-committed notes file into new files now checks first that the new folder is also kept out of git.
+
 ## 1.578.92
 
 **The design pass now reads a Flutter app's colours, spacing and shared widgets on its own.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.
