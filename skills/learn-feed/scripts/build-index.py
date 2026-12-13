@@ -18,7 +18,7 @@ marker = "## Notes"
 
 DEFAULT_HEADER = """# Knowledge index
 
-Private store, this machine only (never commit; third-party material).
+Private store (third-party material: commit only to a private repo, never a public one).
 
 Subjects: (add the subject of each feed you file, comma-separated)
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.580.7
+
+**Your `/learn-feed` notes may now be committed to a private repo.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.
+- The notes index used to say never to commit them. It now says never to a public one, since they hold other creators' material. An index you already have keeps its old first line until you edit it.
+
 ## 1.580.6
 
 **Task docs no longer repeat what `CLAUDE.md` already says.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.

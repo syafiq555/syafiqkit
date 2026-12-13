@@ -40,7 +40,7 @@ The `Subjects:` line decides what the store covers and is what a session reads t
 ```
 # Knowledge index
 
-Private store, this machine only (never commit; third-party material).
+Private store (third-party material: commit only to a private repo, never a public one).
 
 Subjects: <comma-separated subjects the filed notes cover>
 
