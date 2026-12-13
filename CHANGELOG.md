@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.578.94
+
+**The animation review now catches a pulse that moves the whole screen.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.
+- `emil-review-animations` already flagged animating an element's width or height, but only as a performance cost. It now also blocks it when the element sits in a centred or flowing layout, where every neighbour moves with it. In the session that found this, a looping "recording" pulse built that way kept a whole recording screen drifting up and down; scaling it with a transform fixed it.
+
 ## 1.578.93
 
 **A doc refresh now tests the new files, not the copy its helper already had in memory.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.
