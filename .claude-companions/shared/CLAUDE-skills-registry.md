@@ -18,6 +18,7 @@ These skills accept explicit user command:
 | `task-summary` | Create/update task summaries with full machinery |
 | `ship` | End-to-end release: commit → changelog → push → CI verify → release note |
 | `side-domain` | Put a side project on `<name>.<umbrella>` on the VPS, 301 its temporary host, and move uploads to R2 only when it stores any |
+| `store-billing` | In-app subscriptions or top-ups through Google Play or the App Store via RevenueCat: server sync, entitlement, plan switches, paywall, and the pitfalls a first build hit |
 | `score-loop` | "Score it out of 20 and keep improving": frozen rubric, fresh judge per round (or a kept judge beside a fresh one, scored separately). A single review is `done`/`uiux`/`impeccable` |
 | `posthog-replay-frames` | "What did this user see", "check the replay": one person's PostHog events, then screenshots of the shared replay at the moments they point to |
 | `done` | Post-task cleanup orchestrator |
@@ -100,6 +101,7 @@ These skills accept explicit user command:
 | `merge-task-docs` | Related task docs in a domain: classify by subsystem boundary, merge, delete sources, reconcile back-references |
 | `sweep-doc-overlaps` | Fleet-wide scan of all `tasks/` domains for cross-domain merge candidates; hands groups to `merge-task-docs` |
 | `ci-ssh-deploy-timeout` | "Deploy keeps timing out" or SSH intermittency in CI |
+| `store-billing` | A build reaches taking payment inside an app (a paywall, a plan, a top-up, "Play billing", a RevenueCat webhook), even when the request names only the screen or the plan |
 | `side-domain` | A side project is asked onto a real address or R2 ("put it on auraa.stream", "move it off sslip.io", "move the photos to R2"), or `ship` verifies a side project still on a temporary host |
 | `setup-tools` | Someone asks how to get or set up the Sheets, Chat, WhatsApp or `remote` tools, or one won't connect on their machine |
 | `claude-server-token` | A server's Claude agent reports "credentials expired", "OAuth session expired", a blank `refreshToken` or a 401, or keeps losing its login every few weeks |

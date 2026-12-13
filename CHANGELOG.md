@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.580.0
+
+**New skill: `/store-billing`, for selling subscriptions and top-ups inside an app through Google Play or the App Store.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.
+- It builds the server so a purchase is read from RevenueCat itself, never from the app or a webhook's word, with one place that records what each user bought and an hourly check that catches anything missed.
+- It sets up plan switches so moving between plans replaces the old subscription instead of billing for both, and a paywall that says "done" only once the server sees the purchase.
+- It carries the mistakes a real build made before launch (a lost update, a hand-granted plan wiped out, a downgrade from a plan the server couldn't read), each with its fix. Sources: RevenueCat's webhook, customer, restore and product-change docs, and Google Play's grace and account-hold help pages, read 13/12/2026.
+
 ## 1.579.4
 
 **A Flutter app's motion can be checked as a strip of frames without a phone.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.
