@@ -44,6 +44,8 @@ The distinction is whether the material survives the underlying test. Apply the 
 
 **Duplicated facts:** If a gotcha lives in Critical Gotchas AND Quick Start AND LLM-CONTEXT, keep it once and point to it from the others. Merging two open items into one keeps the higher priority marker of the two, because the lower one silently downgrades work someone ranked urgent. Before trusting any pointer, grep the target for the fact: a pointer to missing content is worse than duplication.
 
+**A loaded `CLAUDE.md` counts as a copy.** A session already holds the project's `CLAUDE.md`, its local file and the user's global one, so a task doc (index or `decisions/`) repeating a rule, table or incident from them is read twice and goes stale in one place. Delete it, leaving at most a one-line pointer naming the moment, after grepping that file to confirm it says it; a detail `CLAUDE.md` lacks (a commit, a figure, a rejected option) stays in the doc.
+
 **A merge or rewording keeps each claim's source and hedge.** Merging two items, rewording one, or changing the punctuation between them keeps whose figure or quote each was and every "likely", "not proven" or "untested": all the tokens survive while the claim moves (📖 `references/section-rules.md` § Worked incidents).
 
 **Required sections:** Task Status, Bugs Fixed, Critical Gotchas, and Next Steps may lose every row and still keep their heading — use a pointer row (`| — | see decisions/<theme>.md |`) instead of deleting. A missing heading is invisible to later checks.

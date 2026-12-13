@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.580.6
+
+**Task docs no longer repeat what `CLAUDE.md` already says.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.
+- A session loads `CLAUDE.md` every time, so `/task-summary` does not copy its rules into a task doc, and `/condense-task-doc` and `/refresh-instructions` cut copies already there.
+
 ## 1.580.5
 
 **A large film studio account is no longer offered "captions only" by `/learn-feed`.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.

@@ -23,7 +23,7 @@ Doc already over budget (see below)? Delegate to `condense-task-doc` (a doc the 
 
 ## Core principle: facts live once
 
-Each fact has exactly one home. Within a doc, sections like LLM-CONTEXT and Quick Start are indexes into canonical sections, never copies. Across files, a `decisions/<theme>.md` and the index both explaining the same decision is a violation: one must go.
+Each fact has exactly one home. Within a doc, sections like LLM-CONTEXT and Quick Start are indexes into canonical sections, never copies. Across files, a `decisions/<theme>.md` and the index both explaining the same decision is a violation: one must go. A loaded `CLAUDE.md` (project, local or global) is a home too: a fact it states is never written into a task doc, which adds only what that file lacks and points at it where a reader needs the rule.
 
 Derivable state (git's committed/pushed, env config deciding deployed) is deleted rather than copied, since it goes stale. Ephemeral input (pasted messages, screenshots, figures, research) is captured into the doc now, and an external source (spec, PDF, shared link, vendor doc, research report) is absorbed into the doc, never cited as `See <path>` in its place.
 
