@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.579.3
+
+**A release note sent to a WhatsApp group is laid out like a note, not a chat reply.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code and run `/mcp` to reconnect `whatsapp`.
+- The WhatsApp tool told Claude to write every message as a short chat reply. A release note or a post with several points now goes through `/gchat-format`, grouped and readable.
+
 ## 1.579.2
 
 **Recording a screen's motion is one run, not two.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.
