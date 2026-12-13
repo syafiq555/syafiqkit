@@ -14,7 +14,7 @@ type: unit-economics-model | company-analysis | market-data | policy-macro | how
 topics: [3 to 6 lowercase nouns a reader would search]
 use_when: a task about <the situation the principle applies to, not the sector>
 as_of: YYYY-MM-DD the example's figure describes (period end when stated)
-source_kind: creator-claims
+source_kind: creator-claims | reader-observation (a film technique note)
 verification: <who checked, how deep, date>; not primary-source verified
 status: active | superseded | needs-recheck
 ---
@@ -48,7 +48,7 @@ Subjects: <comma-separated subjects the filed notes cover>
 1. Gate by subject: use the store only when the question's subject is on the Subjects line; never for how a project's own code, deploys or screens work now, or where it stands.
 2. `grep -iw` the question's nouns against this file (never read it whole); open at most 5 notes, the ones matching the most nouns, newest first on ties.
 3. Figures are the creator's claims: quote "per <creator>, as of <date>". A decision re-checks the primary source first. The `Checked` list is an agent's snippet-level lead, not proof.
-4. A note whose `as_of` is over 90 days old is a lead; over 12 months, say so. A figure found wrong at its primary source sets that note's `status: needs-recheck`, then rerun the build script so the index line shows it.
+4. A note whose `as_of` is over 90 days old is a lead; over 12 months, say so (not a `-technique` note, which records what was seen in a film). A figure found wrong at its primary source sets that note's `status: needs-recheck`, then rerun the build script so the index line shows it.
 
 Line format: `as_of | creator/id | status | type | title | use_when | [topics]`; the note is `sources/<creator>/<id>.md`. Rebuilt by `learn-feed`'s `scripts/build-index.py`, never by hand.
 

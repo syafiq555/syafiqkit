@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.580.4
+
+**`/motion-clip`'s instructions are shorter.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.
+- Voice-over detail now opens only for films that use a voice, and the style choices sit with the planning step. No rule was removed.
+- `/learn-feed` now takes a film studio's reels, and `/learn-designer` saves notes from film reels too, so `/motion-clip` can use them later.
+- A technique seen in a studio's film is described that way, not as the studio's claim, and is not marked stale after 90 days.
+
 ## 1.580.3
 
 **A small follow-up to 1.580.2.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.
