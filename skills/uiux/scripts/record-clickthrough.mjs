@@ -4,7 +4,7 @@
 //   node record-clickthrough.mjs <url> --steps steps.json [--widths 375,1280] [--storage-state auth.json]
 //        [--fps 6] [--pause 1500] [--out DIR] [--scheme light|dark]
 //        [--from-load] [--reduced-motion]
-// --from-load records from navigation, so entrance, loading and empty-state motion is on the sheet (steps may be []).
+// --from-load records from navigation, so entrance, loading and empty-state motion is on the sheet (--steps may be left out).
 // steps.json is an array run in order, each entry one of:
 //   { "click": "css selector" }            click the first visible match
 //   { "clickLabel": "Select Almonds" }     click the first visible control whose accessible text or aria-label starts with this
@@ -29,11 +29,11 @@ const flag = (name, fallback = '') => {
 };
 const url = args[0] && !args[0].startsWith('--') ? args[0] : '';
 const stepsFile = flag('steps');
-if (!url || !stepsFile) {
-  console.error('usage: node record-clickthrough.mjs <url> --steps steps.json [--widths 375,1280] [--storage-state auth.json] [--fps 6] [--pause 1500] [--out DIR] [--scheme light|dark] [--from-load] [--reduced-motion]');
+if (!url || (!stepsFile && !args.includes('--from-load'))) {
+  console.error('usage: node record-clickthrough.mjs <url> --steps steps.json [--widths 375,1280] [--storage-state auth.json] [--fps 6] [--pause 1500] [--out DIR] [--scheme light|dark] [--from-load] [--reduced-motion]  (--steps is optional with --from-load)');
   process.exit(2);
 }
-const steps = JSON.parse(readFileSync(stepsFile, 'utf8'));
+const steps = stepsFile ? JSON.parse(readFileSync(stepsFile, 'utf8')) : [];
 const widths = flag('widths', '375,1280').split(',').map(Number);
 const fps = Number(flag('fps', '6'));
 const pauseMs = Number(flag('pause', '1500'));
@@ -90,7 +90,7 @@ try {
     if (frames.length && sampled.at(-1) !== frames.at(-1)) sampled.push(frames.at(-1));
     sampled.forEach((f, n) => copyFileSync(f.file, join(framesDir, `f${String(n).padStart(4, '0')}.jpg`)));
     const stepFrames = timeline.map((s) => ({ ...s, frame: Math.max(0, Math.round(((s.at - start) / 1000) * fps)) }));
-    writeFileSync(join(dir, 'timeline.json'), JSON.stringify({ fps, frames: sampled.length, fromLoad, reducedMotion, steps: stepFrames }, null, 2));
+    writeFileSync(join(dir, 'timeline.json'), JSON.stringify({ url, fps, frames: sampled.length, fromLoad, reducedMotion, steps: stepFrames }, null, 2));
 
     let sheet = '';
     if (hasFfmpeg && sampled.length) {

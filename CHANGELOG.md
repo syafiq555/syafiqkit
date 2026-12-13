@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.578.99
+
+**The motion rule no longer gets stuck on phone apps or small fixes.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.
+- React Native screens get their motion built by `/uiux` itself, and a phone app's design pass now has to show the motion or say it could not.
+- A one-line fix, an email or a screen with nothing to move skips the recording with a reason. When several screens change, each needs its own recording.
+- `/done`, a design critique and public pages built with `/taste` now look for motion too.
+
 ## 1.578.98
 
 **`uiux` now has 60 worked examples of phone motion done wrong and fixed.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.

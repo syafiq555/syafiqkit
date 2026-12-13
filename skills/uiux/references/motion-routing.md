@@ -20,10 +20,11 @@ A finished screen explains itself by moving, not only by saying so.
 | The screen's key figure | It moves when the value changes or is first earned, not on each visit |
 
 - **Build it once** in the shared empty-state, success or figure component, from the app's duration and easing tokens. Draw it with what the app already has (CSS or SVG, Flutter's implicit animations, React Native's `Animated` or Reanimated); add an animation library only when nothing else can draw it.
+- **React Native**: build the moment here with Reanimated, keeping `emil-design-eng`'s frequency, duration and reduced-motion rules; `emil-animate` is web only.
 - **Phone**: check on a small phone (375px wide) by touch. Press states, never hover alone; the graphic leaves the primary action on the first screen; it moves by transform and opacity, and stops once played or off screen.
 - **Reduced motion** (`prefers-reduced-motion`, Flutter's `MediaQuery.disableAnimations`, React Native's `AccessibilityInfo`): the same information as a still or a plain fade.
 - **No motion graphic** on a screen with none of those moments (a dense staff table) or in an email: say why in one line.
-- **Show it**, since stills cannot prove motion, then read the frames and show them:
+- **Show it** (stills cannot prove motion): record, read the frames and show them.
   - Web: `scripts/record-clickthrough.mjs <url> --steps steps.json --from-load` (entrance and loading), steps for success, and a `--reduced-motion` run, each with its own `--out` folder. Steps that change saved data take one width per run.
   - Flutter: in the scratch copy of the capture test, replace the settle with short `tester.pump(Duration(...))` calls and save a picture after each, then once more with `disableAnimations`. SwiftUI (`accessibilityReduceMotion`) and Compose (animator duration scale 0) record from the simulator as below.
   - React Native: a simulator screen recording (`xcrun simctl io booted recordVideo`, `adb shell screenrecord`; stop with Ctrl-C), tiled with `ffmpeg -i clip.mp4 -vf fps=6,scale=190:-1,tile=10x4 -frames:v 1 sheet.png`.
@@ -37,8 +38,6 @@ Each is shown in `redesign-examples-glide.md`; grep its heading.
 - **Open from the control that called it, close back into it** (Glide Menu origin, Share sheet).
 - **Say the state in words beside the motion**: "Paying...", then each real step (Glide Checkout, Book table button).
 - **Hold the space, keep the place, offer undo** (Glide Trips page, Search back, Notes swipe).
-
-`emil-animate` builds one moment, `emil-choreograph` several, and `emil-review-animations` judges them before the screen is called done.
 
 ## Cases nobody calls motion
 

@@ -10,6 +10,8 @@ running text `.link`. Shoot a hovered card and a hovered photograph at 1440 and 
 them change: the card 2px up, the photograph at 1.03. `assets/motion/demo.html` shows every interaction. This file
 holds every hover, press, loop and reduced-motion number; other files point here.
 
+**States and phone move too:** a sent form, an empty result and a touch press answer in motion (`../../uiux/references/motion-routing.md` § Motion every screen ships).
+
 ## The rule: every page moves, in three places
 
 Every page, every kind, has the same three layers of motion, and nothing else moves:

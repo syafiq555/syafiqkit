@@ -7,9 +7,9 @@ const USAGE = `usage: node check-pass.mjs <pass folder> [--screens part,part] [-
 Fails a design pass whose folder lacks a required result. Every tool writes into the one pass folder:
   probe-design-system.mjs <repo> --json > <pass>/probe.json
   check-render.mjs <url> --out <pass>/<name>        (one per changed screen, phone and desktop widths)
-  record-clickthrough.mjs <url> --out <pass>/<name> (with --interactive: a phone and a desktop width)
-  record-clickthrough.mjs <url> --from-load --out <pass>/motion   (and again with --reduced-motion --out <pass>/reduced;
-                                                    --no-motion only for a screen with no motion moment)
+  record-clickthrough.mjs <url> --steps steps.json --out <pass>/<name> (with --interactive: a phone and a desktop width)
+  record-clickthrough.mjs <url> --from-load --out <pass>/motion   (and again with --from-load --reduced-motion
+                                                    --out <pass>/reduced; --no-motion only for a one-element fix or a screen with no motion moment (an email, a static page))
   app-kit inspect.mjs <url> --app --out <pass>/<name>
   app-kit lint.mjs --app <files> > <pass>/lint.txt
   impeccable critique: the parent saves each reviewer's report as <pass>/critique-a.md and critique-b.md
@@ -122,9 +122,14 @@ if (args.includes('--interactive')) {
 
 if (!args.includes('--no-motion')) {
   const playing = timelines.filter((t) => t.data.fromLoad && !t.data.reducedMotion && fresh(t));
-  need(playing.length > 0, 'motion recording', playing.length ? `${playing.length} recording(s)` : 'no fresh record-clickthrough --from-load');
   const still = timelines.filter((t) => t.data.reducedMotion && fresh(t));
-  need(still.length > 0, 'reduced-motion recording', still.length ? `${still.length} recording(s)` : 'no fresh record-clickthrough --reduced-motion');
+  for (const part of screens.length ? screens : [null]) {
+    const urls = part === null ? [] : renders.filter((r) => matches(String(r.data.url), part) || basename(dirname(r.path)) === part).map((r) => String(r.data.url));
+    const of = (list) => list.filter((t) => t.data.frames > 0 && (part === null || matches(String(t.data.url), part) || urls.includes(String(t.data.url))));
+    const name = part === null ? '' : `: ${part}`;
+    need(of(playing).length > 0, `motion recording${name}`, of(playing).length ? `${of(playing).length} recording(s)` : 'no fresh record-clickthrough --from-load');
+    need(of(still).length > 0, `reduced-motion recording${name}`, of(still).length ? `${of(still).length} recording(s)` : 'no fresh record-clickthrough --reduced-motion');
+  }
 }
 
 const freshInspects = inspects.filter(fresh);

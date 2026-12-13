@@ -35,7 +35,7 @@ The recipe is distilled from these six designers, checked against admin design s
 - **Ale.** Counted 11/12/2026 by script over the captions (music credit and hashtags removed) and transcripts of the 26 redesign and rule posts: "don't just" in 7 (Dgx2yHWpc6Z, DgstLLuphih, DgrhpdCpN7m, Dgig3Y7J2PI, DgiPAW0BL4o, Dgayat5pgPa, Df9tq6YpFFS), "contrast" in 6 (Df7gQJcsfBi, DgrhpdCpN7m, Dgayat5pgPa, DgYNq4VJkTj, DgMoCGnp12H, DfjteRwIn3b), "one primary" in 3 (Df7gQJcsfBi, DgHedlfpcUY, Df8GpU_JRPy).
 
 - **Omar.** Counted 11/12/2026 by script over the captions and transcripts of the 19 design and tip posts fetched: "one prompt at a time" in 4 (DgifOpXziX2, DgdoOKMRJkK, DfqWmHCmU9p, DehQ_HED3f5), "personality" in 4 (Dgv-X3TRcHW, DgdoOKMRJkK, DgQ7Xy7gIH8, DflFgmBjib8), "generic" in 2 (DfsgCbAiXDo, DflFgmBjib8).
-- **Glide.** Counted 13/12/2026 by script over the 60 picked captions (55 reels, 5 carousels): "three fixes" in 13, "three small fixes" in 5, "send this to your designer" in 16, "save this for your next build" in 22.
+- **Glide.** Counted 13/12/2026 by script over the 60 picked captions: "three fixes" in 13, "three small fixes" in 5, "send this to your designer" in 16, "save this for your next build" in 22.
 
 ## How each designer shows a redesign {#showing}
 
@@ -71,7 +71,7 @@ Quotes are on the pages.
 - **Omar**, read 11/12/2026:
   - Posts: https://www.instagram.com/buildwithomar/ (240 of 273 reachable from the grid; the newest 66 read by caption, back to 05/2025; 19 design posts fetched, 0 failed, giving 18 design posts in 15 blocks and 1 tip).
 - **Glide**, read 13/12/2026:
-  - Posts: https://www.instagram.com/theglidestudio/ (299 of 329 reachable from the grid, all captions read; 60 posts fetched (55 reels, 5 carousels), 0 failed, giving 60 blocks in redesign-examples-glide.md).
+  - Posts: https://www.instagram.com/theglidestudio/ (299 of 329 reachable from the grid, all captions read; 60 posts fetched, 0 failed, giving 60 blocks in redesign-examples-glide.md).
 - **Other sources** (not designers):
   - Carbon: one primary action, https://carbondesignsystem.com/patterns/common-actions/ ("a single primary button with all others being secondary"); tables, toolbar, batch bar, row heights, https://carbondesignsystem.com/components/data-table/usage/
   - Atlassian: one page header per page, https://atlassian.design/components/page-header/usage

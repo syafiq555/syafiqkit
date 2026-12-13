@@ -6,7 +6,7 @@ Read this when asked to review, audit or critique an existing screen ("what's wr
 
 Two separate reviews, so neither colours the other:
 
-- **Design judgement.** The screen as a rendered picture (screenshot first, source second): hierarchy, whether one action leads, the job the screen serves, consistency with the app's language, the tells in `ai-look-tells.md`, and the heuristics under Scoring.
+- **Design judgement.** The screen as a rendered picture (screenshot first, source second): hierarchy, whether one action leads, the job the screen serves, consistency with the app's language, the screen's motion moments (`motion-routing.md` § Motion every screen ships, each marked seen, missing or unverified), the tells in `ai-look-tells.md`, and the heuristics under Scoring.
 - **Evidence from the render.** The screen at 375, 768 and 1280px against `verification-checklist.md`: overflow, truncation, targets, contrast, states (empty, loading, error, disabled).
 
 Steps:

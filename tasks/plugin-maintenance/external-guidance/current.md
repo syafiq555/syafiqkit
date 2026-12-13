@@ -1,5 +1,5 @@
 <!--LLM-CONTEXT
-Status: ✅ Grading method proven on sources #1 to #25; verdicts live in the decisions files
+Status: ✅ Grading method proven on sources #1 to #26; verdicts live in the decisions files
 Domain: plugin-maintenance/external-guidance; not here: skill-density and condense decisions → ../doc-condensation/
 Gotchas (critical; full list in ## Critical Gotchas below):
   - A generic-advice claim describes a different system: match its assumed dynamics before weighing it (D55)
@@ -9,7 +9,7 @@ Related:
   - ../agent-architecture/current.md (sibling feature: agent delegation + verification rigor)
   - ../madr-structure/current.md (sibling feature: the MADR format itself)
   - ../output-style-hook/current.md (sibling feature: the ayghri/i-have-adhd source: findings adopted, structure rejected)
-Last updated: 2026-12-11 (source #25: @buildwithomar merged into the redesign recipe)
+Last updated: 2026-12-13 (source #26: @theglidestudio motion fixes merged into the redesign recipe)
 -->
 
 # Plugin Maintenance: Evaluating External Guidance
@@ -85,6 +85,8 @@ Sources graded before #6 are D-ids: the Claude 5 context-engineering article, a 
 
 - **Source #25 (2026-12-11)** was @buildwithomar (Omar Farook) on Instagram, run as `learn-feed` with the design share handed to `learn-designer`: 240 of 273 posts listed, the newest 66 read, 18 design posts in 15 blocks (all invented products, weaker evidence), 13 tool notes plus one research note in the knowledge store. Adopted: a "Give it its own identity" section, which app screens use only within `app-screens.md`, and which `taste` reads too (a landing-page request goes to `taste`, so a first headless run never saw the section). Fresh judges 14, 17, 19/20; the product review then found three conflicts with app-screen and `taste` rules the judges missed, as on source #24. Shipped in 1.578.62.
 - **Tools graded for #25 (checked 11/12/2026):** nothing free replaces Higgsfield, Seedance or Kling on an Apple silicon Mac. MAGI-2 is cheapest for video ($0.10 a second on [fal](https://fal.ai/models/sand-ai/magi-2/image-to-video), $0.08 on [Sand AI](https://platform.sand.ai/docs/model-pricing/)); its flagship weights are only promised. "Open Higgsfield" (now Anil-matcha/Open-Generative-AI) needs a paid Muapi key for cloud models. Nothing was wired into a skill.
+
+- **Source #26 (2026-12-13)** was @theglidestudio on Instagram through `learn-designer`: 299 of 329 posts listed, 60 picked as one per screen problem (Syafiq's choice over all 299 or the newest 50), giving 60 blocks in `redesign-examples-glide.md` (55 reels, 5 carousels, all invented demo screens set to music, so the lesson is in the frames and needs no transcript). Their timings lose to `emil-*` and the wait rules. Fresh judges 13, 15, 18/20; a fresh headless run asked only for a plan opened no example until `uiux/SKILL.md` said to read it before any plan. Shipped in 1.578.98. A judge caught a wrong dot count and 5 carousels written as reels, so check a catalogue agent's counts and post links against the frames.
 
 ---
 
@@ -201,9 +203,9 @@ The other gotchas here live in the Grading a claim table above, in Bugs Fixed (`
 
 ---
 
-## Last Session (2026-12-11) {#last-session}
+## Last Session (2026-12-13) {#last-session}
 
-- Source #25 graded and merged (Sources graded).
+- Source #26 graded and merged (Sources graded); motion graphics became part of every `uiux` screen (`../skill-authoring/current.md#motion-floor`).
 
 ## Next Steps {#next-steps}
 
@@ -211,6 +213,7 @@ The other gotchas here live in the Grading a claim table above, in Bugs Fixed (`
 - [ ] Their sequencing call (build companion dirs first, as the prerequisite unblocking 5 of 6 routing verdicts) is sound and unanswered. Reply to them (grading of their findings: `decisions/applying-verdicts.md#D-consumer-22-graded`). Draft: "Your pick was right: create `.claude-companions/` first, then run `condense-claude-md` on each of your three CLAUDE.md files, which moves sections into companions. Of your 14 findings on the plugin itself, 10 were already handled by later releases, two we kept on purpose, and two were real and are now fixed (`hobby-review`'s gate count, `brainstorming`'s over-broad trigger). Update the plugin to 1.437.1 or later to pick those up." 1.437.1 has shipped, so it can go now.
 
 ### Checks to run
+- [ ] The 1.578.96 motion recording steps for Flutter, React Native, SwiftUI and Compose are written and never run (`uiux/references/motion-routing.md` § Motion every screen ships); run them on the first native pass.
 - [ ] `learn-designer`'s installed-copy handling is untested (`decisions/source-20-mahsa-redesigns.md#learn-designer`); the over-50 question was exercised by source #24. Test it headless from a throwaway copy (`rsync` the checkout to `/tmp`, `--plugin-dir` there), since the run edits the recipe.
 - [ ] Ariakit's 35 caption-typed posts (tabs in detail, checkbox and checkbox-card recipes, text field, breadcrumbs, tooltips) were never opened; a follow-up `learn-designer` run on those codes may add screens to the recipe.
 - [ ] The research-agent rule holds on one test prompt only (n=1 per version, a pricing comparison). Worth one more headless run on a different research shape (a `/uiux` case study) before calling it settled; `haiku/SKILL.md` sits at 4,957 of 5,000 tokens (measured 11/12/2026; 4,997 on 09/12), so the next rule there needs a trim first (`decisions/source-21-prompting-for-agents.md#checks`).
