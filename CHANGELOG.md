@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.580.9
+
+**`/read-summary` is back inside its size limit.** No change in what it does; update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.580.8
 
 **Wanting a tool a colleague uses now gets research and screenshots before any install.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.

@@ -30,6 +30,8 @@ An answer built from chat or tracker text checks each item against its own task 
 
 ## Study a tool or feature {#study-a-tool}
 
+The deliverable is what the tool would change in the user's work: capability gap, gains per workflow, costs, a recommendation. A plain "install X", or a tool they already picked, needs no rival research.
+
 A colleague's setup is one candidate, not the answer. Dispatch `haiku` on the rivals (📖 `../../haiku/SKILL.md`, "For research"), including what their users switched away from and where each finalist's screenshots are, and wait for it before naming a pick. Show the pictures in the reply or send the files (opening them yourself or linking is not showing), the user's own or a colleague's before a vendor's store shots, and say which are which; where none can be had, say so. On 13/12/2026 an install offer built on one colleague's setup drew "research first" twice, then "show me both ui first".
 
 A prior decision to wait on X is input, not the answer: when its blocker turns out gone, ask what that unlocks. A vendor's docs page can lag its own release notes, so read both (for Claude Code, its CHANGELOG; 22/11/2026 the Code Mode page still listed a refusal two releases after the changelog dropped it).
