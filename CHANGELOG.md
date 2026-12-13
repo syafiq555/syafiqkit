@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.579.1
+
+**The design pass no longer mixes up motion recordings between screens.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.
+- Each changed screen records into its own folder, so a second screen no longer overwrites the first or passes on the first one's recording.
+- In a pass over several screens, one with nothing to move can be skipped on its own with `--no-motion-for`.
+
 ## 1.579.0
 
 **Learning a designer's feed gets post links and counts right.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.

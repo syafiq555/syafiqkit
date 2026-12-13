@@ -90,7 +90,7 @@ try {
     if (frames.length && sampled.at(-1) !== frames.at(-1)) sampled.push(frames.at(-1));
     sampled.forEach((f, n) => copyFileSync(f.file, join(framesDir, `f${String(n).padStart(4, '0')}.jpg`)));
     const stepFrames = timeline.map((s) => ({ ...s, frame: Math.max(0, Math.round(((s.at - start) / 1000) * fps)) }));
-    writeFileSync(join(dir, 'timeline.json'), JSON.stringify({ url, fps, frames: sampled.length, fromLoad, reducedMotion, steps: stepFrames }, null, 2));
+    writeFileSync(join(dir, 'timeline.json'), JSON.stringify({ fps, frames: sampled.length, fromLoad, reducedMotion, steps: stepFrames }, null, 2));
 
     let sheet = '';
     if (hasFfmpeg && sampled.length) {

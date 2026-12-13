@@ -25,7 +25,7 @@ A finished screen explains itself by moving, not only by saying so.
 - **Reduced motion** (`prefers-reduced-motion`, Flutter's `MediaQuery.disableAnimations`, React Native's `AccessibilityInfo`): the same information as a still or a plain fade.
 - **No motion graphic** on a screen with none of those moments (a dense staff table) or in an email: say why in one line.
 - **Show it** (stills cannot prove motion): record, read the frames and show them.
-  - Web: `scripts/record-clickthrough.mjs <url> --steps steps.json --from-load` (entrance and loading), steps for success, and a `--reduced-motion` run, each with its own `--out` folder. Steps that change saved data take one width per run.
+  - Web: `scripts/record-clickthrough.mjs <url> --steps steps.json --from-load` (entrance and loading), steps for success, and a `--reduced-motion` run, each `--out <pass>/motion-<screen>` or `reduced-<screen>` (`check-pass.mjs --help`), signed in with `--storage-state` where the screen needs it. Steps that change saved data take one width per run.
   - Flutter: in the scratch copy of the capture test, replace the settle with short `tester.pump(Duration(...))` calls and save a picture after each, then once more with `disableAnimations`. SwiftUI (`accessibilityReduceMotion`) and Compose (animator duration scale 0) record from the simulator as below.
   - React Native: a simulator screen recording (`xcrun simctl io booted recordVideo`, `adb shell screenrecord`; stop with Ctrl-C), tiled with `ffmpeg -i clip.mp4 -vf fps=6,scale=190:-1,tile=10x4 -frames:v 1 sheet.png`.
   - Where none can run, report "motion unverified".

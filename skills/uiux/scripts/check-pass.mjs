@@ -2,14 +2,17 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, basename, dirname } from 'node:path';
 
-const USAGE = `usage: node check-pass.mjs <pass folder> [--screens part,part] [--interactive] [--since file,file] [--no-critique] [--no-motion]
+const USAGE = `usage: node check-pass.mjs <pass folder> [--screens part,part] [--interactive] [--since file,file] [--no-critique] [--no-motion] [--no-motion-for part,part]
 
 Fails a design pass whose folder lacks a required result. Every tool writes into the one pass folder:
   probe-design-system.mjs <repo> --json > <pass>/probe.json
   check-render.mjs <url> --out <pass>/<name>        (one per changed screen, phone and desktop widths)
   record-clickthrough.mjs <url> --steps steps.json --out <pass>/<name> (with --interactive: a phone and a desktop width)
-  record-clickthrough.mjs <url> --from-load --out <pass>/motion   (and again with --from-load --reduced-motion
-                                                    --out <pass>/reduced; --no-motion only for a one-element fix or a screen with no motion moment (an email, a static page))
+  record-clickthrough.mjs <url> --from-load --out <pass>/motion-<screen>                  (one pair per changed screen,
+  record-clickthrough.mjs <url> --from-load --reduced-motion --out <pass>/reduced-<screen>  signed in if it needs it;
+      <screen> is the --screens entry with anything but letters and digits as "-", "/" alone as "home".
+      --no-motion-for drops the screens with no motion moment; --no-motion drops the whole pass, for a
+      one-element fix, an email or a static page)
   app-kit inspect.mjs <url> --app --out <pass>/<name>
   app-kit lint.mjs --app <files> > <pass>/lint.txt
   impeccable critique: the parent saves each reviewer's report as <pass>/critique-a.md and critique-b.md
@@ -22,7 +25,7 @@ const args = process.argv.slice(2);
 const dir = args.find((a) => !a.startsWith('--') && !isValue(a));
 function isValue(a) {
   const i = args.indexOf(a);
-  return i > 0 && ['--screens', '--since'].includes(args[i - 1]);
+  return i > 0 && ['--screens', '--since', '--no-motion-for'].includes(args[i - 1]);
 }
 const opt = (name) => {
   const i = args.indexOf(name);
@@ -121,14 +124,19 @@ if (args.includes('--interactive')) {
 }
 
 if (!args.includes('--no-motion')) {
-  const playing = timelines.filter((t) => t.data.fromLoad && !t.data.reducedMotion && fresh(t));
-  const still = timelines.filter((t) => t.data.reducedMotion && fresh(t));
-  for (const part of screens.length ? screens : [null]) {
-    const urls = part === null ? [] : renders.filter((r) => matches(String(r.data.url), part) || basename(dirname(r.path)) === part).map((r) => String(r.data.url));
-    const of = (list) => list.filter((t) => t.data.frames > 0 && (part === null || matches(String(t.data.url), part) || urls.includes(String(t.data.url))));
-    const name = part === null ? '' : `: ${part}`;
-    need(of(playing).length > 0, `motion recording${name}`, of(playing).length ? `${of(playing).length} recording(s)` : 'no fresh record-clickthrough --from-load');
-    need(of(still).length > 0, `reduced-motion recording${name}`, of(still).length ? `${of(still).length} recording(s)` : 'no fresh record-clickthrough --reduced-motion');
+  const still = (opt('--no-motion-for') || '').split(',').filter(Boolean);
+  const wanted = screens.length ? screens.filter((part) => !still.includes(part)) : [null];
+  const slug = (part) => part.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'home';
+  const recorded = (kind, part) => timelines.filter((t) => {
+    if (!(t.data.frames > 0) || !fresh(t) || Boolean(t.data.reducedMotion) !== (kind === 'reduced')) return false;
+    if (kind === 'motion' && !t.data.fromLoad) return false;
+    return part === null || basename(dirname(dirname(t.path))) === `${kind}-${slug(part)}`;
+  }).length;
+  for (const part of wanted) {
+    for (const [kind, label, flags] of [['motion', 'motion recording', '--from-load'], ['reduced', 'reduced-motion recording', '--from-load --reduced-motion']]) {
+      const n = recorded(kind, part);
+      need(n > 0, part === null ? label : `${label}: ${part}`, n ? `${n} recording(s)` : `no fresh record-clickthrough ${flags}${part === null ? '' : ` --out <pass>/${kind}-${slug(part)}`}`);
+    }
   }
 }
 
