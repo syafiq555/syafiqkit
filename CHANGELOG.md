@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.578.97
+
+**Long design sessions keep the whole of `uiux`'s instructions again.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.
+- The motion rule added in 1.578.96 made the skill just too long, so its last lines could be lost after a long session was compacted. It is shorter now, with the same rules.
+
 ## 1.578.96
 
 **`uiux` now treats motion graphics as part of every screen, phone and desktop.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.
