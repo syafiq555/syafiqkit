@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.578.91
+
+**A Flutter app's screens can be drawn to pictures from a ready-made test file instead of a recipe.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.
+- `uiux` now ships `scripts/flutter-capture/screen_capture_test.dart`. Copy it into the app's `test/` folder as a scratch file, fill in three blanks (the app's theme, how screens get their fake data, which screens to draw), and run it once before and once after a design change.
+- It already handles what took trial and error before: real fonts, including bold text that otherwise draws as boxes, a phone-sized view with notch and home-bar space, a small-phone size, and scrolling a page before the picture. A screen that throws an error fails the run instead of saving a broken picture.
+- Nothing changes for web projects.
+
 ## 1.578.90
 
 **A logo refresh starts from the logo you have, a Flutter app's design pass has a clear finish line, and the copy check reads Blade pages properly.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.
