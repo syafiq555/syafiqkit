@@ -2,17 +2,18 @@
 
 Background for redesign-recipe.md: where each designer's posts came from, how often each one says a step's words, and how each designer shows a redesign. The moves and rules stay in the recipe. Open this file when you cite a source or a count, when a move's origin is questioned, when a redesign has to be shown the way a designer shows one, or when adding a designer.
 
-Each topic below has one entry per designer, in the same order (Mahsa, Ariakit, Adrien, Ale, Omar).
+Each topic below has one entry per designer, in the same order (Mahsa, Ariakit, Adrien, Ale, Omar, Glide).
 
 ## Designers {#designers}
 
-The recipe is distilled from these five designers, checked against admin design systems and NN/g research.
+The recipe is distilled from these six designers, checked against admin design systems and NN/g research.
 
 - **Mahsa:** 22 phone app redesigns by Mahsa Nasiri (@uidesignmahsa, mavelo.io), catalogued 08/12/2026.
 - **Ariakit:** 8 desktop app shell and component designs by Ariakit (@ariakitjs, ariakit.org, a React component library), catalogued 09/12/2026.
 - **Adrien:** 18 concept and before-and-after posts by Adrien Ninet (@adrien.ninet), catalogued 10/12/2026 (mostly landing pages, many built by AI tools).
 - **Ale:** 58 design posts by Ale (@ale.uiux), read 11/12/2026 (2 real-product sign-up redesigns, 1 ride-search redesign, numbered rule posts on invented screens, and 2024 concept reels).
 - **Omar:** 18 design posts by Omar Farook (@buildwithomar), read 11/12/2026, all on invented or unnamed products built by AI tools while he speaks the prompts.
+- **Glide:** 60 phone-screen fix posts (55 reels, 5 carousels) by The Glide Studio (@theglidestudio), read 13/12/2026, all on invented demo screens, set to music with the words on screen.
 
 ## Words counted {#words-counted}
 
@@ -34,6 +35,7 @@ The recipe is distilled from these five designers, checked against admin design 
 - **Ale.** Counted 11/12/2026 by script over the captions (music credit and hashtags removed) and transcripts of the 26 redesign and rule posts: "don't just" in 7 (Dgx2yHWpc6Z, DgstLLuphih, DgrhpdCpN7m, Dgig3Y7J2PI, DgiPAW0BL4o, Dgayat5pgPa, Df9tq6YpFFS), "contrast" in 6 (Df7gQJcsfBi, DgrhpdCpN7m, Dgayat5pgPa, DgYNq4VJkTj, DgMoCGnp12H, DfjteRwIn3b), "one primary" in 3 (Df7gQJcsfBi, DgHedlfpcUY, Df8GpU_JRPy).
 
 - **Omar.** Counted 11/12/2026 by script over the captions and transcripts of the 19 design and tip posts fetched: "one prompt at a time" in 4 (DgifOpXziX2, DgdoOKMRJkK, DfqWmHCmU9p, DehQ_HED3f5), "personality" in 4 (Dgv-X3TRcHW, DgdoOKMRJkK, DgQ7Xy7gIH8, DflFgmBjib8), "generic" in 2 (DfsgCbAiXDo, DflFgmBjib8).
+- **Glide.** Counted 13/12/2026 by script over the 60 picked captions (55 reels, 5 carousels): "three fixes" in 13, "three small fixes" in 5, "send this to your designer" in 16, "save this for your next build" in 22.
 
 ## How each designer shows a redesign {#showing}
 
@@ -42,6 +44,7 @@ The recipe is distilled from these five designers, checked against admin design 
 - **Adrien:** short videos of a generic draft, then the rebuilt screen, told as the tool or preparation that got there; faults are named in a line ("purple gradient included"), seldom marked on screen.
 - **Ale:** one change per beat, drawn on the screen itself as a cursor edits it, with the value shown as it changes ("Radius 16 → 24", "contrast 1.4:1 → 7.6:1"), a short sticker naming the fault ("no labels", "generic ad"), and before and after at the end. For `uiux`'s step 6, put the changed number on the picture.
 - **Omar:** one small control or section changes live, one spoken prompt per change ("one prompt at a time"), the CSS value flashed on screen, his face below the screen; he often reopens a past one after comments call it generic. His one tip, on an orb he says is in a shipped product ([DXZChgPiF1V](https://www.instagram.com/reel/DXZChgPiF1V/)): build a showpiece alone first, "start that in cloud chat generate the code and then feed it back into the terminal and start to iterate from there" (Whisper's "cloud" is Claude).
+- **Glide:** one post per problem: the fault in a question ("Where did it go?"), a WRONG state, three numbered fixes played on the same screen with the timing printed, then wrong and right side by side.
 
 ## Other posts {#other-posts}
 
@@ -50,6 +53,7 @@ The recipe is distilled from these five designers, checked against admin design 
 - **Adrien:** 484 other posts: 475 typed from captions as tool promos, tips or personal and not opened, and 9 opened that give no block: tool walkthroughs, a brand-identity carousel, and a van landing page (DMp8RSKojst) shown too briefly to rebuild.
 - **Ale:** 239 other posts typed from captions as tool lists, Figma tutorials, pattern reels, palettes, news and career tips and not opened (16 of their pattern captions feed § Which component, and the chart-picking caption DgSvgQUpALJ feeds Ale's charts block, both unopened), and 3 opened that give no block (a 60-30-10 tip, a contrast tool list, a general-principles carousel).
 - **Omar:** 47 other posts among the newest 66: tool and workflow posts (13 filed as knowledge notes through `learn-feed`), desk setup, promotion and personal. Older posts were not read.
+- **Glide:** 239 of the 299 listed posts not fetched (repeat problems and posts about their reel service), as the plugin owner chose one per problem.
 
 ## Sources and links {#sources-and-links}
 
@@ -66,6 +70,8 @@ Quotes are on the pages.
   - Posts: https://www.instagram.com/ale.uiux/ (300 of 301 reached; by caption 4 redesigns, 22 rule posts, 35 concepts and 239 others; the 61 fetched, 0 failed, giving 58 design posts, one of the 4 redesigns being an invented app).
 - **Omar**, read 11/12/2026:
   - Posts: https://www.instagram.com/buildwithomar/ (240 of 273 reachable from the grid; the newest 66 read by caption, back to 05/2025; 19 design posts fetched, 0 failed, giving 18 design posts in 15 blocks and 1 tip).
+- **Glide**, read 13/12/2026:
+  - Posts: https://www.instagram.com/theglidestudio/ (299 of 329 reachable from the grid, all captions read; 60 posts fetched (55 reels, 5 carousels), 0 failed, giving 60 blocks in redesign-examples-glide.md).
 - **Other sources** (not designers):
   - Carbon: one primary action, https://carbondesignsystem.com/patterns/common-actions/ ("a single primary button with all others being secondary"); tables, toolbar, batch bar, row heights, https://carbondesignsystem.com/components/data-table/usage/
   - Atlassian: one page header per page, https://atlassian.design/components/page-header/usage

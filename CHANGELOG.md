@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.578.98
+
+**`uiux` now has 60 worked examples of phone motion done wrong and fixed.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.
+- From The Glide Studio's (@theglidestudio) reels: waits, saves, deletes, going back, forms, gestures, menus and charts, most with three fixes, when not to use them, and the same idea on an admin screen.
+- `/uiux` now reads the matching example before it writes a plan, including when you only ask for the plan.
+- Ask `/uiux` to fix a screen with one of these moments and it opens the matching example. Their screens are invented demos, so the plugin's own motion timings win where they differ.
+
 ## 1.578.97
 
 **Long design sessions keep the whole of `uiux`'s instructions again.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.

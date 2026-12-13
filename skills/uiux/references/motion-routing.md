@@ -29,6 +29,15 @@ A finished screen explains itself by moving, not only by saying so.
   - React Native: a simulator screen recording (`xcrun simctl io booted recordVideo`, `adb shell screenrecord`; stop with Ctrl-C), tiled with `ffmpeg -i clip.mp4 -vf fps=6,scale=190:-1,tile=10x4 -frames:v 1 sheet.png`.
   - Where none can run, report "motion unverified".
 
+### Moves that make motion explain {#explaining-moves}
+
+Each is shown in `redesign-examples-glide.md`; grep its heading.
+
+- **Travel, don't cut or fade**: the tapped thing becomes the next screen, or flies to where it went (Glide Product card to page, Menu to product, Add button).
+- **Open from the control that called it, close back into it** (Glide Menu origin, Share sheet).
+- **Say the state in words beside the motion**: "Paying...", then each real step (Glide Checkout, Book table button).
+- **Hold the space, keep the place, offer undo** (Glide Trips page, Search back, Notes swipe).
+
 `emil-animate` builds one moment, `emil-choreograph` several, and `emil-review-animations` judges them before the screen is called done.
 
 ## Cases nobody calls motion
