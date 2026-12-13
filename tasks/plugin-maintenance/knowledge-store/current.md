@@ -1,11 +1,11 @@
 <!--LLM-CONTEXT
-Status: ✅ 1.578.12 shipped (09/12/2026); 1.578.76 makes the gate topic-free: the index Subjects line is read on demand (12/12/2026); 97 notes from three feeds and one research note
+Status: ✅ 1.578.12 shipped (09/12/2026); 1.578.76 makes the gate topic-free: the index Subjects line is read on demand (12/12/2026); 97 notes from three feeds and one research note; ✅ 1.580.4 (13/12/2026): film studios are filed too and `motion-clip` reads the store; 124 notes indexed
 Domain: plugin-maintenance / knowledge-store; not here: a designer's feed feeding uiux's redesign recipe → external-guidance
 Gotchas (critical; full list in ## Gotchas below):
   - Agent fact-check verdicts are snippet-level leads: 3 of 5 hand-checked DIFFERS were wrong (09/12 and 11/12/2026)
   - The store holds third-party content and lives in `~/.claude/knowledge/`, never in this public repo
 Related: tasks/plugin-maintenance/external-guidance/current.md (learn-designer, the sibling feed skill); tasks/plugin-maintenance/doc-routing/current.md (how read-summary finds docs)
-Last updated: 2026-12-12
+Last updated: 2026-12-13
 -->
 
 # syafiqkit: knowledge store for creator feeds
@@ -13,14 +13,14 @@ Last updated: 2026-12-12
 ## Quick Start (read this first in next session) {#quick-start}
 
 **Next action**: none owed; open items are in Next Steps.
-**Current state**: three feeds filed, 97 notes (53 Malaysian business explainers, 30 developer tools, 13 AI design and video, 1 own research on video model prices in `sources/research/`). `read-summary` consults the index for business-money, tool-choice and team-process questions (1.578.61).
+**Current state**: 124 notes indexed (13/12/2026), film studios included. `read-summary` consults the index for how-to, choose, price and design questions; `motion-clip` greps it before writing a film's story.
 **Success looks like**: a later session asked about margins or a free replacement reads the index unprompted, quotes figures as the creator's claims, and skips the store for how a project's own code or setup works.
 **Blocked**: nothing blocked.
 **Gotchas**: agent verdicts are leads, not proof; the whisper `small` model misspells company names, so the caption's spelling wins.
 
 ## Overview
 
-`learn-feed` turns a non-design creator's feed into one note per post (a principle, one example, one claim to check) under `~/.claude/knowledge/sources/<creator>/`, plus `INDEX.md`, a one-line-per-note index with the gate rules at its top. `read-summary` greps the index only when a question's subject matches.
+`learn-feed` turns a creator's feed (a film studio's included, a UI designer's not) into one note per post (a principle, one example, one claim to check) under `~/.claude/knowledge/sources/<creator>/`, plus `INDEX.md`, a one-line-per-note index with the gate rules at its top. `read-summary` greps the index only when a question's subject matches; `motion-clip` greps it for film techniques.
 
 ## Key Technical Decisions
 
@@ -35,6 +35,7 @@ Last updated: 2026-12-12
 | A URL inside a note is not a page the session saw | A test answer cited a note's old agent-checked URL as its own source |
 | `Check later` is the one claim the Example's figure rests on (or a real-world input to a modelled one); the agent verdict list keeps only that line; a model note's Principle ends with one sentence naming the calculation's shape (user, 09/12/2026) | The earlier shape verified a side fact, left 77 verdicts describing claims the note no longer states, and lost the recipe a session needs to rebuild a break-even. Notes with no matching claim say `- none (no claim checked behind the example)` and carry no verdict list. Notes shrank from 2,776 to 1,405 bytes on average |
 | Index plus one note per post, grep over embeddings, provenance fields on every note | Researched 09/12/2026 by Haiku agents, pages read by them, not re-opened by me: Claude Code's memory is an index of one-liners with topic files read on demand ([docs](https://code.claude.com/docs/en/memory)); its team found agentic search beat vector RAG, with stale indexes the cost of embeddings ([Pragmatic Engineer](https://newsletter.pragmaticengineer.com/p/building-claude-code-with-boris-cherny), [Cline](https://cline.bot/blog/why-cline-doesnt-index-your-codebase-and-why-thats-a-good-thing)); Cursor kept embeddings at codebase scale ([Cursor](https://cursor.com/blog/semsearch)); source, creator, published and captured dates on a note follow the Reel2MD plugin ([listing](https://community.obsidian.md/plugins/reel-to-md)); separating source-backed facts from inference follows a second-brain write-up ([Towards AI](https://pub.towardsai.net/claude-second-brain-build-a-memory-that-can-prove-what-it-knows-2a3f9d2d203a)); the collector's fallacy is the failure to avoid ([zettelkasten.de](https://www.zettelkasten.de/posts/collectors-fallacy)) |
+| A film studio's reels are filed as notes, not only built into `motion-clip` (Syafiq, 13/12/2026) | A source build works only on the author's checkout and files nothing. Technique notes take `type: motion-technique`, `source_kind: reader-observation` and end "seen in frames"; they are cited as seen in that creator's reel and do not age by the 90-day figure rule |
 | Separate skill from `learn-designer`, sharing its `fetching.md` | The deliverable differs (notes against a recipe merge); the fetch mechanics are identical and stay in one file |
 
 ## Gotchas
@@ -53,6 +54,8 @@ Last updated: 2026-12-12
 
 ## Next Steps {#next-steps}
 
+- [ ] The headless `motion-clip` run that found the notes ran before the sentence was shortened and the skill refreshed (13/12/2026); re-run it on the next film request or before relying on it
+- [ ] Skill listing is at 21,982 of 22,000 characters (13/12/2026): the next description growth is blocked by the pre-commit
 - [ ] A consumer-phrased money question ("how much of a beer is tax") bypassed the store twice; widen the `read-summary` bullet's trigger only if it recurs
 - [ ] Tool answers rarely show what a note added beyond a web search (fresh judge 7/10, 11/12/2026): have the answer apply the note's principle or say it added nothing
 - [ ] `status` flips by hand today (`needs-recheck` on a failed primary-source check, `superseded` on replacement); decide whether a step or script should do it
