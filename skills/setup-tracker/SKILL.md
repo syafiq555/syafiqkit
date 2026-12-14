@@ -13,6 +13,8 @@ A shared tracker works when anyone who opens it can answer "what is waiting on m
 
 ## Read the context first
 
+**The thing to improve is a Google Form's answer sheet, or rows are marked by fill colour:** 📖 `references/form-response-sheet.md` before touching it. That sheet is added to in place, not rebuilt with the script.
+
 The shape comes from the project, not from a default. Before designing, find out:
 
 - **Who reads it and who writes in it.** A client's view drops anything internal (build-card links, effort figures, internal names). Keep those in the team's master sheet, or in the team's chat, task board or a conversation when both sides type in one sheet.

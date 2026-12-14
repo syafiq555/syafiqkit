@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.590.9
+
+**A colour-coded Google Form answer sheet and a second WhatsApp number now have their own steps.** `setup-tracker` adds status columns to a live form sheet (copy first, ask what each colour means, one test submission) instead of rebuilding it. `setup-tools` covers linking another number, such as a client's: its owner accepts the ban risk first, and a second logout means stop.
+
+Update with `claude plugin update syafiqkit@syafiqkit` and start a new session.
+
 ## 1.590.8
 
 **Price and experience research searches forums from the start.** `haiku` briefs an agent on Reddit and local boards beside vendor pages.
