@@ -87,13 +87,20 @@ async function cutWidePicture($, file, size, out, dir) {
   for (let index = 0; index < count; index += 1) {
     const left = index * step
     const width = Math.min(step, size.width - left)
-    const piece = base + '-piece-' + (index + 1) + 'of' + count + '.png'
+    const piece = base + '-cut-' + (index + 1) + 'of' + count + '.png'
     if (!(await safeExists($, piece))) {
-      const ran = await hostProcessRun($, ['sips', '-c', String(size.height), String(width), '--cropOffset', '0', String(left), file, '--out', piece], { cwd: dir, timeoutMs: PICTURE_TIMEOUT_MS })
-      if (ran.exitCode !== 0) throw new Error(String(ran.stderr || 'sips crop failed').trim().slice(0, 200))
+      const staged = piece + '.tmp.png'
+      const offset = String(Math.max(1, left))
+      const ran = await hostProcessRun($, ['sips', '-c', String(size.height), String(width), '--cropOffset', '0', offset, file, '--out', staged], { cwd: dir, timeoutMs: PICTURE_TIMEOUT_MS })
+      const moved = ran.exitCode === 0 ? await hostProcessRun($, ['sh', '-c', 'mv "$1" "$2"', 'sh', staged, piece], { cwd: dir, timeoutMs: PICTURE_TIMEOUT_MS }) : ran
+      if (moved.exitCode !== 0) {
+        await hostProcessRun($, ['sh', '-c', 'rm -f "$1"', 'sh', staged], { cwd: dir, timeoutMs: PICTURE_TIMEOUT_MS }).catch(() => null)
+        throw new Error(String(moved.stderr || 'sips crop failed').trim().slice(0, 200))
+      }
     }
     pieces.push({ file: piece, size: { width, height: size.height } })
   }
+  await lockDown($, dir, '700')
   return pieces
 }
 

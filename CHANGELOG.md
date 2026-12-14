@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.589.1
+
+**Fix for 1.589.0: the first piece of a cut picture showed the middle, not the left edge.** On a phone, a wide picture's left third was missing and its middle showed twice. Pieces are now cut from the right place. The cut applies to pictures from files and images Claude reads; mermaid diagrams and the `show_image` gallery still draw whole. Update with `claude plugin update syafiqkit@syafiqkit` and start a new session.
+
 ## 1.589.0
 
 **Wide pictures are readable on a phone.** A picture can be no wider than the screen, so on a phone (about 46 columns) a long strip shrank to about 5 lines. Two fixes:
