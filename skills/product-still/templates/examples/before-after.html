@@ -1,0 +1,86 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+:root{--ground:#F4F2EC;--surface:#fff;--ink:#1C1B19;--soft:#5A5650;--line:#DAD6CC;--risk:#B3261E;--riskTint:#FCEEEC;--safe:#1E6B3A;--safeTint:#E7F4EB;--keyBg:#F6E7B0;--keyInk:#5C4600;--font:"Avenir Next","Avenir",Helvetica,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{background:var(--ground);font-family:var(--font);color:var(--ink)}
+figure{width:1200px;height:1000px;padding:48px 56px 40px;display:flex;flex-direction:column;gap:24px}
+h1{font-size:40px;line-height:1.12;font-weight:700;letter-spacing:-.01em;max-width:24ch;text-wrap:balance}
+.sub{font-size:22px;line-height:1.4;color:var(--soft);margin-top:-12px;max-width:72ch;text-wrap:pretty}
+.panel{flex:1;display:flex;flex-direction:column;background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:24px 28px 28px;box-shadow:0 2px 10px rgba(40,30,10,.05)}
+h2{font-size:24px;font-weight:700;display:flex;align-items:center;gap:12px;margin-bottom:20px}
+h2 .pill{font-size:16px;border-radius:999px;padding:4px 12px}
+.today .pill{background:var(--riskTint);color:var(--risk)}
+.fix .pill{background:var(--safeTint);color:var(--safe)}
+h2 .say{font-weight:600}
+.flow{flex:1;display:grid;grid-template-columns:1fr 64px 1fr 64px 1fr;align-items:stretch;row-gap:16px}
+.box{display:flex;gap:14px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;background:#FBFAF7}
+.box svg.ic{flex:none;width:34px;height:34px;stroke:var(--soft);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.box b{display:block;font-size:22px;line-height:1.2}
+.box .note{display:block;font-size:18px;line-height:1.35;color:var(--soft);margin-top:4px}
+.box.risk{border-color:var(--risk);background:var(--riskTint)}
+.box.risk svg.ic{stroke:var(--risk)}
+.box.risk b{color:var(--risk)}
+.box.safe{border-color:var(--safe);background:var(--safeTint)}
+.box.safe svg.ic{stroke:var(--safe)}
+.box.muted b{color:var(--soft)}
+.box.muted svg.ic{stroke:#9A958B}
+.tall{grid-row:span 2}
+.ar{display:grid;place-items:center}
+.ar svg{width:52px;height:20px;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ar.n svg{stroke:#8E897F}
+.ar.r svg{stroke:var(--risk)}
+.ar.g svg{stroke:var(--safe)}
+.ar.x svg{width:34px;height:34px;stroke:var(--risk)}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:700;border-radius:8px;padding:4px 10px;margin-top:8px;white-space:nowrap}
+.chip.key{background:var(--keyBg);color:var(--keyInk)}
+.chip.no{background:var(--risk);color:#fff}
+.chip.ok{background:var(--safe);color:#fff}
+.chip svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:24px;font-size:19px;color:var(--soft)}
+.foot img{height:30px;flex:none}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="arrow" viewBox="0 0 52 20"><path d="M2 10h46M40 3l8 7-8 7"/></symbol>
+  <symbol id="arrowd" viewBox="0 0 52 20"><path d="M2 10h40" stroke-dasharray="5 5"/><path d="M40 3l8 7-8 7"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 8 8 8M16 8l-8 8"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></symbol>
+  <symbol id="server" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="8" rx="2"/><rect x="3" y="13" width="18" height="8" rx="2"/><path d="M7 7h.01M7 17h.01"/></symbol>
+  <symbol id="record" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m11 12 9-9M16 7l3 3M18 5l2 2"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m5.7 5.7 12.6 12.6"/></symbol>
+</svg>
+
+<figure>
+  <h1>Anyone online could change an order's delivery address</h1>
+  <div class="sub">The shop's order page saves an address change without checking who asked for it.</div>
+  <div class="panel today">
+    <h2><span class="pill">Today</span><span class="say">The page does not check who is asking</span></h2>
+    <div class="flow">
+      <div class="box"><svg class="ic"><use href="#user"/></svg><div><b>Customer</b><span class="note">signs in, edits the address</span></div></div>
+      <div class="ar n"><svg><use href="#arrow"/></svg></div>
+      <div class="box tall"><svg class="ic"><use href="#server"/></svg><div><b>Order page</b><span class="note">saves any change it receives</span></div></div>
+      <div class="ar n"><svg><use href="#arrow"/></svg></div>
+      <div class="box tall risk"><svg class="ic"><use href="#record"/></svg><div><b>The order</b><span class="note">ships to whatever address was saved last</span></div></div>
+      <div class="box risk"><svg class="ic"><use href="#globe"/></svg><div><b>Anyone with the link</b><span class="note">no sign-in</span></div></div>
+      <div class="ar r"><svg><use href="#arrowd"/></svg></div>
+      <div class="ar r"><svg><use href="#arrowd"/></svg></div>
+    </div>
+  </div>
+  <div class="panel fix">
+    <h2><span class="pill">With the fix</span><span class="say">Only the signed-in customer can change it</span></h2>
+    <div class="flow">
+      <div class="box safe"><svg class="ic"><use href="#user"/></svg><div><b>Customer</b><span class="chip ok"><svg><use href="#check"/></svg>signed in</span></div></div>
+      <div class="ar g"><svg><use href="#arrow"/></svg></div>
+      <div class="box tall safe"><svg class="ic"><use href="#lock"/></svg><div><b>Order page</b><span class="note">checks the order belongs to whoever is signed in</span></div></div>
+      <div class="ar g"><svg><use href="#arrow"/></svg></div>
+      <div class="box tall safe"><svg class="ic"><use href="#record"/></svg><div><b>The order</b><span class="note">changed only by its customer</span></div></div>
+      <div class="box muted"><svg class="ic"><use href="#globe"/></svg><div><b>Anyone else</b><span class="chip no"><svg><use href="#ban"/></svg>refused</span></div></div>
+      <div class="ar x"><svg><use href="#x"/></svg></div>
+    </div>
+  </div>
+  <div class="foot"><span>Found by reading the code, not tested.</span><img src="logo.png" alt="Logo"></div>
+</figure>
+</body></html>

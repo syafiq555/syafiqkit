@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.582.0
+
+**Explaining a problem to someone who is not technical now has a ready picture**: product-still gains a before/after diagram (a "Today" panel over a "With the fix" panel, drawn icons, red only on the outsider's path, your logo, a "found by reading the code, not tested" footer). Copy `templates/examples/before-after.html`, change the words, and render it at 1200 x 1000. The skill also says to check every box against the finding before sending, since a picture travels without the email's caveats. Update with `claude plugin update syafiqkit@syafiqkit` and start a new session; nothing to regenerate.
+
 ## 1.581.0
 
 **Pictures under answers and Read rows are smaller**: at most 24 rows tall and 100 columns wide, so a slide no longer fills the whole window. Inside the Herdr multiplexer they are a 10-row preview, because Herdr lags and loses pictures while scrolling (its open bug, herdrdev/herdr#6279); a plain terminal tab or Ghostty scrolls them smoothly. The `/task-docs` reader and the Images gallery keep their size.
