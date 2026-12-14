@@ -154,6 +154,8 @@ describe('sending a file', () => {
     expect(checkSelfSend({ text: 'x'.repeat(1001) })).toHaveProperty('error', expect.stringContaining('over 1000'))
     expect(checkSelfSend({ file: write('.env') })).toHaveProperty('error')
     expect(checkSelfSend({ file: 'slide.png' })).toHaveProperty('error', expect.stringContaining('full path'))
+    expect(checkSelfSend({ file: write('contract.pdf') })).toHaveProperty('error', expect.stringContaining('not a picture'))
+    expect(checkSelfSend({ file: write('notes.txt') })).toHaveProperty('error', expect.stringContaining('not a picture'))
   })
 })
 

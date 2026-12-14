@@ -4,7 +4,7 @@ import { ANSWER_FILE_CAP, ANSWER_IMAGE_EXT, ANSWER_PICTURES_MOSHI, ANSWER_PICTUR
 import { lockDown, messageOf } from '../core/format.js'
 import { modLog } from '../core/log.js'
 import { bumpPictures, cachedHome, cachedMultiplexer, state } from '../core/state.js'
-import { hasMoshi } from './moshi.js'
+import { hasMoshi, hasWhatsApp } from './moshi.js'
 import { wantDiagrams } from '../docs/diagrams.js'
 import { safeExists } from '../docs/discovery.js'
 import { openInViewer } from '../docs/gallery.js'
@@ -163,7 +163,8 @@ export async function answerPicturesPrompt($, e, next) {
   const result = await next(e)
   const surfaces = e.surfaces || []
   if (state.disabled || surfaces[0] !== 'terminal' || (e.traits || []).includes('print')) return result
-  const text = ANSWER_PICTURES_PROMPT + ' ' + ANSWER_PICTURES_PHONE + ((await hasMoshi($)) ? ' ' + ANSWER_PICTURES_MOSHI : '')
+  const phone = (await hasWhatsApp($)) ? ' ' + ANSWER_PICTURES_PHONE : ''
+  const text = ANSWER_PICTURES_PROMPT + phone + ((await hasMoshi($)) ? ' ' + ANSWER_PICTURES_MOSHI : '')
   return { ...result, sections: [...result.sections, { id: 'syafiqkit:answer-pictures', text, scope: 'session' }] }
 }
 

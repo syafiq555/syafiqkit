@@ -4687,7 +4687,7 @@ test('answer and Read pictures stay at most 24 rows and 100 columns whatever the
 const stubMoshi = (on: any, writes: Record<string, string>, runs: string[][]) => {
   stubSession(on, [], [], [], ['env.get', 'fs.exists'])
   on('env.get', () => ({ value: '/Users/test' }))
-  on('fs.exists', (_$: any, e: any) => ({ value: ['/Users/test/.local/bin/moshi-hook', '/Users/test/.claude/skills/moshi-visuals/SKILL.md'].includes(String(e.path)) }))
+  on('fs.exists', (_$: any, e: any) => ({ value: ['/Users/test/.local/bin/moshi-hook', '/Users/test/.claude/skills/moshi-visuals/SKILL.md', '/Users/test/.config/syafiqkit/whatsapp/auth/creds.json'].includes(String(e.path)) }))
   on('fs.stat', () => ({ value: { size: 100, mtimeMs: 0, isLink: false, kind: 'file' } }))
   on('fs.read', (_$: any, e: any) => ({ value: { base64: String(e.path).endsWith('.jpg') ? '/9j/AAAA' : 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==' } }))
   on('fs.write', (_$: any, e: any) => {
@@ -4729,7 +4729,7 @@ test('without Moshi, show_image returns no ::moshi-visual line and the prompt do
   const sections = (await $.prompt.compose({ surfaces: ['terminal'], model: 'claude-test', promptModel: 'claude-test', tools: [], outputStyle: null, traits: [] })).sections as any[]
   const pictures = sections.find((section) => section.id === 'syafiqkit:answer-pictures')
   expect(pictures.text).not.toContain('Moshi')
-  expect(pictures.text).toContain('send_to_self')
+  expect(pictures.text).not.toContain('send_to_self')
 })
 
 test('with Moshi installed, the pictures prompt tells Claude to send a ::moshi-visual line for the phone', async ($, on) => {
@@ -4740,4 +4740,6 @@ test('with Moshi installed, the pictures prompt tells Claude to send a ::moshi-v
   const sections = (await $.prompt.compose({ surfaces: ['terminal'], model: 'claude-test', promptModel: 'claude-test', tools: [], outputStyle: null, traits: [] })).sections as any[]
   const pictures = sections.find((section) => section.id === 'syafiqkit:answer-pictures')
   expect(pictures.text).toContain('::moshi-visual')
+  expect(pictures.text).toContain('send_to_self')
+  expect(pictures.text).toContain('mermaid-cli')
 })

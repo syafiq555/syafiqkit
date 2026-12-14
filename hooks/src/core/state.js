@@ -54,6 +54,7 @@ export const state = {
   allOpen: {},
   desktop: false,
   moshi: null,
+  whatsapp: null,
   multiplexer: null,
   screenColumns: 0,
   showMore: false,

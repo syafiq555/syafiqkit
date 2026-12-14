@@ -1,5 +1,5 @@
 import { hostFsExists, hostFsRead, hostFsWrite, hostProcessRun } from '../core/api.js'
-import { MOSHI_HOOK, MOSHI_SKILL, MOSHI_MAX_BASE64, MOSHI_STEPS, MOSHI_VISUALS, PREVIEW_TIMEOUT_MS } from '../core/constants.js'
+import { MOSHI_HOOK, MOSHI_SKILL, MOSHI_MAX_BASE64, WHATSAPP_CREDS, MOSHI_STEPS, MOSHI_VISUALS, PREVIEW_TIMEOUT_MS } from '../core/constants.js'
 import { homeOf, messageOf } from '../core/format.js'
 import { modLog } from '../core/log.js'
 import { state } from '../core/state.js'
@@ -14,6 +14,18 @@ export async function hasMoshi($) {
     const skill = await hostFsExists($, home + MOSHI_SKILL)
     state.moshi = Boolean(hook) && Boolean(skill)
     return state.moshi
+  } catch {
+    return false
+  }
+}
+
+export async function hasWhatsApp($) {
+  if (typeof state.whatsapp === 'boolean') return state.whatsapp
+  try {
+    const home = await homeOf($)
+    if (!home) return false
+    state.whatsapp = Boolean(await hostFsExists($, home + WHATSAPP_CREDS))
+    return state.whatsapp
   } catch {
     return false
   }

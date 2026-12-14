@@ -203,9 +203,10 @@ export const ANSWER_PICTURES_PROMPT =
 export const ANSWER_PICTURES_MOSHI =
   'Moshi Chat View is a second way to the phone (it needs Moshi Pro): only when the user asks for Chat View, pass a picture to show_image and copy each ::moshi-visual line it returns onto its own line in your reply, outside any code block. Otherwise leave those lines out, since the terminal shows them as plain text.'
 export const ANSWER_PICTURES_PHONE =
-  'On a phone (a terminal reached over SSH or mosh) none of these pictures draw: not mermaid, math, ![alt](path), Read-row images or the gallery. Once the user says they are on the phone, or cannot see a picture, and for the rest of the session, send each picture that matters to their own WhatsApp with the whatsapp send_to_self tool (file: the full PNG path, text: a one-line caption), including images the Read tool already drew; render a diagram to a PNG first. It reaches only their own chat and asks no approval. If that tool is not available, say so and give the file path.'
+  'On a phone (a terminal reached over SSH or mosh) none of these pictures draw: not mermaid, math, ![alt](path), Read-row images or the gallery. Once the user says they are on the phone, or cannot see a picture, and for the rest of the session, send the pictures that matter to their own WhatsApp with the whatsapp send_to_self tool (file: the full picture path, text: a one-line caption), one call at a time and at most three per answer, offering the rest; this includes images the Read tool already drew. For a diagram, write the mermaid source to a /tmp .mmd file and render it with `npx --yes @mermaid-js/mermaid-cli -i <file>.mmd -o <file>.png -s 2 -b white` first. It reaches only their own chat and asks no approval. If that tool is not available, say so and give the file path.'
 export const MOSHI_HOOK = '/.local/bin/moshi-hook'
 export const MOSHI_SKILL = '/.claude/skills/moshi-visuals/SKILL.md'
+export const WHATSAPP_CREDS = '/.config/syafiqkit/whatsapp/auth/creds.json'
 export const MOSHI_VISUALS = '/.moshi/visuals'
 export const MOSHI_MAX_BASE64 = 480000
 export const MOSHI_STEPS = [[1400, 70], [1100, 60], [800, 50]]
