@@ -91,7 +91,7 @@ def main(argv):
     if len(paths) != 1:
         sys.exit("usage: xlsx_to_md.py <file.xlsx> [--formulas]")
     z = zipfile.ZipFile(paths[0])
-    sys.stdout.write("\n\n".join([workbook(z, formulas)] + embedded.sections(z)) + "\n")
+    sys.stdout.write("\n\n".join([workbook(z, formulas)] + embedded.sections(z, formulas)) + "\n")
 
 
 def workbook(z, formulas):
