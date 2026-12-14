@@ -5,7 +5,7 @@ import { messageOf } from '../core/format.js'
 import { modLog } from '../core/log.js'
 import { cachedMultiplexer, state } from '../core/state.js'
 import { openInViewer } from '../docs/gallery.js'
-import { answerPictureBounds, fitImage, hashOf } from '../docs/images.js'
+import { answerPictureBounds, hashOf, pictureImages } from '../docs/images.js'
 import { isWaiting, needsFetch, wantFilePictures } from './pictures.js'
 
 const picturesTick = atom({ plugin: 'syafiqkit', key: 'picturesTick' }, 0)
@@ -56,9 +56,9 @@ async function withReadImages($, e, drawn) {
     const picture = state.answerPics[target.key]
     if (!picture || picture.status !== 'ready') return []
     const name = target.path.split('/').pop()
-    const image = Image({ key: 'read-img-' + index, source: { file: picture.file, format: 'png' }, ...fitImage(picture.size, columns, rows), alt: name })
+    const images = pictureImages(Image, picture, { key: 'read-img-' + index, columns, rows, alt: name })
     const open = Button({ key: 'read-img-open-' + index, label: 'Open ' + name, onPress: () => openInViewer($, target.path) })
-    return [Box({ key: 'read-pic-' + index, flexDirection: 'column', children: [image, open] })]
+    return [Box({ key: 'read-pic-' + index, flexDirection: 'column', children: [...images, open] })]
   })
   if (!items.length) return drawn
   return Box({ flexDirection: 'column', children: [drawn, ...items] })

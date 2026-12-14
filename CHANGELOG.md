@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.589.0
+
+**Wide pictures are readable on a phone.** A picture can be no wider than the screen, so on a phone (about 46 columns) a long strip shrank to about 5 lines. Two fixes:
+
+- In the terminal, a picture more than 2.5 times wider than it is tall is now cut into 2 to 4 pieces stacked under each other when the whole picture would draw under 8 lines. Example: a 1900 × 411 strip now shows as 3 pieces of about 14 lines each on a phone, and stays one 11-line picture on a Mac. The `Open` button still opens the whole picture.
+- `/uiux`'s click-through recordings come out as a grid about as tall as it is wide, not one long row: 9 phone frames are 5 across in 2 rows, about 19 lines on a phone and 24 on a Mac. Sheets you already have keep the old shape; record again to get the new one.
+
+Update with `claude plugin update syafiqkit@syafiqkit` and start a new session. The pieces are cut with `sips` into `~/.claude/doc-pane-cache/answers`, pruned like the other previews; without `sips` the picture draws whole as before.
+
 ## 1.588.0
 
 **Pictures inside Herdr are as big as anywhere else: 24 rows, up from 18.** Screenshots and diagrams under an answer or a Read row are easier to read without pressing Open. On normal Herdr, scrolling past a big picture can stutter more than before (Herdr sends each picture through itself, herdrdev/herdr#6279). If it bothers you, run Claude in a plain terminal tab or Ghostty, or press the picture's `Open` button for full size. Update with `claude plugin update syafiqkit@syafiqkit` and start a new session; nothing to regenerate.

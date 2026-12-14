@@ -94,7 +94,8 @@ try {
 
     let sheet = '';
     if (hasFfmpeg && sampled.length) {
-      const cols = width < 768 ? 10 : 5;
+      const tallness = (width < 768 ? 812 : 900) / width;
+      const cols = Math.max(1, Math.min(sampled.length, Math.ceil(Math.sqrt(sampled.length * tallness))));
       const rows = Math.ceil(sampled.length / cols);
       sheet = join(dir, `sheet-${width}.png`);
       spawnSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', join(framesDir, 'f%04d.jpg'),

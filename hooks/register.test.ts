@@ -3,7 +3,7 @@ import { clipPath, cutLineAt, refreshRequest, shownOffset, taskDocShrinkRequest,
 import { entriesOfText } from './src/docs/markdown.js'
 import { countLines, globToRegExp, literalPrefixOf, nestedListName, parseTokenCounts, taskDocPatternsOf } from './src/docs/discovery.js'
 import { foldLabel, folderTree, scanCutNote, sourceLabel, treeRows } from './src/views/list.js'
-import { answerPictureBounds, fitImage } from './src/docs/images.js'
+import { answerPictureBounds, fitImage, pictureImages, widePieceCount } from './src/docs/images.js'
 
 test('a nested CLAUDE.md row is named by its folder, and a long one drops whole leading folders', () => {
   expect(nestedListName('tools/gchat-mcp', 'CLAUDE.md')).toBe('tools/gchat-mcp/')
@@ -4687,6 +4687,21 @@ test('answer and Read pictures stay at most 24 rows and 100 columns whatever the
   const tall = fitImage({ width: 800, height: 3000 }, bounds.columns, bounds.rows)
   expect(tall.rows).toBe(24)
   expect(fitImage({ width: 1600, height: 900 }, 186).rows).toBeGreaterThan(25)
+})
+
+test('a very wide picture is drawn as stacked pieces on a phone and whole on a Mac', () => {
+  expect(widePieceCount({ width: 1900, height: 411 })).toBe(3)
+  expect(widePieceCount({ width: 1600, height: 900 })).toBe(1)
+  const Image = (props: any) => props
+  const pieces = [0, 1, 2].map((index) => ({ file: 'piece-' + index, size: { width: Math.min(634, 1900 - index * 634), height: 411 } }))
+  const strip = { file: 'whole', size: { width: 1900, height: 411 }, pieces }
+  const phone = pictureImages(Image, strip, { key: 'k', ...answerPictureBounds({ columns: 46 }), alt: 'sheet' })
+  expect(phone.map((image: any) => image.source.file)).toEqual(['piece-0', 'piece-1', 'piece-2'])
+  for (const image of phone) expect(image.rows).toBeGreaterThan(10)
+  const mac = pictureImages(Image, strip, { key: 'k', ...answerPictureBounds({ columns: 190 }), alt: 'sheet' })
+  expect(mac.map((image: any) => image.source.file)).toEqual(['whole'])
+  const slide = pictureImages(Image, { file: 'slide', size: { width: 1600, height: 900 } }, { key: 'k', ...answerPictureBounds({ columns: 46 }), alt: 'slide' })
+  expect(slide.map((image: any) => image.source.file)).toEqual(['slide'])
 })
 
 const stubMoshi = (on: any, writes: Record<string, string>, runs: string[][]) => {

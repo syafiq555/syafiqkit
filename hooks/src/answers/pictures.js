@@ -8,7 +8,7 @@ import { hasMoshi, hasWhatsApp } from './moshi.js'
 import { wantDiagrams } from '../docs/diagrams.js'
 import { safeExists } from '../docs/discovery.js'
 import { openInViewer } from '../docs/gallery.js'
-import { answerPictureBounds, fitImage, hashOf, pngSize } from '../docs/images.js'
+import { answerPictureBounds, fitImage, hashOf, pictureImages, pngSize, widePieceCount } from '../docs/images.js'
 import { segments } from '../docs/markdown.js'
 import { enqueue, newQueue, typesetKeyOf, typesetSize, wantTypeset } from '../docs/typeset.js'
 
@@ -77,6 +77,35 @@ async function sizeOf($, file) {
   return { width, height }
 }
 
+async function cutWidePicture($, file, size, out, dir) {
+  const count = widePieceCount(size)
+  if (count < 2) return []
+  await hostFsWrite($, dir + '/.keep', '')
+  const base = out.replace(/\.png$/i, '')
+  const step = Math.ceil(size.width / count)
+  const pieces = []
+  for (let index = 0; index < count; index += 1) {
+    const left = index * step
+    const width = Math.min(step, size.width - left)
+    const piece = base + '-piece-' + (index + 1) + 'of' + count + '.png'
+    if (!(await safeExists($, piece))) {
+      const ran = await hostProcessRun($, ['sips', '-c', String(size.height), String(width), '--cropOffset', '0', String(left), file, '--out', piece], { cwd: dir, timeoutMs: PICTURE_TIMEOUT_MS })
+      if (ran.exitCode !== 0) throw new Error(String(ran.stderr || 'sips crop failed').trim().slice(0, 200))
+    }
+    pieces.push({ file: piece, size: { width, height: size.height } })
+  }
+  return pieces
+}
+
+async function readyEntry($, file, out, dir) {
+  const size = await sizeOf($, file)
+  const pieces = await cutWidePicture($, file, size, out, dir).catch((error) => {
+    modLog($, 'wide picture not cut for ' + file + ': ' + messageOf(error).slice(0, 200))
+    return []
+  })
+  return { status: 'ready', file, size, pieces }
+}
+
 async function convertToPng($, source, out, cwd, isImage) {
   let ran = { exitCode: 1, stderr: '' }
   if (isImage) ran = await hostProcessRun($, ['sips', '-s', 'format', 'png', source, '--out', out], { cwd, timeoutMs: PICTURE_TIMEOUT_MS }).catch(() => ran)
@@ -105,7 +134,7 @@ async function prepareReadBytes($, job) {
     }
     await lockDown($, dir, '700')
   }
-  state.answerPics[job.key] = { status: 'ready', file: out, size: await sizeOf($, out) }
+  state.answerPics[job.key] = await readyEntry($, out, out, dir)
 }
 
 async function preparePicture($, job) {
@@ -125,7 +154,7 @@ async function preparePicture($, job) {
     const out = dir + '/' + job.key + '-' + Math.round((stat && stat.mtimeMs) || 0) + '.png'
     const isPngFile = job.kind === 'image' && /\.png$/i.test(job.path)
     if (isPngFile && !job.snapshot) {
-      state.answerPics[job.key] = { status: 'ready', file: job.path, size: await sizeOf($, job.path) }
+      state.answerPics[job.key] = await readyEntry($, job.path, out, dir)
       return
     }
     if (!(await safeExists($, out))) {
@@ -134,12 +163,12 @@ async function preparePicture($, job) {
         await convertToPng($, job.path, out, home, job.kind === 'image')
       } catch (error) {
         if (!isPngFile) throw error
-        state.answerPics[job.key] = { status: 'ready', file: job.path, size: await sizeOf($, job.path) }
+        state.answerPics[job.key] = await readyEntry($, job.path, out, dir)
         return
       }
       await lockDown($, dir, '700')
     }
-    state.answerPics[job.key] = { status: 'ready', file: out, size: await sizeOf($, out) }
+    state.answerPics[job.key] = await readyEntry($, out, out, dir)
   } catch (error) {
     state.answerPics[job.key] = { status: 'error', message: messageOf(error).slice(0, 200) }
     modLog($, 'answer ' + job.kind + ' preview failed for ' + job.path + ': ' + messageOf(error).slice(0, 200))
@@ -274,7 +303,7 @@ async function withPictures($, e, drawn) {
     const open = Button({ key: key + '-open', label: item.kind === 'video' ? 'Open video ' + name : 'Open ' + name, onPress: () => openInViewer($, target.path) })
     const pathLine = Text({ key: key + '-path', dimColor: true, wrap: 'truncate-start', children: target.path })
     if (picture && picture.status === 'ready') {
-      items.push(Box({ key, flexDirection: 'column', children: [Image({ key: key + '-img', source: { file: picture.file, format: 'png' }, ...fitImage(picture.size, columns, rows), alt: name }), open, ...(item.kind === 'video' ? [pathLine] : [])] }))
+      items.push(Box({ key, flexDirection: 'column', children: [...pictureImages(Image, picture, { key: key + '-img', columns, rows, alt: name }), open, ...(item.kind === 'video' ? [pathLine] : [])] }))
     } else if (picture && picture.status === 'error') {
       const why = item.kind === 'video' ? 'No preview for ' + name + ' (needs ffmpeg)' : 'No preview for ' + name
       items.push(Box({ key, flexDirection: 'column', children: [Text({ key: key + '-why', dimColor: true, children: why }), open, ...(item.kind === 'video' ? [pathLine] : [])] }))

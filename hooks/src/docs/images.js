@@ -1,4 +1,4 @@
-import { ANSWER_MAX_COLUMNS, ANSWER_MAX_ROWS, ANSWER_MULTIPLEXER_ROWS, B64, DESKTOP_DRAW_CHARS, DESKTOP_PICTURE_WIDTH, MAX_IMAGE_ROWS, MAX_IMAGE_SIDE, MAX_TREE_IMAGE_SOURCE } from '../core/constants.js'
+import { ANSWER_MAX_COLUMNS, ANSWER_MAX_ROWS, ANSWER_MULTIPLEXER_ROWS, B64, DESKTOP_DRAW_CHARS, DESKTOP_PICTURE_WIDTH, MAX_IMAGE_ROWS, MAX_IMAGE_SIDE, MAX_TREE_IMAGE_SOURCE, WIDE_PICTURE_MAX_PIECES, WIDE_PICTURE_PIECE_RATIO, WIDE_PICTURE_RATIO } from '../core/constants.js'
 
 export function hashOf(text) {
   let hash = 5381
@@ -51,6 +51,20 @@ export function overBudgetPaths(newestFirst) {
 export function answerPictureBounds(viewport, inMultiplexer = false) {
   const screenColumns = (viewport && viewport.columns) || 100
   return { columns: Math.min(ANSWER_MAX_COLUMNS, Math.max(20, screenColumns - 4)), rows: inMultiplexer ? ANSWER_MULTIPLEXER_ROWS : ANSWER_MAX_ROWS }
+}
+
+export function widePieceCount(size) {
+  if (!size || !size.width || !size.height) return 1
+  const ratio = size.width / size.height
+  if (ratio < WIDE_PICTURE_RATIO) return 1
+  return Math.min(WIDE_PICTURE_MAX_PIECES, Math.ceil(ratio / WIDE_PICTURE_PIECE_RATIO))
+}
+
+export function pictureImages(Image, picture, { key, columns, rows, alt }) {
+  const whole = fitImage(picture.size, columns, rows)
+  const pieces = picture.pieces || []
+  if (pieces.length < 2 || whole.rows >= Math.ceil(rows / 3)) return [Image({ key, source: { file: picture.file, format: 'png' }, ...whole, alt })]
+  return pieces.map((piece, index) => Image({ key: key + '-piece-' + index, source: { file: piece.file, format: 'png' }, ...fitImage(piece.size, columns, rows), alt: alt + ' (part ' + (index + 1) + ' of ' + pieces.length + ')' }))
 }
 
 export function fitImage(size, maxColumns, maxRows = MAX_IMAGE_ROWS) {
