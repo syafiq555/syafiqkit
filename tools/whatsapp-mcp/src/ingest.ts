@@ -37,6 +37,7 @@ export function rowFromMessage(msg: Loose, resolve: Resolve = (jid) => jid): Mes
     kind: content.kind,
     raw: media ? packRaw(media) : null,
     quote: quoteOf(msg.message),
+    edited: Boolean(msg.message?.editedMessage),
   }
 }
 
@@ -62,6 +63,21 @@ export function ingestMessages(store: Store, messages: Loose[]): number {
     }
   })()
   return added
+}
+
+export function ingestEdits(store: Store, updates: Loose[]): number {
+  let edits = 0
+  const resolve = canonicalOf(store)
+  store.db.transaction(() => {
+    for (const { key, update } of updates) {
+      const content = update?.message?.editedMessage ? describe(update.message) : null
+      if (!content || !key?.id || !key.remoteJid) continue
+      const chat = pick(key.remoteJid, key.remoteJidAlt, resolve)
+      const sender = !key.fromMe && key.participant ? pick(key.participant, key.participantAlt, resolve) : null
+      if (store.applyEdit({ chat, id: String(key.id), fromMe: Boolean(key.fromMe), sender, ...content })) edits++
+    }
+  })()
+  return edits
 }
 
 export function ingestChats(store: Store, chats: Loose[]): void {

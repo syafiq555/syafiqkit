@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, test } from 'bun:test'
-import { ingestChats, ingestContacts, ingestMappings, ingestMessages, rowFromMessage } from '../src/ingest.ts'
+import { ingestChats, ingestContacts, ingestEdits, ingestMappings, ingestMessages, rowFromMessage } from '../src/ingest.ts'
 import { Store } from '../src/store.ts'
 import { freshness } from '../src/tools.ts'
 
@@ -133,5 +133,31 @@ describe('freshness', () => {
     const line = freshness(store, 'could not reach WhatsApp within 40s')
     expect(line).toContain('Could not sync with WhatsApp just now')
     expect(line).toContain('newer messages may be missing')
+  })
+})
+
+describe('edits', () => {
+  const edit = (id: string, body: string, extra: Record<string, unknown> = {}) => ({
+    key: { id, remoteJid: PN, fromMe: false, ...extra },
+    update: { message: { editedMessage: { message: { conversation: body } } } },
+  })
+
+  test('an edit replaces the stored text and marks it', () => {
+    ingestMessages(store, [text('A', PN, 100, '14')])
+    expect(ingestEdits(store, [edit('A', '14 and 17')])).toBe(1)
+    const [row] = store.messages({ chat: PN, limit: 10 })
+    expect(row).toMatchObject({ body: '14 and 17', edited: true })
+  })
+
+  test('someone who did not write the message cannot change it', () => {
+    ingestMessages(store, [text('A', GROUP, 100, 'asal', { participant: PN })])
+    expect(ingestEdits(store, [edit('A', 'tukar', { remoteJid: GROUP, participant: '60111111111@s.whatsapp.net' })])).toBe(0)
+    expect(ingestEdits(store, [edit('A', 'tukar', { fromMe: true })])).toBe(0)
+    expect(store.messages({ chat: GROUP, limit: 10 })[0]?.body).toBe('asal')
+  })
+
+  test('status updates without new content are ignored', () => {
+    ingestMessages(store, [text('A', PN, 100, 'asal')])
+    expect(ingestEdits(store, [{ key: { id: 'A', remoteJid: PN, fromMe: false }, update: { status: 3 } }])).toBe(0)
   })
 })

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.590.4
+
+**The WhatsApp tool picks up edited messages.** When someone edits a message, the chat listing shows the new text marked `(edited)` instead of keeping the old one. Edits received before this update stay as they were, and an edit WhatsApp sends in its encrypted form is still missed, so check the phone when a figure matters.
+
+Update with `claude plugin update syafiqkit@syafiqkit` and start a new session.
+
 ## 1.590.3
 
 **A question about a photo or list quotes it again.** The shorter 1.590.2 wording let `casual-message` skip the quote when that message was the newest.

@@ -15,6 +15,7 @@ export interface MessageRow {
   raw?: string | null
   hasMedia?: boolean
   quote?: string | null
+  edited?: boolean
 }
 
 export interface ChatInfo {
@@ -49,6 +50,7 @@ interface RawMessage {
   kind: string
   raw: string | null
   quote?: string | null
+  edited?: string | null
 }
 
 const VACUUM_AFTER = 1000
@@ -60,7 +62,7 @@ CREATE TABLE IF NOT EXISTS aliases (lid TEXT PRIMARY KEY, pn TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS messages (
   chat TEXT NOT NULL, id TEXT NOT NULL, ts INTEGER NOT NULL, from_me INTEGER NOT NULL,
-  sender TEXT NOT NULL, sender_name TEXT NOT NULL DEFAULT '', body TEXT NOT NULL, kind TEXT NOT NULL, raw TEXT, quote TEXT,
+  sender TEXT NOT NULL, sender_name TEXT NOT NULL DEFAULT '', body TEXT NOT NULL, kind TEXT NOT NULL, raw TEXT, quote TEXT, edited TEXT,
   PRIMARY KEY (chat, id)
 );
 CREATE INDEX IF NOT EXISTS messages_chat_ts ON messages (chat, ts);
@@ -95,7 +97,7 @@ export class Store {
     this.db.run('PRAGMA busy_timeout = 5000')
     this.db.run(SCHEMA)
     const columns = this.db.query('PRAGMA table_info(messages)').all() as { name: string }[]
-    for (const column of ['raw', 'quote']) if (!columns.some((c) => c.name === column)) this.addColumn(column)
+    for (const column of ['raw', 'quote', 'edited']) if (!columns.some((c) => c.name === column)) this.addColumn(column)
     if (path !== ':memory:') for (const file of [path, `${path}-wal`, `${path}-shm`]) if (existsSync(file)) chmodSync(file, 0o600)
   }
 
@@ -159,8 +161,8 @@ export class Store {
 
   addMessage(row: MessageRow): boolean {
     const result = this.db
-      .query('INSERT OR IGNORE INTO messages (chat, id, ts, from_me, sender, sender_name, body, kind, raw, quote) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)')
-      .run(row.chat, row.id, row.ts, row.fromMe ? 1 : 0, row.sender, row.senderName, row.body, row.kind, row.raw ?? null, row.quote ?? null)
+      .query('INSERT OR IGNORE INTO messages (chat, id, ts, from_me, sender, sender_name, body, kind, raw, quote, edited) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11)')
+      .run(row.chat, row.id, row.ts, row.fromMe ? 1 : 0, row.sender, row.senderName, row.body, row.kind, row.raw ?? null, row.quote ?? null, row.edited ? '1' : null)
     this.upsertChat(row.chat, null, row.ts)
     if (!row.fromMe && row.senderName) this.upsertContact(row.sender, null, row.senderName)
     return result.changes > 0
@@ -248,7 +250,14 @@ export class Store {
   }
 
   rewriteBody(chat: string, id: string, body: string): void {
-    this.db.query("UPDATE messages SET body = ?3 WHERE chat = ?1 AND id = ?2 AND kind = 'text'").run(chat, id, body)
+    this.db.query("UPDATE messages SET body = ?3, edited = '1' WHERE chat = ?1 AND id = ?2 AND kind = 'text'").run(chat, id, body)
+  }
+
+  applyEdit(edit: { chat: string; id: string; fromMe: boolean; sender: string | null; kind: string; body: string }): boolean {
+    const result = this.db
+      .query("UPDATE messages SET body = ?5, edited = '1' WHERE chat = ?1 AND id = ?2 AND from_me = ?3 AND kind = ?4 AND (?6 IS NULL OR sender = ?6)")
+      .run(edit.chat, edit.id, edit.fromMe ? 1 : 0, edit.kind, edit.body, edit.sender)
+    return result.changes > 0
   }
 
   removeMessage(chat: string, id: string): void {
@@ -301,6 +310,6 @@ export class Store {
   }
 
   private toRow(r: RawMessage): MessageRow {
-    return { chat: r.chat, id: r.id, ts: r.ts, fromMe: r.from_me === 1, sender: r.sender, senderName: r.sender_name, body: r.body, kind: r.kind, hasMedia: r.raw != null, quote: r.quote ?? null }
+    return { chat: r.chat, id: r.id, ts: r.ts, fromMe: r.from_me === 1, sender: r.sender, senderName: r.sender_name, body: r.body, kind: r.kind, hasMedia: r.raw != null, quote: r.quote ?? null, edited: r.edited != null }
   }
 }

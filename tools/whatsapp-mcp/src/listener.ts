@@ -1,6 +1,6 @@
 import baileys, { DisconnectReason, useMultiFileAuthState } from '@whiskeysockets/baileys'
 import pino from 'pino'
-import { ingestChats, ingestContacts, ingestMappings, ingestMessages } from './ingest.ts'
+import { ingestChats, ingestContacts, ingestEdits, ingestMappings, ingestMessages } from './ingest.ts'
 import { writeStatus, type Status } from './lock.ts'
 import { ON_DEMAND_HISTORY } from './format.ts'
 import { authDir } from './paths.ts'
@@ -148,6 +148,7 @@ export async function runListener(o: ListenerOptions): Promise<ExitReason> {
         )
         sock.ev.on('lid-mapping.update', guard('lid-mapping', (m) => ingestMappings(o.store, [m])))
         sock.ev.on('messages.upsert', guard('messages', ({ messages }) => void ingestMessages(o.store, messages as never[])))
+        sock.ev.on('messages.update', guard('edits', (updates) => void ingestEdits(o.store, updates as never[])))
         sock.ev.on('chats.upsert', guard('chats', (chats) => ingestChats(o.store, chats as never[])))
         sock.ev.on('chats.update', guard('chats', (chats) => ingestChats(o.store, chats as never[])))
         sock.ev.on('contacts.upsert', guard('contacts', (contacts) => ingestContacts(o.store, contacts as never[])))
