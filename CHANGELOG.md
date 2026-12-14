@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.580.25
+
+**Giving a server Claude agent a one-year token no longer means pasting the token into the chat**: `/syafiqkit:claude-server-token` has you save it to a private file the assistant reads, checks and then deletes. Its install check also no longer reports a working token as missing on apps that load their own settings file, and it tells a failed first run caused by something else apart from a bad token. Update with `claude plugin update syafiqkit@syafiqkit`; nothing to regenerate.
+
 ## 1.580.24
 
 **A reply drafted for a WhatsApp group now tags the person with an @mention** instead of opening "Hi <name>,", the same as Google Chat spaces already did, so the group sees a proper tag rather than whatever name the phone saved for them. Update with `claude plugin update syafiqkit@syafiqkit`; nothing to regenerate.
