@@ -1,7 +1,11 @@
+import posixpath
 import re
 import sys
 import zipfile
 import xml.etree.ElementTree as ET
+
+sys.path.insert(0, posixpath.dirname(__file__) or ".")
+import embedded
 
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 LIST_ITEM = re.compile(r"^\s*(- |\d+\. )")
@@ -189,4 +193,5 @@ class Converter:
 
 
 if __name__ == "__main__":
-    sys.stdout.write(Converter(sys.argv[1]).convert())
+    main = Converter(sys.argv[1]).convert().strip()
+    sys.stdout.write("\n\n".join([main] + embedded.sections(zipfile.ZipFile(sys.argv[1]))) + "\n")

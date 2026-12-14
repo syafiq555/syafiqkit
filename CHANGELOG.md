@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.580.13
+
+**`/doc-to-md` now reads files attached inside a Word or Excel file.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.
+- Attached spreadsheets and documents each get their own `## Embedded file:` section. A copy made earlier from a file with attachments is missing them: convert it again.
+- Anything else attached is listed as not converted, so you know to open it yourself.
+
 ## 1.580.12
 
 **`/agent-setup` no longer writes a "MANDATORY, no exceptions" banner into your Explore and Plan agents.** They still run `/read-summary` on every call. Update with `claude plugin update syafiqkit@syafiqkit`; agents you already generated keep working, and you can delete the banner line by hand or rerun `/agent-setup`.

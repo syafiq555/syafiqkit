@@ -17,10 +17,12 @@ The copy is for reading and diffing, never for sending: colour, page layout and 
 
 | Source | Command | What survives |
 |---|---|---|
-| `.docx` | `python3 -I ${CLAUDE_SKILL_DIR}/scripts/docx_to_md.py <file.docx> > <out.md>` | Body text in order, headings (Heading 1 to 6, Title), bold, bullet and numbered lists (letters and roman numerals kept as labels), tables as pipe tables (a full-width one-cell row breaks the table so its contents read as normal text), images as `[Image: alt text]` |
+| `.docx` | `python3 -I ${CLAUDE_SKILL_DIR}/scripts/docx_to_md.py <file.docx> > <out.md>` | Body text in order, headings (Heading 1 to 6, Title), bold, bullet and numbered lists (letters and roman numerals kept as labels), tables as pipe tables (a full-width one-cell row breaks the table so its contents read as normal text), images as `[Image: alt text]`, and each file attached inside the document as its own `## Embedded file:` section (see below) |
 | `.xlsx` | `python3 -I ${CLAUDE_SKILL_DIR}/scripts/xlsx_to_md.py <file.xlsx> [--formulas] > <out.md>` | One `## Sheet` section per sheet, a pipe table each, the first row as the header. Cached values by default; `--formulas` shows `=FORMULA` instead where a cell has one |
 | `.pdf` | `python3 -I ${CLAUDE_SKILL_DIR}/scripts/ocr_to_md.py <file.pdf> <out.md>` | Pages with a text layer go through `pdftotext -layout` (column layout kept by spaces, no headings or tables). Pages with no text layer (a scan) go through OCR, see below. Prefer the `.docx` the PDF was made from when one exists |
 | Scan, photo or screenshot (`.png`, `.jpg`, `.heic`, `.tif`, `.webp`) | `python3 -I ${CLAUDE_SKILL_DIR}/scripts/ocr_to_md.py <image> <out.md>` | OCR of the whole image, see below |
+
+**A Word or Excel file can carry other files inside it, and the real content is often there** (a requirement whose body holds only acceptance criteria while the item list sits in an attached workbook). Both converters append every attached Word and Excel file, attachments of attachments included, up to three deep. Anything else (an OLE object such as a pasted `.sql` file, a PDF) is listed as not converted and reported on stderr as `EMBEDDED OBJECT not converted`: unzip the source and open it before calling the copy complete.
 
 All three scripts use only the Python standard library, so any `python3` from 3.9 works. `pandoc -t gfm` is not the better choice for `.docx`: a list or second paragraph inside a table cell turns the whole table into raw HTML, which diffs badly.
 

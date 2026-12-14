@@ -4,6 +4,9 @@ import sys
 import zipfile
 import xml.etree.ElementTree as ET
 
+sys.path.insert(0, posixpath.dirname(__file__) or ".")
+import embedded
+
 NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 REL = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}"
 PKG_REL = "{http://schemas.openxmlformats.org/package/2006/relationships}"
@@ -88,9 +91,12 @@ def main(argv):
     if len(paths) != 1:
         sys.exit("usage: xlsx_to_md.py <file.xlsx> [--formulas]")
     z = zipfile.ZipFile(paths[0])
+    sys.stdout.write("\n\n".join([workbook(z, formulas)] + embedded.sections(z)) + "\n")
+
+
+def workbook(z, formulas):
     strings = shared_strings(z)
-    parts = [f"## {name}\n\n{to_markdown(sheet_rows(z, path, strings, formulas))}" for name, path in sheets(z)]
-    sys.stdout.write("\n\n".join(parts) + "\n")
+    return "\n\n".join(f"## {name}\n\n{to_markdown(sheet_rows(z, path, strings, formulas))}" for name, path in sheets(z))
 
 
 if __name__ == "__main__":
