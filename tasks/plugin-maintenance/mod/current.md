@@ -6,7 +6,7 @@ Gotchas (critical; full list in ## Critical Gotchas below):
   - A reload swaps the mod only when it reports "re-read from its folder" (directory source, measured 2026-10-16); otherwise only a new session loads a changed one
   - Older Claude Code versions are unverified against a `modules` key sharing `hooks.json` with the ruleset hook
 Related: ../project-docs/current.md (ESSENTIALS entry `{#mod-one-file}` extracts The Mod), ../output-style-hook/current.md (shares `hooks/hooks.json`)
-Last updated: 2026-12-14 (row 52, 1.580.19: phone-width layout, built and not committed. Before: 2026-12-07 row 51, 1.541.0: setting read from parent folders; rows 49 and 50 seen live in a terminal, issue #40 closed. Before: 2026-12-06 row 50, 1.540.0: flat task docs named in `.claude/syafiqkit.json`; earlier the same day: condensed, row 49 released as 1.539.0. 2026-12-14: condensed, rows 46 to 51 and Doc discovery detail moved to decisions/)
+Last updated: 2026-12-14 (row 52, 1.580.19: phone-width layout, shipped as b8b7fe66. Before: 2026-12-07 row 51, 1.541.0: setting read from parent folders; rows 49 and 50 seen live in a terminal, issue #40 closed. Before: 2026-12-06 row 50, 1.540.0: flat task docs named in `.claude/syafiqkit.json`; earlier the same day: condensed, row 49 released as 1.539.0. 2026-12-14: condensed, rows 46 to 51 and Doc discovery detail moved to decisions/)
 -->
 
 # Plugin Maintenance: The Mod Summary
@@ -16,7 +16,7 @@ Last updated: 2026-12-14 (row 52, 1.580.19: phone-width layout, built and not co
 **Where we are**: The mod is a Claude Code mod inside the main plugin: a band above the prompt, a `/task-docs` reader, a `/changes` source-control view, an image gallery, an Enhance button, Typst-rendered task docs, pictures under Claude's terminal answers, and each image Claude reads drawn under its Read row (row 44).
 
 **Immediate next actions (in order)**:
-1. Row 52, the phone layout (1.580.19, shipping 14/12/2026): Syafiq tries it on the phone first, then says "commit and push"; 1.580.17 showed a blank doc body there (14/12/2026).
+1. Row 52, the phone layout (1.580.19, pushed to master as b8b7fe66 on 14/12/2026): Syafiq tries it on the phone first, then says "commit and push"; 1.580.17 showed a blank doc body there (14/12/2026).
 2. Rows 49 to 51 (1.539.0 to 1.541.0, issue #40, closed 07/12 with a reply): seen live in a terminal; Desktop **New** check still owed (§ Next Steps → Verify, first item). A reply from Munajaf reopens the work.
 3. 1.514.6 (shipped 03/12/2026 as 602570db, scored 19/20, `decisions/score-loop-1514-line-count.md`): not yet seen live; open `/task-docs` in a new session and check a known 200-line `CLAUDE.md` reads 200, not 201.
 4. Every other build shipped before being seen: one line each in § Next Steps → Verify, steps in `decisions/live-checks-pending.md`; a fix found there ships as a new version.
@@ -142,7 +142,7 @@ Detail, evidence and what was seen live per row: `decisions/builds.md` (rows 1 t
 | 49 | Folder trees and every markdown file (1.539.0, issue #40): nested CLAUDE.md tree, closed `OTHER DOCS (n)` section, deep repos' task docs | ✅ seen live in a terminal 07/12; ⏳ Desktop |
 | 50 | Flat task docs named in `.claude/syafiqkit.json` `{ "taskDocs": [globs] }` (1.540.0, fixes 1.540.1, issue #40) get their own TASK DOCS group | ✅ seen live in a terminal 07/12; ⏳ Desktop |
 | 51 | That setting read from parent folders, up to the nearest one below home (1.541.0); the skills read it too (`../doc-routing/current.md` D-task-doc-setting) | ✅ seen live in a terminal 07/12; ⏳ Desktop |
-| 52 | Phone-width terminal, under `NARROW_COLUMNS` (1.580.17 to 1.580.18, 14/12/2026, user picked "short top row"): the pane asks `placement: 'full'` (width from the band's `e.viewport.columns`), a doc's top row is Back, Read-summary and `⋯ More` (`a`), band separators and mark dropped, task doc names show the feature, decisions files get a feature line above the file name. 1.580.18: the phone showed nothing under "The doc" (rendered Typst pictures do not show in Moshi), so a phone terminal gets Text view and diagram source; "phone" is the terminal width, not the pane's, so a docked pane keeps the full row | ✅ built, kit-tested (228), seen in tmux at 40, 48 and 100 columns; score loop 19/20 retained and 19/20 fresh (`decisions/score-loop-phone.md`); ⏳ on the phone itself, decisions view unseen live |
+| 52 | Phone-width terminal, under `NARROW_COLUMNS` (1.580.17 to 1.580.18, 14/12/2026, user picked "short top row"): the pane asks `placement: 'full'` (width from the band's `e.viewport.columns`), a doc's top row is Back, Read-summary and `⋯ More` (`a`), band separators and mark dropped, task doc names show the feature, decisions files get a feature line above the file name. 1.580.18: the phone showed nothing under "The doc" (rendered Typst pictures do not show in Moshi), so a phone terminal gets Text view and diagram source; "phone" is the terminal width, not the pane's, so a docked pane keeps the full row | ✅ built, kit-tested (228), seen in tmux at 40, 48 and 100 columns; score loop 19/20 retained and 19/20 fresh (`decisions/score-loop-phone.md`); pushed b8b7fe66, release note posted 14/12; on the phone the doc list was seen (1.580.18), doc text and decisions view not yet |
 
 ---
 
