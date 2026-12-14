@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.583.0
+
+**Pictures reach your phone through your own WhatsApp, free.** Tell Claude you are on the phone (or that you cannot see a picture) and it sends each picture to your own "Message yourself" WhatsApp chat with the new `send_to_self` tool. It can reach no one else, so it asks no approval; in a session that asks permission per tool, choose "always allow" once. Needs the WhatsApp tool set up (`/setup-tools`). Moshi's Chat View route from 1.581.0 stays, but only when you ask for it, since Chat View needs Moshi Pro after its free trials.
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code (or run `/mcp reconnect whatsapp`).
+
 ## 1.582.0
 
 **Explaining a problem to someone who is not technical now has a ready picture**: product-still gains a before/after diagram (a "Today" panel over a "With the fix" panel, drawn icons, red only on the outsider's path, your logo, a "found by reading the code, not tested" footer). Copy `templates/examples/before-after.html`, change the words, and render it at 1200 x 1000. The skill also says to check every box against the finding before sending, since a picture travels without the email's caveats. Update with `claude plugin update syafiqkit@syafiqkit` and start a new session; nothing to regenerate.

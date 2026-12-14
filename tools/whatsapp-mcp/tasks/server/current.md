@@ -22,6 +22,8 @@ Why it is built this way: `../../CLAUDE.md`.
 
 ## Next Steps {#next-steps}
 
+- [ ] Live-run `send_to_self` (1.583.0, 14/12/2026) after `/mcp reconnect whatsapp`: a PNG with a caption reaches the "Message yourself" chat with no approval prompt in a bypass session
+
 - [ ] Live-run edit, delete and quote (see Quick Start), then headless-test the `setup-tools` WhatsApp section with `--plugin-dir` and a score-loop pass
 - [ ] Check `@lid` folding on the 90 unmapped chats once mappings arrive
 - [ ] Open from the product review: record downtime gaps, fetch a group's name when none arrives, accented-letter search

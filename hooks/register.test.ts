@@ -4729,6 +4729,7 @@ test('without Moshi, show_image returns no ::moshi-visual line and the prompt do
   const sections = (await $.prompt.compose({ surfaces: ['terminal'], model: 'claude-test', promptModel: 'claude-test', tools: [], outputStyle: null, traits: [] })).sections as any[]
   const pictures = sections.find((section) => section.id === 'syafiqkit:answer-pictures')
   expect(pictures.text).not.toContain('Moshi')
+  expect(pictures.text).toContain('send_to_self')
 })
 
 test('with Moshi installed, the pictures prompt tells Claude to send a ::moshi-visual line for the phone', async ($, on) => {

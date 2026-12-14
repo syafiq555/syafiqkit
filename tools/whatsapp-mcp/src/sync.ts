@@ -6,7 +6,7 @@ import { type GroupMember, type Reply, addressedId, applyReply } from './reply.t
 import { authDir, retentionDays } from './paths.ts'
 import { Store, readerStore } from './store.ts'
 
-const SELF = 'self'
+export const SELF = 'self'
 const FETCH_GRACE_SECONDS = 86400
 const MIN_GAP_SECONDS = 120
 const CAP_MS = 40000

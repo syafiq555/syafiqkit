@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { extensionFor, packRaw, unpackRaw } from '../src/format.ts'
 import { ingestChats, ingestMessages } from '../src/ingest.ts'
 import { Store } from '../src/store.ts'
-import { checkChange, checkSend, excerptOf, messageLine } from '../src/tools.ts'
+import { checkChange, checkSelfSend, checkSend, excerptOf, messageLine } from '../src/tools.ts'
 import { messageIdFor } from '../src/sync.ts'
 
 const GROUP = '120363@g.us'
@@ -145,6 +145,15 @@ describe('sending a file', () => {
 
   test('the file hash is part of the message id', () => {
     expect(messageIdFor(GROUP, 'M1', '', 'n1', 'aaa')).not.toBe(messageIdFor(GROUP, 'M1', '', 'n1', 'bbb'))
+  })
+
+  test('sending to yourself takes a picture with a caption or a note, and keeps the credential filter', () => {
+    expect(checkSelfSend({ file: write('slide.png'), text: 'Slide 1' })).toMatchObject({ body: 'Slide 1', file: { kind: 'image', name: 'slide.png' } })
+    expect(checkSelfSend({ text: 'just a note' })).toEqual({ body: 'just a note' })
+    expect(checkSelfSend({})).toHaveProperty('error', expect.stringContaining('pass a file'))
+    expect(checkSelfSend({ text: 'x'.repeat(1001) })).toHaveProperty('error', expect.stringContaining('over 1000'))
+    expect(checkSelfSend({ file: write('.env') })).toHaveProperty('error')
+    expect(checkSelfSend({ file: 'slide.png' })).toHaveProperty('error', expect.stringContaining('full path'))
   })
 })
 

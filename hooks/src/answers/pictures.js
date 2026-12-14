@@ -1,6 +1,6 @@
 import { atom, read } from 'claude-code'
 import { hostFsRead, hostFsStat, hostFsWrite, hostProcessRun, hostSessionCwd, hostUiResolve } from '../core/api.js'
-import { ANSWER_FILE_CAP, ANSWER_IMAGE_EXT, ANSWER_PICTURES_MOSHI, ANSWER_SCAN_CACHE, ANSWER_MISSING_RETRY_MS, ANSWER_MATH_COLUMNS, ANSWER_PICTURES_PROMPT, ANSWER_VIDEO_EXT, PICTURE_TIMEOUT_MS } from '../core/constants.js'
+import { ANSWER_FILE_CAP, ANSWER_IMAGE_EXT, ANSWER_PICTURES_MOSHI, ANSWER_PICTURES_PHONE, ANSWER_SCAN_CACHE, ANSWER_MISSING_RETRY_MS, ANSWER_MATH_COLUMNS, ANSWER_PICTURES_PROMPT, ANSWER_VIDEO_EXT, PICTURE_TIMEOUT_MS } from '../core/constants.js'
 import { lockDown, messageOf } from '../core/format.js'
 import { modLog } from '../core/log.js'
 import { bumpPictures, cachedHome, cachedMultiplexer, state } from '../core/state.js'
@@ -163,7 +163,7 @@ export async function answerPicturesPrompt($, e, next) {
   const result = await next(e)
   const surfaces = e.surfaces || []
   if (state.disabled || surfaces[0] !== 'terminal' || (e.traits || []).includes('print')) return result
-  const text = ANSWER_PICTURES_PROMPT + ((await hasMoshi($)) ? ' ' + ANSWER_PICTURES_MOSHI : '')
+  const text = ANSWER_PICTURES_PROMPT + ' ' + ANSWER_PICTURES_PHONE + ((await hasMoshi($)) ? ' ' + ANSWER_PICTURES_MOSHI : '')
   return { ...result, sections: [...result.sections, { id: 'syafiqkit:answer-pictures', text, scope: 'session' }] }
 }
 
