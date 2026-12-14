@@ -6,4 +6,8 @@ Also run, on any screen a customer sees, the app-screen inspector (`../app-kit/s
 
 They catch different things: the critique judges the flow, the inspector what a first glance misses (contrast, foreign field labels, a control that reads as disabled). `uiux`'s routing (§ First decide which job this is in `../SKILL.md`) sends a whole job to either only when it is named, so `taste` was left out three times (2026-10-20, 2026-11-08, 2026-11-10: "how do u know taste is not ? probably got something can improve also"), and each time it found real defects once run.
 
+## Scoring and rendering each direction {#scored-rendered}
+
+Each direction is scored against the critique rubric before it is offered, its score and top finding shown with it, and rendered beside its busy state and on a real role's data. Measured 27/11/2026: a pick waited on "if got items ?" because the directions were rendered on a fixture that hid how the page changes between its empty and busy states (`design-incidents.md` § A pick waits on a thin fixture).
+
 Use `AskUserQuestion` for the pick among the three direction sets, each named in one plain sentence the user can picture. Mockups go in the reply above the question and again in the option `preview`, since either surface can fail to render (📖 `brainstorming` Step 4).

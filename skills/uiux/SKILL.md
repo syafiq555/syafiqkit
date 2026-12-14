@@ -12,7 +12,7 @@ Five failures recur: inconsistent UI (surface-by-surface, unaware of what the ap
 
 ## Look at the Picture
 
-An image referenced by position ("this one", "the second") needs its target surface named before work starts, or the pointer attaches to whatever you last worked on (📖 `../design-handoff/references/handoff-incident-patterns.md`).
+An image referenced by position ("this one", "the second") needs its target surface named first, or the pointer attaches to whatever you last worked on (📖 `../design-handoff/references/handoff-incident-patterns.md`).
 
 Read a screenshot as a rendered interface even when asked about an API or a bug: answer that, note any overflow, collision or contrast defect and offer the fix, never fixing it silently. A complaint about the screen itself is a design pass (§ A design pass ends in a better screen, shown).
 
@@ -22,9 +22,11 @@ Read a screenshot as a rendered interface even when asked about an API or a bug:
 
 **A request for every design skill ("use all", "use the design skills", "the UI/UX" meaning those skills) runs `uiux`, `impeccable` and `taste` together, whatever the page type**: `taste` takes its review path, not a full run (§ A design pass ends in a better screen, step 2), and every finding is fixed in the same pass (📖 `references/design-incidents.md` § Every design skill runs when asked for all).
 
+**A terminal screen (a TUI, a CLI's output, a Claude Code mod) is a design pass here with different instruments**: 📖 `references/terminal-screens.md` before the first capture or plan. The browser scripts don't run; screens are captured at the reader's width (a phone over SSH or Mosh is about 46 columns). A capture never shows pictures, and over Mosh they do not arrive either (`references/terminal-screens.md` § What a capture cannot show), so the reader's own device is the last check.
+
 **A go-live check is measured, not designed**: 📖 `references/go-live-check.md` before running any check of a site about to launch or just launched.
 
-**Whatever moves or responds to touch belongs to Emil Kowalski's skills, even inside a polish or redesign that never says "animate"**: transitions, drawers, toasts and cases nobody calls motion (full list in 📖 `references/motion-routing.md` § Cases nobody calls motion). Invoke the Emil skill that motion-routing.md names for the task, with the task as its argument (bare, most only greet).
+**Whatever moves or responds to touch belongs to Emil Kowalski's skills, even inside a polish or redesign that never says "animate"**: transitions, drawers, toasts and more (📖 `references/motion-routing.md` § Cases nobody calls motion). Invoke the Emil skill that file names for the task, with the task as its argument.
 
 **When a design already exists:** A prototype, Figma file, Claude Design project or annotated screenshots means a port: reproduce what is there, and reserve judgement for what the platform forces. 📖 `references/porting-existing-designs.md` before reading or asking about the design and before briefing any builder.
 
@@ -34,19 +36,31 @@ Design the branch that renders on the active route, not the file that names it: 
 
 **An email (reminder, receipt, order update) is a design pass here, but the look deal does not fit it**: 📖 `references/email-templates.md` before the first option.
 
-**When starting from nothing:** there is no app language to read, so name what you're designing FOR (audience, subject, job, asked in that order), then decide the smallest system that keeps the second screen consistent with the first (📖 `references/greenfield-minimum-system.md`).
+**When starting from nothing** (no app language to read): name what you're designing FOR (audience, subject, job, asked in that order), then the smallest system that keeps the second screen consistent with the first (📖 `references/greenfield-minimum-system.md`).
 
 **Whichever job it is, write a one-line design read before any code:** audience, subject, job, and how bold or restrained this surface should be. Ask only if the read genuinely forks; otherwise state it and proceed, never past an approval gate. A critique writes none.
 
 ## Scope and Blast Radius
 
-Scope by blast radius, not phrasing.
+Scope by blast radius, not phrasing. Single-element fixes build directly; section polishes propose inline and code. A control the app lacks is researched before its options reach the user, even unprompted; a nav, hero, call to action or dashboard opens its part's gallery first and notes the move in the plan; a weak single craft opens its source (📖 `references/case-study-research.md` § Galleries by the part you are designing, § Sources by craft; `references/design-incidents.md` § A control the app lacks is researched before it is offered). **Tell: every option you are about to offer cites only the app's own components.** Page redesigns and module-wide passes survey first (language, audience, subject, job), capture the before-state (§ Verify by Looking), then wait for approval.
 
-Single-element fixes build directly; section polishes propose inline and code. A control the app lacks is researched before its options reach the user, even unprompted; a nav, hero, call to action or dashboard opens its part's gallery first and notes the move in the plan; a weak single craft opens its § Sources by craft (📖 `references/case-study-research.md` § Galleries by the part you are designing; `references/design-incidents.md`). **Tell: every option you are about to offer cites only the app's own components.** Page redesigns and module-wide passes survey first (language, audience, subject, job), capture the before-state (§ Verify by Looking), then wait for approval.
-
-**A new look (palette, type, layout language) is dealt by a script, never chosen from memory, and shown as two or three real screens beside today's, each its own direction (hero, layout and composition), never one layout in three fonts or palettes: a score, a tiebreak or "closest to current" never picks it** (📖 `references/design-pass-details.md` § New look: the deal). **Tell: your plan names the winning direction before the user has seen any of them rendered, or your options differ only in type or colour.** In an app with components the options are copies of the real page built from those components, never shipped, and standalone HTML is only for an app with none yet; the pick replaces the real page, and the copies and unused variants are deleted (📖 `references/design-pass-details.md` § New look: the deal). **Tell: you are writing prototype CSS for a page whose app already has the components.** Before a new flow or direction goes for approval, run both reviewers first (📖 `references/direction-approval.md`).
+**A new look (palette, type, layout language) is dealt by a script, never chosen from memory, and shown as two or three real screens beside today's, each its own direction (hero, layout and composition), never one layout in three fonts or palettes: a score, a tiebreak or "closest to current" never picks it** (📖 `references/design-pass-details.md` § New look: the deal). **Tell: your plan names the winning direction before the user has seen any of them rendered, or your options differ only in type or colour.** In an app with components the options are copies of the real page, never shipped; the pick replaces the real page, and the copies and unused variants are deleted (same §). **Tell: you are writing prototype CSS for a page whose app already has the components.** Before a new flow or direction goes for approval, run both reviewers first (📖 `references/direction-approval.md`).
 
 **Where stakes are highest, prefer a rendering tool to a text mockup**; a text mockup shows layout order and hierarchy only (📖 `references/design-pass-details.md` § Rendering tools over text mockups).
+
+## When the user asks for research, or how real products solve it
+
+"Research" in a UI request triggers this section even about the user's own screen. Run the dispatch before proposing; measuring the app runs alongside it, never instead. A proposal citing "best practice" with no URL you opened means the research didn't happen. 📖 `references/research-dispatch.md` before dispatching research.
+
+**Every research run includes real-world case studies: live products, named, where the same situation occurs, each with a URL you or an agent fetched** (📖 `references/research-dispatch.md` § Case studies beside the subject). **Tell: every URL in your research is the subject's own.**
+
+**Every research run also reaches outside the user's own domain, whatever the question, with at least two renowned-UX products beside the domain's best** (📖 `references/case-study-research.md` § Renowned-UX library). **Tell: every product in your brief sells or does what the user's product does.**
+
+**A report mostly "not stated": re-brief once at a different source kind before relaying** (📖 `references/research-dispatch.md` § A report mostly "not stated").
+
+**Re-invoke this skill before briefing UI builders, and again when they return, before calling the screens done.** (📖 `references/research-dispatch.md` § Research is the first half). **Tell: you invoked this skill for research, and your next UI verdict cites no re-invocation.**
+
+A design principle the user supplied (a screenshot, a reel) is a source to read, not research to replace (📖 `references/case-study-research.md`).
 
 ## A design pass ends in a better screen, shown
 
@@ -54,21 +68,21 @@ Single-element fixes build directly; section polishes propose inline and code. A
 
 A redesign, a revamp, a "not nice" or "looks AI-made" goes to the deal rule first (§ Scope and Blast Radius), each direction named in five lines (product, character, world, moments, signature) (📖 `references/ai-look-tells.md` § Naming a direction; public pages: `references/case-study-research.md` § Page inspiration galleries).
 
-**After the probe (step 1; with nothing to probe, before the first deal or edit), show three sets of five lines, each a different direction, beside today's screen, and stop for the user's pick, mix or correction before anything is dealt or edited**: a direction nobody confirmed is the template's. Character and world then steer the deal; a dealt look that contradicts them is redealt. A polish, critique or one-element fix never stops for them, and a run nobody can answer (headless, `/goal`, scheduled) states them in its report and proceeds. **Tell: your first redesign edit or deal ran and the user never saw the three sets.** Steps 3 to 6 then run on the chosen direction, never on today's look. Each direction is scored against the critique rubric before it is offered, its score and top finding shown with it (📖 `references/direction-approval.md`), and rendered beside its busy state and on a real role's data (`references/design-incidents.md` § A pick waits on a thin fixture). **Tell: you are offering directions and no `impeccable detect` ran on them (commands: `references/direction-approval.md`).**
+**After the probe (step 1; with nothing to probe, before the first deal or edit), show three sets of five lines, each a different direction, beside today's screen, and stop for the user's pick, mix or correction before anything is dealt or edited**: a direction nobody confirmed is the template's. Character and world then steer the deal; a dealt look that contradicts them is redealt. A polish, critique or one-element fix never stops for them, and a run nobody can answer (headless, `/goal`, scheduled) states them in its report and proceeds. **Tell: your first redesign edit or deal ran and the user never saw the three sets.** Steps 3 to 6 then run on the chosen direction, never on today's look. Each direction is offered with its rubric score and top finding, rendered beside its busy state and on a real role's data (📖 `references/direction-approval.md` § Scoring and rendering each direction). **Tell: you are offering directions and no `impeccable detect` ran on them (commands: `references/direction-approval.md`).**
 
-**Every pass runs the redesign recipe, customer and admin screens alike. Read 📖 `references/redesign-recipe.md` § Find your example and your screen's block before writing any plan, a plan-only answer too**: name what is wrong, give each fix a "so you can ___" job, and let the subject, its one action and the deciding figure lead while the rest folds away. Admin drops photo heroes and glass. **Tell: a change you report has no "so you can" line or example block.**
+**Every pass runs the redesign recipe, customer and admin screens alike. Read 📖 `references/redesign-recipe.md` § Find your example and your screen's block before writing any plan, a plan-only answer too**: each fix gets a "so you can ___" job, and the subject, its one action and the deciding figure lead. Admin drops photo heroes and glass. **Tell: a change you report has no "so you can" line or example block.**
 
 **Every screen built, redesigned or polished ships motion graphics, phone and desktop, asked for or not.** Before step 3, read 📖 `references/motion-routing.md` § Motion every screen ships and name the moments; step 6 shows them or says "motion unverified". A one-element fix or critique only reports a missing one.
 
-The pass, in order. Paths are relative to `${CLAUDE_SKILL_DIR}`; sibling skills sit beside it (`../impeccable`, `../taste`), never resolved against the project. Without Node 22+ and Chrome, Edge or Playwright's Chromium (`CHROME_PATH` overrides), say so in the reply, read screenshots instead and label the pass unmeasured.
+The pass, in order. Paths are relative to `${CLAUDE_SKILL_DIR}`; sibling skills sit beside it (`../impeccable`, `../taste`), never resolved against the project. Without Node 22+ and a Chromium browser (📖 `references/design-pass-details.md` § Finding the page (step 0), which browsers count), say so in the reply, read screenshots instead and label the pass unmeasured.
 
 0. **Find the page.** Measuring needs a URL a browser can open, started if it isn't running, and a saved login for a signed-in screen (📖 `references/design-pass-details.md` § Finding the page (step 0), § Saved login). With no openable page, write "check-render: not run: <reason>", never skip silently; a native app (Flutter) still gets real-screen captures from a widget test (same §, native app).
-1. **Probe** an existing app with `scripts/probe-design-system.mjs` (§ When reading an existing app's language), even when you have already read its token file. Capture the before state with `scripts/check-render.mjs --out <dir>`. Every measuring tool in this pass writes into one pass folder, the layout `scripts/check-pass.mjs --help` prints (the probe's `--json`, each script's `--out`, `lint.txt`, and each `impeccable` reviewer's report saved as `critique-a.md` and `critique-b.md`), since step 6 checks that folder.
+1. **Probe** an existing app with `scripts/probe-design-system.mjs` (§ When reading an existing app's language), even when you have already read its token file. Capture the before state with `scripts/check-render.mjs --out <dir>`. Every measuring tool in this pass writes into one pass folder, since step 6 checks that folder (📖 `references/design-pass-details.md` § Pass folder (step 1) for its layout).
 2. **Find**: your own read against `references/ai-look-tells.md` (its diff grep runs again before step 4), plus the other design skills' detectors on the before page (`references/design-pass-details.md` § Detector commands (step 2)). When the user said "design skills" (or "use all"), `impeccable`'s critique runs in this pass too, never offered afterwards (📖 `references/design-incidents.md` § Offering passes the user already asked for).
 3. **Fix** everything that needs no question, reusing the atoms the probe listed; a tell fixed in a prototype is fixed in the atom the build reuses, and a component's phone and desktop forms share one look (📖 `references/design-incidents.md` § Options built as HTML hid the real parts).
-4. **Measure** with `node scripts/check-render.mjs <url>` on every changed screen after the last edit, with the flags its screen needs (📖 `references/design-pass-details.md` § Captures (step 4); a missing data-wait grades the spinner). Fix every FAIL and WARN, or name it as an exemption with its reason. A screen people operate (ticks, steppers, toggles, drawers, search, dropdowns) also gets a clickthrough at a phone and a desktop width, read frame by frame, and shared headers and navs run laptop widths (📖 `references/design-pass-details.md` § Laptop widths and clickthrough). Re-run the step 2 detectors on the built page at both widths. **Tell: you are about to call a screen done and check-render has not run since your last edit to it, or a detector flagged a direction and none has run on the built page.**
-5. **Look**: open (`Read`) the after captures yourself at phone and desktop width (several screens or directions at once: `scripts/contact-sheet.mjs` lays their captures side by side in one image), plus the `-blur8` capture (the main element and the groups should still separate when blurred, NN/g's squint test). The script cannot judge hierarchy, crowding or readability (📖 `references/verification-checklist.md` § Captures a static shot misses, for why the last edit is opened too). **Tell: you are about to show captures you have not opened.**
-6. **Show**, once `node scripts/check-pass.mjs <pass folder> --screens <each changed screen> --since <changed files>` (plus `--interactive` for a screen people operate; `--no-motion` only with the reason said) prints `PASS COMPLETE` (a native app: the record step 0's reference lists): a measuring half that never ran fails here, not when the user asks. Then show four pictures, before and after at 375 and at 1280 (check-render's `w375-…-top` and `w1280-…-top` captures), and say what changed (📖 `references/design-pass-details.md` § Showing on a phone (step 6): how each surface receives them). **Where the user follows from a phone or another device (Remote Control, the mobile app), send the pictures with `SendUserFile` (`display: render`), never as paths** (`references/design-pass-details.md` § Showing on a phone).
+4. **Measure** with `node scripts/check-render.mjs <url>` on every changed screen after the last edit, with the flags its screen needs (📖 `references/design-pass-details.md` § Captures (step 4)). Fix every FAIL and WARN, or name it as an exemption with its reason. A screen people operate also gets a clickthrough at a phone and a desktop width, and shared headers and navs run laptop widths (📖 `references/design-pass-details.md` § Laptop widths and clickthrough). Re-run the step 2 detectors on the built page at both widths. **Tell: you are about to call a screen done and check-render has not run since your last edit to it, or a detector flagged a direction and none has run on the built page.**
+5. **Look**: open (`Read`) the after captures yourself at phone and desktop width, plus the `-blur8` capture (📖 `references/design-pass-details.md` § Look (step 5): the contact sheet and the blur test). The script cannot judge hierarchy, crowding or readability (📖 `references/verification-checklist.md` § Captures a static shot misses). **Tell: you are about to show captures you have not opened.**
+6. **Show**, once `node scripts/check-pass.mjs <pass folder> --screens <each changed screen> --since <changed files>` (plus `--interactive` for a screen people operate; `--no-motion` only with the reason said) prints `PASS COMPLETE` (capture names and a native app's record: `references/design-pass-details.md` § Check-pass capture names): a measuring half that never ran fails here, not when the user asks. Then show four pictures, before and after at 375 and at 1280, and say what changed (`references/design-pass-details.md` § Showing on a phone: how each surface receives them). **Where the user follows from a phone or another device (Remote Control, the mobile app), send the pictures with `SendUserFile` (`display: render`), never as paths**.
 
 ## Mobile-first is the default, not a viewport check
 
@@ -76,7 +90,7 @@ Design at 375px first and let columns arrive with width. Read 📖 `references/m
 
 ## The Tension
 
-**Spend distinctiveness where the surface's actual *job* calls for it; keep everything else consistent.** What inherits, what a pinned brief changes and the boring-screen moves are in 📖 `references/ai-look-tells.md` § The tension: where distinctiveness goes. **A screen called boring, plain, flat, busy or default, or with "no focal point", gets the move for that complaint** (📖 `references/composition-moves.md`, read before choosing; a vague "meh" is diagnosed from the blur captures first).
+**Spend distinctiveness where the surface's actual *job* calls for it; keep everything else consistent.** What inherits and what a pinned brief changes: 📖 `references/ai-look-tells.md` § The tension: where distinctiveness goes. **A screen called boring, plain, flat, busy or default, or with "no focal point", gets the move for that complaint** (📖 `references/composition-moves.md`, read before choosing; a vague "meh" is diagnosed from the blur captures first).
 
 A one-word theme names a direction, not a costume: spend it on one element and keep everything around it quiet (📖 `references/design-incidents.md` § A one-word theme is a direction, not a costume).
 
@@ -88,13 +102,11 @@ Never draw a stand-in logo: use the real one, or set the name as text and say th
 
 **On a redesign, capture the before state**, both states side by side. Single-element fixes need no baseline; section polishes usually do; page redesigns always do.
 
-`scripts/check-render.mjs` (step 4) captures 320 to 1280 px in each colour scheme (📖 `references/design-pass-details.md` § Captures (step 4)).
-
 Reproduce only what you can fully read, and name what stays unverified (📖 `references/verification-checklist.md` § Reproduction limits). Before trusting a capture, read 📖 `references/verification-traps.md`.
 
-**A builder's screenshots are a set to grade, not a sample.** Open every one, and grade them on a fresh invocation of this skill (📖 `references/verification-checklist.md` § Grading a builder's set: the rules and the wrap-up grade `done` runs). **Tell: your verdict cites fewer screenshots than the builder produced.**
+**A builder's screenshots are a set to grade, not a sample.** Open every one, and grade them on a fresh invocation of this skill (📖 `references/verification-checklist.md` § Grading a builder's set). **Tell: your verdict cites fewer screenshots than the builder produced.**
 
-Ask for screenshots after proposals (the first render is a second approval gate), and scale widths and states to the blast radius (📖 `references/verification-checklist.md` § Flows and recordings; § Scale by blast radius).
+Ask for screenshots after proposals (the first render is a second approval gate), and scale widths and states to the blast radius (📖 `references/verification-checklist.md` § Scale by blast radius; § Flows and recordings).
 
 ## The States Beyond the Happy Path
 
@@ -102,13 +114,7 @@ Shallow UI breaks silently in loading, zero-row, one-row, error, disabled and te
 
 **Render the extremes users will reach, not the seed data**: the longest text each form allows (read its validation limit), 20+ items, one, none, a section switched off, and every size or layout option staff can pick. Directions and graded rounds show them beside the busy state, and a judge's brief names them (📖 `references/design-incidents.md` § Demo data hid the extreme case). **Tell: every capture you are about to show or judge uses the demo data, and none shows a form's longest text or a list of 20.**
 
-**Loading**: stale content reads as broken; show a pending state at the final size (📖 `references/design-incidents.md` § The stale slider reads as a bug).
-
-**Empty states invite action; errors explain the way forward**, not just name the absence (📖 `references/designing-for-scanners.md` § Words).
-
-**Lazy-loading is design**: what you defer decides what users find (📖 `references/designing-for-scanners.md` § Lazy-loading is design).
-
-**A figure needs a way to act**; with no honest next step, state its meaning rather than invent a destination (📖 `references/designing-for-scanners.md` § Hierarchy).
+**Loading** shows a pending state at the final size, never stale content. **Empty states invite action; errors explain the way forward, not just name the absence.** **Lazy-loading is design**: what you defer decides what users find. **A figure needs a way to act**; with no honest next step, state its meaning rather than invent a destination (📖 `references/designing-for-scanners.md` §§ Words, Lazy-loading is design, Hierarchy; `references/design-incidents.md` § The stale slider reads as a bug).
 
 ## Design for people who scan
 
@@ -120,22 +126,6 @@ People look for one thing and act, so design for scanning: one bold action per s
 
 **A control belongs in the same container as what it changes**: open the detail inside the thing clicked, or put selector and detail in one card; a chevron on a distant control labels the gap without closing it (📖 `references/design-incidents.md`).
 
-## When the user asks for research, or how real products solve it
-
-"Research" in a UI request triggers this section even about the user's own screen. Run the dispatch before proposing; measuring the app runs alongside it, never instead. A proposal citing "best practice" with no URL you opened means the research didn't happen.
-
-📖 `references/research-dispatch.md` before dispatching research: the reasons behind each rule below.
-
-**Every research run includes real-world case studies: live products, named, where the same situation occurs, each with a URL you or an agent fetched** (📖 `references/design-incidents.md` § Research that never reached a case study). **Tell: every URL in your research is the subject's own.**
-
-**Every research run also reaches outside the user's own domain, whatever the question, with at least two renowned-UX products beside the domain's best** (📖 `references/case-study-research.md` § Renowned-UX library: the named list and how to filter it; `references/design-incidents.md` § Same-domain research only). **Tell: every product in your brief sells or does what the user's product does.**
-
-**A report mostly "not stated": re-brief once at a different source kind before relaying** (📖 `references/case-study-research.md` § What comes back, and what to check; § Reporting).
-
-**Re-invoke this skill before briefing UI builders, and again when they return, before calling the screens done.** (📖 `references/design-incidents.md` § Research-only invocations are followed by builders.) **Tell: you invoked this skill for research, and your next UI verdict cites no re-invocation.**
-
-A design principle the user supplied (a screenshot, a reel) is a source to read, not research to replace (📖 `references/case-study-research.md`).
-
 ## When asked to review a screen
 
-"Critique", "audit" or "what's wrong with this" is judging, not fixing: score it, rank what the reader loses, hand findings back before touching anything (📖 `references/critique-mode.md`: two isolated reviews, 0-4 scoring).
+"Critique", "audit" or "what's wrong with this" is judging, not fixing: score it, rank what the reader loses, hand findings back before touching anything (📖 `references/critique-mode.md`: two isolated reviews).

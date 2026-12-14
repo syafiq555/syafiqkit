@@ -8,7 +8,11 @@ Research about the subject is brief input, a third agent that never substitutes 
 
 ## Outside the user's domain {#outside-domain}
 
-Measured 22/11/2026 and 25/11/2026, both times the user had to ask for products from other domains: a grocery redesign, and a shop's page-system decision briefed as "fashion brands" only. Every product in the brief sold what the user's product sold. The reasoning is in `case-study-research.md` § The brief.
+Measured 22/11/2026 and 25/11/2026, both times the user had to ask for products from other domains: a grocery redesign, and a shop's page-system decision briefed as "fashion brands" only. Every product in the brief sold what the user's product sold. The reasoning is in `case-study-research.md` § The brief. The renowned-UX list (at least two per run, beside the domain's best) is in `case-study-research.md` § Renowned-UX library; the incident behind this rule is `design-incidents.md` § Same-domain research only.
+
+## A report mostly "not stated" {#not-stated}
+
+Re-brief once at a different source kind before relaying. The sourcing checks are in `case-study-research.md` § What comes back, and what to check; the reporting format is in § Reporting.
 
 ## Research is the first half {#build-later}
 

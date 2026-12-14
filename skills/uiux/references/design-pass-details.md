@@ -4,7 +4,7 @@ Detail behind the design-pass steps in `SKILL.md`, each section read at the mome
 
 ## Finding the page (step 0)
 
-Measuring needs a URL a browser can open: the project's served URL (its `CLAUDE.md`, a `Run locally:` line, `.env` `APP_URL`, a Herd `*.test` host), started if it isn't running. A signed-in screen needs a saved login (`--storage-state`, § Saved login); `check-render` exits 2 on a sign-in page, and `impeccable detect` needs a `--cdp` route behind one. Record `Run locally:` and `Signed-in state:` lines in the frontend `CLAUDE.md`, beside `Token lint:`, so the next session doesn't rediscover them. An email or static page renders from its `.html` file.
+Measuring needs a URL a browser can open: the project's served URL (its `CLAUDE.md`, a `Run locally:` line, `.env` `APP_URL`, a Herd `*.test` host), started if it isn't running. A signed-in screen needs a saved login (`--storage-state`, § Saved login); `check-render` exits 2 on a sign-in page, and `impeccable detect` needs a `--cdp` route behind one. Record `Run locally:` and `Signed-in state:` lines in the frontend `CLAUDE.md`, beside `Token lint:`, so the next session doesn't rediscover them. An email or static page renders from its `.html` file. The browser is Chrome, Edge or a Playwright Chromium, and `CHROME_PATH` overrides the one found.
 
 **A state that only a journey reaches** (sign up and a code, then a pick step, then a pre-filled form) has no URL a saved login opens. Capture it from a throwaway copy of the feature's own end-to-end spec: insert a full-page screenshot at each state, at a phone and a desktop viewport, wait about two seconds before each (an entrance fade captures blank), run the copy, then delete it. The spec's own fixtures and cleanup do the seeding. When the insertion is scripted, the screenshot paths contain `/`, so use another substitution delimiter. `check-render` stays the default wherever a URL reaches the state.
 
@@ -47,6 +47,10 @@ Palette, type and layout language come from a script: `app-kit/scripts/draw.mjs 
 
 In an app with components, the screens are copies of the real page on a temporary local-only route, built from its real components and data, with new parts as opt-in variants; never shipped. The pick replaces the real page, and the copies and unused variants are deleted. Standalone HTML is only for an app with no components yet or a look they can't express (`design-incidents.md` § Options built as HTML hid the real parts).
 
+## Pass folder (step 1)
+
+The probe's `--json`, each script's `--out`, `lint.txt`, and each `impeccable` reviewer's report saved as `critique-a.md` and `critique-b.md` all go into the one pass folder. `scripts/check-pass.mjs --help` prints the layout, and step 6's gate reads it.
+
 ## Captures (step 4)
 
 `scripts/check-render.mjs` captures 320, 375, 768 and 1280 px in each colour scheme and measures what a model reading a screenshot keeps missing; its check table, with each level, is in `scripts/README.md`. Captures go to a temp folder unless `--out` names one.
@@ -59,8 +63,16 @@ Flags for the screens that need them: `--storage-state` behind a login, checking
 
 Why a shared header or nav also runs `--widths 1024,1366`: the default widths (320 to 1280) and `taste`'s gate (1440, 390) both skip laptop widths, where a desktop menu runs out of room. Every language's labels get their own run, since a longer one collides first. 25/11/2026: a shop menu overlapped its header button at 1024 to 1439 px in English while every default check passed.
 
-Clickthrough: `node ../scripts/record-clickthrough.mjs <url> --steps steps.json` at a phone and a desktop width. Read its frame sheets for a control that greys, a label that flashes or a card that jumps after a click; no still capture shows those. The steps format is in `../scripts/README.md`.
+Clickthrough: `node ../scripts/record-clickthrough.mjs <url> --steps steps.json` at a phone and a desktop width. A screen people operate (ticks, steppers, toggles, drawers, search, dropdowns) gets one. Read its frame sheets for a control that greys, a label that flashes or a card that jumps after a click; no still capture shows those. The steps format is in `../scripts/README.md`.
+
+## Look (step 5) {#look}
+
+Open the after captures yourself, phone and desktop width. Several screens or directions at once go through `scripts/contact-sheet.mjs`, which lays their captures side by side in one image. The `-blur8` capture is NN/g's squint test: the main element and the groups should still separate when blurred. The script cannot judge hierarchy, crowding or readability, so the last edit is opened by eye as well (§ Captures a static shot misses, `verification-checklist.md`).
 
 ## Showing on a phone (step 6)
 
 A path or Markdown image sent to a user on a phone (Remote Control, the mobile app) renders as "Load Image", and tapping it asks to open a Mac path as a web link. The gallery pane is desktop-only. Send the pictures with `SendUserFile` (`display: render`). 22/11/2026: the user asked twice to see the shots. Show the step-6 pictures through `show_image` where that tool exists; otherwise name their four file paths in the reply.
+
+## Check-pass capture names (step 6) {#check-pass-captures}
+
+The four step-6 pictures are check-render's `w375-…-top` and `w1280-…-top` captures, before and after the change. A native app has no web gate: its record is listed in § Finding the page (step 0), native app.
