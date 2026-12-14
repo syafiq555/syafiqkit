@@ -71,7 +71,7 @@ Mark each claim's source: SOLID (official or primary), CHECK (one secondary sour
 Give each source's date (published or updated), or "undated". Prefer the newest; mark any over a year old OLDER.
 ```
 
-A training-data claim is `DOUBT`; `COULD NOT RETRIEVE` is per URL, `GAP` per question. A failed fetch is evidence about that URL, never the subject. 📖 `references/writing-the-prompt.md` § Briefing a research dispatch for planning first, outlines, COULD NOT RETRIEVE and guessed URLs.
+A training-data claim is `DOUBT`; `COULD NOT RETRIEVE` is per URL, `GAP` per question. 📖 `references/writing-the-prompt.md` § Briefing a research dispatch for planning first, outlines, COULD NOT RETRIEVE and guessed URLs.
 
 **For a fill-in shape** (a JSON or table field such as `default`, `owner`, `stage`, `row`): give each required field a sanctioned empty answer ("none written down", `null`), since a required field with no empty option comes back filled with a plausible guess. 📖 `references/writing-the-prompt.md` § Briefing a fill-in shape for the decision-record grep and the read-back.
 
