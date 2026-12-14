@@ -284,4 +284,4 @@ Measured 06/12/2026: "can ss instead of quote from the quotation", then "can cro
 
 Backs: SKILL.md § Syntax, the WhatsApp send paragraph.
 
-Measured 14/12/2026: two questions about a price photo sent minutes earlier were drafted as a greeting plus "pasal list harga ... tu" and a numbered list. The sender answered "drop the greeting", then "instead of pasal, use quote in reply".
+Measured 14/12/2026: two questions about a price photo sent minutes earlier were drafted as a greeting plus "pasal list harga ... tu" and a numbered list. The sender answered "drop the greeting", then "instead of pasal, use quote in reply". This holds even when that message is the newest. Where a picture has a text line beside it, quote the text, since quoted media shows as words only.

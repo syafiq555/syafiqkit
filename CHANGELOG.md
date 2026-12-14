@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.590.2
+
+**`casual-message` is back within its size limit.** The quoting rule from 1.590.1 is shorter, so the end of the skill is no longer dropped in long sessions.
+
+Update with `claude plugin update syafiqkit@syafiqkit` and start a new session.
+
 ## 1.590.1
 
 **A WhatsApp question about something just sent now quotes it.** `casual-message` replies to the message itself (the text line, when it came with a photo) and drops the greeting and the "about that X" lead-in.
