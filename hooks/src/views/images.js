@@ -5,7 +5,7 @@ import { fitImage, overBudgetPaths, svgPicture, terminalFault } from '../docs/im
 import { closePane } from '../docs/reader.js'
 import { paneColumns } from './changes.js'
 import { desktopImagesView } from './desktop.js'
-import { isDesktop } from './ui.js'
+import { isDesktop, isPhone } from './ui.js'
 
 export function galleryPicture(c, image, desktop, columns, overBudget = false) {
   const { Box, Text, Image, Svg } = c
@@ -79,7 +79,9 @@ export function imagesView($, c) {
         }),
         ...(image.caption ? [Text({ dimColor: true, wrap: 'truncate-end', children: image.caption })] : []),
         Text({ dimColor: true, wrap: 'truncate-start', children: image.path }),
-        galleryPicture(c, image, false, columns, overBudget.has(image.path)),
+        isPhone(e)
+          ? Text({ dimColor: true, children: 'Pictures don’t show on a phone: view it on the Mac.' })
+          : galleryPicture(c, image, false, columns, overBudget.has(image.path)),
       ],
     }),
   )

@@ -208,3 +208,8 @@ Decisions with their reasoning, most of them the user's calls. Routed from `../c
 - Who decided: the user asked for research and the design skills, then approved the plan.
 - Chosen: the pane opens before any read, with names, sizes and dates from the folder listing. One dim `Reading N of M` line (known total, so no spinner) shows while status and line counts fill in, and the list redraws every 10 reads. `Listing docs…` replaces "No docs found" on a first open. The size-limit count shows `…` and its page says `Still reading docs…`, never a false zero. One read per doc, at most 4 at once. A path + mtime + size cache across opens re-reads any doc whose mtime was within 2 s of caching. A newer open stops the older load's reads.
 - Rejected: head-only reads, because `$.fs.read` takes no offset or length (only `{ as: 'bytes' }`) and a line count needs the whole file anyway. Skeleton rows, because the rows' real shape is known within a moment from the listing.
+
+### D-narrow-phone-layout: Under 60 columns the pane opens full screen and a doc shows a short top row · 2026-12-14
+- Prompted by: the user, with three phone screenshots (Moshi into the Mac, about 46 columns): the pane took about a third of the screen, the doc view spent seven rows on buttons, and `done`, `commit`, `push`, `ship` ran together.
+- Chosen (user, from three sketches): short top row of Back, Read-summary and More, with the pane asking `placement: 'full'`; the other actions and their letter keys sit behind More.
+- Rejected: full screen with the same buttons (keeps every letter key, spends 3 more rows), and reading first with all actions at the bottom (scroll to the end to act).

@@ -1,8 +1,12 @@
-import { DESKTOP_TONE, PIPE_MARK, PIPE_TONE } from '../core/constants.js'
+import { DESKTOP_TONE, NARROW_COLUMNS, PIPE_MARK, PIPE_TONE } from '../core/constants.js'
 import { state } from '../core/state.js'
 
 export function isDesktop(e) {
   return Boolean(e) && e.surface === 'desktop'
+}
+
+export function isPhone(e) {
+  return !isDesktop(e) && Boolean(e.viewport) && e.viewport.columns < NARROW_COLUMNS
 }
 
 export function hoverScope(text) {
@@ -15,11 +19,11 @@ export function chip(c, key, text, tone) {
   return c.Text({ key, backgroundColor: DESKTOP_TONE[tone + 'Chip'] || DESKTOP_TONE.mutedChip, children: ' ' + text + ' ' })
 }
 
-export function pipeStrip(c, chips) {
+export function pipeStrip(c, chips, tight) {
   const tones = PIPE_TONE[state.look?.mode === 'light' ? 'light' : 'dark']
   const children = []
   chips.forEach(({ key, label, phase, hotkey, onPress }, at) => {
-    if (at > 0 && !state.desktop) children.push(c.Text({ key: key + '-sep', dimColor: true, children: ' › ' }))
+    if (at > 0 && !state.desktop && !tight) children.push(c.Text({ key: key + '-sep', dimColor: true, children: ' › ' }))
     children.push(
       c.Box({
         key: key + '-chip',
@@ -39,7 +43,7 @@ export function pipeStrip(c, chips) {
       }),
     )
   })
-  return c.Box({ key: 'pipe', flexDirection: 'row', flexShrink: 0, columnGap: 0, children })
+  return c.Box({ key: 'pipe', flexDirection: 'row', ...(tight ? { flexWrap: 'wrap', columnGap: 1 } : { flexShrink: 0, columnGap: 0 }), children })
 }
 
 export function toolStrip(c, tools, key = 'tools') {

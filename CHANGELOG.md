@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.580.19
+
+**The mod's screens now fit a phone**, meaning a terminal narrower than 60 columns (for example Moshi or SSH from a phone). Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code; nothing to regenerate. Wider terminals and Claude Desktop look as before.
+- `/task-docs`, `/changes` and the image gallery open full screen (the tallest the screen allows outside fullscreen mode). Press Esc to go back to the chat.
+- A doc reads as plain text, with diagrams as their source, since phone terminal apps may not show pictures; the image gallery says so instead of showing a blank. Pictures under Claude's answers still don't appear on a phone.
+- An open task doc shows `Back`, `Read-summary` and `⋯ More`. `Changes`, `Copy`, `Expand`, `Editor`, `Refresh` and `Shrink` are behind `More` (press `a`), and their letter keys work once it is open.
+- `done`, `commit`, `push` and `ship` no longer run into each other, and doc names show the feature instead of a cut-off folder name.
+
+**`/uiux` now covers terminal screens** (a TUI, a command's output, a mod): for example `/uiux improve this screen for my phone`. It captures the screen at your width, shows three layouts before changing anything, and asks for a screenshot from your phone, since captures show no pictures.
+
 ## 1.580.16
 
 **`/agent-setup` now expects agent memory to be committed.** It no longer adds `.claude/agent-memory/` to `.gitignore`, on public repos too. Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.

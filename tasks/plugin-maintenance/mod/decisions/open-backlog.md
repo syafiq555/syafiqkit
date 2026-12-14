@@ -58,3 +58,9 @@ Routed from `../current.md` § Next Steps. Headings match the index's.
 - Narrow layout (under 100 columns) has no toolbar and no tree-plus-diff: a file press opens its own page with Stage/Discard; add the toolbar there only if narrow use is real
 - With every file read and one serial git queue, a click's own git call (Stage, a file page) waits behind the remaining background diff reads; at about 20 ms each that is seconds on a 200-file set. A foreground lane in `gitRun` would fix it; measure first
 - Discard all on the diff page: not built on purpose. It needs its own confirm naming the file count and the untracked files `git clean` will delete, since unlike Stage all it can't be undone
+
+## Phone layout (from the 14/12/2026 wrap-up review of 1.580.19)
+
+- [ ] Text view drops a table's header row (`reshapeTables`, `docs/markdown.js`), so a two-column table has no headings and an empty one vanishes; a phone now always reads this view
+- [ ] A phone held sideways (60 columns or more) gets rendered pages again, blank over Mosh; `t` shows the text, and nothing on screen says so
+- [ ] On a phone, pictures under answers and under Read rows are still drawn (blank over Mosh) and the system prompt still tells Claude they are seen (`answers/pictures.js`, `answers/reads.js`, `ANSWER_PICTURES_PROMPT`)

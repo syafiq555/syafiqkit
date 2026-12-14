@@ -131,6 +131,7 @@ export async function loadDoc($, doc) {
   state.showDone = false
   state.showDecisions = isSkill(doc)
   state.showMeta = false
+  state.showMore = false
   state.decisionOpen = ''
   state.decisionSection = -1
   state.decisionListAt = -1

@@ -1,6 +1,6 @@
 import { atom, update } from 'claude-code'
 import { hostClockSleep, hostFsRead, hostPluginRoot, hostUiInvalidate, hostUiOpen, hostUiScroll } from './api.js'
-import { CLOSE_REDRAW_MS, PANE, PICTURES_BUMP_MS, PICTURES_BUMP_STALE_MS } from './constants.js'
+import { CLOSE_REDRAW_MS, NARROW_COLUMNS, NARROW_PANE_ROWS, PANE, PICTURES_BUMP_MS, PICTURES_BUMP_STALE_MS } from './constants.js'
 import { homeOf, messageOf } from './format.js'
 import { modLog } from './log.js'
 
@@ -53,6 +53,8 @@ export const state = {
   allSig: {},
   allOpen: {},
   desktop: false,
+  screenColumns: 0,
+  showMore: false,
   allScroll: { view: '', offset: 0, body: 0 },
   expandItems: false,
   windowAt: 0,
@@ -145,9 +147,21 @@ export async function cachedHome($) {
   return state.home
 }
 
+export function noteScreen(e) {
+  state.screenColumns = (e.surface !== 'desktop' && e.viewport && e.viewport.columns) || 0
+}
+
+export function isNarrowScreen() {
+  return state.screenColumns > 0 && state.screenColumns < NARROW_COLUMNS
+}
+
+export function paneRequest() {
+  return { id: PANE, title: 'syafiqkit', focus: true, closeOnEscape: true, columns: 110, ...(isNarrowScreen() ? { placement: 'full', rows: NARROW_PANE_ROWS } : {}) }
+}
+
 export async function openPaneWindow($, label) {
   try {
-    const opened = await hostUiOpen($, { id: PANE, title: 'syafiqkit', focus: true, closeOnEscape: true, columns: 110 })
+    const opened = await hostUiOpen($, paneRequest())
     if (!opened || !opened.isPlaced) modLog($, 'open ' + label + ': not placed')
   } catch (error) {
     modLog($, 'open ' + label + ' failed: ' + messageOf(error).slice(0, 200))

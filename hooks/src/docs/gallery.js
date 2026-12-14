@@ -1,8 +1,8 @@
 import { hostFsRead, hostFsStat, hostFsWrite, hostProcessRun, hostSessionId, hostToolRegister, hostUiOpen, hostUiToast } from '../core/api.js'
-import { DESKTOP_PICTURE_WIDTH, MAX_GALLERY, MAX_GALLERY_BASE64, MAX_GALLERY_BYTES, MAX_TREE_IMAGE_SOURCE, PANE, PNG_PREFIX, PREVIEW_STEPS, PREVIEW_TIMEOUT_MS, SLICE_CHARS, SLICE_HEIGHT, SLICE_QUALITIES, SLICE_WIDTH } from '../core/constants.js'
+import { DESKTOP_PICTURE_WIDTH, MAX_GALLERY, MAX_GALLERY_BASE64, MAX_GALLERY_BYTES, MAX_TREE_IMAGE_SOURCE, PNG_PREFIX, PREVIEW_STEPS, PREVIEW_TIMEOUT_MS, SLICE_CHARS, SLICE_HEIGHT, SLICE_QUALITIES, SLICE_WIDTH } from '../core/constants.js'
 import { homeOf, messageOf } from '../core/format.js'
 import { modLog } from '../core/log.js'
-import { state } from '../core/state.js'
+import { paneRequest, state } from '../core/state.js'
 import { systemOf } from './export.js'
 import { overBudgetPaths, pngSize, svgOf, svgPicture, terminalFault } from './images.js'
 import { stopWatch } from './reader.js'
@@ -181,7 +181,7 @@ export async function openImages($, fromBand = false) {
     state.isOpen = true
     redrawPane($)
     if (wasOpen) return
-    await hostUiOpen($, { id: PANE, title: 'syafiqkit', focus: true, closeOnEscape: true, columns: 110 })
+    await hostUiOpen($, paneRequest())
   } catch {
     state.isOpen = false
     redrawPane($)

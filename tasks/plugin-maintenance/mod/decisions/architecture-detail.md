@@ -1,14 +1,20 @@
 <!--LLM-CONTEXT
-Status: Full mechanism text of the two longest Architecture rows (Enhance, Answer pictures), moved from the index; the index keeps a summary of each.
+Status: Full mechanism text of the longest Architecture rows (Doc discovery, Changes pane, Repos, Enhance, Answer pictures), moved from the index; the index keeps a summary of each.
 Domain: plugin-maintenance/mod (architecture); not here: how a session finds and reads task docs (read-summary, domain index) → doc-routing/
 Gotchas (critical): a lasting fork failure skips the fork for the session; the picture redraw is read by a row only while one of its own pictures is still being made.
 Related: `../current.md` (index, § Architecture / Data Model), `enhance.md`, `pictures.md`
-Last updated: 2026-12-06 (rows moved verbatim out of the index)
+Last updated: 2026-12-14 (Doc discovery row moved verbatim out of the index)
 -->
 
 # The Mod: Architecture rows in full
 
 Routed from `../current.md` § Architecture / Data Model.
+
+## Doc discovery (row 46)
+
+How it works: `docs/discovery.js` `foldersWith` walks from the session folder upward (12 levels, never past home, cwd only when `HOME` is empty; a folder counts when listing its `tasks/`, `.claude/rules` or `docs/` returns entries). Every root with `tasks/` gives docs tagged `source: 'parent: <name>'` and `root`; `childrenWith` adds direct child folders holding `tasks/` (symlinks included, `NESTED_SCAN_SKIP` skipped, at most `NESTED_SCAN_FOLDERS` (400) checked since 1.496.0, none when the session is in home) as `source: 'nested: <name>'`, after the parents; Rules and Project docs come from the nearest folder whose listing holds markdown
+
+Notes: `views/list.js` `taskSections` groups Task docs by `root` in that order: the first section draws as before, later ones fold (`grp:<root>`), their folder keys are `dir:<root>:<name>` and element keys `fold-r<N>-<name>`, so the session folder's own fold state is unchanged. `discover` returns the docs with `from: { cwd, isHome }`, which `loadDocs` and `docAt` copy into `state.docsFrom` in the same step as `state.docs`, so the folder lines below describe the load the rows came from, never a newer `cd`. When the first section is a parent, a row under the top row says `Session folder: <root name>/<path>` (`sessionFolderNote`; its own row, counted into `windowedRows`' top rows, since inside the wrapping top row it could add an uncounted line). Repos 2 to 4 folders down holding `tasks/` come from `scanFolders` (row 49) as more `nested:` groups. Nothing found: `No tasks/ folder in <folder>, above it, or up to 4 folders below it.` (in home: `No tasks/ folder in <home>.`)
 
 ## Gallery detail
 

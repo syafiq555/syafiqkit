@@ -30,6 +30,8 @@ Guidance for the Claude Code mod in `hooks/src/` (entry `hooks/src/mod.js`). The
 
 The kit validates trees and props, never what Desktop or the terminal draws, so check each layout, hover or focus claim in a live session before trusting it.
 
+**A phone over SSH or Mosh is an ordinary terminal about 46 columns wide, so it draws the mod (unlike Remote Control), but not its pictures: Moshi left the Typst doc pages blank (14/12/2026), and tmux captures cannot show that.** A phone is the terminal width (`isPhone`), never the pane's, since a docked pane on a wide Mac is also narrow. Under `NARROW_COLUMNS` the pane asks `placement: 'full'`, since the default is about a third of the screen; check any new screen with `tmux ... -x 48` and `-x 40`, and measure title rows against long real names (the repo's `decisions/` files), because the kit does no layout and a one-letter fixture passes while the name is cut away.
+
 **The host refuses some trees without a word, blanking the pane or keeping the last one it accepted:** flex props on a `Text`, a `hover.scope` over 64 characters, two siblings with one key, a `Box` taller than 10,000 rows, and `{ png }` Images over the base64 budget (Typst pages, answer pictures and Read-row images go in as `{ file, format }`). A hotkey that is not one lowercase letter or digit skips the whole render too, with a message. A picture under a tool's row needs a `ToolGroup` hook as well as `ToolUse`.
 
 📖 `.claude-companions/shared/CLAUDE-mod-drawing.md` holds the pane, band, picture and Desktop-versus-terminal rules with their measurements, by moment: read it before drawing, changing or debugging a pane, band or picture. A Desktop window onto a terminal session is not a Desktop session, so a test there says nothing about Desktop.

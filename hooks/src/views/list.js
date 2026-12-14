@@ -4,7 +4,7 @@ import { scrollPaneToTop, state } from '../core/state.js'
 import { heavyDocs, nestedListName, recentDocs } from '../docs/discovery.js'
 import { paneColumns } from './changes.js'
 import { desktopDocRow, docGauge, openRow, referenceRows, windowedRows } from './desktop.js'
-import { chip, isDesktop, liveOnly, strip, textMeter } from './ui.js'
+import { chip, isDesktop, isPhone, liveOnly, strip, textMeter } from './ui.js'
 
 const AGE_WIDTH = 4
 const FIGURE_WIDTH = 8
@@ -15,6 +15,16 @@ const MIN_TAIL_WIDTH = 8
 const MIN_MEASURED_TAIL_WIDTH = 5
 const DESKTOP_LEGEND_COLUMNS = 40
 const MIN_NAME_WIDTH = 8
+
+function lastPart(doc) {
+  return (doc.listName || shortName(doc)).split('/').filter(Boolean).pop() || ''
+}
+
+function ownName(doc, full, width) {
+  if (full.length <= width) return ''
+  const last = lastPart(doc)
+  return state.docs.some((other) => other.path !== doc.path &&other.group === doc.group && lastPart(other) === last) ? '' : last
+}
 
 export function docRow(c, doc, key, withScope, indent, fullAge) {
   if (isDesktop(c.e)) return desktopDocRow(c, doc, key, withScope, indent, fullAge)
@@ -30,7 +40,8 @@ export function docRow(c, doc, key, withScope, indent, fullAge) {
   const tint = heavy ? 'yellow' : undefined
   const over = gauge.over ? 'yellow' : undefined
   const folded = Boolean(withScope && doc.group === 'Task docs' && doc.scope)
-  const label = place.name ? clipPath(place.name, nameWidth) : folded ? clipMiddle(doc.scope + '/' + shortName(doc), nameWidth) : docLabel(doc, nameWidth)
+  const leaf = isPhone(c.e) && !place.name && doc.group === 'Task docs' ? ownName(doc, folded ? doc.scope + '/' + shortName(doc) : doc.listName || shortName(doc), nameWidth) : ''
+  const label = leaf ? clipMiddle(leaf, nameWidth) : place.name ? clipPath(place.name, nameWidth) : folded ? clipMiddle(doc.scope + '/' + shortName(doc), nameWidth) : docLabel(doc, nameWidth)
   const figure = clip(gauge.label, FIGURE_WIDTH).padStart(FIGURE_WIDTH)
   const bar = !gauge.near ? ' '.repeat(GAUGE_WIDTH) : gauge.over ? textMeter(1, 1, GAUGE_WIDTH - 1) + '▲' : textMeter(gauge.value, gauge.max, GAUGE_WIDTH)
   const age = shortAge(docAgeOf(state.now, doc.mtime, fullAge))

@@ -1,5 +1,5 @@
 import { hostUiResolve } from '../core/api.js'
-import { state } from '../core/state.js'
+import { isNarrowScreen, noteScreen, state } from '../core/state.js'
 import { openImages, restoreGallery } from '../docs/gallery.js'
 import { send } from '../docs/reader.js'
 import { openChanges } from '../git/controller.js'
@@ -13,6 +13,8 @@ export async function bandView($, e, next) {
   const { Box, Text, Button } = hostUiResolve($, e)
   const desktop = isDesktop(e)
   state.desktop = desktop
+  noteScreen(e)
+  const narrow = isNarrowScreen()
   restoreGallery($)
   const paneOpen = state.isOpen
   const key = (letter) => (paneOpen ? {} : { hotkey: letter })
@@ -25,7 +27,7 @@ export async function bandView($, e, next) {
       columnGap: 2,
       paddingX: 1,
       children: [
-        Text({ key: 'mark', color: 'cyan', bold: true, children: '▤' }),
+        ...(narrow ? [] : [Text({ key: 'mark', color: 'cyan', bold: true, children: '▤' })]),
         toolStrip({ Box, Text, Button }, [
           {
             key: 'band-enhance',
@@ -39,13 +41,13 @@ export async function bandView($, e, next) {
             ? [{ key: 'open-images', label: 'images', count: state.images.length, ...key('i'), onPress: () => openImages($, true) }]
             : []),
         ]),
-        Text({ key: 'divider', dimColor: true, children: '│' }),
+        ...(narrow ? [] : [Text({ key: 'divider', dimColor: true, children: '│' })]),
         pipeStrip({ Box, Text, Button }, [
           { key: 'band-done', label: 'done', phase: phases.done, ...key('w'), onPress: () => sendVerb($, 'Done') },
           { key: 'band-commit', label: 'commit', phase: phases.commit, ...key('c'), onPress: () => sendVerb($, 'Commit') },
           { key: 'band-push', label: 'push', phase: phases.push, ...key('p'), onPress: () => confirmVerb($, 'Push') },
           { key: 'band-ship', label: 'ship', phase: phases.ship, ...key('s'), onPress: () => confirmVerb($, 'Ship') },
-        ]),
+        ], narrow),
         ...(paneOpen ? [Text({ key: 'keys-paused', dimColor: true, children: 'keys go to the pane' })] : []),
       ],
     }),

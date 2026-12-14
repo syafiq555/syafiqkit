@@ -63,10 +63,11 @@ const stubSession = (on: any, sent: string[], opened: string[], names: string[] 
   on('clock.now', () => ({ value: 1_000_000 }))
   if (!skip.includes('clock.sleep')) on('clock.sleep', () => ({ value: undefined }))
   if (!skip.includes('clock.every')) on('clock.every', () => ({ value: {} }))
-  on('ui.open', (_$: any, e: any) => {
-    opened.push(e.id)
-    return { value: { isPlaced: true } }
-  })
+  if (!skip.includes('ui.open'))
+    on('ui.open', (_$: any, e: any) => {
+      opened.push(e.id)
+      return { value: { isPlaced: true } }
+    })
   if (!skip.includes('ui.close')) on('ui.close', () => ({ value: undefined }))
   if (!skip.includes('ui.toast')) on('ui.toast', () => ({ value: undefined }))
   on('prompt.submit', (_$: any, e: any) => {
@@ -2970,7 +2971,7 @@ const TYPESET_PNG = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mN
 
 const TYPESET_DOC = '# T\n\nSome **bold** text.\n\n| a | b |\n|---|---|\n| 1 | 2 |'
 
-const openTypesetDoc = async ($: any, on: any, runs: string[][], hasTypst: boolean, bodyColumns = 100, docText = TYPESET_DOC, writes: string[] = []) => {
+const openTypesetDoc = async ($: any, on: any, runs: string[][], hasTypst: boolean, bodyColumns = 100, docText = TYPESET_DOC, writes: string[] = [], screen = 120) => {
   stubSession(on, [], [], [], ['fs.list', 'env.get'])
   on('env.get', () => ({ value: '/Users/test' }))
   stubTree(on, { '/work/tasks': [dirEntry('a')], '/work/tasks/a': [fileEntry('current.md', 60)] })
@@ -2990,7 +2991,7 @@ const openTypesetDoc = async ($: any, on: any, runs: string[][], hasTypst: boole
   stubRender(on)
   await $.session.start({ surface: 'terminal', isInteractive: true, cwd: '/work' })
   await $.command.run({ command: 'task-docs', args: '' })
-  const ui = await $.ui.mount({ ...PANE, props: { ...PANE.props, bodyColumns }, surface: 'terminal' })
+  const ui = await $.ui.mount({ ...PANE, viewport: { columns: screen, rows: 40 }, props: { ...PANE.props, bodyColumns }, surface: 'terminal' })
   await ui.press({ key: 'r0b' })
   for (let tries = 0; tries < 20 && !(await ui.findAll({ type: 'Image' })).length; tries += 1) {
     await new Promise((resolve) => setTimeout(resolve, 20))
@@ -4564,4 +4565,106 @@ test('a task doc setting in the home folder is never read', async ($, on) => {
   const ui = await openFromFolder($, on, '/Users/test/ws/Source Code/billing-api', tree, { '/Users/test/.claude/syafiqkit.json': '{ "taskDocs": ["ws/Knowledge/projects/*.md"] }' }, reads)
   expect(reads.some((path) => path === '/Users/test/.claude/syafiqkit.json')).toBe(false)
   await ui.unmount()
+})
+
+const phoneKeys = async (ui: any) => {
+  const found: string[] = []
+  for (const key of ['back', 'send', 'more', 'changes', 'copy', 'open', 'refresh', 'shrink']) if (await ui.find({ key })) found.push(key)
+  return found
+}
+
+test('a doc on a 46-column pane shows Back, Read-summary and More, and More reveals the other actions with their hotkeys', async ($, on) => {
+  const ui = await openTypesetDoc($, on, [], false, 46, undefined, [], 48)
+  expect(await phoneKeys(ui)).toEqual(['back', 'send', 'more'])
+  expect(String((await ui.find({ key: 'send' })).props.label)).toBe('Read-summary')
+  await ui.press({ key: 'more' })
+  expect(await phoneKeys(ui)).toEqual(['back', 'send', 'more', 'changes', 'copy', 'open', 'refresh', 'shrink'])
+  expect((await ui.find({ key: 'refresh' })).props.hotkey).toBe('r')
+  expect(String((await ui.find({ key: 'more' })).props.label)).toBe('Less')
+  await ui.press({ key: 'more' })
+  expect(await phoneKeys(ui)).toEqual(['back', 'send', 'more'])
+  await ui.unmount()
+})
+
+test('a doc on a 100-column pane keeps every action out and has no More', async ($, on) => {
+  const ui = await openTypesetDoc($, on, [], false, 100)
+  expect(await phoneKeys(ui)).toEqual(['back', 'send', 'changes', 'copy', 'open', 'refresh', 'shrink'])
+  await ui.unmount()
+})
+
+for (const [columns, placement, separators] of [[46, 'full', 0], [120, undefined, 3]] as const) {
+  test('on a ' + columns + '-column terminal the pane asks for placement ' + placement + ' and the band draws ' + separators + ' separators', async ($, on) => {
+    const asked: any[] = []
+    stubSession(on, [], [], [], ['fs.list', 'ui.open'])
+    on('ui.open', (_$: any, e: any) => {
+      asked.push(e)
+      return { value: { isPlaced: true } }
+    })
+    stubTree(on, {})
+    stubRender(on)
+    await $.session.start({ surface: 'terminal', isInteractive: true, cwd: '/work' })
+    const band = await $.ui.mount({ ...BAND, viewport: { columns, rows: 40 }, surface: 'terminal' })
+    expect((await band.findAll({ type: 'Text', text: /^ › $/ })).length).toBe(separators)
+    await $.command.run({ command: 'task-docs', args: '' })
+    expect(asked.map((e) => e.placement)).toEqual([placement])
+    await band.unmount()
+  })
+}
+
+const openPhoneDecision = async ($: any, on: any, bodyColumns: number) => {
+  stubSession(on, [], [], [], ['fs.list'])
+  const dir = { size: 0, mtimeMs: 999_000, isLink: false }
+  stubTree(on, {
+    '/work/tasks': [dirEntry('a')],
+    '/work/tasks/a': [
+      { name: 'current.md', kind: 'file', size: 60, mtimeMs: 999_000, isLink: false },
+      { name: 'decisions', kind: 'directory', ...dir },
+    ],
+    '/work/tasks/a/decisions': [{ name: 'x.md', kind: 'file', size: 46_000, mtimeMs: 999_000, isLink: false }],
+  })
+  on('fs.read', (_$: any, e: any) => ({ value: String(e.path).endsWith('x.md') ? '# X\nBecause.' : '# T\n- [ ] one' }))
+  stubRender(on)
+  await $.session.start({ surface: 'terminal', isInteractive: true, cwd: '/work' })
+  await $.command.run({ command: 'task-docs', args: '' })
+  const ui = await $.ui.mount({ ...PANE, viewport: { columns: bodyColumns + 2, rows: 40 }, props: { ...PANE.props, bodyColumns }, surface: 'terminal' })
+  await ui.press({ key: 'r0b' })
+  await ui.press({ key: 'decisions-toggle' })
+  await ui.press({ key: 'dec0' })
+  return ui
+}
+
+test('a decisions file on a 46-column pane keeps its name on the title line, its size warning on its own line, and More closes on Back', async ($, on) => {
+  const ui = await openPhoneDecision($, on, 46)
+  expect((await ui.findAll({ type: 'Text', text: /^x$/ })).length).toBe(1)
+  expect((await ui.findAll({ type: 'Text', text: /· 44\.9 KB · 1 of 1$/ })).length).toBe(1)
+  expect((await ui.find({ type: 'Text', text: /^⚠ over 40 KB$/ })).props.wrap).toBe('truncate-end')
+  expect(await ui.find({ key: 'dec-changes' })).toBeUndefined()
+  await ui.press({ key: 'more' })
+  expect(await ui.find({ key: 'dec-changes' })).toBeDefined()
+  await ui.press({ key: 'dec-back' })
+  expect(await ui.find({ key: 'changes' })).toBeUndefined()
+  await ui.unmount()
+})
+
+test('a selected item on a 46-column pane leaves the top row short enough for one line', async ($, on) => {
+  const ui = await openTypesetDoc($, on, [], false, 46, '# T\n\n- [ ] one\n', [], 48)
+  await ui.press({ key: 'o0' })
+  const labels: string[] = []
+  for (const key of ['back', 'send', 'clear', 'more']) labels.push(String((await ui.find({ key })).props.label))
+  expect(labels[1]).toBe('Send 1')
+  expect(labels.reduce((sum, label) => sum + label.length + 4, 0) + labels.length - 1).toBeLessThanOrEqual(46)
+  await ui.unmount()
+})
+
+test('on a phone the doc body is drawn as text with no pictures, and a docked pane on a wide terminal keeps the full row', async ($, on) => {
+  const runs: string[][] = []
+  const ui = await openTypesetDoc($, on, runs, true, 46, TYPESET_DOC, [], 48)
+  expect((await ui.findAll({ type: 'Image' })).length).toBe(0)
+  expect((await ui.findAll({ type: 'Markdown' })).length).toBeGreaterThan(0)
+  expect(runs.some((argv) => argv[1] === 'compile')).toBe(false)
+  await ui.unmount()
+  const docked = await $.ui.mount({ ...PANE, viewport: { columns: 120, rows: 40 }, props: { ...PANE.props, bodyColumns: 54 }, surface: 'terminal' })
+  expect(await docked.find({ key: 'more' })).toBeUndefined()
+  expect(await docked.find({ key: 'changes' })).toBeDefined()
+  await docked.unmount()
 })

@@ -9,9 +9,69 @@ import { send, stopWatch } from '../docs/reader.js'
 import { openDocDiff, returnFromDoc } from '../git/controller.js'
 import { paneColumns } from './changes.js'
 import { windowedRows } from './desktop.js'
-import { hoverScope, isDesktop, liveOnly, stickyTop, toolStrip } from './ui.js'
+import { hoverScope, isDesktop, isPhone, liveOnly, stickyTop, toolStrip } from './ui.js'
 
 const DOC_TOP_ROWS = 5
+const NARROW_TOP_ROWS = 3
+const MORE_ROWS = 3
+
+function topRowsOf(narrow) {
+  return narrow ? NARROW_TOP_ROWS + (state.showMore ? MORE_ROWS : 0) : DOC_TOP_ROWS
+}
+
+function capitalised(text) {
+  return text.charAt(0).toUpperCase() + text.slice(1)
+}
+
+function moreButton(c, prefix) {
+  return c.Button({
+    key: prefix + 'more',
+    label: state.showMore ? 'Less' : '⋯ More',
+    ...liveOnly(prefix, { hotkey: 'a' }),
+    onPress: () => {
+      state.showMore = !state.showMore
+      c.redraw()
+    },
+  })
+}
+
+function featureName(doc) {
+  if (doc.group !== 'Task docs') return doc.label
+  const last = doc.label.split('/').pop()
+  return last.endsWith('.md') ? doc.path.split('/').slice(-2)[0] : last
+}
+
+function decisionTitle(c, file, index, total, narrow) {
+  const { Text } = c
+  const skill = isSkill(state.current)
+  const name = file.name.replace(/\.md$/, '')
+  const facts = (skill ? fileTokens(file) : kb(file.size)) + ' · ' + (index + 1) + ' of ' + total
+  const note = skill ? '' : decisionSizeNote(state.current, file)
+  const warns = !skill && decisionNeedsAction(state.current, file)
+  const noteText = note
+    ? [Text({ key: 'dec-over', ...(warns ? { color: 'yellow' } : { dimColor: true }), ...(narrow ? { wrap: 'truncate-end' } : {}), children: (warns ? '⚠ ' : '') + note })]
+    : []
+  if (!narrow) return [titleRow(c, state.current.label + ' › ' + name, [Text({ dimColor: true, children: facts }), ...noteText])]
+  return [
+    Text({ key: 'dec-feature', dimColor: true, wrap: 'truncate-end', children: featureName(state.current) + ' · ' + facts }),
+    Text({ key: 'dec-name', bold: true, wrap: 'truncate-end', children: name }),
+    ...noteText,
+  ]
+}
+
+function titleRow(c, title, facts, narrow) {
+  const { Box, Text } = c
+  const name = Text({ bold: true, wrap: 'truncate-start', children: title })
+  if (!narrow) return Box({ flexDirection: 'row', columnGap: 2, children: [name, ...facts] })
+  return Box({
+    flexDirection: 'row',
+    columnGap: 2,
+    children: [
+      Box({ key: 'title-name', flexShrink: 1, minWidth: 0, children: [name] }),
+      ...facts.map((fact, at) => Box({ key: 'title-fact' + at, flexShrink: 0, children: [fact] })),
+    ],
+  })
+}
 
 const parses = new Map()
 
@@ -110,9 +170,10 @@ function docBody($, c, parsed, docPath, prefix) {
   const parts = parsed.parts
   const columns = paneColumns(e)
   const desktop = isDesktop(e)
+  const phone = isPhone(e)
   const sourceOf = (source, key) => Markdown({ key, text: '```mermaid\n' + source + '\n```' })
   const pictureColumns = Math.max(20, Math.floor((columns - 2) / TYPESET_WIDTH_STEP) * TYPESET_WIDTH_STEP)
-  const canTypeset = !desktop && Boolean(Image) && state.typst !== ''
+  const canTypeset = !desktop && !phone && Boolean(Image) && state.typst !== ''
   const typesetting = canTypeset && !state.textView
   const keyAt = (index) => typesetKeyAt(parsed, index, pictureColumns, state.look)
   if (typesetting && (!state.look || parts.some((part, index) => part.kind === 'md' && !state.typeset[keyAt(index)]))) {
@@ -143,7 +204,7 @@ function docBody($, c, parsed, docPath, prefix) {
           key: prefix + 'm' + index + 'p' + at,
           source: { file: page.file, format: 'png' },
           ...size,
-          alt: 'Rendered page not drawn here: press t for Text view',
+          alt: 'Rendered page not drawn here: ' + (prefix ? 'press o for the editor' : 'press t for Text view'),
         }),
       )
     })
@@ -155,7 +216,7 @@ function docBody($, c, parsed, docPath, prefix) {
     const sourceRows = wrappedRows(part.source, columns) + 2
     const withSource = (key, note) =>
       entry(1 + sourceRows, Box({ key, flexDirection: 'column', children: [note, sourceOf(part.source, prefix + 's' + index)] }))
-    if (!Image && !svgDiagram) return entry(sourceRows, sourceOf(part.source, prefix + 's' + index))
+    if (phone || (!Image && !svgDiagram)) return entry(sourceRows, sourceOf(part.source, prefix + 's' + index))
     if (!diagram || diagram.status === 'rendering') {
       return entry(1, Text({ key: prefix + 'w' + index, dimColor: true, children: '… rendering diagram (the first run can take a minute)' }))
     }
@@ -352,6 +413,7 @@ export function docView($, c) {
 
   const { entries: body, canTypeset } = docBody($, c, parsed, state.current.path, '')
 
+  const narrow = isPhone(e)
   const actions = (isTop, prefix = '') => {
     const action = (id, label, topProps, onPress) =>
       Button({ key: prefix + (isTop ? id : id + '-end'), label, ...(isTop ? liveOnly(prefix, topProps) : {}), onPress })
@@ -375,48 +437,45 @@ export function docView($, c) {
         ? [{ key: 'shrink', label: 'shrink', hotkey: 'k', onPress: () => sendNow('Shrink ' + state.current.label, shrinkRequest(state.current)) }]
         : []),
     ]
-    const buttons = Box({
-      flexDirection: 'row',
-      flexWrap: 'wrap',
-      columnGap: 2,
-      children: [
-        action('back', state.docBack ? '< Back to changes' : '< Back', { hotkey: 'b', autoFocus: true }, () => {
-          if (state.docBack) return returnFromDoc($)
-          stopWatch()
-          state.selected = []
-          goto('list')
-        }),
-        ...(state.current.group === 'Task docs'
-          ? [
-              action(
-                'send',
-                state.selected.length ? 'Read-summary, then do ' + state.selected.length + ' selected' : 'Read-summary this doc',
-                { hotkey: 'g' },
-                () => send($),
-              ),
-            ]
-          : []),
-        action('changes', state.docBack ? 'Doc diff' : 'Changes', { hotkey: 'd' }, () => openDocDiff($, state.current.path, 'doc')),
-        action('copy', 'Copy', { hotkey: 'y' }, (press) => copyDocFile($, state.current.path, 'the doc', press && press.surface)),
-        ...(cappedCount
-          ? [
-              action('expand', state.expandItems ? 'Collapse long' : 'Expand ' + cappedCount + ' long', { hotkey: 'e' }, () => {
-                state.expandItems = !state.expandItems
-                redraw()
-              }),
-            ]
-          : []),
-        ...(state.selected.length
-          ? [
-              action('clear', 'Clear', { hotkey: 'c' }, () => {
-                state.selected = []
-                redraw()
-              }),
-            ]
-          : []),
-        ...(!isTop && !isDesktop(e) ? [topButton($, c)] : []),
-      ],
+    const back = action('back', state.docBack && !narrow ? '< Back to changes' : '< Back', { hotkey: 'b', autoFocus: true }, () => {
+      if (state.docBack) return returnFromDoc($)
+      stopWatch()
+      state.selected = []
+      goto('list')
     })
+    const picked = state.selected.length
+    const sendLabel = narrow ? (picked ? 'Send ' + picked : 'Read-summary') : picked ? 'Read-summary, then do ' + picked + ' selected' : 'Read-summary this doc'
+    const sending = state.current.group === 'Task docs' ? [action('send', sendLabel, { hotkey: 'g' }, () => send($))] : []
+    const tools = [
+      action('changes', state.docBack ? 'Doc diff' : 'Changes', { hotkey: 'd' }, () => openDocDiff($, state.current.path, 'doc')),
+      action('copy', 'Copy', { hotkey: 'y' }, (press) => copyDocFile($, state.current.path, 'the doc', press && press.surface)),
+      ...(cappedCount
+        ? [
+            action('expand', state.expandItems ? 'Collapse long' : 'Expand ' + cappedCount + ' long', { hotkey: 'e' }, () => {
+              state.expandItems = !state.expandItems
+              redraw()
+            }),
+          ]
+        : []),
+    ]
+    const clear = picked
+      ? [
+          action('clear', 'Clear', { hotkey: 'c' }, () => {
+            state.selected = []
+            redraw()
+          }),
+        ]
+      : []
+    const toTop = !isTop && !isDesktop(e) ? [topButton($, c)] : []
+    const row = (key, children) => Box({ key, flexDirection: 'row', flexWrap: 'wrap', columnGap: narrow ? 1 : 2, children })
+    if (narrow) {
+      if (!isTop) return row(prefix + 'doc-end', [back, ...sending, ...clear, ...toTop])
+      const top = row(prefix + 'doc-bar', [back, ...sending, ...clear, moreButton(c, prefix)])
+      if (!state.showMore) return top
+      const more = hints.map((hint) => action(hint.key, capitalised(hint.label), { hotkey: hint.hotkey }, hint.onPress))
+      return Box({ key: prefix + 'doc-top', flexDirection: 'column', children: [top, row(prefix + 'doc-more', [...tools, ...more])] })
+    }
+    const buttons = row(undefined, [back, ...sending, ...tools, ...clear, ...toTop])
     if (!isTop || prefix) return buttons
     return Box({ key: 'doc-top', flexDirection: 'column', children: [buttons, toolStrip(c, hints, 'doc-hints')] })
   }
@@ -433,7 +492,7 @@ export function docView($, c) {
     ...metaEntries(c, state.meta, [state.current.name, state.current.label], columns),
     ...above,
     ...(above.length ? [entry(1, Text({ key: 'doc-rule', dimColor: true, children: '─── The doc ───' }))] : []),
-    ...(!isDesktop(e) && c.Image && state.typst === ''
+    ...(!isDesktop(e) && !narrow && c.Image && state.typst === ''
       ? [entry(1, Text({ key: 'typst-hint', dimColor: true, children: 'Rendered docs need Typst: brew install typst' }))]
       : []),
     ...body,
@@ -443,15 +502,15 @@ export function docView($, c) {
     flexDirection: 'column',
     children: [
       stickyTop((prefix) => actions(true, prefix)),
-      Box({
-        flexDirection: 'row',
-        columnGap: 2,
-        children: [
-          Text({ bold: true, wrap: 'truncate-start', children: state.current.label }),
+      titleRow(
+        c,
+        narrow ? featureName(state.current) : state.current.label,
+        [
           ...(skill ? [] : [Text({ dimColor: true, children: kb(state.current.size) })]),
           Text({ dimColor: true, children: state.changedAt ? 'changed ' + state.changedAt : 'live' }),
         ],
-      }),
+        narrow,
+      ),
       skill
         ? Box({ key: 'skill-limits', flexDirection: 'column', children: skillLimits(c, state.current, state.raw) })
         : state.status
@@ -459,7 +518,7 @@ export function docView($, c) {
           : Text({ children: ' ' }),
       state.error
         ? Text({ color: 'red', children: state.error })
-        : Box({ flexDirection: 'column', children: bodyOf(c, content, DOC_TOP_ROWS + (skill && typeof state.current.descChars === 'number' ? 1 : 0)) }),
+        : Box({ flexDirection: 'column', children: bodyOf(c, content, topRowsOf(narrow) + (skill && typeof state.current.descChars === 'number' ? 1 : 0)) }),
       Text({ children: ' ' }),
       actions(false),
     ],
@@ -513,10 +572,11 @@ export function decisionView($, c) {
     resetPaneScroll($)
     c.redraw()
   }
+  const narrow = isPhone(e)
   const toDoc = (key, hotkey) =>
     Button({
       key,
-      label: '< Back to doc',
+      label: narrow ? '< Back' : '< Back to doc',
       ...(hotkey ? { hotkey, autoFocus: true } : {}),
       onPress: () => goto('doc'),
     })
@@ -535,31 +595,45 @@ export function decisionView($, c) {
       : [{ key: 'dec-split', label: 'split', hotkey: 't', onPress: () => sendNow('Split ' + file.name, splitRequest(state.current, file), state.current) }]),
   ]
   const topRow = (prefix) => {
-    const buttons = Box({
-      key: prefix + 'dec-buttons',
-      flexDirection: 'row',
-      flexWrap: 'wrap',
-      columnGap: 2,
-      children: [
-        toDoc(prefix + 'dec-back', prefix ? '' : 'b'),
-        ...(index > 0 ? [Button({ key: prefix + 'dec-prev', label: '‹ Prev', ...liveOnly(prefix, { hotkey: 'p' }), onPress: () => openDecision(index - 1) })] : []),
-        ...(index < files.length - 1
-          ? [Button({ key: prefix + 'dec-next', label: 'Next ›', ...liveOnly(prefix, { hotkey: 'n' }), onPress: () => openDecision(index + 1) })]
-          : []),
-        Button({
-          key: prefix + 'dec-changes',
-          label: 'Changes',
-          ...liveOnly(prefix, { hotkey: 'd' }),
-          onPress: () => openDocDiff($, file.path, 'decision'),
-        }),
-        Button({
-          key: prefix + 'dec-copy',
-          label: 'Copy',
-          ...liveOnly(prefix, { hotkey: 'y' }),
-          onPress: (press) => copyDocFile($, file.path, file.name, press && press.surface),
-        }),
-      ],
-    })
+    const row = (key, children) => Box({ key, flexDirection: 'row', flexWrap: 'wrap', columnGap: narrow ? 1 : 2, children })
+    const stepping = [
+      toDoc(prefix + 'dec-back', prefix ? '' : 'b'),
+      ...(index > 0 ? [Button({ key: prefix + 'dec-prev', label: '‹ Prev', ...liveOnly(prefix, { hotkey: 'p' }), onPress: () => openDecision(index - 1) })] : []),
+      ...(index < files.length - 1
+        ? [Button({ key: prefix + 'dec-next', label: 'Next ›', ...liveOnly(prefix, { hotkey: 'n' }), onPress: () => openDecision(index + 1) })]
+        : []),
+    ]
+    const tools = [
+      Button({
+        key: prefix + 'dec-changes',
+        label: 'Changes',
+        ...liveOnly(prefix, { hotkey: 'd' }),
+        onPress: () => openDocDiff($, file.path, 'decision'),
+      }),
+      Button({
+        key: prefix + 'dec-copy',
+        label: 'Copy',
+        ...liveOnly(prefix, { hotkey: 'y' }),
+        onPress: (press) => copyDocFile($, file.path, file.name, press && press.surface),
+      }),
+    ]
+    if (narrow) {
+      const top = row(prefix + 'dec-buttons', [...stepping, moreButton(c, prefix)])
+      const sectionHints = hints.filter((hint) => hint.key.startsWith('sec-'))
+      const more = hints
+        .filter((hint) => !hint.key.startsWith('sec-'))
+        .map((hint) => Button({ key: prefix + hint.key, label: capitalised(hint.label), ...liveOnly(prefix, { hotkey: hint.hotkey }), onPress: hint.onPress }))
+      return Box({
+        key: prefix + 'dec-top',
+        flexDirection: 'column',
+        children: [
+          top,
+          ...(state.showMore ? [row(prefix + 'dec-more', [...tools, ...more])] : []),
+          ...(prefix || !sectionHints.length ? [] : [toolStrip(c, sectionHints, 'dec-hints')]),
+        ],
+      })
+    }
+    const buttons = row(prefix + 'dec-buttons', [...stepping, ...tools])
     if (prefix) return buttons
     return Box({ key: 'dec-top', flexDirection: 'column', children: [buttons, toolStrip(c, hints, 'dec-hints')] })
   }
@@ -583,32 +657,20 @@ export function decisionView($, c) {
         : isDesktop(e)
           ? [entry(1, c.Markdown({ key: 'dec-md', text: reshapeTables(shown) }))]
           : [
-              ...(c.Image && state.typst === '' ? [entry(1, Text({ key: 'dec-typst-hint', dimColor: true, children: 'Rendered docs need Typst: brew install typst' }))] : []),
+              ...(c.Image && !narrow && state.typst === '' ?[entry(1, Text({ key: 'dec-typst-hint', dimColor: true, children: 'Rendered docs need Typst: brew install typst' }))] : []),
               ...docBody($, c, parsedDoc(shown), file.path, 'd').entries,
             ]
   return Box({
     flexDirection: 'column',
     children: [
       stickyTop(topRow),
-      Box({
-        flexDirection: 'row',
-        columnGap: 2,
-        children: [
-          Text({ bold: true, wrap: 'truncate-start', children: state.current.label + ' › ' + file.name.replace(/\.md$/, '') }),
-          Text({ dimColor: true, children: (skill ? fileTokens(file) : kb(file.size)) + ' · ' + (index + 1) + ' of ' + files.length }),
-          ...(skill
-            ? []
-            : decisionNeedsAction(state.current, file)
-            ? [Text({ key: 'dec-over', color: 'yellow', children: '⚠ ' + decisionSizeNote(state.current, file) })]
-            : decisionSizeNote(state.current, file)
-              ? [Text({ key: 'dec-over', dimColor: true, children: decisionSizeNote(state.current, file) })]
-              : []),
-        ],
-      }),
+      ...decisionTitle(c, file, index, files.length, narrow),
       listing
         ? Text({ key: 'dec-count', dimColor: true, wrap: 'truncate-end', children: picked >= 0 ? 'section ' + (picked + 1) + ' of ' + sections.length + ' · ' + sections[picked].title : sections.length + ' sections' })
-        : Text({ children: ' ' }),
-      Box({ key: 'dec-body', flexDirection: 'column', children: bodyOf(c, content, DOC_TOP_ROWS) }),
+        : narrow
+          ? null
+          : Text({ children: ' ' }),
+      Box({ key: 'dec-body', flexDirection: 'column', children: bodyOf(c, content, topRowsOf(narrow)) }),
       Text({ children: ' ' }),
       Box({
         flexDirection: 'row',

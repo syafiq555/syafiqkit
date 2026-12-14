@@ -12,6 +12,7 @@ export const ITEM_CAP_ROWS = 3
 export const NAME_WIDTH = 26
 export const SCOPE_WIDTH = 24
 export const NARROW_COLUMNS = 60
+export const NARROW_PANE_ROWS = 100
 export const MEASURE_FROM_BYTES = 8000
 export const TASK_DOC_MAX_LINES = 300
 export const DECISION_MAX_BYTES = 40 * 1024
