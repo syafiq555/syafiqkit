@@ -286,7 +286,7 @@ for (const f of report.findings) {
   merged.push(f);
 }
 report.findings = merged;
-writeFileSync(join(outDir, 'report.json'), JSON.stringify(report, null, 1));
+writeFileSync(join(outDir, 'inspect.json'), JSON.stringify(report, null, 1));
 
 if (asJson) { console.log(JSON.stringify(report, null, 1)); process.exit(merged.some((f) => f.level === 'FAIL') ? 1 : 0); }
 
@@ -318,6 +318,6 @@ line('LOOK AT THE RENDER — open these with your image viewer / Read tool befor
 const rel = (p) => relative(process.cwd(), p).split('\\').join('/');
 for (const im of report.images) { line(`  ${(im.viewport + ' ' + im.width + 'px').padEnd(15)} ${rel(im.fold)}`); for (const p of im.pages) line(`  ${''.padEnd(15)} ${rel(p)}`); for (const p of im.film || []) line(`  ${'scroll film'.padEnd(15)} ${rel(p)}  (6 frames a row, a third of a screen apart)`); }
 line('');
-line(`report: ${rel(join(outDir, 'report.json'))}`);
+line(`report: ${rel(join(outDir, 'inspect.json'))}`);
 line(fails.length ? `RESULT: ${fails.length} FAIL, ${warns.length} WARN — not done.` : `RESULT: 0 FAIL, ${warns.length} WARN — measurements pass. Passing the meter is the floor, not the grade: score the screenshots with references/critique.md.`);
 process.exit(fails.length ? 1 : 0);

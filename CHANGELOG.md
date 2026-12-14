@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.587.1
+
+**A design pass no longer reads as incomplete when both measuring scripts share a folder.** `uiux`'s app inspector and render check each saved `report.json` there, so the second run wiped the first. The inspector now saves `inspect.json`. Update with `claude plugin update syafiqkit@syafiqkit` and start a new session.
+
 ## 1.587.0
 
 **Pictures inside Herdr are big enough to read, and each one can open full size.** The preview under a Read row or an answer was capped at 10 rows in Herdr, too small to read a screenshot or a sheet of looks. It is now 18 rows (24 in a plain terminal tab, as before). Every picture Claude reads, and every `![alt](path)` image in an answer, also gets an `Open <file name>` button under it that opens the file in your system viewer (Preview on a Mac), the same button answer videos already had, and an image that could not be previewed still shows the button. Diagrams and math drawn from your answer text get no button. It opens on the computer running Claude, so over SSH from another device it opens there, not on the screen in front of you.
