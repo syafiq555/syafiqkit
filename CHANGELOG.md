@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.590.7
+
+**A fix to a shared component's look is now scoped by every screen that uses it.** `uiux` § Scope and Blast Radius: a change to a card, dialog, button or radius token counts by its callers, so a "why is this card weird" that ends in a new variant across many pages gets its research and rendered options before the plan is approved. 14/12/2026 (Dourr): a plan to fix one admin card's header strip became a new card variant on 17 pages, approved with no research; the user stopped the build ("research first how ppl do cards"), the research found no product pairing a tinted strip with a 34px corner, and the user picked a different look from the one built. The per-item research rule in `read-summary` was already there (17/11, 19/11 entries); this moves the decision to the line where the pass is classified.
+
+Update with `claude plugin update syafiqkit@syafiqkit` and start a new session.
+
 ## 1.590.6
 
 **`casual-message` fits its size limit again** after 1.590.5.
