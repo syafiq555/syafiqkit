@@ -112,7 +112,7 @@ Write agents from the templates in `templates/`, carrying every rule the templat
 
 2. **Bootstrap section**: reads project CLAUDE.md files and task docs
    - Table of CLAUDE.md files with what each contains (one row per file or layer).
-   - `Explore`/`Plan` run `/read-summary` on **every** call, no exceptions (📖 `references/agent-setup-rationale.md` § Why Explore and Plan run /read-summary on every call). Banner: `⚠️ MANDATORY, no exceptions`.
+   - `Explore`/`Plan` run `/read-summary` on **every** call, stated as the default with its reason rather than a caveat or a shouted banner (📖 `references/agent-setup-rationale.md` § Why Explore and Plan run /read-summary on every call).
    - Multi-repo: second table for sibling repo's task-doc root; no hardcoded absolute paths (use `$SIBLING` placeholder; have agent resolve it at runtime).
 
 3. **Process section**: numbered steps for the agent's workflow

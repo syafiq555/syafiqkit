@@ -27,7 +27,7 @@ Read these files before refining any file:
 
 | File | Contains |
 |------|----------|
-| `CLAUDE.md` | Core Conventions table (DRY-extraction threshold: 3+ files with the same rule → `_shared/references/`), Prompting Techniques table. Density-check checklist in `skills/_shared/references/editing-skills-checklist.md` (bloat-by-byte not just line count, redundant-flow-described-in-4-places). |
+| `CLAUDE.md` | Conventions (`Explicit criteria`, `Prompting style`) and Authoring Checklist § Placing a rule or extracting shared machinery (the 3+ skills rule → `skills/_shared/references/`). Density-check checklist in `skills/_shared/references/editing-skills-checklist.md` (bloat-by-byte not just line count, redundant-flow-described-in-4-places). |
 | `docs/ARCHITECTURE-ESSENTIALS.md` | Rules whose trigger must stay inline in the skill body; a simplification that moves one behind a `📖` pointer or drops a "reachable elsewhere" fact is a deletion, not a DRY. |
 
 Single root `CLAUDE.md` — read it in full.
@@ -58,7 +58,7 @@ Single root `CLAUDE.md` — read it in full.
 - Extract a rule genuinely duplicated across 3+ skills into `_shared/references/`, replacing each copy with a one-line pointer
 - Collapse a flow described in multiple places (checklist + diagram + prose) into one canonical section
 - Tighten wording per this repo's own style (short sentences, tables over prose, `❌ Never / ✅ Always` for constraint-heavy steps)
-- Match the project's established prompting techniques (Constitutional constraints, Validation Loops) per CLAUDE.md's own table — don't invent a new pattern
+- Match the project's established prompting techniques (Constitutional constraints, Validation Loops) per CLAUDE.md's Conventions `Prompting style` (constitutional constraints, numbered validation loops); do not invent a new pattern
 
 **Do NOT:**
 - Refactor a skill not changed this session (unless it's a direct DRY-extraction target because a NEW duplicate was just introduced)
@@ -72,7 +72,7 @@ Single root `CLAUDE.md` — read it in full.
 |---|---------|------------|
 | 1 | Same rule/table duplicated verbatim across 3+ `SKILL.md` files | Extract to `skills/_shared/references/<topic>.md`; each caller becomes a one-line pointer |
 | 2 | Same workflow described in checklist + diagram + prose + after-section | One `## Steps` section; delete the redundant forms |
-| 3 | Vague criteria ("significant changes", "related docs") | An explicit, checkable test per CLAUDE.md's Design Principles ("2+ files OR business logic") |
+| 3 | Vague criteria ("significant changes", "related docs") | An explicit, checkable test per CLAUDE.md's Conventions `Explicit criteria` ("2+ files OR business logic") |
 | 4 | A command whose entire body is "go run skill X" | Convert the wrapper itself into a skill registering its own `/name` (per CLAUDE.md's conversion precedent) |
 | 5 | New skill/command added to only one Skills table | Update BOTH `.claude-companions/shared/CLAUDE-skills-registry.md`'s and `README.md`'s Skills tables in the same edit |
 

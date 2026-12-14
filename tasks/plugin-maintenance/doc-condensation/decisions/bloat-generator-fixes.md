@@ -95,6 +95,24 @@ Chosen: remove the feature/flow-name gate from `Explore.template.md` and `Plan.t
 
 ---
 
+### D-discovery-banner-plain: the `MANDATORY` banner on D18's gate is dropped, the gate stays (committed, 2026-12-14)
+
+**Problem**
+`/doctor prompt-audit` flagged `⚠️ MANDATORY, no exceptions` as pressure wording that current models over-apply. 1.137.5 had kept it on purpose as "the surviving fix to a recurred failure", judged on older models.
+
+**Decision**
+Chosen by the user: remove the banner from the generated agents and from `agent-setup`'s instruction. D18's gate is unchanged: discovery runs on every call, and a narrow or detailed prompt is not an exemption.
+
+**Rejected**
+- Keeping the banner. Why not: D18's own finding is that stating the rule as the default is what works; the shouting is a second instrument on top.
+
+**Consequences**
+- Not measured: whether an agent skips discovery without the banner. If one does, this is the decision to revisit.
+
+**Status**: committed · **Reversible**: yes
+
+---
+
 ### D19 — Task-Doc Index + Pointer Added as a Second Structural Lever for Over-Budget CLAUDE.md Files — committed — 2026-07-12
 
 **Problem**

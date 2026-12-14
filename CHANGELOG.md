@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.580.12
+
+**`/agent-setup` no longer writes a "MANDATORY, no exceptions" banner into your Explore and Plan agents.** They still run `/read-summary` on every call. Update with `claude plugin update syafiqkit@syafiqkit`; agents you already generated keep working, and you can delete the banner line by hand or rerun `/agent-setup`.
+
 ## 1.580.11
 
 **`/read-summary` is back inside its size limit.** No change in what it does; update with `claude plugin update syafiqkit@syafiqkit`.

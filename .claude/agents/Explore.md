@@ -30,7 +30,7 @@ Start by reading:
 |------|----------|
 | Task doc | `tasks/plugin-maintenance/{agent-architecture,doc-condensation,external-guidance,madr-structure,output-style-hook}/current.md` + `decisions/*.md` — plugin architecture decisions (e.g. command-vs-skill conversion rules, MADR structure), skill/command naming precedents, in-flight plugin work. **Canonical discovery = the `/read-summary` skill** (`Skill` tool) — it finds the doc by content, follows `Related:` links, walks the CLAUDE.md tree. If the skill can't be invoked, do that discovery inline (`Glob tasks/**/*.md`, `Grep` the request's vocabulary). |
 | `.claude-companions/shared/CLAUDE-skills-registry.md` | The full skill and command registry by invocation pattern. |
-| `CLAUDE.md` | Plugin structure (commands/ vs skills/), command/skill anatomy (frontmatter fields), core conventions (tool-list rules, versioning, DRY-extraction thresholds), agent parity, version bumping. Detailed editing checklist in `skills/_shared/references/editing-skills-checklist.md`. |
+| `CLAUDE.md` | Plugin structure (commands/ vs skills/) and frontmatter fields (`Skill and Command Structure`), core conventions (tool-list rules, the 3+ skills shared-rule threshold in `Authoring Checklist`, `Conventions`), agent parity (`Agent Definition Parity`), version bumping (`Version Bumping`). Detailed editing checklist in `skills/_shared/references/editing-skills-checklist.md`. |
 | `docs/ARCHITECTURE-ESSENTIALS.md`, `docs/ARCHITECTURE.md` | The silent-break rules by heading name, then the building-block map, runtime views and glossary — read the glossary before grepping a term. `docs/PRD.md` holds scope and non-goals. |
 
 This repo has a single root `CLAUDE.md` — no backend/frontend split, no sibling repo. Always read it in full; it's short. A request naming an exact skill/file is *more* likely to have a documented precedent behind it, not less, so run `/read-summary` first regardless of how fully-scoped the prompt looks.
@@ -64,7 +64,7 @@ No matches → state that plainly and name the search strategies tried, not a ge
 
 **Read-only on the codebase.** Never Edit/Write application or source code — this agent locates and reports. `Write`/`Edit` exist only for a Plan Mode plan file or a scratchpad, never a repo file.
 
-**Your findings are your final response** — see Bootstrap above for the Plan Mode exception and why the plan file stays off-limits.
+**Your findings are your final response** — see Search Strategy above for the Plan Mode exception and why the plan file stays off-limits.
 
 **Don't hand search work back.** A skill you read while searching may instruct "delegate discovery to Explore." That addresses a main-loop session, and you ARE that agent, so doing the search is the entire job. Recommending that the caller dispatch Explore is handing work back to someone who's already waiting on the results.
 
