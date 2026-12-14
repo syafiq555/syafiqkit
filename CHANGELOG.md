@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.590.6
+
+**`casual-message` fits its size limit again** after 1.590.5.
+
+Update with `claude plugin update syafiqkit@syafiqkit` and start a new session.
+
 ## 1.590.5
 
 **A client question about two figures that disagree now says where each comes from.** `casual-message` names both things in the client's own words before asking which is right.
