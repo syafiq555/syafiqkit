@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.587.0
+
+**Pictures inside Herdr are big enough to read, and each one can open full size.** The preview under a Read row or an answer was capped at 10 rows in Herdr, too small to read a screenshot or a sheet of looks. It is now 18 rows (24 in a plain terminal tab, as before). Every picture Claude reads, and every `![alt](path)` image in an answer, also gets an `Open <file name>` button under it that opens the file in your system viewer (Preview on a Mac), the same button answer videos already had, and an image that could not be previewed still shows the button. Diagrams and math drawn from your answer text get no button. It opens on the computer running Claude, so over SSH from another device it opens there, not on the screen in front of you.
+
+If scrolling in Herdr starts to lag again, run Claude in a plain terminal tab or Ghostty, where pictures scroll smoothly. Update with `claude plugin update syafiqkit@syafiqkit` and start a new session; nothing to regenerate.
+
 ## 1.586.0
 
 **A WhatsApp tag works when two people in a group share a name.** The preview used to refuse with "matches 2 people" and no way to pick one. It now lists an id for each, and passing that id as the mention (written `@id` in the text) tags the right person.

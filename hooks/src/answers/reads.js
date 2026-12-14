@@ -4,6 +4,7 @@ import { ANSWER_FILE_CAP, READ_PRINT_CACHE } from '../core/constants.js'
 import { messageOf } from '../core/format.js'
 import { modLog } from '../core/log.js'
 import { cachedMultiplexer, state } from '../core/state.js'
+import { openInViewer } from '../docs/gallery.js'
 import { answerPictureBounds, fitImage, hashOf } from '../docs/images.js'
 import { isWaiting, needsFetch, wantFilePictures } from './pictures.js'
 
@@ -46,7 +47,7 @@ async function withReadImages($, e, drawn) {
   if (!drawn) return drawn
   const targets = readImageTargets(readCallsOf(e.props || {}))
   if (!targets.length) return drawn
-  const { Box, Image } = hostUiResolve($, e)
+  const { Box, Button, Image } = hostUiResolve($, e)
   if (!Image) return drawn
   if (targets.some((target) => needsFetch(state.answerPics[target.key]))) wantFilePictures($, targets)
   if (targets.some((target) => isWaiting(state.answerPics[target.key]))) await read($, picturesTick)
@@ -54,7 +55,10 @@ async function withReadImages($, e, drawn) {
   const items = targets.flatMap((target, index) => {
     const picture = state.answerPics[target.key]
     if (!picture || picture.status !== 'ready') return []
-    return [Image({ key: 'read-img-' + index, source: { file: picture.file, format: 'png' }, ...fitImage(picture.size, columns, rows), alt: target.path.split('/').pop() })]
+    const name = target.path.split('/').pop()
+    const image = Image({ key: 'read-img-' + index, source: { file: picture.file, format: 'png' }, ...fitImage(picture.size, columns, rows), alt: name })
+    const open = Button({ key: 'read-img-open-' + index, label: 'Open ' + name, onPress: () => openInViewer($, target.path) })
+    return [Box({ key: 'read-pic-' + index, flexDirection: 'column', children: [image, open] })]
   })
   if (!items.length) return drawn
   return Box({ flexDirection: 'column', children: [drawn, ...items] })

@@ -3649,6 +3649,7 @@ test('an answer keeps its text and gains pictures for a diagram, display math, a
   expect(madeFolder).toBeGreaterThan(-1)
   expect(madeFolder).toBeLessThan(runs.findIndex((run) => run[0] === 'ffmpeg'))
   expect(await ui.find({ key: 'ap-3-open' })).toBeDefined()
+  expect(await ui.find({ key: 'ap-2-open' })).toBeDefined()
   await ui.unmount()
 })
 
@@ -3709,6 +3710,10 @@ test('an image Claude reads is drawn under its Read row in the terminal, and not
   const row = await $.ui.mount({ plugin: 'syafiqkit', component: 'ToolUse', requestId: 'read-1', surface: 'terminal', viewport: { columns: 100, rows: 40 }, props: readImageCall('/Users/test/out/shot.png') })
   await settleImages(row, 1)
   expect((await row.findAll({ type: 'Image' })).length).toBe(1)
+  expect(await row.find({ key: 'read-img-open-0' })).toBeDefined()
+  runs.length = 0
+  await row.press({ key: 'read-img-open-0' })
+  expect(runs.filter((run) => run[run.length - 1] === '/Users/test/out/shot.png')).toEqual([['cmd', '/c', 'start', '', '/Users/test/out/shot.png']])
   await row.unmount()
   const desktop = await $.ui.mount({ plugin: 'syafiqkit', component: 'ToolUse', requestId: 'read-2', surface: 'desktop', viewport: { columns: 100, rows: 40 }, props: readImageCall('/Users/test/out/shot.png') })
   expect((await desktop.findAll({ type: 'Image' })).length).toBe(0)
@@ -4675,7 +4680,7 @@ test('answer and Read pictures stay at most 24 rows and 100 columns whatever the
   expect(bounds).toEqual({ columns: 100, rows: 24 })
   for (const rows of [10, 31, 77, undefined]) expect(answerPictureBounds({ columns: 190, rows })).toEqual(bounds)
   expect(answerPictureBounds({ columns: 46, rows: 30 })).toEqual({ columns: 42, rows: 24 })
-  expect(answerPictureBounds({ columns: 190, rows: 50 }, true)).toEqual({ columns: 100, rows: 10 })
+  expect(answerPictureBounds({ columns: 190, rows: 50 }, true)).toEqual({ columns: 100, rows: 18 })
   const slide = fitImage({ width: 1600, height: 900 }, bounds.columns, bounds.rows)
   expect(slide.columns).toBeLessThanOrEqual(100)
   expect(slide.rows).toBeLessThanOrEqual(24)

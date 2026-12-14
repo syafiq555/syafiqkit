@@ -6,7 +6,7 @@ Gotchas (critical; full list in ## Critical Gotchas below):
   - A reload swaps the mod only when it reports "re-read from its folder" (directory source, measured 2026-10-16); otherwise only a new session loads a changed one
   - Older Claude Code versions are unverified against a `modules` key sharing `hooks.json` with the ruleset hook
 Related: ../project-docs/current.md (ESSENTIALS entry `{#mod-one-file}` extracts The Mod), ../output-style-hook/current.md (shares `hooks/hooks.json`)
-Last updated: 2026-12-14 (row 53, 1.581.0: pictures fit half the screen, `show_image` writes a Moshi visual for the phone. Before: row 52, 1.580.19: phone-width layout, shipped as b8b7fe66. Before: 2026-12-07 row 51, 1.541.0: setting read from parent folders; rows 49 and 50 seen live in a terminal, issue #40 closed. Before: 2026-12-06 row 50, 1.540.0: flat task docs named in `.claude/syafiqkit.json`; earlier the same day: condensed, row 49 released as 1.539.0. 2026-12-14: condensed, rows 46 to 51 and Doc discovery detail moved to decisions/)
+Last updated: 2026-12-14 (row 54, 1.587.0: Herdr pictures at 18 rows plus an Open button on every read and answer image. Before: row 53, 1.581.0: pictures fit half the screen, `show_image` writes a Moshi visual for the phone. Before: row 52, 1.580.19: phone-width layout, shipped as b8b7fe66. Before: 2026-12-07 row 51, 1.541.0: setting read from parent folders; rows 49 and 50 seen live in a terminal, issue #40 closed. Before: 2026-12-06 row 50, 1.540.0: flat task docs named in `.claude/syafiqkit.json`; earlier the same day: condensed, row 49 released as 1.539.0. 2026-12-14: condensed, rows 46 to 51 and Doc discovery detail moved to decisions/)
 -->
 
 # Plugin Maintenance: The Mod Summary
@@ -16,7 +16,7 @@ Last updated: 2026-12-14 (row 53, 1.581.0: pictures fit half the screen, `show_i
 **Where we are**: The mod is a Claude Code mod inside the main plugin: a band above the prompt, a `/task-docs` reader, a `/changes` source-control view, an image gallery, an Enhance button, Typst-rendered task docs, pictures under Claude's terminal answers, and each image Claude reads drawn under its Read row (row 44).
 
 **Immediate next actions (in order)**:
-1. Row 53, smaller pictures (10 rows under Herdr) and pictures on the phone (1.581.0, then 1.583.0, pushed 14/12/2026): Moshi Chat View needs Moshi Pro, so Syafiq chose the free route: the pictures prompt (`ANSWER_PICTURES_PHONE`, every terminal session) sends phone pictures through the WhatsApp tool's `send_to_self` (no approval, own chat only; `tools/whatsapp-mcp/CLAUDE.md`), and the `::moshi-visual` line is used only when asked. Next: the first real `send_to_self` after `/mcp reconnect whatsapp`, and the 10-row preview in a new Herdr session (§ Next Steps → Verify, first item).
+1. Row 54 (1.587.0, 14/12/2026): Herdr pictures at 18 rows plus an Open button on every read and answer image; next is the live Herdr check (§ Next Steps → Verify, first item). Row 53, smaller pictures (10 rows under Herdr, raised to 18 by row 54) and pictures on the phone (1.581.0, then 1.583.0, pushed 14/12/2026): Moshi Chat View needs Moshi Pro, so Syafiq chose the free route: the pictures prompt (`ANSWER_PICTURES_PHONE`, every terminal session) sends phone pictures through the WhatsApp tool's `send_to_self` (no approval, own chat only; `tools/whatsapp-mcp/CLAUDE.md`), and the `::moshi-visual` line is used only when asked. Next: the first real `send_to_self` after `/mcp reconnect whatsapp`, and the 10-row preview in a new Herdr session (§ Next Steps → Verify, first item).
 2. Row 52, the phone layout (1.580.19, pushed to master as b8b7fe66 on 14/12/2026): Syafiq tries it on the phone first, then says "commit and push"; 1.580.17 showed a blank doc body there (14/12/2026).
 3. Rows 49 to 51 (1.539.0 to 1.541.0, issue #40, closed 07/12 with a reply): seen live in a terminal; Desktop **New** check still owed (§ Next Steps → Verify, its Rows 49 to 51 line). A reply from Munajaf reopens the work.
 4. 1.514.6 (shipped 03/12/2026 as 602570db, scored 19/20, `decisions/score-loop-1514-line-count.md`): not yet seen live; open `/task-docs` in a new session and check a known 200-line `CLAUDE.md` reads 200, not 201.
@@ -46,7 +46,7 @@ Last updated: 2026-12-14 (row 53, 1.581.0: pictures fit half the screen, `show_i
 | `decisions/pictures.md` | The cc-intelligent-ui study, what it proved about mods, the user's calls on rendered docs and answer pictures, live measurements, licences |
 | `decisions/architecture-detail.md` | The full text of the Doc discovery, Enhance, Answer pictures, Changes pane and Repos rows, and the phone probe |
 | `decisions/builds-29-48.md` | What builds 29 to 48 do, in full, and what was seen live |
-| `decisions/builds-49-50.md` | What builds 49 to 51 do, in full |
+| `decisions/builds-49-50.md` | What builds 49 to 54 do, in full |
 | `decisions/live-checks-pending.md` | The step-by-step live check for every open Verify line below |
 | `decisions/open-backlog.md` | The evidence behind each backlog line in Next Steps |
 
@@ -88,7 +88,7 @@ The user wanted the plugin's daily jobs (commit, commit and push, done, read a t
 
 ## Task Status
 
-Detail, evidence and what was seen live per row: `decisions/builds.md` (rows 1 to 28) and `decisions/builds-29-48.md` (rows 29 to 48) and `decisions/builds-49-50.md` (rows 49 to 51).
+Detail, evidence and what was seen live per row: `decisions/builds.md` (rows 1 to 28) and `decisions/builds-29-48.md` (rows 29 to 48) and `decisions/builds-49-50.md` (rows 49 to 54).
 
 | # | Task | Status |
 |---|------|--------|
@@ -143,8 +143,9 @@ Detail, evidence and what was seen live per row: `decisions/builds.md` (rows 1 t
 | 49 | Folder trees and every markdown file (1.539.0, issue #40): nested CLAUDE.md tree, closed `OTHER DOCS (n)` section, deep repos' task docs | ✅ seen live in a terminal 07/12; ⏳ Desktop |
 | 50 | Flat task docs named in `.claude/syafiqkit.json` `{ "taskDocs": [globs] }` (1.540.0, fixes 1.540.1, issue #40) get their own TASK DOCS group | ✅ seen live in a terminal 07/12; ⏳ Desktop |
 | 51 | That setting read from parent folders, up to the nearest one below home (1.541.0); the skills read it too (`../doc-routing/current.md` D-task-doc-setting) | ✅ seen live in a terminal 07/12; ⏳ Desktop |
-| 52 | Phone-width terminal, under `NARROW_COLUMNS` (1.580.17 to 1.580.18, 14/12/2026, user picked "short top row"): the pane asks `placement: 'full'` (width from the band's `e.viewport.columns`), a doc's top row is Back, Read-summary and `⋯ More` (`a`), band separators and mark dropped, task doc names show the feature, decisions files get a feature line above the file name. 1.580.18: the phone showed nothing under "The doc" (rendered Typst pictures do not show in Moshi), so a phone terminal gets Text view and diagram source; "phone" is the terminal width, not the pane's, so a docked pane keeps the full row | ✅ built, kit-tested (228), seen in tmux at 40, 48 and 100 columns; score loop 19/20 retained and 19/20 fresh (`decisions/score-loop-phone.md`); pushed b8b7fe66, release note posted 14/12; on the phone the doc list was seen (1.580.18), doc text and decisions view not yet |
-| 53 | Pictures fit the screen, and reach Moshi (1.581.0, 14/12/2026, after a deck slide drew 190 columns by 60 rows in Herdr and nothing on the phone): `answerPictureBounds` caps answer and Read pictures at a fixed `ANSWER_MAX_ROWS` 24, or `ANSWER_MULTIPLEXER_ROWS` 10 when `TERM_PROGRAM=herdr` (read once at `session.start`, Syafiq's pick "small preview" over a one-line Open button), and 100 columns; the doc reader and gallery keep `MAX_IMAGE_ROWS`. A first build sized pictures from `viewport.rows / 2` and froze scrolling in a reloaded session (14/12/2026; cause inferred: the height a row sees can change per scroll, so every picture was resized and re-sent each step), so a picture's size must never depend on `viewport.rows`. Where `~/.local/bin/moshi-hook` and `~/.claude/skills/moshi-visuals/SKILL.md` both exist (the second is gone when `moshi-hook set inline-visuals off`), `show_image` writes `~/.moshi/visuals/<name>-<hash>.html` (a `sips` JPEG at 1400, 1100 or 800 px under `MOSHI_MAX_BASE64`, scratch copy in `doc-pane-cache/answers/`) and returns its `::moshi-visual{file title}` line, and the pictures prompt gains `ANSWER_PICTURES_MOSHI` (on request only: once the user says they are on the phone or cannot see a picture, since the line shows as raw text in the terminal). Research behind it: mosh closed picture support as not planned (mobile-shell/mosh#1248); Moshi draws pictures only in Chat View (getmoshi.app/docs/inline-visuals); Herdr's open bugs: kitty graphics lag in panes and are smooth in Ghostty (herdrdev/herdr#6279, every frame carried inline as base64), pictures never show when attached from iTerm2 (#3941) | ✅ built, kit-tested (233), score loop round 1 19/20; hand-built pages from the three deck slides 220 to 255 KB; ⏳ Chat View on the phone, the real `show_image` write to `~/.moshi`, the 10-row preview in Herdr |
+| 52 | Phone-width terminal layout under `NARROW_COLUMNS` (1.580.17 to 1.580.19) | ✅ built; ⏳ on the phone (Moshi) |
+| 53 | Pictures fit the screen (fixed caps, never from `viewport.rows`) and reach Moshi via `show_image` (1.581.0) | ✅ built; ⏳ Chat View on the phone, real `~/.moshi` write |
+| 54 | Readable pictures in Herdr: 18-row cap plus an `Open <name>` button on every read and answer image (1.587.0) | ✅ built, kit-tested (233); ⏳ live in Herdr |
 
 ---
 
@@ -205,7 +206,8 @@ Detail, evidence and what was seen live per row: `decisions/builds.md` (rows 1 t
 ## Next Steps {#next-steps}
 
 ### Verify
-- [ ] Row 53 (1.581.0): in a new session a deck slide draws at 10 rows inside Herdr and 24 in a plain iTerm2 tab, and scrolling no longer freezes; on the phone, "I'm on the phone, show me the picture" gives a `::moshi-visual` line that Moshi Chat View draws
+- [ ] Row 54 (1.587.0): in a new Herdr session a read phone screenshot is readable at 18 rows, its `Open <name>` button opens Preview, and scrolling past it stays usable
+- [ ] Row 53 (1.581.0): in a new session a deck slide draws at 18 rows (row 54; was 10) inside Herdr and 24 in a plain iTerm2 tab, and scrolling no longer freezes; on the phone, "I'm on the phone, show me the picture" gives a `::moshi-visual` line that Moshi Chat View draws
 - [ ] Row 52 on the phone (Moshi): `/task-docs` opens full screen, a doc shows Back, Read-summary, More, a decisions file reads well, pictures or the Text view fallback
 - [ ] Rows 49 to 51 (1.539.0 to 1.541.0) in a Desktop **New** session (terminal seen 07/12): from a copy of #40's layout with `.claude/syafiqkit.json`, the named group with bars, status and ages, gone from OTHER DOCS, the mistyped-pattern note; from its `Source Code/<repo>` sub-folder, `TASK DOCS · <ws>/Knowledge/projects`; in this repo the Nested tree and `OTHER DOCS` opening to README, CHANGELOG and folders (opening it was not tried in the terminal).
 - [ ] Steps, evidence and unverified parts for each check below: `decisions/live-checks-pending.md`, same order (older investigations: `decisions/live-checks.md`).

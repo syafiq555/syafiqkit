@@ -274,9 +274,10 @@ async function withPictures($, e, drawn) {
     const open = Button({ key: key + '-open', label: item.kind === 'video' ? 'Open video ' + name : 'Open ' + name, onPress: () => openInViewer($, target.path) })
     const pathLine = Text({ key: key + '-path', dimColor: true, wrap: 'truncate-start', children: target.path })
     if (picture && picture.status === 'ready') {
-      items.push(Box({ key, flexDirection: 'column', children: [Image({ key: key + '-img', source: { file: picture.file, format: 'png' }, ...fitImage(picture.size, columns, rows), alt: name }), ...(item.kind === 'video' ? [open, pathLine] : [])] }))
-    } else if (picture && picture.status === 'error' && item.kind === 'video') {
-      items.push(Box({ key, flexDirection: 'column', children: [Text({ key: key + '-why', dimColor: true, children: 'No preview for ' + name + ' (needs ffmpeg)' }), open, pathLine] }))
+      items.push(Box({ key, flexDirection: 'column', children: [Image({ key: key + '-img', source: { file: picture.file, format: 'png' }, ...fitImage(picture.size, columns, rows), alt: name }), open, ...(item.kind === 'video' ? [pathLine] : [])] }))
+    } else if (picture && picture.status === 'error') {
+      const why = item.kind === 'video' ? 'No preview for ' + name + ' (needs ffmpeg)' : 'No preview for ' + name
+      items.push(Box({ key, flexDirection: 'column', children: [Text({ key: key + '-why', dimColor: true, children: why }), open, ...(item.kind === 'video' ? [pathLine] : [])] }))
     }
   })
   if (!items.length) return drawn
