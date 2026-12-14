@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.590.5
+
+**A client question about two figures that disagree now says where each comes from.** `casual-message` names both things in the client's own words before asking which is right.
+
+Update with `claude plugin update syafiqkit@syafiqkit` and start a new session.
+
 ## 1.590.4
 
 **The WhatsApp tool picks up edited messages.** When someone edits a message, the chat listing shows the new text marked `(edited)` instead of keeping the old one. Edits received before this update stay as they were, and an edit WhatsApp sends in its encrypted form is still missed, so check the phone when a figure matters.
