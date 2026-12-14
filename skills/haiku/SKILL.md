@@ -68,6 +68,7 @@ For a skill with published criteria, cite them so verification checks against th
 Done when: <what counts as answered>. Stop there; at most N searches or fetches.
 If N searches find no good source, write "GAP: <what is missing>; tried <sources>" and stop.
 Mark each claim's source: SOLID (official or primary), CHECK (one secondary source), or DOUBT (conflicting or unclear).
+Give each source's publish or last-updated date ("undated" when the page shows none). Prefer the newest source, and mark one over a year old OLDER.
 ```
 
 Thin sources mid-run: message `main` (above). A training-data claim is `DOUBT`; `COULD NOT RETRIEVE` is per URL, `GAP` per question. A failed fetch is evidence about that URL, never the subject. 📖 `references/writing-the-prompt.md` § Briefing a research dispatch for planning first, outlines, COULD NOT RETRIEVE and guessed URLs.

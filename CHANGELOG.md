@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.590.11
+
+**Research no longer leans on old sources without saying so.** Every `haiku` research brief now asks for each source's date, prefers the newest and marks anything over a year old, and a decision resting only on old sources gets one search for a newer one before it is relayed.
+
+Update with `claude plugin update syafiqkit@syafiqkit` and start a new session.
+
 ## 1.590.10
 
 **A diagram that will not render for want of a browser now says what to do.** When mermaid's renderer cannot find its own Chrome, `md-to-pdf`'s gotchas table gives the fix (point it at the installed Chrome, or install its browser once), and `task-summary`'s render step points there.
