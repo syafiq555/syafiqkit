@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.580.20
+
+**`/syafiqkit:continue-session` now checks a follow-up the chat just named** (for example "the logins still need setting up later") when the task doc points somewhere else. If it is due, it asks which job the next session is for; if not, it says above the paste what the follow-up waits on. Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.580.19
 
 **The mod's screens now fit a phone**, meaning a terminal narrower than 60 columns (for example Moshi or SSH from a phone). Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code; nothing to regenerate. Wider terminals and Claude Desktop look as before.
