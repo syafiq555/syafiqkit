@@ -19,7 +19,7 @@ Last updated: 2026-12-07 (D-wrapup-questions-last routed) · 2026-12-03 condense
 
 **Where we are**: Reference feature (ongoing); agent-definition and ownership-gate items are open. Scope is in Overview; Key Technical Decisions routes each question to its file.
 
-**Immediate next actions**: the first two open items under Next Steps (the ownership gates, then the `claude-md-pruner` untracked-file clause). **Blocked**: Nothing blocked.
+**Immediate next actions**: the first open item under Next Steps (the ownership gates). **Blocked**: Nothing blocked.
 
 **Before editing**: read [Critical Gotchas](#critical-gotchas) and [Cold-start facts](#cold-start-facts) (releases, decision ids, removed skills).
 
@@ -121,6 +121,7 @@ Full ADR content lives in `decisions/*.md`. Find your question below and open on
 
 ## Last Session
 
+- **14/12/2026** (1.580.14 and its follow-up): all seven project agents brought up to their templates, including the pruner's untracked-file clause, and their descriptions now cover mod and tool code. `.claude/agent-memory/` stays tracked and published on this public repo, the owner's choice.
 - **2026-10-12**: `verification-rigor.md` (54 KB) split by topic into `verification-checklists.md` (D21, D24, D25, D47, D49, D52), `drift-gates-and-modes.md` (D28, D38, D39, D48, D58, D-parity-drift-is-bidirectional) and `reader-behaviour-and-method.md` (D-emission-shape-reanchor, D-decision-first-output, D-non-git-projects-error-they-dont-return-empty, D-verify-by-definition-not-by-string).
 - Text moved word for word on a haiku pass and checked line by line against a pre-split copy. The old router row listed 12 of 16 ADRs; all 16 are now routed.
 - **03/12/2026**: D47's unheaded body under D58 in `drift-gates-and-modes.md` deleted as a verified word-for-word duplicate of the headed copy in `verification-checklists.md`. The duplicate was already in the pre-split source, so the 2026-10-12 split did not introduce it.
@@ -163,7 +164,8 @@ Judged whether to implement cross-session messaging as a general feature. Two of
 - [ ] 🟠 Add a peer or uncommitted-work gate before the rewrite step in `unhobble-instructions` and `self-organize-agent-memory`, following the ownership gate `condense-claude-md` already has (see Verified above). Grep the action (the in-place rewrite), not the dispatcher (D-guard-the-act-not-the-dispatcher).
 
 ### Agent-definition coverage
-- [ ] 🟠 Add the `git status --short -- <file>` untracked-file clause to `.claude/agents/claude-md-pruner.md`, matching its template (the agent already has the contested-file check, hand-edited in at v1.173.0; the untracked clause is what it lacks). Check parity by reading the constraint text, not by the file's presence (D-parity-drift-is-bidirectional).
+- [ ] 🟡 `agent-setup` Step 1 adds a `.gitignore` line for agent memory without checking `git ls-files .claude/agent-memory`, so a repo with published notes ends half ignored; ask whether to keep publishing or untrack (hit on this repo, 14/12/2026).
+- [ ] 🟡 `.claude/agents/claude-md-pruner.md` cites a `## What to keep` heading in `condense-task-doc` and a demotion rule in `templates.md` that a review did not find; `~/.claude/agents/Plan.md` reads a memory folder it may not write to.
 - [ ] 🟡 Add a 📖 pointer to `agent-may-not-redelegate.md` in `condense-claude-md` and `condense-task-doc`, where they mention `claude-md-pruner`. They do not dispatch it; the pruner delegates sizing policy to them. `unhobble-instructions` no longer mentions `claude-md-pruner` (grep finds none), so it is not on this list.
 - [ ] 🟡 Add one properly scoped `Explore` dispatch example under "Writing the constraint" in `agent-may-not-redelegate.md`. It may already be inferable from the gathering-vs-judgment framing; check before adding.
 

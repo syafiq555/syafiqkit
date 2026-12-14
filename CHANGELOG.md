@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.580.15
+
+**Small consistency fix in `/agent-setup`:** its Explore template and checks now agree on where Explore and Plan may write. Update with `claude plugin update syafiqkit@syafiqkit`; nothing to regenerate.
+
 ## 1.580.14
 
 **This repo's own review and build agents were brought up to the current templates.** No change to any skill or command; nothing for you to do.
@@ -12,7 +16,7 @@
 
 ## 1.580.12
 
-**`/agent-setup` no longer writes a "MANDATORY, no exceptions" banner into your Explore and Plan agents.** They still run `/read-summary` on every call. Update with `claude plugin update syafiqkit@syafiqkit`; agents you already generated keep working, and you can delete the banner line by hand or rerun `/agent-setup`.
+**`/agent-setup` no longer writes a "MANDATORY, no exceptions" banner into your Explore and Plan agents.** They still run `/read-summary` on every call. Update with `claude plugin update syafiqkit@syafiqkit`; agents you already generated keep working, and you can delete the banner line by hand (rerunning `/agent-setup` may leave it in place).
 
 ## 1.580.11
 

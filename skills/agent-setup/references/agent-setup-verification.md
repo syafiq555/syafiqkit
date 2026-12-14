@@ -70,7 +70,7 @@ Each of these replaces a phrase-match. Ask the question, read for the answer, an
 
 **claude-md-pruner** — does it contain no size threshold of its own, handing that decision to `condense-claude-md` or `condense-task-doc` instead? The absence of a hardcoded number is the property; naming the delegate is evidence for it, not a substitute. And does it branch on which artifact it is pruning — a CLAUDE.md and a task doc have different never-remove content — before it starts deleting?
 
-**Explore and Plan** — is Explore's answer its reply text rather than a file the caller has to open, and does anything it writes go somewhere that cannot disturb the caller's work? Is Plan's writing confined to its plan file, never application source or task docs? Both agents' write scoping is instructional rather than harness-enforced, which is exactly why the body text has to say it.
+**Explore and Plan** — is Explore's answer its reply text rather than a file the caller has to open, and does anything it writes go somewhere that cannot disturb the caller's work? Is Plan's writing confined to its plan file and its own memory folder, never application source or task docs? Both agents' write scoping is instructional rather than harness-enforced, which is exactly why the body text has to say it.
 
 **Every task-doc-consuming agent** — does it discover the task doc through the shared discovery skill rather than describing its own search procedure, and does it hold the tool grant that lets it? Reimplementing discovery per agent is how eight copies drift apart.
 

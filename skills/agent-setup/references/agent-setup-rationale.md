@@ -10,7 +10,7 @@ Each agent answers a different question, and the split is by *when* it can be as
 
 ## Explore and Plan write grants
 
-Both agents are granted `Write`: Explore for scratchpad temp files, Plan for `~/.claude/plans/<slug>.md`. Their scoping is left to body prose alone, because the harness enforces field values, not commentary.
+Both agents are granted `Write`: Explore for scratchpad temp files, Plan for `~/.claude/plans/<slug>.md` and its own `.claude/agent-memory/Plan/` notes. Their scoping is left to body prose alone, because the harness enforces field values, not commentary.
 
 ## Memory incident
 

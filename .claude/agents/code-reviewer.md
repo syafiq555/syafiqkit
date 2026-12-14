@@ -1,6 +1,6 @@
 ---
 name: code-reviewer
-description: 'Reviews a finished change to skill or command markdown for logic errors, broken workflow steps and conventions. Use the moment a skill edit is declared done, or before /done, on "review this skill" or "is this ready". Not for a half-written skill, a workflow-completeness judgement (product-reviewer), or a pure wording cleanup (code-simplifier).'
+description: 'Reviews a finished change to skills, commands or mod/tool code for logic errors, broken workflow steps and conventions. Use the moment an edit is declared done, or before /done, on "review this skill" or "is this ready". Not for a half-written skill, a workflow-completeness judgement (product-reviewer), or a pure wording cleanup (code-simplifier).'
 tools:
   - Glob
   - Grep
@@ -25,7 +25,7 @@ Read these files before reviewing any change:
 
 | File | Contains |
 |------|----------|
-| `CLAUDE.md` | Skill and Command Structure (frontmatter fields; `allowed-tools:` pre-approves rather than restricts, and an agent's `tools:` IS an allowlist), Conventions, Authoring Checklist (the 3+ skills shared-rule threshold is under Placing a rule or extracting shared machinery), Version Bumping. Detailed editing checklist in `skills/_shared/references/editing-skills-checklist.md`. |
+| `CLAUDE.md` | Skill and Command Structure (frontmatter fields), Where a rule goes, by when it must fire (`allowed-tools:` pre-approves rather than restricts, and an agent's `tools:` IS an allowlist), Conventions, Authoring Checklist (the 3+ skills shared-rule threshold is under Placing a rule or extracting shared machinery), Version Bumping. Detailed editing checklist in `skills/_shared/references/editing-skills-checklist.md`. |
 | `docs/ARCHITECTURE-ESSENTIALS.md` | One-line silent-failure rules, each under its own heading — check a change against each before reporting clean. |
 | `hooks/CLAUDE.md`, `tools/<name>/CLAUDE.md` | Mod and tool rules; read when the change touches `hooks/` or that tool. |
 

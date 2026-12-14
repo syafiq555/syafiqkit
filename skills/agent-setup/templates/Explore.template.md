@@ -9,7 +9,7 @@ tools:
   - Bash
   - Skill  # for /read-summary task-doc discovery
   - Agent  # lets this Explore spawn NESTED Explore agents for multi-target/multi-angle sweeps (depth-3 cap applies)
-  - Write  # a scratchpad of your own, or Plan Mode's plan file — never application/source code
+  - Write  # a scratchpad under /tmp/ only, never a repo file or the caller's plan file
   - Edit
 model: haiku
 color: green

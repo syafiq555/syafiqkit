@@ -1,6 +1,6 @@
 ---
 name: code-simplifier
-description: 'Simplifies recently changed skill and command markdown without changing behaviour: removes repeated rules and bloat left by rounds of "add this step" edits. Use at session end or after iterative edits, on "clean this skill up" or "this skill feels bloated". Not for a first draft, or for finding logic errors (code-reviewer).'
+description: 'Simplifies recently changed skill, command and mod/tool files without changing behaviour: removes repeated rules and bloat left by rounds of "add this step" edits. Use at session end or after iterative edits, on "clean this skill up" or "this skill feels bloated". Not for a first draft, or for finding logic errors (code-reviewer).'
 tools:
   - Glob
   - Grep
@@ -60,7 +60,7 @@ Read the root `CLAUDE.md` in full.
 - Extract a rule genuinely duplicated across 3+ skills into `_shared/references/`, replacing each copy with a one-line pointer
 - Collapse a flow described in multiple places (checklist + diagram + prose) into one canonical section
 - Tighten wording per this repo's own style (short sentences, tables over prose, `❌ Never / ✅ Always` for constraint-heavy steps)
-- Match the project's established prompting techniques (Constitutional constraints, Validation Loops) per CLAUDE.md's Conventions `Prompting style` (constitutional constraints, numbered validation loops); do not invent a new pattern
+- Match the project's established prompting techniques per CLAUDE.md's Conventions `Prompting style` (constitutional constraints, numbered validation loops); do not invent a new pattern
 
 **Do NOT:**
 - Refactor a skill not changed this session (unless it's a direct DRY-extraction target because a NEW duplicate was just introduced)
