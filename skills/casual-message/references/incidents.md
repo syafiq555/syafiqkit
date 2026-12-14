@@ -168,6 +168,8 @@ Measured 01/12/2026: a nudge addressed by a bare name came back "Use mention ins
 
 Measured 02/12/2026: a post opening "@<three-word name> V asked in the group..." came back from the send preview as "not tagged (no member by that exact name)": a capitalised word after the mention is read as part of the name, and a name typed with more words than the member's is never tagged. A comma after the name fixed it.
 
+Measured 14/12/2026: two WhatsApp group replies to a client contact opened "Hi V, …", the label the phone showed for them, though the sender's own line minutes earlier in that thread was "hi @<their number>, let us check this". The sender edited both after sending: "supposed to use mention, V seems like not appropriate". The Chat-only wording of the rule let a WhatsApp draft skip the tag.
+
 ## Answer past the question {#answer-past-question}
 
 Backs: SKILL.md § Replying to their message.

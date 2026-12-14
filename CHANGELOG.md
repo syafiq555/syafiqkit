@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.580.24
+
+**A reply drafted for a WhatsApp group now tags the person with an @mention** instead of opening "Hi <name>,", the same as Google Chat spaces already did, so the group sees a proper tag rather than whatever name the phone saved for them. Update with `claude plugin update syafiqkit@syafiqkit`; nothing to regenerate.
+
 ## 1.580.23
 
 **Trackers built by `/syafiqkit:setup-tracker` now have a line between rows**, with each cell starting at the top, so a long remarks log stays with its own question. Update with `claude plugin update syafiqkit@syafiqkit`. An existing tracker keeps its old look until it is rebuilt, or ask the assistant to add the lines to it in place.
