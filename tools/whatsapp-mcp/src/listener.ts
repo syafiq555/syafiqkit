@@ -17,10 +17,19 @@ export interface ListenerOptions {
   onHistory?: (messages: number, syncType?: number | null) => void
   onCaughtUp?: () => void
   onSocket?: (sock: ReturnType<typeof baileys>) => void | Promise<void>
+  onUploadError?: (why: string) => void
   log: (line: string) => void
 }
 
 type Loose = Record<string, any>
+
+export function uploadErrorOf(line: string): string | undefined {
+  const { msg, trace } = JSON.parse(line) as { msg?: string; trace?: string }
+  const host = msg?.match(/^Error in uploading to (\S+)/)?.[1]
+  if (!host) return
+  const cause = (trace?.split('\n')[0] ?? 'no cause given').replace(/(auth|token)=[^&\s"]+/g, '$1=…')
+  return `${host}: ${cause.slice(0, 200)}`
+}
 
 function newestPerChat(messages: Loose[]): Loose[] {
   const newest = new Map<string, Loose>()
@@ -50,7 +59,15 @@ function pause(ms: number, signal?: AbortSignal): Promise<void> {
 
 export async function runListener(o: ListenerOptions): Promise<ExitReason> {
   const { state, saveCreds } = await useMultiFileAuthState(authDir())
-  const quiet = pino({ level: 'silent' })
+  const logger = pino(
+    { level: 'warn' },
+    {
+      write: (line: string) => {
+        const why = uploadErrorOf(line)
+        if (why) o.onUploadError?.(why)
+      },
+    },
+  )
   let attempt = 0
   let connection: Status['connection'] = 'connecting'
   let stateSince = Math.floor(Date.now() / 1000)
@@ -74,7 +91,7 @@ export async function runListener(o: ListenerOptions): Promise<ExitReason> {
       if (o.signal?.aborted) return 'stopped'
       publish('connecting')
       const outcome = await new Promise<ExitReason | 'retry'>((resolve) => {
-        const sock = baileys({ auth: state, browser: ['syafiqkit', 'Chrome', '1.0'], logger: quiet, syncFullHistory: false, markOnlineOnConnect: false })
+        const sock = baileys({ auth: state, browser: ['syafiqkit', 'Chrome', '1.0'], logger, syncFullHistory: false, markOnlineOnConnect: false })
         const stop = (): void => {
           sock.end(undefined)
           resolve('stopped')

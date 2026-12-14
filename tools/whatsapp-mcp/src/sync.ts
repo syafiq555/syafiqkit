@@ -118,9 +118,18 @@ async function prepareReply(sock: GroupReader, store: Store, to: string, content
   }
 }
 
+export function failedSend(message: string, uploadError: string): SendResult {
+  const why = uploadError ? ` (last upload error, ${uploadError})` : ''
+  const uploadRefused = message.startsWith('Media upload failed')
+  return uploadRefused
+    ? { state: 'not-sent', detail: `WhatsApp's upload servers did not take the file, so nothing was sent${why}` }
+    : { state: 'unsure', detail: `send failed: ${message}${why}` }
+}
+
 async function sendPayload(target: string, content: Record<string, unknown>, { messageId, log = () => {}, record, reply }: PayloadOptions = {}): Promise<SendResult> {
   let outcome: SendResult = { state: 'not-sent', detail: `could not reach WhatsApp within ${CAP_MS / 1000}s` }
   let attempted = false
+  let uploadError = ''
   const ran = await withConnection(async (store, controller) => {
     const { runListener } = await import('./listener.ts')
     const { ingestMessages } = await import('./ingest.ts')
@@ -130,6 +139,9 @@ async function sendPayload(target: string, content: Record<string, unknown>, { m
       signal: controller.signal,
       historyMessages: 'on-demand',
       log,
+      onUploadError: (why) => {
+        uploadError = why
+      },
       onSocket: async (sock) => {
         if (attempted) return
         attempted = true
@@ -157,7 +169,7 @@ async function sendPayload(target: string, content: Record<string, unknown>, { m
             keep(store, sent)
           })
           .catch((err: Error) => {
-            outcome = { state: 'unsure', detail: `send failed: ${err.message}` }
+            outcome = failedSend(err.message, uploadError)
           })
           .finally(() => setTimeout(() => controller.abort(), SEND_SETTLE_MS))
       },

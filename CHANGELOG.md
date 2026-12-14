@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.580.26
+
+**When a WhatsApp picture or file will not send, the assistant now says why** (for example that WhatsApp's upload servers are overloaded) and says plainly that nothing was sent, instead of "unsure whether sent". Update with `claude plugin update syafiqkit@syafiqkit` and start a new session; nothing to regenerate.
+
 ## 1.580.25
 
 **Giving a server Claude agent a one-year token no longer means pasting the token into the chat**: `/syafiqkit:claude-server-token` has you save it to a private file the assistant reads, checks and then deletes. Its install check also no longer reports a working token as missing on apps that load their own settings file, and it tells a failed first run caused by something else apart from a bad token. Update with `claude plugin update syafiqkit@syafiqkit`; nothing to regenerate.
