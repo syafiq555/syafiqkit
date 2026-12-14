@@ -2,7 +2,7 @@ import { sleep } from '../../app-kit/scripts/lib/cdp.mjs';
 
 export const KEYS = { Escape: 27, Enter: 13, Tab: 9, Backspace: 8, ArrowDown: 40, ArrowUp: 38 };
 
-export const FIND = ({ css, label }) => {
+export const FIND = ({ css, label, within, withinText }) => {
   const visible = (el) => {
     const r = el.getBoundingClientRect();
     const s = getComputedStyle(el);
@@ -23,9 +23,15 @@ export const FIND = ({ css, label }) => {
   // search starts inside the open dialog: a tap on a same-named control behind it hits the overlay
   // and closes the dialog.
   const dialogs = [...document.querySelectorAll('[role=dialog], [role=alertdialog], dialog[open], [aria-modal=true]')].filter(visible);
-  const scope = !css && dialogs.length ? dialogs[dialogs.length - 1] : document;
+  // `within` narrows the search to one repeated container (a card, a row) picked by its text, since
+  // CSS cannot select by text and the first matching control on the page is usually another card's.
+  const container = within
+    ? [...document.querySelectorAll(within)].find((el) => !withinText || (el.textContent || '').includes(withinText))
+    : null;
+  if (within && !container) return null;
+  const scope = container || (!css && dialogs.length ? dialogs[dialogs.length - 1] : document);
   const pool = css
-    ? [...document.querySelectorAll(css)]
+    ? [...(container || document).querySelectorAll(css)]
     : [...scope.querySelectorAll('button, a[href], [role=button], [role=checkbox], [role=switch], [role=tab], input, label')]
         .filter((el) => textOf(el).startsWith(label))
         .map(controlOf);
@@ -78,7 +84,12 @@ export async function runStep(page, step, { width, pauseMs }) {
     await sleep(pauseMs);
     return null;
   }
-  const point = await page.eval(FIND, { css: step.click || '', label: step.clickLabel || '' });
+  const point = await page.eval(FIND, {
+    css: step.click || '',
+    label: step.clickLabel || '',
+    within: step.within || '',
+    withinText: step.withinText || '',
+  });
   if (!point) return 'not found';
   await sleep(150);
   if (width < 768) {

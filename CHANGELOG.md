@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.590.0
+
+**`/uiux` click steps can pick one card by its text.** A `clickLabel` or `click` step in `check-render` and `record-clickthrough` takes `"within": "<css>"` and optionally `"withinText": "<text>"`: the click searches only inside the first container whose text includes it. Example: `{ "clickLabel": "Review", "within": "[data-testid=card]", "withinText": "Curvo" }` taps that card's Review, where plain CSS cannot select by text and `clickLabel` alone taps the first card's. A container that does not exist stops the steps as "not found", like any missing target. Steps without `within` behave exactly as before.
+
+**A task doc or brief that names `uiux`, `impeccable` and `taste` now counts as "use all design skills"**, so the three start together from the first call instead of waiting for the user to ask mid-pass (14/12/2026: a review-screen pass whose task-doc item named all three ran only `uiux` until told "use design skills").
+
+Update with `claude plugin update syafiqkit@syafiqkit` and start a new session. Step files you already have keep working.
+
 ## 1.589.1
 
 **Fix for 1.589.0: the first piece of a cut picture showed the middle, not the left edge.** On a phone, a wide picture's left third was missing and its middle showed twice. Pieces are now cut from the right place. The cut applies to pictures from files and images Claude reads; mermaid diagrams and the `show_image` gallery still draw whole. Update with `claude plugin update syafiqkit@syafiqkit` and start a new session.
