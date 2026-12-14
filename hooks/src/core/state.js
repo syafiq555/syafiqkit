@@ -1,5 +1,5 @@
 import { atom, update } from 'claude-code'
-import { hostClockSleep, hostFsRead, hostPluginRoot, hostUiInvalidate, hostUiOpen, hostUiScroll } from './api.js'
+import { hostClockSleep, hostEnvGet, hostFsRead, hostPluginRoot, hostUiInvalidate, hostUiOpen, hostUiScroll } from './api.js'
 import { CLOSE_REDRAW_MS, NARROW_COLUMNS, NARROW_PANE_ROWS, PANE, PICTURES_BUMP_MS, PICTURES_BUMP_STALE_MS } from './constants.js'
 import { homeOf, messageOf } from './format.js'
 import { modLog } from './log.js'
@@ -53,6 +53,8 @@ export const state = {
   allSig: {},
   allOpen: {},
   desktop: false,
+  moshi: null,
+  multiplexer: null,
   screenColumns: 0,
   showMore: false,
   allScroll: { view: '', offset: 0, body: 0 },
@@ -145,6 +147,16 @@ export function scrollPaneToTop($) {
 export async function cachedHome($) {
   if (!state.home) state.home = (await homeOf($)) || ''
   return state.home
+}
+
+export async function cachedMultiplexer($) {
+  if (typeof state.multiplexer === 'boolean') return state.multiplexer
+  try {
+    state.multiplexer = ((await hostEnvGet($, 'TERM_PROGRAM')) || '') === 'herdr'
+  } catch {
+    return false
+  }
+  return state.multiplexer
 }
 
 export function noteScreen(e) {

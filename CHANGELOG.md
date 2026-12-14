@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.581.0
+
+**Pictures under answers and Read rows are smaller**: at most 24 rows tall and 100 columns wide, so a slide no longer fills the whole window. Inside the Herdr multiplexer they are a 10-row preview, because Herdr lags and loses pictures while scrolling (its open bug, herdrdev/herdr#6279); a plain terminal tab or Ghostty scrolls them smoothly. The `/task-docs` reader and the Images gallery keep their size.
+
+**If you use Moshi on your phone, Claude can now show you a picture there.** No terminal picture reaches a phone over SSH or mosh. Tell Claude you are on the phone (or that you cannot see a picture), and from then on `show_image` also writes a small phone page into `~/.moshi/visuals/` and Claude puts its `::moshi-visual` line in the reply; Moshi's **Chat View** draws it (the terminal view shows only the line). Needs `moshi-hook` 0.4.35+ with inline visuals on (`moshi-hook set inline-visuals off` turns this off too) and Moshi 4.1.1+. Mermaid diagrams go to the phone as Moshi's own visual pages. Without Moshi nothing changes. Old pages in `~/.moshi/visuals/` can be deleted whenever you like.
+
+**An upcoming task list starts from one you already sent**: weekly-report looks for your own recent message with that list before gathering, then reports what changed since.
+
+Update with `claude plugin update syafiqkit@syafiqkit` and start a new session; nothing to regenerate.
+
 ## 1.580.27
 
 **A message telling someone what to pick or click on a screen now comes with a picture of it**, and a WhatsApp file that will not send gives a clearer reason: it says to try again in a few minutes, says when the connection failed or timed out, and no longer blames an upload that had already recovered. Update with `claude plugin update syafiqkit@syafiqkit` and start a new session; nothing to regenerate.

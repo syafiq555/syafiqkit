@@ -1,4 +1,4 @@
-import { B64, DESKTOP_DRAW_CHARS, DESKTOP_PICTURE_WIDTH, MAX_IMAGE_ROWS, MAX_IMAGE_SIDE, MAX_TREE_IMAGE_SOURCE } from '../core/constants.js'
+import { ANSWER_MAX_COLUMNS, ANSWER_MAX_ROWS, ANSWER_MULTIPLEXER_ROWS, B64, DESKTOP_DRAW_CHARS, DESKTOP_PICTURE_WIDTH, MAX_IMAGE_ROWS, MAX_IMAGE_SIDE, MAX_TREE_IMAGE_SOURCE } from '../core/constants.js'
 
 export function hashOf(text) {
   let hash = 5381
@@ -48,13 +48,18 @@ export function overBudgetPaths(newestFirst) {
   return over
 }
 
-export function fitImage(size, maxColumns) {
-  if (!size || !size.width || !size.height) return { columns: Math.min(maxColumns, 60), rows: 15 }
+export function answerPictureBounds(viewport, inMultiplexer = false) {
+  const screenColumns = (viewport && viewport.columns) || 100
+  return { columns: Math.min(ANSWER_MAX_COLUMNS, Math.max(20, screenColumns - 4)), rows: inMultiplexer ? ANSWER_MULTIPLEXER_ROWS : ANSWER_MAX_ROWS }
+}
+
+export function fitImage(size, maxColumns, maxRows = MAX_IMAGE_ROWS) {
+  if (!size || !size.width || !size.height) return { columns: Math.min(maxColumns, 60), rows: Math.min(15, maxRows) }
   const ratio = size.height / size.width
   let columns = Math.min(maxColumns, 255, Math.max(20, Math.ceil(size.width / 12)))
   let rows = Math.ceil((columns * ratio) / 2)
-  if (rows > MAX_IMAGE_ROWS) {
-    rows = MAX_IMAGE_ROWS
+  if (rows > maxRows) {
+    rows = maxRows
     columns = Math.max(10, Math.floor((rows * 2) / ratio))
   }
   return { columns, rows: Math.max(1, Math.min(rows, 255)) }

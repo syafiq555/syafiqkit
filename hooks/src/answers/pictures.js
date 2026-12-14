@@ -1,13 +1,14 @@
 import { atom, read } from 'claude-code'
 import { hostFsRead, hostFsStat, hostFsWrite, hostProcessRun, hostSessionCwd, hostUiResolve } from '../core/api.js'
-import { ANSWER_FILE_CAP, ANSWER_IMAGE_EXT, ANSWER_SCAN_CACHE, ANSWER_MISSING_RETRY_MS, ANSWER_MATH_COLUMNS, ANSWER_PICTURES_PROMPT, ANSWER_VIDEO_EXT, PICTURE_TIMEOUT_MS } from '../core/constants.js'
+import { ANSWER_FILE_CAP, ANSWER_IMAGE_EXT, ANSWER_PICTURES_MOSHI, ANSWER_SCAN_CACHE, ANSWER_MISSING_RETRY_MS, ANSWER_MATH_COLUMNS, ANSWER_PICTURES_PROMPT, ANSWER_VIDEO_EXT, PICTURE_TIMEOUT_MS } from '../core/constants.js'
 import { lockDown, messageOf } from '../core/format.js'
 import { modLog } from '../core/log.js'
-import { bumpPictures, cachedHome, state } from '../core/state.js'
+import { bumpPictures, cachedHome, cachedMultiplexer, state } from '../core/state.js'
+import { hasMoshi } from './moshi.js'
 import { wantDiagrams } from '../docs/diagrams.js'
 import { safeExists } from '../docs/discovery.js'
 import { openInViewer } from '../docs/gallery.js'
-import { fitImage, hashOf, pngSize } from '../docs/images.js'
+import { answerPictureBounds, fitImage, hashOf, pngSize } from '../docs/images.js'
 import { segments } from '../docs/markdown.js'
 import { enqueue, newQueue, typesetKeyOf, typesetSize, wantTypeset } from '../docs/typeset.js'
 
@@ -162,7 +163,8 @@ export async function answerPicturesPrompt($, e, next) {
   const result = await next(e)
   const surfaces = e.surfaces || []
   if (state.disabled || surfaces[0] !== 'terminal' || (e.traits || []).includes('print')) return result
-  return { ...result, sections: [...result.sections, { id: 'syafiqkit:answer-pictures', text: ANSWER_PICTURES_PROMPT, scope: 'session' }] }
+  const text = ANSWER_PICTURES_PROMPT + ((await hasMoshi($)) ? ' ' + ANSWER_PICTURES_MOSHI : '')
+  return { ...result, sections: [...result.sections, { id: 'syafiqkit:answer-pictures', text, scope: 'session' }] }
 }
 
 export function isWaiting(entry) {
@@ -222,7 +224,7 @@ async function withPictures($, e, drawn) {
 
   const cwd = await cwdOf($)
   const home = await cachedHome($)
-  const columns = Math.max(20, ((e.viewport && e.viewport.columns) || 100) - 4)
+  const { columns, rows } = answerPictureBounds(e.viewport, await cachedMultiplexer($))
   const mathColumns = Math.min(columns, ANSWER_MATH_COLUMNS)
   const math = found.filter((item) => item.kind === 'math').map((item) => item.source)
   const files = found
@@ -248,7 +250,7 @@ async function withPictures($, e, drawn) {
     if (item.kind === 'mermaid') {
       const diagram = state.diagrams[hashOf(item.source)]
       if (diagram && diagram.status === 'ready') {
-        items.push(Image({ key, source: { png: diagram.png }, ...fitImage(diagram.size, columns), alt: 'Mermaid diagram' }))
+        items.push(Image({ key, source: { png: diagram.png }, ...fitImage(diagram.size, columns, rows), alt: 'Mermaid diagram' }))
       } else if (diagram && diagram.status === 'error') {
         items.push(Text({ key, dimColor: true, wrap: 'truncate-end', children: 'Diagram not drawn: ' + diagram.message }))
       } else {
@@ -271,7 +273,7 @@ async function withPictures($, e, drawn) {
     const open = Button({ key: key + '-open', label: item.kind === 'video' ? 'Open video ' + name : 'Open ' + name, onPress: () => openInViewer($, target.path) })
     const pathLine = Text({ key: key + '-path', dimColor: true, wrap: 'truncate-start', children: target.path })
     if (picture && picture.status === 'ready') {
-      items.push(Box({ key, flexDirection: 'column', children: [Image({ key: key + '-img', source: { file: picture.file, format: 'png' }, ...fitImage(picture.size, columns), alt: name }), ...(item.kind === 'video' ? [open, pathLine] : [])] }))
+      items.push(Box({ key, flexDirection: 'column', children: [Image({ key: key + '-img', source: { file: picture.file, format: 'png' }, ...fitImage(picture.size, columns, rows), alt: name }), ...(item.kind === 'video' ? [open, pathLine] : [])] }))
     } else if (picture && picture.status === 'error' && item.kind === 'video') {
       items.push(Box({ key, flexDirection: 'column', children: [Text({ key: key + '-why', dimColor: true, children: 'No preview for ' + name + ' (needs ffmpeg)' }), open, pathLine] }))
     }

@@ -135,6 +135,9 @@ export const HEADING = /^\s{0,3}#{1,6}\s+(.+?)\s*#*\s*$/
 export const MERMAID_PACKAGE = '@mermaid-js/mermaid-cli@12.0.0'
 export const MERMAID_TIMEOUT_MS = 240000
 export const MAX_IMAGE_ROWS = 60
+export const ANSWER_MAX_COLUMNS = 100
+export const ANSWER_MAX_ROWS = 24
+export const ANSWER_MULTIPLEXER_ROWS = 10
 export const MAX_IMAGE_SIDE = 4096
 export const MAX_TREE_IMAGE_SOURCE = 2 * 1024 * 1024
 export const MAX_BASE64 = Math.floor((2 * 1024 * 1024 * 4) / 3)
@@ -197,6 +200,13 @@ export const PICTURE_TIMEOUT_MS = 30000
 export const ANSWER_FILE_CAP = 4
 export const ANSWER_PICTURES_PROMPT =
   'Pictures in answers (syafiqkit): in this terminal, a ```mermaid block, a $$ ... $$ display equation, a Markdown image of a local file (![alt](/full/path.png)) and the full path of a local video file are each drawn as a picture after your answer text. Use them when a picture explains more than prose. An answer has a diagram\'s shape when the reader would otherwise hold its structure in their head: steps that branch (approve or reject), a status that moves through stages, things moving between systems (which sales reach which place), work handed between roles, or how parts connect. Draw that as mermaid below a text answer that still says it all; keep one fact, figures, rules and short lists as text or a table. Formulas as $$ blocks, full paths for screenshots or recordings you made. Pictures come after all of the text, not inline, so refer to them as "below". Inline $x$ stays plain text. Up to four images you read with the Read tool are drawn for the user under that Read row, so there is no need to call show_image or repeat them as ![alt](path) just to show them; if the user says they cannot see one, use show_image.'
+export const ANSWER_PICTURES_MOSHI =
+  'Phone (Moshi): this user sometimes reads sessions on a phone through Moshi, where none of the pictures above draw (mermaid, math, ![alt](path), Read-row images, the gallery). Once the user says they are on the phone, or cannot see a picture, and for the rest of the session: send each picture that matters through show_image, including ones the Read tool already drew, and copy each ::moshi-visual line it returns onto its own line in your reply, outside any code block, so Moshi Chat View draws it; draw a diagram as a moshi-visuals page rather than a mermaid block. Until then, leave these lines out, since the terminal shows them as plain text.'
+export const MOSHI_HOOK = '/.local/bin/moshi-hook'
+export const MOSHI_SKILL = '/.claude/skills/moshi-visuals/SKILL.md'
+export const MOSHI_VISUALS = '/.moshi/visuals'
+export const MOSHI_MAX_BASE64 = 480000
+export const MOSHI_STEPS = [[1400, 70], [1100, 60], [800, 50]]
 export const TYPESET_RENDER_VERSION = '2'
 export const ANSWER_MISSING_RETRY_MS = 10000
 export const TYPESET_WIDTH_STEP = 4

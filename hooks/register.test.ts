@@ -3,6 +3,7 @@ import { clipPath, cutLineAt, refreshRequest, shownOffset, taskDocShrinkRequest,
 import { entriesOfText } from './src/docs/markdown.js'
 import { countLines, globToRegExp, literalPrefixOf, nestedListName, parseTokenCounts, taskDocPatternsOf } from './src/docs/discovery.js'
 import { foldLabel, folderTree, scanCutNote, sourceLabel, treeRows } from './src/views/list.js'
+import { answerPictureBounds, fitImage } from './src/docs/images.js'
 
 test('a nested CLAUDE.md row is named by its folder, and a long one drops whole leading folders', () => {
   expect(nestedListName('tools/gchat-mcp', 'CLAUDE.md')).toBe('tools/gchat-mcp/')
@@ -4667,4 +4668,75 @@ test('on a phone the doc body is drawn as text with no pictures, and a docked pa
   expect(await docked.find({ key: 'more' })).toBeUndefined()
   expect(await docked.find({ key: 'changes' })).toBeDefined()
   await docked.unmount()
+})
+
+test('answer and Read pictures stay at most 24 rows and 100 columns whatever the screen height, while the doc reader keeps its own size', async () => {
+  const bounds = answerPictureBounds({ columns: 190, rows: 50 })
+  expect(bounds).toEqual({ columns: 100, rows: 24 })
+  for (const rows of [10, 31, 77, undefined]) expect(answerPictureBounds({ columns: 190, rows })).toEqual(bounds)
+  expect(answerPictureBounds({ columns: 46, rows: 30 })).toEqual({ columns: 42, rows: 24 })
+  expect(answerPictureBounds({ columns: 190, rows: 50 }, true)).toEqual({ columns: 100, rows: 10 })
+  const slide = fitImage({ width: 1600, height: 900 }, bounds.columns, bounds.rows)
+  expect(slide.columns).toBeLessThanOrEqual(100)
+  expect(slide.rows).toBeLessThanOrEqual(24)
+  const tall = fitImage({ width: 800, height: 3000 }, bounds.columns, bounds.rows)
+  expect(tall.rows).toBe(24)
+  expect(fitImage({ width: 1600, height: 900 }, 186).rows).toBeGreaterThan(25)
+})
+
+const stubMoshi = (on: any, writes: Record<string, string>, runs: string[][]) => {
+  stubSession(on, [], [], [], ['env.get', 'fs.exists'])
+  on('env.get', () => ({ value: '/Users/test' }))
+  on('fs.exists', (_$: any, e: any) => ({ value: ['/Users/test/.local/bin/moshi-hook', '/Users/test/.claude/skills/moshi-visuals/SKILL.md'].includes(String(e.path)) }))
+  on('fs.stat', () => ({ value: { size: 100, mtimeMs: 0, isLink: false, kind: 'file' } }))
+  on('fs.read', (_$: any, e: any) => ({ value: { base64: String(e.path).endsWith('.jpg') ? '/9j/AAAA' : 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==' } }))
+  on('fs.write', (_$: any, e: any) => {
+    writes[String(e.path)] = String(e.content ?? e.text ?? e.data ?? '')
+    return { value: undefined }
+  })
+  on('process.run', (_$: any, e: any) => {
+    runs.push(e.argv || e.command || e)
+    return { value: { exitCode: 0, stdout: '', stderr: '' } }
+  })
+}
+
+test('with Moshi installed, show_image writes a phone page under ~/.moshi/visuals and returns its ::moshi-visual line', async ($, on) => {
+  const writes: Record<string, string> = {}
+  const runs: string[][] = []
+  stubMoshi(on, writes, runs)
+  stubRender(on)
+  await $.session.start({ surface: 'terminal', isInteractive: true, cwd: '/work' })
+  const answer: any = await $.tool.call({ tool: 'mcp__syafiqkit__show_image', paths: ['/tmp/deck "one".png'], caption: 'Passwords <today>' })
+  const text = JSON.stringify(answer)
+  expect(text).toContain('::moshi-visual{file=\\"/Users/test/.moshi/visuals/deck-one-')
+  const page = Object.keys(writes).find((path) => path.startsWith('/Users/test/.moshi/visuals/') && path.endsWith('.html'))
+  expect(page).toBeDefined()
+  expect(writes[page as string]).toContain('data:image/jpeg;base64,/9j/AAAA')
+  expect(writes[page as string]).toContain('Passwords &lt;today&gt;')
+  expect(runs.some((run) => run[0] === 'sips' && run.includes('/tmp/deck "one".png'))).toBe(true)
+  expect(runs.some((run) => run[0] === 'rm')).toBe(false)
+})
+
+test('without Moshi, show_image returns no ::moshi-visual line and the prompt does not mention Moshi', async ($, on) => {
+  stubSession(on, [], [])
+  on('fs.stat', () => ({ value: { size: 100, mtimeMs: 0, isLink: false, kind: 'file' } }))
+  on('fs.read', () => ({ value: { base64: 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==' } }))
+  on('prompt.compose', () => composeBase)
+  stubRender(on)
+  await $.session.start({ surface: 'terminal', isInteractive: true, cwd: '/work' })
+  const answer: any = await $.tool.call({ tool: 'mcp__syafiqkit__show_image', paths: ['/tmp/a.png'] })
+  expect(JSON.stringify(answer)).not.toContain('moshi-visual')
+  const sections = (await $.prompt.compose({ surfaces: ['terminal'], model: 'claude-test', promptModel: 'claude-test', tools: [], outputStyle: null, traits: [] })).sections as any[]
+  const pictures = sections.find((section) => section.id === 'syafiqkit:answer-pictures')
+  expect(pictures.text).not.toContain('Moshi')
+})
+
+test('with Moshi installed, the pictures prompt tells Claude to send a ::moshi-visual line for the phone', async ($, on) => {
+  stubMoshi(on, {}, [])
+  on('prompt.compose', () => composeBase)
+  stubRender(on)
+  await $.session.start({ surface: 'terminal', isInteractive: true, cwd: '/work' })
+  const sections = (await $.prompt.compose({ surfaces: ['terminal'], model: 'claude-test', promptModel: 'claude-test', tools: [], outputStyle: null, traits: [] })).sections as any[]
+  const pictures = sections.find((section) => section.id === 'syafiqkit:answer-pictures')
+  expect(pictures.text).toContain('::moshi-visual')
 })

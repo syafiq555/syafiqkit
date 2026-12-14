@@ -18,6 +18,7 @@ export function hostEnvGet($, name) {
   switch (name) {
     case 'HOME': return $.env.get('HOME')
     case 'SYAFIQKIT_MOD': return $.env.get('SYAFIQKIT_MOD')
+    case 'TERM_PROGRAM': return $.env.get('TERM_PROGRAM')
     case 'USERPROFILE': return $.env.get('USERPROFILE')
   }
   return Promise.resolve(undefined)

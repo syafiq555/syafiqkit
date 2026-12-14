@@ -10,6 +10,7 @@ import { redrawPane } from '../git/controller.js'
 import { jpegArgs, mediaDir, sipsRun } from '../git/media.js'
 import { nameOf } from '../git/status.js'
 import { hoverScope } from '../views/ui.js'
+import { hasMoshi, moshiVisual } from '../answers/moshi.js'
 
 export async function registerImageTool($) {
   try {
@@ -17,7 +18,7 @@ export async function registerImageTool($) {
       name: 'show_image',
       isDeferred: false,
       description:
-        "Show PNG images to the user in the syafiqkit side pane instead of reporting a file path. Use it for e2e or Playwright screenshots saved under /tmp, rendered charts, and any picture the user should look at. Paths must be absolute and PNG; pass several to open them as a gallery. On Desktop a picture over about 65 KB is shown as a smaller copy on macOS (full size in the system viewer); a picture that still cannot be drawn, or one over about 1.5 MiB or 4096 pixels on a side in a terminal (a tall full-page screenshot), shows a button that opens it in the system viewer instead; nothing draws in the VS Code panel, so report the file path there.",
+        "Show PNG images to the user in the syafiqkit side pane instead of reporting a file path. Use it for e2e or Playwright screenshots saved under /tmp, rendered charts, and any picture the user should look at. Paths must be absolute and PNG; pass several to open them as a gallery. On Desktop a picture over about 65 KB is shown as a smaller copy on macOS (full size in the system viewer); a picture that still cannot be drawn, or one over about 1.5 MiB or 4096 pixels on a side in a terminal (a tall full-page screenshot), shows a button that opens it in the system viewer instead; nothing draws in the VS Code panel, so report the file path there. Where Moshi is installed, it also returns ::moshi-visual lines that show the pictures on the user's phone in Moshi Chat View.",
       inputSchema: {
         type: 'object',
         properties: {
@@ -148,6 +149,15 @@ export async function showImages($, e) {
       if (tooBig) lines.push(tooBig + ' of them are over about 1.5 MiB and will not draw in the pane; the user opens them with Open in viewer.')
       if (tooTall) lines.push(tooTall + ' of them are over 4096 pixels on a side and will not draw; send viewport-sized screenshots instead of full-page ones.')
       if (hidden) lines.push(hidden + ' older pictures in the gallery are not drawn because the pane holds at most 2 MiB of pictures; Clear empties the gallery.')
+    }
+    if (await hasMoshi($)) {
+      const visuals = []
+      for (const image of added) {
+        const line = await moshiVisual($, image)
+        if (line) visuals.push(line)
+      }
+      if (visuals.length) lines.push('For the phone (Moshi Chat View), put each line below on its own line in your reply, outside any code block:\n' + visuals.join('\n'))
+      if (visuals.length < added.length) lines.push(added.length - visuals.length + ' of them could not be made into a Moshi visual; on the phone say so rather than pointing at the picture.')
     }
   }
   if (wanted.length > paths.length) lines.push(wanted.length - paths.length + ' more paths were not added (limit ' + MAX_GALLERY + ' per call)')

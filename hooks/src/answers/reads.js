@@ -3,8 +3,8 @@ import { hostUiResolve } from '../core/api.js'
 import { ANSWER_FILE_CAP, READ_PRINT_CACHE } from '../core/constants.js'
 import { messageOf } from '../core/format.js'
 import { modLog } from '../core/log.js'
-import { state } from '../core/state.js'
-import { fitImage, hashOf } from '../docs/images.js'
+import { cachedMultiplexer, state } from '../core/state.js'
+import { answerPictureBounds, fitImage, hashOf } from '../docs/images.js'
 import { isWaiting, needsFetch, wantFilePictures } from './pictures.js'
 
 const picturesTick = atom({ plugin: 'syafiqkit', key: 'picturesTick' }, 0)
@@ -50,11 +50,11 @@ async function withReadImages($, e, drawn) {
   if (!Image) return drawn
   if (targets.some((target) => needsFetch(state.answerPics[target.key]))) wantFilePictures($, targets)
   if (targets.some((target) => isWaiting(state.answerPics[target.key]))) await read($, picturesTick)
-  const columns = Math.max(20, ((e.viewport && e.viewport.columns) || 100) - 4)
+  const { columns, rows } = answerPictureBounds(e.viewport, await cachedMultiplexer($))
   const items = targets.flatMap((target, index) => {
     const picture = state.answerPics[target.key]
     if (!picture || picture.status !== 'ready') return []
-    return [Image({ key: 'read-img-' + index, source: { file: picture.file, format: 'png' }, ...fitImage(picture.size, columns), alt: target.path.split('/').pop() })]
+    return [Image({ key: 'read-img-' + index, source: { file: picture.file, format: 'png' }, ...fitImage(picture.size, columns, rows), alt: target.path.split('/').pop() })]
   })
   if (!items.length) return drawn
   return Box({ flexDirection: 'column', children: [drawn, ...items] })
