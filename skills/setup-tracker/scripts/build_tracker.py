@@ -429,8 +429,12 @@ try:
             if runs:
                 finish.append({'updateCells': {'start': {'sheetId': sheet_id, 'rowIndex': FIRST + r_i, 'columnIndex': role[col_role]},
                                                'fields': 'textFormatRuns', 'rows': [{'values': [{'textFormatRuns': runs}]}]}})
-    if finish:
-        call('POST', f'{API}/{sid}:batchUpdate', {'requests': finish})
+    lined = rng(FIRST, table_end or HEADER_ROW + rows_cap + 1, 0, last_col)
+    row_line = {'style': 'SOLID_MEDIUM', 'color': rgb('999999')}
+    finish += [{'updateBorders': {'range': lined, 'top': row_line, 'bottom': row_line, 'innerHorizontal': row_line,
+                                  'innerVertical': {'style': 'SOLID', 'color': rgb('D9D9D9')}}},
+               repeat_cell(lined, {'verticalAlignment': 'TOP', 'padding': {'top': 8, 'bottom': 8, 'left': 8, 'right': 8}})]
+    call('POST', f'{API}/{sid}:batchUpdate', {'requests': finish})
 
     if replace_old is not None:
         tables = call('GET', f'{API}/{sid}?fields=sheets(properties.sheetId,tables(tableId))')

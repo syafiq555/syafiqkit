@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.580.23
+
+**Trackers built by `/syafiqkit:setup-tracker` now have a line between rows**, with each cell starting at the top, so a long remarks log stays with its own question. Update with `claude plugin update syafiqkit@syafiqkit`. An existing tracker keeps its old look until it is rebuilt, or ask the assistant to add the lines to it in place.
+
 ## 1.580.22
 
 **`/syafiqkit:read-summary` is back under its size limit**, so none of it is cut off in long sessions. Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code; nothing to regenerate.
