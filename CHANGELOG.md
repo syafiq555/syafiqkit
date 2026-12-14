@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.590.13
+
+**`headless-watch` no longer pays for a model on a check that needs none.** When the check is a fixed query compared with the last run (a new message in a local store, a row count), its first step now says to write a plain script on its own schedule instead of the runner, which calls Claude every run (about 64 times a day at 15 minutes). The script keeps the same promises: state between runs, a daily "still watching" message, a failure alert after two failed runs, and a test with an empty environment before relying on launchd. Jobs already installed are unchanged.
+
+Update with `claude plugin update syafiqkit@syafiqkit` and start a new session.
+
 ## 1.590.12
 
 **`haiku` keeps all its instructions after a long session.** Its main file is back under the size that survives compaction; a repeated line about failed fetches now lives only in its research-checking reference.
