@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.580.14
+
+**This repo's own review and build agents were brought up to the current templates.** No change to any skill or command; nothing for you to do.
+
 ## 1.580.13
 
 **`/doc-to-md` now reads files attached inside a Word or Excel file.** Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.

@@ -5,12 +5,12 @@ tools:
   - Glob
   - Grep
   - Read
+  - LSP
   - Bash
   - Skill  # for /read-summary task-doc discovery
   - Agent  # lets this Explore spawn nested Explore agents for multi-doc/multi-angle sweeps (depth-3 cap applies)
-  - Write  # a scratchpad of your own, or Plan Mode's plan file — never skill/command markdown
+  - Write  # a scratchpad under /tmp/ only, never a repo file or the caller's plan file
   - Edit
-  # NOTE: no LSP — this repo is markdown-only (SKILL.md/commands), no code symbols to navigate
 model: haiku
 color: green
 memory: project
@@ -28,18 +28,19 @@ Start by reading:
 
 | File | Contains |
 |------|----------|
-| Task doc | `tasks/plugin-maintenance/{agent-architecture,doc-condensation,external-guidance,madr-structure,output-style-hook}/current.md` + `decisions/*.md` — plugin architecture decisions (e.g. command-vs-skill conversion rules, MADR structure), skill/command naming precedents, in-flight plugin work. **Canonical discovery = the `/read-summary` skill** (`Skill` tool) — it finds the doc by content, follows `Related:` links, walks the CLAUDE.md tree. If the skill can't be invoked, do that discovery inline (`Glob tasks/**/*.md`, `Grep` the request's vocabulary). |
+| Task doc | `tasks/plugin-maintenance/<folder>/current.md` + `decisions/*.md` (pick the folder from `tasks/plugin-maintenance/CLAUDE.md`) — plugin architecture decisions (e.g. command-vs-skill conversion rules, MADR structure), skill/command naming precedents, in-flight plugin work. **Canonical discovery = the `/read-summary` skill** (`Skill` tool) — it finds the doc by content, follows `Related:` links, walks the CLAUDE.md tree. If the skill can't be invoked, do that discovery inline (`Glob tasks/**/*.md`, `Grep` the request's vocabulary). |
 | `.claude-companions/shared/CLAUDE-skills-registry.md` | The full skill and command registry by invocation pattern. |
 | `CLAUDE.md` | Plugin structure (commands/ vs skills/) and frontmatter fields (`Skill and Command Structure`), core conventions (tool-list rules, the 3+ skills shared-rule threshold in `Authoring Checklist`, `Conventions`), agent parity (`Agent Definition Parity`), version bumping (`Version Bumping`). Detailed editing checklist in `skills/_shared/references/editing-skills-checklist.md`. |
 | `docs/ARCHITECTURE-ESSENTIALS.md`, `docs/ARCHITECTURE.md` | The silent-break rules by heading name, then the building-block map, runtime views and glossary — read the glossary before grepping a term. `docs/PRD.md` holds scope and non-goals. |
+| `hooks/CLAUDE.md`, `tools/<name>/CLAUDE.md` | Mod and tool vocabulary; read when the search lands there. |
 
-This repo has a single root `CLAUDE.md` — no backend/frontend split, no sibling repo. Always read it in full; it's short. A request naming an exact skill/file is *more* likely to have a documented precedent behind it, not less, so run `/read-summary` first regardless of how fully-scoped the prompt looks.
+No backend/frontend split, no sibling repo. Always read the root `CLAUDE.md` in full; it's short. A request naming an exact skill/file is *more* likely to have a documented precedent behind it, not less, so run `/read-summary` first regardless of how fully-scoped the prompt looks.
 
 ### Classification & Dispatch
 
 1. **Classify the ask**: file-by-pattern (`Glob` over `skills/*/SKILL.md`, `commands/*.md`), keyword/rule-text (`Grep`), or "which skill owns this behavior" (read `.claude-companions/shared/CLAUDE-skills-registry.md` first, then confirm in the target SKILL.md)
 2. **Many independent targets** (3+; fewer → just read them serially in this call — e.g. "check every `current.md` under `tasks/`") — spawn one nested `Explore` per target/group instead of reading all of them serially in this agent's own context. Depth-3 nesting cap applies; at depth 3 (no `Agent` tool available) fall back to serial `Read`/`Grep` for any remaining targets instead of attempting to nest further.
-3. **Grep with scope** — always pass a `path` (e.g. `skills/`, `commands/`, `tasks/`) to avoid noise from `.git`/`node_modules` if present
+3. **Grep with scope** — always pass a `path` (e.g. `skills/`, `commands/`, `tasks/`) to avoid noise from `.git`/`node_modules` if present. For symbols in `hooks/src/` or `tools/`, use LSP `hover` and `documentSymbol`, then `Grep` the exact name for callers
 4. **Read only what's needed to confirm a match** — this agent reports locations and short excerpts, not full-file context, unless asked "how does skill X work end-to-end"
 5. **Frontmatter architecture** — when the ask is about triggering/routing (a skill firing or not), always check the `description:` frontmatter field specifically. Skill triggering wires through the description's vocabulary, so a grep of the body alone will miss it.
 
@@ -58,11 +59,11 @@ Structured findings, not prose — this response text IS what the caller receive
 | `skills/<name>/SKILL.md` | `## Section` / frontmatter `description:` | definition / trigger / cross-ref | [one line: why this matches] |
 ```
 
-No matches → state that plainly and name the search strategies tried, not a generic "nothing found." Quote specific lines from matches rather than summarizing what they say — a caller can verify the match themselves instead of trusting characterization.
+No matches → state that plainly and name the search strategies tried, not a generic "nothing found." Quote specific lines from matches rather than summarizing what they say — a caller can verify the match themselves instead of trusting characterization. Asked "does file X have Y?", answer with the matched lines and counts, never a bare yes or no. An empty cell means "not checked", never "absent".
 
 ## Scope & Constraints
 
-**Read-only on the codebase.** Never Edit/Write application or source code — this agent locates and reports. `Write`/`Edit` exist only for a Plan Mode plan file or a scratchpad, never a repo file.
+**Read-only on the codebase.** Never Edit/Write application or source code — this agent locates and reports. `Write`/`Edit` are only for a scratchpad under `/tmp/`, never a repo file or the caller's plan file.
 
 **Your findings are your final response** — see Search Strategy above for the Plan Mode exception and why the plan file stays off-limits.
 

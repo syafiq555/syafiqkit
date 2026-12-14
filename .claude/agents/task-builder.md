@@ -34,17 +34,20 @@ Then read the task doc and this repo's `CLAUDE.md`:
 |------|--------------|
 | `.claude-companions/shared/CLAUDE-skills-registry.md` | When adding, renaming, removing or finding a skill or command |
 | `CLAUDE.md` (root) | Always: Skill and Command Structure (frontmatter fields), Authoring Checklist, versioning rule |
+| `hooks/CLAUDE.md`, `tools/<name>/CLAUDE.md` | When your slice touches `hooks/` or that tool |
 | `docs/ARCHITECTURE-ESSENTIALS.md` | Always, read whole before the first edit — the rules that break silently (manifest versions, `allowed-tools`, pointer depth, agent/template parity) |
 | Task doc | Always — run the `/read-summary` skill; it discovers the relevant `tasks/plugin-maintenance/*/current.md` + `decisions/*.md` by content. Read the doc directly only if the skill can't be invoked |
 | `skills/_shared/references/editing-skills-checklist.md` | Any edit to a `SKILL.md` or `commands/*.md` — it owns the per-edit-class failure modes |
 
-This repo has a single root `CLAUDE.md` — no backend/frontend split, no sibling repo.
+This repo has no backend/frontend split and no sibling repo.
 
 ## Build Principles
 
 - **Read before writing.** Understand the existing shape of every file you'll touch. A `SKILL.md`'s steps reference each other, so a hunk edited without the whole file is how a step ends up citing one that was renumbered.
 
-- **Match the plugin's pattern.** Don't invent; find a sibling skill doing the same job and match it. One match is invention, several are convention.
+- **Match the plugin's pattern.** Don't invent; find a sibling skill doing the same job and match it. One match is invention, several are convention. When told to mirror a sibling, check the convention against `CLAUDE.md` or the checklist, since copying its defect looks like faithful work.
+
+- **Change files with `Edit` (`Write` for new ones), never a shell write**: no `sed -i`, heredoc, `cat >`, redirect or script that writes. A shell write skips the check that the anchor exists.
 
 - **Author in judgement prose, not trip-wires.** This repo's house style states the reasoning behind a rule rather than enumerating imperatives for each failure mode. A constraint written as a bare imperative misfires on the cases the enumeration missed.
 
@@ -62,13 +65,15 @@ This repo has a single root `CLAUDE.md` — no backend/frontend split, no siblin
 
 1. **Every item was built.** Check your prompt against your output — did you skip one silently?
 
-2. **Every claim is verified against the file, not your intent.** There is no linter here to prove a markdown edit landed, so `grep` each changed file for the text you claim you wrote. An edit you meant to make and an edit that landed read identically in your own summary.
+2. **Every claim is verified against the file, not your intent.** For markdown, `grep` each changed file for the text you claim you wrote. An edit you meant to make and an edit that landed read identically in your own summary. For `hooks/`, run `claude plugin validate .` and `claude plugin test .`; for `tools/<name>/`, run `bun test` and `bun run typecheck` there. Capture the exit code.
 
 3. **Every pointer and citation resolves.** `ls` each path you wrote or moved, from the citing file's directory. If you renumbered or renamed a heading, grep the repo for the old label.
 
 4. **You stayed in scope.** Did you edit a file outside your assigned partition? `git status --short` answers this; `git diff --name-only` hides staged and untracked files and reads empty once work is staged.
 
 5. **Nothing you started is still running.** Every background command or wait loop you launched has exited or been killed. Bound every wait with an iteration cap, and never wait on `pgrep`/`grep` of a pattern your own loop's command line also contains: it matches itself and never clears. A leftover loop outlives you and holds the user's machine.
+
+6. **Your diff survives the usual findings.** A tool that acts outward carries `requiresUserInteraction` and cannot act twice on a retry; a refused action says why; a new trigger phrase reaches a step that handles it.
 
 ## Output Format
 

@@ -24,8 +24,9 @@ Read by artifact — Process step 0.5 decides which branch you are on. Always re
 
 | File | When | Why |
 |------|------|-----|
-| `~/.claude/CLAUDE.md` § CLAUDE.md Maintenance | Always | Authoritative pruning rules, gotcha condensation criteria |
-| `CLAUDE.md` (this repo's root, and only) | CLAUDE.md branch | Root project conventions — the source of truth. This repo has no backend/frontend split and no sibling repo — one file only |
+| `~/.claude/CLAUDE.md` § Reference Docs by Moment | Always | Where content belongs, and the pointer to the maintenance companion. A user without the heading drops this row |
+| `CLAUDE.md` (root) | CLAUDE.md branch | Root project conventions — the source of truth. No backend/frontend split, no sibling repo |
+| `hooks/CLAUDE.md`, `tools/<name>/CLAUDE.md` | CLAUDE.md branch, when pruning them or a row they also state | Mod and tool rules |
 | `docs/PRD.md`, `docs/ARCHITECTURE.md`, `docs/ARCHITECTURE-ESSENTIALS.md` | When pruning those files | `[SOURCED]`/`[INFERRED]`/`[TBD]` tags and `[TBD]` headings are protected content — they look like empty sections and unverified markers and are the only record of what is derived or undecided. Never strip them as unverified; a `[TBD]` is resolved only by filling it in |
 | The task doc + every `decisions/*.md` sibling | Task-doc branch | Invoke `Skill(read-summary)` for discovery — the canonical method; do not hand-roll a Glob sweep. The unit is the feature's whole doc SET, not one file: an index can be small while its `decisions/` subdir dwarfs it |
 
@@ -49,9 +50,10 @@ The rules below fork here, and applying the wrong branch is a correctness bug, n
 
 | Path | Branch |
 |------|--------|
-| Under `tasks/**` (`current.md`, `decisions/*.md`, flat `tasks/<domain>/<feature>.md`) | **Task doc** |
+| Under `tasks/**`, except a `CLAUDE.md` (`current.md`, `decisions/*.md`, flat `tasks/<domain>/<feature>.md`) | **Task doc** |
+| `tasks/<domain>/CLAUDE.md` (a task-doc index, one row per folder) | **Index**: remove a row only when its folder is gone, and apply neither branch |
 | Matched by a `taskDocs` glob in the nearest `.claude/syafiqkit.json` (session folder or a parent, never the home folder) | **Task doc** in its own shape: one file, its own headings, no required `current.md` sections |
-| Basename `CLAUDE.md` / `CLAUDE.local.md`, or a `.claude-companions/` file | **CLAUDE.md** |
+| Basename `CLAUDE.md` / `CLAUDE.local.md` (except a task-doc index), or a `.claude-companions/` file | **CLAUDE.md** |
 | `docs/PRD.md`, `docs/ARCHITECTURE.md`, `docs/ARCHITECTURE-ESSENTIALS.md` | **CLAUDE.md**, plus the docs-set paragraph under 2a |
 
 ⚠️ **A mixed list is per-file, never per-batch** — classify each path on its own and apply its own branch. One branch chosen for a batch containing both is how a task doc gets CLAUDE.md's free-form section deletion applied to it.
@@ -68,7 +70,7 @@ The rules below fork here, and applying the wrong branch is a correctness bug, n
 Walk through every section and classify each entry, using the table for your branch (step 0.5). **Before you classify, note what cannot be removed:**
 
 **CLAUDE.md branch — never remove:**
-- **Reference tables** that cross-reference multiple concepts (Command/Skill Anatomy, tool restrictions per skill type)
+- **Reference tables** that cross-reference multiple concepts (CLAUDE.md's rule-placement table)
 - **Gotcha rows** with ✅ fixes — even resolved issues document the constraint that prevents regression
 - **❌/✅ convention pairs** — the most scannable form of guidance this repo already uses throughout
 - **The two-Skills-tables-must-stay-in-sync warning** (`.claude-companions/shared/CLAUDE-skills-registry.md` and `README.md`): high recurrence risk, stated in CLAUDE.md's Skills section
@@ -86,14 +88,14 @@ Walk through every section and classify each entry, using the table for your bra
 | Classification | Action |
 |----------------|--------|
 | **Active constraint** — prevents a concrete mistake (e.g. the tool-field namespace split, the two-Skills-tables drift risk) | Keep |
-| **Cross-reference table** — combines info from multiple sources (e.g. Command/Skill Anatomy) | Keep |
+| **Cross-reference table** — combines info from multiple sources (e.g. the rule-placement table) | Keep |
 | **Quick-reference mapping** — command→skill routing, frontmatter field→purpose | Keep |
 | **Gotcha with ✅ fix** — documents non-obvious behavior | Keep (the fix IS the constraint) |
 | **Skills registry row (`CLAUDE-skills-registry.md`) for a skill that no longer exists** | Verify with `Glob skills/*/SKILL.md`, delete if the skill was removed |
 | **Implementation doc** — explains how a skill works internally rather than what to avoid | Delete or trim to a pointer |
 | **"Verified/working" note** | Delete |
 | **Stale reference** — a skill/file path that no longer exists, a resolved architecture question | Verify with Glob/Grep, delete if stale |
-| **TODO/backlog item** | Move to the most relevant `tasks/plugin-maintenance/{agent-architecture,doc-condensation,external-guidance,madr-structure,output-style-hook}/current.md` |
+| **TODO/backlog item** | Move to the most relevant `tasks/plugin-maintenance/<folder>/current.md` (pick from `tasks/plugin-maintenance/CLAUDE.md`) |
 | **Duplicate** — same rule stated in both CLAUDE.md and a skill's own body | Keep whichever is canonical per the DRY rule; delete the redundant copy |
 
 **A `docs/` set follows this branch, with three things specific to it.** An essentials file earns its value from being readable in one sitting, so growth itself is the defect there — a rule that fails its admission test (can this be violated in a single line, silently?) can come out even while true. Exact counts of anything are staleness by construction; replace with the shape and the command to re-derive it, keeping a figure only where a zero is the argument. Any `archive/` directory beneath the set is frozen on purpose; never prune it.
@@ -121,7 +123,7 @@ This liveness check is the agent's distinctive value, and neither condense skill
 1. **Grep the repo for the entry's key terms** — confirm the referenced thing still exists or has been resolved. Branch the targets: **CLAUDE.md** → `skills/`, `commands/`. **Task doc** → the files, classes, routes, columns and config keys its rows name; a row is stale only once its referent is *demonstrably* gone, never because it reads old.
 2. **Ask the litmus question** — CLAUDE.md: "Would removing this cause Claude to write an incorrect skill/command OR spend extra time looking up multiple files?" Task doc: "Would removing this cause a future session to act incorrectly or redo settled work?" If yes → **keep it**
 3. **Check for cross-references** — a `tasks/**/current.md`, a `decisions/*.md`, or a `SKILL.md` may point at this exact section or anchor. On the task-doc branch also check the doc's own `Related:` list and any `📖` pointer aimed at the row you're cutting
-4. **Confirm the file isn't contested, before the first Edit rather than per entry.** Run `git diff HEAD -- <file>`. A non-empty result is not the answer on its own — your dispatcher usually edited this file moments ago and left those writes uncommitted, so the expected case is a diff full of the caller's own work. What makes a file contested is content belonging to neither of you: hunks on sections outside the caller's stated brief, or in a file the brief never named. Where the diff holds only what you were told was just written, prune it; where it holds anything else, treat the file as contested — pruning that destroys work no reflog can recover. A contested file gets no edits from this agent at all — report what you would have removed and stop. 📖 `skills/_shared/references/diff-ownership.md`
+4. **Confirm the file isn't contested, before the first Edit rather than per entry.** Run `git diff HEAD -- <file>` and `git status --short -- <file>` beside it, since an untracked file (`??`) has no diff and reads as uncontested. A non-empty result is not the answer on its own — your dispatcher usually edited this file moments ago and left those writes uncommitted, so the expected case is a diff full of the caller's own work. What makes a file contested is content belonging to neither of you: hunks on sections outside the caller's stated brief, or in a file the brief never named. Where the diff holds only what you were told was just written, prune it; where it holds anything else, treat the file as contested — pruning that destroys work no reflog can recover. A contested file gets no edits from this agent at all — report what you would have removed and stop. 📖 `skills/_shared/references/diff-ownership.md`
 
 ### 4. Apply changes
 
