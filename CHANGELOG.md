@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.580.16
+
+**`/agent-setup` now expects agent memory to be committed.** It no longer adds `.claude/agent-memory/` to `.gitignore`, on public repos too. Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code.
+- Want the notes kept on your machine? Ask `/agent-setup` for local notes.
+- On a public repo, the agents are told to keep private details out of their notes. That is an instruction, not a lock, so read `.claude/agent-memory/` changes before you commit.
+- If an earlier run added the ignore line, delete it yourself to start committing notes.
+
 ## 1.580.15
 
 **Small consistency fix in `/agent-setup`:** its Explore template and checks now agree on where Explore and Plan may write. Update with `claude plugin update syafiqkit@syafiqkit`; nothing to regenerate.

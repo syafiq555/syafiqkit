@@ -164,7 +164,6 @@ Judged whether to implement cross-session messaging as a general feature. Two of
 - [ ] 🟠 Add a peer or uncommitted-work gate before the rewrite step in `unhobble-instructions` and `self-organize-agent-memory`, following the ownership gate `condense-claude-md` already has (see Verified above). Grep the action (the in-place rewrite), not the dispatcher (D-guard-the-act-not-the-dispatcher).
 
 ### Agent-definition coverage
-- [ ] 🟡 `agent-setup` Step 1 adds a `.gitignore` line for agent memory without checking `git ls-files .claude/agent-memory`, so a repo with published notes ends half ignored; ask whether to keep publishing or untrack (hit on this repo, 14/12/2026).
 - [ ] 🟡 `.claude/agents/claude-md-pruner.md` cites a `## What to keep` heading in `condense-task-doc` and a demotion rule in `templates.md` that a review did not find; `~/.claude/agents/Plan.md` reads a memory folder it may not write to.
 - [ ] 🟡 Add a 📖 pointer to `agent-may-not-redelegate.md` in `condense-claude-md` and `condense-task-doc`, where they mention `claude-md-pruner`. They do not dispatch it; the pruner delegates sizing policy to them. `unhobble-instructions` no longer mentions `claude-md-pruner` (grep finds none), so it is not on this list.
 - [ ] 🟡 Add one properly scoped `Explore` dispatch example under "Writing the constraint" in `agent-may-not-redelegate.md`. It may already be inferable from the gathering-vs-judgment framing; check before adding.

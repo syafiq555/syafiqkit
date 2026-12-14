@@ -16,6 +16,8 @@ Both agents are granted `Write`: Explore for scratchpad temp files, Plan for `~/
 
 Measured 2026-11-04: a public personal repo's reviewers were pointed at a private notes file, and the memory folder sat unignored until the session noticed it.
 
+The first fix ignored the folder on public repos. The owner reversed that on 14/12/2026 ("agent memory should be committed"): notes are what a later clone starts from, and ignoring a folder with tracked files left its index published and its new notes local. The guard is now what goes into a note, which is prose and so weaker than an ignore line.
+
 ## Why Explore and Plan run /read-summary on every call
 
 They take open-ended prompts with no natural "changed files" gate, and missing context is the failure worth preventing.
