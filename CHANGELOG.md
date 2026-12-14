@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.588.0
+
+**Pictures inside Herdr are as big as anywhere else: 24 rows, up from 18.** Screenshots and diagrams under an answer or a Read row are easier to read without pressing Open. On normal Herdr, scrolling past a big picture can stutter more than before (Herdr sends each picture through itself, herdrdev/herdr#6279). If it bothers you, run Claude in a plain terminal tab or Ghostty, or press the picture's `Open` button for full size. Update with `claude plugin update syafiqkit@syafiqkit` and start a new session; nothing to regenerate.
+
 ## 1.587.1
 
 **A design pass no longer reads as incomplete when both measuring scripts share a folder.** `uiux`'s app inspector and render check each saved `report.json` there, so the second run wiped the first. The inspector now saves `inspect.json`. Update with `claude plugin update syafiqkit@syafiqkit` and start a new session.

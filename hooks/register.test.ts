@@ -4680,7 +4680,7 @@ test('answer and Read pictures stay at most 24 rows and 100 columns whatever the
   expect(bounds).toEqual({ columns: 100, rows: 24 })
   for (const rows of [10, 31, 77, undefined]) expect(answerPictureBounds({ columns: 190, rows })).toEqual(bounds)
   expect(answerPictureBounds({ columns: 46, rows: 30 })).toEqual({ columns: 42, rows: 24 })
-  expect(answerPictureBounds({ columns: 190, rows: 50 }, true)).toEqual({ columns: 100, rows: 18 })
+  expect(answerPictureBounds({ columns: 190, rows: 50 }, true)).toEqual({ columns: 100, rows: 24 })
   const slide = fitImage({ width: 1600, height: 900 }, bounds.columns, bounds.rows)
   expect(slide.columns).toBeLessThanOrEqual(100)
   expect(slide.rows).toBeLessThanOrEqual(24)
