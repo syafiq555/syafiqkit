@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.586.0
+
+**A WhatsApp tag works when two people in a group share a name.** The preview used to refuse with "matches 2 people" and no way to pick one. It now lists an id for each, and passing that id as the mention (written `@id` in the text) tags the right person.
+
+Update with `claude plugin update syafiqkit@syafiqkit` and start a new session; nothing to regenerate.
+
 ## 1.585.0
 
 **A design pass no longer fails on the screen it set out to fix.** `uiux` keeps the before capture in the pass folder as its record, and `check-pass.mjs` now grades only check-render runs newer than `--since` (the last edit), so the before run's FAILs stop blocking "PASS COMPLETE". Step 1 also says that a screen inside a shared app shell (header, footer, bottom nav) is measured with `--selector` on its own container from the start, since the shell's own FAILs would otherwise block a change that never touched it. A pass run without `--since` still grades every run, as before.

@@ -59,9 +59,11 @@ export function findMentions(store: Store, chat: string, names: string[], body: 
   for (const raw of names) {
     const name = raw.replace(/^@/, '').trim()
     const needle = name.toLowerCase()
-    const exact = labelled.filter((s) => s.label === needle || phoneOf(s.jid) === name)
+    const byId = labelled.filter((s) => digitsOf(s.jid) === name)
+    const exact = byId.length ? byId : labelled.filter((s) => s.label === needle || phoneOf(s.jid) === name)
     const found = exact.length ? exact : labelled.filter((s) => s.label.split(/\s+/).includes(needle))
-    if (found.length !== 1) return { error: `"${name}" matches ${found.length} people who have spoken here. Known: ${senders.map((jid) => store.labelOf(jid)).join(', ') || 'nobody'}. Someone who has not spoken cannot be tagged: send without the tag and tell the user it will not notify them.` }
+    if (found.length > 1) return { error: `"${name}" matches ${found.length} people who have spoken here: ${found.map((s) => `${store.labelOf(s.jid)} (id ${digitsOf(s.jid)})`).join(', ')}. Pass one id as the mention and write @ followed by that id in the text.` }
+    if (!found.length) return { error: `"${name}" matches 0 people who have spoken here. Known: ${senders.map((jid) => store.labelOf(jid)).join(', ') || 'nobody'}. Someone who has not spoken cannot be tagged: send without the tag and tell the user it will not notify them.` }
     if (!body.match(tagPattern([name]))) return { error: `the text has no "@${name}" for that mention.` }
     mentions.push({ name, jid: found[0]!.jid })
   }
@@ -69,6 +71,9 @@ export function findMentions(store: Store, chat: string, names: string[], body: 
 }
 
 const bare = (jid: string): string => jid.replace(/:\d+@/, '@')
+
+const digitsOf = (jid: string): string => bare(jid).split('@')[0]!
+
 
 export function addressedId(jid: string, aliases: string[], members: GroupMember[]): string | null {
   const wanted = new Set([jid, ...aliases].map(bare))

@@ -46,4 +46,13 @@ describe('quote and tag', () => {
     expect(checkSend(seeded(), args)).toHaveProperty('tagging', expect.stringContaining('@izram = izram'))
     expect(checkSend(seeded(), { ...args, tagging: '@izram = someone' })).toHaveProperty('error', expect.stringContaining('no longer match'))
   })
+
+  test('two people with one name are told apart by the id the error lists', () => {
+    const store = seeded()
+    ingestMessages(store, [{ key: { id: 'M3', remoteJid: GROUP, fromMe: false, participant: '771122@lid' }, messageTimestamp: 102, pushName: 'izram', message: { conversation: 'me too' } }])
+    const refused = checkSend(store, { chat: GROUP, text: '@izram ok', mentions: ['izram'] })
+    expect(refused).toHaveProperty('error', expect.stringContaining('(id 236528)'))
+    expect(refused).toHaveProperty('error', expect.stringContaining('(id 771122)'))
+    expect(checkSend(store, { chat: GROUP, text: '@771122 ok', mentions: ['771122'] })).toHaveProperty('tagging', expect.stringContaining('@771122 = izram'))
+  })
 })
