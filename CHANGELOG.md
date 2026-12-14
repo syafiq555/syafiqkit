@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.590.12
+
+**`haiku` keeps all its instructions after a long session.** Its main file is back under the size that survives compaction; a repeated line about failed fetches now lives only in its research-checking reference.
+
+Update with `claude plugin update syafiqkit@syafiqkit` and start a new session.
+
 ## 1.590.11
 
 **Research no longer leans on old sources without saying so.** Every `haiku` research brief now asks for each source's date, prefers the newest and marks anything over a year old, and a decision resting only on old sources gets one search for a newer one before it is relayed.
