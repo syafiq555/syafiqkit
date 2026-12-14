@@ -279,3 +279,9 @@ Measured 07/12/2026: seven slide links came back as "can give folder instead lol
 Backs: SKILL.md § Speaking for the sender. Pasted clause text reads as the sender's own copy, and a whole-section crop buries the line.
 
 Measured 06/12/2026: "can ss instead of quote from the quotation", then "can crop more".
+
+## Quote instead of an "about X" lead-in {#quote-not-lead-in}
+
+Backs: SKILL.md § Syntax, the WhatsApp send paragraph.
+
+Measured 14/12/2026: two questions about a price photo sent minutes earlier were drafted as a greeting plus "pasal list harga ... tu" and a numbered list. The sender answered "drop the greeting", then "instead of pasal, use quote in reply".

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.590.1
+
+**A WhatsApp question about something just sent now quotes it.** `casual-message` replies to the message itself (the text line, when it came with a photo) and drops the greeting and the "about that X" lead-in.
+
+Update with `claude plugin update syafiqkit@syafiqkit` and start a new session.
+
 ## 1.590.0
 
 **`/uiux` click steps can pick one card by its text.** A `clickLabel` or `click` step in `check-render` and `record-clickthrough` takes `"within": "<css>"` and optionally `"withinText": "<text>"`: the click searches only inside the first container whose text includes it. Example: `{ "clickLabel": "Review", "within": "[data-testid=card]", "withinText": "Curvo" }` taps that card's Review, where plain CSS cannot select by text and `clickLabel` alone taps the first card's. A container that does not exist stops the steps as "not found", like any missing target. Steps without `within` behave exactly as before.
