@@ -94,6 +94,7 @@ Once the docs are read, the request decides what happens next, in one of five sh
   - **Any question about where work stands now, and any ask the user forwards from someone else, also reads the team's chat and the remote** (📖 `references/branches.md#investigation`; `references/branches.md#upstream` for the remote). **Tell: your answer lists what someone can do next, or names who a reply or file goes to, and no chat message was read.** A project-wide "what's blocked / what's left" is `unblock`'s question: invoke it next.
   - **A chat with a minutes-old message is re-read (forced refresh) before you report or ask from it.**
   - **A chat check leads with the user's items** (tagged, asked, or said they'd look), then the rest, each with its owner or "unclear".
+  - **A colleague asking for the user's own tasks for a coming period (sprint planning) goes to `weekly-report`'s task-list shape**: invoke it before drafting, since a list built from the huddle or tracker cards misses dated meetings that sit in chat.
   - **An answer built from chat or tracker text checks each item against its task doc before it is listed or sent.** (📖 `references/branches.md#investigation` for the row and live-system checks)
   - **A screenshot saying something was shared is followed to the tracker row that asked for it before the user is asked.**
   - **A finished investigation that found defects reports the finding and blast radius, then stops.** Deciding which findings matter and when to fix them is the user's call.

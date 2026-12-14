@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.580.21
+
+**Asked for your own tasks for a sprint, the assistant now checks every project's chats and task docs, not just your huddle and tracker cards**, so a meeting you agreed to in chat is listed. Update with `claude plugin update syafiqkit@syafiqkit`, then restart Claude Code; nothing to regenerate.
+
 ## 1.580.20
 
 **`/syafiqkit:continue-session` now checks a follow-up the chat just named** (for example "the logins still need setting up later") when the task doc points somewhere else. If it is due, it asks which job the next session is for; if not, it says above the paste what the follow-up waits on. Update with `claude plugin update syafiqkit@syafiqkit`.
