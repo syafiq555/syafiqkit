@@ -116,4 +116,5 @@ Read the PDF to confirm diagrams rendered and tables are formatted correctly.
 | PDF page breaks mid-table | Add `<div style="page-break-before: always"></div>` before sections |
 | Emoji rendering (🔴 ✅ 🟡) | Works in md-to-pdf (Chromium-based) — no issues |
 | `xychart-beta` line series near-invisible (pale lavender) on default theme | Pass `-c theme.json` to mmdc with `{"themeVariables": {"xyChart": {"plotColorPalette": "#2563eb, #dc2626"}}}` — one color per series, then verify the PNG visually |
+| `mmdc` fails with "Could not find chrome-headless-shell" | Puppeteer's own browser is not installed. Point it at an installed Chrome: write `{"executablePath":"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome","args":["--no-sandbox"]}` to a file and pass `-p <file>` (that path is macOS; use the machine's Chrome or Chromium), or run `npx puppeteer browsers install chrome-headless-shell` once |
 | A rendered PNG exists, so the diagram is assumed correct | `mmdc` exits 0 on charts that are unreadable (colliding labels, invisible series). Read every PNG before embedding — a file that rendered is not a file that communicates |

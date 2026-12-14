@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.590.10
+
+**A diagram that will not render for want of a browser now says what to do.** When mermaid's renderer cannot find its own Chrome, `md-to-pdf`'s gotchas table gives the fix (point it at the installed Chrome, or install its browser once), and `task-summary`'s render step points there.
+
+Update with `claude plugin update syafiqkit@syafiqkit` and start a new session.
+
 ## 1.590.9
 
 **A colour-coded Google Form answer sheet and a second WhatsApp number now have their own steps.** `setup-tracker` adds status columns to a live form sheet (copy first, ask what each colour means, one test submission) instead of rebuilding it. `setup-tools` covers linking another number, such as a client's: its owner accepts the ban risk first, and a second logout means stop.
