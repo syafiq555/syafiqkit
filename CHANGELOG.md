@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.590.3
+
+**A question about a photo or list quotes it again.** The shorter 1.590.2 wording let `casual-message` skip the quote when that message was the newest.
+
+Update with `claude plugin update syafiqkit@syafiqkit` and start a new session.
+
 ## 1.590.2
 
 **`casual-message` is back within its size limit.** The quoting rule from 1.590.1 is shorter, so the end of the skill is no longer dropped in long sessions.
