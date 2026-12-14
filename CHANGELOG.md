@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.580.27
+
+**A message telling someone what to pick or click on a screen now comes with a picture of it**, and a WhatsApp file that will not send gives a clearer reason: it says to try again in a few minutes, says when the connection failed or timed out, and no longer blames an upload that had already recovered. Update with `claude plugin update syafiqkit@syafiqkit` and start a new session; nothing to regenerate.
+
 ## 1.580.26
 
 **When a WhatsApp picture or file will not send, the assistant now says why** (for example that WhatsApp's upload servers are overloaded) and says plainly that nothing was sent, instead of "unsure whether sent". Update with `claude plugin update syafiqkit@syafiqkit` and start a new session; nothing to regenerate.

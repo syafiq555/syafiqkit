@@ -27,7 +27,7 @@ export function uploadErrorOf(line: string): string | undefined {
   const { msg, trace } = JSON.parse(line) as { msg?: string; trace?: string }
   const host = msg?.match(/^Error in uploading to (\S+)/)?.[1]
   if (!host) return
-  const cause = (trace?.split('\n')[0] ?? 'no cause given').replace(/(auth|token)=[^&\s"]+/g, '$1=…')
+  const cause = (trace?.split('\n')[0] || 'no answer (the connection failed or timed out)').replace(/(auth|token)=[^&\s"]+/g, '$1=…')
   return `${host}: ${cause.slice(0, 200)}`
 }
 

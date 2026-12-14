@@ -119,11 +119,9 @@ async function prepareReply(sock: GroupReader, store: Store, to: string, content
 }
 
 export function failedSend(message: string, uploadError: string): SendResult {
+  if (!message.startsWith('Media upload failed')) return { state: 'unsure', detail: `send failed: ${message}` }
   const why = uploadError ? ` (last upload error, ${uploadError})` : ''
-  const uploadRefused = message.startsWith('Media upload failed')
-  return uploadRefused
-    ? { state: 'not-sent', detail: `WhatsApp's upload servers did not take the file, so nothing was sent${why}` }
-    : { state: 'unsure', detail: `send failed: ${message}${why}` }
+  return { state: 'not-sent', detail: `WhatsApp's upload servers did not take the file, so nothing was sent${why}. Try again in a few minutes` }
 }
 
 async function sendPayload(target: string, content: Record<string, unknown>, { messageId, log = () => {}, record, reply }: PayloadOptions = {}): Promise<SendResult> {

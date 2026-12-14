@@ -16,4 +16,14 @@ describe('upload failures', () => {
     expect(failedSend('Media upload failed on all hosts', 'mmg.whatsapp.net: busy').state).toBe('not-sent')
     expect(failedSend('Timed Out', '').state).toBe('unsure')
   })
+
+  test('an upload error from a recovered attempt is not blamed for a later failure', () => {
+    expect(failedSend('Timed Out', 'mmg.whatsapp.net: busy').detail).toBe('send failed: Timed Out')
+  })
+
+  test('a failure with no stack still gives a cause', () => {
+    for (const trace of [undefined, '']) {
+      expect(uploadErrorOf(JSON.stringify({ msg: 'Error in uploading to mmg.whatsapp.net ', trace }))).toBe('mmg.whatsapp.net: no answer (the connection failed or timed out)')
+    }
+  })
 })
