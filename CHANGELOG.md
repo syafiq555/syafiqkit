@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.585.0
+
+**A design pass no longer fails on the screen it set out to fix.** `uiux` keeps the before capture in the pass folder as its record, and `check-pass.mjs` now grades only check-render runs newer than `--since` (the last edit), so the before run's FAILs stop blocking "PASS COMPLETE". Step 1 also says that a screen inside a shared app shell (header, footer, bottom nav) is measured with `--selector` on its own container from the start, since the shell's own FAILs would otherwise block a change that never touched it. A pass run without `--since` still grades every run, as before.
+
+Update with `claude plugin update syafiqkit@syafiqkit` and start a new session; nothing to regenerate.
+
 ## 1.584.0
 
 **Sending pictures to your own WhatsApp is safer and smarter.** `send_to_self` now takes pictures (PNG, JPEG, GIF, WebP) and short notes only; a PDF or other file goes through the normal send, which asks first, so nothing can slip a document out without your approval. Claude sends at most three pictures per answer, one at a time, and turns a diagram into a picture before sending it. The phone instructions are added only where the WhatsApp tool is linked, so colleagues without it see nothing new.

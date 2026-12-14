@@ -115,7 +115,7 @@ if (screens.length) {
   const good = renders.filter((r) => both(widthsOf(r)) && fresh(r));
   need(good.length > 0, 'check-render', good.length ? `${good.length} report(s)` : renders.length ? 'no fresh phone and desktop run' : 'no report');
 }
-const failing = renders.filter((r) => r.data.exit === 1);
+const failing = renders.filter((r) => r.data.exit === 1 && fresh(r));
 need(failing.length === 0, 'check-render verdicts', failing.length ? `FAIL in ${failing.map((r) => r.path).join(', ')} (fix it; a FAIL outside the change: keep that full-page run outside the pass folder and re-run with --selector on the changed region, design-pass-details.md § Captures)` : 'no FAIL');
 
 if (args.includes('--interactive')) {

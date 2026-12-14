@@ -49,7 +49,7 @@ In an app with components, the screens are copies of the real page on a temporar
 
 ## Pass folder (step 1)
 
-The probe's `--json`, each script's `--out`, `lint.txt`, and each `impeccable` reviewer's report saved as `critique-a.md` and `critique-b.md` all go into the one pass folder. `scripts/check-pass.mjs --help` prints the layout, and step 6's gate reads it.
+The probe's `--json`, each script's `--out`, `lint.txt`, and each `impeccable` reviewer's report saved as `critique-a.md` and `critique-b.md` all go into the one pass folder. `scripts/check-pass.mjs --help` prints the layout, and step 6's gate reads it. The before run belongs here too: with `--since`, check-pass grades only check-render runs newer than the last edit, so a before run's FAILs are the record of what the pass fixed, not a block on it (14/12/2026: two before runs failed a finished pass until this changed). Decide the `--selector` scope for a screen inside a shared app shell at step 1 (§ Captures, "A FAIL outside the change"), so the before and after runs measure the same region.
 
 ## Captures (step 4)
 
