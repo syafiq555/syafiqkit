@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.590.16
+
+**`read-summary` is back under its size limit.** Two chat bullets are now one.
+
 ## 1.590.15
 
 **`read-summary` keeps its last lines in long sessions again.** The chat-check detail from 1.590.14 moved to its reference file.
