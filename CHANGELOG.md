@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.590.18
+
+**`read-summary` helps you think before it drafts.** When a chat asks for your own plan, you get options and a lean first, not a reply to send.
+
 ## 1.590.17
 
 **`read-summary` fits its size limit.** Two lines shortened.

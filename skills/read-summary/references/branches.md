@@ -122,6 +122,8 @@ A storage rule belongs to the storage domain even when a compliance doc lists it
 
 The user's own lines in the chat name the job they took on ("bagi idea", "I'll check"), and that job is the work: read the thread's last lines from the user before drafting anything (the 06/12/2026 miss is under Skill routing above). When none of them names a job, ask.
 
+A message that asks the user to think something through (their arrangement, their plan, their view) is brainstormed with them first, even after they state the reason: "we want to discuss what is best" is said to this session, not to the sender. Lay out the options with your lean, ask the one fact that decides between them, and draft the reply once they have picked (15/12/2026: a reply to the lead was drafted twice over, and the user had to say they wanted to brainstorm).
+
 ## Open items in a task doc {#open-items}
 
 Sections that show what is open: `## Next Steps {#next-steps}`, plus the Quick Start's Blocked line and a grep of the folder's `decisions/` for open markers, since older docs keep some open items there.
