@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.590.30
+
+**store-billing now covers testing a purchase and shipping test builds on Google Play, and ships a release script.** A purchase test gets its own build (a compile-time purchases switch drops the SDK key otherwise) that goes only to the internal track or internal app sharing, never a closed track whose testers pay real money; the tester is ticked under License testing; a brand-new app is "Item not found" until reviewed and Play's automatic protection blocks a sideloaded copy, so internal app sharing or a Play Store emulator is the way in. `skills/store-billing/scripts/play_release.py` builds a Flutter bundle, raises the version code, uploads and publishes from the terminal (internal, closed, internal app sharing, check), reading a `play-release.json` in the app folder, and refuses a purchase build on the wrong track. Claude now drives the Play Console and Google Cloud steps itself and hands over only passwords, CAPTCHAs and oversized uploads. No action beyond the usual update.
+
 ## 1.590.29
 
 **store-billing's console guide now carries what a real Play and RevenueCat setup needed.** Turn on the Pub/Sub API with the Play APIs, give Google Play's notification account Pub/Sub Publisher on the topic, upload the key at once (it went valid in minutes, not 36 hours), give two monthly plans custom package ids, use a V1 secret key for `/v1/subscribers`, and rotate a lost webhook secret. No action beyond the usual update.
