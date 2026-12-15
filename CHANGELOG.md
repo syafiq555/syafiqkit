@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.590.15
+
+**`read-summary` keeps its last lines in long sessions again.** The chat-check detail from 1.590.14 moved to its reference file.
+
 ## 1.590.14
 
 **A chat check now looks at what a text skim misses.** Asked what is waiting in a chat account, `read-summary` opens every chat active in the window, listens to the voice notes and opens the images and slips of open ones, and counts what your own side promised. A first check that skimmed recent text missed an unanswered enquiry and another customer's ID sent to the wrong person.

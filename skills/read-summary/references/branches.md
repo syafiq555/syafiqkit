@@ -8,6 +8,10 @@ A document the work rests on that exists only as a PDF, scan, photo or screensho
 
 ## Investigation details {#investigation}
 
+### A check of what is waiting in a chat account {#chat-check}
+
+Open every chat active in the window, not only the newest few, and in open ones the voice notes, images and slips. Read what the user's own side promised ("will send the receipt"): a last-speaker check counts that as answered. A first check that skimmed recent text missed a three-day-old enquiry and another customer's ID sent to the wrong person (15/12/2026). Many chats is volume, so split them across `haiku` agents, and name any chat or media left unopened. **Tell: your summary says who is waiting, and a voice note or a chat in the window was never opened.**
+
 ### A question that names a past session {#past-session}
 
 Transcripts live in `~/.claude/projects/<repo-path-with-dashes>/*.jsonl`. List the sessions in the named window by their typed user prompts (skip tool results, skill bodies and cross-session messages), pick the one whose prompts share the question's subject words ("claude.md", "mechanism", "structure" point at a doc-structure session, not at a session that merely edited CLAUDE.md), and read that session's last few assistant summaries before answering. The question's vague word ("this mechanism") usually names what that session built, and "is ours like this" asks you to compare it against the thing the working directory owns (asked from `~/.claude`, "our claude.md" is the personal `~/.claude/CLAUDE.md` and its companions, not the other repo's). Ask which session only when two candidates survive that read, and quote each one's opening prompt in the options. Measured 06/12/2026: a headless run found the right session (`d993b994`, index-first task-doc routing), never opened it, and asked the user which of three mechanisms they meant.
