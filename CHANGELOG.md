@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.590.14
+
+**A chat check now looks at what a text skim misses.** Asked what is waiting in a chat account, `read-summary` opens every chat active in the window, listens to the voice notes and opens the images and slips of open ones, and counts what your own side promised. A first check that skimmed recent text missed an unanswered enquiry and another customer's ID sent to the wrong person.
+
 ## 1.590.13
 
 **`headless-watch` no longer pays for a model on a check that needs none.** When the check is a fixed query compared with the last run (a new message in a local store, a row count), its first step now says to write a plain script on its own schedule instead of the runner, which calls Claude every run (about 64 times a day at 15 minutes). The script keeps the same promises: state between runs, a daily "still watching" message, a failure alert after two failed runs, and a test with an empty environment before relying on launchd. Jobs already installed are unchanged.
