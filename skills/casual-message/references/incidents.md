@@ -284,7 +284,7 @@ Measured 06/12/2026: "can ss instead of quote from the quotation", then "can cro
 
 Backs: SKILL.md § Syntax (the Chat quote sentence) and `structured-messages.md#estimates-and-split`.
 
-Measured 15/12/2026: a re-sized estimate posted to the sender's boss in a busy Chat thread was refused three times before it went out. The first draft ended "Just need your ok on the boundary before Friday" ("need someone ok is not a thing"). The second was a plain thread reply though it answered one colleague's numbered list several messages up ("this one got quote in reply ?"). The third gave the figures with no reason ("this one is my own view, and explain why is it calculated like that"). The gchat server's own instructions already said to quote one message in a busy space, and the skill's closing-line rule already covered the ok-ask; both were present and neither fired at drafting, so the quote moved into the step that writes the Chat draft.
+Measured 15/12/2026: a re-sized estimate posted to the sender's boss in a busy Chat thread was refused three times before it went out. The first draft ended "Just need your ok on the boundary before Friday" ("need someone ok is not a thing"). The second was a plain thread reply though it answered one colleague's numbered list several messages up ("this one got quote in reply ?"). The third gave the figures with no reason ("this one is my own view, and explain why is it calculated like that"). Both the quote instruction (gchat server) and the closing-line rule already existed and neither fired at drafting, so the quote moved into the step that writes the Chat draft.
 
 ## Quote instead of an "about X" lead-in {#quote-not-lead-in}
 

@@ -88,7 +88,7 @@ With dates, estimates or a work split, length follows the content rather than th
 
 ## Syntax
 
-`*bold*`, `_italic_`, `~strike~` and links are the same on WhatsApp and in Chat's composer. A draft headed for a Chat send tool follows its Markdown instead: open `references/structured-messages.md#chat-send-markdown` first. Bullets are the exception: on WhatsApp start each with `- `, not `* `, since a line opening with `*` reads as Chat syntax (📖 `references/incidents.md#whatsapp-bullets`). In a busy Chat thread, quote the message a reply answers (`quote`; 📖 `references/incidents.md#estimate-basis-no-ok`).
+`*bold*`, `_italic_`, `~strike~` and links are the same on WhatsApp and in Chat's composer. A draft headed for a Chat send tool follows its Markdown instead: open `references/structured-messages.md#chat-send-markdown` first. Bullets are the exception: on WhatsApp start each with `- `, not `* `, since a line opening with `*` reads as Chat syntax (📖 `references/incidents.md#whatsapp-bullets`). A Chat reply answering one earlier message quotes it (📖 `references/structured-messages.md#chat-send-markdown`).
 
 **A draft for the WhatsApp send tool** (`message_send`) goes out as written, at most 1000 characters: one bubble in the syntax above (each extra one is another prompt). It can tag (`mentions`, `@name` in the text) and quote (`quote`): a draft asking about their photo, list or figure quotes it, even when newest, with no greeting or "about X" (📖 `references/incidents.md#quote-not-lead-in`). A file goes in its own send, draft as caption; a `message_edit` replacement changes only what needs fixing.
 

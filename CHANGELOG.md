@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.590.25
+
+**The Chat quote rule from 1.590.24 now agrees with the older thread rule.** A reply to the newest message in a running thread stays a plain thread reply; one that answers an earlier message in that thread quotes it inside the thread. No action beyond the usual update.
+
 ## 1.590.24
 
 **A Google Chat reply that answers one message in a busy thread now quotes it, and an estimate sent to a decision-maker explains itself.** Before, Claude posted a plain thread reply and could end an estimate with "just need your ok". Now the reply quotes the message it answers, the estimate says it is your own view with the reason behind the figure (what came out, what is reused, what the worst case covers), and it ends on the figures with no approval ask.
