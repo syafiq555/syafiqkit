@@ -32,8 +32,17 @@ One app's build, to copy shapes from. Repo `syafiq555/insighter`, commits `d545c
 1. Play developer account verified (an ID check can take days and blocks app creation).
 2. Payments profile, then a build with the billing library on any track (the merged manifest must carry `com.android.vending.BILLING`), or products can't be created.
 3. Subscription product with its base plans; one-time product for the top-up; license testers.
-4. RevenueCat project, Play service account (up to 36 hours before credentials work), entitlements per tier (the top-up attached to none), an offering, the webhook with signing switched on, real-time developer notifications pointed at RevenueCat.
-5. Server env: secret key and webhook secret; sandbox switch on only while testing with license testers.
+4. RevenueCat project, Play service account (up to 36 hours before credentials work, worst case), entitlements per tier (the top-up attached to none), an offering, the webhook with signing switched on, real-time developer notifications pointed at RevenueCat.
+5. Server env: secret key and webhook secret; sandbox switch on only while testing with license testers. A container that reads env at create time needs recreating, not restarting.
+
+## Measured on a real setup (16/12/2026)
+
+- Enable the **Cloud Pub/Sub API** in the service account's Cloud project with the two Play APIs: RevenueCat's "Connect to Google" otherwise fails with "Google Cloud Pub/Sub API must first be enabled".
+- Play Console's "Send test notification" fails until `google-play-developer-notifications@system.gserviceaccount.com` has **Pub/Sub Publisher** on the topic RevenueCat created.
+- Credentials: the two catalog checks passed at once and purchase validation within minutes. Upload the key right away rather than waiting out the 36 hours.
+- Products can be entered by hand before credentials work (a Play subscription as `product:basePlan`). Two monthly plans can't share the `$rc_monthly` package slot, so give packages custom ids when the app matches packages by product id.
+- A server reading `GET /v1/subscribers` needs a **V1** secret key (the key form asks for the API version).
+- The webhook signing secret shows once; a lost one means "Rotate secret", then update the server in the same sitting.
 
 ## Facts read from vendor docs (13/12/2026)
 

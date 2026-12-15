@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.590.29
+
+**store-billing's console guide now carries what a real Play and RevenueCat setup needed.** Turn on the Pub/Sub API with the Play APIs, give Google Play's notification account Pub/Sub Publisher on the topic, upload the key at once (it went valid in minutes, not 36 hours), give two monthly plans custom package ids, use a V1 secret key for `/v1/subscribers`, and rotate a lost webhook secret. No action beyond the usual update.
+
 ## 1.590.28
 
 **unblock's build lines now say who a decision covers.** A row built from a recorded decision names the plan, tier, role or product the decision applies to, quoted from the decision itself, so a builder no longer applies a one-tier rule to everyone (an Enterprise-only reminder ladder was built for every plan). No action beyond the usual update.
