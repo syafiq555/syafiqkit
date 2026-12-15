@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.590.28
+
+**unblock's build lines now say who a decision covers.** A row built from a recorded decision names the plan, tier, role or product the decision applies to, quoted from the decision itself, so a builder no longer applies a one-tier rule to everyone (an Enterprise-only reminder ladder was built for every plan). No action beyond the usual update.
+
 ## 1.590.27
 
 **The render check's dark-mode test catches system themes and ignores the word "theme" in ordinary links.** A site that follows the visitor's system setting through a script (next-themes with system mode, or a `prefers-color-scheme` check) is now graded in dark too, a link such as "Theme park guide" no longer counts as a theme switch, and a skipped dark run is recorded in `report.json` as `darkSkipped`, not only printed. No action beyond the usual update.
