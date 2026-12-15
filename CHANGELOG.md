@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.590.17
+
+**`read-summary` fits its size limit.** Two lines shortened.
+
 ## 1.590.16
 
 **`read-summary` is back under its size limit.** Two chat bullets are now one.
