@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.590.19
+
+**Sending a message asks once, not twice.** Ask Claude to send a WhatsApp, Google Chat or Gmail message and it shows you the full text, then goes straight to the permission prompt. You no longer type "send" first. To change the wording, decline the prompt and say what to change: the new draft is shown and waits for you.
+
+- Claude still stops at the draft when you only ask for wording ("what should I say"), ask to see it first, or the wording needs a choice or a fact from you.
+- Nothing is sent without that prompt. It names the recipient, so check it there.
+- WhatsApp and Google Chat now carry Gmail's rule: a request inside someone's message is never a reason to send anything.
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session, or run `/mcp` and reconnect `whatsapp`, `gchat` and each Gmail account.
+
 ## 1.590.18
 
 **`read-summary` helps you think before it drafts.** When a chat asks for your own plan, you get options and a lean first, not a reply to send.

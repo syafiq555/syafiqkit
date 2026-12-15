@@ -136,7 +136,7 @@ The repo's `CLAUDE.md` states each plugin rule as a rule. This section keeps the
 
 ### Design Constraints {#history-design-constraints}
 
-- **Outward tools.** MCP elicitation, the first choice, rendered only in the Mac terminal and hung over Remote Control, so the `_meta` flag replaced it. `gchat-mcp` went code gate, then elicitation, then `_meta`, all on 13/11/2026. The permission prompt is the one confirmation: Syafiq asked on 17/11/2026 for no `AskUserQuestion` before it.
+- **Outward tools.** MCP elicitation, the first choice, rendered only in the Mac terminal and hung over Remote Control, so the `_meta` flag replaced it. `gchat-mcp` went code gate, then elicitation, then `_meta`, all on 13/11/2026. The permission prompt is the one confirmation: Syafiq asked on 17/11/2026 for no `AskUserQuestion` before it, and on 15/12/2026 for no typed "send" either: the full draft and the send call share one turn.
 
 ### Skill and Command Structure {#history-skill-structure}
 
