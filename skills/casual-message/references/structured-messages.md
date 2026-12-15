@@ -28,6 +28,8 @@ A decision-maker who isn't in the work day to day may not remember the feature t
 
 **Estimates stay estimates.** Name the assumptions they rest on (inputs arriving on time, an external system behaving as documented) and say when they will firm up. How confident to sound is the sender's to add, not yours. Keep an outside party's deadline apart from the internal target: different numbers, different owners.
 
+**A size sent to a decision-maker is the sender's own view with its basis, and ends on the figures.** Say it is their view, then why the number is what it is in plain words (what came out, what is reused, what the worst case covers), so the reader can judge the cost rather than accept a figure. No closing approval ask ("just need your ok"): the decision-maker acts without being asked, and the ask reads as the sender waiting on sign-off (📖 `incidents.md#estimate-basis-no-ok`).
+
 **A colleague's earlier version in the same thread is the baseline.** Diff yours against it before drafting, carry over whatever yours dropped, and frame the reply as building on theirs; a replacement posted without that reads as overriding them in front of everyone else on the thread.
 
 **Split the work by owner, and estimate only the sender's share.** A teammate's duration is theirs to give, so mark it for them to confirm.

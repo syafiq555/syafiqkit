@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.590.24
+
+**A Google Chat reply that answers one message in a busy thread now quotes it, and an estimate sent to a decision-maker explains itself.** Before, Claude posted a plain thread reply and could end an estimate with "just need your ok". Now the reply quotes the message it answers, the estimate says it is your own view with the reason behind the figure (what came out, what is reused, what the worst case covers), and it ends on the figures with no approval ask.
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
 ## 1.590.23
 
 **A WhatsApp follow-up to a message that tags someone keeps the tag.** Claude used to add a forgotten line by editing your earlier message, as it does in Google Chat. A WhatsApp edit goes out as plain text, though, so the tag turned into the person's raw number. Now Claude sends a short reply quoting that message instead, and edits only messages with no tag.

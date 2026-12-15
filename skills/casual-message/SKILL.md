@@ -88,17 +88,17 @@ With dates, estimates or a work split, length follows the content rather than th
 
 ## Syntax
 
-`*bold*`, `_italic_`, `~strike~` and links are the same on WhatsApp and in Chat's composer. A draft headed for a Chat send tool follows its Markdown instead: open `references/structured-messages.md#chat-send-markdown` first. Bullets are the exception: on WhatsApp start each with `- `, not `* `, since a line opening with `*` reads as Chat syntax (📖 `references/incidents.md#whatsapp-bullets`).
+`*bold*`, `_italic_`, `~strike~` and links are the same on WhatsApp and in Chat's composer. A draft headed for a Chat send tool follows its Markdown instead: open `references/structured-messages.md#chat-send-markdown` first. Bullets are the exception: on WhatsApp start each with `- `, not `* `, since a line opening with `*` reads as Chat syntax (📖 `references/incidents.md#whatsapp-bullets`). In a busy Chat thread, quote the message a reply answers (`quote`; 📖 `references/incidents.md#estimate-basis-no-ok`).
 
 **A draft for the WhatsApp send tool** (`message_send`) goes out as written, at most 1000 characters: one bubble in the syntax above (each extra one is another prompt). It can tag (`mentions`, `@name` in the text) and quote (`quote`): a draft asking about their photo, list or figure quotes it, even when newest, with no greeting or "about X" (📖 `references/incidents.md#quote-not-lead-in`). A file goes in its own send, draft as caption; a `message_edit` replacement changes only what needs fixing.
 
-**Anything the recipient must copy or type exactly (a URL, an event or setting name, a key prefix, a command) goes in code formatting**: single ticks inline, triple ticks on their own lines for a list. The draft sits in a fence, so make that outer fence four ticks to keep the inner triple ticks (📖 `references/incidents.md#code-formatting`).
+**Anything the recipient must copy or type exactly (a URL, an event or setting name, a key prefix, a command) goes in code formatting**: single ticks inline, triple ticks on their own lines for a list. The draft's own fence then takes four ticks (📖 `references/incidents.md#code-formatting`).
 
-Of `gchat-format`'s `## Key Rules`, take only the inline syntax, not its header, table or fence conversions. A message with a table is a document and belongs there.
+From `gchat-format`'s `## Key Rules` take only the inline syntax; a message with a table is a document and belongs there.
 
-**No em dashes.** A spaced hyphen is the same clause break: use a comma or a full stop. A `- ` at a line's start is a bullet. Arithmetic counts too: write money sums in words ("720.49 minus 96.55 = RM 623.94"), never with a hyphen or a Unicode minus `−`.
+**No em dashes.** A spaced hyphen is the same clause break: use a comma or a full stop. A `- ` at a line's start is a bullet. Write money sums in words ("720.49 minus 96.55 = RM 623.94"), never with a hyphen or a Unicode minus `−`.
 
-Prefer a bare URL to a labelled link: it works in both.
+Prefer a bare URL: it works in both.
 
 **The draft goes in one triple-backtick fence, so the sender gets a copy button.** Keep it when a draft is called too formal. Anything said to the sender (a caveat) goes above or below the fence, never inside it. Leave it unfenced only when the sender asks (📖 `references/incidents.md#fence-unfenced`).
 
