@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.590.27
+
+**The render check's dark-mode test catches system themes and ignores the word "theme" in ordinary links.** A site that follows the visitor's system setting through a script (next-themes with system mode, or a `prefers-color-scheme` check) is now graded in dark too, a link such as "Theme park guide" no longer counts as a theme switch, and a skipped dark run is recorded in `report.json` as `darkSkipped`, not only printed. No action beyond the usual update.
+
 ## 1.590.26
 
 **uiux's render check no longer grades a dark mode visitors can never see.** Before, a site whose CSS only defines a `.dark` class (Tailwind `darkMode: ["class"]`) was checked in dark too, by forcing the class, so a site with no theme switch got dark-only contrast failures nobody meets (49 on one Dourr article). Now dark is graded by default only when the page can show it: a dark media query or colour scheme, or a class-based theme the page already wears, a visible theme switch or a theme script. A skipped dark run prints an INFO line, and `--scheme dark` still grades it on request. No action beyond the usual update.

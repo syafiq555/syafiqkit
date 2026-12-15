@@ -12,7 +12,8 @@
 // before measuring, so a state behind clicks (an open modal, a nested confirm, a typed search) is what gets
 // measured; pair it with --selector '[role=dialog]' to measure only that dialog.
 //
-// Widths default to 320,375,768,1280. Scheme defaults to both when the page has a dark theme, else light.
+// Widths default to 320,375,768,1280. Scheme defaults to both when the page has a dark theme a visitor can reach
+// (media query, color-scheme, or a class theme the page wears, switches or scripts), else light; --scheme dark forces it.
 // Exit code 1 when any FAIL is not in --allow, else 0 (2 for a usage or load error). Node 22+, no npm.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
@@ -141,13 +142,14 @@ const failing = all.filter((f) => f.level === 'FAIL' && !allow.includes(f.id));
 const errored = runs.filter((r) => r.error);
 const stepFailed = runs.filter((r) => r.stepError);
 const exitCode = stepFailed.length ? 2 : failing.length ? 1 : errored.length ? 2 : 0;
-const report = { url, at: new Date().toISOString(), outDir, widths, schemes: [...new Set(runs.map((r) => r.scheme))], darkTheme: dark, allow, selector: selector || null, exit: exitCode, runs };
+const darkSkipped = schemeArg === 'both' && Boolean(dark && dark.classBased && !dark.classReachable && !dark.media && !dark.colorScheme);
+const report = { url, at: new Date().toISOString(), outDir, widths, schemes: [...new Set(runs.map((r) => r.scheme))], darkTheme: dark, ...(darkSkipped && { darkSkipped: 'class-based dark theme with no switch, class or theme script on the page; pass --scheme dark to grade it' }), allow, selector: selector || null, exit: exitCode, runs };
 writeFileSync(join(outDir, 'report.json'), JSON.stringify(report, null, 2));
 
 if (asJson) console.log(JSON.stringify(report, null, 2));
 else {
   console.log(`check-render ${url}  (${report.schemes.join('+')}; ${widths.join(', ')}px)`);
-  if (schemeArg === 'both' && dark && dark.classBased && !dark.classReachable && !dark.media && !dark.colorScheme) console.log('INFO dark scheme skipped: the CSS has a class-based dark theme, but nothing on the page turns it on (no dark class now, no theme switch, no theme script). Pass --scheme dark to grade it anyway.');
+  if (darkSkipped) console.log('INFO dark scheme skipped: the CSS has a class-based dark theme, but nothing on the page turns it on (no dark class now, no theme switch, no theme script). Pass --scheme dark to grade it anyway.');
   const ids = [...new Set(all.map((f) => f.id))].sort();
   const pad = (s, n) => String(s).padEnd(n);
   console.log('\n' + pad('id', 16) + pad('level', 7) + pad('width/scheme', 18) + 'count');

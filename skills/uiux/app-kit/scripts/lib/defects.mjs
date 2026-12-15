@@ -32,8 +32,12 @@ export function darkSupport() {
   for (const s of document.styleSheets) { try { walk(s.cssRules); } catch (e) {} }
   const root = document.documentElement;
   const darkNow = /(^|\s)(dark|theme-dark|dark-mode)(\s|$)/.test(root.className) || /dark/.test(root.getAttribute('data-theme') || '') || /dark/.test(root.getAttribute('data-bs-theme') || '');
-  const switchControl = [...document.querySelectorAll('button, [role="switch"], [role="menuitem"], select, a')].some((el) => /\b(dark|light) (mode|theme)\b|\btheme\b|tema gelap/i.test(`${el.getAttribute('aria-label') || ''} ${el.getAttribute('title') || ''} ${el.textContent || ''}`.slice(0, 200)));
-  const themeScript = [...document.querySelectorAll('script:not([src])')].some((el) => /classList\.(add|toggle)\(\s*['"`]dark|setAttribute\(\s*['"`]data-(bs-)?theme|localStorage[^;]{0,80}theme|next-themes/.test(el.textContent || ''));
+  const switchControl = [...document.querySelectorAll('button, [role="switch"], [role="menuitemradio"], [role="menuitem"]')].some((el) => {
+    const named = `${el.getAttribute('aria-label') || ''} ${el.getAttribute('title') || ''}`;
+    const said = `${named} ${(el.textContent || '').slice(0, 80)}`;
+    return /\b(dark|light|night)\s*(mode|theme)\b|\bswitch to (dark|light)\b|\b(toggle|change|switch)\s+(the\s+)?theme\b|\btema gelap\b|\bmod gelap\b/i.test(said) || /^\s*theme\s*$/i.test(named);
+  });
+  const themeScript = [...document.querySelectorAll('script:not([src])')].some((el) => /classList\.(add|toggle)\(\s*['"`]dark|className\s*\+?=\s*['"`][^'"`]*\bdark\b|setAttribute\(\s*['"`]data-(bs-)?theme|localStorage[^;]{0,80}theme|next-themes|prefers-color-scheme:\s*dark|matchMedia\(\s*['"`]\(prefers-color-scheme/.test(el.textContent || ''));
   out.classReachable = out.classBased && (darkNow || switchControl || themeScript);
   return out;
 }
