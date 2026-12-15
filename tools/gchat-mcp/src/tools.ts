@@ -142,6 +142,8 @@ export function pruneDownloads(root: string, now = Date.now()): void {
   }
 }
 
+export const SEND_ALONE = 'Call message_send on its own: a note, card or commit that says this was sent waits until it returns Sent, since a refused send is often reworded.'
+
 export function sendId(space: string, afterMessage: string, msg: { body: string; thread?: string; files: SendFile[]; mentions?: string; quote?: string }): string {
   const parts: unknown[] = [space, afterMessage, msg.body, msg.thread ?? '', msg.files.map((f) => [f.name, f.bytes])]
   if (msg.mentions) parts.push(msg.mentions)
@@ -406,7 +408,7 @@ export function registerTools(
       const preview = sendPreview({ to, space: s, thread: !!thread, body, last, files: attachments })
       const plan = await resolveMentions(chat, s.name, body)
       const quoting = quoted ? [`quoting: ${quoted.label}`] : []
-      return [preview, ...mentionLines(plan, { listMembers: s.spaceType === 'SPACE' }), `recipient: ${label}`, `afterMessage: ${latest?.name ?? 'none'}`, ...quoting].join('\n')
+      return [preview, ...mentionLines(plan, { listMembers: s.spaceType === 'SPACE' }), SEND_ALONE, `recipient: ${label}`, `afterMessage: ${latest?.name ?? 'none'}`, ...quoting].join('\n')
     }),
   )
 

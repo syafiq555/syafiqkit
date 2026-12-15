@@ -68,7 +68,7 @@ describe('message_send_preview', () => {
     const { call, sent } = await connect()
     const { text } = await call('message_send_preview', { space: 'spaces/AAA', text: 'Deploy done' })
     expect(text).toBe(
-      'Send as you to Autorentic (spaces/AAA) [space], as a new top-level message. 1 line, 11 chars. Last message there: Man Hou, 13/11/2026 09:00.\nrecipient: Autorentic\nafterMessage: spaces/AAA/messages/old',
+      'Send as you to Autorentic (spaces/AAA) [space], as a new top-level message. 1 line, 11 chars. Last message there: Man Hou, 13/11/2026 09:00.\nCall message_send on its own: a note, card or commit that says this was sent waits until it returns Sent, since a refused send is often reworded.\nrecipient: Autorentic\nafterMessage: spaces/AAA/messages/old',
     )
     expect(sent).toEqual([])
   })

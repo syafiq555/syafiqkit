@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.590.22
+
+**Claude notes a message as sent only after it has really gone.** When you ask for a message and a note in one go, Claude could write the note before the message was confirmed. If WhatsApp then refused it, because the other person had just typed something new, the note said "told him" about a message nobody got. The WhatsApp, Google Chat and Gmail previews now remind Claude to send first and write the note, card or commit after.
+
+- Nothing changes in how you approve a message: you still see the text, then the permission prompt.
+- Notes written before this update are not corrected. If one says "told them" about a message you declined or that failed, check the chat.
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session, or run `/mcp` and reconnect `whatsapp`, `gchat` and each Gmail account.
+
 ## 1.590.21
 
 **`casual-message` is back under its size limit,** so the one-confirmation rule from 1.590.19 still holds late in a long session. No action beyond the usual update.

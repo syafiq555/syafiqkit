@@ -162,6 +162,8 @@ export function checkChange(store: Store, { chat, id, recipient, was, text }: Ch
   return { jid: target.jid, label, row }
 }
 
+export const SEND_ALONE = 'Call message_send on its own: a note, card or commit that says this was sent waits until it returns Sent, since a refused send is often reworded.'
+
 const previewHeader = (c: { label: string; jid: string; row: MessageRow }, id: string): string[] => [`To: ${c.label} (${c.jid})`, `recipient: ${c.label}`, `id: ${id}`, `was: ${excerptOf(c.row)}`]
 
 function changeReply(result: SendResult, label: string, done: 'Edited' | 'Deleted'): Result {
@@ -336,7 +338,7 @@ export function registerTools(server: McpServer, open: () => Store, prepare: Pre
       const quotedLines = checked.quoteId ? [`quote: ${checked.quoteId}`, `quoting: ${checked.quoting}`] : []
       const tagLines = checked.tagging ? [`tagging: ${checked.tagging}`] : []
       if (checked.reply?.quoted && /^\[(image|video|voice note|document|sticker)/.test(checked.reply.quoted.body)) quotedLines.push('Note: the quoted media shows to the chat as text only.')
-      return text([`To: ${checked.label} (${checked.jid})`, `recipient: ${checked.label}`, `afterMessage: ${checked.newest}`, `nonce: ${crypto.randomUUID().slice(0, 8)}`, ...attachment, ...quotedLines, ...tagLines, checked.file ? 'Caption:' : 'Text:', body || '(none)', '', 'Last messages there:', ...(recent.length ? recent : ['none stored']), '', freshness(store, syncError)].join('\n'))
+      return text([`To: ${checked.label} (${checked.jid})`, SEND_ALONE, `recipient: ${checked.label}`, `afterMessage: ${checked.newest}`, `nonce: ${crypto.randomUUID().slice(0, 8)}`, ...attachment, ...quotedLines, ...tagLines, checked.file ? 'Caption:' : 'Text:', body || '(none)', '', 'Last messages there:', ...(recent.length ? recent : ['none stored']), '', freshness(store, syncError)].join('\n'))
     }),
   )
 

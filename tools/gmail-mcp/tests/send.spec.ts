@@ -39,6 +39,7 @@ describe('email_send_preview', () => {
         '  | Thanks',
         'Files: none',
         'Reply: no, a new conversation.',
+        'Call email_send on its own: a note, card or commit that says this was sent waits until it returns Sent, since a refused send is often reworded.',
         'recipients: to: ana@client.test; cc: boss@client.test; bcc: me@tsb.test',
         `digest: ${p.digest}`,
       ].join('\n'),

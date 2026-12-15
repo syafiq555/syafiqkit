@@ -1,3 +1,6 @@
+import { Client } from '@modelcontextprotocol/sdk/client/index.js'
+import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js'
+import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { afterAll, beforeEach, describe, expect, test } from 'bun:test'
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -5,7 +8,7 @@ import { join } from 'node:path'
 import { extensionFor, packRaw, unpackRaw } from '../src/format.ts'
 import { ingestChats, ingestMessages } from '../src/ingest.ts'
 import { Store } from '../src/store.ts'
-import { checkChange, checkSelfSend, checkSend, excerptOf, messageLine } from '../src/tools.ts'
+import { checkChange, checkSelfSend, checkSend, excerptOf, messageLine, registerTools } from '../src/tools.ts'
 import { messageIdFor } from '../src/sync.ts'
 
 const GROUP = '120363@g.us'
@@ -64,6 +67,21 @@ describe('retention', () => {
 
 describe('send guards', () => {
   beforeEach(() => void ingestMessages(store, [msg('M1', 100, { conversation: 'hai' })]))
+
+  test('the preview says to send alone and record it only after Sent', async () => {
+    const server = new McpServer({ name: 'whatsapp', version: 't' })
+    registerTools(server, () => store)
+    const client = new Client({ name: 't', version: '1' })
+    const [a, b] = InMemoryTransport.createLinkedPair()
+    await Promise.all([server.connect(a), client.connect(b)])
+    const res: any = await client.callTool({ name: 'message_send_preview', arguments: { chat: GROUP, text: 'ok' } })
+    const lines = String(res.content[0].text).split('\n')
+    expect(lines.slice(0, 3)).toEqual([
+      'To: Dev group (120363@g.us)',
+      'Call message_send on its own: a note, card or commit that says this was sent waits until it returns Sent, since a refused send is often reworded.',
+      'recipient: Dev group',
+    ])
+  })
 
   test('a matching preview passes', () => {
     expect(checkSend(store, { chat: GROUP, recipient: 'Dev group', text: 'ok', afterMessage: 'M1' })).toEqual({ jid: GROUP, label: 'Dev group', newest: 'M1' })

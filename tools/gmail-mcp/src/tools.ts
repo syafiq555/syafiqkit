@@ -147,6 +147,8 @@ export interface Composed {
   encodedBytes: number
 }
 
+export const SEND_ALONE = 'Call email_send on its own: a note, card or commit that says this was sent waits until it returns Sent, since a refused send is often reworded.'
+
 export function digestOf(m: Pick<Composed, 'to' | 'cc' | 'bcc' | 'subject' | 'body' | 'threadId' | 'inReplyTo' | 'references'>, files: { name: string; sha: string }[]): string {
   return sha256(JSON.stringify([m.to, m.cc, m.bcc, m.subject, m.body, files.map((f) => [f.name, f.sha]), m.threadId ?? '', m.inReplyTo ?? '', m.references ?? ''])).slice(0, 32)
 }
@@ -449,7 +451,7 @@ export function registerTools(
       } else {
         lines.push('Reply: no, a new conversation.')
       }
-      lines.push(`recipients: ${m.recipients}`, `digest: ${m.digest}`)
+      lines.push(SEND_ALONE, `recipients: ${m.recipients}`, `digest: ${m.digest}`)
       return lines.join('\n')
     }),
   )
