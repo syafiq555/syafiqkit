@@ -94,16 +94,16 @@ With dates, estimates or a work split, length follows the content rather than th
 
 **Anything the recipient must copy or type exactly (a URL, an event or setting name, a key prefix, a command) goes in code formatting**: single ticks inline, triple ticks on their own lines for a list. The draft sits in a fence, so make that outer fence four ticks to keep the inner triple ticks (📖 `references/incidents.md#code-formatting`).
 
-Of `gchat-format`'s `## Key Rules`, take only the inline syntax; ignore its header, table and fence conversions. A message that has you converting a table is a document and belongs there.
+Of `gchat-format`'s `## Key Rules`, take only the inline syntax; ignore its header, table and fence conversions. A message with a table is a document and belongs there.
 
-**No em dashes.** A hyphen with a space on either side is the same clause break and does not satisfy this: use a comma or a full stop. A `- ` at a line's start is a bullet. That holds when the hyphen does arithmetic too (`720.49 - 96.55` reads as a dash to the sender, and some editors turn it into one), so write money sums in words ("720.49 minus 96.55 plus 231.71 = RM 855.65"), and never use a Unicode minus `−`.
+**No em dashes.** A hyphen with a space on either side is the same clause break and does not satisfy this: use a comma or a full stop. A `- ` at a line's start is a bullet. Arithmetic counts too: write money sums in words ("720.49 minus 96.55 = RM 623.94"), never with a hyphen or a Unicode minus `−`.
 
-Where it matters, prefer the plainest form that works in both WhatsApp and Chat: a bare URL rather than a labelled link.
+Prefer a bare URL to a labelled link: it works in both WhatsApp and Chat.
 
-**The draft goes in one triple-backtick fence, so the sender gets a copy button.** The fence is the container, not the register: keep it when a draft is called too formal (headers, a reason per point, a formal close). Anything said to the sender (a caveat, what stays unchanged) goes above or below the fence, never inside it. Leave it unfenced only when the sender asks (📖 `references/incidents.md#fence-unfenced`).
+**The draft goes in one triple-backtick fence, so the sender gets a copy button.** Keep it when a draft is called too formal: the fence is not the register. Anything said to the sender (a caveat, what stays unchanged) goes above or below the fence, never inside it. Leave it unfenced only when the sender asks (📖 `references/incidents.md#fence-unfenced`).
 
 ## Ending the turn
 
-**A message the sender asked to send, through a chat with a send tool, goes out in the same turn: show it whole in the reply, then call the preview and the send.** One ask to send, reply or tell covers the follow-ups in that conversation. The send tool's permission prompt is the one confirmation, and declining it is how the sender asks for a change, so never wait for a typed "send". Stop at the draft only when they asked for wording alone ("what should I say"), asked to see it first or will send it themselves, when the words hang on something they must settle (a choice, a fact, a figure), or after a declined prompt: show the changed draft and let them answer. **Tell: your reply ends "reply send and I'll send it".**
+**A message the sender asked to send, where a send tool reaches the chat, goes out in the same turn: show it whole in the reply, then call the preview and the send.** One ask covers the follow-ups in that conversation. The permission prompt is the one confirmation, so never wait for a typed "send". Stop at the draft only when they asked for wording alone ("what should I say") or to see it first, will send it themselves, must settle a choice or fact in it, or just declined the prompt (show the changed draft and wait). **Tell: your reply ends "reply send and I'll send it".**
 
 **A draft the sender pastes ends the turn.** A skill or tool call queued after it (a `/done`, a commit, the rest of a wrap-up) buries words they still have to paste, so start that next step when they reply. If the chain must continue, restate the draft word for word as the last thing in the final reply (`references/incidents.md#ends-the-turn`). **Tell: your draft is followed by a `Skill` or `Agent` call in the same message.**

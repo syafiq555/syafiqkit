@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.590.20
+
+**`casual-message` is back under its size limit,** so the one-confirmation rule from 1.590.19 still holds late in a long session. No action beyond the usual update.
+
 ## 1.590.19
 
 **Sending a message asks once, not twice.** Ask Claude to send a WhatsApp, Google Chat or Gmail message and it shows you the full text, then goes straight to the permission prompt. You no longer type "send" first. To change the wording, decline the prompt and say what to change: the new draft is shown and waits for you.
