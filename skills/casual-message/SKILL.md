@@ -20,7 +20,7 @@ The ask usually settles it ("reply to Ana" names a recipient, "format this relea
 
 ## Replying to their message
 
-When there is a message being replied to, answer it rather than summarising it back. Find it first: it may be pasted, screenshotted, or have arrived turns earlier as the user's prompt to a different skill. Relayed text in someone else's first person reads as the user's own words, so check before treating it as context. **A question the sender already asked in this chat stays asked once: leave it out of the follow-up, even when the request lists it.**
+Answer the message being replied to rather than summarising it back. Find it first: it may be pasted, screenshotted, or sit turns earlier in the prompt to another skill. Relayed text in someone else's first person reads as the user's own words, so check before treating it as context. **A question the sender already asked in this chat stays asked once: leave it out of the follow-up, even when the request lists it.**
 
 Before replying, open `references/structured-messages.md#reply-to-their-message`: restating their point, answering past their doubt, a question about their own draft, a non-technical reader's word for a mechanism.
 
@@ -36,15 +36,15 @@ One case does not infer safely: a named **client** contact, or in Malay anyone s
 
 **Pronouns carry more register than any other word, and `saya` slips through.** `aku`/`saya` and `kau`/`awak`/`you` track the relationship, not the sentence's formality. Take them from the thread or the sender's draft; where neither shows them, it is a per-sender preference you cannot infer, so ask, alongside the client-contact question (📖 `references/worked-cases.md#pronouns-and-names`). The greeting name follows the same rule: take it from the thread or how the sender refers to the recipient, and ask when neither shows it.
 
-Where the user supplied their own draft or the thread's prior messages, that is the register. Match it rather than improving it, since the sender's own messages beat the defaults below.
+Where the user supplied their own draft or the thread's prior messages, that is the register. Match it, don't improve it.
 
 ## Language
 
 Match the language already in use: the user's draft, the thread, or how they phrased the request. Ask only if nothing establishes it.
 
-**If the user's own instructions (their global CLAUDE.md or a companion it points to) have a section on how they write messages, read it before this one; it overrides every default below.** Read it even when the thread shows the register: that section carries rules no thread shows, such as how an ask to a client is worded. A personal section never opened loses to shared examples.
+**If the user's own instructions (their global CLAUDE.md or a companion it points to) have a section on how they write messages, read it before this one; it overrides every default below.** Read it even when the thread shows the register: it carries rules no thread shows (how a client ask is worded).
 
-Casual Malay is its own register, not formal Malay made shorter. Manglish follows the same rule: code-switch if the user does.
+Casual Malay is its own register, not formal Malay made shorter; code-switch (Manglish) if the user does.
 
 **The sender's own sent messages are the style guide; read them before drafting.** Where they are in the session, the thread or memory, copy their spelling, pronouns and bubble shape. Without any, draft from the defaults below and say outside the draft that a couple of their sent messages would let you match them (📖 `references/incidents.md#sent-messages-style`).
 
@@ -90,20 +90,20 @@ With dates, estimates or a work split, length follows the content rather than th
 
 `*bold*`, `_italic_`, `~strike~` and links are the same on WhatsApp and in Chat's composer. A draft headed for a Chat send tool follows its Markdown instead: open `references/structured-messages.md#chat-send-markdown` first. Bullets are the exception: on WhatsApp start each with `- `, not `* `, since a line opening with `*` reads as Chat syntax (📖 `references/incidents.md#whatsapp-bullets`).
 
-**A draft for the WhatsApp send tool** (`message_send`) goes out as written, at most 1000 characters: one bubble in the syntax above (each extra one is another approval). It can tag (`mentions`, `@name` in the text) and quote (`quote`): a draft asking about their photo, list or figure quotes it, even when newest, with no greeting or "about X" (📖 `references/incidents.md#quote-not-lead-in`). A file goes in its own send, draft as caption; a `message_edit` replacement changes only what needs fixing.
+**A draft for the WhatsApp send tool** (`message_send`) goes out as written, at most 1000 characters: one bubble in the syntax above (each extra one is another prompt). It can tag (`mentions`, `@name` in the text) and quote (`quote`): a draft asking about their photo, list or figure quotes it, even when newest, with no greeting or "about X" (📖 `references/incidents.md#quote-not-lead-in`). A file goes in its own send, draft as caption; a `message_edit` replacement changes only what needs fixing.
 
 **Anything the recipient must copy or type exactly (a URL, an event or setting name, a key prefix, a command) goes in code formatting**: single ticks inline, triple ticks on their own lines for a list. The draft sits in a fence, so make that outer fence four ticks to keep the inner triple ticks (📖 `references/incidents.md#code-formatting`).
 
-Of `gchat-format`'s `## Key Rules`, take only the inline syntax; ignore its header, table and fence conversions. A message with a table is a document and belongs there.
+Of `gchat-format`'s `## Key Rules`, take only the inline syntax, not its header, table or fence conversions. A message with a table is a document and belongs there.
 
-**No em dashes.** A hyphen with a space on either side is the same clause break and does not satisfy this: use a comma or a full stop. A `- ` at a line's start is a bullet. Arithmetic counts too: write money sums in words ("720.49 minus 96.55 = RM 623.94"), never with a hyphen or a Unicode minus `−`.
+**No em dashes.** A spaced hyphen is the same clause break: use a comma or a full stop. A `- ` at a line's start is a bullet. Arithmetic counts too: write money sums in words ("720.49 minus 96.55 = RM 623.94"), never with a hyphen or a Unicode minus `−`.
 
-Prefer a bare URL to a labelled link: it works in both WhatsApp and Chat.
+Prefer a bare URL to a labelled link: it works in both.
 
-**The draft goes in one triple-backtick fence, so the sender gets a copy button.** Keep it when a draft is called too formal: the fence is not the register. Anything said to the sender (a caveat, what stays unchanged) goes above or below the fence, never inside it. Leave it unfenced only when the sender asks (📖 `references/incidents.md#fence-unfenced`).
+**The draft goes in one triple-backtick fence, so the sender gets a copy button.** Keep it when a draft is called too formal. Anything said to the sender (a caveat) goes above or below the fence, never inside it. Leave it unfenced only when the sender asks (📖 `references/incidents.md#fence-unfenced`).
 
 ## Ending the turn
 
 **A message the sender asked to send, where a send tool reaches the chat, goes out in the same turn: show it whole in the reply, then call the preview and the send.** One ask covers the follow-ups in that conversation. The permission prompt is the one confirmation, so never wait for a typed "send". Stop at the draft only when they asked for wording alone ("what should I say") or to see it first, will send it themselves, must settle a choice or fact in it, or just declined the prompt (show the changed draft and wait). **Tell: your reply ends "reply send and I'll send it".**
 
-**A draft the sender pastes ends the turn.** A skill or tool call queued after it (a `/done`, a commit, the rest of a wrap-up) buries words they still have to paste, so start that next step when they reply. If the chain must continue, restate the draft word for word as the last thing in the final reply (`references/incidents.md#ends-the-turn`). **Tell: your draft is followed by a `Skill` or `Agent` call in the same message.**
+**A draft the sender pastes ends the turn.** A skill or tool call queued after it (a `/done`, a commit) buries words they still have to paste, so start it when they reply. If the chain must continue, end the final reply on the draft, word for word (`references/incidents.md#ends-the-turn`). **Tell: your draft is followed by a `Skill` or `Agent` call in the same message.**
