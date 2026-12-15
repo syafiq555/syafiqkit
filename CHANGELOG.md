@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.590.32
+
+**store-billing now lists the Play setup forms that gate a closed test's review, and product-still can make Google Play screenshots from an Android emulator.** The forms list carries the traps a real run hit: the enforced order (sign-in details, then target audience, then data safety), the "full access" box and the partner-device testing switch that is on by default, the contact details' second "Publish change?" confirm that otherwise saves nothing, service providers not counting as shared, and the microphone foreground-service video. The new product-still reference covers seeding a fictional demo account, reaching a local server from the emulator, a clean status bar through demo mode, framing into 1080x1920 store images under Play's 20% text rule, and reordering uploaded screenshots. No action beyond the usual update.
+
 ## 1.590.31
 
 **side-domain now puts a live public page into Google Search Console and Bing.** A new reference walks the proven click path: a URL-prefix property on the owner's own Google account, the verification tag put on the live page and checked with curl before Verify is pressed, a test that fails the build if a redesign drops the tag, the sitemap and indexing requests, and Bing's import from Search Console with no second tag. The go-live check for client sites points to the same steps. No action beyond the usual update.

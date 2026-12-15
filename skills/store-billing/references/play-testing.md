@@ -60,6 +60,18 @@ License-tester subscriptions renew every 5 minutes and lapse after about six ren
 
 The key file and the service account live outside the repo. It runs on Python 3.10+ with `google-api-python-client` and `google-auth` installed, ideally in a venv of their own (`python3 -m venv ~/.venvs/play-publisher && ~/.venvs/play-publisher/bin/pip install google-api-python-client google-auth`). `check` is the only target safe to run without the user's go-ahead: the others publish.
 
+## The setup forms before a closed test's review {#app-setup-forms}
+
+Google will not review a closed or production release until the dashboard's "Finish setting up your app" list is complete: privacy policy, sign-in details, ads, content rating, target audience, data safety, government apps, financial features, health, trader status, category and contacts, store listing. Traps that cost time on a real run:
+
+- **Order is enforced.** Sign in details must be saved before Target audience, and Target audience before Data safety will save (its draft keeps meanwhile).
+- **Sign in details** refuses to add an account until "provide full access to all features" is ticked. Its "Google and trusted partner devices" testing switch is on by default: turn it off when automated runs on that login could spend a paid account (an app whose demo account carries real provider keys). The password is typed by the user, never by the agent.
+- **Store settings' contact details** ask a second "Publish change?" confirm; without it nothing saves and no error shows. Reload the page to check any Play save.
+- **Data safety:** a service provider processing data for you is not "shared". The deletion URL must answer 200 for a signed-out visitor.
+- **Content rating** needs the IARC terms box ticked before the questions; a store that sells digital goods answers yes to purchases and gets an In-App Purchases label.
+- **A `FOREGROUND_SERVICE_*` permission** gets its own App content declaration once the bundle is uploaded. Microphone needs "Background audio input" plus a YouTube link (unlisted works) to a screen recording showing the notification, the screen turning off and the recording still running on return.
+- **The store listing** asks an AI-asset declaration on save; real screenshots and a drawn graphic are "Don't label".
+
 ## Who does the console work
 
 Play Console, Google Cloud and Google Groups steps are browser work the agent drives itself. Hand over only what it may not or cannot do: a password, a CAPTCHA, an upload over the browser tool's size limit (drag from Finder, or use the script), and any step that publishes or sends something, which gets the user's yes first. Handing a click-by-click list back to the user made them ask "help me" three times in one night.

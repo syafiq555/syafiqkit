@@ -40,7 +40,7 @@ Shoot at `deviceScaleFactor: 2`, with demo data, never a real customer's account
 
 - **A Playwright suite with a demo seed or signed-in storage state**: a throwaway spec that reuses them, deleted afterwards (check `git status` before and after). The web traps (an old build served, dev overlays, fixture names that look fake) are in 📖 `../motion-clip/references/capture-web-ui.md`.
 - **A web app with no suite**: a short Playwright script in the work folder (`npm i playwright && npx playwright install chromium`), signed in with a demo account the team provides. Borrowing another project's install works for `render.cjs` through `PLAYWRIGHT_DIR`, but an `.mjs` script resolves `import 'playwright'` from its own folder only (ES modules ignore `NODE_PATH`), so symlink both `playwright` and `playwright-core` into the work folder's `node_modules`.
-- **A mobile app**: golden tests (📖 `../motion-clip/references/capture-real-ui.md`), or simulator screenshots signed in as a team demo account.
+- **A mobile app**: golden tests (📖 `../motion-clip/references/capture-real-ui.md`), or simulator screenshots signed in as a team demo account. Google Play screenshots from an Android emulator (clean status bar, local server, framing, upload order): 📖 `references/android-store-screenshots.md`.
 - **No demo data and no demo login**: stop and ask. Inventing data in the UI, or shooting a real account, is the one thing this skill must not do.
 - **A mock-up of a change not built yet, for a team thread** (a background behind a photo, a campaign ribbon): the real card with only the proposal added, captioned as an example, never client-facing. Open the thread's reference attachments first and cut out a real product photo; 📖 `references/live-card-mockup.md`.
 
