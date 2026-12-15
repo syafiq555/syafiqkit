@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.590.23
+
+**A WhatsApp follow-up to a message that tags someone keeps the tag.** Claude used to add a forgotten line by editing your earlier message, as it does in Google Chat. A WhatsApp edit goes out as plain text, though, so the tag turned into the person's raw number. Now Claude sends a short reply quoting that message instead, and edits only messages with no tag.
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session, or run `/mcp` and reconnect `whatsapp`.
+
 ## 1.590.22
 
 **Claude notes a message as sent only after it has really gone.** When you ask for a message and a note in one go, Claude could write the note before the message was confirmed. If WhatsApp then refused it, because the other person had just typed something new, the note said "told him" about a message nobody got. The WhatsApp, Google Chat and Gmail previews now remind Claude to send first and write the note, card or commit after.
