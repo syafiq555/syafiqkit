@@ -21,7 +21,7 @@ The item most often missed is the first: a site built behind "discourage search 
 | Backups | Where the database and uploaded files are copied, how often, how long kept | A database dump alone loses every uploaded image |
 | Handover | Client briefed on the backend, a user guide, a sheet of master access, warranty start date | These are usually the business side's items; list them, don't do them |
 
-After indexing is switched on, submit the sitemap in Search Console; it needs whoever owns the client's Google account.
+After indexing is switched on, submit the sitemap in Search Console; it needs whoever owns the client's Google account. The click path (URL-prefix property, the tag live before Verify, indexing requests, Bing's import): 📖 `../../side-domain/references/search-engines.md`.
 
 ## WordPress and WooCommerce
 

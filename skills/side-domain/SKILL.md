@@ -53,6 +53,8 @@ Check each claim with `curl` from this Mac, never from the server: `curl -s -o /
 - search hiding is unchanged (`robots.txt`, `noindex`) unless the owner chose to open it
 - the login page loads, and anyone with an open admin session knows to sign in again: cookies are per host
 
+**Once the page should be found** (hiding off), put it into Google Search Console and Bing on the owner's own Google account: the verification tag goes live before Verify is pressed, and a test pins it so a redesign cannot lapse it. 📖 `references/search-engines.md`.
+
 ## 4. R2, only when the app stores uploads
 
 📖 `references/r2.md` for the click path, collecting the keys (never through the chat), the write proof, the file copy and the disk switch.

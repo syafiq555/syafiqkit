@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.590.31
+
+**side-domain now puts a live public page into Google Search Console and Bing.** A new reference walks the proven click path: a URL-prefix property on the owner's own Google account, the verification tag put on the live page and checked with curl before Verify is pressed, a test that fails the build if a redesign drops the tag, the sitemap and indexing requests, and Bing's import from Search Console with no second tag. The go-live check for client sites points to the same steps. No action beyond the usual update.
+
 ## 1.590.30
 
 **store-billing now covers testing a purchase and shipping test builds on Google Play, and ships a release script.** A purchase test gets its own build (a compile-time purchases switch drops the SDK key otherwise) that goes only to the internal track or internal app sharing, never a closed track whose testers pay real money; the tester is ticked under License testing; a brand-new app is "Item not found" until reviewed and Play's automatic protection blocks a sideloaded copy, so internal app sharing or a Play Store emulator is the way in. `skills/store-billing/scripts/play_release.py` builds a Flutter bundle, raises the version code, uploads and publishes from the terminal (internal, closed, internal app sharing, check), reading a `play-release.json` in the app folder, and refuses a purchase build on the wrong track. Claude now drives the Play Console and Google Cloud steps itself and hands over only passwords, CAPTCHAs and oversized uploads. No action beyond the usual update.
