@@ -30,6 +30,11 @@ export function darkSupport() {
     }
   };
   for (const s of document.styleSheets) { try { walk(s.cssRules); } catch (e) {} }
+  const root = document.documentElement;
+  const darkNow = /(^|\s)(dark|theme-dark|dark-mode)(\s|$)/.test(root.className) || /dark/.test(root.getAttribute('data-theme') || '') || /dark/.test(root.getAttribute('data-bs-theme') || '');
+  const switchControl = [...document.querySelectorAll('button, [role="switch"], [role="menuitem"], select, a')].some((el) => /\b(dark|light) (mode|theme)\b|\btheme\b|tema gelap/i.test(`${el.getAttribute('aria-label') || ''} ${el.getAttribute('title') || ''} ${el.textContent || ''}`.slice(0, 200)));
+  const themeScript = [...document.querySelectorAll('script:not([src])')].some((el) => /classList\.(add|toggle)\(\s*['"`]dark|setAttribute\(\s*['"`]data-(bs-)?theme|localStorage[^;]{0,80}theme|next-themes/.test(el.textContent || ''));
+  out.classReachable = out.classBased && (darkNow || switchControl || themeScript);
   return out;
 }
 

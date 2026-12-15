@@ -129,7 +129,7 @@ async function run(width, scheme) {
 try {
   if (schemeArg !== 'dark') for (const w of widths) await run(w, 'light');
   if (!loadError) {
-    const wantDark = schemeArg === 'dark' || (schemeArg === 'both' && dark && (dark.media || dark.colorScheme || dark.classBased));
+    const wantDark = schemeArg === 'dark' || (schemeArg === 'both' && dark && (dark.media || dark.colorScheme || dark.classReachable));
     if (wantDark) for (const w of widths) await run(w, 'dark');
   }
 } finally { await browser.close(); }
@@ -147,6 +147,7 @@ writeFileSync(join(outDir, 'report.json'), JSON.stringify(report, null, 2));
 if (asJson) console.log(JSON.stringify(report, null, 2));
 else {
   console.log(`check-render ${url}  (${report.schemes.join('+')}; ${widths.join(', ')}px)`);
+  if (schemeArg === 'both' && dark && dark.classBased && !dark.classReachable && !dark.media && !dark.colorScheme) console.log('INFO dark scheme skipped: the CSS has a class-based dark theme, but nothing on the page turns it on (no dark class now, no theme switch, no theme script). Pass --scheme dark to grade it anyway.');
   const ids = [...new Set(all.map((f) => f.id))].sort();
   const pad = (s, n) => String(s).padEnd(n);
   console.log('\n' + pad('id', 16) + pad('level', 7) + pad('width/scheme', 18) + 'count');

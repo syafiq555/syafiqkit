@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.590.26
+
+**uiux's render check no longer grades a dark mode visitors can never see.** Before, a site whose CSS only defines a `.dark` class (Tailwind `darkMode: ["class"]`) was checked in dark too, by forcing the class, so a site with no theme switch got dark-only contrast failures nobody meets (49 on one Dourr article). Now dark is graded by default only when the page can show it: a dark media query or colour scheme, or a class-based theme the page already wears, a visible theme switch or a theme script. A skipped dark run prints an INFO line, and `--scheme dark` still grades it on request. No action beyond the usual update.
+
 ## 1.590.25
 
 **The Chat quote rule from 1.590.24 now agrees with the older thread rule.** A reply to the newest message in a running thread stays a plain thread reply; one that answers an earlier message in that thread quotes it inside the thread. No action beyond the usual update.
