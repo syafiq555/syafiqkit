@@ -69,8 +69,12 @@ Google will not review a closed or production release until the dashboard's "Fin
 - **Store settings' contact details** ask a second "Publish change?" confirm; without it nothing saves and no error shows. Reload the page to check any Play save.
 - **Data safety:** a service provider processing data for you is not "shared". The deletion URL must answer 200 for a signed-out visitor.
 - **Content rating** needs the IARC terms box ticked before the questions; a store that sells digital goods answers yes to purchases and gets an In-App Purchases label.
-- **A `FOREGROUND_SERVICE_*` permission** gets its own App content declaration once the bundle is uploaded. Microphone needs "Background audio input" plus a YouTube link (unlisted works) to a screen recording showing the notification, the screen turning off and the recording still running on return.
+- **A `FOREGROUND_SERVICE_*` permission** gets its own App content declaration once the bundle is uploaded. Microphone needs "Background audio input" plus a YouTube link (unlisted works) to a screen recording showing the notification, the screen turning off and the recording still running on return. The agent can upload it itself: YouTube Studio's upload dialog has a hidden file input the browser tool's file upload fills; set "not made for kids" and Unlisted. A vertical video gets a `/shorts/` link, which Play accepted (fallback `youtube.com/watch?v=<id>`). A tick here with no Save is gone on leaving the page, so a doc saying "already ticked" proves nothing until a reload shows it.
 - **The store listing** asks an AI-asset declaration on save; real screenshots and a drawn graphic are "Don't label".
+
+## Sending the closed test for review {#send-for-review}
+
+Every Save (a form, the closed-track release's "Preview and confirm") only queues the change on **Publishing overview**; a never-published app has no separate rollout click. Its "Submit N changes for review" sends everything queued at once, the track's full rollout included, and cannot be withdrawn, so list the queued rows (the page's Changes table) to the user and get their yes before clicking. The page opens with a three-slide intro tour to click through first. Google says review usually takes up to 7 days; with Managed publishing off, the release goes live on approval, and only then does the opt-in link work for testers.
 
 ## Who does the console work
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.590.33
+
+**store-billing now covers sending a Play closed test to Google for review.** Every Save only queues a change on Publishing overview, and its "Submit N changes for review" sends them all at once, the track's rollout included, with no way back, so Claude lists the queued changes and asks first. The microphone foreground-service video can be uploaded to YouTube by Claude itself (Unlisted, not made for kids; a Shorts link is accepted), and a ticked box with no Save is lost, so a form counts as done only after a reload shows it. No action beyond the usual update.
+
 ## 1.590.32
 
 **store-billing now lists the Play setup forms that gate a closed test's review, and product-still can make Google Play screenshots from an Android emulator.** The forms list carries the traps a real run hit: the enforced order (sign-in details, then target audience, then data safety), the "full access" box and the partner-device testing switch that is on by default, the contact details' second "Publish change?" confirm that otherwise saves nothing, service providers not counting as shared, and the microphone foreground-service video. The new product-still reference covers seeding a fictional demo account, reaching a local server from the emulator, a clean status bar through demo mode, framing into 1080x1920 store images under Play's 20% text rule, and reordering uploaded screenshots. No action beyond the usual update.
