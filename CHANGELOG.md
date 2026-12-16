@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.590.38
+
+**The private-notes line added to `/read-summary` in 1.590.37 is shorter**, so more of the skill survives a long session. No action beyond the usual update.
+
 ## 1.590.37
 
 **`/read-summary` now looks in your private notes when you ask it to check a chat with someone.** Before summarising, advising or drafting, it searches `~/.claude/notes` for the person's name. A check of one chat had skipped a note saying a download page did not work, and the reply sent after it gave that step without the warning. No action beyond the usual update.
