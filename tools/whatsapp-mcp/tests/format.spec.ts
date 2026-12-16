@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { describe as describeMessage, localTime, parseWhen, phoneOf, seconds, terms } from '../src/format.ts'
+import { describe as describeMessage, localTime, mediaPart, parseWhen, phoneOf, seconds, terms } from '../src/format.ts'
 
 describe('describeMessage', () => {
   test('plain and extended text', () => {
@@ -9,6 +9,8 @@ describe('describeMessage', () => {
   test('media keeps its caption, and a bare voice note is labelled', () => {
     expect(describeMessage({ imageMessage: { caption: 'invoice' } })?.body).toBe('[image] invoice')
     expect(describeMessage({ audioMessage: {} })?.body).toBe('[voice note]')
+    expect(describeMessage({ ptvMessage: { seconds: 12 } })).toEqual({ kind: 'video note', body: '[video note]' })
+    expect(mediaPart({ ptvMessage: { seconds: 12 } })).toEqual({ ptvMessage: { seconds: 12 } })
     expect(describeMessage({ documentMessage: { fileName: 'quote.pdf' } })?.body).toBe('[document] quote.pdf')
   })
   test('unwraps disappearing and view-once wrappers', () => {

@@ -6,6 +6,7 @@ const WRAPPERS = ['ephemeralMessage', 'viewOnceMessage', 'viewOnceMessageV2', 'd
 const MEDIA: [key: string, label: string, caption: string][] = [
   ['imageMessage', 'image', 'caption'],
   ['videoMessage', 'video', 'caption'],
+  ['ptvMessage', 'video note', ''],
   ['documentMessage', 'document', 'fileName'],
   ['audioMessage', 'voice note', ''],
   ['stickerMessage', 'sticker', ''],
@@ -146,7 +147,7 @@ export function chatKind(jid: string): 'group' | 'dm' | 'other' {
   return 'other'
 }
 
-const DOWNLOADABLE = ['imageMessage', 'videoMessage', 'documentMessage', 'audioMessage', 'stickerMessage']
+const DOWNLOADABLE = ['imageMessage', 'videoMessage', 'ptvMessage', 'documentMessage', 'audioMessage', 'stickerMessage']
 
 export function mediaPart(message: Msg): Record<string, unknown> | null {
   const m = unwrap(message)
