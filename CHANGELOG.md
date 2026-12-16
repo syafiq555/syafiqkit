@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.590.39
+
+**`/read-summary` is back inside its size limit**, so none of it is dropped in a long session. No action beyond the usual update.
+
 ## 1.590.38
 
 **The private-notes line added to `/read-summary` in 1.590.37 is shorter**, so more of the skill survives a long session. No action beyond the usual update.
