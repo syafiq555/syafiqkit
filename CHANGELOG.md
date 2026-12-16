@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.590.50
+
+**`/reverse-engineer` now tries the window you are already logged into first.** When it has to open a new one, it says why and offers the other way, instead of just asking you to log in again.
+
 ## 1.590.49
 
 **`/reclaim-disk` now checks the exact delete list against your projects' settings and scripts.** A looser search missed some names, and six empty test databases that projects still expected were deleted and had to be recreated. It also finishes a batch you approved once the reason for pausing it is gone, instead of waiting to be asked. Run `claude plugin update syafiqkit@syafiqkit` to pick it up.
