@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.590.43
+
+**`/motion-clip` can now fetch Pixabay music itself**: it reads the track list through your Chrome, downloads two or three, and lets you hear each one under the film before you pick. Before, you had to download the file yourself. **The WhatsApp tool now says up front that videos go out without HD and that it cannot post a Status**, so a sharp copy or a Status post is sent from the phone. **`/casual-message` knows a Status caption is one plain paragraph**, since Status shows bold and lists as raw symbols and its links can't be tapped. Run `claude plugin update syafiqkit@syafiqkit`, then restart the WhatsApp server (`/mcp`) to pick up its new wording.
+
 ## 1.590.42
 
 **A few words cut from `/casual-message`** to bring it under its size limit. No action beyond the usual update.

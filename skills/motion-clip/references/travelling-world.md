@@ -47,7 +47,7 @@ One thing leads at a time ("emil-choreograph"): the typed line finishes before t
 
 ## Sound {#sound}
 
-- A real licensed track beats the generated bed. Pixabay blocks scripted downloads; the user downloads the file (or you click Download in their Chrome when they ask), or use the generated bed (`real-track.md` has the licence checks). Before choosing, open the track page: a "Content ID" label means a platform can flag it for ads; note any "AI generated" label. Record the track and its page in the clip README.
+- A real licensed track beats the generated bed. Pixabay's pages block scripts but its MP3s download directly once the user's Chrome reads their URLs (`real-track.md` has the route and the licence checks, Content ID and "AI generated" included); otherwise use the generated bed. Record the track and its page in the clip README.
 - Cut it so its drop lands on a dive: find the energy step with a 50 ms RMS read, set the offset to `drop - dive time`, and put every cut on the track's beat grid (measure the period; one track ran 0.63 s).
 - `score.py --track=` lays taps, whooshes, chimes and typing `clicks` over it and ducks it under the voice. Put whooshes on travels, a tap on each card lift and press, a chime on the tick, and a click for every second typed character.
 
