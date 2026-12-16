@@ -100,6 +100,10 @@ A shared base class holds three things:
 | An action the screen never offers succeeds through a tool | The guard was in the screen or in a resource flag, not the service | Refuse in the tool by status, and test one record per refused status |
 | A day's records are missing or extra | Dates were read in UTC | Parse the day in the owner's zone, then convert; make the end the start of the next day |
 | A page repeats or drops rows | The sort ties | End every sort in `id` |
+| Claude reports a change that never happened | It misspelt an argument; unknown ones are dropped without a word | In the base class, compare the arguments with the tool's schema and refuse unknown names, listing the real ones |
+| Files have to go in or out | Base64 through the conversation costs the whole file in tokens | A tool returns a `curl` command holding a random code kept in the cache: one use, 10 minutes, dead once the Claude token is revoked. Not a Laravel signed URL before checking `composer audit`: 12.x below 12.72 had expiry bypasses |
+| `/mcp` answers 500 to a signed-in browser session | `currentAccessToken()` is a `TransientToken`, which has no key for the rate limiter | A middleware between `auth:sanctum` and the throttle that accepts only a stored Claude token |
+| Composer refuses every `laravel/mcp` 1.x "affected by security advisories" | An old `laravel/boost` in the lock blocks the fixed releases | Require the newest `laravel/mcp` and `laravel/boost` together, in one `composer update` of both; never switch the advisory check off |
 | A transcript or note with one huge line breaks paging | A page is cut between lines only | Split long lines first, and test text without spaces |
 
 ## Tests {#tests}

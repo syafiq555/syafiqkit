@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.591.2
+
+**`/claude-access` knows five more things that went wrong on its third app.** An AI retries, so tools must refuse a record that already exists before they check any limit. A model given figures that do not add up changed one by itself, so the tool does the adding. Misspelt arguments are refused instead of ignored, files travel by one-time codes, and two package and sign-in traps have their fixes. Run `claude plugin update syafiqkit@syafiqkit` to get it.
+
 ## 1.591.1
 
 **`/claude-access` now fits apps that differ from the one it was written from.** Walking through it against a second Laravel app found gaps: the MCP package can be installed for development only and vanish on the live server, people may mint their own tokens with chosen abilities, and the app may already redirect signed-out visitors. It covers all three now, shows the server class, works for PHPUnit as well as Pest, and asks which actions stay out (filing, payments, messages) before building. To use it, say "let Claude read my app"; it needs Laravel with Sanctum. Nothing built with 1.591.0 needs redoing.
