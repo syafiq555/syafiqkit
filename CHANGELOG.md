@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.590.37
+
+**`/read-summary` now looks in your private notes when you ask it to check a chat with someone.** Before summarising, advising or drafting, it searches `~/.claude/notes` for the person's name. A check of one chat had skipped a note saying a download page did not work, and the reply sent after it gave that step without the warning. No action beyond the usual update.
+
 ## 1.590.36
 
 **`/done` and `/ship` now write the huddle as a merge into the day's project row, not one new row per change.** Their references name the owner's write recipe (merge, settle the plan rows the work touched, set the fill from the project prefix, read the day's KPI back) and a Tell for two rows of one project in a day. Before, a `/done` run appended rows in the neighbouring row's colour and kept overtaken plan rows, which left a session of tidying (16/12/2026).
