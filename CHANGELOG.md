@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.590.47
+
+**`/explainer-deck` decision slides now show your pick, the reason and the default at a glance.** A new template (`templates/decision-figures.html`) draws a choice as options with our pick ticked, a "why we pick it" column and an "if nobody answers" line, or as lanes of work for an order-of-build choice; a plain three-column table left half the slide empty and read as four identical tables. Drawn pictures on a slide with no rule, decision box or example now get the empty strip's space too (author them 1184 by 470), and the guidance asks for about 18 px text so labels stop rendering at 9 px in Google Slides. The "If ..." label on a journey's other path is larger. Run `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.590.46
 
 **The WhatsApp tool now keeps round video notes.** They used to be dropped from the store, so a chat read skipped them with no trace (a tester's bug report sent as a video note could not be found). They now list as `[video note]`, can be filtered with `kind: "video note"`, and `media_download` saves them; read one as ffmpeg frames plus its transcribed audio. A message type the tool doesn't know now shows as `[unsupported message: ...]` instead of vanishing, and `messages_list` takes `before` (a message id) with `fetch` to ask the phone for the messages before it, which fills a gap like a note received before this update. Run `claude plugin update syafiqkit@syafiqkit` and restart the WhatsApp server.

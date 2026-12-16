@@ -502,7 +502,8 @@ const LAYOUT = {
     const own = ownerOf(s);
     if (s.visual.kind === 'image') {
       const file = path.resolve(specDir, s.visual.path), dim = pngSize(file);
-      const scale = Math.min(vw / dim.w, vh / dim.h), iw = dim.w * scale, ih = dim.h * scale;
+      const room = s.rule || (s.waits_on || []).length || hasEx ? vh : 7.1 - vy;
+      const scale = Math.min(vw / dim.w, room / dim.h), iw = dim.w * scale, ih = dim.h * scale;
       slide.addImage({ path: file, x: vx + (vw - iw) / 2, y: vy, w: iw, h: ih, altText: s.visual.text });
     } else kinds[s.visual.kind](slide, own ? { ...s.visual, accent: own[1] } : s.visual, vx, vy, vw, vh);
     if (!hasEx) {

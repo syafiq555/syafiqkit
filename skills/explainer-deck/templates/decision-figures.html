@@ -1,0 +1,97 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Decision figures for explainer-deck. Copy into the deck's pictures.html, change the words, swap the colour variables for the deck's brand.
+     decide-grid: one row per question, options as chips, our pick ticked, a reason column, and the default if nobody answers.
+     decide-lanes: options as lanes of work in the order tenants or users get it; dashed = work done twice. Ticked lane = our pick.
+     Each figure is 1184x374 (470 tall when the slide has no rule and no waits_on). Content is zoomed so text reads at about 19 px. -->
+<style>
+  :root { --teal:#007D71; --teal2:#00B8A6; --tealbg:#E6F7F5; --ink:#1A2B2A; --soft:#5B6B6A; --line:#D5DEDD; --amber:#8A4B00; --amberbg:#FFF3E0; --purple:#5B21B6; --purplebg:#F1EAFE; }
+  body { margin:0; padding:20px; background:#fff; font-family: Arial, Helvetica, sans-serif; color:var(--ink); }
+  figure { margin:0 0 30px; width:1184px; height:374px; background:#F4F3EF; position:relative; display:flex; align-items:center; justify-content:center; gap:26px; box-sizing:border-box; }
+  .phone { width:196px; height:350px; background:#fff; border:3px solid #22302F; border-radius:26px; box-sizing:border-box; padding:16px 12px 12px; position:relative; overflow:hidden; display:flex; flex-direction:column; gap:8px; }
+  .phone .top { font-size:14px; font-weight:bold; }
+  .phone .muted { font-size:14px; color:var(--soft); }
+  .card { border:1.5px solid var(--line); border-radius:10px; padding:8px; display:flex; flex-direction:column; gap:5px; }
+  .card b { font-size:15px; }
+  .meter { height:8px; border-radius:4px; background:#E3E8E7; overflow:hidden; }
+  .meter i { display:block; height:100%; background:var(--teal); }
+  .chip { display:inline-block; font-size:14px; padding:3px 8px; border-radius:20px; background:var(--tealbg); color:var(--teal); font-weight:bold; }
+  .btn { margin-top:auto; background:var(--teal); color:#fff; text-align:center; font-size:14px; font-weight:bold; padding:10px 6px; border-radius:10px; }
+  .btn.amber { background:var(--amber); }
+  .slots { display:flex; flex-direction:column; gap:4px; }
+  .slot { font-size:14px; padding:5px 8px; border-radius:6px; background:#fff; border:1.5px solid var(--line); }
+  .slot.busy { background:#ECEFEE; color:#8A9796; border-color:#ECEFEE; }
+  .slot.pick { background:var(--teal); color:#fff; border-color:var(--teal); font-weight:bold; }
+  .arrow { font-size:34px; color:var(--teal); font-weight:bold; }
+  .step { position:absolute; top:-2px; left:-2px; background:var(--teal); color:#fff; font-size:14px; font-weight:bold; width:26px; height:26px; border-radius:0 0 10px 0; display:flex; align-items:center; justify-content:center; }
+  .big { font-size:26px; font-weight:bold; color:var(--teal); }
+  .sheet { position:absolute; left:0; right:0; bottom:0; background:#fff; border-top:3px solid var(--amber); border-radius:16px 16px 0 0; padding:12px; display:flex; flex-direction:column; gap:7px; box-shadow:0 -6px 16px rgba(0,0,0,.12); }
+  .dim { position:absolute; inset:0; background:rgba(20,30,30,.35); }
+  .desk { width:520px; height:340px; background:#fff; border:2px solid #22302F; border-radius:10px; box-sizing:border-box; padding:14px 16px; display:flex; flex-direction:column; gap:8px; position:relative; }
+  .desk h4 { margin:0; font-size:17px; }
+  .row { display:flex; justify-content:space-between; align-items:center; font-size:15px; padding:6px 0; border-bottom:1px solid var(--line); }
+  .row span:last-child { font-weight:bold; }
+  .toggle { width:34px; height:18px; border-radius:9px; background:var(--teal); position:relative; display:inline-block; vertical-align:middle; }
+  .toggle::after { content:""; position:absolute; right:2px; top:2px; width:14px; height:14px; border-radius:50%; background:#fff; }
+  .toggle.off { background:#C9D1D0; } .toggle.off::after { right:auto; left:2px; }
+  .cal { display:grid; grid-template-columns:52px repeat(7, 1fr); gap:3px; font-size:14px; }
+  .cal .h { font-weight:bold; text-align:center; color:var(--soft); }
+  .cal .t { color:var(--soft); }
+  .cal .c { height:30px; background:#F4F6F6; border-radius:4px; }
+  .cal .bk { background:var(--teal); color:#fff; font-size:14px; padding:2px 4px; border-radius:4px; font-weight:bold; overflow:hidden; white-space:nowrap; }
+  .cal .bk.p { background:var(--purple); }
+  .label { position:absolute; bottom:8px; font-size:14px; color:var(--soft); }
+</style>
+<style>
+  .flow { display:flex; align-items:center; gap:14px; }
+  .node { width:200px; border-radius:14px; padding:14px; box-sizing:border-box; text-align:center; display:flex; flex-direction:column; gap:6px; }
+  .node .who { font-size:15px; font-weight:bold; }
+  .node .amt { font-size:30px; font-weight:bold; }
+  .node .what { font-size:14px; }
+  .cut { display:flex; flex-direction:column; align-items:center; gap:4px; font-size:14px; color:var(--soft); width:130px; text-align:center; }
+  .cut .minus { font-size:20px; font-weight:bold; color:#444; }
+  .shop { display:flex; gap:16px; }
+  .item { width:250px; border:2px solid var(--line); background:#fff; border-radius:12px; padding:12px; box-sizing:border-box; display:flex; flex-direction:column; gap:5px; }
+  .item.new { border:3px dashed var(--amber); background:var(--amberbg); }
+  .item b { font-size:17px; } .item .p { font-size:22px; font-weight:bold; color:var(--teal); }
+  .tag { align-self:flex-start; font-size:14px; font-weight:bold; padding:2px 8px; border-radius:12px; background:var(--tealbg); color:var(--teal); }
+  .tag.new { background:var(--amber); color:#fff; }
+  .rail { display:flex; gap:8px; align-items:center; }
+  .seg { font-size:15px; font-weight:bold; padding:9px 12px; border-radius:8px; background:var(--teal); color:#fff; }
+  .seg.new { background:#fff; color:var(--amber); border:2.5px dashed var(--amber); }
+  .grid { width:880px; zoom:1.3; display:grid; grid-template-columns: 190px 370px 320px; font-size:15px; }
+  .grid > div { padding:9px 10px; border-bottom:1.5px solid var(--line); display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+  .grid .hd { font-size:14px; font-weight:bold; color:var(--soft); text-transform:uppercase; letter-spacing:.5px; }
+  .grid .q { font-weight:bold; }
+  .opt { white-space:nowrap; padding:4px 10px; border-radius:16px; border:1.5px solid #B8C4C3; color:var(--soft); font-size:15px; background:#fff; }
+  .opt.pick { background:var(--teal); border-color:var(--teal); color:#fff; font-weight:bold; }
+  .foot { width:880px; zoom:1.3; font-size:15px; color:var(--amber); font-weight:bold; background:var(--amberbg); padding:8px 12px; border-radius:8px; box-sizing:border-box; }
+  .lanes { display:flex; flex-direction:column; gap:14px; width:930px; zoom:1.2; }
+  .lane { display:grid; grid-template-columns: 270px 1fr; align-items:center; gap:12px; }
+  .lane .nm { font-size:16px; font-weight:bold; display:flex; gap:8px; align-items:center; }
+  .bars { display:flex; gap:6px; }
+  .bar { padding:10px 12px; border-radius:8px; font-size:15px; font-weight:bold; color:#fff; white-space:nowrap; }
+  .bar.b { background:var(--teal); } .bar.s { background:#1E4FA8; } .bar.r { background:#fff; color:var(--amber); border:2.5px dashed var(--amber); }
+  .lane.pick { background:#fff; border:2.5px solid var(--teal); border-radius:12px; padding:8px; }
+</style>
+</head><body>
+<figure id="decide-lanes" style="flex-direction:column;gap:14px">
+  <div class="lanes">
+    <div class="lane pick"><div class="nm"><span class="opt pick">&#10003; A</span>Feature inside the platform</div><div class="bars"><span class="bar b">Feature + shared checkout</span><span class="bar s">Next items reuse it</span></div></div>
+    <div class="lane"><div class="nm"><span class="opt">B</span>Feature on its own</div><div class="bars"><span class="bar b">Feature, own checkout</span><span class="bar r">Rebuild checkout later</span><span class="bar s">Next items</span></div></div>
+    <div class="lane"><div class="nm"><span class="opt">C</span>Platform first</div><div class="bars"><span class="bar s">Checkout + items</span><span class="bar s">More platform work</span><span class="bar b">Feature</span></div></div>
+  </div>
+  <div style="display:flex;gap:18px;font-size:14px;color:var(--soft)"><span><b style="color:var(--teal)">&#9632;</b> Feature</span><span><b style="color:#1E4FA8">&#9632;</b> Platform</span><span><b style="color:var(--amber)">&#9633;</b> Work done twice</span><span>Left to right: what users get first</span></div>
+  <div class="foot">If nobody answers, we start A: users get the feature first, and later items reuse its checkout.</div>
+</figure>
+<figure id="decide-grid" style="flex-direction:column;gap:10px">
+  <div class="grid">
+    <div class="hd">Question</div><div class="hd">Choices (ticked = our pick)</div><div class="hd">Why we pick it</div>
+    <div class="q">Who holds the credit</div><div><span class="opt pick">&#10003; The account</span><span class="opt">The person</span></div><div>Credit stays when staff change</div>
+    <div class="q">Unused free credit</div><div><span class="opt pick">&#10003; Lapse each month</span><span class="opt">Carry over</span></div><div>Stops one user hoarding it</div>
+    <div class="q">Credit they bought</div><div><span class="opt pick">&#10003; Never expires</span><span class="opt">Lapse monthly</span></div><div>They paid for it</div>
+    <div class="q">Which is used first</div><div><span class="opt pick">&#10003; Free first</span><span class="opt">Bought first</span></div><div>Paid credit lasts longest</div>
+  </div>
+  <div class="foot">If nobody answers, we build the ticked options.</div>
+</figure>
+</body></html>
