@@ -8,6 +8,6 @@ They catch different things: the critique judges the flow, the inspector what a 
 
 ## Scoring and rendering each direction {#scored-rendered}
 
-Each direction is scored against the critique rubric before it is offered, its score and top finding shown with it, and rendered beside its busy state and on a real role's data. Measured 27/11/2026: a pick waited on "if got items ?" because the directions were rendered on a fixture that hid how the page changes between its empty and busy states (`design-incidents.md` § A pick waits on a thin fixture).
+Each direction is scored against the critique rubric before it is offered, its score and top finding shown with it, and rendered beside its busy state and on a real role's data. Measured 27/11/2026: a pick waited on "if got items ?" because the directions were rendered on a fixture that hid how the page changes between its empty and busy states (`design-incidents.md` § A pick waits on a thin fixture). In a web app, render the options on the real page with made-up props (📖 `real-page-lab.md`): they sit in the app's own layout, can be clicked, and show nobody's record.
 
 Use `AskUserQuestion` for the pick among the three direction sets, each named in one plain sentence the user can picture. Mockups go in the reply above the question and again in the option `preview`, since either surface can fail to render (📖 `brainstorming` Step 4).

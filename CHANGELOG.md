@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.590.54
+
+**`/uiux` can show layout options on your real page with made-up people.** A new guide mounts the app's own screen with props you write, with no database and no real names, so options sit beside today's page, every save can be made to fail, and judges can click it while the build goes on. Nothing to switch on: it is used when options are put up for a pick.
+
+**Builder agents no longer run a code formatter over a whole folder.** It rewrote files outside their task three times in one day. Projects that already have a `task-builder` agent get the rule by running `/agent-setup` again. Run `claude plugin update syafiqkit@syafiqkit` to pick both up.
+
 ## 1.590.53
 
 **`/casual-message` no longer repeats an ask someone already made in another chat, and links the sheet it asks people to work in.** Before drafting, it checks whether the point was already asked, in that chat or another one chasing the same thing, and acknowledges that ask instead of asking again. A message asking someone to act on rows or checks in a shared file now carries that file's link, even when the file isn't named. Run `claude plugin update syafiqkit@syafiqkit` to pick it up.
