@@ -74,3 +74,5 @@ Frames are drawn at 90 a second and blended three to one (weights 1 2 1) down to
 - The logo stays upright, flat and un-glowed (brand rule); it may blur in during its entrance. A team rule of "logo in every visual" may still apply to the channel: say what the film drops, and ask before posting.
 - In a `&&` chain one failed step (macOS `sed -i` needs a suffix) silently skips the render, and the next step runs on stale files.
 - Do not tilt screens or cards; depth comes from scale, parallax and the camera.
+- A station's oversized backdrop (the bright payoff's ground, drawn past 1080x1920 to cover zoom margins) must not reach any other station's 1080x1920 block, or its edge shows as a flat strip over that scene for the rest of the film. Re-check it whenever a station moves (moving one closer to cut a travel's ghosting caused it, 16/12/2026): overlap = this station's y + backdrop top + backdrop height − the next station's y.
+- `--stills` names each picture by its time, zero-padded (`0004.50.png`), so a glob tiles a contact sheet in time order.

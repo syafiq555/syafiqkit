@@ -41,7 +41,7 @@ The five beats are a starting shape; followed blindly they make every film look 
 
 **Research before the story.** First `grep -iwE 'motion-technique|film|video|promo|launch|explainer' ~/.claude/knowledge/INDEX.md` (the user's `learn-feed` notes, if any), open up to 5 that fit (`sources/<creator>/<id>.md`), and name in the brief and your reply what you borrowed, as seen in that creator's reel. Then an agent fetches a URL per claim on how strong teams make this kind of film; without web access, it uses examples it knows and says so. An earlier film for the same client is evidence of what worked, not the structure to reuse. Starting points, lit 3D objects, batch variation: 📖 `references/brief-research.md#research`, `#three-d-objects`, `#series`. Shape picks (many screens at once, a multi-role system, a room or phone walkthrough): 📖 `references/brief-research.md#shapes`.
 
-**A film to make strangers want a product, or one held against a studio's reel, is the travelling world** (a how-to or small announcement stays on the slower styles; 📖 `references/travelling-world.md`): reuse the brand's approved video look from its repo first (`#brand-look`), then build in layers, each approved before the next. Score from frames: 📖 `references/film-judging.md`.
+**A film to make strangers want a product, or one held against a studio's reel, is the travelling world** (a how-to or small announcement stays on the slower styles; 📖 `references/travelling-world.md`): reuse the brand's approved video look from its repo first (`#brand-look`), then build in layers, each approved before the next. Score from frames: 📖 `references/film-judging.md`. **Tell: a launch or ad film's `story.js` is the phone-and-captions starter on `film.html`.**
 
 A news-style teaching film uses `explainer` instead of a device: 📖 `references/explainer.md` (its 9:16 safe-zone line before the first draft). One idea in 3 to 5 numbered steps, drawn live on a hand-drawn board that pulls back to the whole list, is the whiteboard style: 📖 `references/whiteboard.md` (when to use it, the look, the data, `templates/whiteboard/`). An explainer where a bubble makes each claim and a real screen in a phone proves it is the phone proof style: 📖 `references/phone-proof.md`.
 
@@ -130,7 +130,7 @@ node render.mjs draft 1080 1920                     # half size, with sound and 
 PRESET=tiktok node render.mjs review 1080 1920      # after check; same PRESET as check, or none
 ```
 
-The review page (`out/review_1080x1920.html`) is what the user or client sees, apart from your four lenses (📖 `references/review-lenses.md#review-page` for its contents; `#approval-gates` for why).
+The review page (`out/review_1080x1920.html`; a run with `STORY=story_ms.js` writes `out/review_story_ms_1080x1920.html` and `out/draft_story_ms_1080x1920.mp4`, so language cuts never overwrite each other) is what the user or client sees, apart from your four lenses (📖 `references/review-lenses.md#review-page` for its contents; `#approval-gates` for why).
 
 Then render the videos (1.5 to 3 minutes each for 20 s; run in the background, plugged in, each command prefixed with `caffeinate -dims` so the display and system stay awake):
 

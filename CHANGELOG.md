@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.590.35
+
+**Travelling-world contact sheets now come out in time order, and `/done` stops agents racing over one test database.** `world.mjs --stills` names each picture by its zero-padded time, so a sheet tiled from a glob no longer puts 10.3 s before 2.6 s. The travelling-world gotchas gain one: a station's oversized backdrop that reaches a neighbouring station shows as a flat strip over that scene for the rest of the film. In `/done`, when a project's suite shares one test database, only the named suite runner runs tests; a reviewer's "filtered" run still rebuilt the schema and gave the runner false missing-table errors. No action beyond the usual update.
+
+## 1.590.34
+
+**motion-clip's language cuts no longer overwrite each other's draft and review page.** A run with `STORY=story_ms.js` now writes `out/draft_story_ms_1080x1920.mp4` and `out/review_story_ms_1080x1920.html`, as stills already did, where before the second cut silently replaced the first. The plain `story.js` keeps its old names. SKILL.md also gains a Tell on the travelling-world routing: a launch or ad film built on the phone-and-captions starter was rejected as "too basic" while the skill already named the travelling world for launch films. No action beyond the usual update.
+
 ## 1.590.33
 
 **store-billing now covers sending a Play closed test to Google for review.** Every Save only queues a change on Publishing overview, and its "Submit N changes for review" sends them all at once, the track's rollout included, with no way back, so Claude lists the queued changes and asks first. The microphone foreground-service video can be uploaded to YouTube by Claude itself (Unlisted, not made for kids; a Shorts link is accepted), and a ticked box with no Save is lost, so a form counts as done only after a reload shows it. No action beyond the usual update.

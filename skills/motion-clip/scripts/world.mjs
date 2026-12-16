@@ -36,7 +36,7 @@ p.on('requestfailed', (r) => console.error(`missing file: ${r.url()}`));
 await p.goto(`file://${page}`);
 await p.waitForFunction('window.done', null, { timeout: 60000 }).catch(() => die('the page never set window.done: it must define window.seek(t) and set window.done = true once fonts and pictures are ready'));
 if (stills) {
-  for (const t of stills) { await p.evaluate((x) => window.seek(x), t); await p.screenshot({ path: `${work}/${t}.png` }); }
+  for (const t of stills) { await p.evaluate((x) => window.seek(x), t); await p.screenshot({ path: `${work}/${t.toFixed(2).padStart(7, '0')}.png` }); }
   await browser.close();
   console.log(`stills: ${work}`);
   process.exit(0);

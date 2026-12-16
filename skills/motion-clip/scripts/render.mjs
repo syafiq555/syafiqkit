@@ -56,7 +56,9 @@ const [, , mode = 'video', fullW = '1080', fullH = '1920', outArg, ...rest] = pr
 const draft = mode === 'draft';
 const even = (n) => 2 * Math.round(n / 4);
 const w = draft ? String(even(+fullW)) : fullW, h = draft ? String(even(+fullH)) : fullH;
-const out = outArg ?? { cues: 'cues.json', board: 'out/storyboard.md', draft: `out/draft_${fullW}x${fullH}.mp4` }[mode] ?? 'out/clip_9x16.mp4';
+const storyName = process.env.STORY ? process.env.STORY.replace(/^\.?[\\/]+/, '').replace(/\.[^.\\/]+$/, '').replace(/[\\/]+/g, '-').replace(/[^A-Za-z0-9._-]/g, '-').replace(/^\.+$/, '') : '';
+const storyTag = storyName && storyName !== 'story' ? `${storyName}_` : '';
+const out = outArg ?? { cues: 'cues.json', board: 'out/storyboard.md', draft: `out/draft_${storyTag}${fullW}x${fullH}.mp4` }[mode] ?? 'out/clip_9x16.mp4';
 const FPS = +(process.env.FPS || (draft ? 15 : 30));
 const DUR = +(process.env.DUR || 20);
 const FILM = process.env.FILM || 'film.html';
@@ -762,13 +764,12 @@ try {
       for (const x of res.warnings) notes.push({ level: 'warn', text: x });
       if (res.passed.length) notes.push({ level: 'ok', text: `${res.passed.length} checks passed${res.at ? ` (check run ${String(res.at).slice(0, 16).replace('T', ' ')})` : ''}` });
     } else notes.push({ level: 'warn', text: `no check results yet: run "node render.mjs check ${w} ${h}" first so they show here` });
-    const target = resolve(root, outArg || `out/review_${w}x${h}.html`);
+    const target = resolve(root, outArg || `out/review_${storyTag}${w}x${h}.html`);
     await mkdir(dirname(target), { recursive: true });
     const name = root.split(sep).pop();
     await writeFile(target, reviewPage({ title: `${name} (${w}x${h})`, subtitle: `${items.length} beats, ${beats.duration} s. Type a note under any frame, then Copy change list and paste it back.`, frame: { w: +w, h: +h }, items, notes, zones, zonesLabel: zones ? (ZONES[PRESET].custom ? 'Your margins' : `${ZONES[PRESET].label.split(' (')[0]} UI areas`) : undefined }));
     console.log(`review page: ${target}`);
   } else if (mode === 'stills') {
-    const storyName = process.env.STORY ? process.env.STORY.replace(/^\.?[\\/]+/, '').replace(/\.[^.\\/]+$/, '').replace(/[\\/]+/g, '-').replace(/[^A-Za-z0-9._-]/g, '-').replace(/^\.+$/, '') : '';
     const stillsDir = join(root, 'out/stills', storyName && storyName !== 'story' ? storyName : '');
     await mkdir(stillsDir, { recursive: true });
     const stale = (await readdir(stillsDir)).filter((f) => f.startsWith(`${w}x${h}_`) && f.endsWith('.png'));
