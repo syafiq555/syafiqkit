@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.590.46
+
+**The WhatsApp tool now keeps round video notes.** They used to be dropped from the store, so a chat read skipped them with no trace (a tester's bug report sent as a video note could not be found). They now list as `[video note]`, can be filtered with `kind: "video note"`, and `media_download` saves them; read one as ffmpeg frames plus its transcribed audio. A message type the tool doesn't know now shows as `[unsupported message: ...]` instead of vanishing, and `messages_list` takes `before` (a message id) with `fetch` to ask the phone for the messages before it, which fills a gap like a note received before this update. Run `claude plugin update syafiqkit@syafiqkit` and restart the WhatsApp server.
+
+## 1.590.45
+
+**`/update-claude-docs` now checks for stale records after a read-only session too.** A session that only read chats or sheets used to end with "no capture", even when it showed a doc was out of date (a new yearly huddle sheet left two docs naming the old one). Its scan now names that case. Run `claude plugin update syafiqkit@syafiqkit` to pick it up.
+
 ## 1.590.44
 
 **`/refresh-instructions` no longer leaves line numbers in your docs.** Its agents still prove each reason they add with a file and line, but that now goes in their report, while the doc cites a heading, which doesn't go stale on the next edit. Its citation check now also catches `line 12`-style references, and an agent that finds text belonging in another file lists it and leaves it in place instead of deleting the only copy. No action beyond the usual update.
