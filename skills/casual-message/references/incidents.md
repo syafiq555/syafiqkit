@@ -293,3 +293,9 @@ Measured 15/12/2026: a re-sized estimate posted to the sender's boss in a busy C
 Backs: SKILL.md § Syntax, the WhatsApp send paragraph.
 
 Measured 14/12/2026: two questions about a price photo sent minutes earlier were drafted as a greeting plus "pasal list harga ... tu" and a numbered list. The sender answered "drop the greeting", then "instead of pasal, use quote in reply". This holds even when that message is the newest. Where a picture has a text line beside it, quote the text, since quoted media shows as words only.
+
+## Ask for something they already wanted {#already-asked-earlier}
+
+17/12/2026. The user wanted a client's permission to read his bank records. The session read the last two days of their chat and drafted three consent questions. The client had asked for that very link himself in the same chat, just outside the messages read; the user had already promised to set it up on a call; and a recorded call from the week before had the client saying he had been told about it. The user: "Lol he knew already he want to connect u can check his whatsapp", then "check one of our transcript meeting".
+
+Newest messages show where the chat stands, not what was settled before. Search the whole stored chat for the topic's words (the product, the bank, "connect"), and the recordings where the team keeps them. When they already asked or agreed, report that with the quote and date, and name the step that is left; a point they were never told goes into that step, not into a new round of questions.

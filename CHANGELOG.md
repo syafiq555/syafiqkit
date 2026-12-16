@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.590.55
+
+**`/casual-message` stops asking people for something they already asked you for.** Before drafting a question, a request or a consent, it now searches the whole chat for the topic, and any recorded call with that person, not only the newest messages. If they already wanted it or agreed, you get the quote and a message that moves to the next step instead. In a test chat where the other person had asked two weeks earlier, the old version asked permission again in 2 of 3 runs and the new one in none. Run `claude plugin update syafiqkit@syafiqkit` to pick it up.
+
 ## 1.590.54
 
 **`/uiux` can show layout options on your real page with made-up people.** A new guide mounts the app's own screen with props you write, with no database and no real names, so options sit beside today's page, every save can be made to fail, and judges can click it while the build goes on. Nothing to switch on: it is used when options are put up for a pick.

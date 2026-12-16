@@ -16,7 +16,7 @@ The ask usually settles it ("reply to Ana" names a recipient, "format this relea
 
 ## Read the destination chat first
 
-**Before drafting to a chat, read its recent messages where a tool or file shows them**: whether the point is already answered or already asked (here or in another chat: acknowledge, don't repeat), and who still waits on the sender. When their newest message is only minutes old, they may still be typing: read it again (a forced refresh where the tool has one) just before answering, asking the user what to say, or drafting. If that chat reads empty or long-quiet, list the chats or ask: a name from a doc or memory can be stale. Outside the draft, say what changes it, or that you couldn't read it. **Tell: you opened none of its messages.**
+**Before drafting to a chat, read its recent messages where a tool or file shows them**: whether the point is already answered or already asked (here or in another chat: acknowledge, don't repeat), and who still waits on the sender. **Before any ask, search the whole chat, and any recorded call with them, by the topic's words: if they already asked for it or agreed, do it, don't ask** (📖 `references/incidents.md#already-asked-earlier`). If their newest message is minutes old, refresh just before answering or drafting. If the chat reads empty or long-quiet, list the chats or ask: a remembered name can be stale. Outside the draft, say what changes it, or that you couldn't read it. **Tell: you opened none of its messages, or only the newest before an ask.**
 
 ## Replying to their message
 
@@ -98,7 +98,7 @@ With dates, estimates or a work split, length follows the content; these hold un
 
 From `gchat-format`'s `## Key Rules` take only the inline syntax; a message with a table is a document and belongs there.
 
-**No em dashes.** A spaced hyphen is the same clause break: use a comma or a full stop. A `- ` at a line's start is a bullet. Write money sums in words ("720.49 minus 96.55 = RM 623.94"), never with a hyphen or a Unicode minus `−`.
+**No em dashes.** A spaced hyphen is the same clause break: use a comma or a full stop. Write money sums in words ("720.49 minus 96.55"), never with a minus sign.
 
 Prefer a bare URL: it works in both.
 
