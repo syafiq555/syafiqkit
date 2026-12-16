@@ -3,7 +3,7 @@
 #
 # Usage:
 #   trigger-ab.sh --prompts cases.tsv --arm old=/path/to/copyA --arm new=/path/to/copyB \
-#                 [--model sonnet] [--runs 3] [--jobs 6] [--turns 3] [--installed name@marketplace] [--out DIR]
+#                 [--model sonnet] [--runs 3] [--jobs 6] [--turns 3] [--budget 0.01] [--installed name@marketplace] [--out DIR]
 #
 # A request typed as a skill's arguments ("/plugin:read-summary improve the design") runs that
 # skill's body first, so the hand-off it should make comes after a few reads: give it --turns 8.
@@ -13,6 +13,8 @@
 # Each arm is a plugin directory (a git worktree at the old commit, a copy of the working tree).
 # The installed copy of the plugin is switched off for every run, so only the arm's copy loads,
 # and the skill listing is held at the default 1% of context so a raised personal budget can't flatter a wording.
+# A brand-new skill has no uses, so when the listing is full its description is dropped first and it scores 0
+# whatever its wording: run it again with --budget set to the user's own skillListingBudgetFraction.
 # Runs happen in an empty temporary folder with Bash, Edit, Write and NotebookEdit disallowed,
 # and SendMessage and ListAgents too: a run following read-summary otherwise messages live sessions.
 # Cost: one model call per case, arm and run.
@@ -21,12 +23,13 @@ set -euo pipefail
 
 need() { [ $# -ge 2 ] && [ -n "$2" ] || { echo "$1 needs a value" >&2; exit 2; }; }
 
-prompts="" model="sonnet" runs=3 jobs=6 turns=3 installed="" out=""
+prompts="" model="sonnet" runs=3 jobs=6 turns=3 budget=0.01 installed="" out=""
 arms=()
 while [ $# -gt 0 ]; do
   case "$1" in
     --prompts) need "$@"; prompts="$2"; shift 2 ;;
     --arm) need "$@"; arms+=("$2"); shift 2 ;;
+    --budget) need "$@"; budget="$2"; shift 2 ;;
     --model) need "$@"; model="$2"; shift 2 ;;
     --runs) need "$@"; runs="$2"; shift 2 ;;
     --jobs) need "$@"; jobs="$2"; shift 2 ;;
@@ -52,7 +55,7 @@ if [ -z "$installed" ]; then
   name=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['name'])" "${arms[0]#*=}/.claude-plugin/plugin.json")
   installed="$name@$name"
 fi
-settings=$(python3 -c "import json,sys;print(json.dumps({'enabledPlugins':{sys.argv[1]:False},'skillListingBudgetFraction':0.01}))" "$installed")
+settings=$(python3 -c "import json,sys;print(json.dumps({'enabledPlugins':{sys.argv[1]:False},'skillListingBudgetFraction':float(sys.argv[2])}))" "$installed" "$budget")
 
 tmp="${TMPDIR:-/tmp}"
 out="${out:-$(mktemp -d "$tmp/trigger-ab.XXXXXX")}"

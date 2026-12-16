@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.591.1
+
+**`/claude-access` now fits apps that differ from the one it was written from.** Walking through it against a second Laravel app found gaps: the MCP package can be installed for development only and vanish on the live server, people may mint their own tokens with chosen abilities, and the app may already redirect signed-out visitors. It covers all three now, shows the server class, works for PHPUnit as well as Pest, and asks which actions stay out (filing, payments, messages) before building. To use it, say "let Claude read my app"; it needs Laravel with Sanctum. Nothing built with 1.591.0 needs redoing.
+
+**`trigger-ab.sh` takes `--budget`.** A brand-new skill scored zero at the default skill-list size whatever its wording, because a full list drops never-used skills first. Run `claude plugin update syafiqkit@syafiqkit` to pick both up.
+
 ## 1.591.0
 
 **New: `/claude-access` lets your own Claude Code read or change the data in an app you run.** It adds a private MCP server to a Laravel app, with a token that opens nothing else, and proves it with a real Claude session on throwaway data before connecting yours. It asks first whether Claude may only read or also change and delete. Built from two live apps, and checked against the Claude Code docs (https://code.claude.com/docs/en/mcp: 25,000-token reply cap, `headersHelper` re-run on each connection) and Laravel's (https://laravel.com/docs/13.x/mcp: stay on Sanctum unless a client needs OAuth). Laravel with Sanctum only for now; claude.ai sign-in needs Passport, which it does not set up. Run `claude plugin update syafiqkit@syafiqkit`, then say "let Claude read my app".

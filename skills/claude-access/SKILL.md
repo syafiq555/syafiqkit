@@ -19,7 +19,8 @@ Read what you can, then ask only what is left:
 - **What does the owner want to ask it?** Collect two or three real questions ("what did we agree on Monday?"). They choose the tools and are the final test.
 - **Read only, or changes too?** This is the owner's decision, so ask it before building rather than defaulting. Say plainly what the widest choice means: whoever holds the token can do all of it, and a session with permissions bypassed shows no prompt before a delete.
 - **Which account's rows**, and what limits a row to its owner in this app today.
-- **What do the existing tokens open?** Read the API's middleware. `auth:sanctum` checks who is calling and never what the token may do, so an app whose routes carry no `abilities:` check has no read-only token, whatever the token is labelled.
+- **What do the existing tokens open?** Read the API's middleware. `auth:sanctum` checks who is calling and never what the token may do, so an app whose routes carry no `abilities:` check has no read-only token, whatever the token is labelled. Then list who can make one: every `createToken` call, and every form where a person picks a token's abilities. The new ability must never be one they can pick, above all where registration is open.
+- **What stays out?** Name the actions that reach beyond the app (filing with an authority, moving money, messaging a customer) and leave them out unless the owner asks for each by name. "Full access" to records does not say yes to those. Financial and health records deserve the same question for reading.
 - **Does the privacy page still hold?** It does while the owner reads their own data. It stops the day another account can get a token.
 
 ## Build
@@ -48,8 +49,8 @@ Read what you can, then ask only what is left:
 
 The deploy is the app's normal one (`/ship`), on the owner's yes. Then:
 
-1. Check the live address: no token gets 401, and route caching kept the route.
-2. Create the token on the server and write it straight into `~/.config/<app>/claude-code-token.txt` (mode 600). Print only its length.
+1. Check the live address with `Accept: application/json`: no token gets 401, and route caching kept the route. Without that header, an app with a login page answers with a redirect instead.
+2. Create the token on the server, inside the container where the app runs in one, and write it straight into `~/.config/<app>/claude-code-token.txt` (mode 600). Print only its length.
 3. Add the server with a `headersHelper` script that reads that file, so no config file or chat ever holds the token: 📖 `references/laravel-code.md#connect`.
 4. Ask one of the owner's real questions from a new session, with only the read tools allowed, and show them the answer. Sessions already open need `/mcp` or a restart to see the server.
 
