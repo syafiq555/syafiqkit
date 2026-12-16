@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.590.51
+
+**`/casual-message` leaves out what the reader already knows.** A message to a colleague no longer spells out which client someone is from, which group a thing was said in, or the reader's own earlier words. Run `claude plugin update syafiqkit@syafiqkit` to pick it up.
+
 ## 1.590.50
 
 **`/reverse-engineer` now tries the window you are already logged into first.** When it has to open a new one, it says why and offers the other way, instead of just asking you to log in again.

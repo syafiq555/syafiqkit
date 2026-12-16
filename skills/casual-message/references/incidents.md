@@ -250,6 +250,8 @@ Measured 06/12/2026: a reply built from a council run came back "seems very hard
 
 Measured 07/12/2026: "no need to say i drafted it already, can add towards her cases".
 
+Measured 16/12/2026: background added to a reply to the CEO named the client contact "(elcca)" and "in their whatsapp group", both his own client and group; rejected with "drop the obvious one like elcca he knows it".
+
 ## Repo file sent as a link {#repo-file-link}
 
 Backs: SKILL.md § What this produces.
