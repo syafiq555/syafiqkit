@@ -14,7 +14,7 @@ This is for macOS. On another OS, say so and stop. Skip silently any tool that i
 
 Start from the number the user feels: free space on the Data volume (`df -h /System/Volumes/Data` on macOS; `/` reports only the sealed system volume). Then size the top of the home folder, `~/Library` one level down, and every projects folder the user works in (ask or look for `~/Herd`, `~/code`, `~/Projects`, `~/dev`). Run `du` in a few broad batched calls, not one per folder, and sort by size; the answer is almost always five or six items.
 
-`du` on a Docker VM disk (`Docker.raw`) reports blocks actually used, while `ls` shows the sparse maximum, so quote the `du` figure. Inside home and outside it should roughly add up to the volume's used figure; a large gap points at Time Machine local snapshots (`tmutil listlocalsnapshots /`) or simulator runtimes mounted under `/Library/Developer/CoreSimulator`.
+`du` on a Docker VM disk (`Docker.raw`) reports blocks actually used, while `ls` shows the sparse maximum, so quote the `du` figure. Inside home and outside it should roughly add up to the volume's used figure; a large gap points at Time Machine local snapshots (`tmutil listlocalsnapshots /`) or simulator runtimes mounted under `/Library/Developer/CoreSimulator`. Read the VM volume too (`df -h /System/Volumes/VM`, `sysctl vm.swapusage`, `uptime`): swap shares the same free space and grows over weeks without a restart (28 GB after 20 days on a 24 GB Mac), so a large figure makes "restart" the plan's first recommendation. The opposite sign, a folder whose `du` is larger than the disk, means APFS clones that share blocks: say the gain is unknown, never an estimate taken from the gap.
 
 Then present the plan as one table (item, size, class from step 2, what the user will notice afterwards) and get the user's pick of batches in one question before running anything that deletes: an `rm`, `clean` or `prune`, an app's cleanup job, a snapshot thin.
 
@@ -30,9 +30,11 @@ Then present the plan as one table (item, size, class from step 2, what the user
 
 Check what is running before clearing a tool's cache (a daemon, a build, an open simulator). `flutter clean` and `rm -rf node_modules` leave tracked files alone, so a repo's uncommitted edits survive them, but say the repo had some.
 
+Before deleting anything another file can name (a simulator or emulator, a test database, a backup folder, a Downloads file), grep the user's docs and env files for its name or id. Keep what a project still uses, or fix the note in the same pass; otherwise a later session follows a recipe to something that is gone.
+
 Docker needs its daemon: if it was off, start it, prune, then quit it again. Prune build cache and unused images only, never `--volumes`. Current Docker Desktop hands freed space back to macOS by itself, so re-measure `Docker.raw` with `du` after a short wait before reaching for older reclaim recipes.
 
-Re-run the `df` from step 1 after each batch, so every report states free space before and after, in GB.
+Re-run the `df` from step 1 after each batch, so every report states free space before and after, in GB. macOS can take a minute or more to hand space back after a large delete, so re-measure before calling a batch a disappointment.
 
 ## 4. Stopping it coming back
 

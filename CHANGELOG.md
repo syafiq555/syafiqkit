@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.590.48
+
+**`/reclaim-disk` now checks overflow memory first, and checks your notes before it deletes.** A Mac left on for weeks can use 20 GB or more of disk as overflow memory, which only a restart clearly gives back; the plan now says so up front. Before removing a simulator, emulator, test database or backup, it looks for notes and settings that still name it. New rows cover simulators left behind when Xcode drops an iOS version, leftover test databases, and Chrome's copies of itself, which look huge but free almost nothing. Run `claude plugin update syafiqkit@syafiqkit` to pick it up.
+
 ## 1.590.47
 
 **`/explainer-deck` decision slides now show your pick, the reason and the default at a glance.** A new template (`templates/decision-figures.html`) draws a choice as options with our pick ticked, a "why we pick it" column and an "if nobody answers" line, or as lanes of work for an order-of-build choice; a plain three-column table left half the slide empty and read as four identical tables. Drawn pictures on a slide with no rule, decision box or example now get the empty strip's space too (author them 1184 by 470), and the guidance asks for about 18 px text so labels stop rendering at 9 px in Google Slides. The "If ..." label on a journey's other path is larger. Run `claude plugin update syafiqkit@syafiqkit`.
