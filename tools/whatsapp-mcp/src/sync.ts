@@ -212,10 +212,11 @@ export interface FetchResult {
   detail: string
 }
 
-export function fetchHistory(chat: string, count: number, log: (line: string) => void = () => {}): Promise<FetchResult> {
+export function fetchHistory(chat: string, count: number, log: (line: string) => void = () => {}, before?: string): Promise<FetchResult> {
   let added = 0
   return withConnection(async (store, controller) => {
-    const anchor = store.anchor(chat)
+    const anchor = before ? store.anchorAt(chat, before) : store.anchor(chat)
+    if (!anchor && before) return { ok: false, detail: `no stored message with id ${before} in this chat to fetch before` }
     if (!anchor) return { ok: false, detail: 'this chat has no stored message to fetch before: WhatsApp needs one known message as the starting point' }
     const { runListener } = await import('./listener.ts')
     let requested = false

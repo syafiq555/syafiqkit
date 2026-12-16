@@ -237,11 +237,12 @@ export function registerTools(server: McpServer, open: () => Store, prepare: Pre
         kind: KIND,
         limit: z.number().int().min(1).max(300).optional(),
         fetch: z.number().int().min(1).max(FETCH_MAX).optional(),
+        before: z.string().optional().describe('With fetch: the id of a stored message to fetch before, instead of the oldest one, to fill a gap (a message the store missed, e.g. an [unsupported message] line or a reply to something not shown)'),
         refresh: z.boolean().optional().describe('Check WhatsApp again now, skipping the 2 minute gap: use when asked for the latest or whether anything is new'),
       },
       annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: true },
     },
-    guarded(open, prepare, async (store, { chat, since, until, from, kind, limit, fetch }: { chat: string; since?: string; until?: string; from?: string; kind?: string; limit?: number; fetch?: number }, syncError) => {
+    guarded(open, prepare, async (store, { chat, since, until, from, kind, limit, fetch, before }: { chat: string; since?: string; until?: string; from?: string; kind?: string; limit?: number; fetch?: number; before?: string }, syncError) => {
       const target = resolveChat(store, chat)
       if ('error' in target) return refuse(target.error)
       const s = whenArg('since', since)
@@ -253,10 +254,12 @@ export function registerTools(server: McpServer, open: () => Store, prepare: Pre
       const anchor = store.anchor(target.jid)
       if (!anchor) fetchNote = 'No message is stored for this chat, so nothing is known about it (this does not mean nobody spoke), and older messages cannot be fetched until one arrives.'
       else if (s.value !== undefined && s.value < anchor.ts) fetchNote = `The oldest stored message of this chat is from ${localTime(anchor.ts)}, so this window may be incomplete (older messages are deleted after ${retentionDays()} days): call again with fetch to ask WhatsApp for up to ${FETCH_MAX} older ones, and repeat the call to go further back.`
-      if (fetch && anchor) {
-        const got = await actions.fetchHistory(target.jid, fetch)
-        fetchNote = got.ok ? `Asked WhatsApp for ${fetch} older messages; ${got.added} were new to the store.` : `Could not fetch older messages: ${got.detail}`
-        if (got.ok) untilTs = untilTs === undefined ? anchor.ts + 1 : Math.min(untilTs, anchor.ts + 1)
+      const start = before ? store.anchorAt(target.jid, before) : anchor
+      if (before && !start) return refuse(`No stored message with id ${before} in this chat: copy an {id ...} from a listing of it.`)
+      if (fetch && start) {
+        const got = await actions.fetchHistory(target.jid, fetch, undefined, before)
+        fetchNote = got.ok ? `Asked WhatsApp for ${fetch} messages older than ${before ? `message ${before}` : 'the oldest stored one'}; ${got.added} were new to the store.` : `Could not fetch older messages: ${got.detail}`
+        if (got.ok) untilTs = untilTs === undefined ? start.ts + 1 : Math.min(untilTs, start.ts + 1)
       }
       const shownLimit = limit ?? (fetch ? Math.min(300, fetch + 1) : 50)
       const rows = store.messages({ chat: target.jid, since: s.value, until: untilTs, from, kind, limit: shownLimit })

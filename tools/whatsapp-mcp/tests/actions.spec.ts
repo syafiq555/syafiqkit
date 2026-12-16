@@ -8,7 +8,7 @@ import { join } from 'node:path'
 import { extensionFor, packRaw, unpackRaw } from '../src/format.ts'
 import { ingestChats, ingestMessages } from '../src/ingest.ts'
 import { Store } from '../src/store.ts'
-import { checkChange, checkSelfSend, checkSend, excerptOf, messageLine, registerTools } from '../src/tools.ts'
+import { checkChange, checkSelfSend, checkSend, excerptOf, liveActions, messageLine, registerTools } from '../src/tools.ts'
 import { messageIdFor } from '../src/sync.ts'
 
 const GROUP = '120363@g.us'
@@ -62,6 +62,28 @@ describe('retention', () => {
     ingestMessages(store, [{ key: { id: 'Q1', remoteJid: 'quiet@g.us', fromMe: false, participant: 'x@s.whatsapp.net' }, messageTimestamp: 50, message: { conversation: 'only one, long ago' } }])
     expect(store.prune(1000)).toBe(0)
     expect(store.anchor('quiet@g.us')?.id).toBe('Q1')
+  })
+})
+
+describe('gap fetch', () => {
+  test('fetch with before anchors at that message, not the oldest one', async () => {
+    ingestMessages(store, [msg('G1', 100, { conversation: 'first' }), msg('G2', 500, { conversation: 'after the gap' })])
+    expect(store.anchorAt(GROUP, 'G2')?.ts).toBe(500)
+    expect(store.anchorAt(GROUP, 'nope')).toBeNull()
+    const calls: unknown[][] = []
+    const fake = { ...liveActions, fetchHistory: async (...args: unknown[]) => { calls.push(args); return { ok: true as const, added: 0 } } }
+    const server = new McpServer({ name: 'whatsapp', version: 't' })
+    registerTools(server, () => store, async () => undefined, fake as never)
+    const client = new Client({ name: 't', version: '1' })
+    const [a, b] = InMemoryTransport.createLinkedPair()
+    await Promise.all([server.connect(a), client.connect(b)])
+    const res: any = await client.callTool({ name: 'messages_list', arguments: { chat: GROUP, fetch: 5, before: 'G2' } })
+    expect(calls[0]?.[0]).toBe(GROUP)
+    expect(calls[0]?.[3]).toBe('G2')
+    expect(res.content[0].text).toContain('older than message G2')
+    const missing: any = await client.callTool({ name: 'messages_list', arguments: { chat: GROUP, fetch: 5, before: 'nope' } })
+    expect(missing.content[0].text).toContain('No stored message with id nope')
+    expect(calls).toHaveLength(1)
   })
 })
 

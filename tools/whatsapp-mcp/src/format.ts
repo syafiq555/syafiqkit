@@ -40,8 +40,11 @@ export function describe(message: Msg): { kind: string; body: string } | null {
     const text = caption && typeof part[caption] === 'string' ? part[caption] : ''
     return { kind: label, body: text ? `[${label}] ${text}` : `[${label}]` }
   }
-  return null
+  const unknown = Object.keys(m).find((key) => key.endsWith('Message') && !SILENT.includes(key))
+  return unknown ? { kind: 'unsupported', body: `[unsupported message: ${unknown}]` } : null
 }
+
+const SILENT = ['protocolMessage', 'reactionMessage', 'senderKeyDistributionMessage', 'pollUpdateMessage', 'keepInChatMessage', 'encReactionMessage', 'messageHistoryBundle', 'pinInChatMessage', 'callLogMesssage', 'bcallMessage', 'deviceSentMessage', 'requestPhoneNumberMessage']
 
 const QUOTE_CHARS = 100
 

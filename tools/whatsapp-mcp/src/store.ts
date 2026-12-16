@@ -269,6 +269,11 @@ export class Store {
     return r ? { id: r.id, ts: r.ts, fromMe: r.from_me === 1, sender: r.sender } : null
   }
 
+  anchorAt(chat: string, id: string): { id: string; ts: number; fromMe: boolean; sender: string } | null {
+    const r = this.db.query('SELECT id, ts, from_me, sender FROM messages WHERE chat = ?1 AND id = ?2 LIMIT 1').get(chat, id) as { id: string; ts: number; from_me: number; sender: string } | null
+    return r ? { id: r.id, ts: r.ts, fromMe: r.from_me === 1, sender: r.sender } : null
+  }
+
   newestId(chat: string): string | null {
     return (this.db.query('SELECT id FROM messages WHERE chat = ?1 ORDER BY ts DESC, rowid DESC LIMIT 1').get(chat) as { id: string } | null)?.id ?? null
   }

@@ -11,6 +11,13 @@ describe('describeMessage', () => {
     expect(describeMessage({ audioMessage: {} })?.body).toBe('[voice note]')
     expect(describeMessage({ ptvMessage: { seconds: 12 } })).toEqual({ kind: 'video note', body: '[video note]' })
     expect(mediaPart({ ptvMessage: { seconds: 12 } })).toEqual({ ptvMessage: { seconds: 12 } })
+  })
+
+  test('an unknown message type shows as unsupported, while protocol noise stays out', () => {
+    expect(describeMessage({ albumMessage: { expectedImageCount: 3 } })).toEqual({ kind: 'unsupported', body: '[unsupported message: albumMessage]' })
+    expect(describeMessage({ reactionMessage: { text: 'x' } })).toBeNull()
+    expect(describeMessage({ protocolMessage: { type: 0 } })).toBeNull()
+    expect(describeMessage({ messageContextInfo: {} })).toBeNull()
     expect(describeMessage({ documentMessage: { fileName: 'quote.pdf' } })?.body).toBe('[document] quote.pdf')
   })
   test('unwraps disappearing and view-once wrappers', () => {
