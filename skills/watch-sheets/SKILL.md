@@ -1,7 +1,7 @@
 ---
 name: watch-sheets
 description: >
-  Keep checking shared Google Sheets, plus a Chat space, and alert only on the user's turn. Use whenever a sheet needs watching, even if only a wait is named. Phrases: "check the tracker", "watch the tracker", "stop
+  Keep checking shared Google Sheets, plus a Chat space, and alert only on the user's turn. Use whenever a sheet needs watching. Phrases: "check the tracker", "watch the tracker", "stop
   watching the tracker", "alert me when the client replies", "tell me if a tester marks Fail". New
   trackers go to setup-tracker.
 ---

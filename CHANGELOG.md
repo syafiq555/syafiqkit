@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.591.0
+
+**New: `/claude-access` lets your own Claude Code read or change the data in an app you run.** It adds a private MCP server to a Laravel app, with a token that opens nothing else, and proves it with a real Claude session on throwaway data before connecting yours. It asks first whether Claude may only read or also change and delete. Built from two live apps, and checked against the Claude Code docs (https://code.claude.com/docs/en/mcp: 25,000-token reply cap, `headersHelper` re-run on each connection) and Laravel's (https://laravel.com/docs/13.x/mcp: stay on Sanctum unless a client needs OAuth). Laravel with Sanctum only for now; claude.ai sign-in needs Passport, which it does not set up. Run `claude plugin update syafiqkit@syafiqkit`, then say "let Claude read my app".
+
+Nine other skills lost a few filler words from their descriptions, so the whole list still fits its size limit. The phrases that trigger them are unchanged.
+
 ## 1.590.55
 
 **`/casual-message` stops asking people for something they already asked you for.** Before drafting a question, a request or a consent, it now searches the whole chat for the topic, and any recorded call with that person, not only the newest messages. If they already wanted it or agreed, you get the quote and a message that moves to the next step instead. In a test chat where the other person had asked two weeks earlier, the old version asked permission again in 2 of 3 runs and the new one in none. Run `claude plugin update syafiqkit@syafiqkit` to pick it up.

@@ -3,7 +3,7 @@ name: setup-tracker
 description: >
   Set up or restructure a shared Google Sheets tracker for client asks, change requests, issues and
   what each side owes, plus a Gantt timeline tab. Use whenever a client cannot tell what is waiting on
-  them, even if unnamed. Phrases: "set up a tracker", "issue log", "put a gantt chart in the tracker".
+  them. Phrases: "set up a tracker", "issue log", "put a gantt chart in the tracker".
   Not UAT scripts (uat-script).
 ---
 

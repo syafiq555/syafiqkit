@@ -1,7 +1,7 @@
 ---
 name: pull-db
 description: >
-  Pull a server's MySQL or MariaDB database to local dev or onto staging, or an allowlist copy of non-personal tables where client data may not sit here. Use whenever someone wants real or production data on their machine or a test server, even if they never ask for a dump. Phrases: "pull db", "copy production to staging", "get real data".
+  Pull a server's MySQL or MariaDB database to local dev or onto staging, or an allowlist copy of non-personal tables where client data may not sit here. Use whenever someone wants real or production data on their machine or a test server. Phrases: "pull db", "copy production to staging", "get real data".
 ---
 
 # Pull Remote Database to Local

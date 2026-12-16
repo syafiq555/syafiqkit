@@ -2,8 +2,7 @@
 name: carousel-builder
 description: >
   Write or build TikTok or Instagram slides from HTML, then measure safe zones, text size, contrast
-  and banned words. Use whenever a multi-slide social post needs words, building or checking, even if
-  they never say "carousel". Phrases: "make a carousel", "carousel copy", "photo slides", "check the
+  and banned words. Use whenever a multi-slide social post needs words, building or checking. Phrases: "make a carousel", "carousel copy", "photo slides", "check the
   safe zone". One still is product-still.
 ---
 

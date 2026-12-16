@@ -64,6 +64,7 @@ It draws nothing in the VS Code panel or `claude -p`. It runs with your permissi
 | Commit and push | `/commit push` |
 | Release to production (commit, changelog, push, check CI) | `/ship` |
 | Give a side project its own address (and R2 for its photos, if it has any) | `/side-domain` |
+| Let your own Claude Code read or change the data in an app you run | `/claude-access` |
 | Sell subscriptions or top-ups in an app through Google Play or the App Store | `/store-billing` |
 | Wrap up after a task (review, tidy, update docs) | `/done` — or `/quick-done` for a small session |
 | Read a task doc before answering or building | `/read-summary <path>` |
@@ -96,6 +97,7 @@ Four skills can rewrite a CLAUDE.md, so pick by what you want: `/condense-claude
 | `/update-plugin` | Scan the session for plugin learnings and patch the affected skill files — the plugin equivalent of update-claude-docs |
 | `/ship` | End-to-end ship: commit → changelog → push → CI verify → release note |
 | `/side-domain` | Put a side project on its own subdomain of your umbrella domain (Docker and Traefik on your VPS), permanently redirect the temporary address it had, and move uploaded files to Cloudflare R2 only when the app keeps any. You click in Cloudflare; it does the server, the app settings and every check. `/ship` runs it when a side project goes live on a temporary address |
+| `/claude-access` | Add a private MCP server to your Laravel app, so your own Claude Code answers from it and acts in it without touching the production database. It asks whether Claude may change things, makes a token that opens nothing else, tests it with a real Claude session on throwaway data, then connects your Claude Code |
 | `/store-billing` | Build the server and app side of in-app subscriptions and top-ups through RevenueCat: a signed webhook that only triggers a re-read, one writer of what each user bought, an hourly re-sync, plan switches that replace the old subscription, and a paywall that says "done" only once the server agrees. Carries the mistakes a real build made before launch, so the next app skips them |
 | `/pull-db` | Transfer MySQL/MariaDB DB from remote server to local dev, or refresh a staging server from production |
 | `/reclaim-disk` | Free disk space on a developer's Mac: measure first, show a plan, clear the caches and build output you confirm, run an app's own temp cleanup, ask item by item before anything personal |

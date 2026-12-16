@@ -1,7 +1,7 @@
 ---
 name: product-still
 description: >
-  Make a still from real product screens: step pictures, feature art, 3D heroes, OG cards, charts, layout packs, desktop and phone sizes. Use whenever someone needs a product picture, even if they never say "image". Phrases: "update the images on our website", "feature image", "phone version", "transparent version". Not for video (motion-clip).
+  Make a still from real product screens: step pictures, feature art, 3D heroes, OG cards, charts, layout packs, desktop and phone sizes. Use whenever someone needs a product picture. Phrases: "update the images on our website", "feature image", "phone version", "transparent version". Not for video (motion-clip).
 ---
 
 # Product still
