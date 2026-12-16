@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.590.42
+
+**A few words cut from `/casual-message`** to bring it under its size limit. No action beyond the usual update.
+
 ## 1.590.41
 
 **Questions you will pass on to someone else now come with a short heading and the reason for each**, instead of bare one-line questions. No action beyond the usual update.

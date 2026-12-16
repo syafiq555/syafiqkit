@@ -26,7 +26,7 @@ Before replying, open `references/structured-messages.md#reply-to-their-message`
 
 **Before telling or replying to a client about a problem they raised or something the team fixed, or to a colleague who asked for a task, open `references/client-messages.md#client-replies`.** The reply reports the result, not the mechanism or the team's build state, and offers to make any fix the team can make, never asking the client to. Asked about effort, price or scope, answer truly; a limitation, risk or dependency still goes in.
 
-**An answer that doesn't fit the question usually means the question was unclear, not that they chose badly.** Re-ask in plain words with the thing itself attached (a screenshot of the screen or field the question is about), before arguing against their answer; a term of the trade ("byline") is a coined name to them (📖 `references/incidents.md#answer-past-question`). **Tell: your reply argues against an answer that names something your question never offered.**
+**An answer that doesn't fit the question usually means the question was unclear.** Re-ask in plain words with the thing itself attached (a screenshot of the screen or field the question is about), before arguing against their answer; a term of the trade ("byline") is a coined name to them (📖 `references/incidents.md#answer-past-question`). **Tell: your reply argues against an answer that names something your question never offered.**
 
 ## Register is inferred, not asked
 
@@ -36,7 +36,7 @@ One case does not infer safely: a named **client** contact, or in Malay anyone s
 
 **Pronouns carry more register than any other word, and `saya` slips through.** `aku`/`saya` and `kau`/`awak`/`you` track the relationship, not the sentence's formality. Take them from the thread or the sender's draft; where neither shows them, it is a per-sender preference you cannot infer, so ask, alongside the client-contact question (📖 `references/worked-cases.md#pronouns-and-names`). The greeting name follows the same rule: take it from the thread or how the sender refers to the recipient, and ask when neither shows it.
 
-Where the user supplied their own draft or the thread's prior messages, that is the register. Match it, don't improve it.
+A supplied draft or the thread's messages are the register. Match it, don't improve it.
 
 ## Language
 
@@ -46,7 +46,7 @@ Match the language already in use: the user's draft, the thread, or how they phr
 
 Casual Malay is its own register, not formal Malay made shorter; code-switch (Manglish) if the user does.
 
-**The sender's own sent messages are the style guide; read them before drafting.** Where they are in the session, the thread or memory, copy their spelling, pronouns and bubble shape. Without any, draft from the defaults below and say outside the draft that a couple of their sent messages would let you match them (📖 `references/incidents.md#sent-messages-style`).
+**The sender's own sent messages are the style guide; read them first** and copy their spelling, pronouns and bubble shape. With none, draft from the defaults below and say outside the draft that a couple would let you match them (📖 `references/incidents.md#sent-messages-style`).
 
 The defaults suit a short conversational reply to a peer, and the sender's own messages beat them. A decision-maker question, a dates-or-estimates reply and a client-group post keep their structure, carrying over only spelling and particles.
 
@@ -62,7 +62,7 @@ Short: usually a few lines, often one. A bubble is a topic, not a sentence: one 
 
 **Three or more alternatives the recipient picks from or answers one by one keep `- ` bullets under their question, even to a peer** (`* ` in Chat's composer; questions to a client are numbered, below). Two stay inline ("pdf ke excel?"), as does any list not replied to item by item (what the sender did, steps, facts, offers). A client how-to for a new screen is numbered (`references/client-messages.md#client-replies`). A run-on line of options can't be answered point by point; the rest stays prose (📖 `references/incidents.md#alternatives-bullets`). **Tell: three or more alternatives sit inline, joined by commas and "atau"/"or" or strung as back-to-back "... ke?" questions.**
 
-**Questions the recipient will put to someone else** (a vendor, a software owner, an office) are a formal list, not a quick reply: a short heading per question and one plain line on why it matters, so they can explain it when asked. **Tell: they could repeat your question but not say what it is for.**
+**Questions the recipient will put to someone else** get a heading and a plain why each.
 
 **No opener about the message or your checking: start on the substance.** No line about how to use the text ("can paste as is"), no narrating the sender's checking ("just checked"), no "Yes <name>," or a "Hi <name>," they didn't open with ("Hi" only answering theirs or starting a conversation) (📖 `references/incidents.md#opener`). **Tell: the first or last line of the draft is about the message rather than part of it.**
 
@@ -74,7 +74,7 @@ Before a team post that asks a question only an outside party can answer, open `
 
 ## Speaking for the sender
 
-With dates, estimates or a work split, length follows the content rather than the short default, and these defaults hold until the sender overrides them:
+With dates, estimates or a work split, length follows the content; these hold until the sender overrides them:
 
 - **Work this session can do now is done before the draft, not promised in it.** Do it, then report it. Promise only what needs the recipient's answer or someone else's input, and an edit that takes minutes is done now (📖 `references/incidents.md#done-before-promise`). **Tell: the draft says "I will" about something no reply is needed for.**
 - **A message about something on a screen the recipient uses goes with a picture of it**: something changed (a sheet tab, a layout), or something they or someone they brief must pick or click, where the wrong choice costs them. Capture what they will see in the state the message asks for (the right month chosen, not the default), open it and attach it. Every part must read as the real thing: a broken image, error box or placeholder is fixed at its cause and the shot retaken, never sent or cropped out; if it can't be fixed now, say so beside the picture (📖 `references/incidents.md#broken-capture`). `gchat-format` has the same rule for release notes. **Tell: the draft says "added", "changed", "choose" or "click" about something visible and the send carries no files.**
@@ -102,7 +102,7 @@ From `gchat-format`'s `## Key Rules` take only the inline syntax; a message with
 
 Prefer a bare URL: it works in both.
 
-**The draft goes in one triple-backtick fence, so the sender gets a copy button.** Keep it when a draft is called too formal. Anything said to the sender (a caveat) goes above or below the fence, never inside it. Leave it unfenced only when the sender asks (📖 `references/incidents.md#fence-unfenced`).
+**The draft goes in one triple-backtick fence, for the copy button**, even when called too formal. Caveats to the sender go outside it. Unfenced only when the sender asks (📖 `references/incidents.md#fence-unfenced`).
 
 ## Ending the turn
 
