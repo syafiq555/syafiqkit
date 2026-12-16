@@ -1,11 +1,11 @@
 <!--LLM-CONTEXT
-Status: ✅ 1.578.12 shipped (09/12/2026); 1.578.76 makes the gate topic-free: the index Subjects line is read on demand (12/12/2026); 97 notes from three feeds and one research note; ✅ 1.580.4 (13/12/2026): film studios are filed too and `motion-clip` reads the store; 124 notes indexed
+Status: ✅ 1.578.12 shipped (09/12/2026); 1.578.76 makes the gate topic-free: the index Subjects line is read on demand (12/12/2026); 97 notes from three feeds and one research note; ✅ 1.580.4 (13/12/2026): film studios are filed too and `motion-clip` reads the store; 126 notes indexed (17/12/2026)
 Domain: plugin-maintenance / knowledge-store; not here: a designer's feed feeding uiux's redesign recipe → external-guidance
 Gotchas (critical; full list in ## Gotchas below):
   - Agent fact-check verdicts are snippet-level leads: 3 of 5 hand-checked DIFFERS were wrong (09/12 and 11/12/2026)
   - The store holds third-party content and lives in `~/.claude/knowledge/`, never in this public repo
 Related: tasks/plugin-maintenance/external-guidance/current.md (learn-designer, the sibling feed skill); tasks/plugin-maintenance/doc-routing/current.md (how read-summary finds docs)
-Last updated: 2026-12-13
+Last updated: 2026-12-17
 -->
 
 # syafiqkit: knowledge store for creator feeds
@@ -13,7 +13,7 @@ Last updated: 2026-12-13
 ## Quick Start (read this first in next session) {#quick-start}
 
 **Next action**: none owed; open items are in Next Steps.
-**Current state**: 124 notes indexed (13/12/2026), film studios included. `read-summary` consults the index for how-to, choose, price and design questions; `motion-clip` greps it before writing a film's story.
+**Current state**: 126 notes indexed (17/12/2026), film studios and two interface design tips (@ux.kia: fonts by use, words for motion) included. `read-summary` consults the index for how-to, choose, price and design questions; `motion-clip` greps it before writing a film's story.
 **Success looks like**: a later session asked about margins or a free replacement reads the index unprompted, quotes figures as the creator's claims, and skips the store for how a project's own code or setup works.
 **Blocked**: nothing blocked.
 **Gotchas**: agent verdicts are leads, not proof; the whisper `small` model misspells company names, so the caption's spelling wins.

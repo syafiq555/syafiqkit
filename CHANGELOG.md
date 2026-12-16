@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.591.3
+
+**`/read-summary` and `/uiux` check your recorded calls before design work starts.** If you have a meeting recorder connected (Insighter, or plain meeting notes), they search it for what was said about the screen, and your reply carries one `Calls:` line: what was said and when, or that nothing was found. A question about what someone said or agreed gets the same search. The skills for pages, videos and stills follow the same rule. One-line fixes skip it. With no recorder, nothing changes and you are not asked to install one.
+
+**`/uiux` learned from a seventh designer, Kia (@ux.kia).** New examples: a marketplace home that shows each promo, badge and discount once; a landing page headline that says what you get; a seat picker; a checkout that holds your seat; a failed payment that first says your money is safe; a transfer that shows its stages; and a sign-in that helps after a mistake. Say a style by name ("make it brutalist", "Japandi") and it now knows the marks of thirty of them. For example, "the payment failed page not nice" now gets a plan that answers "was I charged?" first. Screens that handle money are also checked for that.
+
+Run `claude plugin update syafiqkit@syafiqkit` to get both. Nothing already built needs redoing.
+
 ## 1.591.2
 
 **`/claude-access` knows five more things that went wrong on its third app.** An AI retries, so tools must refuse a record that already exists before they check any limit. A model given figures that do not add up changed one by itself, so the tool does the adding. Misspelt arguments are refused instead of ignored, files travel by one-time codes, and two package and sign-in traps have their fixes. Run `claude plugin update syafiqkit@syafiqkit` to get it.

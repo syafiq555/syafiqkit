@@ -6,9 +6,9 @@ description: >
 
 # Apply Design Judgement
 
-**Step 0, before any tool call: write one line of text, `Goal: for [who uses the screen], so they [feel or do]: [what changes]`, then start.** A vague ask then gets three rough directions to pick from (pictures for new work) before the real build (📖 `../_shared/references/design-intake.md`); the finished screen is checked against that line.
+**Step 0, before any tool call: write one line of text, `Goal: for [who uses the screen], so they [feel or do]: [what changes]`, then start.** Next, search recorded calls with others and write `Calls: [what they held]` (📖 `../_shared/references/recorded-calls.md`). A vague ask then gets three rough directions to pick from (pictures for new work) before building (📖 `../_shared/references/design-intake.md`); the finished screen is checked against that line.
 
-Five failures recur: inconsistent UI (surface-by-surface, unaware of what the app already has); generic UI (stock defaults unchecked); shallow UI (happy path only); desktop-first UI (one width designed, not all); crowded UI (every brief item answered instead of the one a reader came for). None shows in a diff.
+Five failures recur: inconsistent UI (surface-by-surface, unaware of what the app already has); generic UI (stock defaults unchecked); shallow UI (happy path only); desktop-first UI (one width designed, not all); crowded UI (every brief item answered instead of the one a reader came for).
 
 ## Look at the Picture
 

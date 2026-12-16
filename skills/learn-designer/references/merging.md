@@ -67,6 +67,7 @@ The set is these files in `../../uiux/references/`:
 - `redesign-examples-ale.md`: Ale's blocks and component picks.
 - `redesign-examples-omar.md`: Omar's identity, app and bar blocks.
 - `redesign-examples-glide.md`: The Glide Studio's phone motion and state blocks.
+- `redesign-examples-kia.md`: Kia's marketplace, landing, checkout, transfer and sign-in blocks, and the thirty named styles.
 - `redesign-sources.md`: post counts, phrase counts, how each designer shows a redesign, source links.
 
 A block whose heading names no designer is Mahsa's.

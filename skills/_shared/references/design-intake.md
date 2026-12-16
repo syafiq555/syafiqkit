@@ -16,9 +16,11 @@ Not here: what to build at all, while the product itself is still open, is `brai
 
 Write it once per request, in the user's language, and again only when the goal changes; `read-summary` writing it before a hand-off counts, so the owner skill does not repeat it. A half you had to guess carries "(guess)", so a user who answers "ok" knows what they agreed to. The line is a statement, not a question: write it and carry on unless the ask is vague (below). A half you cannot fill from the request and the chat is your first question.
 
+**Then, before the first capture or edit, search the recorded calls** where a recordings tool or meeting notes exist and someone other than the user has a say in the work (📖 `recorded-calls.md`), and write the result as one `Calls:` line under the goal line. What a client or boss said on a call is often the only record of what they want, and it can change the goal line. `read-summary` having done it counts. A one-line fix skips it.
+
 ## 2. Precise or vague {#precise-or-vague}
 
-**Precise**: the ask names the thing and the change (this button, slide 3, the intro; its size, colour, words, timing). After the goal line, build. An example to copy is precise about the look but not about which part they liked, so it takes § 4's say-back first.
+**Precise**: the ask names the thing and the change (this button, slide 3, the intro; its size, colour, words, timing). After the goal and `Calls:` lines, build. An example to copy is precise about the look but not about which part they liked, so it takes § 4's say-back first.
 
 **Vague**: new work whose look or feel is unstated ("lets do a motion clip for tiktok", "the ui very not nice, redesign"), or a change described only by a feeling ("make it better", "lagi best"). Lovable's builder uses the same test: it "doesn't ask about the look when your prompt already describes it" ([Lovable prompting docs](https://docs.lovable.dev/prompting/prompting-library)). A vague ask gets § 3 before any build.
 

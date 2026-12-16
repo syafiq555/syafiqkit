@@ -33,6 +33,8 @@ Every interactive element shows, visibly and distinctly:
 - Password and code fields accept paste and password managers; a check that only a human can pass has a non-cognitive alternative.
 - Anything done by dragging can also be done with a button or the keyboard.
 
+**Where money, stock or a booking is at stake**, capture the failed, waiting and timed-out states and read each as the person who pays: does it say whether the money moved, what is still held and until when, and what to press next. "We are checking" is right when the system does not know. Press the button twice and confirm the server took one (blocks: `redesign-examples-kia.md`, failed payment and transfer status).
+
 ## Colour and contrast
 
 - Body text against its background reaches 4.5:1; large text and UI boundaries reach 3:1 (WCAG AA).

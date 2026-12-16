@@ -10,7 +10,7 @@ description: >
 
 When scope changes (a new domain, a second repo, a host another repo owns, or a claim that shifts mid-conversation), reread the docs for that scope before asking anything; session-start docs cover only their domain. A regression starts fresh discovery: the doc that explained the original behaviour rarely owns why it broke.
 
-⚠️ **Live measurement evades the rule above: measuring is not a scope change and feels rigorous.** A query result is not the corroboration, and the domain's docs stay unopened while true results pile up. **Tell: every citation in your reply is a query or a line number, and the domain's docs are unopened.**
+⚠️ **Live measurement evades the rule above: measuring is not a scope change and feels rigorous.** **Tell: every citation in your reply is a query or a line number, and the domain's docs are unopened.**
 
 ---
 
@@ -18,19 +18,19 @@ When scope changes (a new domain, a second repo, a host another repo owns, or a 
 
 **Your first command is a `cat` of the nearest `.claude/syafiqkit.json`**: `d=$PWD; until [ "$d" = "$HOME" ] || [ "$d" = / ]; do cat "$d/.claude/syafiqkit.json" 2>/dev/null && { echo; echo "$d"; break; }; d=$(dirname "$d"); done`. Its `taskDocs` globs, from that folder, are task docs owing no Quick Start; search them, and tell `Explore`.
 
-**A domain index answers first.** Where `tasks/<domain>/CLAUDE.md` exists (one row per folder: what it owns, where mix-ups belong), pick the folder from its rows; search only when no row fits. Otherwise folder names rarely match a user's words, so search doc bodies and headers under `tasks/` by content (§ Agents) and rank the hits yourself.
+**A domain index answers first.** Where `tasks/<domain>/CLAUDE.md` exists (one row per folder: what it owns, where mix-ups belong), pick the folder from its rows; search only when no row fits. Otherwise search doc bodies and headers under `tasks/` by content (§ Agents) and rank the hits yourself.
 
 **Read every task doc in layers, however you reached it and however short it is**: knowing the folder skips the search, never the layers; for "explain how X works", read the sections whose outline headings say they describe X. `grep -n '^## '` for its outline, then a ranged `Read` of the `<!--LLM-CONTEXT` block and `## Quick Start {#quick-start}`, which decide whether this is the doc; then only the sections the question needs (📖 `references/branches.md#open-items` for what is open; a decision record for why). Read whole only to build there, or when the Quick Start contradicts what you saw. **Tell: your first read of a `current.md` covers the whole file (a `cat`, or a `Read` whose range spans it) with no outline before it.** Name a missing or overlong Quick Start as a defect.
 
 Once a doc lands, confirm it addresses the user's symptom, not a nearby topic. An empty search is usually a search error: search for something you know is there before concluding no doc exists. When a doc *points at* a file you can't find, check the upstream before reporting it missing (📖 `references/branches.md#upstream` for the commands).
 
-⚠️ **A matched line that answers your question is the strongest reason to open its file, and it reads as the reason you no longer need to.** It fires hardest on an unexpected match, dismissed as coincidence. **Tell: you reasoned from a grep's output, and the files it named are still unread.**
+⚠️ **A matched line that answers your question is the strongest reason to open its file, and it reads as the reason you no longer need to.** **Tell: you reasoned from a grep's output, and the files it named are still unread.**
 
 ---
 
 ## Agents
 
-When no doc is named and no domain index row fits, dispatch the `Explore` agent, batching its searches, because its search misses, retries and backtracking stay out of this context and only the hit list comes back. While it runs, do other work without re-grepping its files. 📖 `../_shared/references/explore-delegation.md`.
+When no doc is named and no domain index row fits, dispatch the `Explore` agent, batching its searches, so its misses stay out of this context. While it runs, do other work without re-grepping its files. 📖 `../_shared/references/explore-delegation.md`.
 
 ⚠️ **If there is no other work, end the turn; do not manufacture the wait.** **Tell: you are about to make a call whose previous identical call returned nothing new.** 📖 `../_shared/references/explore-delegation.md` § The Waiting Game
 
@@ -49,8 +49,9 @@ Follow every pointer whose trigger names your question's subject or the work you
 - A project doc set under `docs/`, where one exists: `ARCHITECTURE-ESSENTIALS.md` first and **whole** (nothing points at it), then `ARCHITECTURE.md` and `PRD.md` as the work and scope need (📖 `references/branches.md#docs-set`, which holds the read-before-reporting-missing rule). A date or status line in these files can lag the task doc: on a date or decision the task doc wins, on whether something is built the code wins over both.
 - Task doc (`current.md`): read in layers (§ Discovery). If explicitly redirected (Merged into, Supersedes, top-level pointer), follow to the live doc.
 - Decisions and related files: follow `📖` pointers and `Related:` sections. A large verbatim copy (a contract, quotation or policy) is read by line range from its outline, never whole or from a keyword grep's hits (📖 `references/doc-authority.md` § Reading a large verbatim copy through its outline). A document that exists only as a PDF, scan, photo or screenshot gets a `doc-to-md` copy before any claim is quoted (📖 `references/branches.md#scanned-copies`). **Tell: you are quoting a name, amount or clause from a scanned or photographed document you read by eye, or from a converted copy you never checked for empty pages.**
-- CLAUDE.md files auto-load additively by directory, but a folder's loads only once a file under it is read, and refreshes move rules into folder files on purpose. Before answering or acting on an area you haven't opened a file in, `Read` that folder's `CLAUDE.md` and follow the root's 📖 pointers into it. `.claude/rules/*.md` loads every session. Check `/context` for what actually loaded, not what should have.
+- CLAUDE.md files auto-load additively by directory, but a folder's loads only once a file under it is read, and refreshes move rules into folder files on purpose. Before answering or acting on an area you haven't opened a file in, `Read` that folder's `CLAUDE.md` and follow the root's 📖 pointers into it. `.claude/rules/*.md` loads every session. Check `/context` for what loaded.
 - Other repos' `CLAUDE.md`/`CLAUDE.local.md`; `~/.claude/notes/` for people, money.
+- **Recorded calls** (a recorder tool such as `insighter`, found by `ToolSearch`, or meeting notes): for design work or a build others have a say in (not a one-line fix), and for what was said, wanted or agreed, search them: name first, then screen words by that day. **The final reply carries `Calls: [what they held, or nothing found]`** (📖 `../_shared/references/recorded-calls.md`).
 - A question about how to do, choose, price or design something: `grep -m1 '^Subjects:' ~/.claude/knowledge/INDEX.md 2>/dev/null` before WebSearch or memory; a fitting subject opens 📖 `references/branches.md#knowledge-store`.
 
 ⚠️ **Follow companion pointers; grep misses them.** `ls` a pointer's path: a broken one reads as a missing fact.
@@ -61,7 +62,7 @@ Follow every pointer whose trigger names your question's subject or the work you
 
 Task docs are authoritative for **decisions and gotchas**: why the code works this way, what will bite you, rejected alternatives. They are **not** live-state oracles; anything about a running system decays the moment anyone touches it. If the answer depends on current state, go measure it. Where doc and live system disagree, the live system wins.
 
-⚠️ **"The live system wins" assumes your measurement caught a settled state.** A value mid-reaction is true and about to change, so a doc that disagrees looks stale by definition. For something still in flight, the mtime and two-read check are in 📖 `references/doc-authority.md#mid-reaction`.
+⚠️ **"The live system wins" assumes your measurement caught a settled state.** A value mid-reaction is true and about to change, so a doc that disagrees looks stale. For something still in flight, the mtime and two-read check are in 📖 `references/doc-authority.md#mid-reaction`.
 
 **Three authority boundaries matter:**
 
@@ -83,7 +84,7 @@ Reading a doc is also auditing it: route what you find in the same turn to `task
 
 ## After Reading Docs {#what-comes-next}
 
-Once the docs are read, the request decides what happens next, in one of five shapes:
+The request decides what happens next, in one of five shapes:
 
 - **Doc path only**: the user gave a doc path or domain with no action. You've read the docs; stop here. If they then ask you to "now do X", the doc is context for work, and a tool or skill the doc researched gets its source or inputs checked before it runs (📖 `references/branches.md#skill-routing`).
 
@@ -105,9 +106,9 @@ Once the docs are read, the request decides what happens next, in one of five sh
 
 - **Meeting record**: a transcript or meeting notes to record or act on (📖 `references/branches.md#meeting-record`).
 
-⚠️ **This skill is the preamble; the rest of the request belongs to whichever skill owns it.** Match the arguments' job to its owner by what the user wants done, not the words used: "improve the design", "this page not nice" or "is the width consistent" is `uiux`'s, a video or post link sent as "nice idea" `motion-clip`'s, a press or motion that feels off an `emil-*` skill's, a post to a space `gchat-format`'s, a task doc update `task-summary`'s (the full map: 📖 `references/branches.md#skill-routing`). **Before invoking a design, still or motion owner, write `Goal: for [who], so they [feel or do]: [what]` as reply text, never only in the Skill arguments, and say back what they like in any example they sent.** Invoke the owner next, with these docs as context; a hand-rolled agent lacks its brief and checks. **Tell: the arguments ask for work another skill owns, and your next call is a screenshot, `Explore`, `Agent` or a plan rather than `Skill`.** A reply you decide to draft for the user to send is the same case though nobody asked for it: it goes through `casual-message` before it appears (📖 `references/branches.md#skill-routing`). **When a chat asks the user for their own plan, or they send a chat screenshot with no words, help them think before drafting**: options, a lean, the one fact that decides it (📖 `references/branches.md#bare-screenshot`). **Tell: your next call is `casual-message`, and they have not picked what it should say.**
+⚠️ **This skill is the preamble; the rest of the request belongs to whichever skill owns it.** Match the arguments' job to its owner by what the user wants done, not the words used: "improve the design", "this page not nice" or "is the width consistent" is `uiux`'s, a video or post link sent as "nice idea" `motion-clip`'s, a press or motion that feels off an `emil-*` skill's, a post to a space `gchat-format`'s, a task doc update `task-summary`'s (the full map: 📖 `references/branches.md#skill-routing`). **Before invoking a design, still or motion owner, write `Goal: for [who], so they [feel or do]: [what]` as reply text, never only in the Skill arguments, search the recorded calls (§ Reading Order), and say back what they like in any example they sent.** Invoke the owner next, with these docs as context; a hand-rolled agent lacks its brief and checks. **Tell: the arguments ask for work another skill owns, and your next call is a screenshot, `Explore`, `Agent` or a plan rather than `Skill`.** A reply you decide to draft for the user to send is the same case though nobody asked for it: it goes through `casual-message` before it appears (📖 `references/branches.md#skill-routing`). **When a chat asks the user for their own plan, or they send a chat screenshot with no words, help them think before drafting**: options, a lean, the one fact that decides it (📖 `references/branches.md#bare-screenshot`). **Tell: your next call is `casual-message`, and they have not picked what it should say.**
 
-⚠️ **A second guess is the signal to stop and research, whatever the task.** It shows as a fix that didn't work followed by another theory, an explanation revised under pushback, a cause blamed then dropped, or a long run started to "see if it helps". Each guess feels like progress, so nothing says "you don't know yet". A mid-task symptom is a new domain with its own docs: grep the instruction files and task docs for its words, open what they point at (it usually records what was already tried), then measure the one open thing directly. Hand the searching to a `haiku` agent (📖 `../haiku/SKILL.md`) and keep the measuring. **Tell: your next change is a second theory, with no docs searched and no direct check run.**
+⚠️ **A second guess is the signal to stop and research, whatever the task.** It shows as a fix that didn't work followed by another theory, an explanation revised under pushback, a cause blamed then dropped, or a long run started to "see if it helps". A mid-task symptom is a new domain with its own docs: grep the instruction files and task docs for its words, open what they point at, then measure the one open thing directly. Hand the searching to a `haiku` agent (📖 `../haiku/SKILL.md`) and keep the measuring. **Tell: your next change is a second theory, with no docs searched and no direct check run.**
 
 ---
 
@@ -119,7 +120,7 @@ Plan mode's first phase allows only `Explore` agents, a limit on code search: it
 
 ⚠️ **A question a delegated agent hands back is still the user's question, and writing it into the plan as a default is not asking it.** A `Plan` agent often ends with "decisions for you" and a recommended answer for each. Copied in as "defaults, overridable at approval", they become decisions nobody made, since a long plan gets approved unread. Put each through `AskUserQuestion` before `ExitPlanMode`. **Tell: your plan contains "overridable", "default unless", or an agent's question with its answer filled in.**
 
-⚠️ **A subagent inherits plan mode, so one dispatched to MEASURE returns a plan to measure.** Exit plan mode first, or defer the measurement until after approval and say which. 📖 `../_shared/references/explore-delegation.md` § How to Spawn. **Tell: you are about to spawn an agent to find out a fact about the world while the session cannot act on the world.**
+⚠️ **A subagent inherits plan mode, so one dispatched to MEASURE returns a plan to measure.** Exit plan mode first, or defer the measurement until after approval and say which. 📖 `../_shared/references/explore-delegation.md` § How to Spawn. **Tell: you are about to spawn an agent to find out a fact while the session cannot act.**
 
 ---
 

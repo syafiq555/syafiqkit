@@ -1,5 +1,5 @@
 <!--LLM-CONTEXT
-Status: ✅ Grading method proven on sources #1 to #26; verdicts live in the decisions files
+Status: ✅ Grading method proven on sources #1 to #27; verdicts live in the decisions files
 Domain: plugin-maintenance/external-guidance; not here: skill-density and condense decisions → ../doc-condensation/
 Gotchas (critical; full list in ## Critical Gotchas below):
   - A generic-advice claim describes a different system: match its assumed dynamics before weighing it (D55)
@@ -9,14 +9,14 @@ Related:
   - ../agent-architecture/current.md (sibling feature: agent delegation + verification rigor)
   - ../madr-structure/current.md (sibling feature: the MADR format itself)
   - ../output-style-hook/current.md (sibling feature: the ayghri/i-have-adhd source: findings adopted, structure rejected)
-Last updated: 2026-12-13 (source #26: @theglidestudio motion fixes merged into the redesign recipe)
+Last updated: 2026-12-17 (source #27: @ux.kia merged into the redesign recipe)
 -->
 
 # Plugin Maintenance: Evaluating External Guidance
 
 ## Quick Start (read this first in next session) {#quick-start}
 
-**Where we are**: Outside guidance is judged per claim against measured local evidence: adopt, already adopted, reject or unverified, each with the command or ADR that decided it. A usable artifact also gets a build decision (depend / adapt / build) per capability. Sources #1 to #25 are graded; the record is under Sources graded and in the decisions files.
+**Where we are**: Outside guidance is judged per claim against measured local evidence: adopt, already adopted, reject or unverified, each with the command or ADR that decided it. A usable artifact also gets a build decision (depend / adapt / build) per capability. Sources #1 to #27 are graded; the record is under Sources graded and in the decisions files.
 
 **Immediate next actions** (any order):
 1. Reply to the consumer on their sequencing question (companion dirs first). Draft under Next Steps; Syafiq sends it, since who they are is not recorded here. It is ready to send (1.437.1 shipped long ago).
@@ -88,6 +88,8 @@ Sources graded before #6 are D-ids: the Claude 5 context-engineering article, a 
 
 - **Source #26 (2026-12-13)** was @theglidestudio on Instagram through `learn-designer`: 299 of 329 posts listed, 60 picked as one per screen problem (Syafiq's choice over all 299 or the newest 50), giving 60 blocks in `redesign-examples-glide.md` (55 reels, 5 carousels, all invented demo screens set to music, so the lesson is in the frames and needs no transcript). Their timings lose to `emil-*` and the wait rules. Fresh judges 13, 15, 18/20; a fresh headless run asked only for a plan opened no example until `uiux/SKILL.md` said to read it before any plan. Shipped in 1.578.98. A judge caught a wrong dot count and 5 carousels written as reels, so check a catalogue agent's counts and post links against the frames.
 
+- **Source #27 (2026-12-17)** was @ux.kia (Kia, a UX designer in Jakarta, posts in Indonesian) on Instagram, run as `learn-designer` and `learn-feed`: 14 of 19 posts reached signed out (the reels tab gave 2 past the grid's 12), 12 fetched, 10 design posts read by the session itself, no catalogue agents: 2 real-product redesigns (Tokopedia, Lynk.id), 8 blocks and a table of thirty named styles in `redesign-examples-kia.md`. New to the recipe: say each thing once, name what already works and keep it, say what is safe before the way on after a failure. The style table explains a style a person names; it never deals directions, since ten skins of one layout are not options. 2 tips went to the knowledge store. Fresh judges 17, 19/20; three of the first judge's "wrong quote" findings were themselves wrong on the full frames, so check a judge's frame claims before editing. Fresh sessions opened a Kia block unprompted on a failed-payment page and an order-tracking page. Built as 1.591.3.
+
 ---
 
 ## Architecture / Data Model {#architecture}
@@ -121,7 +123,7 @@ Key files where evaluation outcomes landed: `doc-condensation/decisions/structur
 
 | Item | Status |
 |------|--------|
-| Grading method and record of sources #1 to #25 | Recorded; open follow-ups are under Next Steps |
+| Grading method and record of sources #1 to #27 | Recorded; open follow-ups are under Next Steps |
 
 ---
 
@@ -213,6 +215,7 @@ The other gotchas here live in the Grading a claim table above, in Bugs Fixed (`
 - [ ] Their sequencing call (build companion dirs first, as the prerequisite unblocking 5 of 6 routing verdicts) is sound and unanswered. Reply to them (grading of their findings: `decisions/applying-verdicts.md#D-consumer-22-graded`). Draft: "Your pick was right: create `.claude-companions/` first, then run `condense-claude-md` on each of your three CLAUDE.md files, which moves sections into companions. Of your 14 findings on the plugin itself, 10 were already handled by later releases, two we kept on purpose, and two were real and are now fixed (`hobby-review`'s gate count, `brainstorming`'s over-broad trigger). Update the plugin to 1.437.1 or later to pick those up." 1.437.1 has shipped, so it can go now.
 
 ### Checks to run
+- [ ] 5 older @ux.kia posts need an Instagram sign-in in Chrome; a second `learn-designer` run on them may add screens. Kia's usability series is at episode 1 of 10, so a re-run in a few weeks would find more.
 - [ ] The 1.578.96 motion recording steps for Flutter, React Native, SwiftUI and Compose are written and never run (`uiux/references/motion-routing.md` § Motion every screen ships); run them on the first native pass.
 - [ ] `learn-designer`'s installed-copy handling is untested (`decisions/source-20-mahsa-redesigns.md#learn-designer`); the over-50 question was exercised by source #24. Test it headless from a throwaway copy (`rsync` the checkout to `/tmp`, `--plugin-dir` there), since the run edits the recipe.
 - [ ] Ariakit's 35 caption-typed posts (tabs in detail, checkbox and checkbox-card recipes, text field, breadcrumbs, tooltips) were never opened; a follow-up `learn-designer` run on those codes may add screens to the recipe.
