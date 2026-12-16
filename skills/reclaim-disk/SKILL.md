@@ -30,11 +30,13 @@ Then present the plan as one table (item, size, class from step 2, what the user
 
 Check what is running before clearing a tool's cache (a daemon, a build, an open simulator). `flutter clean` and `rm -rf node_modules` leave tracked files alone, so a repo's uncommitted edits survive them, but say the repo had some.
 
-Before deleting anything another file can name (a simulator or emulator, a test database, a backup folder, a Downloads file), grep the user's docs and env files for its name or id. Keep what a project still uses, or fix the note in the same pass; otherwise a later session follows a recipe to something that is gone.
+Before deleting anything another file can name (a simulator or emulator, a test database, a backup folder, a Downloads file), grep the user's docs, env files, test configs and scripts for its name or id, feeding the list itself to `grep -woFf <list>`: a pattern you write to describe the names misses some (one missed every name with two underscores, and six databases the projects' tests needed were dropped). Keep what a project still uses, or fix the note in the same pass; otherwise a later session follows a recipe to something that is gone.
 
 Docker needs its daemon: if it was off, start it, prune, then quit it again. Prune build cache and unused images only, never `--volumes`. Current Docker Desktop hands freed space back to macOS by itself, so re-measure `Docker.raw` with `du` after a short wait before reaching for older reclaim recipes.
 
 Re-run the `df` from step 1 after each batch, so every report states free space before and after, in GB. macOS can take a minute or more to hand space back after a large delete, so re-measure before calling a batch a disappointment.
+
+An approved batch paused for a reason (a busy disk, a restart coming) resumes once the reason is gone: time a handful, and finish it if they run well, rather than leaving the rest for the user to ask about.
 
 ## 4. Stopping it coming back
 

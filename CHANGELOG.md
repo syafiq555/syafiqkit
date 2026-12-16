@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.590.49
+
+**`/reclaim-disk` now checks the exact delete list against your projects' settings and scripts.** A looser search missed some names, and six empty test databases that projects still expected were deleted and had to be recreated. It also finishes a batch you approved once the reason for pausing it is gone, instead of waiting to be asked. Run `claude plugin update syafiqkit@syafiqkit` to pick it up.
+
 ## 1.590.48
 
 **`/reclaim-disk` now checks overflow memory first, and checks your notes before it deletes.** A Mac left on for weeks can use 20 GB or more of disk as overflow memory, which only a restart clearly gives back; the plan now says so up front. Before removing a simulator, emulator, test database or backup, it looks for notes and settings that still name it. New rows cover simulators left behind when Xcode drops an iOS version, leftover test databases, and Chrome's copies of itself, which look huge but free almost nothing. Run `claude plugin update syafiqkit@syafiqkit` to pick it up.
