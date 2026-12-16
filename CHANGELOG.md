@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.590.52
+
+**`/casual-message` fits its size limit again.** The previous change pushed it 20 tokens over the part that survives compaction; the same rule now reads shorter.
+
 ## 1.590.51
 
 **`/casual-message` leaves out what the reader already knows.** A message to a colleague no longer spells out which client someone is from, which group a thing was said in, or the reader's own earlier words. Run `claude plugin update syafiqkit@syafiqkit` to pick it up.
