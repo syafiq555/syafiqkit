@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.590.44
+
+**`/refresh-instructions` no longer leaves line numbers in your docs.** Its agents still prove each reason they add with a file and line, but that now goes in their report, while the doc cites a heading, which doesn't go stale on the next edit. Its citation check now also catches `line 12`-style references, and an agent that finds text belonging in another file lists it and leaves it in place instead of deleting the only copy. No action beyond the usual update.
+
 ## 1.590.43
 
 **`/motion-clip` can now fetch Pixabay music itself**: it reads the track list through your Chrome, downloads two or three, and lets you hear each one under the film before you pick. Before, you had to download the file yourself. **The WhatsApp tool now says up front that videos go out without HD and that it cannot post a Status**, so a sharp copy or a Status post is sent from the phone. **`/casual-message` knows a Status caption is one plain paragraph**, since Status shows bold and lists as raw symbols and its links can't be tapped. Run `claude plugin update syafiqkit@syafiqkit`, then restart the WhatsApp server (`/mcp`) to pick up its new wording.

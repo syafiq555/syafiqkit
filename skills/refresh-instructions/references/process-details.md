@@ -98,6 +98,8 @@ A brief that allows one sibling or in-file cuts only gets back "a split needs yo
 
 ## Prompt-time incidents {#prompt-incidents}
 
+- **Tells and reasons (09/12/2026):** one condense agent dropped 9 of 13 Tells on a default-keep brief, and Pass 3 agents added reasons that changed an action or cited nothing.
+- **Line numbers in the doc (16/12/2026):** told to quote file and line for each added reason, three of six unhobble agents wrote "`current.md` line 79" into the doc text; the caller swapped each for a heading. A Pass 1 agent listed a sibling-bound "Money facts" block for the caller and deleted the only copy too.
 - **Uncommitted diff (04/11/2026):** a `condense-claude-md` agent stopped on Pass 1's restructure and wrote nothing, because the target's uncommitted diff looked like a peer's. Every condense prompt from Pass 2 on says the diff is the earlier pass's own output, so an agent does not mistake it for a peer's and stop.
 
 ## Measuring table padding {#table-padding}
