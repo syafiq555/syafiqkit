@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.590.53
+
+**`/casual-message` no longer repeats an ask someone already made in another chat, and links the sheet it asks people to work in.** Before drafting, it checks whether the point was already asked, in that chat or another one chasing the same thing, and acknowledges that ask instead of asking again. A message asking someone to act on rows or checks in a shared file now carries that file's link, even when the file isn't named. Run `claude plugin update syafiqkit@syafiqkit` to pick it up.
+
 ## 1.590.52
 
 **`/casual-message` fits its size limit again.** The previous change pushed it 20 tokens over the part that survives compaction; the same rule now reads shorter.
