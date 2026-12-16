@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.590.36
+
+**`/done` and `/ship` now write the huddle as a merge into the day's project row, not one new row per change.** Their references name the owner's write recipe (merge, settle the plan rows the work touched, set the fill from the project prefix, read the day's KPI back) and a Tell for two rows of one project in a day. Before, a `/done` run appended rows in the neighbouring row's colour and kept overtaken plan rows, which left a session of tidying (16/12/2026).
+
 ## 1.590.35
 
 **Travelling-world contact sheets now come out in time order, and `/done` stops agents racing over one test database.** `world.mjs --stills` names each picture by its zero-padded time, so a sheet tiled from a glob no longer puts 10.3 s before 2.6 s. The travelling-world gotchas gain one: a station's oversized backdrop that reaches a neighbouring station shows as a flat strip over that scene for the rest of the film. In `/done`, when a project's suite shares one test database, only the named suite runner runs tests; a reviewer's "filtered" run still rebuilt the schema and gave the runner false missing-table errors. No action beyond the usual update.

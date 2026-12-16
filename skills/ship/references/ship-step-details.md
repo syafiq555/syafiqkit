@@ -36,7 +36,7 @@ The reply cell, signature, colour and next status come from the project's own ru
 
 ## Step 5 item 12: work log wording
 
-The release card and the team post feel like the whole record, and the user's personal log is the one place nobody else updates. Today's row for the project gets the shipped outcome, ticked, in the log's own conventions, and a plan row the deploy just made true (a later "X to production" row) is rewritten or ticked. Read the instruction's own location and conventions before writing, whether it is a daily huddle sheet, a standup doc or a timesheet.
+The release card and the team post feel like the whole record, and the user's personal log is the one place nobody else updates. Today's row for the project gets the shipped outcome, ticked, in the log's own conventions, and a plan row the deploy just made true (a later "X to production" row) is rewritten or ticked. Read the instruction's own location and conventions before writing, whether it is a daily huddle sheet, a standup doc or a timesheet. For a huddle sheet the write is a merge into the project's row for that day, never a new row (`done` § Steps a CLAUDE.md Adds to /done).
 
 ## Step 5: Release-note scope, the rest
 

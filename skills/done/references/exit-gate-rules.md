@@ -52,3 +52,5 @@ Six filled rows read as thorough, which makes skipping this check likelier: stru
 ## Steps a CLAUDE.md Adds to /done
 
 A loaded CLAUDE.md that says `/done` also updates a tracker, huddle or cards binds this run as much as SKILL.md's steps, and SKILL.md never names them. Grep the loaded instructions for `/done` before writing Output. (28/11/2026: a "checks ClickUp and the huddle" rule was reported as "not updated, say if you want me to"; the user replied "Why u didnt read the huddle ?".)
+
+**The huddle write is a merge, not an append.** When the rule names a huddle, open its reference's write recipe (for the owner's setup, `~/.claude/references/huddle.md#done-write`) before touching the sheet: it merges the outcome into the project's row for that day, settles the plan rows it touched, sets the fill from the project prefix and reads the day's KPI back. A `/done` that appends one row per change leaves the user to tidy it (16/12/2026: 20 rows on one day, overtaken plan rows kept, a row in the wrong project's colour). **Tell: the day has two rows with the same project prefix, or your Huddle row says "added" and names no row merged, ticked or dropped.**
