@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.590.40
+
+**A few more words cut from `/read-summary`** to bring it under its size limit. No action beyond the usual update.
+
 ## 1.590.39
 
 **`/read-summary` is back inside its size limit**, so none of it is dropped in a long session. No action beyond the usual update.
