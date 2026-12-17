@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.592.10
+
+Tidy-up of the previous release: `/read-summary`'s opening instructions are trimmed a few words so they all stay in view after a long session compacts. Behaviour is unchanged: a video or post link sent with "study this video" still goes to `/learn-feed`, and one sent as "make us one like this" to `/motion-clip`. To update: `claude plugin update syafiqkit@syafiqkit`. Nothing to regenerate.
+
 ## 1.592.9
 
 Sending a video or post link with "study this video" (or "how was this made", "learn from this reel") now goes to `/learn-feed`, which files what the film does as a note, instead of `/motion-clip`, which starts building a film. A link sent as "nice idea, make us one like this" still goes to `/motion-clip`. To update: `claude plugin update syafiqkit@syafiqkit`. Nothing to regenerate. A single link counts as a feed of one, so ask for a film afterwards if you want one built from the note.
