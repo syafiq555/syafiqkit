@@ -27,7 +27,7 @@ Read the app's own conventions rather than assuming a stack.
 
 ## Scaffolding a new suite
 
-`npm i -D @playwright/test && npx playwright install chromium`. Then a config with a `setup` project (auth) that the main project depends on, `baseURL` pointing at the running dev server, and `ignoreHTTPSErrors` if that server uses a self-signed cert.
+`npm i -D @playwright/test && npx playwright install chromium`, with the project's own package manager (a pnpm project: `pnpm add -D` and `pnpm exec playwright install chromium`). pnpm 10+ may write a `pnpm-workspace.yaml` holding the placeholder `esbuild: set this to true or false`: set it to `true` and re-run `pnpm install`, since the placeholder is invalid YAML for the setting. Add package scripts by editing `package.json` (`pnpm pkg set scripts.e2e:public=...` rejects a colon in the name). On a Filament login form, locate the password with `getByRole('textbox', { name: 'Password' })`: `getByLabel('Password')` also matches the show/hide buttons and fails strict mode. Then a config with a `setup` project (auth) that the main project depends on, `baseURL` pointing at the running dev server, and `ignoreHTTPSErrors` if that server uses a self-signed cert.
 
 Set these explicitly even at Playwright's defaults, since they stay invisible until you tune them: `timeout` (30s), `expect.timeout` (5s), `forbidOnly: !!process.env.CI`, `retries` (0 local / 2 CI), `workers`, and a CI-aware `reporter`.
 

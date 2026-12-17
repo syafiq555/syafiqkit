@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.592.16
+
+`/setup-playwright` now sets up a pnpm project without the traps a first run hits. It says to use the project's own package manager, to replace the invalid `esbuild: set this to true or false` placeholder that pnpm writes into `pnpm-workspace.yaml`, to edit `package.json` scripts by hand when a script name has a colon, and to find a Filament password field by role, since the label also matches the show-password buttons. Before, the scaffold step said only `npm i -D`, and each of those four stops had to be found by running into it. To update: `claude plugin update syafiqkit@syafiqkit`. Nothing to regenerate.
+
 ## 1.592.15
 
 `/uiux`'s design pass now completes on server-rendered apps. Its source lint reads Blade, Twig, ERB, Jinja, Nunjucks, Handlebars and Liquid templates, so a Laravel or Rails screen gets checked and the pass can print PASS COMPLETE. Before, the lint found "no source files" in `resources/views`, the pass stayed incomplete, and the only way through was saving the signed-in pages as HTML and linting those. The design-pass notes also say that `impeccable detect` checks templates by pattern only, and that a signed-in page needs its browser route for the rendered checks. To update: `claude plugin update syafiqkit@syafiqkit`. Nothing to regenerate.
