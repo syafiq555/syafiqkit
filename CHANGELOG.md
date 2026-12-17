@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.592.2
+
+`casual-message` back under its 5,000-token limit: the specialist-reminder rule moved into its incidents reference, with a pointer left in place.
+
 ## 1.592.1
 
 **Messages to a client's direct contact, and "not sent" claims, checked against the right chat.** `read-summary`: before reporting that something to a person was not sent or got no reply, Claude opens the direct chat with that person, not only the doc and the group. `casual-message`: when a client has said "deal with X directly", the client's "need anything from me?" gets a status line with no ask, and the asks go to X after reading what X already has. A specialist gets a short reminder in their own field, not the explanation, and an ask for something you can't use yet is dropped.
