@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.592.22
+
+The WhatsApp and Google Chat tools now accept a time with no zone, such as `since: "2026-12-17T16:00"`, and read it in your time zone (`SYAFIQKIT_TZ`, else the machine's), the same way a bare date already meant local midnight. Before, they refused it and asked for `+08:00`, which cost a retry each time: three times in one customer-desk run on 17/12/2026. Times with a zone and the other shapes (`7d`, `13/11/2026`) are unchanged. To update: `claude plugin update syafiqkit@syafiqkit`, then `/mcp` reconnect the `whatsapp`, `whatsapp-mamat` and `gchat` servers, or start a new session. Nothing to regenerate.
+
 ## 1.592.21
 
 `/score-loop` now counts its rubric with a command instead of trusting a typed number. Before round 1 the check count comes from a `grep` over the saved list and is pasted into the header and the stop rule, and every judge says how many check lines it scored beside its total; a mismatch stops the round. Before, a header typed as 27 over a 26-check list ran three rounds with every judge scoring "/27" and one reporting "27/27", and the same slip (30 over 29) had happened once before despite a rule saying "count it". To update: `claude plugin update syafiqkit@syafiqkit`. Nothing to regenerate.

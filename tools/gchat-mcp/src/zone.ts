@@ -36,6 +36,12 @@ function offsetMs(zone: string, utcMs: number): number {
   return asUtc - Math.floor(utcMs / 1000) * 1000
 }
 
+export function zoneWallTime(year: number, month: number, day: number, hour: number, minute: number, second: number, zone = timeZone()): Date {
+  const wall = Date.UTC(year, month - 1, day, hour, minute, second)
+  const first = wall - offsetMs(zone, wall)
+  return new Date(wall - offsetMs(zone, first))
+}
+
 export function zoneMidnight(year: number, month: number, day: number, zone = timeZone()): Date {
   const wall = Date.UTC(year, month - 1, day)
   const first = wall - offsetMs(zone, wall)

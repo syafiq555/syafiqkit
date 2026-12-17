@@ -109,7 +109,7 @@ export function checkSendFile(path: string): SendFile {
 const spaceRef = z
   .string()
   .describe('A space name (spaces/AAAA…), a space\'s display name (whole or a unique part), a person\'s name for a DM, or a colleague\'s email for your DM with them')
-const WHEN = `7d, 12h, 2w, 13/11/2026 (midnight, ${timeZone()} time), 2026-11-13 or an ISO timestamp with an offset`
+const WHEN = `7d, 12h, 2w, 13/11/2026 (midnight, ${timeZone()} time), 2026-11-13, 2026-11-13T10:00 (local) or an ISO timestamp with an offset`
 const when = z.string().describe(WHEN)
 
 function text(data: string) {

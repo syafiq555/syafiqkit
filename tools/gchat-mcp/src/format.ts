@@ -1,4 +1,4 @@
-import { zoneMidnight, zoneParts } from './zone.ts'
+import { zoneMidnight, zoneParts, zoneWallTime } from './zone.ts'
 
 export function localTime(iso: string | undefined): string {
   if (!iso) return '-'
@@ -13,7 +13,7 @@ export function parseWhen(input: string, now: Date = new Date()): string {
     const unit = { d: 86_400_000, h: 3_600_000, w: 604_800_000 }[ago[2]!.toLowerCase() as 'd' | 'h' | 'w']
     return new Date(now.getTime() - Number(ago[1]) * unit).toISOString()
   }
-  const unreadable = new Error(`Can't read the date "${input}". Use 7d, 12h, 2w, 13/11/2026, 2026-11-13 or an ISO timestamp with an offset.`)
+  const unreadable = new Error(`Can't read the date "${input}". Use 7d, 12h, 2w, 13/11/2026, 2026-11-13, 2026-11-13T10:00 (local) or an ISO timestamp with an offset.`)
   const dmy = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/)
   const ymd = s.match(/^(\d{4})-(\d{2})-(\d{2})$/)
   const parts = dmy ? [dmy[3]!, dmy[2]!, dmy[1]!] : ymd ? [ymd[1]!, ymd[2]!, ymd[3]!] : null
@@ -22,6 +22,13 @@ export function parseWhen(input: string, now: Date = new Date()): string {
     const check = new Date(Date.UTC(y, m - 1, d))
     if (check.getUTCFullYear() !== y || check.getUTCMonth() !== m - 1 || check.getUTCDate() !== d) throw unreadable
     return zoneMidnight(y, m, d).toISOString()
+  }
+  const local = s.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?$/)
+  if (local) {
+    const [y, mo, d, h, mi, sec] = local.slice(1).map((n) => Number(n ?? 0)) as [number, number, number, number, number, number]
+    const check = new Date(Date.UTC(y, mo - 1, d))
+    if (check.getUTCFullYear() !== y || check.getUTCMonth() !== mo - 1 || check.getUTCDate() !== d || h > 23 || mi > 59 || sec > 59) throw unreadable
+    return zoneWallTime(y, mo, d, h, mi, sec).toISOString()
   }
   if (!/^\d{4}-\d{2}-\d{2}T.+(Z|[+-]\d{2}:?\d{2})$/i.test(s)) throw unreadable
   const d = new Date(s)

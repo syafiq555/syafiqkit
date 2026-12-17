@@ -44,10 +44,14 @@ describe('time', () => {
     expect(parseWhen('12h', 1_000_000)).toBe(1_000_000 - 12 * 3600)
   })
   test('rubbish and impossible dates are refused', () => {
-    for (const bad of ['last tuesday-ish', '12', '31/02/2026', '13/13/2026', '2026-02-31', '2026-11-13T10:00']) expect(parseWhen(bad)).toBeNull()
+    for (const bad of ['last tuesday-ish', '12', '31/02/2026', '13/13/2026', '2026-02-31', '2026-02-31T10:00', '2026-11-13T24:00', '2026-11-13T10:60']) expect(parseWhen(bad)).toBeNull()
   })
-  test('an ISO time needs its zone', () => {
+  test('an ISO time with its zone keeps that zone', () => {
     expect(parseWhen('2026-12-07T10:30:00+08:00')).toBe(Date.UTC(2026, 11, 7, 2, 30) / 1000)
+  })
+  test('an ISO time without a zone is local time', () => {
+    expect(parseWhen('2026-12-17T16:00')).toBe(Date.UTC(2026, 11, 17, 8, 0) / 1000)
+    expect(parseWhen('2026-12-17T16:00:30')).toBe(Date.UTC(2026, 11, 17, 8, 0, 30) / 1000)
   })
   test('an until date includes that whole day', () => {
     expect(parseWhen('13/11/2026', undefined, true)).toBe(parseWhen('14/11/2026'))

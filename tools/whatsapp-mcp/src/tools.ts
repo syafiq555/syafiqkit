@@ -186,7 +186,7 @@ const refuse = (value: string) => ({ ...text(value), isError: true })
 function whenArg(name: string, value: string | undefined, endOfDay = false): { value?: number; error?: string } {
   if (!value) return {}
   const parsed = parseWhen(value, undefined, endOfDay)
-  return parsed === null ? { error: `${name} "${value}" is not a date: use 7d, 12h, 2w, a real day as 13/11/2026 or 2026-11-13, or an ISO time with its zone (2026-11-13T10:00:00+08:00).` } : { value: parsed }
+  return parsed === null ? { error: `${name} "${value}" is not a date: use 7d, 12h, 2w, a real day as 13/11/2026 or 2026-11-13, or a time as 2026-11-13T10:00 (local) or with its zone (2026-11-13T10:00:00+08:00).` } : { value: parsed }
 }
 
 type Result = ReturnType<typeof text>

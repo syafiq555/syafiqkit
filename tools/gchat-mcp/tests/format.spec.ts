@@ -46,11 +46,16 @@ describe('dates', () => {
     expect(parseWhen('3/1/2026')).toBe('2026-01-02T16:00:00.000Z')
   })
 
-  test('nonsense, impossible dates and offset-less times are refused with the accepted shapes', () => {
-    for (const bad of ['last tuesday', '31/02/2026', '13/13/2026', '0/0/2026', '1/1/26', '2026-11-13T10:00']) {
+  test('nonsense and impossible dates are refused with the accepted shapes', () => {
+    for (const bad of ['last tuesday', '31/02/2026', '13/13/2026', '0/0/2026', '1/1/26', '2026-02-31T10:00', '2026-11-13T24:00']) {
       expect(() => parseWhen(bad)).toThrow('7d, 12h')
     }
     expect(parseWhen('2026-11-13T10:00:00+08:00')).toBe('2026-11-13T02:00:00.000Z')
+  })
+
+  test('a time without an offset is read in the configured zone', () => {
+    expect(parseWhen('2026-11-13T10:00')).toBe('2026-11-13T02:00:00.000Z')
+    expect(parseWhen('2026-11-13T10:00:30')).toBe('2026-11-13T02:00:30.000Z')
   })
 
   test('shows the time in the configured zone as dd/MM/yyyy HH:mm', () => {

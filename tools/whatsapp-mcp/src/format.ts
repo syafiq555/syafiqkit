@@ -99,10 +99,14 @@ export function localTime(sec: number): string {
   return `${two(p.day!)}/${two(p.month!)}/${p.year} ${two(p.hour!)}:${two(p.minute!)}`
 }
 
-function midnight(year: number, month: number, day: number): number {
-  const guess = Date.UTC(year, month - 1, day)
+function wallTime(year: number, month: number, day: number, hour = 0, minute = 0, second = 0): number {
+  const guess = Date.UTC(year, month - 1, day, hour, minute, second)
   const first = guess - offsetMs(guess)
   return Math.floor((guess - offsetMs(first)) / 1000)
+}
+
+function midnight(year: number, month: number, day: number): number {
+  return wallTime(year, month, day)
 }
 
 const UNITS: Record<string, number> = { h: 3600, d: 86400, w: 604800 }
@@ -121,6 +125,12 @@ export function parseWhen(text: string, nowSec = Math.floor(Date.now() / 1000), 
   if (dmy) return calendarDay(Number(dmy[3]), Number(dmy[2]), Number(dmy[1]), endOfDay)
   const ymd = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value)
   if (ymd) return calendarDay(Number(ymd[1]), Number(ymd[2]), Number(ymd[3]), endOfDay)
+  const local = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?$/.exec(value)
+  if (local) {
+    const [y, mo, d, h, mi, s] = local.slice(1).map((n) => Number(n ?? 0)) as [number, number, number, number, number, number]
+    if (calendarDay(y, mo, d, false) === null || h > 23 || mi > 59 || s > 59) return null
+    return wallTime(y, mo, d, h, mi, s)
+  }
   const iso = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})$/.test(value) ? Date.parse(value) : Number.NaN
   return Number.isNaN(iso) ? null : Math.floor(iso / 1000)
 }
