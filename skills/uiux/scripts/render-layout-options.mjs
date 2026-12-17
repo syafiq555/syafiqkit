@@ -8,14 +8,16 @@
 // options.mjs default-exports an array of { name, css?, run? }:
 //   name   folder-safe id, also the caption on the contact sheet (two-columns, tabs)
 //   css    a stylesheet string added to the page
-//   run    a function run inside the page after load (no closures: it is sent as source), which moves, wraps or
-//          hides the page's existing elements; it may be async
+//   run    a function (arrow, function or method shorthand) run inside the page after load and --wait-for; it is
+//          sent as source, so it can't use variables from options.mjs. It moves, wraps or hides the page's
+//          existing elements and may be async
 // Today's screen is captured first as "current" (skip with --no-current), so every option sits beside it.
 // Writes <out>/<name>/w<width>-light-full.png and -top.png per option and width, then one contact sheet per
-// width (<out>/sheet-w<width>.png) through contact-sheet.mjs. Exit 2 on a usage or load error, or when an
-// option's run throws (that option's folder is left empty and named). Node 22+, no npm.
-import { existsSync, mkdirSync, readFileSync } from 'node:fs';
-import { resolve, join, dirname } from 'node:path';
+// width (<out>/sheet-w<width>.png) through contact-sheet.mjs. Exit 2 on a usage or load error, a --wait-for miss,
+// or an option whose run throws: that capture is named under "Not captured" and the sheet line lists it as
+// MISSING. Node 22+, no npm.
+import { existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
+import { resolve, join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
@@ -40,8 +42,8 @@ if (!url || !/^(https?|file):/i.test(url) || !optionsPath || !widths.length) { c
 if (!existsSync(optionsPath)) { console.error('No such options file: ' + optionsPath); process.exit(2); }
 
 const loaded = (await import(pathToFileURL(resolve(optionsPath)).href)).default;
-if (!Array.isArray(loaded) || !loaded.length || loaded.some((o) => !o || !/^[\w-]+$/.test(o.name || ''))) {
-  console.error('options.mjs must default-export a non-empty array of { name, css?, run? }, each name made of letters, digits, - or _.');
+if (!Array.isArray(loaded) || !loaded.length || loaded.some((o) => !o || !/^[\w-]+$/.test(o.name || '') || (o.run && typeof o.run !== 'function'))) {
+  console.error('options.mjs must default-export a non-empty array of { name, css?, run? }, each name made of letters, digits, - or _, and run a function.');
   process.exit(2);
 }
 const options = [...(withCurrent ? [{ name: 'current' }] : []), ...loaded];
@@ -62,18 +64,25 @@ for (const width of widths) {
     const page = await browser.newPage({ width, height: HEIGHT[width] || Math.round(width * 0.625), dsf: 1, mobile: width < 600, scheme: 'light' });
     const dir = join(outDir, option.name);
     mkdirSync(dir, { recursive: true });
+    for (const shot of ['top', 'full']) rmSync(join(dir, `w${width}-light-${shot}.png`), { force: true });
     try {
       await page.send('Page.addScriptToEvaluateOnNewDocument', { source: `addEventListener('DOMContentLoaded', () => { const s = document.createElement('style'); s.textContent = ${JSON.stringify(HIDE_DEV_OVERLAYS_CSS)}; document.documentElement.appendChild(s); });` });
       await page.goto(url, { timeoutMs: 30000, settleMs: 700 });
       const finalUrl = await page.eval('location.href').catch(() => url);
       if (loginRe.test(finalUrl) && !loginRe.test(url)) throw new Error(`redirected to sign-in (${finalUrl}): pass --storage-state with a fresh save-login file`);
-      if (waitFor) await runStep(page, { waitFor }, { width, pauseMs: 0 });
-      if (option.css) await page.eval(`(() => { const s = document.createElement('style'); s.textContent = ${JSON.stringify(option.css)}; document.head.appendChild(s); })()`);
-      if (option.run) await page.eval(`(${option.run.toString()})()`);
+      const waitError = waitFor && await runStep(page, { waitFor }, { width, pauseMs: 0 });
+      if (waitError) throw new Error(`--wait-for ${waitFor}: ${waitError}`);
+      await page.eval('document.fonts && document.fonts.ready.then(() => true)').catch(() => {});
+      if (option.css) await page.eval(`void document.head.appendChild(Object.assign(document.createElement('style'), { textContent: ${JSON.stringify(option.css)} }))`);
+      if (option.run) {
+        const source = option.run.toString();
+        await page.eval(/^(async\s+)?run\s*\(/.test(source) ? `({ ${source} }).run()` : `(${source})()`);
+      }
       await page.eval('new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))').catch(() => {});
+      const full = join(dir, `w${width}-light-full.png`);
       await page.screenshot({ path: join(dir, `w${width}-light-top.png`), format: 'png' });
-      await page.screenshot({ path: join(dir, `w${width}-light-full.png`), format: 'png', fullPage: true });
-      console.log(`${option.name} w${width}: ${join(dir, `w${width}-light-full.png`)}`);
+      await page.screenshot({ path: full, format: 'png', fullPage: true });
+      console.log(`${option.name} w${width}: ${full}`);
     } catch (e) {
       failed.push(`${option.name} w${width}: ${e.message}`);
     } finally {
@@ -83,14 +92,15 @@ for (const width of widths) {
 }
 await browser.close();
 
-const sheetScript = join(dirname(fileURLToPath(import.meta.url)), 'contact-sheet.mjs');
+const sheetScript = fileURLToPath(new URL('./contact-sheet.mjs', import.meta.url));
 for (const width of widths) {
   const tiles = options.filter((o) => existsSync(join(outDir, o.name, `w${width}-light-full.png`)));
-  if (tiles.length < 2) continue;
+  const missing = options.filter((o) => !tiles.includes(o)).map((o) => o.name);
+  if (tiles.length < 2) { failed.push(`sheet w${width}: fewer than two captures, no sheet made`); continue; }
   const sheet = join(outDir, `sheet-w${width}.png`);
   try {
     execFileSync(process.execPath, [sheetScript, ...tiles.map((o) => join(outDir, o.name)), '--capture', `w${width}-light-full`, '--crop', crop, '--out', sheet], { stdio: ['ignore', 'ignore', 'inherit'] });
-    console.log(`sheet w${width}: ${sheet} (${tiles.map((o) => o.name).join(' | ')})`);
+    console.log(`sheet w${width}: ${sheet} (${tiles.map((o) => o.name).join(' | ')})${missing.length ? `, MISSING ${missing.join(', ')}` : ''}`);
   } catch { failed.push(`sheet w${width}: contact-sheet.mjs failed`); }
 }
 if (failed.length) { console.error('\nNot captured:\n  ' + failed.join('\n  ')); process.exit(2); }
