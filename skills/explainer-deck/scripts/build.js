@@ -436,8 +436,8 @@ function art(slide, s) {
 
 function bottomStrip(slide, s) {
   const waits = s.waits_on || [], rw = waits.length ? 3.6 : 0;
-  if (s.rule) slide.addText([{ text: `${STRIP}  `, options: { bold: true, color: T.accent } }, { text: s.rule, options: { color: T.ink } }], txt({ x: M, y: 6.25, w: CW - rw - (rw ? 0.15 : 0), h: 0.85, fontSize: fit(`${STRIP}  ${s.rule}`, CW - rw - 0.4, 0.75, 12, 10.5), valign: 'middle', fill: { color: T.ground }, margin: [6, 12, 6, 12], shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.06 }));
-  if (waits.length) slide.addText([{ text: WAITS, options: { bold: true, breakLine: true } }, { text: waits.join('\n'), options: { bold: true, fontSize: waits.length > 2 ? 11.5 : waits.length > 1 ? 14 : 17 } }], txt({ x: M + CW - rw, y: 6.22, w: rw, h: 0.92, fontSize: 11.5, color: DEC.ink, valign: 'middle', align: 'left', margin: [4, 12, 4, 12], fill: { color: DEC.bg }, line: { color: DEC.ink, width: 1 }, shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.06 }));
+  if (s.rule) slide.addText([{ text: `${STRIP}  `, options: { bold: true, color: T.accent } }, { text: s.rule, options: { color: T.ink } }], txt({ x: M, y: 6.25, w: CW - rw - (rw ? 0.15 : 0), h: 0.85, fontSize: fit(`${STRIP}  ${s.rule}`, CW - rw - 0.4, 0.75, 12, 10.5), valign: 'middle', fill: { color: T.ground }, margin: [12, 12, 6, 6], shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.06 }));
+  if (waits.length) slide.addText([{ text: WAITS, options: { bold: true, breakLine: true } }, { text: waits.join('\n'), options: { bold: true, fontSize: waits.length > 2 ? 11.5 : waits.length > 1 ? 14 : 17 } }], txt({ x: M + CW - rw, y: 6.22, w: rw, h: 0.92, fontSize: 11.5, color: DEC.ink, valign: 'middle', align: 'left', margin: [12, 12, 4, 4], fill: { color: DEC.bg }, line: { color: DEC.ink, width: 1 }, shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.06 }));
 }
 
 const LAYOUT = {
@@ -532,7 +532,7 @@ const LAYOUT = {
     const ch = s.caption ? 0.5 : 0;
     const wh = waits.length ? 0.4 + waits.length * 0.3 : 0, bh = 7.2 - ly - (wh ? wh + 0.12 : 0) - ch;
     slide.addText(s.bullets.map((b, i) => ({ text: b, options: { bullet: { indent: 18 }, breakLine: i < s.bullets.length - 1, paraSpaceAfter: 10 } })), txt({ x: M, y: ly, w: lw, h: bh, fontSize: fit(s.bullets, lw - 0.4, bh - s.bullets.length * 0.18, 17, 12), color: T.ink }));
-    if (waits.length) slide.addText([{ text: WAITS, options: { bold: true, breakLine: true } }, { text: waits.join('\n'), options: { bold: true, fontSize: 13 } }], txt({ x: M, y: 7.2 - ch - wh, w: lw, h: wh, fontSize: 11.5, color: DEC.ink, valign: 'middle', align: 'left', margin: [4, 12, 4, 12], fill: { color: DEC.bg }, line: { color: DEC.ink, width: 1 }, shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.06 }));
+    if (waits.length) slide.addText([{ text: WAITS, options: { bold: true, breakLine: true } }, { text: waits.join('\n'), options: { bold: true, fontSize: 13 } }], txt({ x: M, y: 7.2 - ch - wh, w: lw, h: wh, fontSize: 11.5, color: DEC.ink, valign: 'middle', align: 'left', margin: [12, 12, 4, 4], fill: { color: DEC.bg }, line: { color: DEC.ink, width: 1 }, shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.06 }));
     if (s.caption) slide.addText(s.caption, txt({ x: M, y: 7.2 - ch + 0.08, w: lw, h: ch - 0.08, fontSize: 9.5, color: T.soft, valign: 'bottom' }));
     const file = path.resolve(specDir, s.image), dim = pngSize(file);
     const bhImg = 7.3 - y;

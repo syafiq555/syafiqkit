@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.592.24
+
+`/explainer-deck` can now change a Google deck that people edit by hand, or one the sign-in cannot write. The new section says to fix wording with Find and replace in the owner's Chrome (it reaches tables and speaker notes), build only the new slides as a private draft, check them there, import them into the same deck, then compare the text before and after. Before, its only route was a rebuild, which wipes hand edits and can change the link the audience holds. It also says to read the speaker notes for reminders meant for the presenter, since anyone who can open the deck can open them. Filled text boxes now have even padding: the build script wrote the four margins in the wrong order, so text sat low and tight to the left. To update: `claude plugin update syafiqkit@syafiqkit`. Decks already built keep their old padding until the next build.
+
 ## 1.592.23
 
 A message or release note that names several changed screens now carries one picture per screen, not one for the lot. `casual-message` says so beside its picture rule (on WhatsApp the first picture goes with the text and the rest as replies under it, each captioned with its point), and `gchat-format` and `ship` ask for one capture set per screen the note names; each Tell now catches "several screens, one file". Before, a client message announcing three new screens went out with one picture, and the other two were sent only after the user asked twice; taking the missing ones also showed a 23-column report squeezed letter by letter on the live site, fixed before the pictures went. To update: `claude plugin update syafiqkit@syafiqkit`. Nothing to regenerate.

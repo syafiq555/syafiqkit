@@ -18,7 +18,7 @@ module.exports = function makeJourney(ctx) {
     if (!hideTag) runs.push({ text: tag, options: { fontSize: size - 1.5, bold: true, color: tagColor, breakLine: !!m.eg } });
     if (m.eg) runs.push({ text: m.eg, options: { fontSize: size - 1, italic: true, color: T.soft } });
     slide.addText(runs, txt({
-      x, y, w, h, fontSize: size, valign: 'middle', align: 'center', margin: [5, 6, 5, 6],
+      x, y, w, h, fontSize: size, valign: 'middle', align: 'center', margin: [6, 6, 5, 5],
       fill: { color: off ? T.ground : T.surface }, shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.06,
       line: { color: amber ? T.open : off ? T.soft : ink, width: 1.25, dashType: off || m.when ? 'dash' : 'solid' },
     }));

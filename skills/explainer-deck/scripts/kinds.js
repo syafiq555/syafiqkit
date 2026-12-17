@@ -142,7 +142,7 @@ module.exports = function makeKinds(ctx) {
       slide.addText(String(i + 1), txt({ x: x + ind, y: ty + (th - 0.55) / 2, w: 0.55, h: 0.55, fontSize: 18, bold: true, align: 'center', valign: 'middle', color: T.onAccent, fill: { color: T.accent }, shape: pres.shapes.OVAL }));
       box(slide, {
         runs: [{ text: t.if, options: { bold: true, color: T.ink, breakLine: true } }, { text: t.then, options: { color: T.oursInk } }],
-        x: x + ind + 0.7, y: ty, w: w - ind - 0.7, h: th, fill: i === 0 ? T.ours : T.surface, line: T.accent, align: 'left', fontSize: 13, margin: [6, 12, 6, 12],
+        x: x + ind + 0.7, y: ty, w: w - ind - 0.7, h: th, fill: i === 0 ? T.ours : T.surface, line: T.accent, align: 'left', fontSize: 13, margin: [12, 12, 6, 6],
       });
       if (i < n - 1) {
         arrow(slide, x + ind + 0.28, ty + th - 0.05, x + ind + 0.63, ty + th + gap + (th - 0.55) / 2 - 0.02, T.soft);
@@ -167,7 +167,7 @@ module.exports = function makeKinds(ctx) {
         { text: money(p.amount), options: { fontSize: 20, bold: true, color: c[1], breakLine: true } },
         { text: p.label, options: { fontSize: 12, color: T.ink, breakLine: true } },
         { text: p.who, options: { fontSize: 9.5, bold: true, color: c[1] } },
-      ], txt({ x: x + i * (cw + 0.15), y: y + 1.65, w: cw, h: 1.5, fill: { color: c[0] }, margin: [8, 10, 8, 10], shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.07 }));
+      ], txt({ x: x + i * (cw + 0.15), y: y + 1.65, w: cw, h: 1.5, fill: { color: c[0] }, margin: [10, 10, 8, 8], shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.07 }));
     });
   }
 
