@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.592.3
+
+`casual-message` fully under its 5,000-token limit again, and the direct-contact rule's pointer restored (1.592.2 had cut it).
+
 ## 1.592.2
 
 `casual-message` back under its 5,000-token limit: the specialist-reminder rule moved into its incidents reference, with a pointer left in place.
