@@ -2,7 +2,7 @@
 
 ## 1.592.14
 
-A Google Chat thread reply now says which thread it lands in. `message_send_preview` names the post that opened the thread (who, when, its opening words) instead of "as a reply in a thread", so you can tell from the preview which post the reply goes under. Before, a reply to a two-day-old thread had to be stopped to ask "this one replying to which one?". `/gchat-format` and `/casual-message` also tag a teammate's AI assistant beside the teammate, with a one-line brief and the source link, when your instructions say it works their threads and it is in the space. To update: `claude plugin update syafiqkit@syafiqkit`, then `/mcp` reconnect gchat. Nothing to regenerate.
+A Google Chat thread reply now says which thread it lands in. `message_send_preview` names the post that opened the thread (who, when, its opening words) instead of "as a reply in a thread", so you can tell from the preview which post the reply goes under. Before, a reply to a two-day-old thread had to be stopped to ask "this one replying to which one?". `/gchat-format` also tags a teammate's AI assistant beside the teammate, with a one-line brief and the source link, when your instructions say it works their threads and it is in the space. To update: `claude plugin update syafiqkit@syafiqkit`, then `/mcp` reconnect gchat. Nothing to regenerate.
 
 ## 1.592.13
 
