@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.592.9
+
+Sending a video or post link with "study this video" (or "how was this made", "learn from this reel") now goes to `/learn-feed`, which files what the film does as a note, instead of `/motion-clip`, which starts building a film. A link sent as "nice idea, make us one like this" still goes to `/motion-clip`. To update: `claude plugin update syafiqkit@syafiqkit`. Nothing to regenerate. A single link counts as a feed of one, so ask for a film afterwards if you want one built from the note.
+
 ## 1.592.8
 
 WhatsApp send preview: tagging someone WhatsApp knows only by a privacy id now reads "tagged by WhatsApp id 236528, no phone number shown" instead of "phone number not known", which looked as if the tag would fail. The tag already worked (checked on a real group send 17/12/2026); only the wording changed. Update with `claude plugin update syafiqkit@syafiqkit`, then `/mcp` reconnect `whatsapp`; a preview made before the update fails its send once with "no longer match", so preview again.
