@@ -32,7 +32,7 @@ Chat and remote, for a question about where work stands now or a forwarded ask: 
 
 An answer built from chat or tracker text checks each item against its own task doc (grep its row number or subject) and, where it names live data, the live system, before it is listed or sent, since a tracker or chat line is a lead, not its state: work and decisions after it land in the task docs first. The `unblock` hand-off reads every open item whole, checks each against live sources and names what it did not check.
 
-The reverse holds too: a doc line saying something to a person was "not sent", "still to ask" or got "no reply" is checked against the direct chat with that person before it is reported as owed, since docs record the email or group thread and miss the side channel (17/12/2026: a doc's "spec email to the client's IT: no send recorded" was reported as unsent; the user said "check khairul whatsapp first", where the whole spec list had gone 12 days earlier). **Tell: you are about to report something as unsent or unanswered, and the only sources opened were the doc and a group chat.**
+A doc line saying something to a person was "not sent", "still to ask" or got "no reply" is checked against the direct chat with that person before it is reported as owed: docs record the email or group thread and miss the side channel (17/12/2026: "spec email to the client's IT: no send recorded" was reported as unsent; the whole spec list had gone by WhatsApp 12 days earlier). **Tell: you are about to report something unsent or unanswered with only the doc and a group chat opened.**
 
 ## Study a tool or feature {#study-a-tool}
 

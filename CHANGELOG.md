@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.592.6
+
+Review fixes on 1.592.1: `casual-message`'s direct-contact line now also names the specialist-reminder rule, so a draft to an IT contact finds it; its incident entry gets its `Backs:` line; `read-summary`'s "not sent" paragraph is tighter.
+
 ## 1.592.5
 
 `casual-message` one example trimmed; now under the 5,000-token limit.
