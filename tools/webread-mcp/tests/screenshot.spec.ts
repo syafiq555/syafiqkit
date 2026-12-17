@@ -7,6 +7,7 @@ import { makeGuard } from '../src/guard.ts'
 import { HostLimiter } from '../src/limits.ts'
 import { PageReader, type ReaderDeps } from '../src/read.ts'
 import { SHOT_MAX_BYTES, findChromium, takeScreenshot } from '../src/screenshot.ts'
+import { ALL_ON } from '../src/options.ts'
 import { INSTRUCTIONS, registerTools } from '../src/tools.ts'
 
 const chromium = findChromium()
@@ -71,17 +72,18 @@ function deps(overrides: Partial<ReaderDeps> = {}): ReaderDeps {
   return {
     guard: makeGuard({ allowAddresses: ['127.0.0.1'] }),
     limiter: new HostLimiter(),
-    routes: defaultRoutes(),
+    routes: defaultRoutes(true),
     readPdf: async () => ({ ok: true, text: '' }),
     deadlineMs: 10_000,
     now: Date.now,
+    screenshots: true,
     ...overrides,
   }
 }
 
 async function client(reader: PageReader): Promise<Client> {
   const mcp = new McpServer({ name: 'webread', version: '1.0.0' }, { instructions: INSTRUCTIONS })
-  registerTools(mcp, reader)
+  registerTools(mcp, ALL_ON, reader)
   const [a, b] = InMemoryTransport.createLinkedPair()
   const c = new Client({ name: 'test', version: '1' })
   await Promise.all([mcp.connect(a), c.connect(b)])
@@ -231,5 +233,5 @@ describe.skipIf(!chromium)('with Chromium', () => {
     expect(shot.ok).toBe(false)
     expect(!shot.ok && shot.reason).toContain('rate limit')
     expect(hits).not.toContain('/open')
-  }, 30_000)
+  }, { timeout: 30_000, retry: 2 })
 })

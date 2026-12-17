@@ -12,7 +12,7 @@ tools:
   - ToolSearch  # loads SendMessage when a brief asks for findings mid-review
   - SendMessage  # a score-loop judge messages each fix to main as it finds it
   - WebSearch  # how real products handle the moment a finding is about
-  - mcp__webread__read_page  # the default page reader: the page's own text, gets past bot walls; trust only verdict: real
+  - mcp__webread__read_page  # the default page reader: the page's own text; trust only verdict: real
   - WebFetch  # fallback only: it answers the prompt, not the page
   # NOTE: read-only by design — do NOT add Write/Edit. NO getDiagnostics (correctness is the code-reviewer's lane).
 disallowedTools: [Write, Edit]

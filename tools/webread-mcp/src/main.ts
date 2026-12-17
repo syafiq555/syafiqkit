@@ -1,12 +1,15 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
-import { PageReader } from './read.ts'
+import { optionsFrom } from './options.ts'
+import { PageReader, defaultDeps } from './read.ts'
 import { renderResult } from './render.ts'
-import { INSTRUCTIONS, registerTools } from './tools.ts'
+import { instructions, registerTools } from './tools.ts'
+
+const options = optionsFrom(process.env)
 
 async function serve(): Promise<void> {
-  const server = new McpServer({ name: 'webread', version: '1.0.0' }, { instructions: INSTRUCTIONS })
-  registerTools(server, new PageReader())
+  const server = new McpServer({ name: 'webread', version: '1.0.0' }, { instructions: instructions(options) })
+  registerTools(server, options)
   await server.connect(new StdioServerTransport())
 }
 
@@ -22,11 +25,11 @@ if (command === 'read') {
     console.error('usage: webread-mcp read <url> [--offset <n>] [--screenshot <out.jpg>]')
     process.exit(2)
   }
-  const reader = new PageReader()
+  const reader = new PageReader(defaultDeps(options))
   const candidate = await reader.read(url, offset)
   const shot = shotPath ? await reader.screenshot(url, candidate, offset) : undefined
   if (shot?.ok && shotPath) await Bun.write(shotPath, shot.jpeg)
-  console.log(renderResult(url, candidate, offset, shot))
+  console.log(renderResult(url, candidate, offset, shot, options.screenshots))
 } else if (command === undefined || command === 'serve') {
   await serve()
 } else {

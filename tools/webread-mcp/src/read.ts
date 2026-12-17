@@ -2,6 +2,7 @@ import { ExtractionTimeout, type Extractor, sharedExtractor } from './extractor.
 import { type Attempt, type HopDeps, IMPIT_ROUTE, type Route, defaultRoutes, fetchFollowing } from './fetcher.ts'
 import { type Guard, makeGuard } from './guard.ts'
 import { HostLimiter } from './limits.ts'
+import type { Options } from './options.ts'
 import { type PdfReader, readPdf } from './pdf.ts'
 import { REDDIT_ROUTE, redditJsonUrl, renderRedditJson } from './reddit.ts'
 import { SHOT_BUDGET_MS, type Shot, findChromium, takeScreenshot } from './screenshot.ts'
@@ -38,10 +39,11 @@ export interface ReaderDeps {
   recipe?: (url: string) => string | null
   browser?: () => string | null
   shotBudgetMs?: number
+  screenshots?: boolean
 }
 
-export function defaultDeps(): ReaderDeps {
-  return { guard: makeGuard(), limiter: new HostLimiter(), routes: defaultRoutes(), readPdf, deadlineMs: DEADLINE_MS, now: Date.now }
+export function defaultDeps(options: Options): ReaderDeps {
+  return { guard: makeGuard(), limiter: new HostLimiter(), routes: defaultRoutes(options.linkPreview), readPdf, deadlineMs: DEADLINE_MS, now: Date.now, screenshots: options.screenshots }
 }
 
 type Kind = Facts['kind']
@@ -186,7 +188,7 @@ export async function ladder(url: string, deps: ReaderDeps): Promise<Candidate> 
 export class PageReader {
   private cache = new Map<string, { at: number; candidate: Candidate }>()
 
-  constructor(private deps: ReaderDeps = defaultDeps()) {}
+  constructor(private deps: ReaderDeps) {}
 
   async read(url: string, offset: number): Promise<Candidate> {
     if (offset > 0) {
@@ -202,6 +204,7 @@ export class PageReader {
   }
 
   async screenshot(requestedUrl: string, candidate: Candidate, offset: number): Promise<Shot> {
+    if (!this.deps.screenshots) return { ok: false, reason: 'screenshots are switched off' }
     if (offset > 0) return { ok: false, reason: 'only taken on the first page (offset 0)' }
     if (!candidate.fetched) return { ok: false, reason: 'the page was not fetched' }
     if (candidate.verdict === 'not_found' || candidate.verdict === 'rate_limited') {

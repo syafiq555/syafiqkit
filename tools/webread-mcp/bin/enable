@@ -1,0 +1,57 @@
+#!/bin/sh
+set -e
+self=$0
+while [ -L "$self" ]; do
+  target=$(readlink "$self")
+  case $target in
+    /*) self=$target ;;
+    *) self=$(dirname "$self")/$target ;;
+  esac
+done
+root=$(cd "$(dirname "$self")/.." && pwd)
+launcher="$root/bin/webread-mcp"
+
+case $1 in
+  '') preview= ;;
+  --link-preview)
+    preview=1
+    echo "Note: a site that refuses will be asked again as Facebook's and Slack's link checkers. Sites have not agreed to that and may count it as breaking their terms." >&2
+    ;;
+  *)
+    echo "usage: enable [--link-preview]" >&2
+    exit 2
+    ;;
+esac
+
+case $root in
+  */plugins/cache/*)
+    echo "This copy is in the plugin cache, which is deleted after updates. Run enable from the plugin's install folder instead (syafiqkit.installLocation in ~/.claude/plugins/known_marketplaces.json)." >&2
+    exit 1
+    ;;
+esac
+
+command -v claude >/dev/null || {
+  echo "The claude command was not found on your PATH." >&2
+  exit 1
+}
+
+if claude mcp get webread >/dev/null 2>&1; then
+  echo "A server named webread is already registered:" >&2
+  claude mcp get webread >&2
+  echo "Remove it first (claude mcp remove webread -s <scope>), then run this again." >&2
+  exit 1
+fi
+
+echo "Installing and testing, this can take a minute."
+page=https://en.wikipedia.org/wiki/Malaysia
+"$launcher" read "$page" | grep -q '^verdict: real' || {
+  echo "The test read failed. Run it to see why: $launcher read $page" >&2
+  exit 1
+}
+
+if [ -n "$preview" ]; then
+  claude mcp add webread --scope user --env WEBREAD_LINK_PREVIEW=1 -- "$launcher"
+else
+  claude mcp add webread --scope user -- "$launcher"
+fi
+echo "Enabled in every project (user scope, this machine). Start a new Claude Code session to load it."

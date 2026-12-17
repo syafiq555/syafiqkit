@@ -79,7 +79,7 @@ function deps(overrides: Partial<ReaderDeps> = {}): ReaderDeps {
   return {
     guard: makeGuard({ allowAddresses: ['127.0.0.1'] }),
     limiter: new HostLimiter(),
-    routes: defaultRoutes(),
+    routes: defaultRoutes(true),
     readPdf: async () => ({ ok: true, text: 'pdf words' }),
     deadlineMs: 10_000,
     now: Date.now,

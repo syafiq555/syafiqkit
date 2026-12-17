@@ -5,6 +5,7 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { defaultRoutes } from '../src/fetcher.ts'
 import { makeGuard } from '../src/guard.ts'
 import { HostLimiter } from '../src/limits.ts'
+import { ALL_ON } from '../src/options.ts'
 import { PageReader } from '../src/read.ts'
 import { INSTRUCTIONS, registerTools } from '../src/tools.ts'
 
@@ -20,13 +21,13 @@ beforeAll(async () => {
   const reader = new PageReader({
     guard: makeGuard({ allowAddresses: ['127.0.0.1'] }),
     limiter: new HostLimiter(),
-    routes: defaultRoutes(),
+    routes: defaultRoutes(true),
     readPdf: async () => ({ ok: true, text: '' }),
     deadlineMs: 10_000,
     now: Date.now,
   })
   const server = new McpServer({ name: 'webread', version: '1.0.0' }, { instructions: INSTRUCTIONS })
-  registerTools(server, reader)
+  registerTools(server, ALL_ON, reader)
   const [a, b] = InMemoryTransport.createLinkedPair()
   client = new Client({ name: 'test', version: '1' })
   await Promise.all([server.connect(a), client.connect(b)])

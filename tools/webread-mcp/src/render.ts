@@ -79,7 +79,7 @@ function shotLine(shot: Shot): string {
   return `${taken}${file}\nscreenshot_verdict: ${shot.verdict} (${reason})${caveat}`
 }
 
-export function renderResult(requestedUrl: string, candidate: Candidate, offset: number, shot?: Shot): string {
+export function renderResult(requestedUrl: string, candidate: Candidate, offset: number, shot?: Shot, offerShot = true): string {
   const { slice, next, start } = pageSlice(candidate.text, offset)
   const url = safeUrl(requestedUrl)
   const header = [
@@ -106,7 +106,7 @@ export function renderResult(requestedUrl: string, candidate: Candidate, offset:
   const inside = meta.length ? `${neutralise(meta.join('\n'))}\n\n${neutralise(slice)}` : neutralise(slice)
   const parts = [header.join('\n'), '', `<untrusted_page_content source="${url}">`, inside, '</untrusted_page_content>']
   const nextStep = NEXT_STEP[candidate.verdict]
-  const step = shot ? nextStep?.replace(SHOT_HINT, '') : nextStep
+  const step = shot || !offerShot ? nextStep?.replace(SHOT_HINT, '') : nextStep
   if (step && candidate.verdict !== 'not_found' && isGitHub(requestedUrl)) parts.push('', GITHUB_HINT, step.replace(/^Next step: /, ''))
   else if (step) parts.push('', step)
   return parts.join('\n')

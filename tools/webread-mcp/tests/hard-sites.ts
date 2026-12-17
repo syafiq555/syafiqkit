@@ -1,3 +1,4 @@
+import { ALL_ON } from '../src/options.ts'
 import { HostLimiter } from '../src/limits.ts'
 import { PageReader, defaultDeps } from '../src/read.ts'
 import { matchSignature } from '../src/signatures.ts'
@@ -32,7 +33,7 @@ if (!Number.isInteger(runs) || runs < 1) {
 }
 
 const limiter = new HostLimiter()
-const reader = new PageReader({ ...defaultDeps(), limiter })
+const reader = new PageReader({ ...defaultDeps(ALL_ON), limiter })
 
 async function politely(url: string): Promise<void> {
   const host = new URL(url).hostname

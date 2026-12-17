@@ -1,14 +1,14 @@
 ---
 name: setup-tools
 description: >
-  Set up syafiqkit's Google Sheets, Chat, Gmail, WhatsApp and remote SSH tools, each with its own sign-in
-  or link, until a read works. Use whenever a tool is missing or will not connect. Phrases: "set up the
+  Set up syafiqkit's Google Sheets, Chat, Gmail, WhatsApp, web page reader and remote SSH tools until a
+  read works. Use whenever a tool is missing or will not connect. Phrases: "set up the
   Google Sheets tool", "link WhatsApp", "the gchat server won't connect", "I want the remote command".
 ---
 
 # Set Up syafiqkit's Tools
 
-Five tools ship inside syafiqkit, all off until each person sets them up:
+Six tools ship inside syafiqkit, all off until each person sets them up:
 
 | Tool | Gives Claude | Needs |
 |---|---|---|
@@ -16,6 +16,7 @@ Five tools ship inside syafiqkit, all off until each person sets them up:
 | gchat | Read, search, send and edit Google Chat messages as them, every send behind a permission prompt | A **Google Workspace** (Business or Enterprise) account. Google's Chat API guide lists that as a prerequisite, so a personal Gmail cannot use it |
 | gmail | Search and read their mail, download attachments, and send or reply in a thread as them, every send behind a permission prompt | The Gmail API in the same Cloud project. Its read scope is one Google calls restricted: fine for a Workspace (Internal) client; a personal Gmail must get past the unverified-app screen |
 | whatsapp | Read and search their WhatsApp chats and groups, download files, send after an approval prompt on every message | A WhatsApp account and the phone to scan a QR code; unofficial client, see the WhatsApp section |
+| webread | `read_page`: a web page's own text word for word, with a verdict saying whether it is the real page or a login wall, a block page or a missing page | Nothing to sign in to; `bun`, and `poppler` for PDFs |
 | remote | `remote <server> "command"`, uploads and downloads over SSH | SSH access to their servers, `rsync` for uploads |
 
 Each person uses **their own** Google Cloud project and sign-in; nothing is shared through the plugin. Borrowing someone else's project shows that project's Chat app name beside every message they send, and ties their access to someone else's console.
@@ -26,7 +27,7 @@ The reader is usually a colleague setting this up for the first time, often not 
 
 ## 1. Find the tools
 
-The tools live in the plugin's install folder: read `~/.claude/plugins/known_marketplaces.json`, take `syafiqkit.installLocation`, and the tools are `<installLocation>/tools/gsheets-mcp`, `tools/gchat-mcp`, `tools/gmail-mcp`, `tools/whatsapp-mcp` and `tools/remote-cli`. For a GitHub install that is `~/.claude/plugins/marketplaces/syafiqkit`, and it stays put across plugin updates.
+The tools live in the plugin's install folder: read `~/.claude/plugins/known_marketplaces.json`, take `syafiqkit.installLocation`, and the tools are `<installLocation>/tools/gsheets-mcp`, `tools/gchat-mcp`, `tools/gmail-mcp`, `tools/whatsapp-mcp`, `tools/webread-mcp` and `tools/remote-cli`. For a GitHub install that is `~/.claude/plugins/marketplaces/syafiqkit`, and it stays put across plugin updates.
 
 ⚠️ **Never register a tool from `~/.claude/plugins/cache/...`**, even though this skill's own folder is there. Cache folders are per version and old ones are deleted as soon as a day after an update, so a server registered from one stops starting with no message beyond "failed to connect". If `known_marketplaces.json` has no `syafiqkit` entry, ask how they installed the plugin before guessing a path.
 
@@ -34,7 +35,7 @@ Then check the basics once: `bun` (the launchers also look in `~/.bun/bin`, `/op
 
 ## 2. Ask what they want
 
-One `AskUserQuestion` with two questions: which tools (multi-select: Sheets, Chat, Gmail, WhatsApp, remote), and which Google account they will sign in with (company Workspace, or personal Gmail). Skip the account question when only remote or WhatsApp was picked. WhatsApp alone skips steps 3 to 6 and goes to its own section after step 6.
+One `AskUserQuestion` with two questions: which tools (Sheets, Chat, Gmail, WhatsApp, the web page reader, remote: the dialog holds four options, so put Sheets, Chat and Gmail together as "Google tools", and when that is picked ask which of the three in a second dialog), and which Google account they will sign in with (company Workspace, or personal Gmail). Skip the account question when no Google tool was picked. WhatsApp or the web page reader alone skips steps 3 to 6 and goes to its own section after step 6.
 
 Gmail plus Chat: say plainly that Google Chat's API is for Workspace accounts only, and carry on with the rest. If Chat was all they wanted, stop here, before any console steps: nothing else would be of use to them. Should a Workspace account still be refused at Chat sign-in, capture Google's exact message rather than guessing.
 
@@ -91,6 +92,17 @@ No Google Cloud project: it links to their WhatsApp as a "linked device" (the fe
 6. **Sending, editing and deleting their own messages** are gated: `message_send`, `message_edit` and `message_delete` each ask them to approve in Claude Code, so tell them to read the prompt before clicking Send.
 
 Hand over as in step 7: a new session, then ask something real such as "what did <a group> say this week".
+
+### Web page reader (no sign-in) {#webread}
+
+1. **Say how it works before switching it on.** It fetches a page the way Chrome would, with no cookies and no logins, and hands Claude the page's own words instead of a summary. Each result starts with a verdict; only `real` may be quoted. It keeps to a few requests a minute per site, stops for 10 minutes when a site says "too many", and refuses addresses on their own network.
+2. **Switch on** by running `<tools>/webread-mcp/bin/enable` yourself. It installs its parts, reads a Wikipedia page as a test, and registers for every folder. "Already registered" means an older one: `claude mcp remove webread -s user`, then `enable` again. If the test read fails, check `bun` (step 1) and the internet connection, then run it once more.
+3. **Sites that refuse it** (Reddit is the common one) come back `blocked`, and TikTok nearly empty, and Claude then offers their own logged-in Chrome. Only when they ask for more: `enable --link-preview` makes it ask a refusing site again as Facebook's link checker, then as Slack's. Say first that the site did not agree to that, may count it as breaking its terms, and would see it coming from their internet connection; turn it on only on their yes. To change it later, remove the server and run `enable` with or without the flag.
+4. PDFs need `pdftotext` (`brew install poppler`). Without it Claude says the PDF could not be read.
+
+Its picture option is switched off and not for setup: it has an open safety hole (`<tools>/webread-mcp/CLAUDE.md` § Screenshots). If they ask for pictures of a page, use `claude-in-chrome`.
+
+Hand over as in step 7: a new session, then something real such as "what does <a news page> say, word for word".
 
 ## 7. Hand over
 

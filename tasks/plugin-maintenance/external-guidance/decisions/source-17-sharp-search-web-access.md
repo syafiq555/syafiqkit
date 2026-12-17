@@ -1,5 +1,5 @@
 <!--LLM-CONTEXT
-Status: ✅ Graded 04/12/2026; built as `tools/webread-mcp`, on for Syafiq only
+Status: ✅ Graded 04/12/2026; built as `tools/webread-mcp`, released to colleagues 17/12/2026 (1.592.0) with the disguised routes off by default
 Domain: plugin-maintenance/external-guidance (web access, source #17); not here: the webread tool's code and its own task doc → ../../../../tools/webread-mcp/
 Gotchas (critical):
   - sharp-search's 66% vs 69% benchmark is one run with a phrase oracle: directional only

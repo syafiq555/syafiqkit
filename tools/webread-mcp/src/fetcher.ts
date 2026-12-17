@@ -96,7 +96,8 @@ export function botRoute(name: string, userAgent: string): Route {
   }
 }
 
-export function defaultRoutes(): Route[] {
+export function defaultRoutes(linkPreview: boolean): Route[] {
+  if (!linkPreview) return [impitRoute()]
   return [impitRoute(), botRoute('facebook-link-preview', FACEBOOK_UA), botRoute('slackbot-link-expanding', SLACK_UA)]
 }
 

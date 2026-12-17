@@ -45,7 +45,8 @@ The limiter is per process. The MCP server lives as long as the Claude session, 
 
 | Decision | Why |
 |---|---|
-| Ladder: impit with `browser: "chrome"`, then Bun `fetch` as Facebook link-preview, then as Slackbot (04/12/2026) | Measured 04/12/2026: reddit.com/r/malaysia/ needs route 2 or 3; zillow.com and tiktok.com/@khaby.lame need 2; shopee product pages work on 1 and get 403 on 2; lazada, instagram, youtube and cloudflare docs work on 1 |
+| Both extra powers are off unless an environment setting is exactly `1` (`src/options.ts`): `WEBREAD_LINK_PREVIEW` for routes 2 and 3 with the Reddit recipe, `WEBREAD_SCREENSHOTS` for pictures (17/12/2026, released to colleagues) | Syafiq chose "Off, but they can switch it on" for the disguises. Screenshots have no public switch: the rebinding hole above is open, so the option is missing from the tool and its instructions, and the reader refuses it even when called directly. The owner's registration sets both. Never offer the screenshot setting to a colleague before the hole is closed |
+| Ladder (with link preview on): impit with `browser: "chrome"`, then Bun `fetch` as Facebook link-preview, then as Slackbot (04/12/2026) | Measured 04/12/2026: reddit.com/r/malaysia/ needs route 2 or 3; zillow.com and tiktok.com/@khaby.lame need 2; shopee product pages work on 1 and get 403 on 2; lazada, instagram, youtube and cloudflare docs work on 1 |
 | The ladder stops at the first `real` result; among non-real results it keeps one carrying og:title or og:description over one without, then the one with the most text (og rule 04/12/2026: tiktok.com/@khaby.lame gets 14 characters on route 1 and an og-only stub on route 2, and the stub's name and bio are the only facts on offer) | A reading of "keep the richest real result" that kept going after a real page would send a disguised request for every short legitimate page. A 404 (`not_found`), a 429 and an SSRF refusal also stop the ladder: another disguise would not change the answer, and for 429 it is forbidden |
 | Verdict comes from body signatures as well as status (`src/signatures.ts`, one list to grow) | Measured: old.reddit.com/r/malaysia/top.json answered 200 with title "Welcome to Reddit" (a login wall); reddit's "Prove your humanity" page arrived with 11 KB of text. Status alone calls both real |
 | Reddit subreddit, sorted-listing and `/comments/` URLs (hosts reddit.com, www, old, np) are tried first as `https://old.reddit.com<path>/.json<query>` through the Facebook then Slackbot routes, rendered as compact Markdown (route name `reddit-json`); a non-200 or non-JSON answer falls through to the generic ladder, a 429 stops everything (`src/reddit.ts`, 04/12/2026) | Measured 04/12/2026: that URL with a bot UA returns full JSON, while www.reddit.com `.json` through impit gets 403. The HTML page for a thread can be a 344-character "your user agent has been identified as a social crawler" stub that carries an og:title |
@@ -69,8 +70,10 @@ bun install
 bun test                       # offline, a few seconds, uses a local Bun.serve
 bunx tsc --noEmit
 bun tests/hard-sites.ts --runs 1   # live; 3 runs by default
-bin/webread-mcp read <url> [--offset <n>] [--screenshot <out.jpg>]
+WEBREAD_LINK_PREVIEW=1 WEBREAD_SCREENSHOTS=1 bin/webread-mcp read <url> [--offset <n>] [--screenshot <out.jpg>]
 ```
+
+`screenshot: true` (owner only) returns a 1280 px JPEG of the top two screens with `screenshot:`, `screenshot_file` and `screenshot_verdict` header lines. It needs Chromium: `bunx playwright install chromium-headless-shell`, or Google Chrome in `/Applications`.
 
 The screenshot tests in `tests/screenshot.spec.ts` skip themselves when no Chromium is found; they are plain HTTP, so an HTTPS-only break shows only in the live `--screenshot` check.
 

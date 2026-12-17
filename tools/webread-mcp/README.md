@@ -2,7 +2,7 @@
 
 An MCP server for Claude Code that reads a web page's own text and says whether it is the real page. One tool: `read_page`.
 
-Use it when you need a page's exact words, figures or quotes, or when WebFetch failed or the site is bot-protected (Reddit, TikTok, Instagram, Zillow, Shopee). WebFetch answers from a model summary; `read_page` returns the page itself.
+Use it when you need a page's exact words, figures or quotes, or when WebFetch failed. WebFetch answers from a model summary; `read_page` returns the page itself.
 
 ## Tool
 
@@ -34,23 +34,27 @@ On a github.com page that did not come back real (except a 404), an extra `Next 
 
 For a long page, pass the returned `next_offset` as `offset` to read the next 20,000 characters.
 
-`screenshot: true` also returns a picture of the top of the rendered page (1280 px wide, up to two screens, under 1 MB), with extra header lines: `screenshot: taken (...)` (saying how much of the page it covers) or `not taken (reason)`; `screenshot_file`, a copy of the JPEG kept for a day in the temp folder so it can be sent on; and `screenshot_verdict`, the same verdict judged on the rendered page. A bot check that only the browser hits shows up there as `blocked`. It needs Chromium (see Install). The browser follows the same rules as the text fetch: no cookies, the private-address check on every request and redirect, and the per-host limit on page loads.
+Screenshots are not available in this release (`CLAUDE.md` § Screenshots).
 
 HTML is read with Readability (falling back to the whole body) and turned into Markdown. PDFs are read with `pdftotext` (`brew install poppler`); JSON and plain text are returned as they are.
 
 ## How it fetches
 
-Reddit subreddit, listing and thread URLs are first read as `old.reddit.com/<path>/.json` and rendered as compact Markdown (route `reddit-json`). Otherwise it tries, in order, and stops at the first real page: `impit` impersonating Chrome; a plain fetch as the Facebook link-preview crawler; a plain fetch as Slackbot. It never sends cookies or auth headers, keeps to a per-host token bucket (a burst of 8, then one request every 7.5 s, waiting up to 8 s for a token), stops for 10 minutes after any 429, refuses private and loopback addresses on every redirect, and gives up after 25 s or 5 MB. Why those limits exist: `CLAUDE.md`.
+By default it makes one attempt, `impit` with Chrome's request fingerprint. A site that refuses is reported as `blocked`.
+
+With `WEBREAD_LINK_PREVIEW=1` (`bin/enable --link-preview`) it goes on, and stops at the first real page: a plain fetch as the Facebook link-preview crawler, then as Slackbot. Reddit subreddit, listing and thread URLs are then first read as `old.reddit.com/<path>/.json` and rendered as compact Markdown (route `reddit-json`). This opens Reddit and the name and bio on a TikTok profile, but the site has not agreed to it and may count it as breaking its terms, so it is a choice each person makes.
+
+Either way: it never sends cookies or auth headers, keeps to a per-host token bucket (a burst of 8, then one request every 7.5 s, waiting up to 8 s for a token), stops for 10 minutes after any 429, refuses private and loopback addresses on every redirect, and gives up after 25 s or 5 MB. Why those limits exist: `CLAUDE.md`.
 
 ## Install
 
 Needs Bun (https://bun.sh). Register it once, from the plugin's installLocation checkout (look it up in `~/.claude/plugins/known_marketplaces.json`), not from `~/.claude/plugins/cache`, whose folder changes on every version:
 
 ```bash
-claude mcp add webread --scope user -- <installLocation>/tools/webread-mcp/bin/webread-mcp
+<installLocation>/tools/webread-mcp/bin/enable                  # or add --link-preview
 ```
 
-For `screenshot: true`, also install a headless Chromium once: `bunx playwright install chromium-headless-shell` (Google Chrome in `/Applications` also works). Text reads work without it.
+`/setup-tools` walks through the same thing.
 
 The launcher runs `bun install` on first start. Check it with `claude mcp get webread` (Status: Connected), then start a new Claude Code session to load it.
 
@@ -59,9 +63,9 @@ The registration holds an absolute path, so after moving the checkout the server
 ## Manual check
 
 ```bash
-bin/webread-mcp read https://www.reddit.com/r/malaysia/
+bin/webread-mcp read https://en.wikipedia.org/wiki/Kuala_Lumpur
 bin/webread-mcp read <url> --offset 19881
-bin/webread-mcp read <url> --screenshot /tmp/page.jpg
+WEBREAD_LINK_PREVIEW=1 bin/webread-mcp read https://www.reddit.com/r/malaysia/
 ```
 
 ## Tests

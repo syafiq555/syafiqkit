@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.592.0
+
+**New tool: the web page reader (webread).** Claude's built-in page fetch gives Claude a summary written by another model, and can answer even when the page is missing. `read_page` gives it the page's own words, and starts every result with a verdict: real, login wall, blocked, too thin or not found. Claude quotes only a page marked real.
+
+How it works: it asks for the page the way Chrome does, with no cookies and no logins, strips the menus, and returns the text in pieces of 20,000 characters. It keeps to a few requests a minute per site, stops for 10 minutes when a site says "too many", and refuses addresses on your own network. PDFs work if you have `poppler`.
+
+It is off until you switch it on: say "set up the web page reader" (`/setup-tools`), no sign-in needed. Some sites refuse it, Reddit above all, and Claude then says so. `enable --link-preview` makes it ask again as Facebook's and Slack's link checkers; the site has not agreed to that, so it stays off unless you choose it. The picture option mentioned in the tool's files is not released. Run `claude plugin update syafiqkit@syafiqkit` first.
+
 ## 1.591.5
 
 **`/weekly-report` asks once about the week's calls, and leaves them out if nobody answers.** Run `claude plugin update syafiqkit@syafiqkit` to pick it up.
