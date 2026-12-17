@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.592.20
+
+`/uiux` can now look at a native Mac app. A SwiftUI or AppKit screen has no address for its capture tools, and a Claude session cannot take a screenshot of the Mac either, so a design pass on one used to rest on reading code. The native-app section now gives the recipe: draw each state from an XCTest (the real view in an `NSHostingView`, light and dark, saved as PNG), switched on by an output-folder variable so ordinary test runs write nothing. It came from the Insighter Mac recorder's design pass and three-round score loop on 17/12/2026. To update: `claude plugin update syafiqkit@syafiqkit`. Nothing to regenerate.
+
 ## 1.592.19
 
 `/uiux`'s capture steps can now open a fold-out panel by its label, and its pass gate finds a screen by the capture folder you named it after. A `{ "clickLabel": "Decide" }` step now finds a disclosure's `<summary>` ("Decide", "Show more") as well as buttons and links; before, it stopped with "not found" and the capture measured the closed panel. `check-pass.mjs --screens home` now matches a run saved in `<pass>/after-home` or `<pass>/before-home` (the older one still counts as stale); before, only a folder named exactly `home` matched, so a finished pass read "no report for this screen". Both turned up in a GB Mart design pass on 17/12/2026. To update: `claude plugin update syafiqkit@syafiqkit`. Nothing to regenerate.
