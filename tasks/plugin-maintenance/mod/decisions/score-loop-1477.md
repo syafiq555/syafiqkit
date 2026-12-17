@@ -1,8 +1,9 @@
 <!--LLM-CONTEXT
 Status: ✅ Stopped at 19/20 in round 2 (owner's rule: 18/20 or 3 rounds), 26/11/2026
-Domain: plugin-maintenance (mod)
-Related: `../current.md` (rows 44, 45)
-Last updated: 2026-11-26
+Domain: plugin-maintenance (mod); not here: the score-loop method → `skills/score-loop/`
+Gotchas (critical): none; the judging rules are in Conventions
+Related: `../current.md` (index, rows 44, 45)
+Last updated: 2026-11-26 (round 2 scored and stopped)
 -->
 
 # Score loop: Read images and /sk removal (1.477.0)
@@ -10,10 +11,6 @@ Last updated: 2026-11-26
 ## Brief {#brief}
 
 Owner's words, 26/11/2026: images Claude reads should be shown to the user directly in the terminal, like the Claude Code mobile app does, "instead of putting it in ruleset or mcp image"; "pdf no need, just image is sufficient"; terminal only ("desktop already display"); then "can remove the /sk, i dont really use them", confirmed as the whole `/sk` menu.
-
-## Stop rule {#stop-rule}
-
-The owner's: 18/20 or 3 rounds, whichever comes first. Judges on Sonnet, one fresh judge per round, a code reviewer on the round's diff in the same batch.
 
 ## Rubric (frozen) {#rubric}
 
@@ -44,5 +41,9 @@ Settled (owner's decisions, not to be reversed by a judge): no PDF drawing; term
 |---|---|---|---|
 | 1 | 16/20 | fresh (Sonnet) | Docked 5 (temp `.b64`/`.src` left in cache, unbounded print cache, silent fallback to the live file), 6 (duplicate sips/ffmpeg chain, `pickAction` indirection), 9 (no negative or JPEG tests), 10 (changelog silent on new `sh` calls, two live `/sk` mentions). All fixed; code review of the /sk removal folded in (dead `askFirst`, unused imports, Cancel test). Suite 139 pass |
 | 2 | 19/20 | fresh (Sonnet) | Docked 9 only: no test for Cancel returning to the changes view, none for a failed decode. Both added after scoring (141 pass); nits: `menu.js` now holds only `confirmView` (rename to `confirm.js` left), `pickAction: open` alias kept. Code review beside it: no blocking defect; low items left: a timed-out `sh` call can leave a temporary file until `prune-caches.sh` (7 days), a conversion failure logs a generic reason |
+
+## Stop rule {#stop-rule}
+
+The owner's: 18/20 or 3 rounds, whichever comes first. Judges on Sonnet, one fresh judge per round, a code reviewer on the round's diff in the same batch.
 
 Stopped: the owner's 18/20 band was met in round 2.

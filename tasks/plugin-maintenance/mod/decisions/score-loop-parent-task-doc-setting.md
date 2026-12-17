@@ -1,7 +1,10 @@
 # Score loop: task doc setting read from parent folders (row 51)
 
 <!--LLM-CONTEXT
+Status: stop rule met in round 2 (retained and fresh judges both 24/24)
 Domain: the score loop for the mod reading `.claude/syafiqkit.json` `taskDocs` from a parent folder (issue #40 leftover); not here: the skills reading the same setting → ../../doc-routing/decisions/score-loop-task-doc-setting.md, the setting itself → score-loop-1540-flat-task-docs.md
+Gotchas (critical): only the nearest setting is read (a design call, not a defect); `{a,b}` brace patterns are still unsupported (both under Conventions)
+Related: `../current.md` (index), `score-loop-1540-flat-task-docs.md` (the setting's own loop)
 Last updated: 07/12/2026, rubric frozen before round 1
 -->
 
@@ -24,6 +27,10 @@ Syafiq, 07/12/2026, picked "Read from parent folders" from the row 50 leftovers:
 | 5 | Cost | a. no doc text is read before the pane opens (only the setting file); b. a repo with no setting anywhere pays only one `.claude` listing per level up to home; c. the parent walk is bounded (400 folders, literal prefix walked straight to); d. hidden and vendored folders are skipped when a wildcard expands |
 | 6 | Code | a. the host's `$` rules hold (top-level function declarations, no `$` in objects); b. tests cover parent, nearest, home and unmatched; c. `claude plugin validate .` passes; d. a parent-matched doc that also sits under the session folder is not shown again under OTHER DOCS |
 
+## Rounds {#rounds}
+- Round 1 (07/12/2026): fresh A 24/24, fresh B 24/24, ceiling 8.5/10 both. Judge B (code review) is kept as the retained judge from round 2. Off-rubric defects fixed after the round: a `**` pattern cut at the shared 400-folder budget made a later literal pattern read "No file matches" (now a cut pattern is never called unmatched); a `..` or `.` segment listed files outside the workspace (now rejected and named as unmatched). Tests added for the cut note, `..`, invalid JSON in a parent file, and a session inside a named folder (222 pass). Headroom asks not built: one group per matched folder under a `**` pattern (row 50 design, settled list row 2); a line saying a nearer file hides a parent's (nearest-only convention); naming the settings file in the group header.
+- Round 2 (07/12/2026): retained 24/24 (no change, all round 1 fixes confirmed) · fresh 24/24 · gap 0, ceiling 9 (retained) and 8.5 (fresh). Stop rule met. Built after: plain patterns are walked before `**` ones, so a wide pattern cannot spend the budget a literal one needs (retained judge's first headroom ask; test extended, 222 pass). Left as headroom, offered to the owner: count each folder once across patterns (a listing cache); name the settings file in the group header and avoid "parent:" for docs inside the session folder; a line when a nearer file or the 12-level cap hides a farther setting.
+
 ## Conventions {#conventions}
 
 - Not defects: only the nearest setting is read (no merging of a parent's patterns into a nearer file's), a design call; Enhance's quick read does not use the setting; terminal folds never close by default; `{a,b}` brace patterns still unsupported (separate backlog item).
@@ -37,7 +44,3 @@ Syafiq, 07/12/2026, picked "Read from parent folders" from the row 50 leftovers:
 |---|---|---|---|---|---|
 | 1 | Read the setting from parent folders | Picked from the row 50 leftovers | 07/12/2026 | Syafiq | never in this loop |
 | 2 | Own TASK DOCS group per matched folder | Row 50 design pass | 06/12/2026 | Syafiq | never in this loop |
-
-## Rounds {#rounds}
-- Round 1 (07/12/2026): fresh A 24/24, fresh B 24/24, ceiling 8.5/10 both. Judge B (code review) is kept as the retained judge from round 2. Off-rubric defects fixed after the round: a `**` pattern cut at the shared 400-folder budget made a later literal pattern read "No file matches" (now a cut pattern is never called unmatched); a `..` or `.` segment listed files outside the workspace (now rejected and named as unmatched). Tests added for the cut note, `..`, invalid JSON in a parent file, and a session inside a named folder (222 pass). Headroom asks not built: one group per matched folder under a `**` pattern (row 50 design, settled list row 2); a line saying a nearer file hides a parent's (nearest-only convention); naming the settings file in the group header.
-- Round 2 (07/12/2026): retained 24/24 (no change, all round 1 fixes confirmed) · fresh 24/24 · gap 0, ceiling 9 (retained) and 8.5 (fresh). Stop rule met. Built after: plain patterns are walked before `**` ones, so a wide pattern cannot spend the budget a literal one needs (retained judge's first headroom ask; test extended, 222 pass). Left as headroom, offered to the owner: count each folder once across patterns (a listing cache); name the settings file in the group header and avoid "parent:" for docs inside the session folder; a line when a nearer file or the 12-level cap hides a farther setting.

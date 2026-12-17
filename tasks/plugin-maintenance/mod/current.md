@@ -6,7 +6,7 @@ Gotchas (critical; full list in ## Critical Gotchas below):
   - A reload swaps the mod only when it reports "re-read from its folder" (directory source, measured 2026-10-16); otherwise only a new session loads a changed one
   - Older Claude Code versions are unverified against a `modules` key sharing `hooks.json` with the ruleset hook
 Related: ../project-docs/current.md (ESSENTIALS entry `{#mod-one-file}` extracts The Mod), ../output-style-hook/current.md (shares `hooks/hooks.json`)
-Last updated: 2026-12-14 (row 56, 1.589.0: wide pictures cut into stacked pieces on a phone. Before: row 55, 1.588.0: Herdr pictures at 24 rows like every terminal. Before: row 54, 1.587.0: Herdr pictures at 18 rows plus an Open button on every read and answer image. Before: row 53, 1.581.0: pictures fit half the screen, `show_image` writes a Moshi visual for the phone. Before: row 52, 1.580.19: phone-width layout, shipped as b8b7fe66. Before: 2026-12-07 row 51, 1.541.0: setting read from parent folders; rows 49 and 50 seen live in a terminal, issue #40 closed. Before: 2026-12-06 row 50, 1.540.0: flat task docs named in `.claude/syafiqkit.json`; earlier the same day: condensed, row 49 released as 1.539.0. 2026-12-14: condensed, rows 46 to 51 and Doc discovery detail moved to decisions/)
+Last updated: 2026-12-17 (condensed; latest row change 2026-12-14, row 56, 1.589.0: wide pictures cut into stacked pieces on a phone. Older entries: `decisions/session-history.md` § Last Session bullets moved from the index)
 -->
 
 # Plugin Maintenance: The Mod Summary
@@ -16,21 +16,20 @@ Last updated: 2026-12-14 (row 56, 1.589.0: wide pictures cut into stacked pieces
 **Where we are**: The mod is a Claude Code mod inside the main plugin: a band above the prompt, a `/task-docs` reader, a `/changes` source-control view, an image gallery, an Enhance button, Typst-rendered task docs, pictures under Claude's terminal answers, and each image Claude reads drawn under its Read row (row 44).
 
 **Immediate next actions (in order)**:
-1. Row 56 (1.589.0, pushed as 8d334913, 14/12/2026): on a phone (about 46 columns) a picture wider than 2.5:1 now draws as 2 to 4 stacked pieces, since width, not the 24-row cap, made a 9-frame click-through sheet draw 5 lines tall; a Mac still draws it whole. Shipped without a score loop or a phone check, at Syafiq's call: next is reading a wide picture in a new Herdr session on the phone (§ Next Steps → Verify, first item).
-2. Row 55 (1.588.0, 14/12/2026): Herdr pictures at 24 rows like every other terminal (Syafiq's pick "24 for everyone"; stock Herdr lags more on scroll, his iTerm2 fork does not, and the mod cannot tell them apart). Row 54 (1.587.0): an Open button on every read and answer image. Row 53, smaller pictures (10 rows under Herdr, raised to 18 by row 54, 24 by row 55) and pictures on the phone (1.581.0, then 1.583.0, pushed 14/12/2026): Moshi Chat View needs Moshi Pro, so Syafiq chose the free route: the pictures prompt (`ANSWER_PICTURES_PHONE`, every terminal session) sends phone pictures through the WhatsApp tool's `send_to_self` (no approval, own chat only; `tools/whatsapp-mcp/CLAUDE.md`), and the `::moshi-visual` line is used only when asked. Next: the first real `send_to_self` after `/mcp reconnect whatsapp`, and the 10-row preview in a new Herdr session (§ Next Steps → Verify, first item).
-2. Row 52, the phone layout (1.580.19, pushed to master as b8b7fe66 on 14/12/2026): Syafiq tries it on the phone first, then says "commit and push"; 1.580.17 showed a blank doc body there (14/12/2026).
-3. Rows 49 to 51 (1.539.0 to 1.541.0, issue #40, closed 07/12 with a reply): seen live in a terminal; Desktop **New** check still owed (§ Next Steps → Verify, its Rows 49 to 51 line). A reply from Munajaf reopens the work.
-4. 1.514.6 (shipped 03/12/2026 as 602570db, scored 19/20, `decisions/score-loop-1514-line-count.md`): not yet seen live; open `/task-docs` in a new session and check a known 200-line `CLAUDE.md` reads 200, not 201.
+1. Row 56 (1.589.0, 14/12/2026): a wide picture on a phone draws as 2 to 4 stacked pieces; shipped without a score loop or phone check, at Syafiq's call. Next: the phone check (§ Next Steps → Verify, first item).
+2. Rows 52 to 55 (phone layout, pictures, Herdr sizes): row 55 seen live in Herdr; row 52's doc text and decisions view, and rows 53 and 54, unseen on the phone or in Herdr (§ Next Steps → Verify). The phone picture route is `send_to_self`, with its check in `decisions/live-checks-pending.md` § Phone pictures through send_to_self.
+3. Rows 49 to 51 (issue #40, closed 07/12): seen live in a terminal; Desktop **New** check still owed (§ Next Steps → Verify). A reply from Munajaf reopens the work.
+4. 1.514.6 (shipped 03/12/2026, not yet seen live): its Verify line names the check; steps in `decisions/live-checks-pending.md` § 1.514.6 line counts.
 5. Every other build shipped before being seen: one line each in § Next Steps → Verify, steps in `decisions/live-checks-pending.md`; a fix found there ships as a new version.
 
 **Key facts for cold start**:
-- Host: `hooks/src/mod.js` loads and follows its imports (folders `core`, `docs`, `git`, `prompt`, `views`, `answers`); every `$` call goes through `core/api.js`. When a pane misbehaves, read `~/.claude/doc-pane-cache/mod.log` first.
+- Host: `hooks/src/mod.js` loads and follows its imports; every `$` call goes through `core/api.js` (folders: Files). When a pane misbehaves, read `~/.claude/doc-pane-cache/mod.log` first.
 - Seen live: Desktop pages worked 2026-10-11 (overview, All diffs, file page, gallery). Most later builds are unseen; the ⏳ marks in Task Status say which. Not yet used by colleagues.
 - Tests: `claude plugin test .` from the repo root (`hooks/register.test.ts`); validate: `claude plugin validate .` (`--strict` fails on three standing warnings, so judge by the plain run).
 - Off switch: `SYAFIQKIT_MOD=0` keeps the skills and stops what the mod draws and runs, but its hooks still subscribe at load; `claude --safe-mode` drops everything. Since Claude Code 2.1.327 the mod no longer stops Code Mode starting; the owner left Code Mode off anyway (`decisions/design-calls.md` § D-code-mode-not-now).
 
 **Gotchas that will trip you**:
-- Mods need Claude Code 2.1.287 or later (Desktop 2.1.286). Nothing draws in `claude -p` or on a phone on Remote Control, and a cloud session draws "not in every session" (phone row under Critical Gotchas). Desktop draws only in a local session started there (see the Desktop row under Critical Gotchas).
+- Mods need Claude Code 2.1.287 or later (Desktop 2.1.286). Nothing draws in `claude -p` or on a phone on Remote Control (a cloud session draws "not in every session"); Desktop draws only in a local session started there (both rows under Critical Gotchas).
 
 ## Decisions Files {#decisions-files}
 
@@ -47,7 +46,7 @@ Last updated: 2026-12-14 (row 56, 1.589.0: wide pictures cut into stacked pieces
 | `decisions/pictures.md` | The cc-intelligent-ui study, what it proved about mods, the user's calls on rendered docs and answer pictures, live measurements, licences |
 | `decisions/architecture-detail.md` | The full text of the Doc discovery, Enhance, Answer pictures, Changes pane and Repos rows, and the phone probe |
 | `decisions/builds-29-48.md` | What builds 29 to 48 do, in full, and what was seen live |
-| `decisions/builds-49-50.md` | What builds 49 to 54 do, in full |
+| `decisions/builds-49-50.md` | What builds 49 to 56 do, in full |
 | `decisions/live-checks-pending.md` | The step-by-step live check for every open Verify line below |
 | `decisions/open-backlog.md` | The evidence behind each backlog line in Next Steps |
 
@@ -89,7 +88,7 @@ The user wanted the plugin's daily jobs (commit, commit and push, done, read a t
 
 ## Task Status
 
-Detail, evidence and what was seen live per row: `decisions/builds.md` (rows 1 to 28) and `decisions/builds-29-48.md` (rows 29 to 48) and `decisions/builds-49-50.md` (rows 49 to 54).
+Detail, evidence and what was seen live per row: `decisions/builds.md` (rows 1 to 28) and `decisions/builds-29-48.md` (rows 29 to 48) and `decisions/builds-49-50.md` (rows 49 to 56).
 
 | # | Task | Status |
 |---|------|--------|
@@ -136,11 +135,11 @@ Detail, evidence and what was seen live per row: `decisions/builds.md` (rows 1 t
 | 41 | Terminal doc list columns (1.437.2): fixed-width columns, status marks, attention sort, one grid, `u: ↑ Top` always shown | ✅ built; columns seen live 16/11 at ~75 columns; ⏳ scroll after the always-shown button, marks, grid |
 | 42 | Outline-aware size flag (1.462.2): a decisions file over 40 KB is flagged only with no `-outline.md` or a stale one | ✅ built; ⏳ not seen live |
 | 43 | Docs pane opens before reading (1.463.44): `fillDocMeta` reads each task doc behind a `Reading N of M` line (`decisions/design-calls.md` § D-docs-open-first) | ✅ built; ⏳ live |
-| 44 | Read images in the transcript (1.477.0): `answers/reads.js` draws each finished Read's image under its row and the folded "Read N files" line; PDFs left out (26/11/2026) | ✅ built; ⏳ live in iTerm2, whether the host accepts extra children beside a `ToolGroup` line |
+| 44 | Read images in the transcript (1.477.0): each finished Read's image under its row; PDFs left out (26/11/2026) | ✅ built; ⏳ live in iTerm2, whether the host accepts extra children beside a `ToolGroup` line |
+| 45 | `/sk` removed (1.477.0, owner's call 26/11/2026: "i dont really use them"): no `sk` command or menu; the Answer pictures switch went with it | ✅ built, kit-tested (142); ⏳ live |
 | 46 | Task docs from parent folders (1.491.0, issue #39; `decisions/score-loop-1491.md`) | ✅ built; seen live 27/11; ⏳ Desktop |
-| 48 | Skills measured against their real limits (1.506.0, cut line 1.508.0; `decisions/score-loop-skill-limits.md`) | ✅ pushed 29/11; ⏳ not seen live |
 | 47 | Doc reader reads cleanly and scrolls light (1.505.2; `decisions/score-loop-1505-doc-reader.md`) | ✅ pushed 29/11; ⏳ not seen live |
-| 45 | `/sk` removed (1.477.0, owner's call 26/11/2026: "i dont really use them"): no `sk` command or menu; the Answer pictures switch went with it; the version moved to the `/task-docs` top row | ✅ built, kit-tested (142); ⏳ live |
+| 48 | Skills measured against their real limits (1.506.0, cut line 1.508.0; `decisions/score-loop-skill-limits.md`) | ✅ pushed 29/11; ⏳ not seen live |
 | 49 | Folder trees and every markdown file (1.539.0, issue #40): nested CLAUDE.md tree, closed `OTHER DOCS (n)` section, deep repos' task docs | ✅ seen live in a terminal 07/12; ⏳ Desktop |
 | 50 | Flat task docs named in `.claude/syafiqkit.json` `{ "taskDocs": [globs] }` (1.540.0, fixes 1.540.1, issue #40) get their own TASK DOCS group | ✅ seen live in a terminal 07/12; ⏳ Desktop |
 | 51 | That setting read from parent folders, up to the nearest one below home (1.541.0); the skills read it too (`../doc-routing/current.md` D-task-doc-setting) | ✅ seen live in a terminal 07/12; ⏳ Desktop |
@@ -154,7 +153,7 @@ Detail, evidence and what was seen live per row: `decisions/builds.md` (rows 1 t
 
 ## Key Technical Decisions
 
-`decisions/design-calls.md` holds the 41 calls, each with its reason and whether it was the user's. Five are marked removed in 1.414.0 (the handoff storage, claim and supersede calls, and two Resume calls). Topics, to find a call by name: wrap-up chips, mod placement, main-doc marker, button-vs-confirm, docs list layout, one bundled source tree, `/changes` toolbar, orders, discard, gallery, `sips` copies, windowing, diff caching, `Doc` button, Desktop colours and tokenizer, Desktop design, tree checks, multi-repo, CLAUDE.md chain, doc list rows, `isPromptCovered`, Code Mode.
+`decisions/design-calls.md` holds the 43 calls, each with its reason and whether it was the user's. Five are marked removed in 1.414.0 (the handoff storage, claim and supersede calls, and two Resume calls). Find a call by name in its `### D-` heading (each heading names its topic).
 
 ---
 
@@ -209,7 +208,7 @@ Detail, evidence and what was seen live per row: `decisions/builds.md` (rows 1 t
 ## Next Steps {#next-steps}
 
 ### Verify
-- [ ] Row 56 (1.589.0): in a new Herdr session on the phone, Read a wide strip (a one-row contact sheet, about 1900 × 411) and see 3 stacked pieces of about 14 lines; the same Read on the Mac shows one picture. Then decide whether the pictures prompt (`ANSWER_PICTURES_PHONE`, "on a phone none of these pictures draw") still holds, since Moshi over SSH into Herdr drew a Read-row picture on 14/12/2026
+- [ ] Row 56 (1.589.0): on the phone in a new Herdr session, Read a wide strip (about 1900 × 411) and see 3 stacked pieces of about 14 lines (the Mac shows one); then decide whether `ANSWER_PICTURES_PHONE` still holds (detail: `decisions/builds-49-50.md` § Build 56)
 - [ ] A facts-only comment on herdrdev/herdr#6279 (no fix or root cause, their rule), which Syafiq told Munajaf he would post: Herdr inside iTerm2 sends pictures inline; plain iTerm2 reads and deletes Kitty `t=t` files
 - [ ] Row 54 (1.587.0): a read image's `Open <name>` button opens Preview from inside Herdr
 - [ ] Row 53 (1.581.0): scrolling no longer freezes on a reloaded session; on the phone, "I'm on the phone, show me the picture" gives a `::moshi-visual` line that Moshi Chat View draws
@@ -267,6 +266,7 @@ Detail, evidence and what was seen live per row: `decisions/builds.md` (rows 1 t
 - [ ] Missing signals: count a doc's decisions bytes toward the size badge; re-read open decision pages on change
 - [ ] Missing signals: an edit to an untracked (`??`) file leaves the poll signature unchanged until pressed
 - [ ] Missing signals: band `Changes (N)` counts only the session folder's repo; nested untracked repos appear as `sub/` (Discard toasts success without `-d`); no size-based "could not be drawn" fallback
+- [ ] Phone layout (`decisions/open-backlog.md` § Phone layout): the text view drops a table's header row; a phone held sideways gets rendered pages again, blank over Mosh; pictures still draw on a phone though the prompt says they are seen
 
 - [ ] Doc list design: warnings show twice (third line and Changed lately); the status mark reads only the first emoji; `u: ↑ Top` hotkey off screen unverified; one grid leaves the note ~20 columns at 60 to 75
 - [ ] Navigation: finding one file in a 200-file set on the narrow terminal and Desktop All diffs

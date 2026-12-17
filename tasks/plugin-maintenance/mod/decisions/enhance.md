@@ -1,12 +1,12 @@
 <!--LLM-CONTEXT
 Status: ✅ built and shipped to master 2026-10-16; two unmeasured checks and the deferred ideas remain (see Open)
-Domain: plugin-maintenance/mod (enhance)
+Domain: plugin-maintenance/mod (enhance); not here: how a session finds and reads task docs (read-summary, domain index) → doc-routing/
 Gotchas (critical):
   - `prompt.submit` also fires for the mod's own prompts, which once cancelled a run mid-way (fixed 1.405.1; see Measured)
   - Whether the host fires `prompt.edit` for the mod's own fill, which decides if Undo survives, is unmeasured (see Open)
   - `claude -p` replays load the repo's CLAUDE.md, so a fact can come from there rather than the docs passed in (see Measured)
 Related: `../current.md` (index)
-Last updated: 2026-11-27
+Last updated: 2026-12-17 (header: not-here clause added; sections unchanged)
 -->
 
 # The Mod: Enhance button

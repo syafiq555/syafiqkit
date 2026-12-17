@@ -1,14 +1,14 @@
 <!--LLM-CONTEXT
 Status: decision record for the mod; current state lives in `../current.md`
-Domain: plugin-maintenance (mod, design-calls)
+Domain: plugin-maintenance (mod, design-calls); not here: the mod's current state and open work → tasks/plugin-maintenance/mod/
 Gotchas (critical): Desktop refuses a repeated key or a long hover scope with a blank pane and no error (see D-tree-check)
 Related: `../current.md` (index); sibling themes `builds.md`, `enhance.md`, `live-checks.md`, `pictures.md`, `session-history.md`
-Last updated: 2026-11-04
+Last updated: 2026-12-17 (restructured: removed and superseded calls moved to the end; one call per heading)
 -->
 
 # The Mod: Design calls
 
-Decisions with their reasoning, most of them the user's calls. Routed from `../current.md` § Key Technical Decisions.
+Decisions with their reasoning, most of them the user's calls. Routed from `../current.md` § Key Technical Decisions. Calls removed or superseded sit at the end of this file, each still marked in its heading.
 
 ## Key Technical Decisions {#decisions}
 
@@ -19,23 +19,9 @@ Decisions with their reasoning, most of them the user's calls. Routed from `../c
 - Who decided: the user, over making `task-summary` write the marker when it splits a domain.
 - Why: the bare word "hub" is not enough, because autorentic names a screen "detail hub".
 - Also: split domains elsewhere (insighter, autorentic) show no main doc until someone adds the marker. Pressing a folder name still only folds it (no "open main" button, also the user's call).
-### D-handoff-file-location: Handoff is a file per project under `~/.claude`, not `$.store` or the repo [removed in 1.414.0]
-- Why: `$.store` gets and sets are not atomic across sessions; `.claude/handoffs` was not gitignored in the repo checked.
-
-### D-handoff-claim: A claim writes `claimed:<nonce>` to `<id>.state` and reads it back [removed in 1.414.0]
-- Who decided: the user; a Windows-off alternative was built and reversed.
-- Why: the host's `$.fs` has no move or delete, so the atomic `mv -n` was dropped for Windows support.
-- Also: two sessions pressing Resume at the same instant can both win; a failed send writes `open` back.
-
-### D-handoff-supersede: A session saving a second handoff supersedes its first; its own handoff is hidden until `/clear` [removed in 1.414.0]
-- Why: otherwise old test handoffs resurface; `/clear` is the case the handoff exists for, and module state survives it.
 ### D-summary-haiku: Summary comes from haiku over a trimmed transcript, not `$.model.fork`
 - Why: fork always runs the session's own model, and a cache belongs to one model.
 - Also: the transcript is messages only, 60,000 characters, 1,500 per turn.
-
-### D-resume-read-summary: Resume always begins `/syafiqkit:read-summary`, with the topic when no doc exists [removed in 1.414.0]
-- Who decided: the user; that line is mandatory.
-- Also: the paste is rebuilt at press time with live git state, and the confirm shows the same text.
 
 ### D-one-press-actions: Commit, Done, Refresh, Shrink, Condense and Split are one press; Commit and push, Push, Ship and Merge ask first · 2026-10-27
 - Who decided: the user, on the Done confirm: "why need this unnecessary confirm".
@@ -60,10 +46,6 @@ Decisions with their reasoning, most of them the user's calls. Routed from `../c
 ### D-es-modules-folders: One source tree of ES modules in folders by concern, loaded from `mod.js` with no build step · 2026-10-19
 - Why: until 2026-10-19 the fragments were joined by `build.sh` into `register.js`, on the belief that `$` cannot cross files. cc-intelligent-ui showed the host follows imports and only requires `$` to go into function declarations (`pictures.md`).
 - Also: the user disliked numeric file prefixes. Folders follow haiku research: small projects stay flat until a concern has three or more files.
-
-### D-resume-keyword-check: Resume keeps the keyword check (ship, push, merge, delete, deploy, drop, reset) before previewing [removed in 1.414.0]
-- Who decided: the user, over always previewing.
-- Why: generated text with no such word goes out in one press.
 
 ### D-merge-asks-first: Merge docs stays a button that asks first
 - Why: the merge skill picks the files, so the effect line cannot name them.
@@ -157,6 +139,8 @@ Decisions with their reasoning, most of them the user's calls. Routed from `../c
   - A `companion: true` flag replaces scope-prefix checks.
 - Why: research found dust colours only its largest folders (github.com/bootandy/dust, checked); a bullet bar is for one reading, not 55; truncation goes where text is least distinctive (Maersk design system, agent-fetched).
 - Also: review found the old `companion (this project) · local` scope clipped to `companion (this projec…` in flat lists, so a local file read as shared. Not built: a near-limit count in section headers, full age on hover.
+
+### D-doc-list-status-column: Doc list: every doc gets a status mark, attention-first sorting, one column grid · 2026-11-16
 - 2026-11-16 (1.437.2): a long status squeezed the fixed columns (`195/3…`, a wrapped bar, blank gaps), so the terminal row puts each fixed column in a fixed-width `Box` with `flexShrink: 0` and lets only the tail shrink; status emoji dropped; terminal list takes `u` for top instead of the float that covered the last row. The wrap-up `impeccable` critique scored the list 21/36 and the user picked all three follow-ups: a status mark for every task doc with attention-first folder sorting (the list's job is "which doc needs me", and status had reached only the five recent docs); yellow only for a file itself over its limit, with a `▲` bar end so colour is not the only cue, and no `/300` for docs that have no line limit (the old figure flagged `ARCHITECTURE.md` 419/300 against a limit that does not exist for it); one grid across sections, the folder folded into the name, because per-section widths moved the numbers column. Cost accepted: the note gets about 20 columns at 75.
 
 ### D-wrap-up-chips: Wrap-up chips replace the band's Commit and Done buttons · 2026-10-22
@@ -213,3 +197,22 @@ Decisions with their reasoning, most of them the user's calls. Routed from `../c
 - Prompted by: the user, with three phone screenshots (Moshi into the Mac, about 46 columns): the pane took about a third of the screen, the doc view spent seven rows on buttons, and `done`, `commit`, `push`, `ship` ran together.
 - Chosen (user, from three sketches): short top row of Back, Read-summary and More, with the pane asking `placement: 'full'`; the other actions and their letter keys sit behind More.
 - Rejected: full screen with the same buttons (keeps every letter key, spends 3 more rows), and reading first with all actions at the bottom (scroll to the end to act).
+
+### D-handoff-file-location: Handoff is a file per project under `~/.claude`, not `$.store` or the repo [removed in 1.414.0]
+- Why: `$.store` gets and sets are not atomic across sessions; `.claude/handoffs` was not gitignored in the repo checked.
+
+### D-handoff-claim: A claim writes `claimed:<nonce>` to `<id>.state` and reads it back [removed in 1.414.0]
+- Who decided: the user; a Windows-off alternative was built and reversed.
+- Why: the host's `$.fs` has no move or delete, so the atomic `mv -n` was dropped for Windows support.
+- Also: two sessions pressing Resume at the same instant can both win; a failed send writes `open` back.
+
+### D-handoff-supersede: A session saving a second handoff supersedes its first; its own handoff is hidden until `/clear` [removed in 1.414.0]
+- Why: otherwise old test handoffs resurface; `/clear` is the case the handoff exists for, and module state survives it.
+
+### D-resume-read-summary: Resume always begins `/syafiqkit:read-summary`, with the topic when no doc exists [removed in 1.414.0]
+- Who decided: the user; that line is mandatory.
+- Also: the paste is rebuilt at press time with live git state, and the confirm shows the same text.
+
+### D-resume-keyword-check: Resume keeps the keyword check (ship, push, merge, delete, deploy, drop, reset) before previewing [removed in 1.414.0]
+- Who decided: the user, over always previewing.
+- Why: generated text with no such word goes out in one press.

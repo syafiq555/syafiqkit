@@ -1,3 +1,11 @@
+<!--LLM-CONTEXT
+Status: ✅ Loop stopped at round 3 (fresh 19/20, retained 20/20), 29/11/2026; live check in a real terminal still open
+Domain: plugin-maintenance/mod (score loop for row 47, doc reader frontmatter and scroll lag); not here: the build itself → ../current.md row 47
+Gotchas (critical): the kit cannot measure terminal draw cost, so judge lag by Markdown characters drawn and redraw frequency; round 3's "fails against HEAD" was proven only on a `git archive HEAD` copy (5a8dba2), 8 of 9 new tests failing there.
+Related: `../current.md` (index), `score-loop-doc-reader-followups.md`
+Last updated: 2026-12-17 (LLM-CONTEXT header added and sections reordered; no wording changed)
+-->
+
 # Score loop: doc reader frontmatter and scroll lag (29/11/2026)
 
 Goal: a skill, agent or task doc opened in `/task-docs` reads cleanly (frontmatter is a small header, never a giant heading), and scrolling the doc or a decisions file never redraws the whole file per wheel tick.
@@ -29,16 +37,16 @@ Baseline (kit probe, real `skills/motion-clip/SKILL.md` and a 40.6 KB decisions 
 - Rendered pages are transparent PNGs; judge them from the composited copies at `/tmp/skrender/*-dark.png` (before88, after88, after60, dec88).
 - The suite for each round is saved at `/tmp/syafiqkit-docreader-suite-rN.txt`; judges read it and run nothing broader than that.
 
-## Settled list
-
-- Header shape (description clipped, press for the rest) is uiux's call inside the approved plan, 29/11/2026, revisit if Syafiq dislikes it live.
-- Transcript lag left to the peer session (Syafiq, 29/11/2026).
-
 ## Rounds
 
 - Round 1: 15/20, fresh judge (product-reviewer, sonnet), ceiling 6/10. Lost: 2 (toggle hotkey hint, header unseen), 3 (toggle label could wrap), 7 (Desktop decisions, labels and wait text changed unmeasured), 9 (no agent, CRLF/BOM or narrow tests), 10 (toolbar width unmeasured). Code reviewer beside it: frontmatter regex swallowed text between two thematic breaks (medium), decision Prev/Next could draw a stale window, `markdownRows` trailing-blank and list-width drift, `unquote` on inner quotes. All built in round 2's tree, plus `meta`/`showMeta` declared in `core/state.js` once the peer committed (the state.js convention above no longer applies), dead `docParse` removed. Judge's `(m)` ask declined: the terminal prints a plain button's hotkey itself (`hooks/CLAUDE.md`, band bullet). Retained judge from round 2: the round-1 judge.
 - Round 2: retained 19/20 (judge wrote 18; its lines add to 19), fresh 17/20, ceilings 6.5 and 6/10. Retained: 10 (terse Text/Rendered labels). Fresh: 4 and 9 (no deep-offset test for Text view or a failed render, `markdownRows` unmeasured, `hooks/CLAUDE.md` Long pages still said only a rendered doc is windowed), 7 (`wantDiagrams` on Desktop decisions, Desktop loading text, Desktop docs gain the header and lose frontmatter). Built: labels back to Text view / Rendered view (85 columns), `wantDiagrams` terminal-only, Desktop `_Loading…_` restored, two deep-offset tests, Long pages bullet rewritten. Kept as built: Desktop docs dropping frontmatter and showing the header, since criterion 1 requires frontmatter never reach host `Markdown` on any surface (the giant heading shows on Desktop too).
 - Round 3: retained 20/20, fresh 19/20 (both totals re-added), ceilings 7 and 6.5/10. Stop rule met (fresh at 18 or more). Fresh docked 9 for "fail against HEAD" unproven: run afterwards on a `git archive HEAD` copy (5a8dba2) with this test file, 8 of the 9 new tests fail there; the rule-then-rule test passes on HEAD by design (it guards the new parser). Suite 169/169, validate calls line identical to HEAD.
+
+## Settled list
+
+- Header shape (description clipped, press for the rest) is uiux's call inside the approved plan, 29/11/2026, revisit if Syafiq dislikes it live.
+- Transcript lag left to the peer session (Syafiq, 29/11/2026).
 
 ## Left after the loop
 

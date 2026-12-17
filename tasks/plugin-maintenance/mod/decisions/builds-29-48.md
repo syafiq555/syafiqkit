@@ -3,12 +3,16 @@ Status: Builds 29 to 48 of the mod, moved here from the Task Status table; each 
 Domain: plugin-maintenance/mod (builds); not here: how a session finds and reads task docs (read-summary, domain index) → doc-routing/
 Gotchas (critical): built and kit-tested is not seen live; read the unseen marks before saying a build works in a real session.
 Related: `../current.md` (index), `builds.md` (rows 1 to 28), `live-checks.md`
-Last updated: 2026-12-06 (rows 29 to 48 moved verbatim out of the index)
+Last updated: 2026-12-17 (rows 29 to 48 moved verbatim out of the index; Key Technical Decisions wrapper added)
 -->
 
 # The Mod: Builds 29 to 48 by row
 
 What each numbered build does and what has been seen live. Routed from `../current.md` § Task Status. Rows 1 to 28: `builds.md`.
+
+## Key Technical Decisions {#decisions}
+
+Builds 29 to 48, in build order: what shipped and what has been seen live. A build is not a choice between options, so there are no MADR fields.
 
 ### 29. Enhance button (1.400.0 to 1.405.2; reads the session from 1.490.0 to 1.493.0)
 

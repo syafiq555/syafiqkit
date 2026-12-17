@@ -1,8 +1,8 @@
 <!--LLM-CONTEXT
-Status: live checks not yet run in a real session; the open list is `../current.md` § Next Steps.
-Domain: plugin-maintenance (mod)
+Status: live checks partly run. The body headings `### 00. 1.394.0, seen live` and `### 0. Main-doc tag, seen live (row 20)` say two builds were seen live; the other checks are not yet run in a real session. The open list is `../current.md` § Next Steps.
+Domain: plugin-maintenance (mod); not here: why each build shipped and the decisions behind it → `builds.md`, `design-calls.md`
 Gotchas (critical): test a changed Desktop mod in a New session; a reload swaps it only when it reports "re-read from its folder" (see Investigations, Reload).
-Related: `../current.md` (index), `design-calls.md`
+Related: `../current.md` (index), `builds.md`, `builds-29-48.md`, `design-calls.md`, `live-checks-pending.md`
 Last updated: 2026-11-04
 -->
 

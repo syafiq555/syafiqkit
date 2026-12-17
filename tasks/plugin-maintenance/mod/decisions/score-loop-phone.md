@@ -1,3 +1,11 @@
+<!--LLM-CONTEXT
+Status: Stop rule met for the band (round 2, 14/12/2026, 19/20); the phone itself not yet checked (row 52 in `../current.md`); the uiux follow-up met 18/20 at round 1 with criterion 6 failed and not re-run
+Domain: plugin-maintenance/mod (score loop record for row 52, phone-width terminal layout); not here: the build itself → `../current.md` row 52
+Gotchas (critical): tmux draws no pictures, so no judge or capture saw the blank doc body; the decisions-view fallback and the 3c title fix were kit-tested, not re-judged; the short top row and letter keys behind More are the user's decision, not defects
+Related: `../current.md` (index), sibling `score-loop-*.md` files in this folder
+Last updated: 17/12/2026 (LLM-CONTEXT header added; body text and order unchanged)
+-->
+
 # Score loop: the mod on a phone-width terminal {#score-loop-phone}
 
 **Goal**: for Syafiq on a phone (Moshi into the Mac, about 46 to 48 columns), so they can read and press the band, doc list and doc view without words running together or breaking apart.

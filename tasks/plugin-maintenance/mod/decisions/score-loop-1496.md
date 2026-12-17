@@ -1,3 +1,11 @@
+<!--LLM-CONTEXT
+Status: score loop on the 1.496.0 review fixes finished in round 4 with the stop rule met (retained 20/20, fresh 18/20); criterion 7 settled by the owner.
+Domain: plugin-maintenance/mod (score loop record, 1.496.0); not here: the headless-watch job's install and stop-line record → headless-watch/
+Gotchas (critical): judges never run `watcher.sh install` outside a sandbox HOME with a fake `launchctl`, and no live press in Desktop or a terminal is possible for a judge, so kit tests stand in.
+Related: `../current.md` (index), `enhance.md`, `score-loop-1491.md`
+Last updated: 2026-11-27 (round 4 record and settled list)
+-->
+
 # Score loop: 1.496.0 (review fixes for 1.490.0 to 1.495.0)
 
 Frozen 27/11/2026 before round 1. Scope: the uncommitted 1.496.0 diff (mod Enhance fixes, `done`/`ship` rule for unreviewed releases, `headless-watch` auto-migration and stop line).
@@ -31,15 +39,15 @@ Owner chose "score-loop, then ship" with no number. Default stated: 18/20 from b
 - Auto-migration over keep-refusing is the owner's call (27/11).
 - Judges run no full test suite (output saved by the main session) and never run `watcher.sh install` outside a sandbox `HOME` with a fake `launchctl`.
 
-## Settled list
-
-| Criterion | Decision | Why | Date | By | Revisit |
-|---|---|---|---|---|---|
-| 7 | `install` migrates pre-1.494.0 jobs itself | colleagues should not hand-edit two files | 27/11/2026 | Syafiq | if a migration picks the wrong skill |
-
 ## Rounds
 
 - Round 1 (two fresh judges): 15/20 and 13/20, plus a code reviewer. Fixed: the migration no longer takes a plain word as a skill name and refuses when several are named; `prompt.md` is no longer edited (lines naming the Skill tool are printed); `job.env` keeps its lines and gets an appended `%q`-quoted override, checked by loading it back (the first rewrite stripped spaces from `Bash(git log *)`, broke multi-line values and expanded `$`); `done`'s "Ambiguous signal" no longer contradicts the new rule, and `git-variants-by-state.md` says how to mark covered commits; `ship` says a defect in pushed code becomes a new version the note covers; a child repo's doc is labelled `<repo>/<doc>`; tests for child-repo docs and the 400 cap (each control fails without its fix). Headless re-run (`sl-headless-new2.jsonl`) marked commits covered by earlier task-doc evidence and reviewed from the first uncovered one. Judge A kept as the retained judge from round 2.
 - Round 2: retained 20/20 (9 closed) · fresh 17/20, plus a code reviewer. Fixed: a `Skill(...)` entry after a newline now triggers migration (`[[:space:]]` strip); an uninstalled `Skill(<name>)` refuses instead of falling back to the prompt; no unquoted candidate loop left; `scripts/test-migrate.sh` runs ten job shapes (control: the old trigger fails the multi-line case); `done`'s empty-status rule is gated like the "Has /done run?" paragraph, skills and references count as code when marking coverage, a repo with no release falls back to the session-start base, and the reference heading is now "Work Already Committed"; CHANGELOG says "quick read" and that an explicit entry must be installed.
 - Round 3: retained 20/20 (3 closed) · fresh 17/20, plus a code reviewer. Fixed: a trailing `:` no longer breaks a skill name in the prompt; a preset `SKILL` that isn't installed refuses before `job.env` is touched; a pattern with a comma inside its brackets refuses instead of being rewritten; the appended block says to edit there; `test-migrate.sh` unsets the watcher env vars, checks the refusal reason and that a refusal leaves `job.env` alone (16 cases); the fork-success test asserts no `chat not read`; `hooks/CLAUDE.md` names the 400 cap; `done` names the base for a session with no release named (newest commit a `/done` Output names, else ask), only `tasks/**` counts as notes, and the "skips Step 1 only" wording reads one way. Known, not fixed: a single prompt mention like "do not use other-skill" is still taken (printed, and the skill tells the user to check it).
 - Round 4: retained 20/20 · fresh 18/20 (sum checked), plus a code reviewer: stop rule met. After the round: the prompt scan only reads lines that ask to use, run or invoke a skill and skips never, avoid and do-not lines (two new cases, 18 in all); the no-version-file case now uses the newest `/done`-named commit or asks, never the empty session-start range; the CHANGELOG headline and migration bullet were cut to what a colleague does. Left for the owner: none. Unscored minors: `prompt.md` lines naming the Skill tool are printed, not removed; the 400 cap takes host order; the final `done` wording was not re-run headless (the run before it did mark covered commits).
+
+## Settled list
+
+| Criterion | Decision | Why | Date | By | Revisit |
+|---|---|---|---|---|---|
+| 7 | `install` migrates pre-1.494.0 jobs itself | colleagues should not hand-edit two files | 27/11/2026 | Syafiq | if a migration picks the wrong skill |

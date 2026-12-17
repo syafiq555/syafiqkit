@@ -1,6 +1,6 @@
 <!--LLM-CONTEXT
 Status: 28 numbered builds, each with its status and what has been seen live; ⏳ marks what no real session has shown yet.
-Domain: plugin-maintenance/mod (builds)
+Domain: plugin-maintenance/mod (builds); not here: how a session finds and reads task docs (read-summary, domain index) → doc-routing/
 Gotchas (critical): ✅ means built and kit-tested, not seen live; read the ⏳ parts before saying a build works in a real session.
 Related: `../current.md` (index), `live-checks.md`
 Last updated: 2026-11-04

@@ -1,6 +1,18 @@
 # Score loop: pictures fit the screen and reach Moshi (row 53, 1.581.0) {#score-loop-pictures-fit}
 
+<!--LLM-CONTEXT
+Status: round 1 judged 19/20 and failed check 11 (fixed); the caps changed after the round and were not re-judged
+Domain: the score loop for row 53 (pictures fit the screen, phone pictures through Moshi, 1.581.0); not here: the build itself and its later rows → ../current.md row 53
+Gotchas (critical): the 512 KB give-up path had no kit test at round 1 (held); the fixed caps replaced a half-of-`viewport.rows` cap after scrolling froze in a reloaded session, and that change was not re-judged
+Related: `../current.md` (index), `score-loop-parent-task-doc-setting.md` (row 51)
+Last updated: 17/12/2026 (LLM-CONTEXT header added; sections ordered brief, stop rule, rubric, rounds, outcome; no content changed)
+-->
+
+## Brief {#brief}
+
 Brief (14/12/2026): a deck slide drew under an answer at about 190 columns by 60 rows inside Herdr, flickered and left blank gaps on scroll, and never showed on the phone through Moshi. Build: cap answer and Read pictures to the screen; where Moshi is installed, `show_image` also writes a phone page and returns its `::moshi-visual` line; the pictures prompt tells Claude.
+
+## Stop rule {#stop-rule}
 
 Stop rule: 18/20 or 3 rounds, fresh judge each round, judged from the code, kit tests and the host types in place of a headless run.
 
@@ -30,5 +42,7 @@ Stop rule: 18/20 or 3 rounds, fresh judge each round, judged from the code, kit 
 ## Rounds {#rounds}
 
 **Round 1 (14/12/2026)**: fresh sonnet judge 19/20, band met. Failed 11: the title stripped `"`, `\` and newlines but not `\r` or `}`; fixed (`[\s"\\{}]+` collapses to a space). Its extra notes, also fixed: Moshi detection now needs the `moshi-visuals` skill file too (Moshi's off-switch removes it), a page key includes the caption, the stray marker in `~/.moshi/visuals/` is gone. Held: the 512 KB give-up path has no kit test.
+
+## Outcome {#outcome}
 
 **After the round**: Syafiq reported scrolling froze in a reloaded session; the half-of-`viewport.rows` cap was replaced by fixed caps (24, and 10 under Herdr by his pick), and the Moshi prompt became on-request after the product reviewer found it would print raw `::moshi-visual` lines on the Mac. Rubric checks 1, 4 and 5 now read "a fixed cap"; not re-judged.

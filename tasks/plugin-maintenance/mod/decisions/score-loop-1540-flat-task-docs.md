@@ -1,7 +1,10 @@
 # Score loop: flat task docs named in a project setting (row 50, 1.540.0)
 
 <!--LLM-CONTEXT
+Status: Loop stopped after round 2 (band met: retained judge 23/24, fresh judge 24/24); the items left are listed with whose call each is.
 Domain: the score loop for row 50 (issue #40's flat `Knowledge/projects/*.md` task docs named by `.claude/syafiqkit.json` `taskDocs`); not here: the build itself → ../current.md row 50, the previous loop → score-loop-1539.md
+Gotchas (critical): the setting is read from the session folder only, and a pattern matches only files the 400-folder scan reached; a `**` pattern must not list a task doc's `decisions/` file as its own group.
+Related: `../current.md` (index), `score-loop-1539.md` (previous loop)
 Last updated: 06/12/2026, rubric frozen before round 1
 -->
 
@@ -32,6 +35,12 @@ Syafiq, 06/12/2026: "Same as last: 22/24, 3 rounds". Met when the retained judge
 - Cannot assess from here: how the terminal or Desktop actually paints (colour, hover); score those on the tree and name them.
 - The suite result is the main session's: 206 pass, 0 fail before round 1 (`/tmp/k40-suite.txt`). Judges run no full suite.
 
+## Rounds {#rounds}
+
+- **Round 1 (06/12/2026):** two fresh judges, A 22/24 (fails 3b, 4d), B 22/24 (fails 2a, 4d); ceilings 8 and 7.5. Judge A kept as the retained judge from round 2. Code reviewer on the diff: a `**` pattern listed a task doc's `decisions/` file as its own group; root-level named docs merged into the session's `tasks` fold (and a named folder equal to a deep repo's root merged with it); the Shrink request told Claude to split a flat doc with `current.md` as the router. Built: the pattern exclusion set covers decisions files (`taskDocPaths`); every named group gets its own root (`<folder>#taskDocs`) and a source label (the session folder's name at the root); a pattern matching nothing, or a setting with no `taskDocs` list, shows a note whatever else is listed; `flatTaskDocShrinkRequest` condenses in place and never splits; the named group's header counts over-limit docs (`⚠ n over limit`, A's headroom pick, since the inner fold that carried it is gone); `sessionFolderNote` skips named docs; backslashes and a BOM are tolerated. Suite 210 pass. Held as nit: `{a,b}` braces unsupported; CHANGED LATELY source middle-clips `Kno…edge/projects` at 40 columns.
+- **Round 2 (06/12/2026):** retained A 23/24 (was 22, 1 closed: 3b) · fresh C 24/24 · gap 1: **band met, loop stopped.** Ceilings 8.5 and 8. A's 4d: one mistyped pattern beside a working one stayed silent (the note fired only when nothing matched). Built after the scores, kit-tested, not judged: the note lists each pattern that matches no file (`unmatchedPatterns`, over every listed `.md`, so a pattern matching only docs already listed is not called a typo); the header drops the words "over limit" (keeps `⚠ n`) when they would push out the folder name. C's "39 buttons after close and reopen against 51" checked on a 200-row pane: 17, 11, 17, so it was the 30-row test window, not a defect.
+- **Left, with whose call:** `{a,b}` braces unsupported and unmentioned (nit); the setting is read from the session folder only (design call); CHANGED LATELY's source middle-clips `Kno…edge/projects` at 40 columns (nit, shared `clipPath`); a one-line group summary ("36 of 40 over the limit · oldest edit 41 days", A's headroom idea, not built); `read-summary`, `done` and `task-summary` do not yet read the setting (issue #40's bonus).
+
 ## Settled list {#settled}
 
 | Criterion | Decision | Why | Date | Decided by | Revisit when |
@@ -39,9 +48,3 @@ Syafiq, 06/12/2026: "Same as last: 22/24, 3 rounds". Met when the retained judge
 | 4 | Docs become task docs only when `.claude/syafiqkit.json` `taskDocs` names them | Owner picked "Named in a setting" over a heuristic or every Other doc | 06/12/2026 | Syafiq | never in this loop |
 | 2 | Own TASK DOCS group, not inside OTHER DOCS | Design pass, Option B 27/40 vs 23/40; supersedes score-loop-1539 settled row 4 ("Other docs tree for now") | 06/12/2026 | Syafiq (asked for the design pass) | never in this loop |
 | 1 | The three signals are size bar, status mark, Changed lately | Syafiq's words | 06/12/2026 | Syafiq | never in this loop |
-
-## Rounds {#rounds}
-
-- **Round 1 (06/12/2026):** two fresh judges, A 22/24 (fails 3b, 4d), B 22/24 (fails 2a, 4d); ceilings 8 and 7.5. Judge A kept as the retained judge from round 2. Code reviewer on the diff: a `**` pattern listed a task doc's `decisions/` file as its own group; root-level named docs merged into the session's `tasks` fold (and a named folder equal to a deep repo's root merged with it); the Shrink request told Claude to split a flat doc with `current.md` as the router. Built: the pattern exclusion set covers decisions files (`taskDocPaths`); every named group gets its own root (`<folder>#taskDocs`) and a source label (the session folder's name at the root); a pattern matching nothing, or a setting with no `taskDocs` list, shows a note whatever else is listed; `flatTaskDocShrinkRequest` condenses in place and never splits; the named group's header counts over-limit docs (`⚠ n over limit`, A's headroom pick, since the inner fold that carried it is gone); `sessionFolderNote` skips named docs; backslashes and a BOM are tolerated. Suite 210 pass. Held as nit: `{a,b}` braces unsupported; CHANGED LATELY source middle-clips `Kno…edge/projects` at 40 columns.
-- **Round 2 (06/12/2026):** retained A 23/24 (was 22, 1 closed: 3b) · fresh C 24/24 · gap 1: **band met, loop stopped.** Ceilings 8.5 and 8. A's 4d: one mistyped pattern beside a working one stayed silent (the note fired only when nothing matched). Built after the scores, kit-tested, not judged: the note lists each pattern that matches no file (`unmatchedPatterns`, over every listed `.md`, so a pattern matching only docs already listed is not called a typo); the header drops the words "over limit" (keeps `⚠ n`) when they would push out the folder name. C's "39 buttons after close and reopen against 51" checked on a 200-row pane: 17, 11, 17, so it was the 30-row test window, not a defect.
-- **Left, with whose call:** `{a,b}` braces unsupported and unmentioned (nit); the setting is read from the session folder only (design call); CHANGED LATELY's source middle-clips `Kno…edge/projects` at 40 columns (nit, shared `clipPath`); a one-line group summary ("36 of 40 over the limit · oldest edit 41 days", A's headroom idea, not built); `read-summary`, `done` and `task-summary` do not yet read the setting (issue #40's bonus).

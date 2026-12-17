@@ -1,5 +1,5 @@
 <!--LLM-CONTEXT
-Status: Open live checks for mod builds shipped before being seen; each is a step list for a real session. A fix found by a check ships as a new version.
+Status: Open live checks for mod builds shipped before being seen; one step list per check.
 Domain: plugin-maintenance/mod (live checks); not here: how a session finds and reads task docs (read-summary, domain index) → doc-routing/
 Gotchas (critical): a check passing in the kit proves the code, not the host; the unverified parts named per item are the likeliest defects.
 Related: `../current.md` (index, § Next Steps → Verify keeps one line per item and row 49's full item), `live-checks.md` (older investigations and standing checks), `builds-29-48.md`
@@ -8,7 +8,11 @@ Last updated: 2026-12-06 (moved verbatim out of the index Next Steps and Quick S
 
 # The Mod: pending live checks
 
-Routed from `../current.md` § Next Steps → Verify. Newest first. Row 49's check stays in the index.
+Routed from `../current.md` § Next Steps → Verify, in the same order, newest first. Each heading is one Verify line and each body is the step list for a real session. A fix found by a check ships as a new version. Row 49's check stays in the index.
+
+### Phone pictures through send_to_self (row 53, 1.583.0)
+
+The pictures prompt (`ANSWER_PICTURES_PHONE`, every terminal session) sends phone pictures through the WhatsApp tool's `send_to_self` (no approval, own chat only; `tools/whatsapp-mcp/CLAUDE.md`). Moshi Chat View needs Moshi Pro, so Syafiq chose this free route (`::moshi-visual` is used only when asked). Steps: `/mcp reconnect whatsapp`, then the first real `send_to_self` from a new session, unverified until it runs. Then decide whether the prompt still holds, since Moshi over SSH into Herdr drew a Read-row picture on 14/12/2026 (row 56 check).
 
 ### 1.514.6 line counts
 
@@ -24,7 +28,9 @@ Row 48's cut line (1.508.0, pushed as 86e56de): open a skill over 5,000 tokens (
 
 ### Row 48 skills list (1.506.0)
 
-Row 48 after `/reload-plugins` (the `/task-docs` list reads `mod v1.506.0`), in iTerm2 at full width and at about 60 columns: the skills group shows the legend, `⇅ Order: A to Z`, `▸ Reference files (N)`; `motion-clip` and `refresh-instructions` read under 5k once their refresh ships (4,597 and 4,230), so no skill is yellow unless one has grown; `unhobble-instructions` shows `description 1,491/1,536` (or `d 1491/1536` when narrow); pressing `⇅` reorders by headroom; unfolding references shows them indented with token sizes; a reference opens in its skill's page with Prev/Next. `mod.log` has `skill tokens: N counted with tiktoken (python3)`. Unverified: Desktop rows and chips, and the first-open "counting…" legend in a live pane.
+Row 48 after `/reload-plugins` (the `/task-docs` list reads `mod v1.506.0`), in iTerm2 at full width and at about 60 columns: the skills group shows the legend, `⇅ Order: A to Z`, `▸ Reference files (N)`; `motion-clip` and `refresh-instructions` read under 5k once their refresh ships (4,597 and 4,230), so no skill is yellow unless one has grown; `unhobble-instructions` shows `description 1,491/1,536` (or `d 1491/1536` when narrow); pressing `⇅` reorders by headroom; unfolding references shows them indented with token sizes; a reference opens in its skill's page with Prev/Next. `mod.log` has `skill tokens: N counted with tiktoken (python3)`.
+
+Unverified: Desktop rows and chips, and the first-open "counting…" legend in a live pane.
 
 ### Row 47 doc reader (1.505.2)
 
@@ -32,7 +38,9 @@ Row 47 after `/reload-plugins` (the `/task-docs` list reads `mod v1.505.2`), in 
 
 ### 29/11 redraw fix (1.505.1)
 
-The 29/11 redraw fix (read only while waiting, coalesced bumps), in a fresh iTerm2 session on 1.505.1 (pushed to master 29/11/2026 as 5a8dba2; the `/task-docs` list reads `mod v1.505.1`): resume the video-zikry session (`claude --resume 69735b99-7be6-4afb-b1b2-13e53d3c053a`, dozens of Read frames) and scroll fast several times; scrolling should also be smooth. A crash then is retested with `SYAFIQKIT_MOD=0`: no crash there means mod redraws remain (next cut: per-picture tick buckets, so a finish wakes only its own rows), a crash there is Claude Code's own (`/bug`). Unverified: whether `session.start` sets `state.disabled` before a resumed transcript's first renders.
+The 29/11 redraw fix (read only while waiting, coalesced bumps), in a fresh iTerm2 session on 1.505.1 (pushed to master 29/11/2026 as 5a8dba2; the `/task-docs` list reads `mod v1.505.1`): resume the video-zikry session (`claude --resume 69735b99-7be6-4afb-b1b2-13e53d3c053a`, dozens of Read frames) and scroll fast several times; scrolling should also be smooth. A crash then is retested with `SYAFIQKIT_MOD=0`: no crash there means mod redraws remain (next cut: per-picture tick buckets, so a finish wakes only its own rows), a crash there is Claude Code's own (`/bug`).
+
+Unverified: whether `session.start` sets `state.disabled` before a resumed transcript's first renders.
 
 ### Row 46 parent folders (1.491.0)
 
@@ -40,7 +48,9 @@ Row 46 after `/reload-plugins` (the `/task-docs` list reads `mod v1.491.0`). The
 
 ### Rows 44 and 45 (1.477.0)
 
-Rows 44 and 45 in iTerm2 after `/reload-plugins` (the `/task-docs` list reads `mod v1.477.0`): Read a PNG, a JPEG and an overwritten screenshot twice; each picture shows under the folded line and once in ctrl+o, and the earlier row keeps the old screenshot. `/sk` is no longer a command; the push and ship chips' confirm Cancel closes the pane when pressed from the line with no pane open, and returns to a doc being read. Unverified: whether the host accepts children beside a `ToolGroup` line, whether a resumed session's Read results still carry `base64` (if not, the picture is copied from disk), and whether a picture appears without a manual redraw once its preview lands (the kit tests force rerenders).
+Rows 44 and 45 in iTerm2 after `/reload-plugins` (the `/task-docs` list reads `mod v1.477.0`): Read a PNG, a JPEG and an overwritten screenshot twice; each picture shows under the folded line and once in ctrl+o, and the earlier row keeps the old screenshot. `/sk` is no longer a command; the push and ship chips' confirm Cancel closes the pane when pressed from the line with no pane open, and returns to a doc being read.
+
+Unverified: whether the host accepts children beside a `ToolGroup` line, whether a resumed session's Read results still carry `base64` (if not, the picture is copied from disk), and whether a picture appears without a manual redraw once its preview lands (the kit tests force rerenders).
 
 ### Row 43 (1.463.44)
 
@@ -88,7 +98,9 @@ Enhance (row 29) after the review fixes: press Cancel during a long silent step 
 
 ### Rows 27 and 28
 
-Rows 27 and 28 live at ~40 columns, Desktop and terminal (`decisions/live-checks.md` item 00000). Unmeasured: whether a Desktop Pane render carries `bodyColumns` (logging `e.props.bodyColumns` once would say whether Desktop could use the terminal's width switch); whether `windowedRows`' fixed `topRows` (3 for the single-file page, `LIST_TOP_ROWS` for the list) still lands right when the toolbar wraps to 2 rows at ~40 columns; whether the dim on unpicked Desktop open items vanishes (Text inside a Button loses its colour). Polish, left: the Desktop gallery strip's buttons can squeeze the image name to nothing; terminal menu hints truncate to fragments.
+Rows 27 and 28 live at ~40 columns, Desktop and terminal (`decisions/live-checks.md` item 00000).
+
+Unmeasured: whether a Desktop Pane render carries `bodyColumns` (logging `e.props.bodyColumns` once would say whether Desktop could use the terminal's width switch); whether `windowedRows`' fixed `topRows` (3 for the single-file page, `LIST_TOP_ROWS` for the list) still lands right when the toolbar wraps to 2 rows at ~40 columns; whether the dim on unpicked Desktop open items vanishes (Text inside a Button loses its colour). Polish, left: the Desktop gallery strip's buttons can squeeze the image name to nothing; terminal menu hints truncate to fragments.
 
 ### Row 26 (1.397.3)
 
