@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.592.5
+
+`casual-message` one example trimmed; now under the 5,000-token limit.
+
 ## 1.592.4
 
 `casual-message` trimmed by two phrases so all of it re-attaches after compaction (1.592.3 was still 12 tokens over).
