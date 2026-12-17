@@ -123,6 +123,17 @@ Chosen: an opt-in `announce` beat in `film.html` (pieces `card`, `tabs`, `tag`, 
 
 **Status**: committed · **Reversible**: yes
 
+### D-video-provider: MAGI-2 stays the AI video route; Meta Muse not added [committed] · 2026-12-17
+
+**Problem**: Meta launched Muse Video 2 and Muse Image 2 on its Model API (16/12/2026 per news reports; Meta's pages give no date). Syafiq asked whether it is cheaper than MAGI-2 and should be wired in.
+
+**Chosen** (Syafiq, from options: keep MAGI-2 only, add Muse for animated stills, save the comparison): no code change; the comparison went to the knowledge store (`research/meta-muse-2026-12`). Measured from the vendors' own pages 17/12/2026: Muse Video 2 bills US$0.08 a second generated plus US$0.08 a second of input video, 720p only, 4 to 30 s with sound, 1 to 4 minutes a render ([pricing](https://dev.meta.ai/docs/pricing-rate-limits), [guide](https://dev.meta.ai/docs/muse-video)); MAGI-2 bills US$0.08 (US$0.05 batch) at 1080p ([Sand AI](https://platform.sand.ai/docs/model-pricing/)). So animating a still costs the same, restyling costs double on Muse (ten 4 s shots: US$6.40 against US$3.20), and Muse Image 2's US$0.01 a picture loses to Cloudflare FLUX's free allowance in `image.mjs`.
+
+**Rejected**
+- A Muse route for animated stills. Why not: same price at lower resolution; worth revisiting only if speed, native sound or clips over 10 s matter more than 1080p, or Muse adds 1080p, a batch price or stops billing input seconds.
+
+**Status**: committed · **Reversible**: yes
+
 Engine and story file, music cues, OpenFilm checks, voice-over, the HyperFrames trial and the one-line decisions table (centring, Three.js, title cards, showcase, store presets, 30 fps and the rest) live in `decisions/engine-and-voice.md`: D-engine-and-story, D-cues-from-film, D-openfilm-borrow, D-voice-over, D-openfilm-default (superseded 2026-10-21), D-hyperframes-trial.
 
 ---
