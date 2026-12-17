@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.592.18
+
+`/casual-message` now hands a project's customers to that project's own customer-reply skill. When a repo has one (or its CLAUDE.md names one), a message to one of its customers or students goes there, and `/casual-message` stays for colleagues, friends and your own contacts. Before, a WhatsApp reply to a driving-school student was drafted here, in the wrong voice, and was rejected twice before the repo's own skill was used. To update: `claude plugin update syafiqkit@syafiqkit`. Nothing to regenerate.
+
 ## 1.592.16
 
 `/setup-playwright` now sets up a pnpm project without the traps a first run hits. It says to use the project's own package manager, to replace the invalid `esbuild: set this to true or false` placeholder that pnpm writes into `pnpm-workspace.yaml`, to edit `package.json` scripts by hand when a script name has a colon, and to find a Filament password field by role, since the label also matches the show-password buttons. Before, the scaffold step said only `npm i -D`, and each of those four stops had to be found by running into it. To update: `claude plugin update syafiqkit@syafiqkit`. Nothing to regenerate.

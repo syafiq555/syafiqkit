@@ -10,6 +10,8 @@ Write what the sender would have typed themselves, only faster.
 
 ## What separates this from `gchat-format`
 
+**A customer or student of a project that has its own customer-facing reply skill (`customer-reply`, or one its CLAUDE.md names) is that skill's, not this one's.** This skill is for colleagues, friends and the user's own contacts. **Tell: the recipient pays the project or studies with it, and you are about to draft here.**
+
 `gchat-format` converts a **document that exists independently of who reads it** (a release note, a status update). This skill writes a **message to a person**. The destination is not the axis: a Chat DM to a colleague belongs here, a WhatsApp broadcast to a client group may not. A WhatsApp Status caption is neither: one plain paragraph (Status shows bold and lists raw; links can't be tapped), sent to the sender's own chat to forward.
 
 When the ask doesn't settle it, route by what the recipient does with it: read and reply is a message, forward or refer back is a document. A new space post with several separate points is a document even if nobody said "update group" (`gchat-format` § Is this a document; 📖 `references/incidents.md#heads-up-as-message`). So is a review of a colleague's work they asked to have checked, even in their thread: each fix under a heading with now, why and the change. Worked cases: 📖 `references/worked-cases.md#message-or-document`. **Tell: your draft for a space has three or more paragraphs on different topics and no heading.**
