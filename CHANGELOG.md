@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.592.14
+
+A Google Chat thread reply now says which thread it lands in. `message_send_preview` names the post that opened the thread (who, when, its opening words) instead of "as a reply in a thread", so you can tell from the preview which post the reply goes under. Before, a reply to a two-day-old thread had to be stopped to ask "this one replying to which one?". `/gchat-format` and `/casual-message` also tag a teammate's AI assistant beside the teammate, with a one-line brief and the source link, when your instructions say it works their threads and it is in the space. To update: `claude plugin update syafiqkit@syafiqkit`, then `/mcp` reconnect gchat. Nothing to regenerate.
+
 ## 1.592.13
 
 `/unblock` no longer lists someone else's work as yours to build when only the task doc names the owner. Its doc readers now report the owner a line names ("Owner: <name>", or the card that owns it), and any item owned by someone else becomes "agree with <name> first", whether or not a card id reached the row. Before, the readers had no place to put the owner, so two items a task doc gave to a teammate came back as "I can build" and were caught only by reading the lines by hand. To update: `claude plugin update syafiqkit@syafiqkit`. Nothing to regenerate.

@@ -405,7 +405,9 @@ export function registerTools(
       const { s, label, to, attachments, latest, quoted } = await prepare(args)
       const { text: body, thread } = args
       const last = latest ? { who: await chat.senderOf(latest), at: latest.createTime } : null
-      const preview = sendPreview({ to, space: s, thread: !!thread, body, last, files: attachments })
+      const opener = thread ? await chat.first(s.name, thread) : null
+      const threadStart = opener ? quoteLabel(opener, await chat.senderOf(opener)) : undefined
+      const preview = sendPreview({ to, space: s, thread: !!thread, threadStart, body, last, files: attachments })
       const plan = await resolveMentions(chat, s.name, body)
       const quoting = quoted ? [`quoting: ${quoted.label}`] : []
       return [preview, ...mentionLines(plan, { listMembers: s.spaceType === 'SPACE' }), SEND_ALONE, `recipient: ${label}`, `afterMessage: ${latest?.name ?? 'none'}`, ...quoting].join('\n')

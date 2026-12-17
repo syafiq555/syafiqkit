@@ -66,6 +66,7 @@ export function sendPreview(p: {
   to: string
   space: PreviewSpace
   thread: boolean
+  threadStart?: string
   body: string
   last: { who: string; at?: string } | null
   files?: { name: string; bytes: number }[]
@@ -73,7 +74,8 @@ export function sendPreview(p: {
   const files = p.files ?? []
   const size = p.body ? `${count(p.body.split('\n').length, 'line')}, ${count(p.body.length, 'char')}.` : 'No text.'
   const attached = files.length ? ` With ${count(files.length, 'file')}: ${files.map((f) => `${f.name} (${fileSize(f.bytes)})`).join(', ')}.` : ''
-  const where = p.thread ? ', as a reply in a thread' : p.space.spaceType === 'SPACE' ? ', as a new top-level message' : ''
+  const thread = p.threadStart ? `, as a reply in the thread under ${p.threadStart}` : ', as a reply in a thread'
+  const where = p.thread ? thread : p.space.spaceType === 'SPACE' ? ', as a new top-level message' : ''
   return `Send as you to ${p.to} [${audience(p.space)}]${where}. ${size}${attached}${p.last ? ` Last message there: ${p.last.who}, ${localTime(p.last.at)}.` : ''}`
 }
 

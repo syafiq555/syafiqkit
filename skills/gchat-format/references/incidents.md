@@ -26,6 +26,10 @@ Measured 2026-10-14: a reply to a colleague's three review messages was drafted 
 
 23/11/2026: a release follow-up tagged a colleague to check the org's billing on a guessed cause, and the sender had it edited out: "no need lol, we are not gonna upgrade".
 
+## Assistant left untagged {#assistant-tag}
+
+17/12/2026: a thread reply tagging the manager with four suggested answers was refused at send with "maybe can tag momo too", though the user's instructions said to offer the manager's AI assistant on any post he should see. The draft added "@Momo Dragon can check the lhdn points for hong liang: <FAQ link>" and went out.
+
 ## Update group in a thread {#update-group-in-thread}
 
 Measured 20/11/2026: `/gchat-format update group` on an investigation follow-up was drafted as a lowercase casual reply in the original thread and was refused at send with "use gchat format, in main message".

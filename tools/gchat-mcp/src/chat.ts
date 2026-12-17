@@ -267,6 +267,10 @@ export class Chat {
     return (await this.messages(space, { limit: 1, newestFirst: true, thread }))[0] ?? null
   }
 
+  async first(space: string, thread: string): Promise<ChatMessage | null> {
+    return (await this.messages(space, { limit: 1, newestFirst: false, thread }))[0] ?? null
+  }
+
   async upload(space: string, filename: string, data: Uint8Array, contentType: string): Promise<AttachmentRef> {
     const res = await this.g.upload(`${CHAT_UPLOAD}/${space}/attachments:upload${query({ uploadType: 'multipart' })}`, { filename }, data, contentType)
     if (!res?.attachmentDataRef) throw new Error(`Upload of ${filename} returned no attachment reference`)

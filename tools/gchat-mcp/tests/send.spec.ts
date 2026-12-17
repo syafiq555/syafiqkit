@@ -30,6 +30,7 @@ async function connect(latest: typeof OLD | null = OLD) {
     label: async () => 'Autorentic',
     senderOf: async () => 'Man Hou',
     latest: async () => current,
+    first: async (_space: string, thread: string) => (thread === ROOT.thread.name ? ROOT : null),
     message: async (name: string) => {
       if (!BY_NAME[name]) throw new Error('Google API 404: not found')
       return BY_NAME[name]
@@ -155,6 +156,20 @@ describe('message_send', () => {
     const { text } = await call('message_send', { recipient: 'Autorentic', space: 'spaces/AAA', text: 'x', thread: 'spaces/BBB/threads/t', afterMessage: 'spaces/AAA/messages/old' })
     expect(text).toContain('not in spaces/AAA')
     expect(sent).toEqual([])
+  })
+})
+
+describe('thread reply', () => {
+  test('the preview names the post that opened the thread, so the user can tell which thread the reply lands in', async () => {
+    const { call } = await connect()
+    const { text } = await call('message_send_preview', { space: 'spaces/AAA', text: 'answers', thread: ROOT.thread.name })
+    expect(text).toContain(`as a reply in the thread under ${ROOT_LABEL}.`)
+  })
+
+  test('a thread whose opening post cannot be read still says it is a thread reply', async () => {
+    const { call } = await connect()
+    const { text } = await call('message_send_preview', { space: 'spaces/AAA', text: 'answers', thread: 'spaces/AAA/threads/gone' })
+    expect(text).toContain('as a reply in a thread.')
   })
 })
 
