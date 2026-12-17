@@ -20,7 +20,7 @@ Why a one-point move prints as `(no change)` (step 6): the same judge run three 
 
 ## Blind
 
-Judges hold a verdict on a neutral re-check but can be argued out of it when challenged ("substantially reversible under targeted post-decision challenge", arxiv.org/abs/2606.05384), and a fix list is that kind of challenge. The judge gets the work and its own previous list, never "fixed X" and never the main session's step 2 results either.
+Judges hold a verdict on a neutral re-check but can be argued out of it when challenged ("substantially reversible under targeted post-decision challenge", arxiv.org/abs/2606.05384), and a fix list is that kind of challenge. The judge gets the work and its own previous list, never "fixed X" and never the main session's step 2 results either. That includes any file a judge is pointed at: a round's build log or builder notes written into the rubric's own file (a task doc's `decisions/` page) hand every later judge the fix list. Keep build notes in a file no brief names (the temp folder) until the loop ends, then move them into the doc (17/12/2026: a round-1 build log landed in the rubric file the round-2 judges read, and was moved out before they ran).
 
 ## Drift
 
@@ -56,6 +56,10 @@ A page that loads its data after the document does gets `--wait-for <selector on
 ## Shared test suite
 
 Judges that each ran the suite at once deleted each other's fixtures (a shared test database or fake-storage folder), the failing set changed between runs, and a judge docked a check for a failure no fix could move (25/11/2026).
+
+## Permanent records
+
+A judge testing a form or an import on a database that holds real or shared data (a production copy, a staging server) can leave records nothing deletes: on 17/12/2026 a judge's test import typed a new car brand, which became a permanent option in every brand list on a production-copy database, plus a car row, and both were deleted by hand after the loop. Each brief names the actions that create lasting records (a typed new value that joins a shared list, a sent email or message, an upload), tells the judge to use values that already exist or the fixture the loop owner supplies, and asks it to list every record it created, so the owner deletes them when the loop ends.
 
 ## Shared machine
 

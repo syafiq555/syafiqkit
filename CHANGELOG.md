@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.592.27
+
+`/uiux` has a new script, `scripts/render-layout-options.mjs`, for showing layout directions on a screen that already exists without building them. Give it the page URL, a saved login (`--storage-state` from `save-login.mjs`) and an `options.mjs` that exports `[{ name, css?, run? }]`: each option adds a stylesheet or runs a function in the page that moves, wraps or hides the page's own elements. It captures today's screen first, then each option at each `--widths` (default 1280,375), and writes one contact sheet per width. Before, each pass wrote its own throwaway Playwright script. `/score-loop` now keeps builders' notes and each round's build log out of every file a judge is pointed at until the loop ends, since a build log in the rubric's file handed round-2 judges the fix list. Judge briefs on a database holding real or shared data now ban test actions that leave lasting records (a typed new brand that joined every brand list on a production copy) and ask each judge to list what it created. To update: `claude plugin update syafiqkit@syafiqkit`. Nothing to regenerate.
+
 ## 1.592.26
 
 `/score-loop` now says that drawings rendered from hand-set state prove a screen's layout, never whether its data arrives: a screen showing server data gets one real response from the local server checked against the client's decode in round 1, or the code reviewer's brief names the server resource to read. Before, two judges scored 19/19 on a Mac app's "time left" line that could never appear, because the server wrapped the account in `user` and the app read every account as having its own keys. `/uiux` now says its design-system probe reads no Swift, so on a SwiftUI app the token and atoms files are read by hand and the record says `probe: not run: SwiftUI`, instead of a "0 files scanned" that reads as "no tokens". To update: `claude plugin update syafiqkit@syafiqkit`. Nothing to regenerate.

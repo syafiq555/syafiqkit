@@ -57,6 +57,15 @@ node contact-sheet.mjs <check-render --out dir | png> ... [--capture w375-light-
 
 Puts several captures side by side in one labelled PNG, so pages, directions or a before and after are compared in one `Read`. A folder argument takes its `<capture>.png` (check-render's names: `w375-light-top`, `w1280-dark-full`, `w375-light-blur8`); a `.png` argument is used as it is. Each tile keeps the top `--crop` source pixels and is scaled so the whole sheet stays within `--max` px on its longer side, since the Read tool shrinks anything larger past legibility. It renders through the same Chrome as check-render (no image library), prints the output path, size and tile width, and writes to the temp folder unless `--out` names a file. Five phone pages in one row land near 2,000 x 1,460 px; desktop captures read better with `--columns 2`.
 
+## render-layout-options.mjs
+
+```
+node render-layout-options.mjs <url> --options options.mjs [--storage-state auth.json] [--widths 1280,375]
+                               [--wait-for css] [--out DIR] [--no-current] [--crop 1400]
+```
+
+Shows two or three layout directions for a screen that already exists without building any of them: it opens the live page, applies each option, and captures it beside today's screen. `options.mjs` default-exports an array of `{ name, css?, run? }`; `css` is a stylesheet added to the page and `run` a function sent into the page as source (no closures) that moves, wraps or hides the page's own elements, so each option carries real data, real components and the real chrome. Writes `<out>/<name>/w<width>-light-{top,full}.png` (today's screen first as `current`, unless `--no-current`) and one `sheet-w<width>.png` per width through `contact-sheet.mjs`, captioned by option name. Exit 2 on a usage or load error, a redirect to sign-in, or an option whose `run` throws (named under "Not captured"). Open every sheet before offering it: a moved element can leave an orphaned heading or a gap no script sees. For a direction that needs new markup or new data, build it on the real page with made-up props instead (`../references/real-page-lab.md`).
+
 ## record-clickthrough.mjs
 
 ```
