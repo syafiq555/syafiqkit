@@ -15,13 +15,13 @@ hooks:
 
 # tasteskill 2.5
 
-**Step 0, before any tool call: write one text line, `Goal: for [who visits], so they [feel or do]: [the page]`** (`<skill>/../_shared/references/design-intake.md`).
+**Step 0, before any tool call: write one text line, `Goal: for [who visits], so they [feel or do]: [the page]`** (`<skill>/../_shared/references/design-intake.md`). Next, if others have a say, search recorded calls and write `Calls:` (`<skill>/../_shared/references/recorded-calls.md`).
 
-App screens and a shop's storefront home belong to `uiux`, which owns the app-screen kit and may borrow `photos.mjs` and `shoot.mjs` from here.
+App screens and a shop's storefront home belong to `uiux`, which may borrow `photos.mjs` and `shoot.mjs` from here.
 
 **Asked only to review (another skill's design pass, `done`'s Design row): build nothing.** A public page gets `scripts/consistency.mjs <url>` and `scripts/copy-lint.mjs <file> --kind <kind>`, findings reported, not fixed; a screen inside an app or a shop's storefront gets `../uiux/app-kit/scripts/inspect.mjs --app <page>` and `lint.mjs --app <changed files>` instead, since this skill's checks score a shop on marketing-page rules.
 
-A page that draws a complaint about how it looks (boring, plain, flat, busy, "doesn't stand out", "no focal point") is diagnosed before it is rebuilt: read `../uiux/references/composition-moves.md` (relative to this skill's folder), name the symptom and the move its table maps it to, and carry that move into the plan at run step 3 ("Plan the page as screens"). Rebuilding without naming the symptom deals a new page with the same failure. The marker, what a marked section lets through, what still FAILs and which moves need no marker are in `references/data-move.md`; open it when the plan uses a `data-move` section.
+A page that draws a complaint about how it looks (boring, plain, flat, busy, "no focal point") is diagnosed before it is rebuilt: read `../uiux/references/composition-moves.md` (relative to this skill's folder), name the symptom and the move its table maps it to, and carry that move into the plan at run step 3. The marker, what a marked section lets through, what still FAILs and which moves need no marker are in `references/data-move.md`; open it when the plan uses a `data-move` section.
 
 Build the website a good company would ship: it says plainly what is sold, shows the real thing on
 every screen, and looks made for this client, not from a template and not like an art piece.

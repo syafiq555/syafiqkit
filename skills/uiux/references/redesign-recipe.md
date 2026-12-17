@@ -236,7 +236,7 @@ His stated order before building: "a brief, research, references and a real styl
 
 - **Fits:** consumer money, ticket and sign-in screens on a phone.
 - **Its marks:** white or cream ground, one brand colour spent on the action, the total pinned beside a full-width button, a state card that never moves.
-- **Not for:** dense admin tables (Ariakit and Ale fit those). Kia thirty styles names looks; it deals none.
+- **Not for:** dense admin tables (Ariakit and Ale fit those).
 
 ## Sources {#sources}
 

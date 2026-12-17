@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.591.4
+
+**Every design skill now checks recorded calls, not only `/uiux`.** `/taste`, `/motion-clip`, `/product-still`, `/carousel-builder`, `/impeccable` and `/design-handoff` search them when other people have a say in the work, and show the same `Calls:` line. `/unblock` looks there too before telling you an answer is still owed, and `/weekly-report` lists what was agreed on the week's work calls for you to keep or drop. When a call contradicts the request, you get one question showing both with their dates. As before, this needs a meeting recorder or meeting notes, and without one nothing changes. Run `claude plugin update syafiqkit@syafiqkit` to pick it up.
+
 ## 1.591.3
 
 **`/read-summary` and `/uiux` check your recorded calls before design work starts.** If you have a meeting recorder connected (Insighter, or plain meeting notes), they search it for what was said about the screen, and your reply carries one `Calls:` line: what was said and when, or that nothing was found. A question about what someone said or agreed gets the same search. The skills for pages, videos and stills follow the same rule. One-line fixes skip it. With no recorder, nothing changes and you are not asked to install one.

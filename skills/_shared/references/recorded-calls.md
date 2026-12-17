@@ -1,12 +1,14 @@
 # Recorded Calls: What Was Said Before You Build {#recorded-calls}
 
-People say what they want on calls and never write it down: the screen they disliked, the example they praised, the thing they already agreed. A design or build that starts without it gets redone. Read by `read-summary` and by the design, still and motion skills through `design-intake.md`.
+People say what they want on calls and never write it down: the screen they disliked, the example they praised, the thing they already agreed. A design or build that starts without it gets redone. Read by `read-summary`, `unblock`, `weekly-report` and the design, still and motion skills.
 
 ## When {#when}
 
 - Before design work, or a build someone asked for, on a project other people have a say in (a client, a boss, a team).
 - For a question about what was said, wanted, promised or agreed.
 - Not for a typo, a one-line fix, or a personal project nobody else has talked about.
+
+A search already done this session counts: repeat its `Calls:` line rather than searching again.
 
 ## How {#how}
 
@@ -18,7 +20,7 @@ People say what they want on calls and never write it down: the screen they disl
 
 ## Report {#report}
 
-One line that starts `Calls:`, under the goal line before the first design or build step, and again in the final reply, since that is the message the user reads; a line only in a Skill call's arguments never reaches them: what was said about this, with the date and time in the recording, or `Calls: nothing on this (searched: <words>)`. A search whose result you never mention reads to the user as a search you never ran. Zero matches never prove it was not said. When a call contradicts the request, put both to the user before building.
+One line that starts `Calls:`, under the goal line before the first design or build step, and again in the final reply, since that is the message the user reads; a line only in a Skill call's arguments never reaches them: what was said about this, with the date and time in the recording, or `Calls: nothing on this (searched: <words>)`. A search whose result you never mention reads to the user as a search you never ran. Zero matches never prove it was not said. When a call contradicts the request, put both to the user in one question, each with its date, before building; a run nobody can answer follows the later one and says so.
 
 > Calls: 02/12 at 0:31, the client wants the sale banner above the categories; agreed, not just floated.
 

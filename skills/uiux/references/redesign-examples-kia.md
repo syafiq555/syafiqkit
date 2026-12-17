@@ -39,8 +39,8 @@ Blocks for redesign-recipe.md, from Kia's reels read 17/12/2026. Tokopedia and L
 - Layout, failed, top to bottom: icon in a pale red circle · title and reason · green money card · grey hold card · empty space · pinned foot with two buttons.
 - The hold is one card in the same place on every step: "Kursi aman sampai 16.03" (seats safe until 16:03) with "Sisa waktu 9:54" (time left). The clock time matters as much as the countdown.
 - Payment failed, in this order: what happened in plain words ("Pembayaran belum berhasil", payment has not gone through, and why) · a green card on the money ("Saldo DANA kamu tidak terpotong", your balance was not charged) · a grey card on what is still held and until when · two buttons, "Ganti metode" (change method) and "Coba lagi" (try again).
-- It replaces "Error TRX_402" with a single "OK".
-- Look: calm white, the red kept for the icon and the retry. Not when: you do not yet know whether the money moved: say "we are checking" and block a second payment, never claim it was not charged. Admin reading: a failed import or payout says what was saved, what was not, and offers a retry of the failed part only.
+- Before: "Error TRX_402" and a single "OK".
+- Look: calm white, the red kept for the icon and the retry; on an app screen drop the tinted circle behind the icon (`app-screens.md` §§ 11 and 14). Not when: you do not yet know whether the money moved: say "we are checking" and block a second payment, never claim it was not charged. Admin reading: a failed import or payout says what was saved, what was not, and offers a retry of the failed part only.
 
 ### Sign-in: Kia Lembar three levels {#ex-kia-login}
 [DgJwE31g-Od](https://www.instagram.com/reel/DgJwE31g-Od/), [DghULAwgSe0](https://www.instagram.com/reel/DghULAwgSe0/) · "Bedanya bukan di visual, tapi di keputusan" (the difference is in the decisions, not the visuals) · wrong: "labelnya hilang saat diisi" (the label vanishes once filled).
@@ -56,7 +56,7 @@ Blocks for redesign-recipe.md, from Kia's reels read 17/12/2026. Tokopedia and L
 - Layout, confirm, top to bottom: title · who gets it (initials, name, last four digits) · "Rp 500.000" large · card with source, fee and note · button naming the amount ("Kirim Rp 500.000", send) · line on PIN protection · status card, only after the press.
 - The button changes in 0.1 s to a spinner and "Memproses..." (processing), and a status card opens under it: three dots on a line, "Diproses", "Dikirim", "Diterima" (processing, sent, received).
 - The result is proof, not a tick alone: amount large, who received it, time, source account, status "Diterima" in green, one button "Bagikan bukti transfer" (share the receipt), and a notice that the other person has it ("Sinta sudah menerima").
-- Their limits, after Jakob Nielsen: 0.1 s feels instant, 1 s keeps the thought, past 10 s needs progress.
+- Nielsen's limits, which Kia cites: 0.1 s feels instant, 1 s keeps the thought, past 10 s needs progress.
 - Look: cream screen, dark green pill button, the amount in a serif. Not when: the steps are not really reported by the system; three dots on a timer are a lie. The second tap must also be refused by the server, not only by the button. Admin reading: payouts, refunds and approvals: who has it now and what proof to send on.
 - Glide Pay now covers the button and receipt; take this one for named stages and telling the sender it arrived.
 

@@ -6,7 +6,7 @@ description: >
 
 # Motion clip
 
-**Step 0, before any tool call: write one text line, `Goal: for [who watches], so they [feel or do]: [the film]`.**
+**Step 0, before any tool call: write one text line, `Goal: for [who watches], so they [feel or do]: [the film]`.** Next, if others have a say, search recorded calls, write `Calls:` (📖 `../_shared/references/recorded-calls.md`).
 
 A clip is a program, not a recording: one function draws the exact frame at time `t`, a headless browser photographs each frame, and ffmpeg joins them. Render one moment, look, fix, re-render.
 

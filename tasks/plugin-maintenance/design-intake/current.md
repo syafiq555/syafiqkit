@@ -60,10 +60,10 @@ Last updated: 2026-12-17
 
 Syafiq agreed (17/12/2026, through the Chief session) that design work must not start without what was said on recorded calls. Rule: `skills/_shared/references/recorded-calls.md`, reached from `read-summary` § Reading Order, `uiux` Step 0 and `design-intake.md` § 1. Built as 1.591.3.
 
-- **Search in two steps**: the client's name finds which call, then the screen's words alone on that day. One search with both returned three lines of small talk, because Insighter matches any word and returns about three lines a call.
+- **Search in two steps**: why and the failed run are in `recorded-calls.md` § How.
 - **The `Calls:` line needs a fixed shape and belongs in the final reply.** "Say in one line what they held" gave a search and no report in 2 of 2 runs; `Calls: [...]` worked for `uiux` called directly but was lost in the `read-summary` hand-off until the line said "the final reply carries". After that, 2 of 2 hand-off runs (homepage, order tracking) reported it.
 - **Runs**: old wording, 0 of 1 searched; new wording, every design request searched (6 of 6); a "how does X work" question did not search, as intended. All read-only, Sonnet, on a clone of beacon-mart.
-- `taste`, `motion-clip` and the other owners carry it only through `design-intake.md`; their own Step 0 lines are at the token limit. Untested when they are called without `read-summary`.
+- 1.591.4 put the line in the Step 0 of `taste`, `motion-clip`, `product-still`, `carousel-builder`, `impeccable` and `design-handoff`, and a lookup in `unblock`, after both `/done` reviewers found only `uiux` had it. `weekly-report` reads the week's work calls itself and offers the list to keep or drop (Syafiq, 17/12/2026: "Yes, add it"); one read-only run skipped the personal calls unopened and found no work call that week. The `emil-*` skills still carry it through `design-intake.md` alone: they tune one element, seldom discussed on a call. When a rule joins one owner's Step 0, grep every skill `design-intake.md` lists for it. Fresh direct runs: `taste` and `motion-clip` searched and wrote the line (the clip run opened the transcript and quoted a delivery-date request with its time), and `unblock` listed the recent calls.
 
 ---
 
@@ -74,13 +74,13 @@ Syafiq agreed (17/12/2026, through the Chief session) that design work must not 
 - **Skills asking for one direction override the rule.** `uiux` and `taste` said to show five direction lines and stop for a yes, so a redesign offered one direction until both were changed to three sets.
 - **Headless test runs write into the user's real folders.** A `motion-clip` or `carousel-builder` case makes its clip or series folder outside the repo, so rounds 1 to 7 created four folders in `~/Autorentic TikTok` (moved out to `/tmp/di-loop/moved-from-home/` on 13/12/2026). After any such round, `find ~/"Autorentic TikTok" -newermt <round start>` and move what it made.
 - **Even a hook does not move the read-summary hand-off.** With the goal-line reminder injected, the motion clip and full redesign cases still read the docs and passed the goal inside the Skill arguments (round 7). Wording on read-summary's line failed four times before that.
-- **Token budget**: `taste` and `motion-clip` sit at 4999/5000, `read-summary` at 4997 and `uiux` at 4999 (17/12/2026); measure with `python3 skills/ship/scripts/skill-limits.py` after every edit.
+- **Token budget** (17/12/2026): `taste` 4998, `motion-clip` 4999, `read-summary` at 4997 and `uiux` at 4999 (17/12/2026); measure with `python3 skills/ship/scripts/skill-limits.py` after every edit.
 
 ---
 
 ## Next Steps {#next-steps}
 
-- [ ] 🟡 Test that `taste` and `motion-clip` search recorded calls when called directly, without `read-summary` (§ Recorded calls before design work)
+- [ ] 🟡 Test `product-still`, `carousel-builder`, `impeccable` and `design-handoff` searching recorded calls when called directly; `taste`, `motion-clip` and `unblock` did so in fresh runs (§ Recorded calls before design work)
 - [ ] 🟠 Close the read-summary hand-off gap (cases 1 and 2 in `score-loop.md`): try making each owner's Step 0 echo the goal from its own arguments as its first reply, so the line is written where the model already puts it; re-test those two cases at least twice
 - [ ] 🟡 Redesign directions still arrive as five-line word sets beside today's screenshots (round 4 case 2: "These are words only"); decide with Syafiq whether a redesign of an existing screen must render one rough thumbnail per direction
 - [ ] 🟡 Still untested: the could-not-open-link fallback and "(guess)" on guessed halves. Round 5 covered the rest (no prefix, "ok", Malay pass; the screenshot case passed only with the hook)
