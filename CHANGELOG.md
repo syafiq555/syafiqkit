@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.592.23
+
+A message or release note that names several changed screens now carries one picture per screen, not one for the lot. `casual-message` says so beside its picture rule (on WhatsApp the first picture goes with the text and the rest as replies under it, each captioned with its point), and `gchat-format` and `ship` ask for one capture set per screen the note names; each Tell now catches "several screens, one file". Before, a client message announcing three new screens went out with one picture, and the other two were sent only after the user asked twice; taking the missing ones also showed a 23-column report squeezed letter by letter on the live site, fixed before the pictures went. To update: `claude plugin update syafiqkit@syafiqkit`. Nothing to regenerate.
+
 ## 1.592.22
 
 The WhatsApp and Google Chat tools now accept a time with no zone, such as `since: "2026-12-17T16:00"`, and read it in your time zone (`SYAFIQKIT_TZ`, else the machine's), the same way a bare date already meant local midnight. Before, they refused it and asked for `+08:00`, which cost a retry each time: three times in one customer-desk run on 17/12/2026. Times with a zone and the other shapes (`7d`, `13/11/2026`) are unchanged. To update: `claude plugin update syafiqkit@syafiqkit`, then `/mcp` reconnect the `whatsapp`, `whatsapp-mamat` and `gchat` servers, or start a new session. Nothing to regenerate.
