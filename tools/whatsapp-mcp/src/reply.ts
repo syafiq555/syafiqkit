@@ -10,7 +10,7 @@ const tagPattern = (names: string[]): RegExp => {
   return new RegExp(`(?<!${WORD})@(${escaped.join('|')})(?!${WORD})`, 'giu')
 }
 
-export const taggingLine = (store: Store, mentions: Mention[]): string => mentions.map((m) => `@${m.name} = ${store.labelOf(m.jid)} (${m.jid.endsWith('@lid') ? 'phone number not known' : phoneOf(m.jid)})`).join(', ')
+export const taggingLine = (store: Store, mentions: Mention[]): string => mentions.map((m) => `@${m.name} = ${store.labelOf(m.jid)} (${m.jid.endsWith('@lid') ? `tagged by WhatsApp id ${m.jid.split('@')[0]}, no phone number shown` : phoneOf(m.jid)})`).join(', ')
 
 export interface Mention {
   name: string

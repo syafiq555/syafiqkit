@@ -43,7 +43,7 @@ describe('quote and tag', () => {
 
   test('the preview names who is tagged and a changed line is refused', () => {
     const args = { chat: GROUP, text: '@izram ok', mentions: ['izram'] }
-    expect(checkSend(seeded(), args)).toHaveProperty('tagging', expect.stringContaining('@izram = izram'))
+    expect(checkSend(seeded(), args)).toHaveProperty('tagging', '@izram = izram (tagged by WhatsApp id 236528, no phone number shown)')
     expect(checkSend(seeded(), { ...args, tagging: '@izram = someone' })).toHaveProperty('error', expect.stringContaining('no longer match'))
   })
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.592.8
+
+WhatsApp send preview: tagging someone WhatsApp knows only by a privacy id now reads "tagged by WhatsApp id 236528, no phone number shown" instead of "phone number not known", which looked as if the tag would fail. The tag already worked (checked on a real group send 17/12/2026); only the wording changed. Update with `claude plugin update syafiqkit@syafiqkit`, then `/mcp` reconnect `whatsapp`; a preview made before the update fails its send once with "no longer match", so preview again.
+
 ## 1.592.7
 
 A review of a colleague's work they asked to have checked (slides, a doc, a draft) now goes out in the findings shape even inside their thread: each fix under a heading with what it says now, why, and the change. `casual-message` routes it there in its message-or-document section, `gchat-format` names it beside the findings reply and exempts it from the live-thread plain-paragraph rule, and `structured-messages.md` carries it in the findings case. Tested with two fresh headless runs: the review came out headed (it was one-line bullets before), a discussion reply stayed one paragraph.
