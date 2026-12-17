@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.592.25
+
+`uiux`'s `check-render.mjs` now stops when `--selector` matches nothing on the page, naming the selector, width and URL, instead of measuring no element and printing "PASS: 0 FAIL". Before, a design pass scoped with `--selector main` on an app whose layout has no `<main>` read three screens as measured clean until the empty `report.json` was opened. `check-pass.mjs --help` now says that `--since` takes the newest time across every file it lists, so an edit to one screen makes every screen's runs stale. To update: `claude plugin update syafiqkit@syafiqkit`. Nothing to regenerate.
+
 ## 1.592.24
 
 `/explainer-deck` can now change a Google deck that people edit by hand, or one the sign-in cannot write. The new section says to fix wording with Find and replace in the owner's Chrome (it reaches tables and speaker notes), build only the new slides as a private draft, check them there, import them into the same deck, then compare the text before and after. Before, its only route was a rebuild, which wipes hand edits and can change the link the audience holds. It also says to read the speaker notes for reminders meant for the presenter, since anyone who can open the deck can open them. Filled text boxes now have even padding: the build script wrote the four margins in the wrong order, so text sat low and tight to the left. To update: `claude plugin update syafiqkit@syafiqkit`. Decks already built keep their old padding until the next build.

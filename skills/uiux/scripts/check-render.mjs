@@ -95,6 +95,10 @@ async function run(width, scheme) {
     await page.eval('window.scrollTo(0, 0)').catch(() => {});
     await sleep(500);
     const pageHeight = await page.eval('Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0)').catch(() => height);
+    if (selector) {
+      const matched = await page.eval(`document.querySelectorAll(${JSON.stringify(selector)}).length`).catch(() => 0);
+      if (!matched) { console.error(`Selector ${selector} matched nothing at ${width}/${scheme} on ${finalUrl}: no element was measured. Pass a selector this page has.`); loadError = loadError || new Error(`selector ${selector} matched nothing`); }
+    }
     let found = await page.eval(defects, { selector, phase: 'all' });
     if (pageHeight > height + 40) {
       await page.eval('window.scrollTo(0, document.documentElement.scrollHeight)').catch(() => {});

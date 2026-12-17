@@ -19,7 +19,11 @@ Fails a design pass whose folder lacks a required result. Every tool writes into
 
 --screens names each changed screen by a part of its URL ("dashboard", "/admin") or by the check-render
 --out folder name ("menu" for <pass>/menu, or <pass>/after-menu and before-menu, whose older run is ignored). Unreadable entries (a dangling link in a leftover browser
-profile) are skipped.`;
+profile) are skipped.
+
+--since takes the newest modified time across every file it lists, and every run must be newer than that,
+so an edit to one screen's file makes the other screens' runs stale too: re-run each screen's checks after
+the last edit to any of them.`;
 
 const args = process.argv.slice(2);
 const dir = args.find((a) => !a.startsWith('--') && !isValue(a));
