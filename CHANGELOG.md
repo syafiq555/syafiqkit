@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.592.13
+
+`/unblock` no longer lists someone else's work as yours to build when only the task doc names the owner. Its doc readers now report the owner a line names ("Owner: <name>", or the card that owns it), and any item owned by someone else becomes "agree with <name> first", whether or not a card id reached the row. Before, the readers had no place to put the owner, so two items a task doc gave to a teammate came back as "I can build" and were caught only by reading the lines by hand. To update: `claude plugin update syafiqkit@syafiqkit`. Nothing to regenerate.
+
 ## 1.592.12
 
 `/casual-message` now shapes a message that asks a boss or client to approve a change (a rule, a policy, a template) the way they can judge it: bold sections for background, what changed, an example and the ask, with pictures of the proof attached (the source document's line, the official record, the live result). Before, it drafted plain paragraphs with no pictures, and the sender had to ask twice for the structure and the screenshots so the reader would not judge the change from its summary. To update: `claude plugin update syafiqkit@syafiqkit`. Nothing to regenerate.
