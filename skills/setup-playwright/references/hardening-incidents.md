@@ -56,6 +56,12 @@ What a count usually shows, largest first: a dev server (Vite and the like) answ
 
 A theory tested by a full-suite run costs an hour per guess and returns timeouts that fit every theory.
 
+## Fields that settle after the page loads {#late-loading-field}
+
+A spec that passes alone and fails only in full runs, on a save, is often racing a field the page fills by a second request after load: a dependent select (car model after brand) populated by AJAX. Under load the spec clicks Save first and the server rejects the empty field ("The profile.model field is required"). Wait for the field's settled value, not its presence: `await expect(page.locator('select#car-model option:checked')).toHaveText(expectedModel)` before Save. Measured in iceu-warranty, 17/12/2026: 3 of 4 full runs failed before the wait, 0 of 5 after. The same race reaches real users who save quickly, so it is worth a line in the app's own risks.
+
+A date picker whose `maxDate` is set to `new Date()` at page load rejects a spec's `setDate(new Date())` a few seconds later as being in the future, leaving the field empty with a "required" error. Set the date at midnight, as a click on today in the calendar would.
+
 ## Hot-file immunity {#hot-file-immunity}
 
 In a Laravel app on Vite, the testing environment points `Vite::useHotFile()` at a path that never exists, and a middleware active only in local does the same when Playwright sends a marker header (`use.extraHTTPHeaders`). The suite's guard then checks that the build manifest exists, not that the hot file is absent. The per-request switch held through every later run. Measured: a killed dev command came back on its own twice in one evening.

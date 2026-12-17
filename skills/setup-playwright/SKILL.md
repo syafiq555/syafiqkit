@@ -64,7 +64,7 @@ Stub what no spec reads in the shared fixture, serve static files from disk, and
 
 When what starts it is the local host's own tooling (a site manager that relaunches the project's dev command after it dies), stop fighting it and make the run immune instead: the developer keeps hot reload and the tests get the build. 📖 `references/hardening-incidents.md#hot-file-immunity` for the Laravel/Vite switch and the guard change, read when a run serves the dev server again.
 
-Make each failure carry its cause, so the next diagnosis reads rather than guesses: a shared fixture that fails a test the moment the app shows its crash screen (a page binding plus `page.close({ reason })` interrupts the pending wait with that message), attaches the same-origin failed and 5xx requests, and `trace: 'retain-on-failure'` (`'on-first-retry'` with local retries at 0 never saves one).
+Make each failure carry its cause, so the next diagnosis reads rather than guesses: a shared fixture that fails a test the moment the app shows its crash screen (a page binding plus `page.close({ reason })` interrupts the pending wait with that message), attaches the same-origin failed and 5xx requests and raises its own error even when the test already failed (else the cause sits in an attachment beside `Received: undefined`), and `trace: 'retain-on-failure'` (`'on-first-retry'` with local retries at 0 never saves one). 📖 `references/fixture-snippets.md#server-errors` for the fixture and its probe. A save that fails only in full runs is often a field the page fills after load: 📖 `references/hardening-incidents.md#late-loading-field`.
 
 ### The cross-file race
 
@@ -78,7 +78,7 @@ Loop whole runs and count; `--repeat-each` yields no rate on a `describe.serial`
 
 Establish the mechanism, not just the correlation. Before acting on any "X fails because Y", run the one command that would come out differently if Y were false.
 
-**Fix by partitioning, not locking.** Give each worker its own data (its own account/tenant/org and everything hanging off it) so no two can collide. A lockfile mutex does work, but it becomes a global bottleneck and fails in ways that read as unrelated bugs. 📖 `references/hardening-incidents.md#partition-not-lock` for the stale-lock and hook-timeout failures.
+**Fix by partitioning, not locking.** Give each worker its own data (its own account/tenant/org and everything hanging off it) so no two can collide. A lockfile mutex does work, but it becomes a global bottleneck and fails in ways that read as unrelated bugs. 📖 `references/hardening-incidents.md#partition-not-lock` for the stale-lock and hook-timeout failures. A report or count that totals the whole table can't be partitioned by rows: filter it by a key seeded per worker and assert before/after deltas (📖 `references/fixture-snippets.md#aggregate-report`, with a dependency-free reader for a downloaded `.xlsx` at `#xlsx-reader`).
 
 Partition on `workerInfo.parallelIndex`, **not** `workerIndex`. 📖 `references/hardening-incidents.md#parallel-index` for the measured collision.
 
