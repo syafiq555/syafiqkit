@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.591.5
+
+**`/weekly-report` asks once about the week's calls, and leaves them out if nobody answers.** Run `claude plugin update syafiqkit@syafiqkit` to pick it up.
+
 ## 1.591.4
 
 **Every design skill now checks recorded calls, not only `/uiux`.** `/taste`, `/motion-clip`, `/product-still`, `/carousel-builder`, `/impeccable` and `/design-handoff` search them when other people have a say in the work, and show the same `Calls:` line. `/unblock` looks there too before telling you an answer is still owed, and `/weekly-report` lists what was agreed on the week's work calls for you to keep or drop. When a call contradicts the request, you get one question showing both with their dates. As before, this needs a meeting recorder or meeting notes, and without one nothing changes. Run `claude plugin update syafiqkit@syafiqkit` to pick it up.
