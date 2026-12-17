@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.592.12
+
+`/casual-message` now shapes a message that asks a boss or client to approve a change (a rule, a policy, a template) the way they can judge it: bold sections for background, what changed, an example and the ask, with pictures of the proof attached (the source document's line, the official record, the live result). Before, it drafted plain paragraphs with no pictures, and the sender had to ask twice for the structure and the screenshots so the reader would not judge the change from its summary. To update: `claude plugin update syafiqkit@syafiqkit`. Nothing to regenerate.
+
 ## 1.592.11
 
 `/setup-playwright` now hands you a fixture that fails a test the moment the server returns a 500, naming the request, instead of leaving it to time out as "element not found" or to pass while a background save failed. It also shows how to test a report or export that totals the whole table while several workers run at once (filter it per worker and compare before and after), with a small reader for downloaded `.xlsx` files that needs no extra package, and two timing traps: a field the page fills after loading, and a date picker that rejects "now". All of it was proven in a live suite by making each check fail on purpose. To update: `claude plugin update syafiqkit@syafiqkit`. Nothing to regenerate.
