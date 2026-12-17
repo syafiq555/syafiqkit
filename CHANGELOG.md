@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.592.7
+
+A review of a colleague's work they asked to have checked (slides, a doc, a draft) now goes out in the findings shape even inside their thread: each fix under a heading with what it says now, why, and the change. `casual-message` routes it there in its message-or-document section, `gchat-format` names it beside the findings reply and exempts it from the live-thread plain-paragraph rule, and `structured-messages.md` carries it in the findings case. Tested with two fresh headless runs: the review came out headed (it was one-line bullets before), a discussion reply stayed one paragraph.
+
 ## 1.592.6
 
 Review fixes on 1.592.1: `casual-message`'s direct-contact line now also names the specialist-reminder rule, so a draft to an IT contact finds it; its incident entry gets its `Backs:` line; `read-summary`'s "not sent" paragraph is tighter.

@@ -6,6 +6,10 @@ Each block records a dated case as it was measured.
 
 Measured 26/11/2026: such a reply drafted as casual prose came back "U didnt use gchat format ?", a two-message prose cut as "fragmented too much", and 3-to-4-word bullets as "too lacking"; nine headed messages of full bullets went out.
 
+## Review of a colleague's work {#deliverable-review}
+
+17/12/2026: a colleague asked the team in her agenda thread to check her client meeting slides ("Anything to add, remove or change"). Five fixes drafted through `casual-message` as one-line bullets came back "i think we need to elaborate", then "use /syafiqkit:gchat-format". What went out: two messages, each fix under a bold heading with Now / Why / Change bullets. This differs from 09/12's live-thread reply (#colleague-thread-reply), which joined a discussion rather than answering a request to check work.
+
 ## Shape calibration {#shape-calibration}
 
 Measured 2026-10-14: a reply to a colleague's three review messages was drafted as four fenced documents and came back as "a lot of filler". Measured 2026-10-21, the other direction: a 25-point reply cut to labels came back as "need ellaboration a bit".
