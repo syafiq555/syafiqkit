@@ -32,7 +32,7 @@ export const FIND = ({ css, label, within, withinText }) => {
   const scope = container || (!css && dialogs.length ? dialogs[dialogs.length - 1] : document);
   const pool = css
     ? [...(container || document).querySelectorAll(css)]
-    : [...scope.querySelectorAll('button, a[href], [role=button], [role=checkbox], [role=switch], [role=tab], input, label')]
+    : [...scope.querySelectorAll('button, a[href], [role=button], [role=checkbox], [role=switch], [role=tab], input, label, summary')]
         .filter((el) => textOf(el).startsWith(label))
         .map(controlOf);
   // A control can be visible yet covered by an overlay; only one the tap would actually reach counts.

@@ -18,7 +18,7 @@ Fails a design pass whose folder lacks a required result. Every tool writes into
   impeccable critique: the parent saves each reviewer's report as <pass>/critique-a.md and critique-b.md
 
 --screens names each changed screen by a part of its URL ("dashboard", "/admin") or by the check-render
---out folder name ("menu" for <pass>/menu). Unreadable entries (a dangling link in a leftover browser
+--out folder name ("menu" for <pass>/menu, or <pass>/after-menu and before-menu, whose older run is ignored). Unreadable entries (a dangling link in a leftover browser
 profile) are skipped.`;
 
 const args = process.argv.slice(2);
@@ -107,7 +107,11 @@ const both = (ws) => ws.some((w) => w < 600) && ws.some((w) => w >= 1024);
 const screens = (opt('--screens') || '').split(',').filter(Boolean);
 if (screens.length) {
   for (const part of screens) {
-    const hit = renders.filter((r) => matches(String(r.data.url), part) || basename(dirname(r.path)) === part);
+    const folderIs = (r) => {
+      const folder = basename(dirname(r.path));
+      return folder === part || folder.endsWith(`-${part}`);
+    };
+    const hit = renders.filter((r) => matches(String(r.data.url), part) || folderIs(r));
     const good = hit.filter((r) => both(widthsOf(r)) && fresh(r));
     need(good.length > 0, `check-render: ${part}`, good.length ? good[0].path : hit.length ? (fresh(hit[0]) ? 'no phone and desktop width in one run' : 'older than the last edit') : 'no report for this screen');
   }

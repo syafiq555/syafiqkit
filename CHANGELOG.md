@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.592.19
+
+`/uiux`'s capture steps can now open a fold-out panel by its label, and its pass gate finds a screen by the capture folder you named it after. A `{ "clickLabel": "Decide" }` step now finds a disclosure's `<summary>` ("Decide", "Show more") as well as buttons and links; before, it stopped with "not found" and the capture measured the closed panel. `check-pass.mjs --screens home` now matches a run saved in `<pass>/after-home` or `<pass>/before-home` (the older one still counts as stale); before, only a folder named exactly `home` matched, so a finished pass read "no report for this screen". Both turned up in a GB Mart design pass on 17/12/2026. To update: `claude plugin update syafiqkit@syafiqkit`. Nothing to regenerate.
+
 ## 1.592.18
 
 `/casual-message` now hands a project's customers to that project's own customer-reply skill. When a repo has one (or its CLAUDE.md names one), a message to one of its customers or students goes there, and `/casual-message` stays for colleagues, friends and your own contacts. Before, a WhatsApp reply to a driving-school student was drafted here, in the wrong voice, and was rejected twice before the repo's own skill was used. To update: `claude plugin update syafiqkit@syafiqkit`. Nothing to regenerate.
