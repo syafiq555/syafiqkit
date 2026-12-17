@@ -17,20 +17,21 @@ try { if (JSON.parse(readFileSync('.taste-skill/direction.json', 'utf8')).kind =
 const APP_LEVEL = { hairline: null, 'outlined-box': null, 'default-font': null, numbering: 'WARN', mono: 'WARN', shadow: 'WARN', eyebrow: 'WARN', 'cta-copy': null, 'h-screen': null };
 const roots = args.filter((a) => !a.startsWith('--'));
 if (!roots.length) roots.push('.');
-const EXT = new Set(['.html', '.htm', '.css', '.scss', '.less', '.js', '.jsx', '.ts', '.tsx', '.vue', '.svelte', '.astro', '.mdx']);
+const EXT = new Set(['.html', '.htm', '.css', '.scss', '.less', '.js', '.jsx', '.ts', '.tsx', '.vue', '.svelte', '.astro', '.mdx', '.twig', '.erb', '.j2', '.jinja', '.njk', '.hbs', '.liquid']);
+const TEMPLATE_SUFFIX = /\.(blade\.php|html\.twig|html\.erb)$/;
 const SKIP = new Set(['node_modules', '.git', '.next', '.nuxt', '.svelte-kit', 'dist', 'build', 'out', '.vercel', '.taste-skill', 'coverage', '.turbo', 'vendor']);
 
 const files = []; const tooBig = [];
 const walk = (p) => {
   let st; try { st = statSync(p); } catch { return; }
   if (st.isDirectory()) { for (const f of readdirSync(p)) if (!SKIP.has(f) && !f.startsWith('.')) walk(join(p, f)); }
-  else if (EXT.has(extname(p)) && !/\.min\.|\.d\.ts$|(^|[\\/])(package-lock\.json|yarn\.lock|pnpm-lock\.yaml|bun\.lockb?|[^\\/]+\.lock)$/.test(p)) { if (st.size < 4000000) files.push(p); else tooBig.push(p); }
+  else if ((EXT.has(extname(p)) || TEMPLATE_SUFFIX.test(p)) && !/\.min\.|\.d\.ts$|(^|[\\/])(package-lock\.json|yarn\.lock|pnpm-lock\.yaml|bun\.lockb?|[^\\/]+\.lock)$/.test(p)) { if (st.size < 4000000) files.push(p); else tooBig.push(p); }
 };
 for (const r of roots) {
   try { statSync(resolve(r)); } catch { console.error(`Not found: ${r}`); process.exit(2); }
   walk(resolve(r));
 }
-if (!files.length) { console.error(`No source files (${[...EXT].join(' ')}) under: ${roots.join(', ')}`); process.exit(2); }
+if (!files.length) { console.error(`No source files (${[...EXT].join(' ')} .blade.php) under: ${roots.join(', ')}`); process.exit(2); }
 if (tooBig.length) console.error(`Skipped (over 4 MB, check by hand): ${tooBig.join(', ')}`);
 
 // Each rule: [level, id, regex, message]. Tested per line. `code` lines (inside <pre>/<code>) skip the mono rule.

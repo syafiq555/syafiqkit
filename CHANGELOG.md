@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.592.15
+
+`/uiux`'s design pass now completes on server-rendered apps. Its source lint reads Blade, Twig, ERB, Jinja, Nunjucks, Handlebars and Liquid templates, so a Laravel or Rails screen gets checked and the pass can print PASS COMPLETE. Before, the lint found "no source files" in `resources/views`, the pass stayed incomplete, and the only way through was saving the signed-in pages as HTML and linting those. The design-pass notes also say that `impeccable detect` checks templates by pattern only, and that a signed-in page needs its browser route for the rendered checks. To update: `claude plugin update syafiqkit@syafiqkit`. Nothing to regenerate.
+
 ## 1.592.14
 
 A Google Chat thread reply now says which thread it lands in. `message_send_preview` names the post that opened the thread (who, when, its opening words) instead of "as a reply in a thread", so you can tell from the preview which post the reply goes under. Before, a reply to a two-day-old thread had to be stopped to ask "this one replying to which one?". `/gchat-format` also tags a teammate's AI assistant beside the teammate, with a one-line brief and the source link, when your instructions say it works their threads and it is in the space. To update: `claude plugin update syafiqkit@syafiqkit`, then `/mcp` reconnect gchat. Nothing to regenerate.
