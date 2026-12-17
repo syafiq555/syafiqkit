@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.592.26
+
+`/score-loop` now says that drawings rendered from hand-set state prove a screen's layout, never whether its data arrives: a screen showing server data gets one real response from the local server checked against the client's decode in round 1, or the code reviewer's brief names the server resource to read. Before, two judges scored 19/19 on a Mac app's "time left" line that could never appear, because the server wrapped the account in `user` and the app read every account as having its own keys. `/uiux` now says its design-system probe reads no Swift, so on a SwiftUI app the token and atoms files are read by hand and the record says `probe: not run: SwiftUI`, instead of a "0 files scanned" that reads as "no tokens". To update: `claude plugin update syafiqkit@syafiqkit`. Nothing to regenerate.
+
 ## 1.592.25
 
 `uiux`'s `check-render.mjs` now stops when `--selector` matches nothing on the page, naming the selector, width and URL, instead of measuring no element and printing "PASS: 0 FAIL". Before, a design pass scoped with `--selector main` on an app whose layout has no `<main>` read three screens as measured clean until the empty `report.json` was opened. `check-pass.mjs --help` now says that `--since` takes the newest time across every file it lists, so an edit to one screen makes every screen's runs stale. To update: `claude plugin update syafiqkit@syafiqkit`. Nothing to regenerate.

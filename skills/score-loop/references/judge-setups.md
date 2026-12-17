@@ -77,6 +77,8 @@ A round graded by `product-reviewer` judges alone got the user to say "Use desig
 
 Two judges scored a pattern change correct that silently disabled the feature; the code reviewer beside them caught it (25/11/2026). Judges score the fixtures they think of, and a reviewer reading the diff catches what no fixture hit.
 
+**Drawings fed injected state prove layout, never the data path.** A snapshot test that sets the model's state by hand draws the screen the code would show if the data arrived; whether it arrives depends on the client decoding the server's real body. So a screen that shows server data gets, in round 1's batch, one real response from the local server checked against the client's decode, or the reviewer's brief names the server resource to read beside the decode. The rubric's conventions say the drawings judge layout only. 17/12/2026: both judges scored 19/19 on a Mac "time left" line that could never render, because `/api/user` wraps its body in `user` and the lenient decode (and its flat test stub) read every account as having its own keys; the code reviewer found it by reading the server's resource.
+
 ## Business review
 
 For work a company will publish (an article, a social post, a video, a client deck), the business review joins round 1's batch through the user's business-advisory skill where one is installed, and is skipped silently where none is. Judges score the work as made; only a business view asks whether its audience pays, whether a platform feature it counts on still applies, and whether the owner's own publishing rules are met. A data article at 24 to 25/30 missed all three until the user asked for a business check (01/12/2026).
