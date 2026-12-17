@@ -63,7 +63,7 @@ In a later round judges timed runs at a load average of 12 to 17 and docked a sp
 
 ## Rubric shape
 
-Why the rubric takes its shape, from the runs that set it. Splitting criteria into yes/no questions "improves the average agreement across evaluator models by 0.45" over a 1-to-5 level scale (CheckEval, arxiv.org/abs/2403.18771). A 1 to 10 score per criterion invites ties and drift. An example beside one level alone shifts the scores of unrelated work (arxiv.org/html/2506.22316v4). A frozen check count is counted from the written list: a header saying 30 over 29 checks had a judge score a phantom check as 0 (25/11/2026).
+Why the rubric takes its shape, from the runs that set it. Splitting criteria into yes/no questions "improves the average agreement across evaluator models by 0.45" over a 1-to-5 level scale (CheckEval, arxiv.org/abs/2403.18771). A 1 to 10 score per criterion invites ties and drift. An example beside one level alone shifts the scores of unrelated work (arxiv.org/html/2506.22316v4). A frozen check count is counted from the written list: a header saying 30 over 29 checks had a judge score a phantom check as 0 (25/11/2026). Reworded as "counted", it recurred: a header typed as 27 over 26 checks ran three rounds with every judge scoring "/27" and one reporting "27/27" (17/12/2026), so the count is now a command's output and each judge states its line count.
 
 ## Thresholds and readings
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.592.21
+
+`/score-loop` now counts its rubric with a command instead of trusting a typed number. Before round 1 the check count comes from a `grep` over the saved list and is pasted into the header and the stop rule, and every judge says how many check lines it scored beside its total; a mismatch stops the round. Before, a header typed as 27 over a 26-check list ran three rounds with every judge scoring "/27" and one reporting "27/27", and the same slip (30 over 29) had happened once before despite a rule saying "count it". To update: `claude plugin update syafiqkit@syafiqkit`. Nothing to regenerate.
+
 ## 1.592.20
 
 `/uiux` can now look at a native Mac app. A SwiftUI or AppKit screen has no address for its capture tools, and a Claude session cannot take a screenshot of the Mac either, so a design pass on one used to rest on reading code. The native-app section now gives the recipe: draw each state from an XCTest (the real view in an `NSHostingView`, light and dark, saved as PNG), switched on by an output-folder variable so ordinary test runs write nothing. It came from the Insighter Mac recorder's design pass and three-round score loop on 17/12/2026. To update: `claude plugin update syafiqkit@syafiqkit`. Nothing to regenerate.
