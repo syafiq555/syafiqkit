@@ -98,11 +98,7 @@ With dates, estimates or a work split, length follows the content; these hold un
 
 **Anything the recipient must copy or type exactly (a URL, an event or setting name, a key prefix, a command) goes in code formatting**: single ticks inline, triple ticks on their own lines for a list. The draft's own fence then takes four ticks (📖 `references/incidents.md#code-formatting`).
 
-From `gchat-format`'s `## Key Rules` take only the inline syntax; a message with a table is a document and belongs there.
-
-**No em dashes.** A spaced hyphen is the same clause break: use a comma or a full stop. Write money sums in words ("720.49 minus 96.55"), never with a minus sign.
-
-Prefer a bare URL.
+A message with a table is a document (`gchat-format`). **No em dashes**: use a comma or a full stop. Money sums go in words ("720.49 minus 96.55"), never with a minus sign. Prefer a bare URL.
 
 **The draft goes in one triple-backtick fence, for the copy button**, even when called too formal. Caveats to the sender go outside it. Unfenced only when the sender asks (📖 `references/incidents.md#fence-unfenced`).
 
