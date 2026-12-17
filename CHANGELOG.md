@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.592.4
+
+`casual-message` trimmed by two phrases so all of it re-attaches after compaction (1.592.3 was still 12 tokens over).
+
 ## 1.592.3
 
 `casual-message` fully under its 5,000-token limit again, and the direct-contact rule's pointer restored (1.592.2 had cut it).
