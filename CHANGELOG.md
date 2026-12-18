@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.593.13
+
+**`/casual-message` frames a proposal as a proposal.** On 18/12/2026 a message proposing server changes to the CTO listed priced options and ended "which one u prefer?"; the sender refused it ("as if we've decided to do whereas this one is i want to propose"), after earlier refusing the same draft for quoting only 24-month prices the reader would not commit to. The alternatives rule now says options for a change the sender proposes end by asking the recipient's view, and priced options carry the shortest commitment beside any promo term.
+
 ## 1.593.12
 
 **`/motion-clip`'s `voice_cut.py` banners are now readable on a phone, inside TikTok's safe zone, and never turn violet.** On 18/12/2026 a narrated 9:16 driving-school film scored two fresh judges' misses on its step pills: the font shrank to fit (as low as 40 px, measured 35 px caps against the 48 px bar), each `\n` line wrapped on its own and left orphans ("1 / LALUAN"), the box reached x 1010 past TikTok's 960 edge, and the pill faded in with alpha, so a red pill over blue sky read as violet for its first frames. Banners are now a fixed 70 px (about 50 px caps), wrapped as one text inside `W - 340`, with `~` gluing words that must stay together, and slide in fully opaque. A new `chip` shot key draws a progress pill ("BUKIT 1/5") beside the logo badge; banners hide while the end card shows (one ghosted through it); the end card's WhatsApp button is a darker green (about 6.2:1 against white, from 1.96:1). `exact-motion-restyle.md` step 2 names `~`, `chip`, and that a clip's `from`/`to` window is stretched to the shot's length.
