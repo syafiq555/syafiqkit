@@ -2,7 +2,7 @@
 
 ## 1.592.32
 
-`/done` typed a second time in one session is now a run, not an answer: git still decides whether the review agents are needed, but Steps 3 to 5 (knowledge, task docs, plugin gates) and the Output always follow, and a reply of "nothing new since <sha>" with them unrun counts as the failure. Update with `claude plugin update syafiqkit@syafiqkit`. Why: a second `/done` was answered "nothing new" from the git check alone and the user had to type "run the whole /done"; the git rule added earlier only meant not to claim agents had run when they had not. A fresh agent given that scenario now says it runs Steps 3 to 5 and the Output. Nothing to regenerate; no agents or templates changed.
+`/done` typed a second time in one session is now a run, not an answer: git still decides whether the review agents are needed, but Steps 3 to 5 (knowledge, task docs, plugin gates) and the Output always follow, and a reply of "nothing new since <sha>" with them unrun counts as the failure. Update with `claude plugin update syafiqkit@syafiqkit`. Why: a second `/done` was answered "nothing new" from the git check alone and the user had to type "run the whole /done"; the git rule added earlier only meant not to claim agents had run when they had not. A fresh agent given that scenario now says it runs Steps 3 to 5 and the Output. `/condense-claude-md` also now says a file under its trigger is left alone except a layer-named or dense one, which its split rule handles, so its two sections no longer disagree. Nothing to regenerate; no agents or templates changed.
 
 ## 1.592.31
 
