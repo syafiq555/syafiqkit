@@ -4,11 +4,11 @@ Read before the first line of a message in English. It covers how the sentences 
 
 ## First clause {#first-clause}
 
-The first clause is what is now true, or what is needed: "done, ...", "noted, ...", "found it, ...", "Okay". A tag or "Hi <name>," may sit before it, and nothing else may: no label for the message ("a correction on ...", "about the ..."), no time stamp ("this morning's ..."), no backstory. A correction leads with the right figure: "The extra discount is RM198.80 across the 6 orders, not RM206.60 like I said earlier. One order was already at its promo price." A correction carries the figure and that one clause only; any other news goes in its own bubble or is left out.
+The first clause is what is now true, or what is needed: "Done, ...", "Noted, ...", "Found it, ...", "Okay". A tag, or "Hi <name>," where SKILL.md § What this produces allows one, may sit before it, and nothing else may: no label for the message ("a correction on ...", "about the ..."), no time stamp ("this morning's ..."), no backstory. A correction leads with the right figure: "The extra discount is RM84.50 across the 4 orders, not RM91.20 like I said earlier. One order was already at its promo price." A correction carries the figure and that one clause only; any other news goes in its own bubble or is left out.
 
 ## Result, then one clause of cause {#result-then-cause}
 
-Say what happened or what was done, then the cause in one clause and only if it changes what they do. The cause is ours when it is ours, in plain words ("it was a bug on our side"). Then what is still open and who holds it. Example: "Done, moved both sales to account B (Oct RM40, Dec RM198). The old account was a duplicate from the import, so we'll check the other merged ones too."
+Say what happened or what was done, then the cause in one clause and only if it changes what they do. The cause is ours when it is ours, in plain words ("it was a bug on our side"). Then what is still open and who holds it. Example: "Done, moved both sales to account B (Oct RM40, Dec RM120). The old account was a duplicate from the import, so we'll check the other merged ones too."
 
 ## Sentences a colleague types {#register}
 

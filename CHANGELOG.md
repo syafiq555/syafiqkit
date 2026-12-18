@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.593.4
+
+**`/casual-message` review fixes.** When an edit can't be made (the WhatsApp edit window has passed, or you decline it), the follow-up now goes out as a new message with a line saying why. `wording.md` now allows a "Hi <name>," opener only where the skill already allows one, and its examples use sentence case throughout. The worked examples now use made-up figures, and a "figures per case" rule no longer renders as stray bold.
+
 ## 1.593.3
 
 **`/casual-message` reads the same but is tidier to look things up in.** The incident file is grouped under seven topic headings (draft shape, replying, checking facts, asks, clients, send syntax, links and files) with every entry keeping its anchor, the structured-messages file now opens with the reply and ask rules in the order a draft meets them, and a few repeated explanations were cut. The ask-gate, the edit-instead-of-done rule, the wording file and the one-fence rule are unchanged.
