@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.593.3
+
+**`/casual-message` reads the same but is tidier to look things up in.** The incident file is grouped under seven topic headings (draft shape, replying, checking facts, asks, clients, send syntax, links and files) with every entry keeping its anchor, the structured-messages file now opens with the reply and ask rules in the order a draft meets them, and a few repeated explanations were cut. The ask-gate, the edit-instead-of-done rule, the wording file and the one-fence rule are unchanged.
+
 ## 1.593.2
 
 **`/casual-message` stops asking "ok?" about things you can decide, and stops posting "done" under a question nobody answered.** In a client group, a draft asked whether an older sale should also move over, though the client's request ("move the sales") already covered it. Before the client replied you approved the move, the draft became a "done" posted under the unanswered question, and you refused it: it read as asking and then not waiting. Two changes. First, before any "ok?" the skill now runs three tests in one place (did they already ask, including in the request being answered; is it your own call; would the answer change what we do) and states the item instead of asking when any test says yes. Second, when your own earlier ask is still unanswered and you have since acted, the draft edits that message to read as done, saying outside the draft that an edit pings nobody and WhatsApp drops the tag; a new message goes out only when they must be told now, and it says why you went ahead. The old "search the chat for an earlier ask" rule had been reworded three times and kept missing this case, so it is replaced by the three tests, not reworded again.
