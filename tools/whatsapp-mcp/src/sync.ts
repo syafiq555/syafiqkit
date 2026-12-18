@@ -105,6 +105,7 @@ interface PayloadOptions {
   log?: (line: string) => void
   record?: (store: Store, sent: unknown) => void
   reply?: Reply
+  verifyNumber?: boolean
 }
 
 type GroupReader = { groupMetadata: (jid: string) => Promise<{ participants: GroupMember[] }> }
@@ -124,7 +125,7 @@ export function failedSend(message: string, uploadError: string): SendResult {
   return { state: 'not-sent', detail: `WhatsApp's upload servers did not take the file, so nothing was sent${why}. Try again in a few minutes` }
 }
 
-async function sendPayload(target: string, content: Record<string, unknown>, { messageId, log = () => {}, record, reply }: PayloadOptions = {}): Promise<SendResult> {
+async function sendPayload(target: string, content: Record<string, unknown>, { messageId, log = () => {}, record, reply, verifyNumber }: PayloadOptions = {}): Promise<SendResult> {
   let outcome: SendResult = { state: 'not-sent', detail: `could not reach WhatsApp within ${CAP_MS / 1000}s` }
   let attempted = false
   let uploadError = ''
@@ -149,6 +150,15 @@ async function sendPayload(target: string, content: Record<string, unknown>, { m
           outcome = { state: 'not-sent', detail: 'could not tell which number is yours' }
           controller.abort()
           return
+        }
+        if (verifyNumber) {
+          const answers = await sock.onWhatsApp(to).catch(() => undefined)
+          const known = answers?.[0]
+          if (known && !known.exists) {
+            outcome = { state: 'not-sent', detail: `${to.split('@')[0]} is not registered on WhatsApp, so nothing was sent` }
+            controller.abort()
+            return
+          }
         }
         const prepared = reply?.quoted || reply?.mentions?.length ? await prepareReply(sock, store, to, content, reply) : { content, quoted: undefined }
         if (controller.signal.aborted) return
@@ -178,12 +188,12 @@ async function sendPayload(target: string, content: Record<string, unknown>, { m
   return outcome
 }
 
-export function sendText(target: string, text: string, messageId?: string, reply?: Reply, log?: (line: string) => void): Promise<SendResult> {
-  return sendPayload(target, { text }, { messageId, log, reply })
+export function sendText(target: string, text: string, messageId?: string, reply?: Reply, log?: (line: string) => void, verifyNumber?: boolean): Promise<SendResult> {
+  return sendPayload(target, { text }, { messageId, log, reply, verifyNumber })
 }
 
-export async function sendFile(target: string, file: AttachedFile, caption: string, messageId?: string, reply?: Reply, log?: (line: string) => void): Promise<SendResult> {
-  return sendPayload(target, contentOf(file, caption), { messageId, log, reply })
+export async function sendFile(target: string, file: AttachedFile, caption: string, messageId?: string, reply?: Reply, log?: (line: string) => void, verifyNumber?: boolean): Promise<SendResult> {
+  return sendPayload(target, contentOf(file, caption), { messageId, log, reply, verifyNumber })
 }
 
 const ownKey = (chat: string, id: string) => ({ remoteJid: chat, fromMe: true, id })

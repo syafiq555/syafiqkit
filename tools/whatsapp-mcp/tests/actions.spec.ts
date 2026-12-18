@@ -8,7 +8,7 @@ import { join } from 'node:path'
 import { extensionFor, packRaw, unpackRaw } from '../src/format.ts'
 import { ingestChats, ingestMessages } from '../src/ingest.ts'
 import { Store } from '../src/store.ts'
-import { checkChange, checkSelfSend, checkSend, excerptOf, liveActions, messageLine, registerTools } from '../src/tools.ts'
+import { checkChange, checkSelfSend, checkSend, excerptOf, FIRST_MESSAGE_NOTE, liveActions, messageLine, numberJid, registerTools } from '../src/tools.ts'
 import { messageIdFor } from '../src/sync.ts'
 
 const GROUP = '120363@g.us'
@@ -115,6 +115,25 @@ describe('send guards', () => {
     expect(checkSend(store, { chat: GROUP, recipient: 'Someone else', text: 'ok', afterMessage: 'M2' })).toHaveProperty('error', expect.stringContaining('does not match'))
     expect(checkSend(store, { chat: GROUP, text: '  ' })).toHaveProperty('error')
     expect(checkSend(store, { chat: GROUP, text: 'x'.repeat(1001) })).toHaveProperty('error')
+  })
+
+  test('a phone number with no stored chat is a first message, a name with no chat is still refused', () => {
+    expect(numberJid('0108450715')).toBe('60108450715@s.whatsapp.net')
+    expect(numberJid('+60 10-845 0715')).toBe('60108450715@s.whatsapp.net')
+    expect(numberJid('60108450715@s.whatsapp.net')).toBe('60108450715@s.whatsapp.net')
+    expect(numberJid('B130')).toBeNull()
+    expect(numberJid('12345')).toBeNull()
+    expect(checkSend(store, { chat: '0108450715', text: 'Salam' })).toEqual({ jid: '60108450715@s.whatsapp.net', label: '+60108450715', newest: 'none', newChat: true })
+    expect(checkSend(store, { chat: '60108450715@s.whatsapp.net', recipient: 'Someone else', text: 'Salam' })).toHaveProperty('error', expect.stringContaining('does not match'))
+    expect(checkSend(store, { chat: 'Nobody Here', text: 'Salam' })).toHaveProperty('error', expect.stringContaining('No chat matches'))
+    expect(FIRST_MESSAGE_NOTE).toContain('NEW CHAT')
+  })
+
+  test('a number that already has a stored chat is that chat, not a new one', () => {
+    ingestChats(store, [{ id: '60108450715@s.whatsapp.net', name: 'Alya' }])
+    ingestMessages(store, [{ key: { id: 'A1', remoteJid: '60108450715@s.whatsapp.net', fromMe: false }, messageTimestamp: 50, pushName: 'Alya', message: { conversation: 'hai' } }])
+    const checked = checkSend(store, { chat: '0108450715', text: 'Salam' })
+    expect(checked).toEqual({ jid: '60108450715@s.whatsapp.net', label: 'Alya', newest: 'A1' })
   })
 
   test('the same send always gets the same message id, a changed text a different one', () => {
