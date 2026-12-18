@@ -10,7 +10,6 @@ import { noteEdit, noteSubmit, noteToolCall, noteTurnComplete, noteTurnStart, po
 import { dropEnhanceOnEdit, enhanceOwnsSubmit, redrawBand, resetEnhance } from './prompt/enhance.js'
 import { openPane, registerCommand } from './views/actions.js'
 import { answerPicturesPrompt, answerPicturesView } from './answers/pictures.js'
-import { readPicturesView } from './answers/reads.js'
 import { bandView } from './views/band.js'
 import { paneView } from './views/pane.js'
 
@@ -61,10 +60,6 @@ export function register(on) {
   on('ui.render', { component: 'AbovePrompt' }, bandView)
 
   on('ui.render', { component: 'AssistantMessage' }, answerPicturesView)
-
-  on('ui.render', { component: 'ToolUse' }, readPicturesView)
-
-  on('ui.render', { component: 'ToolGroup' }, readPicturesView)
 
   on('prompt.compose', answerPicturesPrompt)
 

@@ -135,7 +135,7 @@ Detail, evidence and what was seen live per row: `decisions/builds.md` (rows 1 t
 | 41 | Terminal doc list columns (1.437.2): fixed-width columns, status marks, attention sort, one grid, `u: ↑ Top` always shown | ✅ built; columns seen live 16/11 at ~75 columns; ⏳ scroll after the always-shown button, marks, grid |
 | 42 | Outline-aware size flag (1.462.2): a decisions file over 40 KB is flagged only with no `-outline.md` or a stale one | ✅ built; ⏳ not seen live |
 | 43 | Docs pane opens before reading (1.463.44): `fillDocMeta` reads each task doc behind a `Reading N of M` line (`decisions/design-calls.md` § D-docs-open-first) | ✅ built; ⏳ live |
-| 44 | Read images in the transcript (1.477.0): each finished Read's image under its row; PDFs left out (26/11/2026) | ✅ built; ⏳ live in iTerm2, whether the host accepts extra children beside a `ToolGroup` line |
+| 44 | Read images in the transcript (1.477.0): each finished Read's image under its row; PDFs left out (26/11/2026) | ❌ removed in 1.593.0 (18/12/2026): Claude Code 2.1.351 draws its own previews in the folded Read row, so every image showed twice; Syafiq chose to keep Claude Code's. Code in git history |
 | 45 | `/sk` removed (1.477.0, owner's call 26/11/2026: "i dont really use them"): no `sk` command or menu; the Answer pictures switch went with it | ✅ built, kit-tested (142); ⏳ live |
 | 46 | Task docs from parent folders (1.491.0, issue #39; `decisions/score-loop-1491.md`) | ✅ built; seen live 27/11; ⏳ Desktop |
 | 47 | Doc reader reads cleanly and scrolls light (1.505.2; `decisions/score-loop-1505-doc-reader.md`) | ✅ pushed 29/11; ⏳ not seen live |

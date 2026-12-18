@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.593.0
+
+**Images Claude reads no longer show twice in the terminal.** Claude Code (2.1.351) now shows its own small previews of each image Claude opens with its Read tool, right in the "Read N files" line. syafiqkit was also drawing a full-size copy with an Open button under the same line, so every image appeared twice. syafiqkit's copy is gone; Claude Code's previews stay. Pictures under answers (mermaid, `$$` math, image and video paths), the `show_image` gallery and its Open buttons are unchanged.
+
+- Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session (the old drawing stays in sessions already open).
+- On an older Claude Code with no built-in previews, images Claude reads are no longer shown at all; update Claude Code, or ask Claude to show one with `show_image`.
+- Nothing to regenerate; no agents or templates changed.
+
 ## 1.592.35
 
 `casual-message` SKILL.md back under its 5,000-token limit (5,031 before, about 4,600 now). Four rules that `references/` already holds (client replies, client writing, estimates and split, Malay word choice) now sit behind their pointers instead of being repeated in the body, and seven Tells that only restated the rule beside them are gone. The Tells that name a symptom the rule does not (screens sent with fewer files than named, "usually" or "maybe" on a recurring ask, production claims verified only by unit tests, a figure taken from someone's reading) stay. No change to how a message is drafted or sent. Update with `claude plugin update syafiqkit@syafiqkit`. Nothing to regenerate; no agents or templates changed.

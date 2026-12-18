@@ -120,36 +120,8 @@ async function convertToPng($, source, out, cwd, isImage) {
   if (ran.exitCode !== 0) throw new Error(String(ran.stderr || ran.stdout || 'conversion failed').trim().slice(0, 200))
 }
 
-async function prepareReadBytes($, job) {
-  const home = await cachedHome($)
-  if (!home) throw new Error('no home folder for the picture cache')
-  const dir = home + '/.claude/doc-pane-cache/answers'
-  const out = dir + '/' + job.key + '.png'
-  if (!(await safeExists($, out))) {
-    const isPng = job.media === 'image/png'
-    const encoded = dir + '/' + job.key + '.b64'
-    const decoded = dir + '/' + job.key + '.src'
-    const staged = dir + '/' + job.key + '.tmp.png'
-    await hostFsWrite($, encoded, job.base64)
-    const script = isPng ? 'base64 -d < "$1" > "$2" && mv "$2" "$3"; status=$?; rm -f "$1" "$2"; exit $status' : 'base64 -d < "$1" > "$2"; status=$?; rm -f "$1"; exit $status'
-    const ran = await hostProcessRun($, ['sh', '-c', script, 'sh', encoded, decoded, out], { cwd: home, timeoutMs: PICTURE_TIMEOUT_MS })
-    if (ran.exitCode !== 0) throw new Error(String(ran.stderr || 'base64 decode failed').trim().slice(0, 200))
-    if (!isPng) {
-      const converted = await convertToPng($, decoded, staged, home, true).then(() => true, () => false)
-      const moved = await hostProcessRun($, ['sh', '-c', 'test "$4" = yes && mv "$1" "$2"; status=$?; rm -f "$1" "$3"; exit $status', 'sh', staged, out, decoded, converted ? 'yes' : 'no'], { cwd: home, timeoutMs: PICTURE_TIMEOUT_MS })
-      if (!converted || moved.exitCode !== 0) throw new Error('could not convert the picture Claude read to PNG')
-    }
-    await lockDown($, dir, '700')
-  }
-  state.answerPics[job.key] = await readyEntry($, out, out, dir)
-}
-
 async function preparePicture($, job) {
   try {
-    if (job.base64) {
-      await prepareReadBytes($, job)
-      return
-    }
     if (!(await safeExists($, job.path))) {
       state.answerPics[job.key] = { status: 'missing', at: Date.now() }
       return
@@ -160,7 +132,7 @@ async function preparePicture($, job) {
     const stat = await hostFsStat($, job.path).catch(() => null)
     const out = dir + '/' + job.key + '-' + Math.round((stat && stat.mtimeMs) || 0) + '.png'
     const isPngFile = job.kind === 'image' && /\.png$/i.test(job.path)
-    if (isPngFile && !job.snapshot) {
+    if (isPngFile) {
       state.answerPics[job.key] = await readyEntry($, job.path, out, dir)
       return
     }

@@ -3693,7 +3693,6 @@ test('an answer another mod already drew as pictures is left alone', async ($, o
 })
 
 const readImageCall = (path: string) => ({ tool_use_id: 'r-' + path, tool: 'Read', input: { file_path: path }, isRunning: false, isErrored: false, isInterrupted: false, output: { type: 'image', file: { base64: TYPESET_PNG, type: 'image/png', originalSize: 10 } } })
-const readTextCall = { tool_use_id: 'r-text', tool: 'Read', input: { file_path: '/Users/test/out/notes.md' }, isRunning: false, isErrored: false, isInterrupted: false, output: { type: 'text', file: { filePath: '/Users/test/out/notes.md', content: 'hi', numLines: 1, startLine: 1, totalLines: 1 } } }
 
 const settleImages = async (ui: any, want: number) => {
   for (let tries = 0; tries < 30 && (await ui.findAll({ type: 'Image' })).length < want; tries += 1) {
@@ -3702,120 +3701,22 @@ const settleImages = async (ui: any, want: number) => {
   }
 }
 
-test('an image Claude reads is drawn under its Read row in the terminal, and not in Desktop', async ($, on) => {
+test('Read rows are left to Claude Code, which draws its own image previews there', async ($, on) => {
   const runs: string[][] = []
   stubAnswerIo(on, runs, true)
   stubRender(on)
   await $.session.start({ surface: 'terminal', isInteractive: true, cwd: '/work' })
-  const row = await $.ui.mount({ plugin: 'syafiqkit', component: 'ToolUse', requestId: 'read-1', surface: 'terminal', viewport: { columns: 100, rows: 40 }, props: readImageCall('/Users/test/out/shot.png') })
-  await settleImages(row, 1)
-  expect((await row.findAll({ type: 'Image' })).length).toBe(1)
-  expect(await row.find({ key: 'read-img-open-0' })).toBeDefined()
-  runs.length = 0
-  await row.press({ key: 'read-img-open-0' })
-  expect(runs.filter((run) => run[run.length - 1] === '/Users/test/out/shot.png')).toEqual([['cmd', '/c', 'start', '', '/Users/test/out/shot.png']])
-  await row.unmount()
-  const desktop = await $.ui.mount({ plugin: 'syafiqkit', component: 'ToolUse', requestId: 'read-2', surface: 'desktop', viewport: { columns: 100, rows: 40 }, props: readImageCall('/Users/test/out/shot.png') })
-  expect((await desktop.findAll({ type: 'Image' })).length).toBe(0)
-  await desktop.unmount()
-})
-
-test('a folded group of reads draws only its image reads, and an unfolded group leaves it to the rows', async ($, on) => {
-  const runs: string[][] = []
-  stubAnswerIo(on, runs, true)
-  stubRender(on)
-  await $.session.start({ surface: 'terminal', isInteractive: true, cwd: '/work' })
-  const calls = [readImageCall('/Users/test/out/photo.jpg'), readTextCall]
-  const folded = await $.ui.mount({ plugin: 'syafiqkit', component: 'ToolGroup', requestId: 'group-1', surface: 'terminal', viewport: { columns: 100, rows: 40 }, props: { calls, isActive: false, isExpanded: false } })
-  await settleImages(folded, 1)
-  expect((await folded.findAll({ type: 'Image' })).length).toBe(1)
-  expect(runs.some((run) => run[0] === 'sh' && String(run[2]).startsWith('base64 -d'))).toBe(true)
-  await folded.unmount()
-  const open = await $.ui.mount({ plugin: 'syafiqkit', component: 'ToolGroup', requestId: 'group-2', surface: 'terminal', viewport: { columns: 100, rows: 40 }, props: { calls, isActive: false, isExpanded: true } })
+  const call = readImageCall('/Users/test/out/shot.png')
+  const row = await $.ui.mount({ plugin: 'syafiqkit', component: 'ToolUse', requestId: 'read-1', surface: 'terminal', viewport: { columns: 100, rows: 40 }, props: call })
+  const group = await $.ui.mount({ plugin: 'syafiqkit', component: 'ToolGroup', requestId: 'group-1', surface: 'terminal', viewport: { columns: 100, rows: 40 }, props: { calls: [call], isActive: false, isExpanded: false } })
   await new Promise((resolve) => setTimeout(resolve, 60))
-  await open.rerender?.()
-  expect((await open.findAll({ type: 'Image' })).length).toBe(0)
-  await open.unmount()
-})
-
-test('a path read again after it changed gets a fresh picture', async ($, on) => {
-  const runs: string[][] = []
-  const stored: Record<string, unknown> = {}
-  stubAnswerIo(on, runs, true)
-  stubRender(on)
-  on('store.get', (_$: any, e: any) => ({ value: stored[e.key] }))
-  on('store.set', (_$: any, e: any) => {
-    stored[e.key] = e.value
-    return { value: undefined }
-  })
-  await $.session.start({ surface: 'terminal', isInteractive: true, cwd: '/work' })
-  const first = readImageCall('/Users/test/out/shot.png')
-  const second = { ...first, tool_use_id: 'r-again', output: { type: 'image', file: { ...first.output.file, originalSize: 99 } } }
-  const snapshots = () => runs.filter((run) => run[0] === 'sh' && String(run[2]).startsWith('base64 -d')).length
-  const one = await $.ui.mount({ plugin: 'syafiqkit', component: 'ToolUse', requestId: 'read-a', surface: 'terminal', viewport: { columns: 100, rows: 40 }, props: first })
-  await settleImages(one, 1)
-  expect(snapshots()).toBe(1)
-  const two = await $.ui.mount({ plugin: 'syafiqkit', component: 'ToolUse', requestId: 'read-b', surface: 'terminal', viewport: { columns: 100, rows: 40 }, props: second })
-  await settleImages(two, 1)
-  expect((await two.findAll({ type: 'Image' })).length).toBe(1)
-  expect(snapshots()).toBe(2)
-  await one.unmount()
-  await two.unmount()
-})
-
-test('a read image is drawn from the bytes Claude read, so it still shows after the file is deleted', async ($, on) => {
-  const runs: string[][] = []
-  stubAnswerIo(on, runs, true)
-  stubRender(on)
-  await $.session.start({ surface: 'terminal', isInteractive: true, cwd: '/work' })
-  const row = await $.ui.mount({ plugin: 'syafiqkit', component: 'ToolUse', requestId: 'read-gone', surface: 'terminal', viewport: { columns: 100, rows: 40 }, props: readImageCall('/Users/test/gone/shot.png') })
-  await settleImages(row, 1)
-  expect((await row.findAll({ type: 'Image' })).length).toBe(1)
-  expect(runs.some((run) => run[0] === 'write' && run[1].endsWith('.b64'))).toBe(true)
-  expect(runs.some((run) => run[0] === 'sips' && run[1] === '-s')).toBe(false)
+  await row.rerender?.()
+  await group.rerender?.()
+  expect((await row.findAll({ type: 'Image' })).length).toBe(0)
+  expect((await group.findAll({ type: 'Image' })).length).toBe(0)
+  expect(runs.some((run) => run[0] === 'sh' && String(run[2]).startsWith('base64 -d'))).toBe(false)
   await row.unmount()
-})
-
-test('only finished image reads draw: PDF, page images, text, running, errored and interrupted reads draw nothing', async ($, on) => {
-  const runs: string[][] = []
-  stubAnswerIo(on, runs, true)
-  stubRender(on)
-  await $.session.start({ surface: 'terminal', isInteractive: true, cwd: '/work' })
-  const base = readImageCall('/Users/test/out/shot.png')
-  const cases = [
-    { ...base, output: { type: 'pdf', file: { filePath: '/Users/test/out/a.pdf', base64: TYPESET_PNG, originalSize: 10 } } },
-    { ...base, output: { type: 'parts', file: { filePath: '/Users/test/out/a.pdf', originalSize: 10, count: 2, outputDir: '/Users/test/out/pages' } } },
-    readTextCall,
-    { ...base, isRunning: true, output: undefined },
-    { ...base, isErrored: true },
-    { ...base, isInterrupted: true },
-  ]
-  for (const [index, props] of cases.entries()) {
-    const row = await $.ui.mount({ plugin: 'syafiqkit', component: 'ToolUse', requestId: 'none-' + index, surface: 'terminal', viewport: { columns: 100, rows: 40 }, props })
-    await new Promise((resolve) => setTimeout(resolve, 30))
-    await row.rerender?.()
-    expect((await row.findAll({ type: 'Image' })).length).toBe(0)
-    await row.unmount()
-  }
-  expect(runs.some((run) => (run[0] === 'sh' && String(run[2]).startsWith('base64 -d')) || (run[0] === 'sips' && run[1] === '-s'))).toBe(false)
-})
-
-test('a JPEG Claude read is decoded from its bytes, converted to PNG and moved into place, with no temporary file trusted', async ($, on) => {
-  const runs: string[][] = []
-  stubAnswerIo(on, runs, true)
-  stubRender(on)
-  await $.session.start({ surface: 'terminal', isInteractive: true, cwd: '/work' })
-  const call = readImageCall('/Users/test/out/photo.jpg')
-  const props = { ...call, output: { type: 'image', file: { ...call.output.file, type: 'image/jpeg' } } }
-  const row = await $.ui.mount({ plugin: 'syafiqkit', component: 'ToolUse', requestId: 'jpeg-bytes', surface: 'terminal', viewport: { columns: 100, rows: 40 }, props })
-  await settleImages(row, 1)
-  const image = (await row.findAll({ type: 'Image' }))[0]
-  expect(image.props.source.file).toMatch(/\/answers\/[0-9a-f]+\.png$/)
-  const sips = runs.find((run) => run[0] === 'sips' && run[1] === '-s')
-  expect(sips?.[4]).toMatch(/\.src$/)
-  expect(sips?.[6]).toMatch(/\.tmp\.png$/)
-  expect(runs.some((run) => run[0] === 'sh' && String(run[2]).startsWith('test ') && run[7] === 'yes')).toBe(true)
-  await row.unmount()
+  await group.unmount()
 })
 
 test('Cancel on a push confirm opened while reading a doc returns to that doc', async ($, on) => {
@@ -3869,20 +3770,6 @@ test('Cancel on a push confirm opened from the band over the changes view return
   expect(await ui.find({ key: 'staged-toggle' })).toBeDefined()
   await band.unmount()
   await ui.unmount()
-})
-
-test('a read image whose bytes fail to decode draws nothing and never falls back to the file on disk', async ($, on) => {
-  const runs: string[][] = []
-  stubAnswerIo(on, runs)
-  stubRender(on)
-  await $.session.start({ surface: 'terminal', isInteractive: true, cwd: '/work' })
-  const row = await $.ui.mount({ plugin: 'syafiqkit', component: 'ToolUse', requestId: 'bad-bytes', surface: 'terminal', viewport: { columns: 100, rows: 40 }, props: readImageCall('/Users/test/out/shot.png') })
-  await new Promise((resolve) => setTimeout(resolve, 60))
-  await row.rerender?.()
-  expect((await row.findAll({ type: 'Image' })).length).toBe(0)
-  expect(runs.some((run) => run[0] === 'sh' && String(run[2]).startsWith('base64 -d'))).toBe(true)
-  expect(runs.some((run) => run[0] === 'sips' && run[1] === '-s')).toBe(false)
-  await row.unmount()
 })
 
 test('format names in prose and paths to missing files get no picture and no Open button', async ($, on) => {
