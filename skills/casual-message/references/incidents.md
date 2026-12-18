@@ -300,6 +300,14 @@ Measured 14/12/2026: two questions about a price photo sent minutes earlier were
 
 Newest messages show where the chat stands, not what was settled before. Search the whole stored chat for the topic's words (the product, the bank, "connect"), and the recordings where the team keeps them (📖 `../../_shared/references/recorded-calls.md` § How: the person's name first, then the topic's words on that day). When they already asked or agreed, report that with the quote and date, and name the step that is left; a point they were never told goes into that step, not into a new round of questions.
 
+## Asked "ok?", acted, then posted "done" {#ask-then-done-unanswered}
+
+Backs: SKILL.md § Read the destination chat first and § Syntax (the unanswered-ask line).
+
+18/12/2026. A client asked to move one customer's outlet sales to a second account. The reply explained the cause, moved the December sale, then asked "the older one also move over ok?" about the October sale, which the request already covered. Before the client answered, the user approved moving both and it was done. A quoted "done, moved both" was drafted under the unanswered question; the user refused it ("is ur word got ok? again?"): the thread would read as asking and then not waiting. The accepted fix was an edit of the original message so it reads as done.
+
+Two defects, one rule each. The ask: the "already asked, don't ask" rule was present and read as satisfied, because it was framed as a search for an earlier ask and the answer lay in the request being replied to (a request names a class, a sub-case is inside it) and in the sender's own call. Now `structured-messages.md#ask-gate`. The follow-up: nothing said what to do when the sender's own ask is unanswered and the sender then acts. Now `structured-messages.md#unanswered-ask-then-done`. The ask rule has been reworded three times already (a repeated question, an ask already made, an ask made in another chat), so the fix changes the instrument, three tests in one place, and not another sentence of "search first".
+
 ## Client named a direct contact {#direct-contact-named}
 
 Backs: SKILL.md § Speaking for the sender (the who-sends-a-client-ask bullet).

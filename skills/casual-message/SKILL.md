@@ -18,7 +18,7 @@ When the ask doesn't settle it, route by what the recipient does with it: read a
 
 ## Read the destination chat first
 
-**Before drafting to a chat, read its recent messages where a tool or file shows them**: whether the point is already answered or already asked (here or in another chat: acknowledge, don't repeat), and who still waits on the sender. **Before any ask, search the whole chat, and any recorded call with them, by the topic's words: if they already asked for it or agreed, do it, don't ask** (📖 `references/incidents.md#already-asked-earlier`). If their newest message is minutes old, refresh just before answering or drafting. If the chat reads empty or long-quiet, list the chats or ask: a remembered name can be stale. Outside the draft, say what changes it or that you couldn't read it. **Tell: you opened none of its messages, or only the newest before an ask.**
+**Before drafting to a chat, read its recent messages where a tool or file shows them**: whether the point is already answered or already asked (here or in another chat: acknowledge, don't repeat), and who still waits on the sender. **Before any "ok?" or other ask, run `references/structured-messages.md#ask-gate`**: search the whole chat and any recorded call by the topic's words, and read the request you are answering, whose class covers its sub-cases; what they asked for or is the sender's own call is stated, never asked (📖 `references/incidents.md#already-asked-earlier`). **Before any follow-up, read the sender's last message there: if it asked something still unanswered and the sender has since acted, edit it to read as done, never a new "done" under it** (`structured-messages.md#unanswered-ask-then-done`). If their newest message is minutes old, refresh just before answering or drafting. If the chat reads empty or long-quiet, list the chats or ask: a remembered name can be stale. Outside the draft, say what changes it or that you couldn't read it. **Tell: you opened none of its messages, or only the newest before an ask.**
 
 ## Replying to their message
 
@@ -50,7 +50,7 @@ Casual Malay is its own register, not formal Malay made shorter; code-switch (Ma
 
 **The sender's own sent messages are the style guide; read them first** and copy their spelling, pronouns and bubble shape. With none, draft from the defaults below and say outside the draft that a couple would let you match them (📖 `references/incidents.md#sent-messages-style`).
 
-The defaults suit a short conversational reply to a peer, and the sender's own messages beat them. A decision-maker question, a dates-or-estimates reply and a client-group post keep their structure, carrying over only spelling and particles.
+**A message in English opens `references/wording.md` first**: result before cause, plain words for the reader, how asks and corrections read. The defaults below suit a short conversational Malay reply to a peer, and the sender's own messages beat them. A decision-maker question, a dates-or-estimates reply and a client-group post keep their structure, carrying over only spelling and particles.
 
 - **Each point answered first, the reason after `sebab`** ("memang issue", "tak jadi issue"); bubble breaks follow § What this produces.
 - **Say only what the peer's message asked for.** No greeting beyond answering theirs (`wsalam` to their salam, plus the name they call the recipient), no closing line (not even a parting emoji or one telling the recipient how to answer), and no numbered offers or time estimate unless the peer asked.
