@@ -103,7 +103,7 @@ These skills accept explicit user command:
 | `sweep-doc-overlaps` | Fleet-wide scan of all `tasks/` domains for cross-domain merge candidates; hands groups to `merge-task-docs` |
 | `ci-ssh-deploy-timeout` | "Deploy keeps timing out" or SSH intermittency in CI |
 | `store-billing` | A build reaches taking payment inside an app (a paywall, a plan, a top-up, "Play billing", a RevenueCat webhook), even when the request names only the screen or the plan |
-| `claude-access` | Someone wants Claude to look things up or act in an app they run ("let Claude read my app", "build an MCP server"), or a session keeps querying that app's production database for answers |
+| `claude-access` | Someone wants Claude to look things up or act in an app they run ("let Claude read my app", "build an MCP server"), wants a tool added to an existing MCP server or a file handed back as a download link, or a session keeps querying that app's production database for answers |
 | `side-domain` | A side project is asked onto a real address or R2 ("put it on auraa.stream", "move it off sslip.io", "move the photos to R2"), or `ship` verifies a side project still on a temporary host |
 | `setup-tools` | Someone asks how to get or set up the Sheets, Chat, WhatsApp, web page reader or `remote` tools, or one won't connect on their machine |
 | `claude-server-token` | A server's Claude agent reports "credentials expired", "OAuth session expired", a blank `refreshToken` or a 401, or keeps losing its login every few weeks |

@@ -2,7 +2,7 @@
 
 Proven on two apps with `laravel/mcp` 1.x and Sanctum 4. `Widget` stands for the app's own record. Check names against the installed package before copying.
 
-Contents: token split · route and limit · server class · token command · tools · traps · tests · real session · connect
+Contents: token split · route and limit · server class · token command · tools · files out · traps · tests · real session · connect
 
 ## Token split {#token-split}
 
@@ -90,6 +90,20 @@ A shared base class holds three things:
 - **The change wrapper**, which catches the app's own refusal exceptions, returns `Response::error($e->getMessage())`, and logs the tool, record id and user id.
 - **Shared schema pieces**, such as the id and the date range.
 
+## Files out {#files}
+
+The tool issues a link and a ready line, and the file leaves the app on a separate route, since a Claude-only token cannot reach `/api/*`:
+
+```
+curl -fsSL -o '<filename>' '<url>'
+```
+
+Pick one link kind:
+- **A one-use cache code** (random, 10 minutes, dead once the Claude token is revoked): the default.
+- **A temporary signed URL**, only after `composer audit` shows no signed-URL advisory: Laravel 12.x below 12.72 and 13.x below 13.41 had expiry bypasses. An app on 13.23.0 carried two "Temporary signed URL expiration bypass" advisories (35 in all) that the session found only afterwards.
+
+The tool's reply holds the link and the filename only, never the content.
+
 ## Traps {#traps}
 
 | Symptom | Cause | Fix |
@@ -101,7 +115,14 @@ A shared base class holds three things:
 | A day's records are missing or extra | Dates were read in UTC | Parse the day in the owner's zone, then convert; make the end the start of the next day |
 | A page repeats or drops rows | The sort ties | End every sort in `id` |
 | Claude reports a change that never happened | It misspelt an argument; unknown ones are dropped without a word | In the base class, compare the arguments with the tool's schema and refuse unknown names, listing the real ones |
-| Files have to go in or out | Base64 through the conversation costs the whole file in tokens | A tool returns a `curl` command holding a random code kept in the cache: one use, 10 minutes, dead once the Claude token is revoked. Not a Laravel signed URL before checking `composer audit`: 12.x below 12.72 had expiry bypasses |
+| Files have to go in or out | Base64 through the conversation costs the whole file in tokens | The tool returns a link and a `curl` line, never the content ([Files](#files)) |
+| The link answers 401 or the signature fails behind a proxy | A Claude-only token cannot reach `/api/*`; or the public host differs from `APP_URL`, so the signed host mismatches | Serve the download from its own route outside `/api/*`. Sign relative: `signed:relative` on the route and `PublicUrl::to(URL::temporarySignedRoute(..., absolute: false))` (the app's public-host helper) |
+| The `curl` line breaks on a title with an apostrophe | The filename sits inside single quotes | Replace each `'` in the filename and URL with `'\''` |
+| Claude sees a curl error where a refusal belongs | "Is it exportable" was checked in the download route | Check before issuing the link, so the tool replies with the refusal |
+| A tool added after the deploy is missing from a running Claude Code session | The tool list is read at connect | `/mcp` reconnect, or start a new session |
+| PDF footer or header text fetches a URL or garbles (mPDF) | `SetFooter`/`SetHeader` parse their text as HTML: a title with `<img src>` made the server fetch it | Escape user text (`htmlspecialchars`) before it goes in |
+| PDF export throws on a long recording (mPDF) | One `WriteHTML` string past `pcre.backtrack_limit` (1 MB) fails | Write in batches of about 400 KB sized by bytes, not utterances: one monologue utterance can be long |
+| Tamil or Chinese shows as boxes in the PDF | The fonts are missing | mPDF's shipped FreeSerif renders Tamil and Sun-ExtA renders Chinese: add no fonts (about 87 MB of fonts ship). It needs `ext-gd`, and a Dockerfile vendor stage on the composer image needs `composer install --ignore-platform-req=ext-gd` |
 | `/mcp` answers 500 to a signed-in browser session | `currentAccessToken()` is a `TransientToken`, which has no key for the rate limiter | A middleware between `auth:sanctum` and the throttle that accepts only a stored Claude token |
 | Composer refuses every `laravel/mcp` 1.x "affected by security advisories" | An old `laravel/boost` in the lock blocks the fixed releases | Require the newest `laravel/mcp` and `laravel/boost` together, in one `composer update` of both; never switch the advisory check off |
 | A transcript or note with one huge line breaks paging | A page is cut between lines only | Split long lines first, and test text without spaces |

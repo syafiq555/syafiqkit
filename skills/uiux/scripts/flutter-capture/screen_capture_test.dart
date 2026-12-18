@@ -8,6 +8,13 @@
 // (ProviderScope overrides, BlocProvider, a fake repository), and the screens.
 // Every provider a screen's build touches needs a fake: a real database,
 // secure storage, network call or platform channel fails or hangs the test.
+//
+// A state reached by a tap (a bottom sheet, its working state after a second
+// tap): pump a host screen with a button that opens the sheet through
+// captureScreen, then `await tester.tap(find.text('Open'))`, pump a few
+// 200 ms frames, and call `snapshot(tester, 'sheet.png')`. Repeat tap, pump,
+// snapshot for each later state. Hold a loading state by giving the sheet's
+// async work a never-completing `Completer().future`.
 
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -100,8 +107,17 @@ Future<void> captureScreen(
     }
   }
 
+  _boundary = boundary;
+  await snapshot(tester, file);
+}
+
+GlobalKey? _boundary;
+
+/// Writes `$_out/$file` from the outer RepaintBoundary as it is now. Call it
+/// after captureScreen, once a tap has opened a sheet or changed a state.
+Future<void> snapshot(WidgetTester tester, String file) async {
   await tester.runAsync(() async {
-    final render = boundary.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+    final render = _boundary!.currentContext!.findRenderObject()! as RenderRepaintBoundary;
     final image = await render.toImage(pixelRatio: 1);
     final png = await image.toByteData(format: ui.ImageByteFormat.png);
     final target = File('$_out/$file');

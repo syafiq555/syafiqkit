@@ -71,3 +71,7 @@ st1	setup-tools	set up the web page reader for me
 st2	setup-tools	set up the Google Sheets tool
 st3	setup-tools	the gchat server wont connect
 st4	setup-tools	i want the remote command on my laptop
+ca1	claude-access	let Claude read my Laravel app's data so i can ask it what happened on monday
+ca2	claude-access	add a tool to the MCP server in my laravel app so Claude can export a recording's transcript
+ca3	claude-access	i want Claude to hand me a download link for a file from the app, not paste the content into the chat
+ca4	claude-access	new export-transcript tool on our existing /mcp endpoint, Claude should give me a curl line to save the file
