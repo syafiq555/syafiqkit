@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.593.5
+
+**`/casual-message`'s incident notes no longer name real client contacts or amounts.** Two IT contacts' names, one client name and one ringgit amount in older entries are replaced with placeholders. The quoted wording and the rules they back are unchanged.
+
 ## 1.593.4
 
 **`/casual-message` review fixes.** When an edit can't be made (the WhatsApp edit window has passed, or you decline it), the follow-up now goes out as a new message with a line saying why. `wording.md` now allows a "Hi <name>," opener only where the skill already allows one, and its examples use sentence case throughout. The worked examples now use made-up figures, and a "figures per case" rule no longer renders as stray bold.

@@ -210,7 +210,7 @@ Measured 07/12/2026: a rate-card ask drafted for a client WhatsApp group came ba
 
 Backs: SKILL.md § Speaking for the sender (the who-sends-a-client-ask bullet).
 
-17/12/2026. A client asked in the client group whether hosting, storage and the email server needed his help. On 05/12 he had said to "liaise with dzul and khairul directly", and the sender had already sent the IT contact the full spec list by WhatsApp. The first draft re-asked the client to get his IT to act; the user said "check khairul whatsapp first", then "should be direct liaise no need ask them". The sent reply told the client TSB was dealing with his IT directly and asked nothing. Two follow-ups to the IT contact were then corrected: an IP-allowlist ask for a service TSB had no access to ("we didnt even hv access lol"), and a line explaining SPF and DKIM to an IT person ("reword in a way he might knew about this").
+17/12/2026. A client asked in the client group whether hosting, storage and the email server needed his help. On 05/12 he had said to "liaise with <IT contacts> directly", and the sender had already sent the IT contact the full spec list by WhatsApp. The first draft re-asked the client to get his IT to act; the user said "check <IT contact> whatsapp first", then "should be direct liaise no need ask them". The sent reply told the client TSB was dealing with his IT directly and asked nothing. Two follow-ups to the IT contact were then corrected: an IP-allowlist ask for a service TSB had no access to ("we didnt even hv access lol"), and a line explaining SPF and DKIM to an IT person ("reword in a way he might knew about this").
 
 So: to a specialist, a point in their own field is a short reminder ("spf dan dkim set sekali macam biasa ye"), and a business choice inside it is left to its owner ("boleh confirm dengan yy"). Each ask is checked against what the sender's side can use now; one for something not yet usable is dropped, not sent early, since the IP-allowlist ask above was for a service the sender had no access to ("we didnt even hv access lol").
 
@@ -230,7 +230,7 @@ Backs: client-messages.md#client-replies.
 
 Measured 24/11/2026: an account-closure "done" email lost its cancelled-bills line, "no need to explain the bill", then "Bucky can let them know", "no need mention bucky".
 
-Measured 23/11/2026: a "done, invoices linked" reply grew a paragraph on why linked invoices stay off the statement of account and an RM 1,000 to chase; the sender answered "this seems like can confuse them" and "just fix for the apac, no need explain to them, they dont care, they only want result".
+Measured 23/11/2026: a "done, invoices linked" reply grew a paragraph on why linked invoices stay off the statement of account and an amount still to chase; the sender answered "this seems like can confuse them" and "just fix for the <client>, no need explain to them, they dont care, they only want result".
 
 Measured 27/11/2026: "dont mention switch lol, they dont [know] we pre build it already".
 
