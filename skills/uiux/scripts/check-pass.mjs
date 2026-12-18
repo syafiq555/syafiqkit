@@ -2,7 +2,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, basename, dirname } from 'node:path';
 
-const USAGE = `usage: node check-pass.mjs <pass folder> [--screens part,part] [--interactive] [--since file,file] [--no-critique] [--no-motion] [--no-motion-for part,part]
+const USAGE = `usage: node check-pass.mjs <pass folder> [--screens part,part] [--interactive] [--since file,file] [--no-critique] [--no-motion] [--no-motion-for part,part] [--public]
 
 Fails a design pass whose folder lacks a required result. Every tool writes into the one pass folder:
   probe-design-system.mjs <repo> --json > <pass>/probe.json
@@ -13,8 +13,13 @@ Fails a design pass whose folder lacks a required result. Every tool writes into
       <screen> is the --screens entry with anything but letters and digits as "-", "/" alone as "home".
       --no-motion-for drops the screens with no motion moment; --no-motion drops the whole pass, for a
       one-element fix, an email or a static page)
-  app-kit inspect.mjs <url> --app --out <pass>/<name>
-  app-kit lint.mjs --app <files> > <pass>/lint.txt
+  app-kit inspect.mjs <url> --app --out <pass>/<name>     (an app screen)
+  app-kit lint.mjs --app <files> > <pass>/lint.txt        (an app screen)
+  --public (a public marketing page: landing, company site, portfolio; taste's page, whose rules the app-kit
+  inspector would fail against the page's own design) asks for taste's checks in place of those two:
+  taste consistency.mjs <url> --profile <temp dir> --quick --out <pass>/<name>   (writes report.json there)
+  taste copy-lint.mjs <page or source files> --json > <pass>/copy-lint.json
+  A sign-up, login, invite, apply or payment step and a shop's storefront are app screens: no --public.
   impeccable critique: the parent saves each reviewer's report as <pass>/critique-a.md and critique-b.md
 
 --screens names each changed screen by a part of its URL ("dashboard", "/admin") or by the check-render
@@ -73,6 +78,8 @@ const reports = files.filter((f) => f.path.endsWith('.json')).map((f) => ({ ...f
 const renders = reports.filter((r) => Array.isArray(r.data.runs) && Array.isArray(r.data.widths));
 const inspects = reports.filter((r) => r.data.viewports && Array.isArray(r.data.findings));
 const timelines = reports.filter((r) => typeof r.data.frames === 'number' && Array.isArray(r.data.steps));
+const consistencies = reports.filter((r) => !Array.isArray(r.data.runs) && Array.isArray(r.data.widths) && r.data.checks && r.data.counts);
+const copyLints = reports.filter((r) => Array.isArray(r.data.files) && r.data.cross && r.data.files.every((f) => Array.isArray(f.findings)));
 const probes = reports.filter((r) => r.data.stack && r.data.components);
 const text = (name) => files.find((f) => basename(f.path) === name);
 
@@ -148,10 +155,21 @@ if (!args.includes('--no-motion')) {
   }
 }
 
-const freshInspects = inspects.filter(fresh);
-need(freshInspects.length > 0, 'taste inspect --app', freshInspects.length ? `${freshInspects.length} report(s)` : inspects.length ? 'older than the last edit' : 'no inspect report');
-const lint = text('lint.txt');
-need(Boolean(lint && readFileSync(lint.path, 'utf8').includes('LINT')), 'taste lint --app', lint ? 'lint.txt' : 'no lint.txt');
+if (args.includes('--public')) {
+  const freshConsistency = consistencies.filter(fresh);
+  need(freshConsistency.length > 0, 'taste consistency', freshConsistency.length ? `${freshConsistency.length} report(s)` : consistencies.length ? 'older than the last edit' : 'no consistency report.json (taste scripts/consistency.mjs --out <pass>/<name>)');
+  const consistencyFails = freshConsistency.filter((r) => r.data.counts.FAIL > 0);
+  need(consistencyFails.length === 0, 'taste consistency verdicts', consistencyFails.length ? `FAIL in ${consistencyFails.map((r) => r.path).join(', ')} (fix it, or report why it is false)` : 'no FAIL');
+  const freshCopy = copyLints.filter(fresh);
+  need(freshCopy.length > 0, 'taste copy-lint', freshCopy.length ? `${freshCopy.length} report(s)` : copyLints.length ? 'older than the last edit' : 'no copy-lint.json (taste scripts/copy-lint.mjs <page> --json > <pass>/copy-lint.json)');
+  const copyFails = freshCopy.filter((r) => r.data.files.some((f) => f.findings.some((x) => x.sev === 'FAIL')));
+  need(copyFails.length === 0, 'taste copy-lint verdicts', copyFails.length ? `FAIL in ${copyFails.map((r) => r.path).join(', ')} (fix it, or report why it is false)` : 'no FAIL');
+} else {
+  const freshInspects = inspects.filter(fresh);
+  need(freshInspects.length > 0, 'app-kit inspect --app', freshInspects.length ? `${freshInspects.length} report(s)` : inspects.length ? 'older than the last edit' : 'no inspect report');
+  const lint = text('lint.txt');
+  need(Boolean(lint && readFileSync(lint.path, 'utf8').includes('LINT')), 'app-kit lint --app', lint ? 'lint.txt' : 'no lint.txt');
+}
 
 if (!args.includes('--no-critique')) {
   for (const side of ['a', 'b']) {

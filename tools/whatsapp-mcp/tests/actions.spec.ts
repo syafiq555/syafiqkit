@@ -194,8 +194,20 @@ describe('sending a file', () => {
     expect(checkSelfSend({ text: 'x'.repeat(1001) })).toHaveProperty('error', expect.stringContaining('over 1000'))
     expect(checkSelfSend({ file: write('.env') })).toHaveProperty('error')
     expect(checkSelfSend({ file: 'slide.png' })).toHaveProperty('error', expect.stringContaining('full path'))
-    expect(checkSelfSend({ file: write('contract.pdf') })).toHaveProperty('error', expect.stringContaining('not a picture'))
-    expect(checkSelfSend({ file: write('notes.txt') })).toHaveProperty('error', expect.stringContaining('not a picture'))
+    expect(checkSelfSend({ file: write('.npmrc') })).toHaveProperty('error', expect.stringContaining('credential'))
+    expect(checkSelfSend({ file: write('api-key.txt') })).toHaveProperty('error', expect.stringContaining('credential'))
+  })
+
+  test('sending to yourself also takes a video and other files', () => {
+    expect(checkSelfSend({ file: write('demo.mp4'), text: 'Demo' })).toMatchObject({ body: 'Demo', file: { kind: 'video', name: 'demo.mp4' } })
+    expect(checkSelfSend({ file: write('contract.pdf') })).toMatchObject({ file: { kind: 'document', name: 'contract.pdf' } })
+    expect(checkSelfSend({ file: write('empty.mp4', '') })).toHaveProperty('error', expect.stringContaining('empty'))
+  })
+
+  test('"me" and "self" are not chats: a gated send points to send_to_self, a real chat of that name still works', () => {
+    for (const word of ['me', 'Self', 'Message yourself']) expect(checkSend(store, { chat: word, text: 'hi' })).toHaveProperty('error', expect.stringContaining('send_to_self'))
+    ingestChats(store, [{ id: '999@g.us', name: 'me' }])
+    expect(checkSend(store, { chat: 'me', text: 'hi' })).toHaveProperty('jid', '999@g.us')
   })
 })
 
