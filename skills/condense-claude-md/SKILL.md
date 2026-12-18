@@ -42,7 +42,7 @@ Size is the first test, not the only one: a file can be under budget yet wrong. 
 - A subject-named file (`auth`, `media`, `migrations`) answers that from the pointer alone.
 - A layer-named file (`backend`, `frontend`, `utils`, `misc`) answers nothing: it is true of everything a reader might be doing, and every gotcha plausibly belongs. Split by subject regardless of line count, matching any sibling already split that way.
 
-A dense file under budget: restructure in place with `{#anchor}` subsections grouped by reader-search axis (where they are when the symptom hits), not subsystem. If a section's entries share no reader (headings would make sensible separate filenames), split. Decide this before compressing: a file whose sections serve different readers, or that compression alone will not bring under its trigger, is split first (a `refresh-instructions` run decides it before its Pass 1).
+A dense file under budget: restructure in place with `{#anchor}` subsections grouped by reader-search axis (where they are when the symptom hits), not subsystem. If a section's entries share no reader (headings would make sensible separate filenames), split. Decide this before compressing, from a table you print first: each section, its bytes, and the moment a reader opens it. A file whose sections serve three or more different moments, or that word cuts alone will not take clearly under its trigger, is split in the same pass with no question asked (a `refresh-instructions` run decides it before its Pass 1). **Tell: your plan names word cuts for a file over its trigger and you have printed no section table.**
 
 A split producing multiple companions is index-based by default: a thin router names which sibling answers which symptom, since a list in the parent is hand-maintained prose that goes stale silently. A split or new companion whose topic overlaps an existing one gives both a `Not here: <topic> → <file>` line under their opening line: the split is the moment both topics are known. 📖 `references/split-decision-tree.md` (lever selection, index-file shape, pointer requirements).
 
@@ -79,7 +79,7 @@ After any split, cut or move that touched a pointer, anchor or companion, run `p
 
 A pass that stops while a line still holds narration, repetition or a movable incident story has not finished. Report the stop by its reason ("every remaining line carries a fact"), never by a byte figure reached. If still over 200 lines or 40KB after compressing, split rather than ask what to cut (file organization needs no permission when it improves what loads when, 📖 `../refresh-instructions/SKILL.md` § Key Principles; the split judgement is in `#split-decision`), and check both: a file can clear one budget and miss the other. When growth is the diagnosis, report headroom in days, not bytes: "6KB left, ~4 days at observed rate" (history: `git log --format='%h %ad %s' --date=short -N -- <file>`).
 
-Extract first column of old/new (`awk -F'|' '{print $2}'`), `comm -23` them, confirm each against diff. Confirm the last line is real content (not a `</content>` tag, see Hard rules).
+Extract first column of old/new (`awk -F'|' '{print $2}'`), `comm -23` them, confirm each against diff. After a split that moves text verbatim, compare whole lines too: `comm -23 <(grep -v '^$' OLD | sort -u) <(cat NEW_FILES | grep -v '^$' | sort -u)` must list only lines you edited on purpose. Confirm the last line is real content (not a `</content>` tag, see Hard rules).
 
 ## Traps {#traps}
 

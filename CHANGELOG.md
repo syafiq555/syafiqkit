@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.592.31
+
+`/condense-claude-md` now prints a section table (each section, its bytes, the moment a reader opens it) before it compresses anything, and splits the file in the same pass, without asking, when its sections serve three or more different moments or word cuts alone will not take it clearly under the trigger. Update with `claude plugin update syafiqkit@syafiqkit`. Why: a 41 KB runbook of about 90 situation rows was word-trimmed three times for about 200 bytes saved, and only after you asked "is this the best we can do" was it split by moment, the first read dropping to 11 KB; the "no landing figure" rule was already there and recurred, so the change is a required first output, not more wording. After a split that moves text verbatim, the verification also compares whole lines (`comm -23` of sorted unique old lines against the new set), which listed only the lines edited on purpose. Nothing to regenerate; no agents or templates changed.
+
 ## 1.592.30
 
 Several WhatsApp voice notes can now be transcribed in one go: `skills/setup-tools/scripts/transcribe-voice-notes.sh FILE.ogg ...` (add `-l en` for another language) transcribes each saved note on its own, prints `=== name (seconds)` and that note's text with repeated lines dropped, prints `FAILED` for a note with no text, and ends with `transcribed N of M`. It finds `mlx_whisper` on PATH or at the motion-clip venv and stops with a pointer to `/setup-tools` when there is none. `/setup-tools` (step 5, Voice notes) and `/read-summary`'s soundtrack line now name it, and say a failed transcript is reported "failed", never "empty", and that the chat is listed again after the last note before reporting, since a sender still recording keeps adding notes. Before, a call with two files wrote one transcript and the other note was reported empty, and seven new notes were missed behind it (18/12/2026). Nothing to regenerate. To update: `claude plugin update syafiqkit@syafiqkit`.
