@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.593.6
+
+**`/explainer-deck` shows a client's own spreadsheet as their tab, and measures pictures with a script.** A deck that compared a client's financial model with a system first used made-up numbers beside it, and the owner said it looked "after processed"; with their real tabs it scored 19 of 20 with fresh judges. The skill now says to show their tab as a captioned excerpt with a red box on a full-width `image` slide (a `screen` slide leaves half the page empty), and a new reference `client-spreadsheets.md` holds the route (Drive copy, PDF export, crop, then trash the copy and delete the download). Two scripts join `scripts/`: `crop-sheet-rows.py` crops named rows of a tab out of that PDF from a JSON spec, and `measure-figures.js` prints the smallest text, lowest contrast and fill of each drawn picture. Two guidance gaps are closed: a picture of our own arithmetic is `worked`, and its badge must not read "Suggested" when the deck also uses that word for suggestions; a mechanism slide with `waits_on`, `rule` or an example shrinks the picture area from 470 to 374 px. `/score-loop` points its judges at the measuring script for size, contrast and fill checks.
+
 ## 1.593.5
 
 **`/casual-message`'s incident notes no longer name real client contacts or amounts.** Two IT contacts' names, one client name and one ringgit amount in older entries are replaced with placeholders. The quoted wording and the rules they back are unchanged.

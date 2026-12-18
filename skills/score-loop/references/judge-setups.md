@@ -71,6 +71,8 @@ Why the rubric takes its shape, from the runs that set it. Splitting criteria in
 
 ## Thresholds and readings
 
+For drawn deck pictures the measuring instrument is `../explainer-deck/scripts/measure-figures.js <pictures.html>`: it prints the smallest text, the lowest contrast and the fill per figure, so size, contrast and fill checks are scripts, not eyeballed (18/12/2026: four rounds on one deck, no judge disagreed on these three).
+
 Settled before round 1: which text a size or contrast check covers (on screenshots of an app, only text a ring or the voice points at, and the capital letter is what gets measured), how a mid-transition frame is judged (on its settled frame), and what a size floor measures: font size and glyph ink height differ by about a third, so "12 px tall" read both ways scored the same slide 1 and 2 in alternate rounds (02/12/2026). On a deck run (24/11/2026), two fresh judges failed text size by eye while a judge handed the PIL method measured every label above the line. The eyeballed blank-page figure on a 40-page manual is in `worked-example.md`.
 
 ## Design skills in the batch
