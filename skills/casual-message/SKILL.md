@@ -38,7 +38,7 @@ One case does not infer safely: a named **client** contact, or in Malay anyone s
 
 **`aku`/`saya` and `kau`/`awak`/`you` track the relationship, not the sentence's formality.** Take them from the thread or the sender's draft; where neither shows them, it is a per-sender preference you cannot infer, so ask, alongside the client-contact question (📖 `references/worked-cases.md#pronouns-and-names`). The greeting name follows the same rule: take it from the thread or how the sender refers to the recipient, and ask when neither shows it.
 
-A supplied draft or the thread's messages are the register. Match it, don't improve it.
+A supplied draft or the thread's messages are the register. Match it, don't improve it. A gist is not a draft: a line the sender types to you in shorthand or another language ("for X, oh ya, this one only if we settle early lah") is the point to make, so reword it into the thread's language and their voice before showing it. Send as typed only what is already shaped as the message. **Tell: the text you are about to send is in a different language from the thread and came from the sender's instruction to you.**
 
 ## Language
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.593.10
+
+**`/casual-message` rewords a gist the sender types to you before sending it.** On 18/12/2026 the sender answered a Malay WhatsApp draft with "for nisa, oh ya lol, this one if want early settlement lah hahahh", meaning the point to make, and it went to the preview as typed, in English, into a Malay chat; the send was refused with "reword lol". The rule that a supplied draft is the register now says a gist is not a draft: shorthand or another language typed as an instruction is reworded into the thread's language and the sender's voice, and only text already shaped as the message goes out as typed.
+
 ## 1.593.9
 
 **Naming the speakers in a meeting recording now starts by asking who was in the room.** One room microphone can merge two people sitting side by side into one speaker label, and a role-based guess can pick the wrong person: on 18/12/2026 a session named the person explaining a client's financial model as the one who built it, and missed a second person hidden in another's label. `_shared/references/recorded-calls.md` § How, step 4, now says: ask who attended, name a merged label "Ana / Ben" (no tool splits a label), trust a name said about the speaker above a matching chat post, and both above role, then re-summarise. `read-summary`'s meeting-record branch points to it.
