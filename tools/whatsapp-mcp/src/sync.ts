@@ -152,10 +152,9 @@ async function sendPayload(target: string, content: Record<string, unknown>, { m
           return
         }
         if (verifyNumber) {
-          const answers = await sock.onWhatsApp(to).catch(() => undefined)
-          const known = answers?.[0]
-          if (known && !known.exists) {
-            outcome = { state: 'not-sent', detail: `${to.split('@')[0]} is not registered on WhatsApp, so nothing was sent` }
+          const answers = await sock.onWhatsApp(to).catch(() => null)
+          if (answers?.[0]?.exists !== true) {
+            outcome = { state: 'not-sent', detail: answers === null ? `could not check whether ${to.split('@')[0]} is on WhatsApp, so nothing was sent` : `${to.split('@')[0]} is not registered on WhatsApp, so nothing was sent` }
             controller.abort()
             return
           }

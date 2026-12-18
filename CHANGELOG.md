@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.593.8
+
+**Fix to 1.593.7: the WhatsApp send to a new number now really refuses a number that is not on WhatsApp.** The check treated an empty answer as "fine", and WhatsApp answers an unregistered number with an empty list, so such a send went ahead. It now sends only when WhatsApp confirms the number, and says "could not check" when the lookup fails. A new-number `chat` must also be `+` with the country code or Malaysian `0...`; a bare digit string (an IC, a date) is refused, and a `+60 10-845 0715` typed for a number that already has a chat goes to that chat, not a new one. Update with `claude plugin update syafiqkit@syafiqkit`, then reconnect the WhatsApp servers (`/mcp`).
+
 ## 1.593.7
 
 **The WhatsApp tools can send a first message to a phone number that has no chat yet.** Until now `message_send_preview` refused any number the local store had never seen ("No chat matches"), so a student who had never written to the business number could not be reminded of a course. Pass the number as `chat` (+60123456789, or 0123456789 for Malaysia): the preview says NEW CHAT with the number, and `message_send` first asks WhatsApp whether the number is registered and refuses if it is not. A name with no chat is refused as before, and a number that already has a chat goes to that chat. Update with `claude plugin update syafiqkit@syafiqkit`, then reconnect the WhatsApp servers (`/mcp`) so a running session loads it. Edits, deletes and reading chats are unchanged.

@@ -64,13 +64,12 @@ const KIND = z.enum(['text', 'image', 'video', 'video note', 'voice note', 'docu
 export type SendCheck = { error: string } | { jid: string; label: string; newest: string; newChat?: true; file?: AttachedFile; reply?: Reply; quoting?: string; quoteId?: string; tagging?: string }
 
 export function numberJid(query: string): string | null {
-  const own = /^(\d{8,15})@s\.whatsapp\.net$/.exec(query.trim())
-  if (own) return query.trim()
-  const compact = query.replace(/[\s\-()]/g, '')
-  if (!/^\+?\d{8,15}$/.test(compact)) return null
-  const digits = compact.replace('+', '')
-  const international = compact.startsWith('+') ? digits : digits.startsWith('0') ? `60${digits.slice(1)}` : digits
-  return `${international}@s.whatsapp.net`
+  const trimmed = query.trim()
+  if (/^\d{8,15}@s\.whatsapp\.net$/.test(trimmed)) return trimmed
+  const compact = trimmed.replace(/[\s\-()]/g, '')
+  if (/^\+\d{8,15}$/.test(compact)) return `${compact.slice(1)}@s.whatsapp.net`
+  if (/^0[1-9]\d{7,9}$/.test(compact)) return `60${compact.slice(1)}@s.whatsapp.net`
+  return null
 }
 
 interface SendArgs {
@@ -116,10 +115,11 @@ export function checkSend(store: Store, { chat, recipient, text = '', file: path
   if (text.length > SEND_MAX) return { error: `NOT SENT: ${text.length} characters is over ${SEND_MAX}; split it into several messages so the phone prompt stays readable.` }
   const own = ownChatRefusal(store, chat)
   if (own) return { error: `NOT SENT: ${own}` }
-  const found = resolveChat(store, chat)
-  const firstMessageJid = 'error' in found && store.findChat(chat).length === 0 ? numberJid(chat) : null
-  if ('error' in found && !firstMessageJid) return { error: `NOT SENT: ${found.error}` }
-  const target = firstMessageJid ? { jid: firstMessageJid } : (found as { jid: string })
+  const asNumber = numberJid(chat)
+  const stored = asNumber ? store.findChat(asNumber) : []
+  const firstMessageJid = asNumber && stored.length === 0 ? asNumber : null
+  const target = firstMessageJid ? { jid: firstMessageJid } : stored.length === 1 ? { jid: stored[0]!.jid } : resolveChat(store, chat)
+  if ('error' in target) return { error: `NOT SENT: ${target.error}` }
   const newChat = firstMessageJid !== null
   const label = store.labelOf(target.jid)
   if (recipient !== undefined && recipient !== label) return { error: `NOT SENT: recipient "${recipient}" does not match this chat ("${label}"). Run message_send_preview again.` }
@@ -187,7 +187,7 @@ export function checkChange(store: Store, { chat, id, recipient, was, text }: Ch
 
 export const FIRST_MESSAGE_NOTE = 'NEW CHAT: no chat with this number is stored, so this is a first message to someone who may never have heard from this account. The send first asks WhatsApp whether the number is registered and refuses if it is not. Show the user this line and the number.'
 
-export const SEND_ALONE ='Call message_send on its own: a note, card or commit that says this was sent waits until it returns Sent, since a refused send is often reworded.'
+export const SEND_ALONE = 'Call message_send on its own: a note, card or commit that says this was sent waits until it returns Sent, since a refused send is often reworded.'
 
 const previewHeader = (c: { label: string; jid: string; row: MessageRow }, id: string): string[] => [`To: ${c.label} (${c.jid})`, `recipient: ${c.label}`, `id: ${id}`, `was: ${excerptOf(c.row)}`]
 
@@ -354,7 +354,7 @@ export function registerTools(server: McpServer, open: () => Store, prepare: Pre
     {
       title: 'Preview a WhatsApp message',
       description:
-        'Step 1 of sending to another chat (to send to the user\'s own chat, use send_to_self: "me" is not a chat name here): checks the recipient and text without sending, and returns the recipient, the newest message id (afterMessage), a nonce and the last few messages for context. Show the user its recipient line and the full text in your reply, then call message_send. Draft the text through casual-message first, or gchat-format for a release note or other multi-point group post; a message holds up to 1000 characters. To send a file or image, pass `file` (a full path, up to 25 MB) and the text becomes its caption (may be empty): the preview returns the file name, size and fileSha, which you show to the user and pass to message_send. A video goes out at WhatsApp\'s normal quality, never HD, and no tool posts a Status: for a sharp copy or a Status, say so and have the user send it from the phone (AirDrop the file, post with HD on). Credentials, keys and app-private folders are refused. To reply to one message (WhatsApp\'s quoted reply) pass `quote`: words copied from it, or its id. To tag people in a group so they are notified, write @name in the text and list the same names in `mentions`. The preview returns `quote`, `quoting` and `tagging` lines, which message_send takes. `chat` may also be a phone number (+60123456789, or 0123456789 for Malaysia) with no stored chat: the preview then says NEW CHAT, shows the number, and message_send checks the number is on WhatsApp before it sends. Show the user that line.',
+        'Step 1 of sending to another chat (to send to the user\'s own chat, use send_to_self: "me" is not a chat name here): checks the recipient and text without sending, and returns the recipient, the newest message id (afterMessage), a nonce and the last few messages for context. Show the user its recipient line and the full text in your reply, then call message_send. Draft the text through casual-message first, or gchat-format for a release note or other multi-point group post; a message holds up to 1000 characters. To send a file or image, pass `file` (a full path, up to 25 MB) and the text becomes its caption (may be empty): the preview returns the file name, size and fileSha, which you show to the user and pass to message_send. A video goes out at WhatsApp\'s normal quality, never HD, and no tool posts a Status: for a sharp copy or a Status, say so and have the user send it from the phone (AirDrop the file, post with HD on). Credentials, keys and app-private folders are refused. To reply to one message (WhatsApp\'s quoted reply) pass `quote`: words copied from it, or its id. To tag people in a group so they are notified, write @name in the text and list the same names in `mentions`. The preview returns `quote`, `quoting` and `tagging` lines, which message_send takes. `chat` may also be a phone number (+60123456789 with its country code, or 0123456789 for Malaysia; a bare digit string is refused) with no stored chat: the preview then says NEW CHAT, shows the number, and message_send checks the number is on WhatsApp before it sends. Show the user that line.',
       inputSchema: { chat: z.string(), text: z.string().optional(), file: z.string().optional().describe('Full path of a file or image to send, text is then its caption'), quote: z.string().optional().describe('Words from the message being replied to, or its id'), mentions: z.array(z.string()).optional().describe('Names to tag in a group; each appears as @name in the text') },
       annotations: READ,
     },
