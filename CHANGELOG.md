@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.593.9
+
+**Naming the speakers in a meeting recording now starts by asking who was in the room.** One room microphone can merge two people sitting side by side into one speaker label, and a role-based guess can pick the wrong person: on 18/12/2026 a session named the person explaining a client's financial model as the one who built it, and missed a second person hidden in another's label. `_shared/references/recorded-calls.md` § How, step 4, now says: ask who attended, name a merged label "Ana / Ben" (no tool splits a label), trust a name said about the speaker above a matching chat post, and both above role, then re-summarise. `read-summary`'s meeting-record branch points to it.
+
 ## 1.593.8
 
 **Fix to 1.593.7: the WhatsApp send to a new number now really refuses a number that is not on WhatsApp.** The check treated an empty answer as "fine", and WhatsApp answers an unregistered number with an empty list, so such a send went ahead. It now sends only when WhatsApp confirms the number, and says "could not check" when the lookup fails. A new-number `chat` must also be `+` with the country code or Malaysian `0...`; a bare digit string (an IC, a date) is refused, and a `+60 10-845 0715` typed for a number that already has a chat goes to that chat, not a new one. Update with `claude plugin update syafiqkit@syafiqkit`, then reconnect the WhatsApp servers (`/mcp`).

@@ -46,6 +46,8 @@ A prior decision to wait on X is input, not the answer: when its blocker turns o
 
 A question written into a plan as "not discussed" is a question nobody asked (24/11/2026: a plan marked six of thirteen deck questions "not discussed" and came back with "ask me all not discussed one").
 
+Naming the recording's speakers follows 📖 `../../_shared/references/recorded-calls.md` § How, step 4 (who was in the room is asked first).
+
 An auto-summary's action item naming a screen, button or field is checked against the code first: one asked to remove a download button from two screens that had none. The decision list may be a deck, a board or an agenda; walk the transcript block by block.
 
 A how-to choice the meeting left open (how replies reach customers, which tool holds the data) is researched before it is asked: dispatch `haiku` on the options (📖 `../../haiku/SKILL.md`, "For research"), wait, then ask with what it found inside the options. Your own two or three searches do not count: on 12/12/2026 a reply-route question asked after them drew "/haiku research", and the agents found a remote way to link a device and a privacy cost the question had left out. A choice that is only price, priority or preference needs no research.
