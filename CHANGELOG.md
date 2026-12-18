@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.592.35
+
+`casual-message` SKILL.md back under its 5,000-token limit (5,031 before, about 4,600 now). Four rules that `references/` already holds (client replies, client writing, estimates and split, Malay word choice) now sit behind their pointers instead of being repeated in the body, and seven Tells that only restated the rule beside them are gone. The Tells that name a symptom the rule does not (screens sent with fewer files than named, "usually" or "maybe" on a recurring ask, production claims verified only by unit tests, a figure taken from someone's reading) stay. No change to how a message is drafted or sent. Update with `claude plugin update syafiqkit@syafiqkit`. Nothing to regenerate; no agents or templates changed.
+
 ## 1.592.34
 
 `uiux` and `taste` SKILL.md back under their 5,000-token limit after 1.592.33 pushed both over (taste 5,062, uiux 5,033): `taste` no longer repeats where a review writes its results inside a `uiux` pass (`uiux` `references/design-pass-details.md` § Check-pass capture names says it), and `uiux` step 6 shortens two phrases. No behaviour change. Update with `claude plugin update syafiqkit@syafiqkit`.
