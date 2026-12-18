@@ -19,7 +19,7 @@ hooks:
 
 App screens and a shop's storefront home belong to `uiux`, which may borrow `photos.mjs` and `shoot.mjs` from here.
 
-**Asked only to review (another skill's design pass, `done`'s Design row): build nothing.** A public page gets `scripts/consistency.mjs <url>` and `scripts/copy-lint.mjs <file> --kind <kind>`, findings reported, not fixed (inside a `uiux` design pass, write them into the pass folder, `consistency.mjs --out <pass>/<name>` and `copy-lint.mjs --json > <pass>/copy-lint.json`, and `uiux`'s `check-pass.mjs --public` reads them); a screen inside an app or a shop's storefront gets `../uiux/app-kit/scripts/inspect.mjs --app <page>` and `lint.mjs --app <changed files>` instead, since this skill's checks score a shop on marketing-page rules.
+**Asked only to review (another skill's design pass, `done`'s Design row): build nothing.** A public page gets `scripts/consistency.mjs <url>` and `scripts/copy-lint.mjs <file> --kind <kind>`, findings reported, not fixed; a screen inside an app or a shop's storefront gets `../uiux/app-kit/scripts/inspect.mjs --app <page>` and `lint.mjs --app <changed files>` instead, since this skill's checks score a shop on marketing-page rules.
 
 A page that draws a complaint about how it looks (boring, plain, flat, busy, "no focal point") is diagnosed before it is rebuilt: read `../uiux/references/composition-moves.md` (relative to this skill's folder), name the symptom and the move its table maps it to, and carry that move into the plan at run step 3. The marker, what a marked section lets through, what still FAILs and which moves need no marker are in `references/data-move.md`; open it when the plan uses a `data-move` section.
 
