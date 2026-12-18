@@ -31,7 +31,10 @@ shot's phrase. A banner that starts with the previous shot's banner carries over
 so a list can build across fast cuts. Shot keys beyond the example: "zoom" [start, end] scale (clips and
 freezes default [1, 1], stills [1, 1.12]); "pan" [x, y] drift, each unit 5% of the picture over the shot;
 "tint" [r, g, b, alpha 0-1]; "flash" seconds of a blinking red wash from the shot's start; "sub_y" the
-subtitle centre for this shot, null for none; "no_subs": true hides them too.
+subtitle centre for this shot, null for none; "no_subs": true hides them too; "chip" a progress pill
+("BUKIT 1/5") beside the logo badge. A banner is set at 70 px (about 50 px caps), wrapped as one text
+inside the TikTok safe width, so "\n" no longer forces a break: join words that must stay on one line
+with "~" ("1~DEPAN 2~UNDUR"). It slides in fully opaque, since an alpha fade over sky turns red violet.
 """
 from __future__ import annotations
 
@@ -222,23 +225,31 @@ def badge(im):
     d.text((36 + pad - 8, 276), text, font=f, fill=NAVY, anchor="lm")
 
 
+def chip(im, text):
+    d = ImageDraw.Draw(im, "RGBA")
+    f = font(34)
+    tw = d.textlength(text, font=f)
+    x1 = W - 120
+    d.rounded_rectangle((x1 - tw - 56, 240, x1, 312), radius=36, fill=(16, 85, 171, 245))
+    d.text((x1 - 28, 276), text, font=f, fill=(255, 255, 255), anchor="rm")
+
+
 def banner(im, text, age, carried):
     d = ImageDraw.Draw(im, "RGBA")
-    k = 1.0 if carried else min(1.0, max(0.0, age) / 0.25)
-    lines = text.split("\n")
-    size = 76
-    while size > 40 and max(d.textlength(l, font=font(size)) for l in lines) > W - 220:
-        size -= 4
+    k = 1.0 if carried else min(1.0, max(0.0, age) / 0.22)
+    k = 1 - (1 - k) ** 3
+    size = 70
     f = font(size)
-    lh = int(size * 1.18)
-    y0 = 380 - int((1 - k) * 60)
+    lines = [l.replace("~", " ") for l in wrap(" ".join(text.split()), f, W - 340, d)]
+    lh = int(size * 1.16)
+    y0 = 380 - int((1 - k) * 70)
     maxw = max(d.textlength(l, font=f) for l in lines) + 80
     x0 = (W - maxw) / 2
     red = text in RED
-    d.rounded_rectangle((x0, y0, x0 + maxw, y0 + lh * len(lines) + 50), radius=28, fill=(RED_C if red else YELLOW) + (int(240 * k),))
+    d.rounded_rectangle((x0, y0, x0 + maxw, y0 + lh * len(lines) + 46), radius=28, fill=(RED_C if red else YELLOW) + (255,))
     ink = (255, 255, 255) if red else INK
     for i, l in enumerate(lines):
-        d.text((W / 2, y0 + 25 + lh * i + lh / 2), l, font=f, fill=ink + (int(255 * k),), anchor="mm")
+        d.text((W / 2, y0 + 23 + lh * i + lh / 2), l, font=f, fill=ink + (255,), anchor="mm")
 
 
 def end_card(im, age):
@@ -263,7 +274,7 @@ def end_card(im, age):
     if card.get("button"):
         bf = font(36)
         bw = d.textlength(card["button"], font=bf) + 100
-        d.rounded_rectangle(((W - bw) / 2, cy + 10, (W + bw) / 2, cy + 110), radius=50, fill=(37, 211, 102, int(255 * k)))
+        d.rounded_rectangle(((W - bw) / 2, cy + 10, (W + bw) / 2, cy + 110), radius=50, fill=(10, 110, 52, int(255 * k)))
         d.text((W / 2, cy + 60), card["button"], font=bf, fill=(255, 255, 255, int(255 * k)), anchor="mm")
     return im
 
@@ -299,7 +310,9 @@ def render(t):
     im = tint_and_flash(s["src"](p), s, t)
     if LOGO and t < VOICE_END + 0.3:
         badge(im)
-    if s.get("banner") and t >= s["bstart"] - 0.01:
+        if s.get("chip"):
+            chip(im, s["chip"])
+    if s.get("banner") and t >= s["bstart"] - 0.01 and not (P.get("end_card") and t > VOICE_END + 0.2):
         prev = shots[i - 1].get("banner") if i else None
         carried = bool(prev) and s["banner"].startswith(prev.split("\n")[0])
         banner(im, s["banner"], (t - s["bstart"]) if s["bstart"] > 0 else 1.0, carried)
