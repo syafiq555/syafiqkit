@@ -138,13 +138,7 @@ async function preparePicture($, job) {
     }
     if (!(await safeExists($, out))) {
       await hostFsWrite($, dir + '/.keep', '')
-      try {
-        await convertToPng($, job.path, out, home, job.kind === 'image')
-      } catch (error) {
-        if (!isPngFile) throw error
-        state.answerPics[job.key] = await readyEntry($, job.path, out, dir)
-        return
-      }
+      await convertToPng($, job.path, out, home, job.kind === 'image')
       await lockDown($, dir, '700')
     }
     state.answerPics[job.key] = await readyEntry($, out, out, dir)
@@ -176,11 +170,11 @@ export async function answerPicturesPrompt($, e, next) {
   return { ...result, sections: [...result.sections, { id: 'syafiqkit:answer-pictures', text, scope: 'session' }] }
 }
 
-export function isWaiting(entry) {
+function isWaiting(entry) {
   return !entry || entry.status === 'rendering'
 }
 
-export function needsFetch(entry) {
+function needsFetch(entry) {
   return isWaiting(entry) || entry.status === 'missing'
 }
 
@@ -202,7 +196,7 @@ async function cwdOf($) {
   return sessionCwd
 }
 
-export function wantFilePictures($, items) {
+function wantFilePictures($, items) {
   for (const item of items) {
     const known = state.answerPics[item.key]
     if (known && known.status === 'missing' && Date.now() - known.at > ANSWER_MISSING_RETRY_MS) delete state.answerPics[item.key]

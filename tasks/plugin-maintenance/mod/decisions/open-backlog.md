@@ -63,4 +63,4 @@ Routed from `../current.md` § Next Steps. Headings match the index's.
 
 - [ ] Text view drops a table's header row (`reshapeTables`, `docs/markdown.js`), so a two-column table has no headings and an empty one vanishes; a phone now always reads this view
 - [ ] A phone held sideways (60 columns or more) gets rendered pages again, blank over Mosh; `t` shows the text, and nothing on screen says so
-- [ ] On a phone, pictures under answers and under Read rows are still drawn (blank over Mosh) and the system prompt still tells Claude they are seen (`answers/pictures.js`, `answers/reads.js`, `ANSWER_PICTURES_PROMPT`)
+- [ ] On a phone, pictures under answers are still drawn (blank over Mosh) and the system prompt still tells Claude they are seen (`answers/pictures.js`, `ANSWER_PICTURES_PROMPT`; Read rows left the mod in 1.593.0)

@@ -51,6 +51,16 @@ What it taught this mod (each verified here, not taken from its docs):
 - Live, 2026-10-19 in iTerm2: under one answer the mermaid diagram, the typeset quadratic formula and a PNG all drew; the video preview did not, because `ffmpeg` cannot create the missing cache folder (fixed, unseen since). Pictures come after all of an answer's text: the host draws the text as one node.
 - Format names in prose (`.mp4`, `.mov`) were once read as files in the current folder and drew dead Open buttons; a path now needs a `/` and a file name before the extension.
 
+## Herdr and phone pictures {#herdr}
+
+Moved word for word from the index's Critical Gotchas row (18/12/2026).
+
+**Symptom**: A picture under an answer flickers, leaves a blank gap or lags while scrolling; on the phone (Moshi) no picture ever shows.
+
+**Cause**: Claude ran inside Herdr (`TERM_PROGRAM=herdr`), whose client sends pictures as temp files (`t=t`) only to Ghostty and as inline base64 (5.7 MB raw for a 1200 px picture) to iTerm2, so they lag or desync on scroll (open bug herdrdev/herdr#6279); a 60-row picture made it worst. Plain iTerm2 3.7.9 reads and deletes those files (measured with logging, 14/12/2026). mosh and Moshi's terminal carry no pictures at all (mosh#1248, not planned).
+
+**Fix**: 1.581.0 draws a 10-row preview under Herdr and 24 rows elsewhere. The Herdr side is fixed outside this plugin: Syafiq's fork `syafiq555/herdr` lets iTerm2 use that route, smooth after the first picture of each attach (release `v0.9.5-iterm2`, in `~/.local/bin`; detach and re-attach to use it; `~/.claude/.claude-companions/shared/CLAUDE-headless.md#phone-channel`); upstream takes no PR from unapproved accounts. Without it, use a plain terminal tab or Ghostty. For the phone, `show_image` returns a `::moshi-visual` line that Moshi Chat View draws (row 53). **Over SSH (the phone) every picture goes inline and lags, whatever the fork does** (17/12/2026: the `herdr` client's parent is `sshd-session`; two 1200 px pictures both paused). Rejected: stopping pictures when a client came in through `sshd`, detected by `ps` ancestry because panes inherit the server's local environment and `SSH_CONNECTION` is unset; built as 1.592.14 with 235 kit tests, then reverted unshipped at Syafiq's call ("leave it like the previous one"). Herdr has no remote-image setting (PRs #3934 and #5739 closed unmerged; `-C` from #4340 covers only Herdr's own outbound SSH; `terminal.kitty_graphics = false` is all-or-nothing); Moshi Pro's browser preview tunnels a local HTTP server over SSH (getmoshi.app/docs/browser-preview) and is untried for images.
+
 ## Licences {#licences}
 
 `hooks/render/` copies `md.typ`, `theme.typ`, `fonts.typ`, `themes/vscode` and `themes/claude-code` (MIT, cc-intelligent-ui), plus the Typst packages `cmarker` 0.1.6 (MIT) and `mitex` 0.2.7 (Apache-2.0); `NOTICE.md` lists them. The LGPL `cetz` packages were left out, so live Typst drawings inside a doc fail and fall back to the safe compile.

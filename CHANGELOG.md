@@ -1,11 +1,16 @@
 # Changelog
 
+## 1.593.1
+
+**Claude now offers the full-size view when a Read preview is too small.** After 1.593.0 left images Claude reads to Claude Code's own small previews, Claude was told those previews always show. Now it is told they need Claude Code 2.1.351 or later, and that when you cannot see an image or want it bigger it should show it with `show_image`, which opens it full size with an Open button. On a phone, Claude no longer assumes the previews draw. Internal cleanup of code only the removed Read pictures used; nothing else changes. Update with `claude plugin update syafiqkit@syafiqkit` and start a new session. Nothing to regenerate.
+
 ## 1.593.0
 
 **Images Claude reads no longer show twice in the terminal.** Claude Code (2.1.351) now shows its own small previews of each image Claude opens with its Read tool, right in the "Read N files" line. syafiqkit was also drawing a full-size copy with an Open button under the same line, so every image appeared twice. syafiqkit's copy is gone; Claude Code's previews stay. Pictures under answers (mermaid, `$$` math, image and video paths), the `show_image` gallery and its Open buttons are unchanged.
 
 - Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session (the old drawing stays in sessions already open).
-- On an older Claude Code with no built-in previews, images Claude reads are no longer shown at all; update Claude Code, or ask Claude to show one with `show_image`.
+- The `Open <name>` button under Read lines is gone with it. Claude Code's previews are small: to see an image full size, ask Claude to show it ("show me that bigger"), and it opens in the `show_image` gallery, which has an Open button.
+- The previews need Claude Code 2.1.351 or later. On an older version, images Claude reads are no longer shown at all; update Claude Code, or ask Claude to show one.
 - Nothing to regenerate; no agents or templates changed.
 
 ## 1.592.35
