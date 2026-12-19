@@ -98,7 +98,7 @@ async function sendSelf(text: string): Promise<void> {
     process.exit(2)
   }
   process.umask(0o077)
-  const result = await sendToSelf(text.slice(0, 1000), log)
+  const result = await sendToSelf(text.slice(0, 65536), log)
   console.error(`whatsapp: ${result.ok ? 'ok' : 'failed'}: ${result.detail}`)
   process.exit(result.ok ? 0 : 1)
 }

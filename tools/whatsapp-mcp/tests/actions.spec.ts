@@ -114,7 +114,7 @@ describe('send guards', () => {
     expect(checkSend(store, { chat: GROUP, recipient: 'Dev group', text: 'ok', afterMessage: 'M1' })).toHaveProperty('error', expect.stringContaining('newer message'))
     expect(checkSend(store, { chat: GROUP, recipient: 'Someone else', text: 'ok', afterMessage: 'M2' })).toHaveProperty('error', expect.stringContaining('does not match'))
     expect(checkSend(store, { chat: GROUP, text: '  ' })).toHaveProperty('error')
-    expect(checkSend(store, { chat: GROUP, text: 'x'.repeat(1001) })).toHaveProperty('error')
+    expect(checkSend(store, { chat: GROUP, text: 'x'.repeat(65537) })).toHaveProperty('error', expect.stringContaining('over 65536'))
   })
 
   test('a phone number with no stored chat is a first message, a name with no chat is still refused', () => {
@@ -213,7 +213,8 @@ describe('sending a file', () => {
     expect(checkSelfSend({ file: write('slide.png'), text: 'Slide 1' })).toMatchObject({ body: 'Slide 1', file: { kind: 'image', name: 'slide.png' } })
     expect(checkSelfSend({ text: 'just a note' })).toEqual({ body: 'just a note' })
     expect(checkSelfSend({})).toHaveProperty('error', expect.stringContaining('pass a file'))
-    expect(checkSelfSend({ text: 'x'.repeat(1001) })).toHaveProperty('error', expect.stringContaining('over 1000'))
+    expect(checkSelfSend({ text: 'x'.repeat(65536) })).toEqual({ body: 'x'.repeat(65536) })
+    expect(checkSelfSend({ text: 'x'.repeat(65537) })).toHaveProperty('error', expect.stringContaining('over 65536'))
     expect(checkSelfSend({ file: write('.env') })).toHaveProperty('error')
     expect(checkSelfSend({ file: 'slide.png' })).toHaveProperty('error', expect.stringContaining('full path'))
     expect(checkSelfSend({ file: write('.npmrc') })).toHaveProperty('error', expect.stringContaining('credential'))
