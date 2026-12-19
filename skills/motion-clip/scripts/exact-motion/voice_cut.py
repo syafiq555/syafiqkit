@@ -33,7 +33,8 @@ freezes default [1, 1], stills [1, 1.12]); "pan" [x, y] drift, each unit 5% of t
 "tint" [r, g, b, alpha 0-1]; "flash" seconds of a blinking red wash from the shot's start; "sub_y" the
 subtitle centre for this shot, null for none; "no_subs": true hides them too; "chip" a progress pill
 ("BUKIT 1/5") beside the logo badge. A banner is set at 70 px (about 50 px caps), wrapped as one text
-inside the TikTok safe width, so "\n" no longer forces a break: join words that must stay on one line
+inside the TikTok safe zone (the whole box, padding included, within x 90 to 900 of a 1080 frame, clear of the
+right-side buttons; a box that would pass 900 slides left, a single word too wide for it shrinks the font), so "\n" no longer forces a break: join words that must stay on one line
 with "~" ("1~DEPAN 2~UNDUR"). It slides in fully opaque, since an alpha fade over sky turns red violet.
 """
 from __future__ import annotations
@@ -234,22 +235,33 @@ def chip(im, text):
     d.text((x1 - 28, 276), text, font=f, fill=(255, 255, 255), anchor="rm")
 
 
+SAFE_LEFT, SAFE_RIGHT, BANNER_PAD = 90, 900, 80
+
+
+def banner_layout(text, d, size=70):
+    limit = SAFE_RIGHT - SAFE_LEFT - BANNER_PAD
+    words = text.split()
+    while size > 40 and max(d.textlength(w.replace("~", " "), font=font(size)) for w in words) > limit:
+        size -= 2
+    f = font(size)
+    lines = [l.replace("~", " ") for l in wrap(" ".join(words), f, limit, d)]
+    boxw = max(d.textlength(l, font=f) for l in lines) + BANNER_PAD
+    x0 = min(max((W - boxw) / 2, SAFE_LEFT), SAFE_RIGHT - boxw)
+    return f, size, lines, boxw, x0
+
+
 def banner(im, text, age, carried):
     d = ImageDraw.Draw(im, "RGBA")
     k = 1.0 if carried else min(1.0, max(0.0, age) / 0.22)
     k = 1 - (1 - k) ** 3
-    size = 70
-    f = font(size)
-    lines = [l.replace("~", " ") for l in wrap(" ".join(text.split()), f, W - 340, d)]
+    f, size, lines, maxw, x0 = banner_layout(text, d)
     lh = int(size * 1.16)
     y0 = 380 - int((1 - k) * 70)
-    maxw = max(d.textlength(l, font=f) for l in lines) + 80
-    x0 = (W - maxw) / 2
     red = text in RED
     d.rounded_rectangle((x0, y0, x0 + maxw, y0 + lh * len(lines) + 46), radius=28, fill=(RED_C if red else YELLOW) + (255,))
     ink = (255, 255, 255) if red else INK
     for i, l in enumerate(lines):
-        d.text((W / 2, y0 + 23 + lh * i + lh / 2), l, font=f, fill=ink + (255,), anchor="mm")
+        d.text((x0 + maxw / 2, y0 + 23 + lh * i + lh / 2), l, font=f, fill=ink + (255,), anchor="mm")
 
 
 def end_card(im, age):

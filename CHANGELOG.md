@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.593.17
+
+**`/motion-clip`'s exact-motion pipeline gains a batch restyle, readable API errors, a banner safe zone and a counted call to action.** From the 19/12/2026 marketing film. `magi.py` now raises the HTTP code and the first 600 characters of the body (a bare "HTTP Error 400" hid `insufficient_credits`). New `scripts/exact-motion/magi_batch.py` (with `magi_batch.example.json`) restyles every shot through Sand AI's batch at US$0.05 a second instead of 0.08: it refuses to resubmit when `<spec>.batch` exists, sends a stable Idempotency-Key, exits 2 when paused for credits with nothing running, and renames a stale output to `.stale.mp4` when an item is missing. `exact-motion-restyle.md` step 4 records when to batch and four measured restyle rules (style stills steer content, one prompt describes every frame, car colour can change, a client photo becomes a shot as a push-in clip). `voice_cut.py` banners keep the whole box inside x 90 to 900 of a 1080 frame (a long single word shrinks the font; "3. BERHENTI-BERHENTI" had reached x 84 to 995, over TikTok's buttons). `premium-motion.md#ending` says a marketing film speaks its call to action before the end card with a countable keyword ("Mesej BUKIT"). No update step: `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.593.16
 
 **`/motion-clip`'s SKILL.md under 5,000 tokens for real.** 1.593.15 left it at 5,005; the shape-picks pointer is now its anchor alone.

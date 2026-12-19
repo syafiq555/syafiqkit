@@ -1,0 +1,4 @@
+[
+  {"id": "shot01", "video": "plain/shot01.mp4", "prompt": "prompts/outside.txt", "images": ["style/outside.jpg"]},
+  {"id": "shot02", "video": "plain/shot02.mp4", "prompt": "prompts/incar.txt", "images": ["style/incar.jpg"], "seed": 20261212}
+]

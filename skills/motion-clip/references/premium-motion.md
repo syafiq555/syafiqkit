@@ -90,6 +90,7 @@ A studio branding rule usually asks for a credit on the first and last screens a
 
 The ending is the last beat of the film's own visual idea, not a template bolted on. A separate lockup on a new ground (a mascot popping into an empty frame, then small centred lines held for seconds) reads as a different film ("Why the end like that tho?", 08/12/2026). Ask what the film has been showing and let that settle into the ending: tiles that turn the brand colour and sit as a compact grid under the wordmark, the screen the viewer just watched shrinking to the logo's place. `lockup` stays the engine's tool for the wordmark, with `lines` for the text; the judgement is what surrounds it.
 
+- **A marketing film's call to action is spoken before the end card and carries a keyword the client can count** ("Mesej BUKIT"): a card in a silent tail with a number nobody can tap left no way to tell which video drove an enquiry (product review, 19/12/2026).
 - Text has hierarchy: the closer largest and bold (about 80 px on 1080), the call-to-action pill the strongest block, note and question smaller. Entrances stagger.
 - Centre the stack near the frame's middle (about y 780 on 1920), not crammed at the top, and hold the final composition about 2.5 to 3 s.
 - Nothing empty pops in before its content: no frame, arch or card that arrives ahead of what it holds. A mascot appears only if it enters as part of the composition.

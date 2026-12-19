@@ -14,6 +14,7 @@ import pathlib
 import subprocess
 import tempfile
 import time
+import urllib.error
 import urllib.request
 import uuid
 
@@ -28,8 +29,11 @@ def key():
 def request(method, path, body=None, ctype="application/json"):
     req = urllib.request.Request(API + path, data=body, method=method,
                                  headers={"Authorization": f"Bearer {key()}", "Content-Type": ctype})
-    with urllib.request.urlopen(req, timeout=300) as r:
-        return json.loads(r.read() or b"{}")
+    try:
+        with urllib.request.urlopen(req, timeout=300) as r:
+            return json.loads(r.read() or b"{}")
+    except urllib.error.HTTPError as e:
+        raise SystemExit(f"HTTP {e.code}: {e.read().decode(errors='replace')[:600]}")
 
 
 def upload(path):
