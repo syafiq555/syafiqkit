@@ -364,12 +364,12 @@ Pick ONE section that owns a fact, cross-reference from the rest:
 
 ## Sentence Style (Bad vs Good)
 
-Rows hold the rule + the single strongest reason. A Key Technical Decisions row stays at two sentences at most (a third means it wants its own `decisions/` entry); a Gotcha row may run to about three, and past that it gets its own subsection (above). Commit hashes live only in Last Session, plus the deploy SHA a Bugs Fixed fix cell keeps. No metrics, verification narratives, or filler words ("basically", "essentially", "in order to", "please note that", "this means that", "it is important to", "as mentioned").
+Rows hold the rule + the single strongest reason. A Key Technical Decisions row stays at two sentences at most (a third means it wants its own `decisions/` entry); a Gotcha row may run to about three, and past that it gets its own subsection (above). Commit hashes live in git log; a doc names at most the one Last Session ends on, plus the deploy SHA a Bugs Fixed fix cell keeps. No metrics, verification narratives, or filler words ("basically", "essentially", "in order to", "please note that", "this means that", "it is important to", "as mentioned").
 
 | Bad (bloated) | Good (condensed) |
 |---------------|------------------|
 | "Restructured serving (slim fetch `id`/`weight`, `serving.candidate_cap` 500) → `Cache::remember` per surface (TTL 15s, env `X_TTL`, 0 disables) → sampling in PHP → hydrate winners. Verified: chi-sq 3.12/1.24, Gini 0.236, k6 p95 718ms (was 1.6s), EXPLAIN no filesort (commit a1b2c3d)." | "Serving samples in PHP over a 15s-cached slim candidate pool — the old per-request `ORDER BY RAND()` forced a filesort and hydrated losers. Only the pool is cached; the lottery stays per-request. Verified by fairness probe + k6." |
-| "Fixed gate (9e611d3 + da438a9; team: NO fixed package — CPC-only via `ADS_FLAT_ENABLED` default false) + UX round 2 committed (f1c2134) + harness (bc4d241)..." | "Flat mode is config-gated off (`ADS_FLAT_ENABLED`, default false) — team decided CPC-only. Commits listed in Last Session." |
+| "Fixed gate (9e611d3 + da438a9; team: NO fixed package — CPC-only via `ADS_FLAT_ENABLED` default false) + UX round 2 committed (f1c2134) + harness (bc4d241)..." | "Flat mode is config-gated off (`ADS_FLAT_ENABLED`, default false) — team decided CPC-only. Commits are in git log." |
 | "Please note that in order to use this feature, you basically need to ensure that the tenant has an active contract, as this means that the subscription check will pass." | "Requires an active tenant contract — the subscription check reads this directly." |
 
 ## Cross-Reference Examples

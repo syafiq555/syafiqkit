@@ -16,8 +16,9 @@ folders and no index is also an error: the session writing there builds the inde
 Quick Start lines inside code fences are not counted as lines, but do count toward its size.
 Warnings (exit 0): a Quick Start over 4 KB, which is a second body however few lines it has; a current.md or
 decisions file of 8 KB or more averaging over 150 bytes a line (dense rows a line count hides); a Last Session of
-more than two lines, or of two lines carrying more than one date (a diary git log already keeps); a Next Steps
-with four or more lines that route open items to a decisions file instead of listing them; and a domain of three
+more than two lines, or of two lines carrying more than one dd/mm or ISO date (a diary git log already keeps); a
+Next Steps with four or more "Detail"/"Full text" lines pointing at decisions files that hold more open `- [ ]`
+items than Next Steps itself lists (open items kept out of the section readers stop at); and a domain of three
 or more folders with no index yet, when the whole domain is passed.
 
 Companion mode, for a CLAUDE.md that routes to companion files through backticked pointers:
@@ -55,8 +56,12 @@ DENSE_BYTES_PER_LINE = 150
 DENSE_MIN_BYTES = 8 * 1024
 LAST_SESSION_LINES = 2
 ROUTE_ONLY_LINES = 4
-ROUTE_ONLY = re.compile(r'^\s*(?:-\s*)?(?:\*\*)?(?:Detail|Details|Full text|See)\b[^.]*\bdecisions/|in the detail file', re.IGNORECASE)
-DATE_TOKEN = re.compile(r'\b(?:\d{1,2}/\d{1,2}(?:/\d{2,4})?|\d{4}-\d{2}-\d{2})\b')
+ROUTE_ONLY = re.compile(r'\b(?:Detail|Details|Full text)\b[^\n]*\bdecisions/')
+OPEN_ITEM = re.compile(r'^\s*[-*]\s*\[[ xX]\]')
+OPEN_ITEM_OPEN = re.compile(r'^\s*[-*]\s*\[ \]')
+ROUTED_FILE = re.compile(r'(decisions/[A-Za-z0-9_.-]+\.md)')
+DAY_MONTH = re.compile(r'(?<![\w/.])(\d{1,2})/(\d{1,2})(?:/(?:\d{4}|\d{2}))?(?![\w/])')
+ISO_DATE = re.compile(r'(?<![\w/])\d{4}-(\d{2})-(\d{2})(?![\d/-])')
 FENCE_OPEN = re.compile(r'^[ \t>]*(`{3,}|~{3,})(.*)$')
 H2 = re.compile(r'^## ')
 REL_LINK = re.compile(r'(?<![\w./])((?:\.\./)+)([A-Za-z0-9_-](?:[A-Za-z0-9_.-]*[A-Za-z0-9_-])?)(?=/|[)\s`\'",;:#?.]|$)')
@@ -109,6 +114,10 @@ def sections(lines, inside):
         if current is not None:
             body[current].append((line, fenced))
     return body
+
+
+def find_heading(body, prefix):
+    return next((h for h in body if h.startswith(prefix)), None)
 
 
 def quick_start_size(text):
@@ -177,7 +186,7 @@ def check_doc(path, errors, warnings):
     if size > DOC_BYTES:
         errors.append(f'{path}: {size:,} bytes, over the 40 KB ({DOC_BYTES:,}-byte) budget; run condense-task-doc')
     body = sections(lines, inside)
-    heading = next((h for h in body if h.startswith('## Quick Start')), None)
+    heading = find_heading(body, '## Quick Start')
     if heading is None:
         errors.append(f'{path}: no "## Quick Start" heading')
     else:
@@ -216,22 +225,34 @@ def check_density(path, raw, warnings):
 
 
 def check_last_session(path, body, warnings):
-    heading = next((h for h in body if h.startswith('## Last Session')), None)
+    heading = find_heading(body, '## Last Session')
     if heading is None:
         return
-    kept = [line for line, fenced in body[heading] if not fenced and line.strip() and line.strip() != '---']
-    dates = {d for line in kept for d in DATE_TOKEN.findall(line)}
+    kept, _ = quick_start_size(body[heading])
+    dates = {day_month for line in kept for day_month in dates_in(line)}
     if len(kept) > LAST_SESSION_LINES or (len(kept) > 1 and len(dates) > 1):
         warnings.append(f'{path}: Last Session has {len(kept)} lines and {len(dates)} dates; keep one line of the current state, move lasting facts to their sections, and leave history to git log')
 
 
+def dates_in(line):
+    found = [(int(d), int(m)) for d, m in DAY_MONTH.findall(line)]
+    found += [(int(d), int(m)) for m, d in ISO_DATE.findall(line)]
+    return {(d, m) for d, m in found if 1 <= d <= 31 and 1 <= m <= 12}
+
+
 def check_next_steps_routing(path, body, warnings):
-    heading = next((h for h in body if h.startswith('## Next Steps')), None)
+    heading = find_heading(body, '## Next Steps')
     if heading is None:
         return
-    routing = [line for line, fenced in body[heading] if not fenced and ROUTE_ONLY.search(line)]
-    if len(routing) >= ROUTE_ONLY_LINES:
-        warnings.append(f'{path}: Next Steps has {len(routing)} lines that send the reader to a decisions file for open items; list each open item as its own line here')
+    kept, _ = quick_start_size(body[heading])
+    routing = [line for line in kept if ROUTE_ONLY.search(line) and not OPEN_ITEM.match(line)]
+    if len(routing) < ROUTE_ONLY_LINES:
+        return
+    listed = sum(1 for line in kept if OPEN_ITEM_OPEN.match(line))
+    targets = {path.parent / name for line in routing for name in ROUTED_FILE.findall(line)}
+    elsewhere = sum(sum(1 for line in read_doc(target).split('\n') if OPEN_ITEM_OPEN.match(line)) for target in targets if target.is_file())
+    if elsewhere > listed:
+        warnings.append(f'{path}: Next Steps lists {listed} open items while the {len(targets)} decisions files its {len(routing)} "Detail" lines point at hold {elsewhere}; list each open item as its own line here')
 
 
 def check_links(path, lines, inside, errors):
