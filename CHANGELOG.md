@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.593.21
+
+**`refresh-instructions/SKILL.md` wording tightened until the whole file fits the 5,000-token re-attach limit.** 1.593.20 left it 60 tokens over (5,060); a few phrases in the Pass 3 restore line, the router row, the density row and the "don't skip a pass" paragraph were shortened with the same rules.
+
 ## 1.593.20
 
 **`refresh-instructions/SKILL.md` back under the 5,000-token re-attach limit.** 1.593.19's Pass 3 restore guard pushed it to 5,129 tokens; the incident detail moved to `references/process-details.md` § Pass 3 undoing the condense, leaving a one-sentence rule and a pointer.
