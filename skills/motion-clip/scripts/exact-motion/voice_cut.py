@@ -29,7 +29,8 @@ Paths in the plan are relative to the plan file. Plan keys:
 resolve, and a phrase never heard stops the run with its name. Each shot runs from its phrase to the next
 shot's phrase. A banner that starts with the previous shot's banner carries over without sliding in again,
 so a list can build across fast cuts. Shot keys beyond the example: "zoom" [start, end] scale (clips and
-freezes default [1, 1], stills [1, 1.12]); "pan" [x, y] drift, each unit 5% of the picture over the shot;
+freezes default [1, 1], stills [1, 1.12]); "strict_speed": true (or STRICT_SPEED=1) exits non-zero when a clip's window
+stretches outside 0.67 to 1.5x its shot, which is otherwise a warning per shot; "pan" [x, y] drift, each unit 5% of the picture over the shot;
 "tint" [r, g, b, alpha 0-1]; "flash" seconds of a blinking red wash from the shot's start; "sub_y" the
 subtitle centre for this shot, null for none; "no_subs": true hides them too; "chip" a progress pill
 ("BUKIT 1/5") beside the logo badge. A banner is set at 70 px (about 50 px caps), wrapped as one text
@@ -182,6 +183,32 @@ for i, s in enumerate(P["shots"]):
     after = start + 0.1
 for i, s in enumerate(shots):
     s["end"] = shots[i + 1]["start"] if i + 1 < len(shots) else DUR
+
+SPEED_MIN, SPEED_MAX = 0.67, 1.5
+
+
+def check_speeds():
+    bad = 0
+    for i, s in enumerate(shots):
+        if "clip" not in s:
+            continue
+        fs = frames_of(s["clip"])
+        a, b = s.get("from", 0.0), s.get("to", (len(fs) - 1) / FPS)
+        length, window = s["end"] - s["start"], b - a
+        speed = window / length if length > 0 else float("inf")
+        if SPEED_MIN <= speed <= SPEED_MAX:
+            continue
+        bad += 1
+        fits = a + length <= (len(fs) - 1) / FPS
+        hint = f"; suggest to={a + length:.2f}" if fits else "; file too short for a window this long, pick another clip or from"
+        print(f"speed warning: shot {i} at {s['at']!r} clip {s['clip']} window {a:.2f}-{b:.2f} ({window:.2f}s) "
+              f"shot {length:.2f}s plays {speed:.2f}x{hint}", file=sys.stderr)
+    print(f"speed check: {bad} of {sum('clip' in s for s in shots)} clip shots outside {SPEED_MIN} to {SPEED_MAX}x", file=sys.stderr)
+    if bad and (P.get("strict_speed") or os.environ.get("STRICT_SPEED") == "1"):
+        sys.exit(f"strict speed: {bad} shot(s) stretched past {SPEED_MIN} to {SPEED_MAX}x; fix the windows or unset strict_speed / STRICT_SPEED")
+
+
+check_speeds()
 
 subs = []
 for s in segs:
