@@ -4,7 +4,8 @@
   python3 magi_batch.py wait spec.json [outdir]     # polls every 45 s, downloads each succeeded item as <id>.mp4
 
 spec.json: [{"id": "c1", "video": "in/c1.mp4", "prompt": "prompts/ext.txt", "images": ["style.jpg"]}, ...]
-(see magi_batch.example.json). Key: $SAND_API_KEY, else ~/.config/sand-ai/key (never printed).
+(see magi_batch.example.json). "prompt" may be a list of files joined in order (a shot's own lines, then a shared
+setting block); "duration" (whole seconds, 4 to 30) replaces the automatic length, which bills stretched seconds. Key: $SAND_API_KEY, else ~/.config/sand-ai/key (never printed).
 Failed or expired items are refunded by Sand AI. Submitting spends money: it refuses when spec.json.batch exists.
 `wait` exits 2 when the batch is paused (insufficient credits) with nothing running: top up, then run it again.
 """
@@ -70,10 +71,12 @@ def submit(spec_path):
         raise SystemExit("spec ids must be unique and contain no '/'")
     cache, lines = {}, []
     for item in spec:
-        parts = [{"type": "text", "text": pathlib.Path(item["prompt"]).read_text().strip()},
+        prompts = item["prompt"] if isinstance(item["prompt"], list) else [item["prompt"]]
+        text = "\n\n".join(pathlib.Path(p).read_text().strip() for p in prompts)
+        parts = [{"type": "text", "text": text},
                  {"type": "reference_video", "video": {"assetId": upload(padded(item["video"]), cache)}}]
         parts += [{"type": "reference_image", "image": {"assetId": upload(i, cache)}} for i in item.get("images", [])]
-        body = {"model": "magi-2", "duration": -1, "aspectRatio": item.get("ratio", "9:16"), "generateAudio": False,
+        body = {"model": "magi-2", "duration": item.get("duration", -1), "aspectRatio": item.get("ratio", "9:16"), "generateAudio": False,
                 "enhancePrompt": False, "seed": item.get("seed", 20261212), "parts": parts}
         lines.append(json.dumps({"custom_id": item["id"], "body": body}))
         print("uploaded", item["id"], flush=True)
