@@ -115,6 +115,7 @@ describe('send guards', () => {
     expect(checkSend(store, { chat: GROUP, recipient: 'Someone else', text: 'ok', afterMessage: 'M2' })).toHaveProperty('error', expect.stringContaining('does not match'))
     expect(checkSend(store, { chat: GROUP, text: '  ' })).toHaveProperty('error')
     expect(checkSend(store, { chat: GROUP, text: 'x'.repeat(65537) })).toHaveProperty('error', expect.stringContaining('over 65536'))
+    expect(checkSend(store, { chat: GROUP, recipient: 'Dev group', text: 'x'.repeat(65536), afterMessage: 'M2' })).toEqual({ jid: GROUP, label: 'Dev group', newest: 'M2' })
   })
 
   test('a phone number with no stored chat is a first message, a name with no chat is still refused', () => {
@@ -245,6 +246,8 @@ describe('editing and deleting your own messages', () => {
   test('a recent own text message can be edited, with the old and new text checked', () => {
     expect(checkChange(store, { chat: GROUP, id: 'E1', text: 'baru', was: excerptOf(store.ownMessage(GROUP, 'E1')!), recipient: 'Dev group' }, 'edit', NOW)).toHaveProperty('row.id', 'E1')
     expect(checkChange(store, { chat: GROUP, id: 'E1', text: 'lama' }, 'edit', NOW)).toHaveProperty('error', expect.stringContaining('same'))
+    expect(checkChange(store, { chat: GROUP, id: 'E1', text: 'x'.repeat(65537) }, 'edit', NOW)).toHaveProperty('error', expect.stringContaining('over 65536'))
+    expect(checkChange(store, { chat: GROUP, id: 'E1', text: 'x'.repeat(65536), was: excerptOf(store.ownMessage(GROUP, 'E1')!), recipient: 'Dev group' }, 'edit', NOW)).toHaveProperty('row.id', 'E1')
     expect(checkChange(store, { chat: GROUP, id: 'E1', text: 'baru', was: 'bukan itu' }, 'edit', NOW)).toHaveProperty('error', expect.stringContaining('no longer reads'))
   })
 

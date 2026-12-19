@@ -57,7 +57,7 @@ export interface Actions {
 
 export const liveActions: Actions = { fetchHistory, downloadMedia, sendText, sendFile, editMessage, deleteMessage }
 
-const SEND_MAX = 65536
+export const SEND_MAX = 65536
 
 const KIND = z.enum(['text', 'image', 'video', 'video note', 'voice note', 'document', 'sticker', 'contact', 'location', 'poll']).optional().describe('Only this kind of message, e.g. "voice note" for the latest voice notes')
 

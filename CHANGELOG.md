@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.593.26
+
+**`whatsapp-mcp` follow-up to the 65,536 limit, from the `/done` review.** `SEND_MAX` is exported from `src/tools.ts` and the `send-self` command in `src/main.ts` imports it instead of repeating the number, so the two cannot drift. `tests/actions.spec.ts` now covers both sides of the cap for `checkSend` (65,536 accepted) and the edit check (65,536 accepted, 65,537 refused); 1.593.25 claimed both sides for all three paths but only `checkSelfSend` had them.
+
 ## 1.593.25
 
 **`whatsapp-mcp` text limit raised from 1000 to 65,536 characters, so one note goes out as one message.** From the 20/12/2026 session where a four-part summary to a client went out as four messages and Syafiq asked "why u cant do all in 1 part": 1000 was the tool's own cap (kept so the phone approval prompt stays readable), not WhatsApp's. `SEND_MAX` in `tools/whatsapp-mcp/src/tools.ts` now drives `message_send_preview`, `message_send`, the edit check and `send_to_self` at 65,536, the figure a third-party guide gives for the normal app (no official WhatsApp page found; the 4,096 business-API figure applies to that API, not a linked personal account). The `send-self` command slices at the same number. Tool descriptions, the server's README and CLAUDE.md, `tasks/server/current.md` and `casual-message` say 65,536; `tests/actions.spec.ts` checks both sides of the cap (75 tests pass, typecheck clean). A very long message is a long approval prompt on the phone. The running MCP server keeps the old limit until it reconnects. If WhatsApp refuses a long message, lower `SEND_MAX`.
