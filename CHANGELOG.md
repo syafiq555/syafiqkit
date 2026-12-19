@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.593.29
+
+**`motion-clip` restyle: the corrected direction prompt was tested, and `magi_batch.py` refuses a bad `duration` before spending.** From the 20/12/2026 /done review. `references/exact-motion-restyle.md` said whether the corrected prompt (labelled front, side, rear and plate references, direction in positive words) fixes low side views was untested; the parking p3 run tested it: a high three-quarter reversing shot still came back turned round and a street shot was recomposed, while every top-down shot kept direction, so the note now says to plan a must-hold shot top-down. The Runway negative-phrasing claim now quotes and links its Gen-4 guide. `magi_batch.py submit` stops with a message when a spec's `duration` is not a whole number from 4 to 30, before any upload.
+
 ## 1.593.28
 
 **`motion-clip` `references/exact-motion-restyle.md`: two restyle claims measured on the 20/12/2026 parking film.** Joining six top-down shots into one 28 s timed MAGI-2 prompt drifted twice (shots starting early, a parked car still on the road, the camera zoomed in on two shots), while every shot sent alone held framing and timing, so shots that must match their render go one per generation. A set `duration` still rounds up to Sand AI's 0.96 s grid (4 got 4.24, 5 got 5.2, 7 got 7.12, 28 got 28.24), so it saves money only under about 4.2 s; the 1.593.23 "should stop the stretching, untested" line is replaced.

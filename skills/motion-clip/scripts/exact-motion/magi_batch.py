@@ -69,6 +69,9 @@ def submit(spec_path):
     ids = [i["id"] for i in spec]
     if len(ids) != len(set(ids)) or any("/" in i for i in ids):
         raise SystemExit("spec ids must be unique and contain no '/'")
+    bad = [i["id"] for i in spec if "duration" in i and not (type(i["duration"]) is int and 4 <= i["duration"] <= 30)]
+    if bad:
+        raise SystemExit(f"duration must be a whole number of seconds from 4 to 30: {', '.join(bad)}")
     cache, lines = {}, []
     for item in spec:
         prompts = item["prompt"] if isinstance(item["prompt"], list) else [item["prompt"]]
