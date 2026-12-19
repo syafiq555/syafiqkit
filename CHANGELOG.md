@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.593.15
+
+**`/motion-clip`'s SKILL.md is back under the 5,000-token re-attach limit.** 1.593.14's teaching-film pointer pushed it to 5,049 tokens, so its last lines would drop after compaction; the pointer now joins the existing `brief-research.md` anchor list in a few words.
+
 ## 1.593.14
 
 **`/motion-clip` teaches a physical skill instead of only showing it, and gains a reusable controls panel.** On 19/12/2026 a 60 s hill-start film needed two user corrections before it taught: "animate how the driver reacts, as if they are driving", then "research how to best help students understand". The brief now has a teaching-film section (`brief-research.md#teaching-film`, one pointer line in step 1): research learners' stuck points in the audience's language before the storyboard; film from the doer's seat; short numbered chunks split where the idea changes (segmenting d = 0.35 transfer, 0.42 retention, Castro-Alonso et al. 2021); light only the control in use; show a mistake only with its reason; end on a recap; state each step's goal in the viewer's words before its cue. The brief's cited Narciss and Alemdag 2025 paper is a commentary reporting conflicting findings, not a meta-analysis with a small effect, so the section says that and quotes no effect size. New optional post-pass `scripts/exact-motion/controls_panel.py` (with `controls_panel.example.json`) draws pedals that fill by press depth, a manual H-gate or automatic PRND, a handbrake, a horn pill and a clutch glow ring over `voice_cut.py`'s frames, keyed to spoken phrases and dimming every control not in `on`; position, size, labels and colours are in the JSON. Run it between `voice_cut.py` and the mux (`exact-motion-restyle.md#controls-panel`); it refuses a second run on the same frames. No update step: `claude plugin update syafiqkit@syafiqkit`.
