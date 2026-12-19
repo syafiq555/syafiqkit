@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.593.27
+
+**`casual-message` `references/structured-messages.md`: in an ask list to a client, each label opens with one line of what the sender's side already holds, never a recap of what the client said.** From 20/12/2026, when a four-section WhatsApp summary to a client that began each section with the client's own scheduling rules was called "jumbled" and had to be reworded into one message. Added to the existing "list of several questions to one client" paragraph; no other file asserts it.
+
 ## 1.593.26
 
 **`whatsapp-mcp` follow-up to the 65,536 limit, from the `/done` review.** `SEND_MAX` is exported from `src/tools.ts` and the `send-self` command in `src/main.ts` imports it instead of repeating the number, so the two cannot drift. `tests/actions.spec.ts` now covers both sides of the cap for `checkSend` (65,536 accepted) and the edit check (65,536 accepted, 65,537 refused); 1.593.25 claimed both sides for all three paths but only `checkSelfSend` had them.
