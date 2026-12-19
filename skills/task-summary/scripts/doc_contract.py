@@ -14,7 +14,10 @@ folder; catches a pointer that lost its '../<folder>/' prefix when a line moved 
 or a row or mix-up line naming a folder that is gone. Passing one feature folder or doc whose domain has three or more
 folders and no index is also an error: the session writing there builds the index in the same pass.
 Quick Start lines inside code fences are not counted as lines, but do count toward its size.
-Warnings (exit 0): a Quick Start over 4 KB, which is a second body however few lines it has, and a domain of three
+Warnings (exit 0): a Quick Start over 4 KB, which is a second body however few lines it has; a current.md or
+decisions file of 8 KB or more averaging over 150 bytes a line (dense rows a line count hides); a Last Session of
+more than two lines, or of two lines carrying more than one date (a diary git log already keeps); a Next Steps
+with four or more lines that route open items to a decisions file instead of listing them; and a domain of three
 or more folders with no index yet, when the whole domain is passed.
 
 Companion mode, for a CLAUDE.md that routes to companion files through backticked pointers:
@@ -48,6 +51,12 @@ from pathlib import Path
 QS_LINES = 15
 QS_WARN_BYTES = 4000
 DOC_BYTES = 40 * 1024
+DENSE_BYTES_PER_LINE = 150
+DENSE_MIN_BYTES = 8 * 1024
+LAST_SESSION_LINES = 2
+ROUTE_ONLY_LINES = 4
+ROUTE_ONLY = re.compile(r'^\s*(?:-\s*)?(?:\*\*)?(?:Detail|Details|Full text|See)\b[^.]*\bdecisions/|in the detail file', re.IGNORECASE)
+DATE_TOKEN = re.compile(r'\b(?:\d{1,2}/\d{1,2}(?:/\d{2,4})?|\d{4}-\d{2}-\d{2})\b')
 FENCE_OPEN = re.compile(r'^[ \t>]*(`{3,}|~{3,})(.*)$')
 H2 = re.compile(r'^## ')
 REL_LINK = re.compile(r'(?<![\w./])((?:\.\./)+)([A-Za-z0-9_-](?:[A-Za-z0-9_.-]*[A-Za-z0-9_-])?)(?=/|[)\s`\'",;:#?.]|$)')
@@ -189,9 +198,40 @@ def check_doc(path, errors, warnings):
     elif '; not here:' not in domain:
         errors.append(f'{path}: Domain line lacks "; not here: <topic> → <folder>"')
     check_links(path, lines, inside, errors)
+    check_density(path, raw, warnings)
+    check_last_session(path, body, warnings)
+    check_next_steps_routing(path, body, warnings)
     for decision in sorted(path.parent.glob('decisions/*.md')):
-        decision_lines = decision.read_text(encoding='utf-8').split('\n')
+        decision_raw = decision.read_text(encoding='utf-8')
+        decision_lines = decision_raw.split('\n')
         check_links(decision, decision_lines, fenced_lines(decision_lines), errors)
+        check_density(decision, decision_raw, warnings)
+
+
+def check_density(path, raw, warnings):
+    size = len(raw.encode('utf-8'))
+    lines = raw.count('\n') + 1
+    if size >= DENSE_MIN_BYTES and size / lines > DENSE_BYTES_PER_LINE:
+        warnings.append(f'{path}: dense, {size // lines} bytes a line ({size:,} bytes in {lines} lines, over ~{DENSE_BYTES_PER_LINE}); run condense-task-doc unless it is a verbatim copy')
+
+
+def check_last_session(path, body, warnings):
+    heading = next((h for h in body if h.startswith('## Last Session')), None)
+    if heading is None:
+        return
+    kept = [line for line, fenced in body[heading] if not fenced and line.strip() and line.strip() != '---']
+    dates = {d for line in kept for d in DATE_TOKEN.findall(line)}
+    if len(kept) > LAST_SESSION_LINES or (len(kept) > 1 and len(dates) > 1):
+        warnings.append(f'{path}: Last Session has {len(kept)} lines and {len(dates)} dates; keep one line of the current state, move lasting facts to their sections, and leave history to git log')
+
+
+def check_next_steps_routing(path, body, warnings):
+    heading = next((h for h in body if h.startswith('## Next Steps')), None)
+    if heading is None:
+        return
+    routing = [line for line, fenced in body[heading] if not fenced and ROUTE_ONLY.search(line)]
+    if len(routing) >= ROUTE_ONLY_LINES:
+        warnings.append(f'{path}: Next Steps has {len(routing)} lines that send the reader to a decisions file for open items; list each open item as its own line here')
 
 
 def check_links(path, lines, inside, errors):

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.593.31
+
+**`doc_contract.py` now warns on the three habits that slow an AI reader down: dense docs, a Last Session diary, and open items kept in a decisions file.** From 20/12/2026 research (Anthropic's Claude Code memory docs keep CLAUDE.md "under 200 lines" because longer files "reduce adherence"; its long-running agent harness hands off through a progress file plus git history; forum users report end-of-session notes piling into dozens of files). Three new warnings (exit code unchanged): a current.md or decisions file of 8 KB or more averaging over 150 bytes a line (task-summary already sent such files to condense-task-doc, but the checker only measured 40 KB, so a 39 KB doc at 189 bytes a line passed clean); a Last Session of more than two lines, or two lines with more than one date; a Next Steps with four or more lines routing open items to a decisions file. The rule that Last Session is one section, not a log, was already in task-summary and still broken, so the checker `/done` runs now carries it, and the template, task-summary and condense-task-doc say "one line of current state" instead of "up to 5 bullets".
+
 ## 1.593.30
 
 **`motion-clip` exact-motion: overlays pinned to the scene, and a group colour-match, lifted from the 20/12/2026 parking film.** `project_points.py` (`write_projection`, imported in a Blender scene script) records where 3D points land on screen each frame; `draw_sight.py` draws a sight-line cone (an eye point to a mark) over `voice_cut.py`'s frames from that record, matched to each shot's clip window, so a guide follows the car without being restyled; `grade_groups.py` colour-matches restyled clips by group with `huesaturation` passes per colour range, pulling grass together while the road and car keep their colour. `references/exact-motion-restyle.md` gains § Overlays pinned to the scene and a line under Colour.

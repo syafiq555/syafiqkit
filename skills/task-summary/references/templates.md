@@ -282,7 +282,7 @@ Split axis and columns follow the same judgement as Gotchas above (symptom/cause
 
 ## Last Session
 
-- [≤5 bullets, ≤2 lines each, ONE session only — overwritten each session, never appended]
+[One line: what the last session left changed and the commit it ended on. Overwritten each session; dated history is git log, lasting facts go to their sections]
 
 ---
 
