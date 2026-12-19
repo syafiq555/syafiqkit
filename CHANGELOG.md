@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.593.20
+
+**`refresh-instructions/SKILL.md` back under the 5,000-token re-attach limit.** 1.593.19's Pass 3 restore guard pushed it to 5,129 tokens; the incident detail moved to `references/process-details.md` § Pass 3 undoing the condense, leaving a one-sentence rule and a pointer.
+
 ## 1.593.19
 
 **`refresh-instructions` guards Pass 3 against undoing the condense, and `condense-task-doc` says every run is the full pass.** From the 19/12/2026 customer-replies refresh. Haiku unhobble agents told to "restore what a reader would miss" put back receipt numbers, closed-item times, backup names and a dead pointer on two dated-record files (+963 B and +1.5 KB); both went back to the pre-Pass-3 snapshot by hand. Pass 3's brief now names the facts to check, never restores dated evidence of closed items, and the manager reverts growth on a file whose unhobble found nothing to convert. Separately, a bare condense on a doc under budget stopped at its one over-limit section; the user's "every time i run that's what i expect" is now a line at the top of the skill: row-existence pass on every row and the set's `decisions/` files each run.
