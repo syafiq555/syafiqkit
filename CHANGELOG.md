@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.593.22
+
+**`motion-clip` `references/exact-motion-restyle.md`: restyle prompts and Sand AI results, from the 19/12/2026 parking film.** Paint the plain render in the target colour and name it flat and saturated (pointing at a reference photo returned a dark steel blue car in all 18 shots); name flat areas as flat (top-down grass came back blotchy); prompts as a verb plus the change, no mood words (Runware's MAGI-2 and restyle guides, MAGI-2's own i2v template); squeeze each batch result back to its input length (results are at least 5.2 s in about 0.96 s steps with the motion stretched); Generation History shows one row per shot; check motion at half size (Eevee 810x1440 about 1.25 s a frame); cut a free draft from the plain renders before paying for the restyle.
+
 ## 1.593.21
 
 **`refresh-instructions/SKILL.md` wording tightened until the whole file fits the 5,000-token re-attach limit.** 1.593.20 left it 60 tokens over (5,060); a few phrases in the Pass 3 restore line, the router row, the density row and the "don't skip a pass" paragraph were shortened with the same rules.
