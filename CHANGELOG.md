@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.593.30
+
+**`motion-clip` exact-motion: overlays pinned to the scene, and a group colour-match, lifted from the 20/12/2026 parking film.** `project_points.py` (`write_projection`, imported in a Blender scene script) records where 3D points land on screen each frame; `draw_sight.py` draws a sight-line cone (an eye point to a mark) over `voice_cut.py`'s frames from that record, matched to each shot's clip window, so a guide follows the car without being restyled; `grade_groups.py` colour-matches restyled clips by group with `huesaturation` passes per colour range, pulling grass together while the road and car keep their colour. `references/exact-motion-restyle.md` gains § Overlays pinned to the scene and a line under Colour.
+
 ## 1.593.29
 
 **`motion-clip` restyle: the corrected direction prompt was tested, and `magi_batch.py` refuses a bad `duration` before spending.** From the 20/12/2026 /done review. `references/exact-motion-restyle.md` said whether the corrected prompt (labelled front, side, rear and plate references, direction in positive words) fixes low side views was untested; the parking p3 run tested it: a high three-quarter reversing shot still came back turned round and a street shot was recomposed, while every top-down shot kept direction, so the note now says to plan a must-hold shot top-down. The Runway negative-phrasing claim now quotes and links its Gen-4 guide. `magi_batch.py submit` stops with a message when a spec's `duration` is not a whole number from 4 to 30, before any upload.
