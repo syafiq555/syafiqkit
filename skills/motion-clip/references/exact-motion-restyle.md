@@ -38,6 +38,17 @@ The cues give a whoosh per cut, a chime per banner, an alert per red banner, and
 
 Measured on one film, a 77 s Malay explainer (27 shots, 13/12/2026): swapping the voice moved all 27 cuts with no plan edits.
 
+## Controls panel over the cut {#controls-panel}
+
+For a film that teaches a vehicle's controls (pedals, gear, handbrake, horn), `controls_panel.py` is an optional post-pass over `voice_cut.py`'s frames: it draws a panel whose pedals fill by press depth, a manual H-gate or automatic PRND, a handbrake that goes up or down, a horn pill and a glow ring on the clutch, with its state keyed to spoken phrases, and dims every control not listed in `on`. Shots are matched by their plan `at` string; a key's time is seconds from the shot's start or a phrase heard after it (`a|b` accepts either wording), so a re-recorded voice moves the panel too. Panel position and size (`box`), `labels` in the film's language, colours and an optional `ring` per shot live in the JSON; `controls_panel.example.json` lists every key, and the script's header says what each state value does.
+
+```
+python3 voice_cut.py plan.json out
+python3 $SK/exact-motion/controls_panel.py panel.json plan.json out
+```
+
+Run it between `voice_cut.py` and the ffmpeg mux. It edits `f_*.jpg` in place, so it refuses a second run until `voice_cut.py` has re-rendered; the horn and caption pills sit above the box, so leave room there. Teaching rationale: 📖 `brief-research.md#teaching-film`.
+
 ## Shot grammar for a manoeuvre {#shot-grammar}
 
 From the reference explainer page and film-coverage research (12/12/2026):

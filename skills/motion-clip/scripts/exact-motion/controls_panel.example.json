@@ -1,0 +1,13 @@
+{
+  "fps": 30,
+  "size": [1080, 1920],
+  "box": [60, 1170, 1020, 1500],
+  "labels": {"clutch": "CLUTCH", "brake": "BRAKE", "gas": "GAS", "gear": "GEAR", "handbrake": "HANDBRAKE", "hb_up": "UP", "hb_down": "DOWN", "horn": "HORN!"},
+  "shots": {
+    "first words of the hook": {"keys": [[0, {"clutch": 0.5, "gas": 0.35, "gear": "1", "hb": false, "on": ["clutch", "gas", "gear"], "ease": 0.01}]]},
+    "step one": {"keys": [[0, {"clutch": 1, "gas": 0, "on": ["clutch"]}], ["pull the handbrake", {"hb": true, "on": ["hb"]}], ["press the horn", {"horn": true, "on": []}]]},
+    "step two": {"keys": [[0, {"horn": false, "clutch": 0.5, "ease": 1.6, "on": ["clutch"]}], ["the car shakes", {"glow": true}], ["release the handbrake", {"hb": false, "glow": false, "on": ["hb"]}]],
+                 "ring": {"last": 0.7, "xy": [520, 1010], "text": "LOOK HERE"}},
+    "the automatic car": {"keys": [[0, {"auto": true, "gear": "P", "clutch": 0, "brake": 1, "gas": 0, "hb": true, "on": [], "ease": 0.01}], ["select drive", {"gear": "D", "on": ["gear"]}]]}
+  }
+}
