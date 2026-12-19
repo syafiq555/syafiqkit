@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.593.16
+
+**`/motion-clip`'s SKILL.md under 5,000 tokens for real.** 1.593.15 left it at 5,005; the shape-picks pointer is now its anchor alone.
+
 ## 1.593.15
 
 **`/motion-clip`'s SKILL.md is back under the 5,000-token re-attach limit.** 1.593.14's teaching-film pointer pushed it to 5,049 tokens, so its last lines would drop after compaction; the pointer now joins the existing `brief-research.md` anchor list in a few words.
