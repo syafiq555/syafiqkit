@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.593.19
+
+**`refresh-instructions` guards Pass 3 against undoing the condense, and `condense-task-doc` says every run is the full pass.** From the 19/12/2026 customer-replies refresh. Haiku unhobble agents told to "restore what a reader would miss" put back receipt numbers, closed-item times, backup names and a dead pointer on two dated-record files (+963 B and +1.5 KB); both went back to the pre-Pass-3 snapshot by hand. Pass 3's brief now names the facts to check, never restores dated evidence of closed items, and the manager reverts growth on a file whose unhobble found nothing to convert. Separately, a bare condense on a doc under budget stopped at its one over-limit section; the user's "every time i run that's what i expect" is now a line at the top of the skill: row-existence pass on every row and the set's `decisions/` files each run.
+
 ## 1.593.18
 
 **`voice_cut.py` warns when a clip is stretched to a different speed.** On 19/12/2026 a 27-shot film silently played clips up to 6.8x fast or 4x slow because each clip's `from`/`to` window is stretched to its shot's length; viewers felt it as skipping, and the reference's "pick a window as long as the shot" had not been followed. After shot timings are known the script prints one stderr line per clip shot outside 0.67 to 1.5x (shot index, `at` phrase, window, shot length, speed, suggested `to`) and a count; rendering continues unless `"strict_speed": true` in the plan or `STRICT_SPEED=1` is set, which exits non-zero. Stills are exempt, and a freeze shows one frame so it has no window to stretch. `exact-motion-restyle.md` names the warning where it says to pick a window; `voice-captions-backgrounds.md#images` records that Cloudflare FLUX refused four two-car-close prompts and drew merged cars when one passed, so such shots are built in Blender and restyled. No update step: `claude plugin update syafiqkit@syafiqkit`.

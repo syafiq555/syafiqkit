@@ -10,6 +10,8 @@ description: >
 
 Fewest tokens for the same or better meaning, never fewer at the cost of meaning (📖 `../_shared/references/writing-style.md`). Maximum signal-to-noise: a cold-start agent should be able to read the doc in under 2 minutes and act correctly. A line earns its place only after checking that nothing load-bearing left with its bytes, never instead of that check.
 
+**Every run is the full pass (the user, 19/12/2026: "every time i run that's what i expect").** A doc under its size budget still gets step 4's row-existence pass on every Gotchas, Decisions and Next Steps row, and the set's `decisions/` files; stopping at the one over-limit section, then offering the rest, is the failure. **Tell: your report says "nothing else needs it" and you read sections by size, not row by row.**
+
 **This skill is the single source of truth for task-doc size and cut/keep policy**: thresholds, budgets a doc declares for itself, the split-into-`decisions/<theme>.md` decision, and every cut/keep rule. `claude-md-pruner` (legacy name; it prunes task docs too) delegates sizing verdicts here; its own lane is staleness checked against the live codebase, which this skill does not do. CLAUDE.md files use `condense-claude-md`.
 
 ## The Underlying Principle
