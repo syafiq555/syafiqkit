@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.593.33
+
+**A haiku research brief now keeps a status taken from a note beside the person's own chat line.** From the 20/12/2026 azlan-drive-agent session: an agent read follow-up notes ("kursus ... result not recorded") as computer-test results for five students who had only done the one-day KPP01 course, and the client was asked for results that did not exist. The research paragraph in `haiku` now says a status read from a note, tracker cell or follow-up row is reported with the person's own chat or record line, and a word like "result", "test" or "passed" is checked against it first.
+
 ## 1.593.32
 
 **`doc_contract.py`'s new warnings stop firing on the wrong lines.** From the 20/12/2026 /done review of 1.593.31. The routing warning counted a real open item that merely said "in the detail file", so it could fire on a doc that lists everything: it now counts only non-checkbox "Detail"/"Full text" lines and warns only when the decisions files they name hold more open `- [ ]` items than Next Steps lists (it fires on the 19/12 customer-desk doc, 47 listed against 55, and on none of today's docs). The Last Session date count read scores like "18/18" and one date written two ways as several dates: dates are now day and month pairs with real ranges. Task-summary and its template no longer send a completed item or a list of commit hashes to Last Session, since it is one line.
