@@ -148,7 +148,8 @@ describe('freshness', () => {
     expect(freshness(store, undefined, now)).not.toContain('reached the phone but not this store')
     ingestChats(store, [{ id: PN, conversationTimestamp: now - 600 }])
     const line = freshness(store, undefined, now)
-    expect(line).toContain('reached the phone but not this store: B114 Faiz')
+    expect(line).toContain('B114 Faiz')
+    expect(line).toContain('reached the phone but not this store')
     expect(line).not.toContain('MT Dev')
   })
   test('a failed sync says newer messages may be missing', () => {

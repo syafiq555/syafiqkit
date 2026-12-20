@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.593.51
+
+**WhatsApp waits for a resend only when a new unreadable message arrived, and the missed-chat warning says it can be a pin.** Review fixes to 1.593.49. Restart the WhatsApp MCP servers (`/mcp` reconnect) to load them.
+- `whatsapp-mcp` sync: the 15 s wait now starts only when a placeholder was newly stored. A decrypt failure on a status update, a newsletter or a stub already stored used to cost every sync about 12 s.
+- `whatsapp-mcp` freshness line: a chat named as active after its newest stored message now reads "probably", since a pinned message also moves a chat's time and is not stored.
+- `missedChats` drops a redundant check (behaviour unchanged).
+
 ## 1.593.49
 
 **WhatsApp no longer loses a message it could not decrypt, and every read names a chat whose newest message never arrived.** Found 20/12/2026: a student's 20:12 question sat on the phone while the store, and every check built on it, said nothing was waiting. Update with `claude plugin update syafiqkit@syafiqkit`, then restart the WhatsApp MCP servers (`/mcp` reconnect) to load it.

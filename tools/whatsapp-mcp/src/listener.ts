@@ -151,8 +151,9 @@ export async function runListener(o: ListenerOptions): Promise<ExitReason> {
         sock.ev.on(
           'messages.upsert',
           guard('messages', ({ messages }) => {
-            ingestMessages(o.store, messages as never[])
-            if ((messages as Loose[]).some(isUnreadableStub)) o.onUnreadable?.()
+            const stubs = (messages as Loose[]).filter(isUnreadableStub)
+            ingestMessages(o.store, (messages as Loose[]).filter((m) => !isUnreadableStub(m)) as never[])
+            if (ingestMessages(o.store, stubs as never[]) > 0) o.onUnreadable?.()
           }),
         )
         sock.ev.on('messages.update', guard('edits', (updates) => void ingestEdits(o.store, updates as never[])))
