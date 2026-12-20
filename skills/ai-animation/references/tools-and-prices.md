@@ -1,0 +1,49 @@
+# Tools and prices {#tools}
+
+Every figure below is dated. Re-read the source on the day you quote; vendors retire models and change credit costs monthly (Google retired Veo 3.1 Fast and Quality in Flow on 05/12/2026).
+
+## Google Flow {#flow}
+
+Read 21/12/2026 from https://support.google.com/flow/answer/16526234 (Google's credits page).
+
+- **Credits**: everyone gets 50 a day; Google AI Plus adds 200 a month, Pro 1,000, Ultra 10,000 to 25,000. Daily credits expire at the end of the day and monthly ones at the end of the cycle; neither rolls over.
+- **Omni Flash 1.2**: 1 credit a second at 360p, 3 at 720p, for clips up to 10 s. Seconds 11 to 15 (subscribers only) cost double: 2 and 6.
+- **Upscale to 720p or 1080p: 0 credits for clips of 1 to 10 s** (subscribers only, any paid plan), then 1 credit a second past 10 s.
+- **Veo 3.1 Lite**: 10 credits for a 4, 6 or 8 s clip at 720p (5 on Ultra).
+- Plan prices, Malaysia App Store (https://costgoat.com/pricing/google-flow, updated 01/12/2026): Plus RM23.99, Pro RM97.90 a month. Check your own country's row there.
+
+**Cheapest route**: generate every clip at 360p and 10 s or less, then upscale for free. A finished minute is six 10 s clips; at three generations per kept clip (`finishing.md#yield`) that is about 180 credits, so Plus (about 1,700 credits a month with the daily ones) covers about 9 finished minutes if you generate on most days. Character-sheet stills cost no video credits. Upscale sharpness from 360p is untested: if it is not good enough, draft at 360p and make only the final at 720p (3 credits a second, three times the 360p cost).
+
+**At 720p** (if the 360p upscale is not sharp enough): about 540 credits a finished minute, so Plus carries about 3 finished minutes and Pro (RM97.90, about 2,500 credits with the daily ones) about 4.5. Re-check the price list against this before quoting more than Plus carries.
+
+**Limits**: no API, so every clip is made by hand in the browser, and its Upload opens a system file picker an agent cannot drive. Non-subscribers may be blocked from video around 2 to 5 PM UTC.
+
+## Seedance 2.5 (ByteDance) {#seedance}
+
+- **What it adds**: one take up to 30 s with a timed shot list inside the prompt, up to 30 reference images, 10 videos and 10 audio clips, extension from a clip's last 30 s up to 120 s, native audio, a 480p draft mode, first and last frame control, and a 3D blockout as a reference whose paths and camera it keeps (https://fal.ai/seedance-2.5, read 21/12/2026; vendor claims, untested here).
+- **fal**: Seedance 2.5 is early access there, and its terms say you serve business customers only and pass an `end_user_id` (https://fal.ai/models/bytedance/seedance-2.5/pricing, read 21/12/2026). Listed per second: 480p US$0.2205, 720p US$0.473, 1080p US$1.164; Flash 480p US$0.1345, 720p US$0.3024.
+- **Segmind**: no waitlist, US$0.1065 a second at 480p and US$0.2389 at 720p; a tester's five clips billed within 0.7% of that, and each response carries an `x-cost` header with the exact charge (https://blog.segmind.com/seedance-2-5-api-pricing-5-clips-tested-real-costs/, read 21/12/2026). Failed validation costs nothing.
+- **Seedance 2.0 on fal** (no waitlist): 720p US$0.30, 1080p US$0.68 a second, 4 to 15 s clips (https://fal.ai/models/bytedance/seedance-2.0/image-to-video, read 21/12/2026).
+- A Seedance 2.6 appears in BytePlus's docs menu and invideo's model list (21/12/2026), as does Kling 4.5; neither priced here yet.
+
+**A finished minute** on Segmind straight at 720p, three generations per kept shot: about US$43 (180 s x US$0.2389). Drafting at 480p first lowers it only for shots that would otherwise be rejected (`finishing.md#draft`).
+
+## Others, for comparison {#others}
+
+- **Kling 3.0**: US$0.40 to 0.53 a 5 s clip on its plans (Standard US$8.80 a month, 660 credits) (https://www.scopeful.org/tools/kling, model prices 14/12/2026).
+- **MAGI-2** (Sand AI): US$0.08 a second at 1080p, US$0.05 by batch, minimum about 5.2 s a clip; the restyle tool in `../../motion-clip/references/exact-motion-restyle.md`.
+- **Dreamina** (ByteDance's own app, Seedance inside): plans from US$15 a month, credits per clip unpublished as of 26/11/2026 (https://www.scopeful.org/tools/dreamina).
+
+## Voice {#voice}
+
+Narration is a separate track, never the video model's speech. ElevenLabs Starter (US$6 a month, first month US$1, commercial use; https://elevenlabs.io/pricing) with `eleven_multilingual_v2` read a Malay script cleanly through the API on 13/12/2026; free Malay voices failed a native listener and carry no confirmed commercial licence. The routes and settings: `../../motion-clip/references/voice-captions-backgrounds.md#voice`. Whoever owns the client relationship listens to the first line before the rest is generated.
+
+## Choosing {#choosing}
+
+| Situation | Route |
+|---|---|
+| Steady 1 to 3 videos a week, low budget | Flow on the cheapest plan with free upscale |
+| Above the plan's monthly capacity | Upgrade the Flow plan first (Pro carries about 13 finished minutes at 360p); Seedance per second only where the client pays its higher cost |
+| A 30 s one-take scene, or you want to script generation end to end | Seedance (API) |
+| Character drifts across 10 s clips in the 30 s test | Seedance with 30 s takes, or add reference stills |
+| A path that must be exact | Neither: `exact-motion-restyle` |

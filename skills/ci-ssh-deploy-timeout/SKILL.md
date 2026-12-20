@@ -5,6 +5,7 @@ description: >
   deploy fails at connect but passes on re-run, even if they never say SSH.
   Phrases: "i/o timeout", "Connection timed out", "deploy keeps timing out", "passes on re-run".
   Check before an IP allowlist, usually wrong.
+disable-model-invocation: true
 ---
 
 # CI SSH Deploy Timeout — Diagnose & Fix

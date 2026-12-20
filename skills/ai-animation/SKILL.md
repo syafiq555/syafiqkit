@@ -1,0 +1,41 @@
+---
+name: ai-animation
+description: >
+  Make a fully AI-generated animated short (story explainer, cartoon series) from text prompts with Google Flow or Seedance, and price it per video for a client. Use whenever someone wants "full animation" like a reference video, or asks which AI video tool or what one video costs. Screen films: motion-clip.
+---
+
+# AI animation
+
+**Step 0, before any tool call: write one text line, `Goal: for [who watches], so they [feel or do]: [the film]`.** If a client has a say, search recorded calls first and write `Calls:` (📖 `../_shared/references/recorded-calls.md`).
+
+A prompt-generated film is cheap per second and expensive in redos, so the work is choosing where the redos happen: in cheap drafts, never in finals. The model draws the pictures and the motion; the edit adds everything that must be exact (words, labels, logo, voice). Two things it cannot do: a precise path (a car through a test manoeuvre, a product turning to a set angle) goes to 📖 `../motion-clip/references/exact-motion-restyle.md`, and real app screens go to `motion-clip`.
+
+## 1. Study the reference
+
+Measure a video the client likes before promising anything (📖 `references/study-the-reference.md`). Its cut count sets your shot length; one consistent world with sharp signage means reference stills or a reference-led model, not raw text-to-video. Say which before quoting.
+
+## 2. Pick the tool by cost
+
+Price per finished minute, not per second: budget about three generations per kept shot, the one published production yield (📖 `references/finishing.md#yield`), and replace it with your own log after the first video. Current routes, their limits and the dated price sources: 📖 `references/tools-and-prices.md`. Prices move monthly, so re-read the vendor page on the day you quote and write the date next to every figure.
+
+The usual answer: a flat plan whose daily free credits cover a steady posting rhythm (Google Flow on the cheapest plan that unlocks its free upscale), with a per-second API (Seedance) for overflow, longer one-take scenes, or work you want to script rather than click.
+
+## 3. Test cheap before quoting
+
+Before the first paid video, make one 30 s scene and look at it at phone size. Flow's free upscale needs a paid plan, so subscribe to the cheapest one first (a month of it costs less than one wrong quote), and spread the test over two days (daily credits plus the plan's monthly ones). Judge what would force a redo in production, mainly whether the character stays the same across clips, the upscaled draft is sharp enough and the camera does what the prompt said. Test with the character sheet from `references/prompt-recipe.md#bible`, since text alone drifts; a text-only run is worth it only to see whether you can skip the sheet. Whatever fails decides the tool, not the price list. Malay or other non-English native speech is unproven on every route: keep narration as a separate voice track (📖 `../motion-clip/references/voice-captions-backgrounds.md#voice-over`) unless the test proves otherwise.
+
+## 4. Write the prompts
+
+Write the script and voice first, shaped for a short explainer (📖 `references/prompt-recipe.md#story`); the shot list hangs on its phrases. Then 📖 `references/prompt-recipe.md` for prompt order, the bible and character sheet, the shot list, camera, chaining and exclusions.
+
+## 5. Generate cheap, finish once
+
+On Flow, 360p plus the free upscale is the route itself. On Seedance a draft is insurance that costs extra when the take was right first time, so draft only shots with something untested (📖 `references/finishing.md#draft`). Chain each clip from the previous clip's last frame, fix a miss the way `references/prompt-recipe.md#fixing` describes, and keep a log of every generation and its cost: it becomes the yield the next quote uses.
+
+## 6. Touch up in the edit
+
+Subtitles, labels, meters, the logo badge, the end card with the client's contact, the voice and the sound mix go on in the edit, where they are exact and reusable across videos. `motion-clip`'s engine and its `voice-captions-backgrounds.md` do this; its 9:16 safe zone applies (📖 `../motion-clip/references/explainer.md`, the safe-zone paragraph). Trimming, joining, grading and loudness: 📖 `references/finishing.md#edit`. Cutting the clips to the narration is `voice_cut.py` (📖 `../motion-clip/references/exact-motion-restyle.md#voice-cut`). Keep every clip, its prompt and its cost in one project folder with a generation log, and deliver by 📖 `../motion-clip/references/deliver.md`.
+
+## 7. Price it for the client
+
+📖 `references/pricing.md`: tool cost per finished minute plus your hours, a list per length, and why per-video prices beat naming the tool. Send the list through `casual-message` or `gchat-format`, in the client's language.

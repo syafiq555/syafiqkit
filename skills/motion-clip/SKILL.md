@@ -20,7 +20,7 @@ Three frames cover most films; the engine needs only pictures and a story:
 
 A page seen *moving* (scroll, a tap, scroll-linked motion), or design options a client picks from, is recorded frame by frame: 📖 `references/website-scroll.md` before the brief.
 
-Not for long teaching videos or editing shot footage. Manoeuvres, animated stills and AI clips cut to a voice: 📖 `references/exact-motion-restyle.md`. Overlays for another video (captions, stickers, titles) are not this output, since every render is an opaque full frame: say so before promising a `motion-clip` result, then 📖 `references/overlay-on-footage.md`. An app not yet built is filmed from the team's design exports, labelled as a preview in the brief, never from UI Claude draws; the exception is a casual announcement from drawn pieces (step 1). Name the missing part rather than improvising.
+Not for long teaching videos or editing shot footage. Manoeuvres, animated stills and AI clips cut to a voice: 📖 `references/exact-motion-restyle.md`. Films drawn wholly from AI prompts: `ai-animation`. Overlays for another video (captions, stickers, titles) are not this output, since every render is an opaque full frame: say so first, then 📖 `references/overlay-on-footage.md`. An app not yet built is filmed from the team's design exports, labelled as a preview in the brief, never from UI Claude draws; the exception is a casual announcement from drawn pieces (step 1). Name the missing part rather than improvising.
 
 ## 0. Check the tools
 

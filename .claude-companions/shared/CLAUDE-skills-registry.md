@@ -35,6 +35,7 @@ These skills accept explicit user command:
 | `sign-pdf` | Sign and date a PDF form with the user's own signature image, after they confirm it; writes a copy, never sends. Certificate signing and form filling are not it |
 | `excalidraw-board` | Task doc or worklist → black-and-white Excalidraw board. Charts are `dataviz` |
 | `motion-clip` | Designed launch, promo, explainer or casual feature-announcement video as code (real screens, or drawn UI pieces for an announcement), storyboard and sound approved first; a launch film for strangers flies one camera through the brand's own approved look, built in approved layers; a vehicle manoeuvre is computed, rendered plain from several cameras and AI-restyled, characters are animated from a still, and a narrated film cuts each shot on a spoken phrase (`references/exact-motion-restyle.md`). Test-run recordings are `setup-playwright` |
+| `ai-animation` | Fully AI-generated animated short (story explainer, cartoon series) from text prompts: study the client's reference reel, pick Google Flow or Seedance by cost per finished minute, a free test first, a fixed bible paragraph plus timed shot list, cheap drafts then one final, words and voice added in `motion-clip`'s edit, and a per-length price list for the client. Exact paths stay on `motion-clip`'s `exact-motion-restyle.md` |
 | `product-still` | Designed still from real captured screens, a branded bar chart from data (`scripts/bar-chart.mjs`), or a designer layout pack PDF of a built site's pages (`scripts/layout-pack.mjs`), rendered to PNG with phone and transparent variants. Video is `motion-clip` |
 | `carousel-builder` | TikTok or Instagram photo carousel as HTML slides rendered to JPEG, with measured safe-zone, cap-height, clipping, font and copy checks that fail the build. One image is `product-still` |
 | `setup-tracker` | Shared tracker sheet for a project or master, built from a JSON config. UAT scripts and huddles are out of scope |
@@ -64,6 +65,7 @@ These skills accept explicit user command:
 | `update-plugin` | Capture plugin learnings and patch SKILL.md files |
 | `setup-project-docs` | Core doc set (PRD, ARCHITECTURE, ARCHITECTURE-ESSENTIALS, CLAUDE/AGENTS), greenfield or by archaeology |
 | `extract-shared-package` | Module two or more apps need → shared package, strangler rollout (typed only) |
+| `ci-ssh-deploy-timeout` | A CI deploy failing at SSH connect but passing on re-run → rule out the allowlist, add connect-only retry (typed only since 1.594.0, to free listing room) |
 | `update-claude-docs` | Create, rewrite or condense CLAUDE.md files |
 | `condense-task-doc` | Condense a bloated task doc; splits over 300 lines or a decisions file over 40 KB |
 | `condense-claude-md` | Condense a bloated CLAUDE.md; removes excess |
@@ -87,6 +89,7 @@ These skills accept explicit user command:
 | `patch-advisory` | A CVE, a vendor or researcher write-up, or a colleague's "patch if got any nginx" / "are we affected by" arrives |
 | `hobby-review` | User reports finishing a book, game, show or hobby item |
 | `motion-clip` | Asked for a launch clip, promo, explainer or reel, or to add music to one, without naming the skill |
+| `ai-animation` | Someone wants "full animation" like a reference reel, a cartoon story series made by an AI video model, or asks which AI video tool to use or what one video costs, without naming the skill |
 | `product-still` | Website or marketing images built from the product's screens are outdated or wanted ("update the images on our site", "feature image", "transparent version", "phone version"), or a client asks for the "skeleton" or layout of the built site for their designers, without naming the skill |
 | `carousel-builder` | Asked for a carousel, photo slides, a swipe or slide post, or to check a slide set's safe zone or text size, without naming the skill |
 | `setup-tracker` | A tracker sheet is asked for or complained about ("set up a tracker", "issue log", "the remarks column is too long", "client can't tell what's waiting on them", "put a gantt chart in the tracker"), or a tracker screenshot arrives. Not a per-person weekly huddle or timesheet |
@@ -101,7 +104,6 @@ These skills accept explicit user command:
 | `function-parameter-limits` | "Too many parameters" or parameter count concerns |
 | `merge-task-docs` | Related task docs in a domain: classify by subsystem boundary, merge, delete sources, reconcile back-references |
 | `sweep-doc-overlaps` | Fleet-wide scan of all `tasks/` domains for cross-domain merge candidates; hands groups to `merge-task-docs` |
-| `ci-ssh-deploy-timeout` | "Deploy keeps timing out" or SSH intermittency in CI |
 | `store-billing` | A build reaches taking payment inside an app (a paywall, a plan, a top-up, "Play billing", a RevenueCat webhook), even when the request names only the screen or the plan |
 | `claude-access` | Someone wants Claude to look things up or act in an app they run ("let Claude read my app", "build an MCP server"), wants a tool added to an existing MCP server or a file handed back as a download link, or a session keeps querying that app's production database for answers |
 | `side-domain` | A side project is asked onto a real address or R2 ("put it on auraa.stream", "move it off sslip.io", "move the photos to R2"), or `ship` verifies a side project still on a temporary host |
