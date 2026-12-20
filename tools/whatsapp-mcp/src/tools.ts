@@ -19,7 +19,18 @@ export function freshness(store: Store, syncError?: string, nowSec = Math.floor(
   const when = syncedAt ? localTime(syncedAt) : 'never'
   const span = messages ? `Stored messages older than ${retentionDays()} days are deleted on purpose (each chat keeps its newest message); the store is complete only for the last ${retentionDays()} days, and its newest message is from ${localTime(newest)}. No hit in older history means nothing is known, not that nothing was said: for one chat's older history call messages_list with fetch.` : 'The store holds no messages yet.'
   const state = syncError ? `Could not sync with WhatsApp just now (${syncError}); showing what the last sync (${when}) stored, so newer messages may be missing.` : syncedAt && nowSec - syncedAt > JUST_SYNCED_SECONDS ? `Synced with WhatsApp at ${when}, ${nowSec - syncedAt} seconds ago; this call did not check again, so a newer message would be missing. Before saying nothing is new, call messages_list with refresh: true.` : `Synced with WhatsApp at ${when}.`
-  return `${state} ${span}`
+  return `${state} ${span}${missedNote(store, nowSec)}`
+}
+
+const MISSED_SHOWN = 5
+const MISSED_WINDOW_SECONDS = 3 * 86400
+
+function missedNote(store: Store, nowSec: number): string {
+  const missed = store.missedChats(nowSec - MISSED_WINDOW_SECONDS)
+  if (!missed.length) return ''
+  const names = missed.slice(0, MISSED_SHOWN).map((c) => `${store.labelOf(c.jid)} (${localTime(c.ts)})`)
+  const more = missed.length > MISSED_SHOWN ? ` and ${missed.length - MISSED_SHOWN} more` : ''
+  return ` WhatsApp showed activity in these chats after their newest stored message, so a message reached the phone but not this store: ${names.join('; ')}${more}. Read them on the phone before saying nothing is waiting there.`
 }
 
 export function messageLine(store: Store, m: MessageRow, withChat = false): string {

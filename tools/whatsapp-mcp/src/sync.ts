@@ -11,6 +11,7 @@ const FETCH_GRACE_SECONDS = 86400
 const MIN_GAP_SECONDS = 120
 const CAP_MS = 40000
 const QUIET_MS = 3000
+const RESEND_WAIT_MS = 15000
 const SEND_SETTLE_MS = 5000
 
 export interface SyncResult {
@@ -74,6 +75,12 @@ export function syncNow(log: (line: string) => void = () => {}): Promise<SyncRes
     const { runListener } = await import('./listener.ts')
     let quiet: ReturnType<typeof setTimeout> | undefined
     let caughtUp = false
+    let waitMs = QUIET_MS
+    const settle = (): void => {
+      if (!caughtUp) return
+      clearTimeout(quiet)
+      quiet = setTimeout(() => controller.abort(), waitMs)
+    }
     try {
       const reason = await runListener({
         store,
@@ -82,8 +89,11 @@ export function syncNow(log: (line: string) => void = () => {}): Promise<SyncRes
         log,
         onCaughtUp: () => {
           caughtUp = true
-          clearTimeout(quiet)
-          quiet = setTimeout(() => controller.abort(), QUIET_MS)
+          settle()
+        },
+        onUnreadable: () => {
+          waitMs = RESEND_WAIT_MS
+          settle()
         },
       })
       if (reason === 'logged-out' || reason === 'refused' || reason === 'replaced') return { ok: false, detail: `WhatsApp session ended (${reason}): run whatsapp-mcp auth again` }

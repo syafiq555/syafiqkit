@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, test } from 'bun:test'
-import { ingestChats, ingestContacts, ingestEdits, ingestMappings, ingestMessages, rowFromMessage } from '../src/ingest.ts'
+import { UNREADABLE, ingestChats, ingestContacts, ingestEdits, ingestMappings, ingestMessages, rowFromMessage } from '../src/ingest.ts'
 import { Store } from '../src/store.ts'
 import { freshness } from '../src/tools.ts'
 
@@ -41,6 +41,20 @@ describe('ingest', () => {
   test('the same message arriving twice is stored once', () => {
     expect(ingestMessages(store, [text('D', PN, 1, 'a')])).toBe(1)
     expect(ingestMessages(store, [text('D', PN, 1, 'a')])).toBe(0)
+  })
+  test('a message that could not be decrypted is kept as a visible placeholder, then filled by the resend', () => {
+    const stub = { key: { id: 'U', remoteJid: PN, fromMe: false }, messageTimestamp: 300, pushName: 'Zuyaa', messageStubType: 2, messageStubParameters: ['No session'] }
+    expect(ingestMessages(store, [stub])).toBe(1)
+    expect(store.messages({ chat: PN, limit: 5 })[0]?.body).toBe(UNREADABLE.body)
+    expect(ingestMessages(store, [text('U', PN, 300, 'lesen saya belum siap lagi ke bang?')])).toBe(1)
+    const [m] = store.messages({ chat: PN, limit: 5 })
+    expect(m?.body).toBe('lesen saya belum siap lagi ke bang?')
+    expect(m?.kind).toBe('text')
+    expect(ingestMessages(store, [stub])).toBe(0)
+    expect(store.messages({ chat: PN, limit: 5 })[0]?.body).toBe('lesen saya belum siap lagi ke bang?')
+  })
+  test('a peer protocol stub is not a placeholder', () => {
+    expect(ingestMessages(store, [{ key: { id: 'P', remoteJid: PN, fromMe: true }, messageTimestamp: 1, messageStubType: 2, category: 'peer' }])).toBe(0)
   })
   test('a group message is attributed to its participant, not the group', () => {
     ingestChats(store, [{ id: GROUP, name: 'MT Dev', conversationTimestamp: 50 }])
@@ -126,6 +140,16 @@ describe('freshness', () => {
     store.setMeta('synced_at', '200')
     expect(freshness(store, undefined, 205)).not.toContain('did not check again')
     expect(freshness(store, undefined, 260)).toContain('60 seconds ago; this call did not check again')
+  })
+  test('a chat active after its newest stored message is named', () => {
+    const now = 10 * 86400
+    ingestContacts(store, [{ id: PN, name: 'B114 Faiz' }])
+    ingestMessages(store, [text('1', PN, now - 3600, 'terima kasih bang'), text('2', GROUP, now - 60, 'ok', { participant: PN })])
+    expect(freshness(store, undefined, now)).not.toContain('reached the phone but not this store')
+    ingestChats(store, [{ id: PN, conversationTimestamp: now - 600 }])
+    const line = freshness(store, undefined, now)
+    expect(line).toContain('reached the phone but not this store: B114 Faiz')
+    expect(line).not.toContain('MT Dev')
   })
   test('a failed sync says newer messages may be missing', () => {
     ingestMessages(store, [text('1', PN, 100, 'hi')])

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.593.49
+
+**WhatsApp no longer loses a message it could not decrypt, and every read names a chat whose newest message never arrived.** Found 20/12/2026: a student's 20:12 question sat on the phone while the store, and every check built on it, said nothing was waiting. Update with `claude plugin update syafiqkit@syafiqkit`, then restart the WhatsApp MCP servers (`/mcp` reconnect) to load it.
+- `whatsapp-mcp` ingest: when this device cannot decrypt a message, Baileys passes on a placeholder with no content and asks the phone to send it again. The tool used to drop anything without content, so the placeholder vanished. It is now stored as `[message not received on this device: read it on the phone]` (kind `unreadable`), so the chat shows the customer spoke last. When the resent copy arrives, it replaces the placeholder in place.
+- `whatsapp-mcp` sync: a sync that meets such a message waits 15 s for the resend instead of disconnecting 3 s after catching up (still inside the 40 s cap).
+- `whatsapp-mcp` freshness line: names up to five chats whose activity time (from WhatsApp's chat list) is more than a minute newer than their newest stored message, in the last 3 days, with "read them on the phone". On the store that missed the 20:12 message, this named exactly that chat. Older gaps (November) are left out, since a reaction can move a chat's time too.
+- Not fixed: messages sent from the phone itself that never reach this device as anything, not even a placeholder (two were missed the same evening). The tool cannot see those. Only the phone can.
+
 ## 1.593.48
 
 **`doc-to-md` stops OCR-ing ordinary pages as "garbled"; WhatsApp downloads stream to disk.** Fixes the two weaknesses a review found in 1.593.47. Restart the WhatsApp MCP server to load the media change.

@@ -5,6 +5,12 @@ type Loose = Record<string, any>
 type Resolve = (jid: string) => string
 
 const SKIPPED_CHATS = ['status@broadcast']
+const CIPHERTEXT_STUB = 2
+export const UNREADABLE = { kind: 'unreadable', body: '[message not received on this device: read it on the phone]' }
+
+export function isUnreadableStub(msg: Loose): boolean {
+  return Number(msg?.messageStubType) === CIPHERTEXT_STUB && !msg?.message && msg?.category !== 'peer'
+}
 
 function pick(primary: string | undefined, alternate: string | undefined, resolve: Resolve): string {
   if (primary?.endsWith('@lid') && alternate && !alternate.endsWith('@lid')) return alternate
@@ -21,7 +27,7 @@ export function rowFromMessage(msg: Loose, resolve: Resolve = (jid) => jid): Mes
   if (!key?.id || !key.remoteJid) return null
   const chat = pick(key.remoteJid, key.remoteJidAlt, resolve)
   if (!chat || SKIPPED_CHATS.includes(chat) || chat.endsWith('@newsletter')) return null
-  const content = describe(msg.message)
+  const content = describe(msg.message) ?? (isUnreadableStub(msg) ? UNREADABLE : null)
   const media = mediaPart(msg.message)
   if (!content) return null
   const fromMe = Boolean(key.fromMe)

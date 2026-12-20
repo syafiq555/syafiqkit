@@ -161,11 +161,28 @@ export class Store {
 
   addMessage(row: MessageRow): boolean {
     const result = this.db
-      .query('INSERT OR IGNORE INTO messages (chat, id, ts, from_me, sender, sender_name, body, kind, raw, quote, edited) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11)')
+      .query(
+        `INSERT INTO messages (chat, id, ts, from_me, sender, sender_name, body, kind, raw, quote, edited) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11)
+         ON CONFLICT(chat, id) DO UPDATE SET body = excluded.body, kind = excluded.kind, raw = excluded.raw, quote = excluded.quote,
+           sender_name = CASE WHEN excluded.sender_name != '' THEN excluded.sender_name ELSE messages.sender_name END
+         WHERE messages.kind = 'unreadable' AND excluded.kind != 'unreadable'`,
+      )
       .run(row.chat, row.id, row.ts, row.fromMe ? 1 : 0, row.sender, row.senderName, row.body, row.kind, row.raw ?? null, row.quote ?? null, row.edited ? '1' : null)
     this.upsertChat(row.chat, null, row.ts)
     if (!row.fromMe && row.senderName) this.upsertContact(row.sender, null, row.senderName)
     return result.changes > 0
+  }
+
+  missedChats(sinceSec: number): { jid: string; ts: number }[] {
+    return this.db
+      .query(
+        `SELECT c.jid AS jid, c.last_ts AS ts FROM chats c
+         WHERE c.last_ts >= ?1 AND c.jid NOT LIKE '%@newsletter' AND c.jid != 'status@broadcast'
+           AND c.last_ts > COALESCE((SELECT MAX(m.ts) FROM messages m WHERE m.chat = c.jid), 0) + 60
+           AND EXISTS (SELECT 1 FROM messages m WHERE m.chat = c.jid)
+         ORDER BY c.last_ts DESC`,
+      )
+      .all(sinceSec) as { jid: string; ts: number }[]
   }
 
   labelOf(jid: string): string {
