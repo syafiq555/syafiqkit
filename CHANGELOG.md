@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.593.44
+
+**`haiku`, `refresh-instructions` and `update-claude-docs` lose duplicated and threshold wording found by a fresh judge.** `haiku`: "100+ items" and "(5 simple, 15 hard)" became judgement, the restating symptom-list sentence went (4,556 tokens). `refresh-instructions`: the over-budget sentence the table already states went, "3 to 5 reader tasks" became "enough to touch each moved rule" (4,923). `update-claude-docs`: the duplicate-check wording stays once, the empty-report sentence lost its script, the agent-edit triggers point at `references/agent-sync.md` (3,737).
+
 ## 1.593.43
 
 **`refresh-instructions` drops two Tell lines that restated their own rule; `update-claude-docs` points at `condense-claude-md` for the size figures instead of copying them.** From a fresh judge's audit of 20/12/2026.

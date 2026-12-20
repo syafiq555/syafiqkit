@@ -68,7 +68,7 @@ Scan for five signal classes:
 - **Rules made FALSE**: work that stales existing instructions. Ask what the docs previously said before the change, then search using those old terms, in the project's derived views (`docs/PRD.md`, `docs/ARCHITECTURE*.md`) as well as CLAUDE.md: a date or status moved only in CLAUDE.md reaches no other step that opens them. A session that only read (a chat, a sheet, an email) stales docs too: a new yearly sheet, a changed owner or a moved id makes every doc naming the old one false, and "derivable" doesn't cover it, since the doc still states the old value.
 - **Machine-local context** — credentials, CLI patterns (3+ reuse), infrastructure handles, routing to `CLAUDE.local.md` rather than CLAUDE.md. Ask **what did I have to know to reach a system this session, that a fresh session would not know?** and answer it by walking the session's actual commands — every host connected to, database queried, container entered, token or path read — since a recipe that worked first time leaves no narrative trace and reads as common knowledge. 📖 `${CLAUDE_SKILL_DIR}/references/local-md-checklist.md` for the item-by-item list and the extraction patterns worth saving verbatim.
 
-The four classes above ask what went WRONG, so working them to exhaustion feels like a finished scan and the fifth never runs. A credential is something that went *right*, so this class sits last, after the list reads as closable. Report it even when empty ("no new machine context: nothing was reached this session that a fresh one couldn't"); an unstated answer looks identical to a skipped step. If the session touched a live system (host, database, container, token or path), the omission matters.
+The four classes above ask what went WRONG, so working them to exhaustion feels like a finished scan and the fifth never runs. A credential is something that went *right*, so this class sits last, after the list reads as closable. Report it even when empty; an unstated answer looks identical to a skipped step. If the session touched a live system (host, database, container, token or path), the omission matters.
 
 When a signal arrives from outside the session (article, vendor guide), search the project's decision records first — a team that met it before will have graded it.
 
@@ -110,11 +110,11 @@ Check whether the project has a `claude-md-pruner` agent. Before spawning: measu
 
 ## 5. Validate
 
-Ask whether removing the entry would let Claude repeat the mistake — if not, delete it. Re-read it against the section you wrote into, not just your own keyword search: a grep tests your phrasing, so an existing rule worded differently appears empty and reads as clearance to add a second copy. 📖 `${CLAUDE_SKILL_DIR}/references/validation-checks.md` for the remaining checks.
+Ask whether removing the entry would let Claude repeat the mistake — if not, delete it. 📖 `${CLAUDE_SKILL_DIR}/references/validation-checks.md` for the remaining checks.
 
 ## 6. Agent Sync
 
-Default: skip, since agents read CLAUDE.md at runtime via Bootstrap. Edit an agent when a false positive repeats, a guard collapses repeatedly, a mistake happens at zero latency, the agent misbehaves, or a sibling repo entry applies. 📖 `${CLAUDE_SKILL_DIR}/references/agent-sync.md`.
+Default: skip, since agents read CLAUDE.md at runtime via Bootstrap. Edit an agent only when one of the signals in the pointer's table fired. 📖 `${CLAUDE_SKILL_DIR}/references/agent-sync.md`.
 
 ## 7. Measure what you wrote (every mode) {#measure}
 
