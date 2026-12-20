@@ -98,7 +98,7 @@ Apply the three gates in order (derivability gates everything, then safety-criti
 
 **Before writing:** read the target for its structure and existing entries, and settle ownership (Policy above). Check for duplicates using the mechanism's and neighbouring section's vocabulary, not your phrasing; a concept already covered shrinks to the new instance plus a pointer. Use `Edit`, never `Write`: `Edit` guards against absent or non-unique anchors.
 
-Keep an entry to the rule plus its single strongest reason — session storytelling belongs in git history. Let the answer pick the form: a mechanism becomes prose; an exact string (command, error, id) stays a table row. 📖 `${CLAUDE_SKILL_DIR}/references/entry-style.md`.
+**The user's words are evidence of what they want, never the text to paste.** A complaint or instruction ("don't be paranoid", "stop asking") is reworded into the judgement it stands for, with its reason, before it is written; pasted as given it becomes one more trip-wire, the shape `unhobble-instructions` exists to undo. Quote the user only in the incident line. Keep an entry to the rule plus its single strongest reason — session storytelling belongs in git history. Let the answer pick the form: a mechanism becomes prose; an exact string (command, error, id) stays a table row. 📖 `${CLAUDE_SKILL_DIR}/references/entry-style.md`.
 
 When replacing an existing rule, replace old text rather than appending — a second warning dilutes what came first. 📖 `${CLAUDE_SKILL_DIR}/references/violations-refinement.md` for escalation guidance.
 

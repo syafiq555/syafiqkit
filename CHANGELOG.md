@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.593.39
+
+**`update-claude-docs` rewords the user's words into judgement before writing them.** On 20/12/2026 "dont be a paranoid" was pasted into the owner's CLAUDE.md as a literal rule plus a Tell, which is the trip-wire patching `unhobble-instructions` later had to undo. The write step now says a complaint or instruction is evidence of what the user wants, not the text to paste: it becomes the judgement it stands for, with its reason, and the user is quoted only in the incident line.
+
 ## 1.593.38
 
 **`haiku` says a brief never overrides the skill it names, and sheds some weight.** From 20/12/2026: two unhobble briefs protected the likeliest cause verbatim and then named the verdict they wanted, so one agent found "no change" and the next could only echo the brief; the fix belongs in the skill, not the brief (the owner: "if something to know, it's the skill itself"). One sentence in "Writing the prompt" now says so. The same refresh moved the SendMessage mechanics to `references/writing-the-prompt.md` (a pointer keeps the trigger), merged the duplicate "one tier up" and multi-file lines, and fixed two slips: "four calls (two agents x two files)" now reads two agents, one per file, and the path-depth check points at the file that covers it (`verifying-a-relocation.md`). 4,909 of 5,000 tokens.
