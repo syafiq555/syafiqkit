@@ -86,6 +86,8 @@ The user, 10/11/2026: "always utilize haiku for this kind of bruteforcing thing 
 
 ## Briefing an agent to message back
 
+The recipient is `main`: the session's own name and id are rejected from inside the agent, and the error text names `main`. The agent must load `SendMessage` through `ToolSearch` (`select:SendMessage`) first, and it will not message unprompted, so a brief that says only "report at the end" runs to the end. It messages when the sources look thin, the brief looks aimed at the wrong place, or a choice is the user's, and it never waits for a reply on anything it could finish without one. A reply to the agent is a `SendMessage` to its id.
+
 Measured 14/11/2026: a `SendMessage` to `main` from a running agent lands in the parent's context while the agent still runs. A research agent aimed at pages that carried the rule but not the answer spent 31 calls before anyone knew, which is why the brief names the moment to message rather than only a report at the end.
 
 ## Loading a named skill first

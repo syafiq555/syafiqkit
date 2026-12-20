@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.593.38
+
+**`haiku` says a brief never overrides the skill it names, and sheds some weight.** From 20/12/2026: two unhobble briefs protected the likeliest cause verbatim and then named the verdict they wanted, so one agent found "no change" and the next could only echo the brief; the fix belongs in the skill, not the brief (the owner: "if something to know, it's the skill itself"). One sentence in "Writing the prompt" now says so. The same refresh moved the SendMessage mechanics to `references/writing-the-prompt.md` (a pointer keeps the trigger), merged the duplicate "one tier up" and multi-file lines, and fixed two slips: "four calls (two agents x two files)" now reads two agents, one per file, and the path-depth check points at the file that covers it (`verifying-a-relocation.md`). 4,909 of 5,000 tokens.
+
 ## 1.593.37
 
 **An `unhobble-instructions` "well-shaped" verdict now has to show its work.** On 20/12/2026 a dispatched agent called a rule-heavy section "well-shaped, no change" after 7 tool calls and said it never opened the skill's reference files; the skill already said to read them, but a clean verdict and an unread file produced the same report. The verdict now names the paragraph tested against the owner's complaint (when the invocation carries one, such as "stop being paranoid") and quotes one line from each reference opened, and a caller who names the suspect or protects it verbatim has not answered the question: the agent tests that paragraph anyway. `refresh-instructions` is at its 5,000-token limit, so its Pass 3 prompt list did not get a matching line.
