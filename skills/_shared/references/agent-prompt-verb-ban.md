@@ -16,6 +16,8 @@ stash · checkout -- . · reset · clean · restore · commit · push
 
 The first five are repo-wide and destroy uncommitted work that no partition protects — a file slice scopes what an agent *reads*, never what a `git` command it runs *touches*. The last two are outside any review or doc agent's mandate and rewrite shared state.
 
+**Package-manager installs are the same kind of verb for the dependency folder**, so name them too: `npm install`, `npm ci`, `pnpm` (any subcommand, `pnpm exec` included), `yarn`, `composer install`/`update`, `pip install`. `node_modules` and `vendor` are shared like the test database: every build, test copy and peer session links to the one folder. On 21/12/2026 a review agent type-checked with `pnpm exec tsc` in an npm project; pnpm installed itself, swapped `node_modules` for its own symlinks and left `pnpm-lock.yaml` behind, and only `npm ci` restored it. Tell the agent what to run instead: `npx tsc --noEmit`, or the project's own script.
+
 A one-agent dispatch is not safer than a fan-out; the exposure is per-agent, not per-batch. An agent that runs one of these leaves every other check green, because the work it destroyed is exactly the work nothing else was tracking.
 
 This is a **delegation** rule — what you put in a prompt. The superficially similar rule in `diff-ownership.md` and `contested-doc-sections.md` is self-directed (don't run these yourself to clear contested work); both can apply at once and neither implies the other.

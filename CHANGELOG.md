@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.593.53
+
+**The app inspector no longer fails text that sits inside a sideways-scrolling grid, and spawned agents are told not to install packages.** Found 21/12/2026 on a calendar design pass and its `/done`. Update with `claude plugin update syafiqkit@syafiqkit`.
+- `uiux` `app-kit/scripts/lib/probe.mjs`: `edge-text` skips text whose nearest ancestor scrolls sideways and overflows (a week grid, a wide timetable). That text meets the scroller's clip, not the page margin, and moving the page margin only pushed it closer. Text on the page margin still fails as before.
+- Agent briefs (`_shared/references/agent-prompt-verb-ban.md`, `done`, `haiku`) now ban package installs beside the git verbs: `npm install`/`ci`, `pnpm` (including `pnpm exec`), `yarn`, `composer install`, `pip install`. A reviewer type-checking with `pnpm exec tsc` in an npm project rewrote the shared `node_modules` as pnpm symlinks; type-check with `npx tsc --noEmit` instead.
+
+## 1.593.52
+
+**The app inspector no longer fails a polish pass on a typeface nobody dealt, or on a title it could not see.** Found 20/12/2026 on a four-screen pass where every screen failed `font-not-dealt` and `no-title` though neither was true.
+- `uiux` `app-kit/scripts/inspect.mjs`: a `.taste-skill/direction.json` in the folder the script runs from is ignored when that folder is inside the plugin itself (the uiux skill folder held a sheet left by an 08/12 plugin run, and its steps tell you to run from there). The sheet beside the pass folder still counts, and the message now names the sheet it read.
+- `app-kit/scripts/lib/probe.mjs`: the screen's title is the first visible `h1`, not the first in the page. A layout that renders its header twice (a phone copy hidden on desktop, then the desktop one) read as having no title.
+
 ## 1.593.51
 
 **WhatsApp waits for a resend only when a new unreadable message arrived, and the missed-chat warning says it can be a pin.** Review fixes to 1.593.49. Restart the WhatsApp MCP servers (`/mcp` reconnect) to load them.
