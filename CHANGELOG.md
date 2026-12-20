@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.593.36
+
+**`haiku` points at the shared "agents may not re-dispatch" note again.** The 1.593.35 refresh cut that pointer to make room and the CHANGELOG said no rule was dropped. The sentence "Do the work yourself; do not re-dispatch another agent" was always inline, so no rule was lost; the pointer is back (4,991 of 5,000 tokens) so a reader can find the reasoning.
+
 ## 1.593.35
 
 **`haiku` has room again.** A refresh of `skills/haiku/SKILL.md` after 1.593.34 left it at exactly 5,000 tokens, so any later edit would have pushed the end of the file out after compaction. The design-agent branch of the research paragraph moved to `references/writing-the-prompt.md` (a pointer keeps its trigger), the two "checks 1-4 no-op" callouts merged into one, and the usage-line rule moved from the prompt-writing section to Verification, where a report arrives. The file is now 4,973 tokens. No rule was dropped: the research closing block, the status-field rule, the first-call and banned-verbs rules and the Reddit rule are unchanged.
