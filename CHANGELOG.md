@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.593.41
+
+**`refresh-instructions` records why Pass 3 takes no rule-count gate.** `references/process-details.md` § Count gates now carries the 20/12/2026 incident (eleven Pass 3 briefs gated on bullets and Tells, files stayed rule-heavy), beside the 06/11 incident that justifies the gate on Passes 1 and 2.
+
 ## 1.593.40
 
 **`unhobble-instructions` judges every absolute by what removing it would change, and the three instruction skills are unhobbled themselves.** From 20/12/2026: a refresh left rule-heavy files hobbled because its Pass 3 briefs carried count gates on bullets and Tells (forbidding the merging that pass exists to do) and the skill had no test for an absolute word. `unhobble-instructions` now gives every never, must, always, don't and only-when one of three fates (a fact kept once with its reason, a judgement rewritten, or a must-hold rule kept plain with its enforcement named, where "none exists" is reported and a rule left plain without one is unfinished), says a rewrite carries only what the original stated, and asks for a one-line survivor list. `refresh-instructions` gives Pass 3 facts on its gate, never rule counts, and runs it on Sonnet. Score loop on a 15-rule fixture: 9/12, then 12/12 from a fresh judge. The skill, `haiku` and `refresh-instructions` were run through it: warning markers 7, 9 and 1 to 0, 0 and 1, Tell lines gone, `haiku` 4,832 to 4,618 tokens, `unhobble-instructions` 4,436. A marker count only locates candidates: about half of `refresh-instructions`' drop was "never" reworded to "not". `haiku` says four research lines, not three (`read-summary`'s branches reference too). Also from the 20/12 refresh: the `haiku` reference files regrouped, `update-claude-docs` pointer paragraph moved to the end of Step 3.

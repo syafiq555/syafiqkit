@@ -137,6 +137,8 @@ Carry forward the same protected-fact list across all three prompts. Build it on
 
 06/11/2026: a condense folded 20 laws into five paragraphs, dropped about ten, and reported the section intact. Bullets folded into a paragraph lose items while the report says nothing moved, so count the destinations too.
 
+20/12/2026, the other side: eleven Pass 3 briefs carried the same gates on bullets, Tells and pointers, and the agents left the files rule-heavy ("the gate has to move"). A gate on rule-form forbids the merging Pass 3 exists to do, so Pass 3 is gated on facts (anchors, pointer targets, named incidents) and the report counts absolutes before and after, with a fate for each survivor.
+
 ## Losses past every count {#extract-loss-incidents}
 
 - **18/11/2026:** six unnamed rules vanished past every count.
