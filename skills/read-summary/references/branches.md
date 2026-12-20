@@ -56,7 +56,7 @@ The transcript is ground truth. Every question on the decision list gets an outc
 
 ## Build-plan research brief {#build-plan-research}
 
-Each item's haiku brief also asks for the code it would touch with file:line, and how strong products handle it, with a URL per claim, ending with `haiku`'s three research lines copied as written, N at 8 (📖 `../../haiku/SKILL.md`, its "For research" paragraph, which also adds a `uiux` design agent to the batch for any item a person sees). Spot-check the claims against the files, fold what holds into the plan, then build. The user asked for this pass on every build.
+Each item's haiku brief also asks for the code it would touch with file:line, and how strong products handle it, with a URL per claim, ending with `haiku`'s four research lines copied as written, N at 8 (📖 `../../haiku/SKILL.md`, its "For research" paragraph, which also adds a `uiux` design agent to the batch for any item a person sees). Spot-check the claims against the files, fold what holds into the plan, then build. The user asked for this pass on every build.
 
 Open decisions that research surfaces get their own pass on how others handle each choice (📖 `../../_shared/references/decision-first-output.md` § Earning the decision).
 

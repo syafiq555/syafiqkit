@@ -24,7 +24,7 @@ Manager for CLAUDE.md files (`task-summary` does the same for `current.md`). Fou
 | `rewrite <file>` / "restructure to best practice" | **Rewrite** | Restructure an existing file to the canonical section layout + formatting. |
 | `condense <file>` / "shrink this CLAUDE.md" | **Condense** | Delegate to `condense-claude-md` (don't reimplement). |
 
-When in doubt, Capture: `/done` depends on it. Its gates and triggers are inline below; procedures sit in `references/`. The three cold-path modes follow Capture.
+When in doubt, Capture: `/done` depends on it. The three cold-path modes follow Capture.
 
 ## Policy: CLAUDE.md vs Auto Memory and File Ownership
 
@@ -46,9 +46,7 @@ All three → CLAUDE.md. Fail derivability → cut. Fail safety → move to a sk
 
 **A task-doc index is exempt from all three.** A `tasks/<domain>/CLAUDE.md` holding one row per folder (what it owns, where its mix-ups belong) is how sessions pick a doc. Its folder names look derivable, but the boundary column is not: a cut or merged row sends readers to the wrong folder. Keep exactly one row per folder, add a row when a folder appears, never fold rows into prose or move them to a companion, and do not run the seam test on it. Only a row's wording is yours to tighten. A run that writes into a domain with three or more folders and no index builds one by `task-summary`'s recipe (📖 `${CLAUDE_SKILL_DIR}/../task-summary/references/templates.md` § Building a missing index) and reports it.
 
-A `> 📖` pointer in a CLAUDE.md is a load-bearing instruction rather than a citation, and writing one against a folder name lands the reader somewhere plausible and wrong — find the target by content first. 📖 `${CLAUDE_SKILL_DIR}/references/pointer-discipline.md`
-
-📖 `${CLAUDE_SKILL_DIR}/references/routing-scope.md` — hierarchy ladder, seam test, file privacy check.
+📖 `${CLAUDE_SKILL_DIR}/references/routing-scope.md`: hierarchy ladder, seam test, file privacy check.
 
 ---
 
@@ -92,17 +90,19 @@ Before grepping, ask what the reader gains: a fact they couldn't derive is worth
 
 Ask what the fact is ABOUT, not where it was found. A codebase fact routes down the hierarchy; a tool/framework fact belongs at the level it's true everywhere.
 
-Apply the three gates in order (derivability gates everything, then safety-critical, then scope). Feature-specific patterns stay in `tasks/**/current.md`; only broadly-applicable ones go in CLAUDE.md.
+Feature-specific patterns stay in `tasks/**/current.md`; only broadly-applicable ones go in CLAUDE.md.
 
 ## 3. Write — Match Form to Content
 
 **Before writing:** read the target for its structure and existing entries, and settle ownership (Policy above). Check for duplicates using the mechanism's and neighbouring section's vocabulary, not your phrasing; a concept already covered shrinks to the new instance plus a pointer. Use `Edit`, never `Write`: `Edit` guards against absent or non-unique anchors.
 
-**The user's words are evidence of what they want, never the text to paste.** A complaint or instruction ("don't be paranoid", "stop asking") is reworded into the judgement it stands for, with its reason, before it is written; pasted as given it becomes one more trip-wire, the shape `unhobble-instructions` exists to undo. Quote the user only in the incident line. Keep an entry to the rule plus its single strongest reason — session storytelling belongs in git history. Let the answer pick the form: a mechanism becomes prose; an exact string (command, error, id) stays a table row. 📖 `${CLAUDE_SKILL_DIR}/references/entry-style.md`.
+**The user's words are evidence of what they want, never the text to paste.** A complaint or instruction ("don't be paranoid", "stop asking") is reworded into the judgement it stands for, with its reason, before it is written; pasted as given it becomes one more trip-wire, the shape `unhobble-instructions` exists to undo. Quote the user only in the incident line. Keep an entry to the rule plus its single strongest reason: session storytelling belongs in git history. Let the answer pick the form: a mechanism becomes prose; an exact string (command, error, id) stays a table row. 📖 `${CLAUDE_SKILL_DIR}/references/entry-style.md`.
 
 When replacing an existing rule, replace old text rather than appending — a second warning dilutes what came first. 📖 `${CLAUDE_SKILL_DIR}/references/violations-refinement.md` for escalation guidance.
 
 Write in house style (`references/structure.md` §4). A gotcha whose fix is a lookup becomes a `Symptom | Cause | Fix` row; a bare do/don't becomes `❌/✅`; a rule needing reasoning becomes prose. Capture is additive: add entries without restructuring their surroundings (a file whose shape is off is a Rewrite job). A rule that applies only under one folder goes into that folder's `CLAUDE.md`, where it loads with the work, not the root. Where the target declares an intake rule or size trigger, the incident goes to its companion and the file gets one principle line plus a `📖` pointer; full incident paragraphs push a freshly condensed file back over its ceiling within days. A companion you create whose topic overlaps an existing one gets, in both files under their opening line, `Not here: <topic> → <file>` naming where the neighbour's topic lives, so a reader who opened the wrong one is sent on.
+
+A `> 📖` pointer in a CLAUDE.md is a load-bearing instruction rather than a citation, and writing one against a folder name lands the reader somewhere plausible and wrong: find the target by content first. 📖 `${CLAUDE_SKILL_DIR}/references/pointer-discipline.md`
 
 ## 4. Prune — Delegate to project agent
 
