@@ -39,5 +39,30 @@ class GarbledTextLayer(unittest.TestCase):
         self.assertFalse(ocr_to_md.garbled_text_layer(CLEAN + " Jumlah 50% 12.5 (a) 3-4 KPP01 B2 T/K"))
 
 
+ORDINARY_PAGES = {
+    "currency and quarters": "The company reported revenue of $1,200,000 in Q1 and $1,500,000 in Q2, with costs of $300,000 and $450,000; net income reached $900,000 and $1,050,000 respectively over the year",
+    "prices and percent": "Cost $5 per unit, plus tax of 6%; shipping is free over $50 and otherwise costs $8 per box for every order placed this month by any customer",
+    "standalone ampersands": "Tom & Jerry = friends and Ali & Abu = brothers while Q & A = session plus R & D = lab; all of them meet every week at the office",
+    "pipe table": "Name | Dept | Role\n" + "\n".join("Ali | Ops | Lead" for _ in range(6)),
+    "handles and hashtags": "Follow @azlandrive on Instagram and @mamatsu on TikTok for #drivingtips every week and share with friends who want a licence soon",
+    "code and shell": 'Run these steps in the shell and then in Python for the test\n$ git commit -m "fix" && git push\ndef f(x): return x**2 % 3\na = {1: 2}; b = a and c\n$ git commit -m "fix" && git push',
+    "urls and emails": "See https://example.com/a?b=1&c=2 and mailto:foo_bar@example.com or http://x.test/p_q?x=1&y=2 for details on the form",
+    "spreadsheet export": "Month Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec\n" + "\n".join(f"Item{i} 12 15 18 21 24 27 30 33 36 39 42 45" for i in range(1, 11)),
+    "code list": " ".join(["B101 B102 B103 B104 KPP01 KPP02 JPJ"] * 4),
+    "curly-quoted Malay": "“Pelajar” mesti hadir “awal” dan “bawa” “kad” pengenalan “asal” ke “kelas” setiap “hari” untuk “ujian”",
+    "snake_case identifiers": " ".join(f"field_{i}_name" for i in range(1, 26)),
+}
+
+
+class OrdinaryPagesKeepTheirTextLayer(unittest.TestCase):
+    def test_ordinary_pages_are_not_garbled(self):
+        for name, page in ORDINARY_PAGES.items():
+            with self.subTest(name):
+                self.assertFalse(ocr_to_md.garbled_text_layer(page))
+
+    def test_symbols_inside_tokens_still_flag_scrambled_text_among_ordinary_prose(self):
+        self.assertTrue(ocr_to_md.garbled_text_layer(ORDINARY_PAGES["urls and emails"] + "\n" + SCRAMBLED))
+
+
 if __name__ == "__main__":
     unittest.main()

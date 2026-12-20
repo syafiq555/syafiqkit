@@ -1,6 +1,8 @@
-import { chmodSync, mkdirSync, readdirSync, statSync, unlinkSync, writeFileSync } from 'node:fs'
+import { chmodSync, createWriteStream, mkdirSync, readdirSync, rmSync, statSync, unlinkSync } from 'node:fs'
+import { once } from 'node:events'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import type { Readable } from 'node:stream'
 import { extensionFor, unpackRaw } from './format.ts'
 
 const MAX_BYTES = 200 * 1024 * 1024
@@ -33,6 +35,31 @@ function lengthOf(value: unknown): number {
   return long?.low === undefined ? 0 : long.low + (long.high ?? 0) * 2 ** 32
 }
 
+async function saveCapped(stream: Readable, path: string): Promise<number | null> {
+  const out = createWriteStream(path, { mode: 0o600 })
+  let size = 0
+  try {
+    for await (const chunk of stream) {
+      size += (chunk as Buffer).length
+      if (size > MAX_BYTES) {
+        stream.destroy()
+        out.destroy()
+        rmSync(path, { force: true })
+        return null
+      }
+      if (!out.write(chunk)) await once(out, 'drain')
+    }
+    out.end()
+    await once(out, 'finish')
+    return size
+  } catch (err) {
+    stream.destroy()
+    out.destroy()
+    rmSync(path, { force: true })
+    throw err
+  }
+}
+
 export async function downloadMedia(chat: string, id: string, raw: string, fromMe: boolean): Promise<MediaOutcome> {
   try {
     const message = unpackRaw(raw)
@@ -40,11 +67,11 @@ export async function downloadMedia(chat: string, id: string, raw: string, fromM
     const declared = lengthOf(part?.fileLength)
     if (declared > MAX_BYTES) return { ok: false, detail: `file is ${Math.round(declared / 1048576)} MB, over the ${MAX_BYTES / 1048576} MB limit; not downloaded` }
     const { downloadMediaMessage } = await import('@whiskeysockets/baileys')
-    const buffer = (await downloadMediaMessage({ key: { remoteJid: chat, id, fromMe }, message } as never, 'buffer', {})) as Buffer
-    if (buffer.length > MAX_BYTES) return { ok: false, detail: `file is ${Math.round(buffer.length / 1048576)} MB, over the ${MAX_BYTES / 1048576} MB limit; not saved` }
+    const stream = (await downloadMediaMessage({ key: { remoteJid: chat, id, fromMe }, message } as never, 'stream', {})) as Readable
     const path = join(mediaDir(), `${id.replace(/[^A-Za-z0-9]/g, '')}.${extensionFor(part?.mimetype, part?.fileName)}`)
-    writeFileSync(path, buffer, { mode: 0o600 })
-    return { ok: true, detail: `${path} (${buffer.length} bytes, ${part?.mimetype ?? 'unknown type'})` }
+    const size = await saveCapped(stream, path)
+    if (size === null) return { ok: false, detail: `file is over the ${MAX_BYTES / 1048576} MB limit; not saved` }
+    return { ok: true, detail: `${path} (${size} bytes, ${part?.mimetype ?? 'unknown type'})` }
   } catch (err) {
     return { ok: false, detail: `could not download: ${(err as Error).message}. WhatsApp drops old media from its servers after a while; ask the sender to resend if it is old.` }
   }

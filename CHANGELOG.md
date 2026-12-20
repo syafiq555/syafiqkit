@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.593.48
+
+**`doc-to-md` stops OCR-ing ordinary pages as "garbled"; WhatsApp downloads stream to disk.** Fixes the two weaknesses a review found in 1.593.47. Restart the WhatsApp MCP server to load the media change.
+- `doc-to-md` `ocr_to_md.py`: the 1.593.47 test flagged pages with prices (`$1,200`), `&`, `|` tables, `@handles`, code, URLs, emails, snake_case, number grids and curly-quoted Malay, throwing away good text and breaking the byte-for-byte promise for typed PDFs. Now a token counts as symbol-bearing only when the symbol sits strictly inside it (not at an edge), links, emails, bare numbers and punctuation are not counted, `_ . ,` and curly quotes do not count, and a page is OCR'd at 5% or more such tokens (was 4%) or under 60% word-like (letters plus digits, so `KPP01` and `Item1` are words). Still 15+ tokens before judging. Pages the old test flagged wrongly come out as text again. On the 202-page book the flagged set is unchanged (84 pages by this count), readable pages stay text. A copy made from a typed PDF since 1.593.47 may hold OCR'd pages where `pdftotext` was right: rerun it. Test: `python3 -I skills/doc-to-md/scripts/test_ocr_to_md.py`. The log line for a forced page says `--ocr-all`.
+- `whatsapp-mcp` `media_download`: the 200 MB cap is now enforced on the bytes received, not the sender's declared size. The file streams to disk, and past the cap the download stops and the partial file is deleted, so memory stays small. A file over the cap now reports "file is over the 200 MB limit; not saved" without its size.
+
 ## 1.593.47
 
 **WhatsApp downloads up to 200 MB, `doc-to-md` OCRs pages whose text layer is gibberish, `haiku` warns about verifying from scrambled text.** From reading a 53 MB, 202-page InDesign course book on 20/12/2026.

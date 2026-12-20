@@ -9,11 +9,12 @@ import tempfile
 
 MIN_TEXT_CHARS = 25
 GARBLE_MIN_TOKENS = 15
-GARBLE_MAX_SYMBOL_SHARE = 0.04
+GARBLE_MIN_SYMBOL_SHARE = 0.05
 GARBLE_MIN_WORD_SHARE = 0.6
-TOKEN_EDGE = ".,:;?!()\"'%[]-"
-GARBLE_SYMBOLS = set("$%^{}@&*<>=~|\\_;!")
-WORD_TOKEN = re.compile(r"[^\W\d_]+(?:[-/'’][^\W\d_]+)*")
+TOKEN_EDGE = ".,:;?!()\"'%[]-“”‘’«»"
+GARBLE_SYMBOLS = set("$%^{}@&*<>=~|\\;!")
+WORD_TOKEN = re.compile(r"(?=[^\W\d_])[^\W_]+(?:[-/'’_.,][^\W_]+)*")
+LINK_TOKEN = re.compile(r"://|www\.|mailto:|[^\s@]+@[^\s@]+\.[^\s@]+", re.I)
 MIN_IMAGE_PX = 150
 COLUMN_TOLERANCE = 0.04
 VISION_READABLE_EXTS = {".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp"}
@@ -63,13 +64,17 @@ def latin_lookalikes_fixed(text):
 
 
 def garbled_text_layer(text):
-    tokens = [t.strip(TOKEN_EDGE) for t in text.split()]
-    tokens = [t for t in tokens if any(c.isalpha() or c in GARBLE_SYMBOLS for c in t)]
+    tokens = [t.strip(TOKEN_EDGE) for t in text.split() if not LINK_TOKEN.search(t)]
+    tokens = [t for t in tokens if any(c.isalpha() for c in t) or has_inner_symbol(t)]
     if len(tokens) < GARBLE_MIN_TOKENS:
         return False
-    symbols = sum(any(c in GARBLE_SYMBOLS for c in t) for t in tokens)
+    symbols = sum(has_inner_symbol(t) for t in tokens)
     words = sum(bool(WORD_TOKEN.fullmatch(t)) for t in tokens)
-    return symbols / len(tokens) >= GARBLE_MAX_SYMBOL_SHARE or words / len(tokens) < GARBLE_MIN_WORD_SHARE
+    return symbols / len(tokens) >= GARBLE_MIN_SYMBOL_SHARE or words / len(tokens) < GARBLE_MIN_WORD_SHARE
+
+
+def has_inner_symbol(token):
+    return any(c in GARBLE_SYMBOLS for c in token[1:-1])
 
 
 def group_rows(boxes):
