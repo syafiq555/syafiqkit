@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.593.42
+
+**`update-claude-docs` unhobbled by `unhobble-instructions`.** Absolutes 19 to 7 (the rest describe, not command), the warning marker and both Tell lines folded into the rules they restated, each bare ban now carries its reason (Edit over Write, a rule is the judgement the user's words stand for, an index keeps one row per folder). 3,860 to 3,828 tokens.
+
 ## 1.593.41
 
 **`refresh-instructions` records why Pass 3 takes no rule-count gate.** `references/process-details.md` § Count gates now carries the 20/12/2026 incident (eleven Pass 3 briefs gated on bullets and Tells, files stayed rule-heavy), beside the 06/11 incident that justifies the gate on Passes 1 and 2.
