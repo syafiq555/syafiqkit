@@ -68,6 +68,10 @@ Where the brief does name a large copy (a spec, a contract), name its outline to
 
 **People sorted by status.** A note, tracker cell or follow-up row says what someone wrote, not what happened (20/12/2026: a note saying "kursus ... result not recorded" came back as a computer-test result for five students who had only done the one-day course). The brief makes the agent open each person's own chat or record first, and gives each person one field: `own line: <quote of their latest relevant line> | NONE FOUND`. `NONE FOUND` is the sanctioned empty value, so a blank is visible and the agent does not invent a line. A status word such as "result", "test" or "passed" is assigned only from the own line.
 
+## Briefing a design agent for research on something people see
+
+Research on something people see (a screen, a site, a tool that makes video, animation, images or slides, even "can X build this") adds a design agent, first step `Skill(syafiqkit:uiux)`: real references, motion, accessibility, design risks; for a tool, its best output against ours.
+
 ## A source that exists only in the chat
 
 A pasted transcript, email body or report cannot be opened by an agent, and retyping it into the brief costs as much output as the check saves. Write it to a new `/tmp/<task>/` folder from the session's own log, the newest `~/.claude/projects/<project-slug>/*.jsonl`: find the user message holding a phrase unique to the paste and save that text with a short script, then check the file's line count and last lines against the paste. Brief each agent with the path and its own line range (for a transcript, split at timestamp lines, `grep -n` their numbers first), and delete the folder once the agents report. Measured 02/12/2026: five agents each read a quarter of a 1:47 meeting transcript this way and found about 25 claims the record overstated.

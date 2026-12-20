@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.593.35
+
+**`haiku` has room again.** A refresh of `skills/haiku/SKILL.md` after 1.593.34 left it at exactly 5,000 tokens, so any later edit would have pushed the end of the file out after compaction. The design-agent branch of the research paragraph moved to `references/writing-the-prompt.md` (a pointer keeps its trigger), the two "checks 1-4 no-op" callouts merged into one, and the usage-line rule moved from the prompt-writing section to Verification, where a report arrives. The file is now 4,973 tokens. No rule was dropped: the research closing block, the status-field rule, the first-call and banned-verbs rules and the Reddit rule are unchanged.
+
 ## 1.593.34
 
 **A research brief that sorts people by status now forces the evidence, and the parent checks it.** After a score loop on 1.593.33's one-sentence rule (4 of 12 checks: nothing forced a field, nothing opened the person's own chat, the parent had no check, and `SKILL.md` was over the 5,000-token re-attach limit). The brief now asks for `own line: <quote> | NONE FOUND` per person, read from their chat or record before any status word is used (`writing-the-prompt.md`); `verifying-research.md` has "Notes are not status": a status that decides a next action is checked against that line, and a mismatch is reported, never relayed. The Reddit how-to moved out of `SKILL.md` to make room, which is back to 5,000 tokens.
