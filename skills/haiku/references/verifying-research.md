@@ -32,6 +32,10 @@ Measured 09/12/2026: four runs turned a WebSearch refusal of reddit.com into "no
 
 **Tell: the report concludes something does not exist, and your evidence for that is the report's own failed fetches.**
 
+## Notes are not status {#notes-are-not-status}
+
+A person's status taken from a note, tracker cell or follow-up row is the note writer's reading. For each status that decides a next action or a message to a third party (a client asked for a result, a chase sent), open the person's own line the report quotes and confirm it says the same thing, not a nearby thing ("kursus" is a course, not a test result). On a mismatch or a `NONE FOUND`, report the mismatch and the line you read; never relay the note's status as fact. Statuses that decide nothing are not worth a read. **Tell: you are about to ask or tell someone about a person's status and the only source you opened is a note.**
+
 ## "The plugin can't" is not "the platform can't"
 
 A negative finding about an integration (a vendor's plugin, SDK or connector lacks a feature) is a fact about that integration, and it relays as a limit of the platform behind it unless you separate the two. Before the finding reaches a recommendation, ask whether the platform's own API does the thing: if it does, "build our own integration" is an option the user needs to see, with a size, beside "accept the limit". Measured 17/11/2026: research found that WooCommerce's Stripe plugin has no FPX, the answer went out as "Stripe means cards only", and the user had to ask "is there no way for fpx to work?" before the own-gateway route (which the project had already taken once, for another gateway) was offered. **Tell: your options for a missing feature are "use the vendor's plugin without it" and nothing that names the platform's own API.**

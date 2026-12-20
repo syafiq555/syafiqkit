@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.593.34
+
+**A research brief that sorts people by status now forces the evidence, and the parent checks it.** After a score loop on 1.593.33's one-sentence rule (4 of 12 checks: nothing forced a field, nothing opened the person's own chat, the parent had no check, and `SKILL.md` was over the 5,000-token re-attach limit). The brief now asks for `own line: <quote> | NONE FOUND` per person, read from their chat or record before any status word is used (`writing-the-prompt.md`); `verifying-research.md` has "Notes are not status": a status that decides a next action is checked against that line, and a mismatch is reported, never relayed. The Reddit how-to moved out of `SKILL.md` to make room, which is back to 5,000 tokens.
+
 ## 1.593.33
 
 **A haiku research brief now keeps a status taken from a note beside the person's own chat line.** From the 20/12/2026 azlan-drive-agent session: an agent read follow-up notes ("kursus ... result not recorded") as computer-test results for five students who had only done the one-day KPP01 course, and the client was asked for results that did not exist. The research paragraph in `haiku` now says a status read from a note, tracker cell or follow-up row is reported with the person's own chat or record line, and a word like "result", "test" or "passed" is checked against it first.
