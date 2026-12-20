@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.593.43
+
+**`refresh-instructions` drops two Tell lines that restated their own rule; `update-claude-docs` points at `condense-claude-md` for the size figures instead of copying them.** From a fresh judge's audit of 20/12/2026.
+
 ## 1.593.42
 
 **`update-claude-docs` unhobbled by `unhobble-instructions`.** Absolutes 19 to 7 (the rest describe, not command), the warning marker and both Tell lines folded into the rules they restated, each bare ban now carries its reason (Edit over Write, a rule is the judgement the user's words stand for, an index keeps one row per folder). 3,860 to 3,828 tokens.
