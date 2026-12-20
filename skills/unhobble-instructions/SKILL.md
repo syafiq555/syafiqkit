@@ -117,7 +117,7 @@ Before trusting any of the above, read `${CLAUDE_SKILL_DIR}/references/verifying
 
 **Report both halves:** what moved, merged or got resequenced, and what stopped being an enumeration or left the hot path. Where a half genuinely had nothing to do, say that rather than omitting it. Every claim names an edit that landed; a strategy, a proposal or an estimated cut belongs to a pass that didn't run. Say where you made a bet rather than a strict improvement: trading a mechanical check for a judgement call is a real trade-off, since the mechanical one fires regardless of how a read feels.
 
-Finding the file well-shaped is a legitimate outcome and the one case where the report *is* the deliverable: say so plainly, since a genuine clean verdict and an unread file produce the same report.
+Finding the file well-shaped is a legitimate outcome and the one case where the report *is* the deliverable: say so plainly, and make it show the work, since a genuine clean verdict and an unread file otherwise produce the same report. Name the paragraph you tested against the owner's complaint when the invocation carries one ("stop being paranoid", "too rigid", "over-asks"), and quote one line from each reference file you opened. A caller who names the suspect, or protects it verbatim, has answered the question for you: test that paragraph anyway and report what you found.
 
 ## Authoring Under This Lens
 

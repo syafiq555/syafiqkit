@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.593.37
+
+**An `unhobble-instructions` "well-shaped" verdict now has to show its work.** On 20/12/2026 a dispatched agent called a rule-heavy section "well-shaped, no change" after 7 tool calls and said it never opened the skill's reference files; the skill already said to read them, but a clean verdict and an unread file produced the same report. The verdict now names the paragraph tested against the owner's complaint (when the invocation carries one, such as "stop being paranoid") and quotes one line from each reference opened, and a caller who names the suspect or protects it verbatim has not answered the question: the agent tests that paragraph anyway. `refresh-instructions` is at its 5,000-token limit, so its Pass 3 prompt list did not get a matching line.
+
 ## 1.593.36
 
 **`haiku` points at the shared "agents may not re-dispatch" note again.** The 1.593.35 refresh cut that pointer to make room and the CHANGELOG said no rule was dropped. The sentence "Do the work yourself; do not re-dispatch another agent" was always inline, so no rule was lost; the pointer is back (4,991 of 5,000 tokens) so a reader can find the reasoning.
