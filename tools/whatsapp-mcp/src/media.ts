@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { extensionFor, unpackRaw } from './format.ts'
 
-const MAX_BYTES = 50 * 1024 * 1024
+const MAX_BYTES = 200 * 1024 * 1024
 const KEEP_MS = 24 * 3600 * 1000
 
 interface MediaOutcome {

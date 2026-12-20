@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.593.47
+
+**WhatsApp downloads up to 200 MB, `doc-to-md` OCRs pages whose text layer is gibberish, `haiku` warns about verifying from scrambled text.** From reading a 53 MB, 202-page InDesign course book on 20/12/2026.
+- `whatsapp-mcp` `media_download`: the cap is 200 MB (was 50 MB, which refused the book). Restart the WhatsApp MCP server to load it. `gchat-mcp`'s own 50 MB limit is unchanged.
+- `doc-to-md` `ocr_to_md.py`: a page whose text layer has 15+ word-like tokens but 4% or more carrying symbols inside them (`$%;^!{}`), or under 60% looking like words, is OCR'd as if it were a scan, and its log line says "garbled text layer" (a scan still says "no text layer"). On the book, 83 of 202 pages were garbled, all readable pages kept their layer. An all-typed clean PDF still comes out byte for byte as `pdftotext -layout`. A copy made earlier from such a PDF holds gibberish on those pages: rerun it. Test: `python3 -I skills/doc-to-md/scripts/test_ocr_to_md.py`.
+- `haiku` `references/verifying.md`: a verifier reading the same scrambled PDF text can miss errors and overrule correct claims (7 of 7 disputes went with the page image); settle disputes on the rendered page.
+
 ## 1.593.46
 
 **`refresh-instructions`: a formatting fix.** Removing two Tell lines in 1.593.44 had fused the "Source captures" and "Skill unit" bullets onto one line; split again.

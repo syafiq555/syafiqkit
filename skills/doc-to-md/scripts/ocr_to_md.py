@@ -1,5 +1,6 @@
 import argparse
 import os
+import re
 import shutil
 import statistics
 import subprocess
@@ -7,6 +8,12 @@ import sys
 import tempfile
 
 MIN_TEXT_CHARS = 25
+GARBLE_MIN_TOKENS = 15
+GARBLE_MAX_SYMBOL_SHARE = 0.04
+GARBLE_MIN_WORD_SHARE = 0.6
+TOKEN_EDGE = ".,:;?!()\"'%[]-"
+GARBLE_SYMBOLS = set("$%^{}@&*<>=~|\\_;!")
+WORD_TOKEN = re.compile(r"[^\W\d_]+(?:[-/'’][^\W\d_]+)*")
 MIN_IMAGE_PX = 150
 COLUMN_TOLERANCE = 0.04
 VISION_READABLE_EXTS = {".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp"}
@@ -53,6 +60,16 @@ def latin_lookalikes_fixed(text):
         " ".join(t.translate(LOOKALIKES) if lookalike_token(t) else t for t in line.split(" "))
         for line in text.split("\n")
     )
+
+
+def garbled_text_layer(text):
+    tokens = [t.strip(TOKEN_EDGE) for t in text.split()]
+    tokens = [t for t in tokens if any(c.isalpha() or c in GARBLE_SYMBOLS for c in t)]
+    if len(tokens) < GARBLE_MIN_TOKENS:
+        return False
+    symbols = sum(any(c in GARBLE_SYMBOLS for c in t) for t in tokens)
+    words = sum(bool(WORD_TOKEN.fullmatch(t)) for t in tokens)
+    return symbols / len(tokens) >= GARBLE_MAX_SYMBOL_SHARE or words / len(tokens) < GARBLE_MIN_WORD_SHARE
 
 
 def group_rows(boxes):
@@ -300,8 +317,15 @@ def main():
             need("pdftotext", "install poppler: on macOS 'brew install poppler', on Debian or Ubuntu 'apt install poppler-utils'")
             for n in range(1, pdf_pages(src) + 1):
                 text = run(["pdftotext", "-layout", "-f", str(n), "-l", str(n), src, "-"]).rstrip()
-                if args.ocr_all or len("".join(text.split())) < MIN_TEXT_CHARS:
-                    pages.append({"n": n, "png": scanned_page_png(src, n, tmp), "text": None})
+                reason = None
+                if args.ocr_all:
+                    reason = "--ocr-all"
+                elif len("".join(text.split())) < MIN_TEXT_CHARS:
+                    reason = "no text layer"
+                elif garbled_text_layer(text):
+                    reason = "garbled text layer"
+                if reason:
+                    pages.append({"n": n, "png": scanned_page_png(src, n, tmp), "text": None, "reason": reason})
                 else:
                     pages.append({"n": n, "png": None, "text": text, "engine": "text layer"})
                     pictures, whole = unread_pictures(src, n)
@@ -347,7 +371,8 @@ def main():
     empty, sparse = [], []
     for p in pages:
         chars = len("".join(p["text"].split()))
-        print(f"page {p['n']}: {p['engine']}, {chars} characters", file=sys.stderr)
+        why = f" ({p['reason']})" if p.get("reason") else ""
+        print(f"page {p['n']}: {p['engine']}, {chars} characters{why}", file=sys.stderr)
         if chars == 0:
             empty.append(p["n"])
         elif p["engine"] != "text layer" and chars < MIN_TEXT_CHARS:

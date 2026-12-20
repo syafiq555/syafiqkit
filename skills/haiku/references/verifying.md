@@ -84,6 +84,10 @@ Overshoot is the same miss and arrives labelled as a win. An agent briefed to cu
 
 A verdict about the world (does X overlap Y, should these merge) has no artifact to diff, and its reasoning reads as thorough because it is fluent. The tell is an agent citing one doc's content as evidence about a second doc: a gotcha that only appears in doc A, offered as proof that A and B overlap. That means it pattern-matched on shared vocabulary rather than confirming the cited fact is present in both files. Before accepting a verdict that changes what you do next (merge, delete, escalate), open the specific files the reasoning rests on and check the quoted evidence is present where it is claimed to be.
 
+## A verifier reading the same scrambled text
+
+When agents summarise a designed PDF (a brochure, textbook or InDesign export) from its text layer, a verifier handed the same text inherits its scrambling: it can miss an error the text hides and overrule a correct claim. Measured 20/12/2026: a verifier lost the word "atas" in a scrambled table and flagged a correct line, and 7 of 7 disputes went with the page image. Settle a disputed claim on the rendered page (`pdftoppm -f N -l N -r 110 -png`), never on the text.
+
 ## Coverage verdicts
 
 A coverage verdict ("this sentence answers that requirement") comes back lenient. Haiku maps a requirement to any sentence on the same topic, so "audit log of changes to settings" gets marked as covering "masking changes must be permission-controlled and auditable". At hundreds of rows, run a second strict pass over every row marked covered, with the test in the prompt ("would a reader of only this sentence know this specific requirement is met?") and one real rejected example as calibration. Measured 2026-10-14: a first pass over a 1,352-row requirement register passed two points a reviewer had caught by hand, and the strict pass moved about 70 rows from covered to gap.
