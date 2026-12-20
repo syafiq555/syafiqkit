@@ -1,8 +1,12 @@
 # Changelog
 
+## 1.593.46
+
+**`refresh-instructions`: a formatting fix.** Removing two Tell lines in 1.593.44 had fused the "Source captures" and "Skill unit" bullets onto one line; split again.
+
 ## 1.593.45
 
-**`unhobble-instructions` names the behaviour check: a before/after run.** A falling absolute count cannot show a file is unhobbled (a stop condition of "unhobbled" never held on counts, 20/12/2026); two fresh agents each reading one version and answering the same owner-complaint scenarios can. Equal answers mean nothing was lost, a differing answer is the finding. 20/12 runs on the global and project `CLAUDE.md` and the desk card came out equal, except one project scenario where the old file made the agent ask and the new one did not.
+**`unhobble-instructions` names the behaviour check: a before/after run.** A falling absolute count cannot show a file is unhobbled (a stop condition of "unhobbled" never held on counts, 20/12/2026); two fresh agents each reading one version and answering the same owner-complaint scenarios can. Equal answers mean nothing was lost, a differing answer is the finding. 20/12 runs on the global and project `CLAUDE.md` and the desk card came out equal, except one project scenario ("read the production database for one number") where the old file made the agent ask for connection details and the new one did not, an artifact of the test agent not seeing `CLAUDE.local.md`.
 
 ## 1.593.44
 
