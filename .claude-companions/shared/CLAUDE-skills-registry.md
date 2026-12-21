@@ -28,7 +28,7 @@ These skills accept explicit user command:
 | `unblock` | "What can I do now / what's blocked / what's left" across a project: every open item read whole (haiku per big doc), checked against git, tracker and chat, sorted into can-do, waiting and decisions, with what wasn't checked named; stale doc lines reported, not edited. Then builds the can-do list here on a go |
 | `judgement` | Mid-task finding not yet yours to decide: measure who it affects, then decide or escalate. Shaping a decided question is `decision-first-output.md` |
 | `brainstorming` | Design exploration before creative or architectural work |
-| `commit-invoice-generator` | Invoice line items from git commits |
+| `sizing` | Hours for work ahead (code check plus commit pace), or invoice line items from git commits |
 | `md-to-pdf` | Markdown to PDF with rendered Mermaid diagrams |
 | `doc-to-md` | `.docx`, `.pdf`, `.xlsx`, scan or photo of a document to Markdown, so each version is a readable diff; scanned pages read by OCR on the machine (Apple Vision on a Mac, tesseract elsewhere), each scanned page kept as a picture for diagrams |
 | `docx-red-edits` | Edit someone else's Word file with red changes, their formatting untouched (Word Track Changes is `docx`) |

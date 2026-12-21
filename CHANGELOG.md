@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.598.0
+
+**`/commit-invoice-generator` is now `/sizing`, and it also sizes work before it starts.** Update with `claude plugin update syafiqkit@syafiqkit`.
+- Ask "how many hours will this take" or "size this": it checks what the code already has, measures how long your similar features took between commits, then gives hours for each part.
+- It works in a new project with no commits too: it reads a saved profile of how you build (time per feature, share of work that goes into fixes, working hours), measured from your other repos. Save yours once by asking "measure my pace across my repos and save it".
+- With no history anywhere, it asks about one or two jobs you finished, or gives a range marked as a guess.
+- Each estimate is logged in `~/.claude/sizing/estimates.md`, so the next one can be corrected by what the last one really took. The file stays on your machine.
+- Client testing, fixes and going live get their own lines, since building faster does not shorten them.
+- Invoices work as before: "make the invoice lines" or `/sizing invoice --since="2025-01-01"`.
+- The old name no longer works. A project note that names `commit-invoice-generator` needs `sizing`.
+
 ## 1.597.2
 
 **A scope, price breakdown, estimate or status write-up from `/gchat-format` now reads as a formal document, even when it goes to one colleague.** Update with `claude plugin update syafiqkit@syafiqkit`.

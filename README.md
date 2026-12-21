@@ -102,7 +102,7 @@ Four skills can rewrite a CLAUDE.md, so pick by what you want: `/condense-claude
 | `/pull-db` | Transfer MySQL/MariaDB DB from remote server to local dev, or refresh a staging server from production |
 | `/reclaim-disk` | Free disk space on a developer's Mac: measure first, show a plan, clear the caches and build output you confirm, run an app's own temp cleanup, ask item by item before anything personal |
 | `/patch-advisory` | Answer a security advisory across your servers: probe every host and container read-only, judge which are really exposed (version, the precondition, reachability), patch or mitigate the ones you own with a rollback copy, verify the running process, record it and reply where it was asked |
-| `/commit-invoice-generator` | Generate invoice line items from git commits |
+| `/sizing` | Size work in hours before it starts, or turn commits into invoice lines |
 | `/design-handoff` | Write a brief for someone ELSE to design a screen (external designer, Claude Design, contractor) — purpose, audience, business and legal rules, measured failures; layout, components and step count stay theirs. Designing it yourself is `/uiux` |
 | `/gchat-format` | Convert Markdown to Google Chat syntax — for a document posted to a thread (release note, status update, announcement) |
 | `/casual-message` | Write a casual 1:1 message in your own voice — a WhatsApp reply, a colleague DM, "tell X that…"; short, in a copyable fence, matches how you actually talk (including casual Malay/Manglish) |
@@ -169,7 +169,7 @@ Four skills can rewrite a CLAUDE.md, so pick by what you want: `/condense-claude
 /pull-db
 
 # Generate invoice from commits
-/commit-invoice-generator --since="2025-01-01" --until="2025-01-31"
+/sizing invoice --since="2025-01-01" --until="2025-01-31"
 
 # Format a release note for Google Chat
 /gchat-format

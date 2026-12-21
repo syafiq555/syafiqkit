@@ -1,0 +1,164 @@
+#!/usr/bin/env python3
+"""Measure how one person builds: time per feature, fixes needed afterwards, and working hours per feature.
+
+pace.py REPO [REPO ...]            measure these repos
+pace.py REPO ... --sessions        also count working hours from Claude Code session files
+pace.py REPO ... --sessions --save keep the result as this person's profile
+pace.py --profile                  print the saved profile (for a repo with no history)
+
+Options: --since "3 months ago"  --author REGEX  --min 200  --max 900  --like LINES  --show 8
+"""
+import argparse
+import json
+import re
+import statistics
+import subprocess
+import sys
+from datetime import datetime
+from pathlib import Path
+
+HOME = Path.home() / ".claude"
+PROFILE = HOME / "sizing" / "profile.json"
+SKIP = re.compile(
+    r"(\.lock$|package-lock|pnpm-lock|(^|/)(build|dist|vendor|node_modules)/|\.(md|json|sql|svg|csv|snap|map)$|\.min\.|\.generated\.)"
+)
+FEATURE = re.compile(r"(feat|add|build|introduce)\b", re.I)
+FIX = re.compile(r"(fix|hotfix|bugfix)\b", re.I)
+STAMP = re.compile(rb'"timestamp":"(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)')
+IDLE = 10 * 60
+
+
+def git(repo, *args, allow_empty=False):
+    done = subprocess.run(["git", "-C", repo, *args], capture_output=True, text=True, errors="ignore")
+    if done.returncode and not allow_empty:
+        sys.exit(f"{repo}: {done.stderr.strip()}")
+    return done.stdout
+
+
+def commits(repo, since, author):
+    git(repo, "rev-parse", "--git-dir")
+    log = git(
+        repo, "log", "--no-merges", f"--since={since}", f"--author={author}", "--format=@@%h|%at|%s", "--numstat", allow_empty=True
+    )
+    rows = []
+    for line in log.splitlines():
+        if line.startswith("@@"):
+            sha, when, subject = line[2:].split("|", 2)
+            rows.append({"sha": sha, "at": int(when), "subject": subject, "lines": 0})
+        elif rows and line.count("\t") >= 2:
+            added, _, path = line.split("\t", 2)
+            if added != "-" and not SKIP.search(path):
+                rows[-1]["lines"] += int(added)
+    return sorted(rows, key=lambda row: row["at"])
+
+
+def features_in(rows, low, high):
+    found = []
+    for index, row in enumerate(rows):
+        if not FEATURE.match(row["subject"]) or not low <= row["lines"] <= high:
+            continue
+        if index:
+            found.append({**row, "minutes": (row["at"] - rows[index - 1]["at"]) / 60})
+    return found
+
+
+def working_hours(repo, start):
+    folder = HOME / "projects" / re.sub(r"[^A-Za-z0-9]", "-", str(Path(repo).resolve()))
+    stamps = set()
+    for path in folder.glob("*.jsonl"):
+        if path.stat().st_mtime < start:
+            continue
+        with path.open("rb") as handle:
+            for line in handle:
+                match = STAMP.search(line)
+                if match:
+                    stamps.add(match.group(1))
+    moments = sorted(datetime.fromisoformat(stamp.decode() + "+00:00").timestamp() for stamp in stamps)
+    moments = [moment for moment in moments if moment >= start]
+    active = sum(after - before for before, after in zip(moments, moments[1:]) if after - before <= IDLE)
+    return active / 3600, (moments[0] if moments else None)
+
+
+def summary(result):
+    out = [f"measured {result['measured']} over {', '.join(result['repos'])}"]
+    if result["features"]:
+        out.append(
+            f"speed: {result['typical_minutes']} min per feature of {result['size'][0]} to {result['size'][1]} added lines "
+            f"(middle half {result['middle'][0]} to {result['middle'][1]}, {result['features']} features)"
+        )
+        if result["features"] < 5:
+            out.append("fewer than 5 features: too few to size from alone")
+    if result["feature_lines"]:
+        out.append(
+            f"quality: {result['fix_commits']} fix commits against {result['feature_commits']} feature commits; "
+            f"fixes are {result['fix_share']}% of the lines added by both"
+        )
+    if result.get("hours_per_feature"):
+        out.append(f"efficiency: {result['hours_per_feature']} working hours per feature shipped, all other work in those sessions included ({result['working_hours']} h, {result['features_in_sessions']} features)")
+    return "\n".join(out)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("repos", nargs="*")
+    parser.add_argument("--since", default="3 months ago")
+    parser.add_argument("--author", help="defaults to each repo's git user.email")
+    parser.add_argument("--min", type=int, default=200)
+    parser.add_argument("--max", type=int, default=900)
+    parser.add_argument("--like", type=int, help="list the features closest to this many added lines")
+    parser.add_argument("--show", type=int, default=8)
+    parser.add_argument("--sessions", action="store_true")
+    parser.add_argument("--save", action="store_true")
+    parser.add_argument("--profile", action="store_true")
+    options = parser.parse_args()
+
+    if options.profile:
+        if not PROFILE.exists():
+            sys.exit("No saved profile. Measure the person's other repos with --sessions --save.")
+        print(summary(json.loads(PROFILE.read_text())))
+        return
+
+    found, hours, shipped = [], 0.0, 0
+    features, fixes = [], []
+    for repo in options.repos or ["."]:
+        author = options.author or git(repo, "config", "user.email").strip()
+        rows = commits(repo, options.since, author)
+        found += features_in(rows, options.min, options.max)
+        features += [row["lines"] for row in rows if FEATURE.match(row["subject"])]
+        fixes += [row["lines"] for row in rows if FIX.match(row["subject"])]
+        if options.sessions and rows:
+            worked, first = working_hours(repo, rows[0]["at"])
+            if first:
+                hours += worked
+                shipped += sum(1 for row in rows if row["at"] >= first and FEATURE.match(row["subject"]))
+    timed = [item for item in found if 5 <= item["minutes"] <= 240]
+    if not timed:
+        print("No comparable features here. Use --profile, or measure the person's other repos.")
+        return
+    spans = sorted(item["minutes"] for item in timed)
+    result = {
+        "measured": datetime.now().strftime("%d/%m/%Y"),
+        "repos": [Path(repo).resolve().name for repo in options.repos or ["."]],
+        "size": [options.min, options.max],
+        "features": len(timed),
+        "typical_minutes": round(statistics.median(spans)),
+        "middle": [round(spans[len(spans) // 4]), round(spans[3 * len(spans) // 4])],
+        "feature_commits": len(features),
+        "fix_commits": len(fixes),
+        "feature_lines": sum(features),
+        "fix_share": round(100 * sum(fixes) / max(1, sum(features) + sum(fixes))),
+    }
+    if shipped and hours:
+        result.update(working_hours=round(hours, 1), features_in_sessions=shipped, hours_per_feature=round(hours / shipped, 1))
+    print(summary(result))
+    if options.save:
+        PROFILE.parent.mkdir(parents=True, exist_ok=True)
+        PROFILE.write_text(json.dumps(result, indent=2) + "\n")
+        print(f"saved to {PROFILE}")
+    target = options.like or statistics.median(item["lines"] for item in timed)
+    for item in sorted(timed, key=lambda row: abs(row["lines"] - target))[: options.show]:
+        day = datetime.fromtimestamp(item["at"]).strftime("%d/%m/%Y")
+        print(f"{item['minutes']:4.0f} min  {item['lines']:4} lines  {day}  {item['sha']}  {item['subject'][:70]}")
+
+
+main()
