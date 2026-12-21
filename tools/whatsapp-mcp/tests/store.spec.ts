@@ -186,3 +186,15 @@ describe('edits', () => {
     expect(ingestEdits(store, [{ key: { id: 'A', remoteJid: PN, fromMe: false }, update: { status: 3 } }])).toBe(0)
   })
 })
+
+describe('missed chats', () => {
+  test('a chat with activity and no stored message is reported, and a @lid twin of a number chat is not', () => {
+    ingestChats(store, [
+      { id: PN, conversationTimestamp: 1000 },
+      { id: LID, conversationTimestamp: 2003 },
+      { id: '888222@lid', conversationTimestamp: 3000 },
+    ])
+    ingestMessages(store, [text('T', '60199999999@s.whatsapp.net', 2000, 'twin')])
+    expect(store.missedChats(0).map((c) => c.jid)).toEqual(['888222@lid', PN])
+  })
+})

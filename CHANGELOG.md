@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.595.1
+
+**The WhatsApp tools now warn about a chat that moved but never delivered a single message here.** Update with `claude plugin update syafiqkit@syafiqkit`, then reconnect the WhatsApp servers.
+- `missedChats` compared a chat's last activity with its newest stored message, so a chat with none compared against nothing and was left out of the warning (seen 21/12/2026). It now counts as missed; a `@lid` entry with no messages whose time matches a number chat's message is treated as that chat's twin and skipped.
+
 ## 1.595.0
 
 **`motion-clip` gets a cards template for product explainers with no phone frame, and its phone-proof films now catch stale music and text TikTok would cover.** Update with `claude plugin update syafiqkit@syafiqkit`.

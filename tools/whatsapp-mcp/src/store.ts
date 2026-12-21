@@ -178,7 +178,10 @@ export class Store {
       .query(
         `SELECT c.jid AS jid, c.last_ts AS ts FROM chats c
          WHERE c.last_ts >= ?1 AND c.jid NOT LIKE '%@newsletter' AND c.jid != 'status@broadcast'
-           AND c.last_ts > (SELECT MAX(m.ts) FROM messages m WHERE m.chat = c.jid) + 60
+           AND c.last_ts > COALESCE((SELECT MAX(m.ts) FROM messages m WHERE m.chat = c.jid), 0) + 60
+           AND NOT (c.jid LIKE '%@lid'
+             AND NOT EXISTS (SELECT 1 FROM messages m WHERE m.chat = c.jid)
+             AND EXISTS (SELECT 1 FROM messages m WHERE m.chat LIKE '%@s.whatsapp.net' AND m.from_me = 0 AND m.ts BETWEEN c.last_ts - 5 AND c.last_ts + 5))
          ORDER BY c.last_ts DESC`,
       )
       .all(sinceSec) as { jid: string; ts: number }[]
