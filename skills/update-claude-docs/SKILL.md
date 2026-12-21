@@ -11,9 +11,9 @@ description: >
 
 Across every mode: fewest tokens that keep the same or better meaning (📖 `../_shared/references/writing-style.md`). A capture that duplicates an existing fact, a rewrite that condenses away a caveat, or a restructure that moves content without confirming the new location holds it, is not progress.
 
-Density comes from what a file admits and whether a rule is hot-path (inline) or cold-path (`references/`), not from restyling prose that reads fine: reword a rule only when it fails the capture filter or sits in the wrong place.
+Density comes from what a file admits and whether a rule is hot-path (inline) or cold-path (`references/`), and prose that reads fine stays as written, so a rule is reworded when it fails the capture filter or sits in the wrong place.
 
-Manager for CLAUDE.md files (`task-summary` does the same for `current.md`). Four modes; pick the one matching the invocation.
+Manager for CLAUDE.md files (`task-summary` does the same for `current.md`).
 
 ## Mode selection (decide first)
 
@@ -22,7 +22,7 @@ Manager for CLAUDE.md files (`task-summary` does the same for `current.md`). Fou
 | Bare (no args), or after a coding session, or from `/done` Step 3 | **Capture** (default) | Scan the session → route learnings to the right CLAUDE.md layer. The rest of this file. |
 | `create <dir>` / "write a CLAUDE.md for X" / target file is missing | **Create** | Scaffold a new CLAUDE.md in house style from codebase analysis. |
 | `rewrite <file>` / "restructure to best practice" | **Rewrite** | Restructure an existing file to the canonical section layout + formatting. |
-| `condense <file>` / "shrink this CLAUDE.md" | **Condense** | Delegate to `condense-claude-md` (don't reimplement). |
+| `condense <file>` / "shrink this CLAUDE.md" | **Condense** | Delegate to `condense-claude-md`, which already owns that procedure. |
 
 When in doubt, Capture: `/done` depends on it. The three cold-path modes follow Capture.
 
@@ -32,7 +32,7 @@ What this skill produces goes to CLAUDE.md rather than `~/.claude/projects/*/mem
 
 Auto memory and CLAUDE.md complement each other (Claude writes auto memory from its own corrections; CLAUDE.md is what the team shares), so a fact already in auto memory is a reason to promote it here, not to skip it.
 
-Settle who owns the target file before writing, in every mode. A CLAUDE.md can carry a peer session's uncommitted work, and `/done` reaches this skill before `task-summary`, so concurrent sessions meet here first. Judge by diff *content*, not the `git status` plane (the harness auto-stages your own writes). A contested file takes additive, scoped edits, and sections whose lines you didn't write stay as they are. In Rewrite or Condense mode, say so and stop: a restructure around a peer's in-flight changes breaks their anchors. Mechanics: `../_shared/references/diff-ownership.md`, `../_shared/references/cross-session-messaging.md`.
+A CLAUDE.md can carry a peer session's uncommitted work, and `/done` reaches this skill before `task-summary`, so concurrent sessions meet here first; ownership of the target file is therefore settled before writing, in every mode. Diff *content* shows who wrote what, while the `git status` plane does not (the harness auto-stages your own writes). A contested file takes additive, scoped edits that leave alone the sections whose lines you didn't write. In Rewrite or Condense mode a restructure around a peer's in-flight changes breaks their anchors, so say so and stop. Mechanics: `../_shared/references/diff-ownership.md`, `../_shared/references/cross-session-messaging.md`.
 
 ## The Three Routing Gates {#routing-gates}
 
@@ -42,7 +42,7 @@ Every signal routes by asking three questions in order:
 2. **Safety-critical?** Does the rule need to be in mind before acting (a prohibition: resident), or only once something has gone wrong (details: a companion read on demand)?
 3. **Scope?** Is it global, project-wide, layer-specific (app/resources/js/tests), or subdir-specific? Settle *which repo* owns it before *where in a repo* it goes — content describing something installed per-machine rather than per-project (a user-scope MCP server, a CLI, a shared credential store) belongs beside the global `CLAUDE.md`, cited by absolute path from each repo, and so does anything another repo's sessions would need. Writing it into the repo you happen to be in reads as correct and leaves the sibling repo's session to write a second copy.
 
-All three → CLAUDE.md. Fail derivability → cut. Fail safety → move to a skill or companion. Check derivability first (fastest); it's the gating question. When a call is close, 📖 `${CLAUDE_SKILL_DIR}/references/derivability-examples.md` lists what to cut and what survives the gate despite looking derivable.
+All three → CLAUDE.md. Fail derivability → cut. Fail safety → move to a skill or companion. Derivability is the gating question and the fastest to answer, so it goes first. When a call is close, 📖 `${CLAUDE_SKILL_DIR}/references/derivability-examples.md` lists what to cut and what survives the gate despite looking derivable.
 
 **A task-doc index is exempt from all three.** A `tasks/<domain>/CLAUDE.md` holding one row per folder (what it owns, where its mix-ups belong) is how sessions pick a doc. Its folder names look derivable, but the boundary column is not: a cut or merged row, or rows folded into prose or a companion, sends readers to the wrong folder. It keeps one row per folder, gains a row when a folder appears, and skips the seam test; a row's wording is yours to tighten. A run that writes into a domain with three or more folders and no index builds one by `task-summary`'s recipe (📖 `${CLAUDE_SKILL_DIR}/../task-summary/references/templates.md` § Building a missing index) and reports it.
 
@@ -52,11 +52,11 @@ All three → CLAUDE.md. Fail derivability → cut. Fail safety → move to a sk
 
 # CAPTURE MODE (default)
 
-Extract reusable patterns from this session into CLAUDE.md files. A caller's arg is additive context, not a scope limiter: scan the whole conversation for every signal below, since an arg hints at only one (a code fact still needs a separate pass for corrections and wrong sources).
+Extract reusable patterns from this session into CLAUDE.md files. A caller's arg is additive context: scan the whole conversation for every signal below, since an arg hints at only one (a code fact still needs a separate pass for corrections and wrong sources).
 
 This skill is long enough that a compacted session may keep only roughly its first half. If the seven Capture steps (scan, route, write, prune, validate, sync, measure) aren't in your context by Step 3, re-read this skill rather than improvising. Most signals shouldn't become entries. Writing nothing is a legitimate outcome — "no capture: corrections were applications of existing rules" is a real report. Prefer tightening an existing line over adding a neighbor, because the file's health depends on what arrives, not on how well each arrival is worded.
 
-**No scannable session** (right after `/clear`, or a subject never touched this session) and the user still names a subject ("make CLAUDE.md aware of X"): skip the scan, read that subject's source and diff it against what CLAUDE.md claims. A stale count or a path that no longer matches is the same Undocumented or Violation signal. Say so ("no session content — reading the codebase directly") rather than silently switching modes.
+**No scannable session** (right after `/clear`, or a subject never touched this session) and the user still names a subject ("make CLAUDE.md aware of X"): skip the scan, read that subject's source and diff it against what CLAUDE.md claims. A stale count or a path that no longer matches is the same Undocumented or Violation signal. Say so ("no session content — reading the codebase directly") so the mode switch is visible.
 
 ## 1. Scan — What happened?
 
@@ -68,7 +68,7 @@ Scan for five signal classes:
 - **Rules made FALSE**: work that stales existing instructions. Ask what the docs previously said before the change, then search using those old terms, in the project's derived views (`docs/PRD.md`, `docs/ARCHITECTURE*.md`) as well as CLAUDE.md: a date or status moved only in CLAUDE.md reaches no other step that opens them. A session that only read (a chat, a sheet, an email) stales docs too: a new yearly sheet, a changed owner or a moved id makes every doc naming the old one false, and "derivable" doesn't cover it, since the doc still states the old value.
 - **Machine-local context** — credentials, CLI patterns (3+ reuse), infrastructure handles, routing to `CLAUDE.local.md` rather than CLAUDE.md. Ask **what did I have to know to reach a system this session, that a fresh session would not know?** and answer it by walking the session's actual commands — every host connected to, database queried, container entered, token or path read — since a recipe that worked first time leaves no narrative trace and reads as common knowledge. 📖 `${CLAUDE_SKILL_DIR}/references/local-md-checklist.md` for the item-by-item list and the extraction patterns worth saving verbatim.
 
-The four classes above ask what went WRONG, so working them to exhaustion feels like a finished scan and the fifth never runs. A credential is something that went *right*, so this class sits last, after the list reads as closable. Report it even when empty; an unstated answer looks identical to a skipped step. If the session touched a live system (host, database, container, token or path), the omission matters.
+The four classes above ask what went WRONG, so working them to exhaustion feels like a finished scan and the fifth never runs. A credential is something that went *right*, so this class sits last, after the list reads as closable. An unstated answer looks identical to a skipped step, so the report names this class even when empty. If the session touched a live system (host, database, container, token or path), the omission matters.
 
 When a signal arrives from outside the session (article, vendor guide), search the project's decision records first — a team that met it before will have graded it.
 
@@ -94,27 +94,29 @@ Feature-specific patterns belong in `tasks/**/current.md`; CLAUDE.md takes the b
 
 ## 3. Write — Match Form to Content
 
+**Write each entry unhobbled, and unhobble any rule in the section you are editing, keeping each hard stop with its stake and listing what you reworded:** the goal, its reason and the finish line, with each "do not X" turned into the outcome wanted plus why. A prohibition stays only for an act that cannot be undone or leaves the machine, stake first.
+
 **Before writing:** read the target for its structure and existing entries, and settle ownership (Policy above). Check for duplicates using the mechanism's and neighbouring section's vocabulary, not your phrasing; a concept already covered shrinks to the new instance plus a pointer. Write the change with `Edit`: it errors on an absent or non-unique anchor, where `Write` would overwrite past it.
 
-**The user's words are evidence of what they want, and the entry is the judgement they stand for.** A complaint or instruction ("don't be paranoid", "stop asking") is reworded into that judgement, with its reason, before it is written; pasted as given it becomes one more trip-wire, the shape `unhobble-instructions` exists to undo. The user is quoted in the incident line. Keep an entry to the rule plus its single strongest reason: session storytelling belongs in git history. Let the answer pick the form: a mechanism becomes prose; an exact string (command, error, id) stays a table row. 📖 `${CLAUDE_SKILL_DIR}/references/entry-style.md`.
+**The user's words are evidence of what they want, and the entry is the judgement they stand for.** A complaint or instruction ("don't be paranoid", "stop asking") is reworded into that judgement, with its reason, before it is written; pasted as given it becomes one more trip-wire, the shape `unhobble-instructions` exists to undo. The user is quoted in the incident line. An entry is the rule plus its single strongest reason, since session storytelling belongs in git history. Let the answer pick the form: a mechanism becomes prose; an exact string (command, error, id) stays a table row. 📖 `${CLAUDE_SKILL_DIR}/references/entry-style.md`.
 
-When replacing an existing rule, replace old text rather than appending — a second warning dilutes what came first. 📖 `${CLAUDE_SKILL_DIR}/references/violations-refinement.md` for escalation guidance.
+When replacing an existing rule, replace old text in place, because a second warning dilutes what came first. 📖 `${CLAUDE_SKILL_DIR}/references/violations-refinement.md` for escalation guidance.
 
-Write in house style (`references/structure.md` §4). A gotcha whose fix is a lookup becomes a `Symptom | Cause | Fix` row; a bare do/don't becomes `❌/✅`; a rule needing reasoning becomes prose. Capture is additive: add entries without restructuring their surroundings (a file whose shape is off is a Rewrite job). A rule that applies only under one folder goes into that folder's `CLAUDE.md`, where it loads with the work, not the root. Where the target declares an intake rule or size trigger, the incident goes to its companion and the file gets one principle line plus a `📖` pointer; full incident paragraphs push a freshly condensed file back over its ceiling within days. A companion you create whose topic overlaps an existing one gets, in both files under their opening line, `Not here: <topic> → <file>` naming where the neighbour's topic lives, so a reader who opened the wrong one is sent on.
+Write in house style (`references/structure.md` §4). A gotcha whose fix is a lookup becomes a `Symptom | Cause | Fix` row; a bare do/don't becomes `❌/✅`; a rule needing reasoning becomes prose. Capture is additive: entries go in beside the existing structure (a file whose shape is off is a Rewrite job). A rule that applies only under one folder goes into that folder's `CLAUDE.md`, where it loads with the work, not the root. Where the target declares an intake rule or size trigger, the incident goes to its companion and the file gets one principle line plus a `📖` pointer; full incident paragraphs push a freshly condensed file back over its ceiling within days. A companion you create whose topic overlaps an existing one gets, in both files under their opening line, `Not here: <topic> → <file>` naming where the neighbour's topic lives, so a reader who opened the wrong one is sent on.
 
 A `> 📖` pointer in a CLAUDE.md is a load-bearing instruction rather than a citation, and writing one against a folder name lands the reader somewhere plausible and wrong: find the target by content first. 📖 `${CLAUDE_SKILL_DIR}/references/pointer-discipline.md`
 
 ## 4. Prune — Delegate to project agent
 
-Check whether the project has a `claude-md-pruner` agent. Before spawning: measure the file's line count and net delta (floor premise), and re-check ownership (peer edits may have started). Skip if contested, already decided, or under floor. 📖 `${CLAUDE_SKILL_DIR}/references/prune-delegation.md`.
+Check whether the project has a `claude-md-pruner` agent. Before spawning: measure the file's line count and net delta (floor premise), and re-check ownership (peer edits may have started). Spawn it when the file is uncontested, undecided and over the floor. 📖 `${CLAUDE_SKILL_DIR}/references/prune-delegation.md`.
 
 ## 5. Validate
 
-Ask whether removing the entry would let Claude repeat the mistake — if not, delete it. 📖 `${CLAUDE_SKILL_DIR}/references/validation-checks.md` for the remaining checks.
+An entry earns its line when removing it would let Claude repeat the mistake; otherwise delete it. 📖 `${CLAUDE_SKILL_DIR}/references/validation-checks.md` for the remaining checks.
 
 ## 6. Agent Sync
 
-Default: skip, since agents read CLAUDE.md at runtime via Bootstrap. Edit an agent only when one of the signals in the pointer's table fired. 📖 `${CLAUDE_SKILL_DIR}/references/agent-sync.md`.
+Agents read CLAUDE.md at runtime via Bootstrap, so a capture usually needs no agent edit; one is due when a signal in the pointer's table fired. 📖 `${CLAUDE_SKILL_DIR}/references/agent-sync.md`.
 
 ## 7. Measure what you wrote (every mode) {#measure}
 
@@ -134,8 +136,8 @@ Cold-path modes. All three read `references/structure.md` (hierarchy, taxonomy, 
 
 House style in `references/structure.md` applies to any CLAUDE.md this skill touches, including in someone else's repo: a pass that defers to how the file was already written delivers nothing. An existing file's uniformity is not evidence anyone chose it; it is what one pass produces.
 
-Inventory before touching and diff after; say in one line what you restructured, then measure per § 7. A rule leaves for a capture-filter reason (derivable, linter-enforced, feature-specific), not because it didn't fit the shape. Before deleting, ask: is my justification that something else in the repo already contains the string? If yes, stop — the codebase holds the value, the rule holds why it matters. 📖 `../_shared/references/adopt-vs-impose.md`
+Inventory before touching and diff after; say in one line what you restructured, then measure per § 7. A rule leaves for a capture-filter reason alone (derivable, linter-enforced, feature-specific). A deletion justified by "something else in the repo already contains the string" is the one to stop on — the codebase holds the value, the rule holds why it matters. 📖 `../_shared/references/adopt-vs-impose.md`
 
 ## Rewrite mode: Delegation safety
 
-When a Rewrite is delegated, the inventory claim is the one its self-assessment cannot vouch for. Take your own `cp` BEFORE dispatch and diff after — an inventory existing only inside the agent's context is unfalsifiable once the agent returns. A rewrite legitimately rewords, so a rule can survive carrying none of its original tokens.
+When a Rewrite is delegated, the inventory claim is the one its self-assessment cannot vouch for. Your own `cp` taken before dispatch and diffed after is what makes the claim checkable — an inventory existing only inside the agent's context is unfalsifiable once the agent returns. A rewrite legitimately rewords, so a rule can survive carrying none of its original tokens.

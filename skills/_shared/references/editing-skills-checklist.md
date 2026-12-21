@@ -94,6 +94,7 @@ Inserting a step into a numbered list with markers like `6b.` is invalid GFM and
 
 ### Writing a Skill's Procedure
 
+- **Write it unhobbled**: the goal, its reason and the finish line, with each "do not X" turned into the outcome wanted plus why. A prohibition stays only for an act that cannot be undone or leaves the machine, stake first, marked "unenforced" when nothing enforces it.
 - **State what to establish, not which command establishes it**: colleagues run these skills on their own setups. The exception is a step that hands work to a sibling skill: name a command it runs, not a `Skill` call to make.
 - **A guard belongs at the step that acts.** Re-derive it where the write, spawn or delete happens; a caller-side gate does not cover its callee. Sibling sweeps key on the destructive act (`rm -rf`, whole-file rewrites, `Edit`), not `subagent_type`, which misses direct `Skill()` calls.
 - **A git step says what happens when git errors**: `rev-parse --git-dir` asks whether a repo exists, `rev-parse HEAD` whether a commit does.
@@ -141,7 +142,7 @@ The `<thinking>` block pattern was retired 2026-07-16 after zero uptake across 1
 
 ## Prompting Techniques: When to Skip
 
-The Constitutional (`❌ Never / ✅ Always`) and Validation-Loop patterns earn their place on skills that make routing/write decisions. Skip them for simple commands (<3 decision branches) and read-only commands that write no files: on a trivial command they add noise without benefit. Where they apply, routing decisions get a ❌ Never / ✅ Always table and file writes get a numbered validation loop.
+A Validation-Loop (a numbered check after each file write) earns its place on skills that write files, where order matters; a simple command with under 3 decision branches, or a read-only one, needs none. Routing decisions state the outcome for each case with its reason, in place of a `❌ Never / ✅ Always` table: a prohibition stays only for an act that cannot be undone or leaves the machine, stake first, marked "unenforced" when nothing enforces it (the unhobbled standard, 22/12/2026).
 
 ## Verifying Edits After Writing
 

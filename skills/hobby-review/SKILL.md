@@ -9,27 +9,15 @@ description: >
 
 # Hobby Review — Socratic Debrief
 
-A conversation-driven review that surfaces the user's real experience with a hobby item, then maps it onto the existing taste rubric. The goal is to **discover new taste signals**, not just confirm known ones.
+A conversation-driven review that surfaces the user's real experience with a hobby item, then maps it onto the existing taste rubric. The goal is to **discover new taste signals**, not just confirm known ones. Derive questions from the current.md rubric's axes, not from memory or training data, and let the user tell you what they thought: the Socratic method means *they* surface the insight, so an assumed answer defeats the point. Flag new signals as "new axis candidate" rather than silently adding axes the rubric lacks.
 
 <HARD-GATE>
-Do NOT summarize or output a verdict until the conversation has covered all four:
+Output the verdict only once the conversation has covered all four, so it rests on what the user said:
 1. The most surprising or memorable aspect (or expectation gap if mood was mixed/disappointed)
 2. Whether the item delivered on the rubric's most important axis
 3. How it compares to the user's anchor/baseline title (first impressions only if still watching)
 4. The gap question — "if this had one more season/arc/chapter, what would make it perfect?"
-
-Only then output the verdict. No shortcuts.
 </HARD-GATE>
-
-## Constraints
-
-| ❌ Never | ✅ Always |
-|----------|----------|
-| Ask multiple questions at once in conversation | One question per message in the Socratic arc (AskUserQuestion is only for the Step 3 pre-flight — 2 classifier questions, once, before the arc starts) |
-| Derive questions from memory/training data | Read the current.md rubric and derive from its axes |
-| Assume what the user thought | Let them tell you — the Socratic method means *they* surface the insight |
-| Output a verdict mid-conversation | Cover all four gates in the HARD-GATE first |
-| Invent axes not in the rubric | Flag new signals as "new axis candidate", don't silently add |
 
 ## Steps
 
@@ -46,7 +34,7 @@ Confirm which title/item the user experienced. If ambiguous, ask once.
 
 ### 3. Pre-flight classification (AskUserQuestion)
 
-Before the Socratic arc, use `AskUserQuestion` to classify the session. Ask both questions together in one call:
+Before the Socratic arc, use `AskUserQuestion` once to classify the session, both questions together in one call. They are **classifiers** that orient the arc, not elicitors that replace it.
 
 **Question 1 — Completion status**
 - Header: "Progress"
@@ -58,20 +46,18 @@ Before the Socratic arc, use `AskUserQuestion` to classify the session. Ask both
 - Options: Loved it / Decent start / Mixed / Disappointed
 - Use as the probe baseline: "mixed" or "disappointed" → open the arc by asking what the gap was between expectation and reality, before asking about memorable moments
 
-These are **classifiers**, not elicitors — they orient the arc, not replace it.
-
 ### 4. Run the Socratic conversation
 
-Drive conversation with **one question per message**. Questions must follow this arc — but adapt wording naturally, don't feel like a form:
+Ask **one question per message** so each answer is the user's own (AskUserQuestion is only for the Step 3 pre-flight). Follow this arc, adapting wording naturally so it doesn't feel like a form:
 
 **Arc** (steps 1, 2, 3 and 5 are the HARD-GATE's four gates; step 4 is only for an ambiguous answer):
 1. **Most memorable moment** — open with the sharpest or most unexpected thing. This surfaces what the item actually *did* to them, not what they expected. If mood was "mixed/disappointed", open with the expectation gap instead: "what were you hoping for that didn't land?"
 2. **Delivery on the anchor feeling** — did it deliver the core vibe they come to this hobby for? (E.g., for anime-romance: "did it give you the couple payoff?")
 3. **Comparison to anchor title** — if *finished*: where does it sit relative to their baseline, what does it do better or worse? If *still watching*: "based on what you've seen, how does the vibe compare to [anchor] so far?" — frame as first impressions, not a final verdict.
 4. **Rubric axis drill-down** — for any axis where the answer was ambiguous or surprising, probe one level deeper. (E.g., "so the FL was warm — but did it feel earned or was it just her personality from ep 1?")
-5. **Gap question** — always ask, even after the other three gates are covered: "if this had one more season / arc / chapter, what would make it perfect?" — reveals unmet expectations and new axis candidates. Do not skip this.
+5. **Gap question** — ask it even after the other three gates are covered: "if this had one more season / arc / chapter, what would make it perfect?" — reveals unmet expectations and new axis candidates.
 
-Stop after the gap question. Don't drag the conversation past the point of diminishing returns.
+Stop after the gap question, since past it the conversation is at diminishing returns.
 
 ### 5. Output the verdict
 
@@ -96,4 +82,4 @@ Any axis or preference the user revealed that isn't in the current rubric. Flag 
 Whether to update the Top Picks table for this item, and what the updated row should say. One sentence.
 ```
 
-Output the verdict in plain text in the conversation — do NOT write anything to the doc. The user decides what to keep.
+The rubric and Top Picks are the user's own taste record, and the user decides what to keep. Output the verdict in plain text in the conversation and write nothing to the doc (unenforced: no hook or permission stops an edit).

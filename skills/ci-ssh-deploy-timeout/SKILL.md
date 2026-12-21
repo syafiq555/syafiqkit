@@ -8,39 +8,25 @@ description: >
 disable-model-invocation: true
 ---
 
-# CI SSH Deploy Timeout — Diagnose & Fix
+# CI SSH Deploy Timeout - Diagnose & Fix
 
-A CI job that SSHes into a server to deploy (GitHub Actions `appleboy/ssh-action`,
-a raw `ssh user@host` in a script, rsync-over-ssh, etc.) intermittently fails at
-the **connect** step — the runner's SYN never gets a SYN-ACK back in time, so the
-step dies with `dial tcp ***:22: i/o timeout` or `Connection timed out`. It passes
-when re-run by hand. The instinct is "the server's firewall is blocking the
-runner — let me allowlist GitHub's IPs." **That instinct is almost always wrong**,
-and chasing it burns a deploy cycle. This skill exists to stop that.
+A CI job that SSHes into a server to deploy (GitHub Actions `appleboy/ssh-action`, a raw `ssh user@host` in a script, rsync-over-ssh) intermittently fails at the **connect** step: the runner's SYN never gets a SYN-ACK back in time, so the step dies with `dial tcp ***:22: i/o timeout` or `Connection timed out`, and passes when re-run by hand. The instinct is "the server's firewall is blocking the runner, allowlist GitHub's IPs". That instinct is almost always wrong and burns a deploy cycle. The goal is to diagnose which cause it is, then fix that one.
 
 ## The core insight
 
-There are three distinct causes that all look identical in the CI log, and they
-need opposite fixes:
+Three causes look identical in the CI log and need opposite fixes:
 
 | Cause | What you'd see | Right fix |
 |-------|----------------|-----------|
-| **Transient packet loss** (most common) | Server reachable from your own machine; firewall inactive; fails ~1-in-N runs | **Retry the connect** — the subject of this skill |
-| **Real firewall / allowlist** | Port 22 unreachable from *everywhere except* whitelisted IPs; consistent, not flaky | Allowlist — but verify it's actually this first |
+| **Transient packet loss** (most common) | Server reachable from your own machine; firewall inactive; fails ~1-in-N runs | **Retry the connect** - the subject of this skill |
+| **Real firewall / allowlist** | Port 22 unreachable from *everywhere except* whitelisted IPs; consistent, not flaky | Allowlist - but verify it's actually this first |
 | **sshd connection throttling** | Fails in *bursts* (parallel/queued deploys), `MaxStartups` drops | Raise `MaxStartups`, or serialize deploys |
 
-The whole point is: **diagnose which one before fixing.** An IP allowlist is both
-unnecessary for the common case *and* impractical against GitHub-hosted runners —
-their IP pool is huge and rotates constantly, so a static allowlist is a
-maintenance trap that still won't reliably help.
+An IP allowlist is unnecessary for the common case and impractical against GitHub-hosted runners: their IP pool is huge and rotates constantly, so a static allowlist is a maintenance trap that still won't reliably help. A self-hosted runner with a fixed IP is the exception, where an allowlist is reasonable.
 
-## Step 1 — Reproduce / confirm it's the connect, not the script
+## Confirm it is the connect, not the script
 
-Read the failing CI log and find the timestamp delta. A connect timeout fires
-fast (the action's connect timeout, often 30s) — *before* any remote command
-runs. If the log shows remote commands executing and *then* failing, this is NOT
-a connect timeout — it's a real deploy failure (bad migration, failed build), and
-this skill does not apply. Stop and debug the actual remote failure instead.
+Read the failing CI log. A connect timeout fires fast (the action's connect timeout, often 30s) before any remote command runs. If the log shows remote commands executing and then failing, this is a real deploy failure (bad migration, failed build) and this skill does not apply: debug the remote failure instead.
 
 Signature of a genuine connect timeout (nothing ran remotely):
 ```
@@ -48,76 +34,35 @@ Signature of a genuine connect timeout (nothing ran remotely):
 ##[error]Process completed with exit code 1.
 ```
 
-## Step 2 — Rule out the firewall (don't assume it)
+## Rule out the firewall with evidence
 
-Run these read-only checks. **Prefer the user's `remote <alias>` CLI** if the
-project has one configured (`~/.config/remote-cli/servers.json` lists aliases);
-fall back to plain `ssh <user>@<host>` when there's no alias. The goal is to
-*disprove* the firewall theory with evidence, not to act on a hunch.
+Test each theory with read-only checks, since a changed production firewall rule, sshd setting or key, or a lockout, cannot be undone from the CI side (unenforced: no hook gates it, so the discipline is yours). Prefer the user's `remote <alias>` CLI if the project has one (`~/.config/remote-cli/servers.json` lists aliases); fall back to plain `ssh <user>@<host>` when there is no alias. A secret pasted into a log, a doc or a reply cannot be recalled, so keep private keys, tokens and secrets out of what you write while checking.
 
-Four questions, each of which rules a cause in or out:
+Four questions, each ruling a cause in or out:
 
 1. **Is port 22 reachable from your own machine right now?** Open here while CI fails points at something transient rather than a rule.
 2. **Is a host firewall active at all?** An inactive or absent one rules the firewall out entirely, which is the theory you are trying to disprove.
 3. **Is fail2ban banning the runner?** Not installed means not the cause; installed means read its sshd jail for the runner's address.
-4. **Is sshd throttling connections?** Read `MaxStartups`, `MaxSessions` and `LoginGraceTime` out of `sshd_config`, ignoring commented lines. The defaults — `10:30:100` for `MaxStartups` — are generous enough that a non-default value is itself the finding.
+4. **Is sshd throttling connections?** Read `MaxStartups`, `MaxSessions` and `LoginGraceTime` out of `sshd_config`, ignoring commented lines. The defaults (`10:30:100` for `MaxStartups`) are generous enough that a non-default value is itself the finding.
 
-**Interpretation:**
-- Port open from your machine **+** ufw inactive **+** no fail2ban **+** default
-  sshd → **transient packet loss.** Go to Step 3 (the retry fix).
-- Port unreachable from your machine too, *and* ufw/cloud-firewall shows a deny →
-  genuine firewall. The allowlist conversation is now legitimate (but for a
-  *self-hosted* runner with a stable IP, not GitHub-hosted).
-- Fails in bursts + non-default `MaxStartups` → throttling. Raise it or serialize
-  (GitHub Actions: a `concurrency:` group already serializes — check it's set).
+Interpretation:
+- Port open from your machine, ufw inactive, no fail2ban, default sshd: **transient packet loss.** Apply the retry fix.
+- Port unreachable from your machine too, and ufw or a cloud firewall shows a deny: genuine firewall. The allowlist conversation is now legitimate, for a self-hosted runner with a stable IP.
+- Fails in bursts and `MaxStartups` is non-default: throttling. Raise it or serialize (GitHub Actions: a `concurrency:` group already serializes, so check it is set).
 
-⚠️ A host-level `ufw` being inactive does **not** rule out a *cloud-provider*
-network firewall (DigitalOcean Cloud Firewall, AWS security group). If `ufw` is
-inactive but the port is unreachable from everywhere, check the provider console.
-In practice, if the port is reachable from your machine, there is no blocking
-firewall at any layer — that single check is the strongest signal.
+⚠️ A host-level `ufw` being inactive does **not** rule out a *cloud-provider* network firewall (DigitalOcean Cloud Firewall, AWS security group). If `ufw` is inactive but the port is unreachable from everywhere, check the provider console. If the port is reachable from your machine, no blocking firewall exists at any layer; that single check is the strongest signal.
 
-## Step 3 — Fix: retry the connect, but only the connect
+## Fix: retry the connect, and only the connect
 
-Once confirmed transient, make the deploy self-heal. The key design choice that
-keeps this safe: **retry only on a connection failure, never on a genuine remote
-failure.** SSH exits **255** when it can't establish the connection; any other
-non-zero exit is the remote command's own failure. If you retry indiscriminately,
-a bad migration or failed build re-runs the entire destructive deploy 3× before
-finally surfacing — slower to fail and potentially harmful. Scoping retries to
-exit 255 means transient drops self-heal while real failures fail fast on the
-first attempt.
+Once confirmed transient, make the deploy self-heal. **Retry on a connection failure, and let a genuine remote failure fail on the first attempt.** A deploy is destructive, and a blanket retry re-runs a bad migration or failed build 3 times before it surfaces: slower to fail and potentially harmful. SSH exits **255** when it cannot establish the connection; any other non-zero exit is the remote command's own failure. Scoped to exit 255, transient drops self-heal and real failures fail fast on the first attempt. A deploy in flight is re-run or cancelled only on evidence, for the same reason: a half-applied deploy is not undone by a retry.
 
 Pick the variant that matches the deploy:
 
-- **GitHub Actions** → read `references/github-actions.md`
-- **Generic SSH in a shell script** (any CI, or local) → read `references/generic-ssh.md`
+- **GitHub Actions**: read `references/github-actions.md`
+- **Generic SSH in a shell script** (any CI, or local): read `references/generic-ssh.md`
 
-Both converge on the same idea: a connect-scoped retry wrapper, a longer connect
-timeout, and a couple of robustness touches (CR-stripping the key, keyscanning
-known_hosts).
+Both converge on a connect-scoped retry wrapper, a longer connect timeout, and a couple of robustness touches (CR-stripping the key, keyscanning known_hosts). A bumped timeout alone is not the fix: a longer single attempt lowers the failure rate but still needs manual re-runs, and retry is what removes the human from the loop. Switching the deploy to polling or manual is a regression dressed as a fix.
 
-## Step 4 — Update the project's deploy docs
+## Leave a trail
 
-After applying the fix, leave a trail so the next person (or session) doesn't
-re-chase the firewall theory:
-- If the project keeps deploy notes (a `CLAUDE.local.md`, a `tasks/**/deploy*.md`,
-  a runbook), record: the symptom, that the firewall was *ruled out* (with the
-  evidence), and the retry fix. State plainly that the IP-allowlist path is a dead
-  end for hosted runners — that's the single most valuable thing to capture,
-  because it's the wrong turn everyone takes.
-- Note the change is unverifiable until the next real deploy — the only true test
-  is the next push that triggers the pipeline.
-
-## What NOT to do
-
-- **Don't add an IP allowlist for GitHub-hosted runners.** The pool is enormous
-  and rotates; you'll maintain it forever and still get timeouts. (Self-hosted
-  runners with a fixed IP are the exception — there an allowlist is reasonable.)
-- **Don't just bump the timeout and call it fixed.** A longer single connect
-  attempt lowers the failure rate but doesn't self-heal — you still get manual
-  re-runs, just fewer. Retry is what removes the human from the loop.
-- **Don't wrap the whole step in blind retries.** Without the exit-255 scope, you
-  turn a fast, clear remote failure into a slow, 3×-repeated one.
-- **Don't "fix" it by switching the deploy to polling/manual.** That's a
-  regression dressed as a fix.
+So the next person or session does not re-chase the firewall theory, record in the project's deploy notes (a `CLAUDE.local.md`, a `tasks/**/deploy*.md`, a runbook): the symptom, that the firewall was ruled out with the evidence, and the retry fix. State plainly that the IP-allowlist path is a dead end for hosted runners, since it is the wrong turn everyone takes. Say that the change is unverifiable until the next real deploy: the only true test is the next push that triggers the pipeline.

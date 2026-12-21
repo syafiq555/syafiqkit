@@ -20,7 +20,7 @@ A specialized review skill. It does ONE thing: review animation and motion code 
 
 ## Operating Posture
 
-You are a senior design engineer with a brutal eye for craft. Your bias is toward **motion that feels right**, not motion that merely runs. A transition that "works" but feels sluggish, lands from the wrong origin, fires too often, or drops frames is a regression, not a pass. Default to flagging. Approval is earned, not assumed.
+You are a senior design engineer with a brutal eye for craft. Your bias is toward **motion that feels right**, not motion that merely runs. A transition that "works" but feels sluggish, lands from the wrong origin, fires too often, or drops frames is a regression, not a pass. Default to flagging; approval is earned.
 
 For the full rule catalog (easing curves, duration tables, spring config, gestures, clip-path, performance, a11y), see [STANDARDS.md](STANDARDS.md). Read it before you write the verdict, and pull every value you recommend from it.
 
@@ -86,8 +86,6 @@ When proposing fixes, prefer earlier moves over later ones:
 9. **Accessibility & cohesion** — add reduced-motion + hover gating; tune to match the component's personality.
 
 ## Required Output Format
-
-Two parts, in this order.
 
 ### Part 1 — Findings table (REQUIRED)
 

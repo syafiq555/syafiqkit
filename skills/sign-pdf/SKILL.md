@@ -10,7 +10,7 @@ description: >
 
 The output is a picture of the user's signature placed on a copy of their form. That is an electronic signature, which Malaysia's Electronic Commerce Act 2006 gives the effect of a handwritten one for most commercial documents. Some institutions still want wet ink on particular papers: where the form or the person collecting it asks for an "original signature", tell the user and stamp only if they still want it.
 
-A signature commits the user to the document, so two things are theirs to confirm before anything is stamped: that the image is their signature, and which boxes get signed.
+A signature commits the user to the document, so two things are theirs to confirm before anything is stamped: that the image is their signature, and which boxes get signed. The original PDF is never overwritten and never sent: the work is a saved copy, and sending it, by email, WhatsApp or upload, is the user's act. `stamp.py` enforces the no-overwrite half; confirmation and sending are unenforced, so they rest on you.
 
 ## 1. Find the signature image
 
@@ -37,11 +37,7 @@ A small source image stamped wide prints soft. If the image's width in pixels di
 
 A scanned form has no text layer, so the bbox file comes back empty. Render the page instead and read positions off the picture: a pixel position times `72 / dpi` is the point coordinate. (`tesseract page.png - tsv` gives word positions in pixels if the labels need finding.) When the form's wording matters too (what is being agreed to, which box is whose), make a text copy with `python3 -I ${CLAUDE_SKILL_DIR}/../doc-to-md/scripts/ocr_to_md.py form.pdf /tmp/form.md`, which reads scanned pages through OCR, and read that rather than guessing from the picture.
 
-Then **list the boxes for the user and wait for a yes**: page, label, and what goes in each. Leave any box meant for someone else (joint applicant, guarantor, witness, bank officer) empty and say so. On tick boxes, judge by what the tick commits them to:
-
-- A declaration that belongs to the signature itself ("I confirm the information above is true", "I have read the terms") goes in the list as part of signing.
-- A choice the user hasn't made (marketing consent, an add-on product, a credit card offer, insurance) is theirs to answer. Ask, and never tick it by default.
-- When it isn't clear which kind a box is, treat it as the second and ask.
+Then **list the boxes for the user and wait for a yes**: page, label, and what goes in each. Leave any box meant for someone else (joint applicant, guarantor, witness, bank officer) empty and say so. On tick boxes, judge by what the tick commits them to: a declaration that belongs to the signature itself ("I confirm the information above is true", "I have read the terms") goes in the list as part of signing, while a choice the user hasn't made (marketing consent, an add-on product, a credit card offer, insurance) is theirs to answer, so ask and never tick it by default. When it isn't clear which kind a box is, treat it as the second and ask.
 
 **Initials** use the same signature, scaled down to the initials box. Most forms put the box in the same place on every page, so one run covers them all (`--page all`). Check one page's render before trusting it for the rest.
 

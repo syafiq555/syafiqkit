@@ -6,7 +6,7 @@ description: >
 
 # Refresh Instructions
 
-Three passes on the same file, in order: **restructure** → **condense** → **unhobble**, with a reorganization of the set between condense and unhobble (step 6b). Condense works on correctly-ordered content; unhobble works on tight prose instead of fighting structure and density at once.
+Three passes on the same file, in order: **restructure** → **condense** → **unhobble**, with a reorganization of the set between condense and unhobble (step 6b).
 
 All mechanics live in `syafiqkit:haiku`. Every `📖 § X` in this file is a section of `references/process-details.md`.
 
@@ -22,7 +22,7 @@ All mechanics live in `syafiqkit:haiku`. Every `📖 § X` in this file is a sec
 | A `decisions/` file under ~40 KB that is mostly decision blocks, verbatim quotes or a meeting record | Condense keeps those whole: run Pass 1 and 3 only, and say so in the scope line (📖 § Decision files that are mostly records) |
 | File is over its size budget | Bloated, however tidy. A figure in a prompt becomes the floor, so each condense prompt says "no byte target, cut until the next cut would remove a fact a future session acts on" and quotes no figure or range (📖 § Budget figures). A SKILL.md's budget is the 5,000-token re-attach limit, counted with a tokenizer after the last pass and kept out of pass prompts. Before Pass 1, judge whether a split suits the file (📖 § Splitting before Pass 1); if so, split inside this refresh by `condense-claude-md`'s split rule |
 
-"The invocation added work", "it ran earlier" and "it is already tight" are how a needed pass gets skipped, and a hand edit does not replace a pass. `wc -l` and `wc -c` settle tightness (📖 § A manager per unit).
+"The invocation added work", "it ran earlier" and "it is already tight" skip a needed pass. `wc -l` and `wc -c` settle tightness (📖 § A manager per unit).
 
 On files without a template owner (README, runbook, design doc), "well-structured" means rules sit where readers need them. Decide the native shape before Pass 1's prompt, and name the shape authority for a PRD- or architecture-like target (📖 § File-type specifics).
 
@@ -38,15 +38,15 @@ On files without a template owner (README, runbook, design doc), "well-structure
 | Skill or agent file (`SKILL.md`, its `references/*.md`, a module entry file, `.claude/agents/*.md`) | restructure by own shape (the steps a session walks first; rare branches to `references/` with a pointer) | `condense-claude-md` | `unhobble-instructions` |
 | Any other living doc (README, runbook, spec sibling) | restructure by own shape | `condense-task-doc` | `unhobble-instructions` |
 
-The bottom two rows take `condense-task-doc` on purpose (📖 § Why condense-task-doc takes the bottom rows).
+The bottom two rows take `condense-task-doc` (📖 § Why condense-task-doc takes the bottom rows).
 
 ## Process
 
 📖 `references/process-details.md`: the incidents and conventions behind these steps, by section.
 
-Invoking this skill authorises the whole sequence: the passes were chosen then, so go on past a clean checkpoint (📖 § When to pause between passes: the real case).
+Invoking this skill authorises the whole sequence, its passes chosen then, so go on past a clean checkpoint (📖 § When to pause between passes: the real case). A pass's result is installed only after its gates hold (frontmatter, tokens, spans, pointers, numbered steps) and a before/after scenario test.
 
-1. **Resolve the TARGET SET and state it before Pass 1** in one line (the files, why any is excluded, whether the set is a guess), since a silent exclusion reads as a missed file.
+1. **Resolve the TARGET SET and state it before Pass 1** in one line (the files, why any is excluded, whether the set is a guess).
 
    **Naming the set**
 
@@ -62,12 +62,12 @@ Invoking this skill authorises the whole sequence: the passes were chosen then, 
 
    **Scope and extraction**
 
-   - Name the files in scope and where extracted text may land, so the agent gets a decision, not a silence to fill (📖 § Target-set incidents).
+   - Name the files in scope and where extracted text may land (📖 § Target-set incidents).
    - Over budget, leave extraction open and check anchors and pointers after the pass: a ban on moving leaves condense a floor (📖 § When to pause between passes).
 
-2. **Snapshot** the files (a copy of each, the pass-0 snapshot step 8's reviewer reads), with byte and line counts, before Pass 1, into a folder named for this session, not the date alone, outside every git repo (`git check-ignore` on it, or `/tmp`) (📖 § Target-set incidents). Probe git once; where it fails, use `wc`/`cmp` and mtime (📖 `../_shared/references/verifying-a-write-landed.md`). A target holding passwords or keys gets a masked copy and a token-set survival check, not a printed diff (📖 § A target that holds credentials).
+2. **Snapshot** the files (a copy of each, the pass-0 snapshot step 8's reviewer reads), with byte and line counts, before Pass 1, into a folder named for this session, not the date alone, outside every git repo (`git check-ignore` on it, or `/tmp`) (📖 § Target-set incidents). Probe git once; where it fails, use `wc`/`cmp` and mtime (📖 `../_shared/references/verifying-a-write-landed.md`). A target holding passwords or keys would print them in a diff, so it gets a masked copy and a token-set survival check (📖 § A target that holds credentials).
 
-3. **Load `Skill(haiku)` before each pass's prompt** (Pass 1, again before Pass 2, again before Pass 3). A repeat load can answer "already loaded" and attach nothing; the fallback is in 📖 § Why load Skill(haiku) three times, not once. One skill per prompt, since several overwrite each other. Each prompt needs:
+3. **Load `Skill(haiku)` before each pass's prompt** (Pass 1, 2 and 3). A repeat load can answer "already loaded" and attach nothing; the fallback is in 📖 § Why load Skill(haiku) three times, not once. One skill per prompt, since several overwrite each other. Each prompt needs:
 
    **Every prompt**
 
@@ -76,12 +76,12 @@ Invoking this skill authorises the whole sequence: the passes were chosen then, 
    - Protected facts as named instances with their costs, since a form-based class cannot be tested. A rule the file records as failing from recall goes on the list by name and stays a hard rule; an exception is one the file already states, written into the rule's own sentence (📖 § Protecting facts when building the list). A sentence another file quotes goes on the list as "verbatim, with nothing added beside it". On a file over budget, an incident story is protected by its destination, not its location: name where the full story may move; condense keeps the rule plus one figure and a pointer. The list holds facts you checked this session; an unverified one goes in as a claim to check against the code, since no pass checks it later (📖 § Protected-list incidents). A task doc's copy of `CLAUDE.md` is not protected.
    - A structural boundary for this pass: `condense-task-doc` measures row counts (deliberate deletions); `unhobble-instructions` names whether anything became a principle or left the hot path.
    - Where a pass may move text into an existing file, read the destination first and, where it already states the rule, delete from the source and point at it instead of appending a copy (📖 § Destination reads).
-   - The current-state facts you verified, in every pass's prompt, Pass 1 included. Re-check results go on a dated record as one grouped status section dated today, not a status cell per row. A pass that leaves an over-budget file larger has failed, rather than handing Pass 2 more to cut (📖 § Status lines in restructure prompts).
+   - The current-state facts you verified, in every pass's prompt, Pass 1 included. Re-check results go on a dated record as one status section dated today. A pass that leaves an over-budget file larger has failed, rather than handing Pass 2 more to cut (📖 § Status lines in restructure prompts).
    - From Pass 2 on, a sentence saying the target's uncommitted diff is the earlier pass's own output (📖 § Prompt-time incidents).
 
    **Pass 2 (condense) prompts**
 
-   - For Pass 2 on a file over its line limit: the split authorised up front, as many new sibling files by reader as it takes (📖 § Split briefs for over-limit files). Say too that a 📖 pointer added beside a body that stays is not a move; the line count decides.
+   - For Pass 2 on a file over its line limit: the split authorised up front, as many new sibling files by reader as it takes (📖 § Split briefs for over-limit files). A 📖 pointer added beside a body that stays is not a move; the line count decides.
    - On a target that makes claims about a codebase, the condense prompt says to re-check each open-state claim against the code, not only those it cuts (step 9).
    - Each condense prompt says whether provenance on a claim ("checked on Packagist", "proven by a probe file") is process detail or evidence. Provenance recording how a claim was verified is evidence, kept unless another line carries the same check (📖 § Target-set incidents).
 
@@ -91,10 +91,10 @@ Invoking this skill authorises the whole sequence: the passes were chosen then, 
 
    **Pass 3 (unhobble) prompts**
 
-   - Pass 3's prompt opens with its goal, to loosen rather than repair. Commands (never, always, must; cross, tick and warning marks; do/don't tables) become the judgement and its reason. Lookup tables (symptom to fix, values), code blocks and literal code spans stay as they are. A rule `unhobble-instructions`' fates (1) or (3) keep, a named hard rule on the protected list, and any rule on an irreversible act stay as one plain statement. Facts restored at step 6a go on its gate and nowhere else.
-   - Pass 3 prompts demand a source in the report for every added reason (the target file, a quoted repo file and line, or "plain behaviour of" the named command) and say no added reason may change what the reader does. The doc itself cites a heading or anchor, since a line number stales on the next edit. Every prompt says an `Edit` with an empty `new_string` eats the newline and fuses list items, so a removal uses a non-empty replacement. A Tell is dropped only where the rule beside it names the same concrete symptom, with both quoted (📖 § Prompt-time incidents).
+   - Pass 3's prompt opens with its goal, to loosen rather than repair, and the pass reaches past sentences to structure: rules a current model no longer needs are deleted or folded, and step lists collapse into a goal and its completion criteria (claude.dev, "Unhobbling agent harnesses", Lance Martin, 08/12/2026). Commands (never, always, must; cross, tick and warning marks; do/don't tables) become the judgement and its reason. Lookup tables (symptom to fix, values), code blocks and literal code spans stay. A passive order ("X is asked before Y", "is read", "is checked", "is compared") scores zero absolutes and still commands: grep the result for `(is|are) (asked|read|checked|compared)` and rewrite each hit as its reason. Rules that `unhobble-instructions`' fates (1) or (3) keep, named hard rules on the protected list and any rule on an irreversible act keep full strength, written stake first so no reading makes them optional. Every other wording has a better version, even one that looks fine as it is (Syafiq, 22/12/2026: "all wording even if seen like maybe it's fine to be hobbled, but it always hv better ways of writing to be unhobbled"). Facts restored at step 6a go on its gate, which carries facts in place of rule counts.
+   - Pass 3 prompts demand a source in the report for every added reason (the target file, a quoted repo file and line, or "plain behaviour of" the named command) and say a reason explains the rule without changing what the reader does. The doc itself cites a heading or anchor, since a line number stales on the next edit. Every prompt says an `Edit` with an empty `new_string` eats the newline and fuses list items, so a removal uses a non-empty replacement. A Tell is dropped only where the rule beside it names the same concrete symptom, with both quoted (📖 § Prompt-time incidents).
 
-4. **Dispatch Pass 1**, then verify (byte/line diff, then read the whole file for meaning). Where Pass 1 turned rows into decision blocks, check the new `**Rejected**` and `**Problem**` fields against the snapshot (📖 § Pass 1 that turned rows into decision blocks). A pass that split the file also gets 📖 `../_shared/references/verifying-a-relocation.md` before Pass 2, its reader-task walk left to step 8b.
+4. **Dispatch Pass 1**, then verify: `python3 ${CLAUDE_SKILL_DIR}/scripts/check_after.py <snapshot> <result>` (tokens, frontmatter, spans, pointers, headings), then read the whole file. Where Pass 1 turned rows into decision blocks, check the new `**Rejected**` and `**Problem**` fields against the snapshot (📖 § Pass 1 that turned rows into decision blocks). A pass that split the file also gets 📖 `../_shared/references/verifying-a-relocation.md` before Pass 2, its reader-task walk left to step 8b.
 
 A failed verification pauses the run, since the next pass would compound the loss: patch or revert, then snapshot again before continuing (📖 § Verification and patching cycles).
 
@@ -102,7 +102,7 @@ After every pass, verify structurally, not by counting survivors. A "no edits wa
 
 With one agent per file in parallel, none sees the others, so the cross-file citation sweep is yours. After every pass, grep the whole set for citation syntax (`step [0-9]`, `rule [0-9]`, `line [0-9]`, `§ <heading>`), not old labels, and check each hit still names what it meant. A sibling another agent is editing this pass is a closed destination: name it in the prompt, and have sibling-bound text listed verbatim in the report and left in place. A larger set goes out in waves (📖 § Waves under the agent cap). A set too big to verify from one context goes to one manager agent per unit; its brief carries the bullets of 📖 § A manager per unit word for word.
 
-5. **Snapshot again**, into a new folder per pass. An earlier snapshot is the baseline a later check diffs against, so writing into one erases the comparison. Step 6a's restore reads the pre-condense copy, so a file a split created later goes in the later snapshot only.
+5. **Snapshot again**, into a new folder per pass. An earlier snapshot is the baseline a later check diffs against, so writing into one erases the comparison. Step 6a's restore reads the pre-condense copy.
 
 6. **Dispatch Pass 2**, then verify. After a split or move, grep the whole repo for the old path and anchor. A condense that stops early because "the rest is protected" or at a byte figure, while narration, repetition or movable incident stories remain, has found a defect in the prompt, not a floor: loosen the protection or run the split, re-dispatch the same skill, then go on.
 
@@ -122,13 +122,13 @@ With one agent per file in parallel, none sees the others, so the cross-file cit
 
 7. **Snapshot again.**
 
-8. **Dispatch Pass 3**, verify, and reject a result that did not loosen: count the absolutes and command marks in the pre-Pass-3 snapshot and in the result yourself, and list the literal code spans the snapshot has that the result lacks (📖 `../unhobble-instructions/references/verifying.md`). A report without a survivor list, a survivor with no reason, enforcement or `reason unknown` label, or a lost literal goes back with those lines named. An unchanged count passes only when every survivor is justified or so labelled, and those labelled go to the user; a manager brief carries this step too. Then a fresh reviewer compares the pass-0 snapshot with the final files. It looks for any rule on an act that can't be undone (commit, push, post, send, delete, create in a live system) that now sits only behind a pointer, and each one goes back inline at its step. A split-created file is checked against its source. This is separate from step 6a's restore, and the between-pass reviewer misses it because a moved rule reads as kept (📖 § Irreversible-act survival).
+8. **Dispatch Pass 3**, verify, and reject a result that did not loosen: count the absolutes, command marks and passive orders in the pre-Pass-3 snapshot and in the result yourself, and list the literal code spans the snapshot has that the result lacks (📖 `../unhobble-instructions/references/verifying.md`). A report missing a survivor list, a survivor's reason, enforcement or `reason unknown` label, or a lost literal goes back with those lines named. An unchanged count stands once every survivor is justified or so labelled, and the labelled go to the user; a manager brief carries this step too. Then a fresh reviewer compares the pass-0 snapshot with the final files, looking for a rule on an act that can't be undone (commit, push, post, send, delete, create in a live system) that now sits only behind a pointer, and each one goes back inline at its step. The reviewer reads a split-created file against its source too. This is separate from step 6a's restore, and the between-pass reviewer misses it because a moved rule reads as kept (📖 § Irreversible-act survival).
 
    After Pass 3, read the body against the frontmatter `description`, which no pass may edit (📖 § Target-set incidents).
 
 8b. **Where the refresh split a file or moved rules between files, walk real reader tasks through the final set before step 9, enough to touch each moved rule**, drawn from symptoms, extensions and recorded incidents, not from the new headings. A fresh agent gets only a task in a reader's words and the file that loads first, and opens a pointer only when its wording names that task's moment. Fix each dead end, walk it again, and list each task's outcome in the report (📖 `../_shared/references/verifying-a-relocation.md#reader-task-walk`).
 
-9. **Re-measure before reporting, after the last write.** Hold each file to its condense skill's limit, measured that skill's way: the command for each file type is in 📖 § Measurement by file type, not estimated. A file that can still shrink without losing facts gets its pass, snapshot and reviewers included. One over for a reason no pass may remove (a verbatim or record file, open backlog, the frontmatter `description`) is left uncut and reported with that reason. A later write is re-measured, and one moving text between files walks step 8b again.
+9. **Re-measure before reporting, after the last write.** Hold each file to its condense skill's limit, measured that skill's way: the command for each file type is in 📖 § Measurement by file type, not estimated. A file that can still shrink without losing facts gets its pass, snapshot and reviewers included. One over for a reason no pass may remove (a verbatim or record file, open backlog, the frontmatter `description`) is left uncut and reported with that reason. A write after the measurement restarts it, and one moving text between files walks step 8b again.
 
    On a target that makes claims about a codebase (agent memory, task docs), no pass checks whether a surviving claim is still true. Read each relocated open-state claim against the code yourself before reporting (📖 § Incidents behind the restore and sweep rules).
 
@@ -138,4 +138,4 @@ With one agent per file in parallel, none sees the others, so the cross-file cit
 
 ## Key Principles
 
-Each sits at its step: 1, 4 to 5, 8 and 9. File organization, which needs no permission when it improves what loads, is step 6b.
+Each sits at its step: 1, 4 to 5, 8 and 9, and file organization at 6b.

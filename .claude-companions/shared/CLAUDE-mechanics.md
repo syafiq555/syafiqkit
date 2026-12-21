@@ -17,7 +17,7 @@ Read before writing or editing skill or agent frontmatter, or before spawning ag
 - **Named agents**: six identical spawns gave one report and five silent completions (#27), so a run whose reports arrived proved nothing. See `docs/ARCHITECTURE.md` § 13.
 - **Grants read as a whitelist.** A skill that spawns agents needs no `Agent` entry (`done`, `ship`, `agent-setup` omit the line). Unlisted tools stay callable; read as a whitelist, the grant makes one look blocked when it isn't. Verified against `code.claude.com/docs/en/skills.md`, 2026-08-20.
 - **Subagent recursion.** A subagent can spawn subagents three layers deep (verified 2026-08-20); the only mechanical stop is omitting `Agent` from `tools:`.
-- **Naming an agent.** Keep `name:` on `Agent` only for mid-flight addressability (correcting an agent, reclaiming a file).
+- **Naming an agent.** Set `name:` on `Agent` when you need mid-flight addressability (correcting an agent, reclaiming a file), because a named agent's plain-text final output never reaches the caller (`CLAUDE.md`).
 
 ### Where a rule goes, by when it must fire {#rule-placement}
 

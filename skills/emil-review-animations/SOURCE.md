@@ -11,6 +11,7 @@ Vendored from emilkowalski/skills by Emil Kowalski: https://github.com/emilkowal
 - 27/11/2026, local addition from syafiqkit source #15, not upstream: `STANDARDS.md` gains § Refusal shake and theme switch (shake pairing and reduced motion, theme-switch transition suppression, `interpolate-size` fallback).
 - 27/11/2026, local addition from syafiqkit source #15, not upstream: `SKILL.md` "Aggressive Escalation Triggers" gains two bullets after the `prefers-reduced-motion` one: (1) a shake that is the only error signal, repeats on every invalid keystroke or still plays under reduced motion; (2) a light/dark switch with colour transitions and no suppression for the switch frame, or `interpolate-size` with no fallback. Both point at the new `STANDARDS.md` section.
 - Beyond the lines above, none were edited by hand; no `diff -r` against the upstream commit was run for these 27/11/2026 changes.
+- 22/12/2026 (refresh-instructions): the body prose was reworded reason-first, with narration condensed and negated commands rewritten as the outcome wanted plus its reason; headings, line order, tables, values and links are unchanged, so a three-way merge against `upstream/SKILL.upstream.md` still aligns. Re-apply the rewording on a re-copy.
 
 ## Updating
 

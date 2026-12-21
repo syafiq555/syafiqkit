@@ -26,13 +26,15 @@ d.delete(d.one('A line to strike'))                    # red strikethrough, text
 print('\n'.join(d.save(sys.argv[2])))                  # the next version, beside theirs
 ```
 
-`clone(template, parts)` builds a paragraph with the template's paragraph and list formatting; each part is `(text, i)`, taking the look of the template's run `i` (so a bold label and plain body come from a paragraph that has both). `all_(text, n)` returns exactly `n` matches, for a sentence that legitimately appears twice. `red_runs()` lists text coloured pure red (`FF0000`); other reds such as `C00000` or a theme colour are not detected, so glance at the file too. `replace` drops the old words outright; where the reader must see what went, `delete` the old line and insert the new one. `save` refuses to write over the file it opened.
+`clone(template, parts)` builds a paragraph with the template's paragraph and list formatting; each part is `(text, i)`, taking the look of the template's run `i` (so a bold label and plain body come from a paragraph that has both). `all_(text, n)` returns exactly `n` matches, for a sentence that legitimately appears twice. `red_runs()` lists text coloured pure red (`FF0000`); other reds such as `C00000` or a theme colour are not detected, so glance at the file too. `replace` drops the old words outright; where the reader must see what went, `delete` the old line and insert the new one.
 
 ## What decides whether the result is right
 
-**Their red first.** Red runs already in the file are usually the owner's working notes. Run `d.red_runs()` before marking anything: if it lists real text, ask whether those notes stay, since your red would mix with theirs. And never recolour their red to black: that turns private notes into text the next reader takes as final.
+**Their file is never overwritten**, because an overwritten original cannot be recovered. Each revision is a new version beside theirs; `save` refuses to write over the file it opened.
 
-**Their file, untouched, every time.** Build each revision from the owner's latest original, never from your own previous output, so a rerun produces the same file and a fix is one edit to the script. When their next version arrives, copy the script, drop the edits their file already contains, and point it at the new file.
+**Their red stays as it is.** Red runs already in the file are usually the owner's working notes. Run `d.red_runs()` before marking anything: if it lists real text, ask whether those notes stay, since your red would mix with theirs. Recolouring their red to black turns private notes into text the next reader takes as final.
+
+**Build from their file every time.** Start each revision from the owner's latest original, not your previous output, so a rerun produces the same file and a fix is one edit to the script. When their next version arrives, copy the script, drop the edits their file already contains, and point it at the new file.
 
 **Every anchor unique, or nothing is written.** `one`, `all_` and `replace` assert their match counts, and `save` runs last, so a sentence that appears twice stops the script before the output exists. Choose anchors long enough to be unique and stable; a lookup only sees paragraphs present when the file was opened, so text the script inserts cannot be an anchor later in the same run.
 
@@ -40,7 +42,7 @@ print('\n'.join(d.save(sys.argv[2])))                  # the next version, besid
 
 **Read the result as text, then as pages.** Diff a text copy of the original against the output (`doc-to-md`'s converter, or `pandoc -t gfm --wrap=none`): only the intended lines should change. Then look at the pages, in Word itself where you can. Local renderers vary by machine and many hang or misdraw a real-world file, so find out which one works before trusting it (the user's tooling notes usually say). Uploading a copy as a Google Doc (gsheets `drive_file_upload` `convertTo: "doc"`, then `drive_file_export` pdf, then `pdftoppm`) shows the red faithfully but paginates differently from Word, so an owner who pads sections onto new pages still needs their own look in Word. Say which check was not run.
 
-**Wording follows the reader.** The text goes to whoever the owner sends it to, usually a client: their terms, no em dashes, and nothing in red that the owner would not want forwarded.
+**Wording follows the reader.** The text goes to whoever the owner sends it to, usually a client: use their terms, no em dashes, and only red the owner would forward.
 
 ## Worked example
 

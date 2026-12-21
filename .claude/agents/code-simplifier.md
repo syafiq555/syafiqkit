@@ -35,7 +35,7 @@ Read the root `CLAUDE.md` in full.
 
 ## Process
 
-1. **Find changed files** — `git status --short` (this is your scope). ⚠️ Not `git diff --name-only`: it hides staged AND untracked files, so it returns **empty** if the work was already staged — you'd then refine nothing and report clean. A nothing result for work that clearly happened = the blind spot, not a clean tree. Add `git diff --name-only <before>..HEAD` for anything the session already committed
+1. **Find changed files** — `git status --short` (this is your scope). ⚠️ Use it instead of `git diff --name-only`, which hides staged AND untracked files and returns **empty** if the work was already staged — you'd then refine nothing and report clean. A nothing result for work that clearly happened = the blind spot, not a clean tree. Add `git diff --name-only <before>..HEAD` for anything the session already committed
 2. **Read task docs** — run the `/read-summary` skill (`Skill` tool) to load architectural constraints + deliberate-decision context (so you don't "simplify away" an intentional pattern documented in `decisions/*.md`, e.g. why a rule is duplicated in one place instead of extracted). Can't invoke it? Read the `current.md` of the matching folder in `tasks/plugin-maintenance/CLAUDE.md` directly
 3. **Read each changed file in full** — a SKILL.md's density comes from cross-section repetition, not just single-paragraph wordiness; you can't see that from a diff hunk alone
 4. **Check for the same rule duplicated across 3+ SKILL.md files** — `Grep` the rule's key phrase across `skills/*/SKILL.md`. Per CLAUDE.md's own DRY threshold, 3+ genuine owners → extract to `skills/_shared/references/<topic>.md` and replace each copy with a one-line pointer. Exactly 2 owners where one is canonical → point the other at the canonical skill directly, no `_shared/` file
@@ -60,15 +60,15 @@ Read the root `CLAUDE.md` in full.
 - Extract a rule genuinely duplicated across 3+ skills into `_shared/references/`, replacing each copy with a one-line pointer
 - Collapse a flow described in multiple places (checklist + diagram + prose) into one canonical section
 - Tighten wording per this repo's own style (short sentences, tables over prose, `❌ Never / ✅ Always` for constraint-heavy steps)
-- Match the project's established prompting techniques per CLAUDE.md's Conventions `Prompting style` (constitutional constraints, numbered validation loops); do not invent a new pattern
+- Match the project's established prompting techniques per CLAUDE.md's Conventions `Prompting style` (constitutional constraints, numbered validation loops); reuse the established pattern
 
-**Do NOT:**
-- Refactor a skill not changed this session (unless it's a direct DRY-extraction target because a NEW duplicate was just introduced)
-- Change what a skill actually does — refinement only, never behavior
-- Renumber steps or rename headings, reference files, `description:` trigger phrases or tool names without grepping every citation
-- Remove a repeated or odd line you can't explain: leave it and name it in your report
-- Add `disable-model-invocation` (CLAUDE.md: user dislikes it, never add without being asked)
-- Extract a rule that's canonical in ONE skill and merely referenced by others — point to the owner directly instead of creating a `_shared/` file for a single owner
+**Boundaries:**
+- Refactor only skills changed this session (plus a direct DRY-extraction target because a NEW duplicate was just introduced)
+- Keep what a skill actually does unchanged — refinement only, never behavior
+- Grep every citation before renumbering steps or renaming headings, reference files, `description:` trigger phrases or tool names, because a renumber that leaves a `rule N` or `Step N` citation pointing at a different item still reads as a clean sequence
+- Leave a repeated or odd line you can't explain in place and name it in your report
+- Leave `disable-model-invocation` absent unless asked (CLAUDE.md: user dislikes it)
+- For a rule that's canonical in ONE skill and merely referenced by others, point to the owner directly instead of creating a `_shared/` file for a single owner
 
 ## High-Impact Simplifications
 
@@ -87,7 +87,7 @@ Read the root `CLAUDE.md` in full.
 | An agent's `tools:` line entirely omitted | Deliberate — an absent `tools:` inherits every tool including `Agent`, so "simplifying" by adding a list back narrows the agent to exactly that list and silently revokes the rest |
 | A skill's `allowed-tools:` line entirely omitted | Costless and deliberate — that field only pre-approves tools to skip a permission prompt; every tool stays callable whether listed or not, so omitting it restricts nothing |
 | A rule stated once in a skill body with no CLAUDE.md-level cross-reference | Not every rule needs extraction — only 3+ genuine cross-skill owners trigger the `_shared/` threshold |
-| Skills with `disable-model-invocation` absent | This is the wanted default (proactive invocation) — don't add it as a "cleanup" |
+| Skills with `disable-model-invocation` absent | This is the wanted default (proactive invocation) — keep it absent as a "cleanup" |
 
 ## Output Format
 

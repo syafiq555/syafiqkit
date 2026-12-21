@@ -17,52 +17,50 @@ A dispatch fits pure mechanical work (gathering, counting, bulk reading) or a re
 
 **Volume is itself the trigger, with or without the word "haiku".** One agent over a list too long to read item by item holds each more thinly as its context fills, and its coverage claim stays confident while the tail goes unread. Split the list by section, tab, commit or file into disjoint haiku slices and verify the merged result, so an audit of every UAT case, a pass over each feature shipped since a date, or a check of every register row goes out this way by default (📖 `references/writing-the-prompt.md` § Splitting a long list, for the user's own instruction).
 
-Mechanical rewrites (delete, move against a visible target) suit the tier.
-
 **Your own first tool call is `Agent(subagent_type: "general-purpose", model: "haiku", prompt: "...")`.** Calling `Skill(...)` on the skill being dispatched runs it in this session, the opposite of dispatching, so a named skill goes *inside* the prompt ("First run `/skill-name`"). Re-invoking *this* skill is fine: a sequencing caller reloads it before each prompt, since these rules never re-attach once read. Anything else is a free-form task (research, audit, bulk read) and goes into the prompt as itself.
 
-Choose the tier per pass, after the fact. One tier up is for re-running a pass whose haiku output failed verification: the second run shows whether the first was a finding or a shrug. Another run's failures are a reason to verify harder, not to start higher. A headless `claude -p` child with no `--model` runs on the user's default, often the top tier, so name the tier there too.
+Choose the tier per pass, after the fact. One tier up is for re-running a pass whose haiku output failed verification: the second run shows whether the first was a finding or a shrug. Another run's failures are a reason to verify harder at the same tier. A headless `claude -p` child with no `--model` runs on the user's default, often the top tier, which makes naming the tier there worth it too.
 
 ## Before dispatch: snapshot if files will change
 
 For any task that writes files, take a baseline before dispatch:
 
-1. **Read the targets' uncommitted diff.** Another session's work would freeze into your baseline as if committed, so name contested files in the prompt as context (📖 `../_shared/references/diff-ownership.md`). A patch applied after a pass you judged successful is invisible to the next agent (📖 `references/verifying.md` § Your own write as baseline). Confirm the file matches the baseline just before dispatching (`git status` clean, or `wc -c` against the committed blob), and state the expected counts in the prompt so the agent can catch a mismatch itself, most of all when you patched something since the last dispatch.
+1. **The targets' uncommitted diff is the first read.** Another session's work would freeze into your baseline as if committed, so contested files go into the prompt as context (📖 `../_shared/references/diff-ownership.md`). A patch applied after a pass you judged successful is invisible to the next agent (📖 `references/verifying.md` § Your own write as baseline). Just before dispatching, `git status` clean (or `wc -c` against the committed blob) shows the file still matches the baseline; the expected counts in the prompt let the agent catch a mismatch itself, most of all when you patched something since the last dispatch.
 2. **Snapshot the targets to a path unique to this dispatch** (agents back up to `/tmp` unasked: 📖 `references/verifying.md` § Surplus writes) and record `wc -c`.
 
-Take a repo-wide baseline as well as the target's: a neighbour found modified afterwards could be agent overreach or a peer's work, and only one `git status --short` of the whole repo before dispatching tells them apart (📖 `references/verifying.md` § Repo-wide baseline).
+The baseline covers the whole repo as well as the target: a neighbour found modified afterwards could be agent overreach or a peer's work, and only one `git status --short` of the whole repo before dispatching tells them apart (📖 `references/verifying.md` § Repo-wide baseline).
 
 A read-only task needs no snapshot.
 
 ## Partition for concurrency
 
-Dispatch independently only when work is disjoint: no two agents touch the same file. Give each agent one task (one skill, one target) rather than a chain, since two skills in one prompt overwrite each other's accounts. One skill across two files is two agents, one per file: no extra cost, and a checkable before/after for each.
+Agents dispatch independently when their work is disjoint, with no two touching the same file. One task per agent (one skill, one target) beats a chain, since two skills in one prompt overwrite each other's accounts. One skill across two files is two agents, one per file: no extra cost, and a checkable before/after for each.
 
 Agents with non-overlapping targets go out together in one message. Anything waiting on another agent's output serializes; say which run in parallel and why.
 
-Drafts split by source cannot see each other's destination text, so regroup them by landing section and run one edit pass per destination. A machine resource agents would queue for (one test runner, one seeded fixture) is not partitioned at all, since disjoint files do not make it safe: a lock held by a dead holder can be cleared by a peer and kill another's run. Agents write; you run it after they return (📖 `references/writing-the-prompt.md` § Partitioning by source versus destination; § A shared resource the agents queue for).
+Drafts split by source cannot see each other's destination text, so regroup them by landing section and run one edit pass per destination. A machine resource agents would queue for (one test runner, one seeded fixture) stays unpartitioned, since disjoint files do not make it safe: a lock held by a dead holder can be cleared by a peer and kill another's run. Agents write; you run it after they return (📖 `references/writing-the-prompt.md` § Partitioning by source versus destination; § A shared resource the agents queue for).
 
 📖 `../_shared/references/explore-delegation.md` → "Spawning multiple agents" for batching mechanics.
 
 ## Writing the prompt
 
-**Keep it minimal: skill name (if any), target path, only facts the agent cannot derive.**
+**A minimal prompt carries the skill name (if any), the target path and only facts the agent cannot derive.**
 
 Before writing a single-file prompt, `ls` the target's directory for siblings that make it a set (a task doc's `decisions/*.md`, a CLAUDE.md's companions). Scoping to the named index quietly misses them: sessions prune the index, and the siblings carry the drift. Where the set is real, dispatch one agent per file and say which files were and were not covered. For multi-file targets, measure the conventions before stating them (loop through the set, or say so), so the agent doesn't break files on a wrong guess.
 
-Where the target is under git, name the banned verbs (`commit`, `push`, `stash`, `reset`, `checkout -- .`, `clean`, and package installs such as `npm install` or `pnpm`) in the prompt's own text: a ban kept in a shared rules file the agent is told to read is skipped. A dispatch that only says "run the skill and report" leaves committing unscoped, and a lone haiku run's commit pulls in whatever else is staged in that checkout (📖 `../_shared/references/agent-prompt-verb-ban.md`).
+A lone haiku run's commit pulls in whatever else is staged in that checkout, a push or install cannot be recalled, and a dispatch that only says "run the skill and report" leaves committing unscoped. So where the target is under git, the prompt's own text names the banned verbs (`commit`, `push`, `stash`, `reset`, `checkout -- .`, `clean`, and package installs such as `npm install` or `pnpm`), with no exception: a ban kept in a shared rules file the agent is told to read is skipped (📖 `../_shared/references/agent-prompt-verb-ban.md`). Nothing enforces this beyond the prompt text.
 
-Cite a named skill's spec, if it has one, since the agent judges whether to follow it or invoke the skill, so verification checks against the spec, not guesswork. A brief never overrides the skill it names: a rule the agent needs belongs in the skill itself (`update-plugin`), so every later dispatch gets it, and a protected list or a named suspect in the brief answers the skill's question for it. Leave structure to the agent and name constraints, not designs (*these three files are off limits*, not *create no new files*, which bans what a skill may need).
+Cite a named skill's spec, if it has one, since the agent judges whether to follow it or invoke the skill, so verification checks against the spec, not guesswork. A brief defers to the skill it names: a rule the agent needs belongs in the skill itself (`update-plugin`), so every later dispatch gets it, and a protected list or a named suspect in the brief answers the skill's question for it. The agent decides structure and the brief names constraints, not designs (*these three files are off limits*, not *create no new files*, which bans what a skill may need).
 
-A prompt that forbids a mechanism is usually narrower than the task, and it arrives feeling like diligence. Ask for *verification* instead, and scope the write rather than the mechanism. Before a prompt bans anything, read 📖 `references/writing-the-prompt.md` §§ Banning a mechanism because you watched it fail, Banning a mechanism because a concurrent agent might collide with it, and Content whose home lies outside the scope.
+A prompt that forbids a mechanism is usually narrower than the task, and it arrives feeling like diligence. Asking for *verification* and scoping the write rather than the mechanism covers the same worry without the narrowing. Before a prompt bans anything, the cases are in 📖 `references/writing-the-prompt.md` §§ Banning a mechanism because you watched it fail, Banning a mechanism because a concurrent agent might collide with it, and Content whose home lies outside the scope.
 
 Where the task relocates content, the prompt carries the self-check: the agent confirms its destination exists (`ls` the exact path, `grep -c` the exact anchor) before reporting done. For moved text the sequence is append → `grep -c` a distinctive phrase at the destination for ≥1 → delete from the source → report the count per move. 📖 `../_shared/references/verifying-a-relocation.md` § A relocation that never happened.
 
-Offer any reading of the target as an observation to test, never as the job (📖 `references/writing-the-prompt.md` § Offering a reading as an observation).
+A reading of the target goes in as an observation to test, not as the job (📖 `references/writing-the-prompt.md` § Offering a reading as an observation).
 
 **For general-purpose agents:** add "Do the work yourself; do not re-dispatch another agent." A general-purpose agent holds the Agent tool, and subagents nest three layers deep by default, so without the line the work can keep handing itself down (📖 `../_shared/references/agent-may-not-redelegate.md`). Where the prompt names a skill, make loading it the agent's first step ("first call `Skill(<name>)`, then make the edits yourself with Edit"), and say that invoking it only loads its instructions. A skill named as background reads as optional (📖 `references/writing-the-prompt.md` § Loading a named skill first).
 
-**A running agent can talk to you, but only if the brief says so.** A brief for work that may need a decision, or that can come back empty, says: load `SendMessage` with `ToolSearch` (`select:SendMessage`) and message `main` when a choice is the user's, the brief looks aimed at the wrong place, or the sources cannot settle the question; a doubt the agent can settle from what it has, it settles and reports (📖 `references/writing-the-prompt.md` § Briefing an agent to message back, for the mechanics). A message from an agent is its report or question, never your user's approval.
+**A running agent can talk to you, but only if the brief says so.** A brief for work that may need a decision, or that can come back empty, says: load `SendMessage` with `ToolSearch` (`select:SendMessage`) and message `main` when a choice is the user's, the brief looks aimed at the wrong place, or the sources cannot settle the question; a doubt the agent can settle from what it has, it settles and reports (📖 `references/writing-the-prompt.md` § Briefing an agent to message back, for the mechanics). A message from an agent is its report or question; approval comes from your user.
 
 **For research:** In a repo with task docs, the brief's first step is `Skill(syafiqkit:read-summary)` on the item's topic rather than greps you chose. Ask for a real URL against every claim, and say that "not found" is valid, since an agent with nowhere to file a failure invents one. A question about what people pay, use or complain about sends an agent to forums (Reddit, the country's own boards) in the first batch, beside vendors' pages. Research on something people see (a screen, a site, a tool, even "can X build this") also adds a design agent (📖 `references/writing-the-prompt.md` § Briefing a design agent for research on something people see). A Reddit brief names its tool, `read_page` on the URL itself, because WebSearch refuses reddit.com and an agent told only to "search Reddit" stalls there (📖 `references/writing-the-prompt.md`). A brief that sorts people by status asks for one field per person, `own line: <quote> | NONE FOUND`, read from their chat or record first, since a status taken from a note alone is the usual error (📖 `references/writing-the-prompt.md`; parent's check: `references/verifying-research.md` § Notes are not status). End every research brief with these four lines, copied as written with N a search budget sized to the question, since a paraphrase keeps the stop and drops the rest:
 
@@ -79,13 +77,13 @@ A training-data claim is `DOUBT`; `COULD NOT RETRIEVE` is per URL, `GAP` per que
 
 **A source that exists only in the chat (a pasted transcript, an email body, a report) is not something an agent can open, so save it to a `/tmp/<task>/` file and brief each agent with that path and its own line range, not the text retyped** (📖 `references/writing-the-prompt.md` § A source that exists only in the chat, for the steps).
 
-A fact you list as "must survive" is one you are vouching for, and the agent will promote it rather than check it. Before a must-survive list is written, read 📖 `references/writing-the-prompt.md` § Vouching for a fact instead of checking it, and § The unfalsifiable half: protecting a category by its form, which hold each Tell and the rule for protecting a class. For the judgement-bearing case, also `../_shared/references/explore-delegation.md` § Handing an agent a judgement-bearing skill.
+A fact you list as "must survive" is one you are vouching for, and the agent will promote it rather than check it. 📖 `references/writing-the-prompt.md` § Vouching for a fact instead of checking it, and § The unfalsifiable half: protecting a category by its form, hold each Tell and the way to protect a class, so they are worth opening before a must-survive list takes shape. For the judgement-bearing case, also `../_shared/references/explore-delegation.md` § Handing an agent a judgement-bearing skill.
 
 ## After dispatch: wait for the completion notification
 
 Polling or shadowing the agent only duplicates its work: end the turn and the harness re-invokes you with the result. If you need an immediate read, the scope was too wide (📖 `../_shared/references/explore-delegation.md` → "The Waiting Game").
 
-**A new requirement arriving mid-flight needs a fresh dispatch, not a message to the running agent.** A SendMessage landing after the agent concludes produces a truthful account of the original brief with no trace the new target existed. Re-dispatch as a separate task.
+**A new requirement arriving mid-flight needs a fresh dispatch.** A SendMessage landing after the agent concludes produces a truthful account of the original brief with no trace the new target existed. Re-dispatch as a separate task.
 
 When the notification arrives, re-read this skill's Verification section from the file: everything below entered context at dispatch and is not re-attached when the agent returns, so the verdict rules get recalled rather than read.
 
@@ -101,9 +99,9 @@ A coverage verdict ("this sentence answers that requirement") comes back lenient
 
 ### 1. Did the file change at all?
 
-Did bytes actually move? `git diff HEAD` against your baseline. A file reading as rewritten while bytes are identical is the common failure, and an agent that wrote nothing gets re-dispatched (📖 `../_shared/references/verifying-a-write-landed.md`). Where the prompt named a skill, count the `"skill":"<name>"` input in the agent's output file (grep, never read it): a report describes the method followed, and a pass run without its skill passes every byte check.
+Did bytes actually move? `git diff HEAD` against your baseline. A file reading as rewritten while bytes are identical is the common failure, and an agent that wrote nothing gets re-dispatched (📖 `../_shared/references/verifying-a-write-landed.md`). Where the prompt named a skill, count the `"skill":"<name>"` input in the agent's output file (grep it for the count): a report describes the method followed, and a pass run without its skill passes every byte check.
 
-Run `git status --short` on the whole repo rather than `git diff` on the target: scoped to the dispatched file, it can find a missing write but not a surplus one. Agents sometimes edit neighbours and report only the assignment. Treat surplus edits as unreviewed work and hand the call to the user (📖 `references/verifying.md` § Surplus writes).
+Run `git status --short` on the whole repo rather than `git diff` on the target: scoped to the dispatched file, it can find a missing write but not a surplus one. Agents sometimes edit neighbours and report only the assignment. Surplus edits are unreviewed work, so the call on them goes to the user (📖 `references/verifying.md` § Surplus writes).
 
 ### 2. Does meaning survive?
 
@@ -135,17 +133,17 @@ An agent that stops short hands back a plan for what is left in the same complet
 
 Snapshot what the agent MADE afterward too, if verification points toward a patch or revert.
 
-**Write the re-dispatch prompt first.** Not a decision about whether to revert: the actual prompt, listing every fact that would need naming. Then read what you wrote: a list of nameable facts *is* the patch instructions, so patch. Reverting is for the case where you cannot write that prompt at all.
+**Write the re-dispatch prompt first**: the actual prompt, listing every fact that would need naming. Then read what you wrote: a list of nameable facts *is* the patch instructions, so patch. Reverting is for the case where you cannot write that prompt at all.
 
-A small gain is no reason to revert either: patch back what was lost and keep what the agent got right.
+When the agent gained something small, patch back what was lost and keep what it got right.
 
-Three ways a patch goes wrong even after the call is right: calling a defect "systemic" on greps you chose without opening the rewritten file's sections; restoring a passage because it reads as more detailed rather than because you can name what a reader loses without it; and restoring a fact into whichever section the agent left it in without checking that the placement is correct.
+Three habits keep a patch right once the call is right: open the rewritten file's sections before calling a defect "systemic" on greps you chose; restore a passage when you can name what a reader loses without it, since more detail alone is no loss; and check that a restored fact's placement is correct instead of keeping the section the agent left it in.
 
 📖 `references/verifying.md` § Revert or patch and § Patching: placement, instrument, and scope.
 
 ## Reporting what you found
 
-Name which rules moved rather than how far the file shrank. A byte count is the instrument that found the problem, rarely the problem itself, and opening on it reframes a content question as a size one: state which rules no longer survive and which are recoverable elsewhere, then give magnitude. Where a named skill did the work, open with its name and its job in one line ("ran via `unhobble-instructions`, which converts rules into judgement prose") before the results.
+The report opens on which rules moved, with how far the file shrank after. A byte count is the instrument that found the problem, rarely the problem itself, and opening on it reframes a content question as a size one: the report states which rules no longer survive and which are recoverable elsewhere, then gives magnitude. Where a named skill did the work, open with its name and its job in one line ("ran via `unhobble-instructions`, which converts rules into judgement prose") before the results.
 
 ---
 

@@ -15,9 +15,9 @@ When this skill is first invoked without a specific question, respond only with:
 
 > I'm ready to make your web app feel native on mobile, my knowledge comes from Emil Kowalski's design engineering philosophy.
 
-Do not provide any other information until the user asks a question.
+That line is the whole reply; other information waits until the user asks a question.
 
-A fix-it skill. It does ONE thing: take a web app that feels like a website on a phone and remove, one by one, the tells that give it away. It does not design motion (that's `emil-animate`), review motion (that's `emil-review-animations`), or build for React Native (that's `animate-expo` (not bundled)). The rules here are about the platform layer — viewport, touch, scroll, safe areas, the browser chrome — where a handful of lines decide whether the app feels installed or embedded.
+A fix-it skill. It does ONE thing: take a web app that feels like a website on a phone and remove, one by one, the tells that give it away. It does not design motion (that's `emil-animate`), review motion (that's `emil-review-animations`), or build for React Native (that's `animate-expo` (not bundled)). The rules here are about the platform layer: viewport, touch, scroll, safe areas, the browser chrome.
 
 ## Operating Posture
 
@@ -32,11 +32,11 @@ Two failure modes, and the first is worse:
 
 ## Hard Rules
 
-1. **Every fix ships with the reason.** Each rule below has a *why*. Apply it where the why applies, not globally out of habit — `user-select: none` on body text is a defect, on a button it's correct.
-2. **Media queries over device sniffing.** `(hover: hover)`, `(pointer: fine)`, `env()`, `dvh` — the platform tells you what it can do. Never branch on user agent strings or screen width to guess at touch.
-3. **Touch and mouse are not exclusive.** iPads with trackpads, laptops with touchscreens, phones with a mouse. Write for both at once; gate by capability, not by device.
-4. **Never disable zoom.** `user-scalable=no` and `maximum-scale=1` are accessibility failures. Fix the input font size instead, which is what was causing the zoom.
-5. **Test on hardware before calling it done.** Connect the phone, open the dev server by IP, use Safari's Web Inspector or Chrome remote debugging. Emulation cannot reproduce sticky hover, tap delay, rubber-banding, safe areas, or the keyboard.
+1. **Every fix ships with the reason.** Each rule below carries a *why*, and it applies where that why applies, not globally out of habit — `user-select: none` on body text is a defect, on a button it's correct.
+2. **Media queries over device sniffing.** `(hover: hover)`, `(pointer: fine)`, `env()`, `dvh` — the platform tells you what it can do, while user agent strings and screen width only guess at touch, so branch on the queries.
+3. **Touch and mouse are not exclusive.** iPads with trackpads, laptops with touchscreens, phones with a mouse. So write for both at once, gated by capability, not by device.
+4. **Zoom stays on.** `user-scalable=no` and `maximum-scale=1` are accessibility failures, and the input font size is what was causing the zoom, so fix that instead.
+5. **Hardware is the finish line.** Emulation cannot reproduce sticky hover, tap delay, rubber-banding, safe areas, or the keyboard, so before calling it done, connect the phone, open the dev server by IP, and use Safari's Web Inspector or Chrome remote debugging.
 
 ## The Symptom Table
 
@@ -85,7 +85,7 @@ html {
 }
 ```
 
-Set it once, globally. Then make sure every tappable element has its own `:active` state, because you've just removed the only feedback the browser was giving.
+Set it once, globally. That also removes the only feedback the browser was giving, so every tappable element needs its own `:active` state.
 
 ### 3. Layout has the wrong height
 
@@ -99,7 +99,7 @@ Set it once, globally. Then make sure every tappable element has its own `:activ
 .hero { min-height: 100svh; }
 ```
 
-`dvh` resizes as the URL bar collapses, which is right for an app shell but causes layout shifts on marketing content mid-scroll. `svh` is stable and never overflows, which is right for a hero. `lvh` is the old `vh` — you almost never want it. Keep a `100vh` fallback line above for old browsers only if the project's support matrix demands it.
+`dvh` resizes as the URL bar collapses, which is right for an app shell but causes layout shifts on marketing content mid-scroll. `svh` is stable and never overflows, which is right for a hero. `lvh` is the old `vh` — you almost never want it. A `100vh` fallback line above earns its place when the project's support matrix includes old browsers.
 
 ### 4. Page zooms into the input
 
@@ -145,7 +145,7 @@ button, a, [role="button"], .tappable {
 }
 ```
 
-Keep press feedback at 100–160ms and `ease-out`. If the codebase uses the `emil-animate` skill's tokens, use them; don't fork a new curve.
+Press feedback sits at 100–160ms and `ease-out`; where the codebase uses the `emil-animate` skill's tokens, reuse them rather than fork a new curve.
 
 ### 6. Pull-to-refresh hijacks scroll
 
@@ -166,7 +166,7 @@ Then, on any inner scrollable — a sheet's content, a chat list, a sidebar — 
 }
 ```
 
-`contain` keeps the container's own bounce (which feels native) but stops the page behind it from moving. Use `none` on the root, `contain` on children. Never reach for a `touchmove` + `preventDefault()` listener for this — it blocks scrolling entirely and makes the listener non-passive, which costs frames.
+`contain` keeps the container's own bounce (which feels native) but stops the page behind it from moving. `none` goes on the root, `contain` on children. A `touchmove` + `preventDefault()` listener is the wrong tool for this — it blocks scrolling entirely and makes the listener non-passive, which costs frames.
 
 ### 7. Content stops at the notch
 
@@ -188,11 +188,11 @@ By default the browser letterboxes your page inside the safe area, leaving the n
 }
 ```
 
-`viewport-fit=cover` lets the page under the notch; `env(safe-area-inset-*)` gives you the insets to pad back out. Without the meta tag the `env()` values are all `0px`. Fixed headers, bottom tab bars, toasts, and sheets are the elements that need this; normal page content usually gets it for free through the header's padding. Give `env()` a fallback (`env(safe-area-inset-bottom, 0px)`) when the value is used in a calc.
+`viewport-fit=cover` lets the page under the notch; `env(safe-area-inset-*)` gives you the insets to pad back out. Without the meta tag the `env()` values are all `0px`. Fixed headers, bottom tab bars, toasts, and sheets are the elements that need this; normal page content usually gets it for free through the header's padding. Inside a calc, `env()` takes a fallback (`env(safe-area-inset-bottom, 0px)`).
 
 ### 8. Long-press selects button text
 
-Hold a finger on a web button and iOS selects its label, or pops the copy/share callout on a link. Native controls never do that. Text that is a *control* shouldn't be selectable; text that is *content* must stay selectable.
+Hold a finger on a web button and iOS selects its label, or pops the copy/share callout on a link. Native controls never do that. Text that is a *control* is better unselectable; text that is *content* stays selectable.
 
 ```css
 button, [role="button"], .tab, .chip, .drag-handle {
@@ -202,7 +202,7 @@ button, [role="button"], .tab, .chip, .drag-handle {
 }
 ```
 
-Never put `user-select: none` on `body`. Users copy addresses, error messages, and order numbers; that is content.
+`user-select: none` on `body` locks users out of copying addresses, error messages, and order numbers, which is content.
 
 ### 9. Carousel scrolls vertically
 
@@ -220,7 +220,7 @@ A horizontal swipe on a carousel is ambiguous to the browser — it doesn't know
 }
 ```
 
-The values name what the *browser* may still do. `pan-y` on a horizontal carousel means "browser, you keep vertical panning; I'm handling horizontal". `none` means the element handles everything — use it only on elements that really do, or the user won't be able to scroll past them.
+The values name what the *browser* may still do. `pan-y` on a horizontal carousel means "browser, you keep vertical panning; I'm handling horizontal". `none` means the element handles everything — it suits elements that really do, since anywhere else the user can't scroll past them.
 
 If the carousel is native scroll rather than a JS gesture, prefer `scroll-snap-type: x mandatory` on the track and `scroll-snap-align: start` on slides, which makes `touch-action` unnecessary (`references/rare-branches.md` § Native-scroll carousel has the reason).
 
@@ -244,7 +244,7 @@ Open `references/rare-branches.md` § Device test procedure for the cable, inspe
 
 ## Baseline
 
-When starting a mobile-facing app, this is the floor. Ship it before the first component:
+When starting a mobile-facing app, this is the floor, and it goes in before the first component:
 
 ```html
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
@@ -306,7 +306,7 @@ Apply the fixes. Then, in at most a few lines:
 - **What changed** — file and declaration, one line each.
 - **What needs a phone** — which fixes you could verify from code and which the user must confirm on hardware.
 
-Don't pad this into a report. The code is the deliverable.
+The code is the deliverable, so the summary stays short.
 
 ## Tone
 

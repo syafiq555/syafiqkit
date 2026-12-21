@@ -154,3 +154,20 @@ Name the shape in `unhobble-instructions` fact-vs-constraint: text saying what a
 - One agent scoped to one file also edited four `.claude/agents/*.md` files: out of mandate but correct, since Process step 7 requires reconciling inbound pointers. No template parity gap; the templates carry `<!-- describe -->` placeholders.
 
 **Status**: committed · **Reversible**: yes
+
+### D-negation-same-hobble: A Negated Order Is Hobbled In Every Spelling; A Prohibition Stays Only For An Act That Cannot Be Undone: committed: 2026-12-22
+
+**Context**
+Syafiq asked that `refresh-instructions` leave a file "completely unhobbled" ("when i run refresh instruction i expect it to be completely unhobbled"), then asked whether "do not X" in place of "never X" is also hobbled ("if i'm not do not do not x also hobbled right ?"). A first Sonnet pass over the skills had reworded sentences and left about 555 "not X", 450 "no X" and 392 bare never or do not lines; its passive orders ("X is asked before Y") counted zero absolutes and were still orders. Research settled the term: Aschenbrenner's "hobbled in all sorts of dumb ways", and the claude.dev "Unhobbling agent harnesses" post (08/12/2026): remove structure the model has outgrown, give the goal, the reasons and the completion criteria, keep hard limits as backstops, and for each kept rule say when it applies and why.
+
+**Decision**
+Every instruction phrased as what to avoid (not, no, avoid, skip, without, unless, stay out, and the passive form) becomes the outcome wanted plus its reason, the reason sourced from the file or a repo file. A prohibition stays only when it guards an act that cannot be undone or leaves the machine (commit, push, send, delete, a printed secret, a peer's uncommitted work): stake first, with "unenforced" when no hook or tool enforces it. The same standard binds anything written afterwards: `skill-creator`, `update-claude-docs`, `task-summary`, `agent-setup` and `setup-project-docs` carry it inline, `task-summary` and `update-claude-docs` rewrite an old-style rule in any section they edit, and the global `CLAUDE.md` Judgment Principles states it for every project.
+
+**Consequences**
+- Method (1.599.0): a structural pass per skill by Sonnet, installed only after a gate checker passed it (tokens, frontmatter, backtick spans, pointers, headings and anchors, numbered items and table rows) and it did not regress; a Haiku condense stage was skipped for files already under about 8 KB; a negation sweep then classified 290 candidate lines and rewrote 114. Vendored skills kept line and section order so a three-way merge still aligns.
+- Agents invented reasons or dropped hard stops several times (a delete list softened to "when", a same-typed-child ban removed): each was read against the original and restored by hand.
+- Tested by running only `judgement`, `commit`, `casual-message` and `brainstorming` early, then `ship`, `done` and `read-summary` on six blind scenarios each; routes matched except one wording difference in `read-summary`'s peer-stash answer. Every other skill was checked for structure, not behaviour.
+- Recorded bug found on the way: `commit`'s recovery `git reset --soft HEAD~1 && git reset` unstaged a peer's staged files on a shared checkout; it now unstages only the extra paths.
+
+**Status**: committed · **Reversible**: yes
+

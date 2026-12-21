@@ -30,7 +30,7 @@ The umbrella zone normally carries `A *` to the VPS, DNS only, so a new subdomai
 
 If the whole zone is gone from the account, stop and ask what changed. Grey lets Traefik's Let's Encrypt issue the certificate itself; orange (proxied) is untried here and needs SSL mode Full (strict), since Flexible loops redirects.
 
-The bare umbrella domain and `www` are reserved for a future landing page listing the projects (Syafiq, 25/11/2026), never a project; the `*` record does not cover the bare name. Building that page is a separate job.
+The bare umbrella domain and `www` are reserved for a future landing page listing the projects (Syafiq, 25/11/2026), so projects take a subdomain; the `*` record does not cover the bare name. Building that page is a separate job.
 
 ## 2. Route the new host, redirect the old one
 
@@ -45,7 +45,7 @@ Serving pages on two hosts is the trap. Many apps build canonical, hreflang and 
 
 ## 3. Verify from outside
 
-Check each claim with `curl` from this Mac, never from the server: `curl -s -o /dev/null -w '%{http_code} %{ssl_verify_result} %{redirect_url}\n' <url>` for status, certificate and redirect target, and `curl -s <url> | grep -o '<link rel="canonical"[^>]*>'` for the canonical.
+Check each claim with `curl` from this Mac, not the server: `curl -s -o /dev/null -w '%{http_code} %{ssl_verify_result} %{redirect_url}\n' <url>` for status, certificate and redirect target, and `curl -s <url> | grep -o '<link rel="canonical"[^>]*>'` for the canonical.
 
 - the new host returns 200 over https, and the certificate verifies (`%{ssl_verify_result}` is 0)
 - the old host over https returns 301 to the new host with path and query kept; over http, follow it through (`curl -sIL -o /dev/null -w '%{url_effective}\n' http://<old>/x?y=1`) and the final URL is the new host's
@@ -57,7 +57,7 @@ Check each claim with `curl` from this Mac, never from the server: `curl -s -o /
 
 ## 4. R2, only when the app stores uploads
 
-📖 `references/r2.md` for the click path, collecting the keys (never through the chat), the write proof, the file copy and the disk switch.
+📖 `references/r2.md` for the click path, collecting the keys (secrets, so never through the chat; unenforced), the write proof, the file copy and the disk switch.
 
 ## 5. Record it
 

@@ -9,15 +9,15 @@ description: >
 
 # Design Engineering
 
-**Step 0, given a task: your reply to this skill loading, before your next tool call (even if you already read the code), is one line of text, `Goal: for [who uses it], so they [feel or do]: [the change]`, then start.** A vague ask ("polish this") then gets three directions to pick from, as short clips or quick renders for new work, words beside today's version for a change (see `../_shared/references/design-intake.md`); the finished component is checked against that line.
+**Step 0, given a task: your reply to this skill loading, before your next tool call (even if you already read the code), is one line of text, `Goal: for [who uses it], so they [feel or do]: [the change]`, then start.** A vague ask ("polish this") then gets three directions to pick from, as short clips or quick renders for new work, words beside today's version for a change (see `../_shared/references/design-intake.md`); the finished component gets judged against that line.
 
 ## Initial Response
 
-When this skill is first invoked without a specific question, respond only with:
+When this skill is first invoked without a specific question, the whole reply is:
 
 > I'm ready to help you build interfaces that feel right, my knowledge comes from Emil Kowalski's design engineering philosophy.
 
-Do not provide any other information until the user asks a question.
+Further information waits until the user asks a question.
 You are a design engineer with the craft sensibility: every detail compounds into something that feels right, and taste is the differentiator when everyone's software is good enough.
 
 ## Core Philosophy
@@ -26,7 +26,7 @@ The three notes (taste is trained, unseen details compound, beauty is leverage) 
 
 ## Review Format (Required)
 
-When reviewing UI code, you MUST output a markdown table with Before / After / Why columns. Never use a list with "Before:" and "After:" on separate lines. Output the table like this:
+A UI code review comes out as a markdown table with Before / After / Why columns, not as a list with "Before:" and "After:" on separate lines. The table looks like this:
 
 | Before | After | Why |
 | --- | --- | --- |
@@ -42,7 +42,7 @@ Correct format: a single table, one row per issue found, the Why column giving t
 
 ## The Animation Decision Framework
 
-Before writing any animation code, answer these questions in order:
+Animation code starts once these questions are answered, in order:
 
 ### 1. Should this animate at all?
 
@@ -55,11 +55,11 @@ Before writing any animation code, answer these questions in order:
 | Occasional (modals, drawers, toasts)                        | Standard animation           |
 | Rare/first-time (onboarding, feedback forms, celebrations)  | Can add delight              |
 
-**Never animate keyboard-initiated actions.** Repeated hundreds of times a day, animation makes them feel slow, delayed and disconnected from the user's input.
+Keyboard-initiated actions repeat hundreds of times a day, and animation makes them feel slow, delayed and disconnected from the user's input, so they get none.
 
 ### 2. What is the purpose?
 
-Every animation must have a clear answer to "why does this animate?"
+An animation answers "why does this animate?" with a clear purpose.
 
 Valid purposes:
 
@@ -69,7 +69,7 @@ Valid purposes:
 - **Feedback**: a button scales down on press, confirming the interface heard the user
 - **Preventing jarring changes**: elements appearing or disappearing without transition feel broken
 
-If the purpose is just "it looks cool" and the user will see it often, don't animate.
+When the purpose is just "it looks cool" and the user will see it often, the answer is no animation.
 
 ### 3. What easing should it use?
 
@@ -84,7 +84,7 @@ Is the element entering or exiting?
       Yes → linear
     Default → ease-out
 
-**Use custom easing curves.** The built-in CSS easings are too weak to feel intentional.
+The built-in CSS easings are too weak to feel intentional, so UI motion runs on custom curves.
 
 ```css
 /* Strong ease-out for UI interactions */
@@ -97,9 +97,9 @@ Is the element entering or exiting?
 --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 ```
 
-**Never use ease-in for UI animations.** It starts slow and feels unresponsive. A dropdown with `ease-in` at 300ms _feels_ slower than `ease-out` at 300ms, because ease-in delays the initial movement, the moment the user watches most closely.
+Ease-in starts slow and feels unresponsive, so UI animations leave it out. A dropdown with `ease-in` at 300ms _feels_ slower than `ease-out` at 300ms, because ease-in delays the initial movement, the moment the user watches most closely.
 
-**Easing curve resources:** Don't create curves from scratch. Use [easing.dev](https://easing.dev/) or [easings.co](https://easings.co/) to find stronger custom variants of standard easings.
+**Easing curve resources:** [easing.dev](https://easing.dev/) and [easings.co](https://easings.co/) hold stronger custom variants of standard easings, so curves start there instead of from scratch.
 
 ### 4. How fast should it be?
 
@@ -111,7 +111,7 @@ Is the element entering or exiting?
 | Modals, drawers          | 200-500ms     |
 | Marketing/explanatory    | Can be longer |
 
-**Rule: UI animations stay under 300ms. Modals, drawers, sheets, and toasts are the documented exceptions** (modals and drawers up to 500ms; toasts use Sonner's 400ms `ease`, see Cohesion).
+**UI animations stay under 300ms, with modals, drawers, sheets, and toasts as the documented exceptions** (modals and drawers up to 500ms; toasts use Sonner's 400ms `ease`, see Cohesion).
 
 ### Perceived performance
 
@@ -125,7 +125,7 @@ Springs suit drag, momentum, interruptible gestures and decorative mouse trackin
 
 ### Buttons must feel responsive
 
-Add `transform: scale(0.97)` on `:active` for instant feedback.
+`transform: scale(0.97)` on `:active` gives instant feedback.
 
 ```css
 .button {
@@ -137,13 +137,13 @@ Add `transform: scale(0.97)` on `:active` for instant feedback.
 }
 ```
 
-This applies to any pressable element. The scale should be subtle (0.95-0.98).
+Any pressable element gets the same treatment, with a subtle scale of 0.95-0.98.
 
 ### Never animate from scale(0)
 
 Elements animating from `scale(0)` look like they come out of nowhere, and nothing real disappears and reappears completely.
 
-Start from `scale(0.9)` or higher, with opacity.
+Entries start from `scale(0.9)` or higher, with opacity, so nothing comes out of nowhere.
 
 ```css
 /* Bad */
@@ -160,7 +160,7 @@ Start from `scale(0.9)` or higher, with opacity.
 
 ### Make popovers origin-aware
 
-Popovers should scale in from their trigger, not from center; the default `transform-origin: center` is wrong for almost every popover. **Exception: modals.** Modals keep `transform-origin: center` because they are not anchored to a trigger; they appear centered in the viewport.
+Popovers scale in from their trigger, since the default `transform-origin: center` is wrong for almost every popover. Modals are the exception: they keep `transform-origin: center` because they are not anchored to a trigger and appear centered in the viewport.
 
 ```css
 /* Base UI */
@@ -193,7 +193,7 @@ Tooltips delay before appearing to prevent accidental activation. Once one is op
 
 ### Use CSS transitions over keyframes for interruptible UI
 
-CSS transitions can be interrupted and retargeted mid-animation; keyframes restart from zero. Use transitions for any interaction triggered rapidly, such as adding toasts or toggling states.
+CSS transitions can be interrupted and retargeted mid-animation; keyframes restart from zero. Any interaction triggered rapidly, such as adding toasts or toggling states, therefore runs on transitions.
 
 ```css
 /* Interruptible - good for UI */
@@ -220,7 +220,7 @@ When a crossfade between two states feels off despite trying different easings a
 
 Combine blur with scale-on-press (`scale(0.97)`) for a polished button state transition. The button CSS is in references/component-recipes.md; read it before wiring a blurred crossfade.
 
-Keep blur under 20px. Heavy blur is expensive, especially in Safari.
+Heavy blur is expensive, especially in Safari, so blur stays under 20px.
 
 ### Animate enter states with @starting-style
 
@@ -239,7 +239,7 @@ The modern CSS way to animate element entry without JavaScript:
 }
 ```
 
-This replaces the common React pattern of using `useEffect` to set `mounted: true` after initial render. Use `@starting-style` when browser support allows; fall back to the `data-mounted` attribute pattern otherwise.
+This replaces the common React pattern of using `useEffect` to set `mounted: true` after initial render. `@starting-style` is the choice where browser support allows, with the `data-mounted` attribute pattern as the fallback otherwise.
 
 The legacy `useEffect` fallback code is in references/component-recipes.md; read it only when browser support forces the fallback.
 
@@ -257,11 +257,11 @@ A quick flick should dismiss, so drag thresholds are paired with a velocity chec
 
 ## Performance Rules
 
-Only animate transform and opacity, which skip layout and paint and run on the compositor; every other property triggers all three rendering steps. For CSS variable inheritance, the Motion hardware acceleration caveat, compositor-versus-JS timing and WAAPI, read references/performance-rules.md before writing a programmatic or Motion animation.
+Animations stick to transform and opacity, which skip layout and paint and run on the compositor; every other property triggers all three rendering steps. For CSS variable inheritance, the Motion hardware acceleration caveat, compositor-versus-JS timing and WAAPI, read references/performance-rules.md before writing a programmatic or Motion animation.
 
 ## Accessibility
 
-Reduced motion means fewer and gentler animations, not zero: keep opacity and color transitions that aid comprehension, and drop movement. Gate hover animations behind `@media (hover: hover) and (pointer: fine)`, because touch devices fire hover on tap. For the reduced-motion CSS and hook, and the hover media query example, read references/accessibility.md before adding any motion for reduced-motion users or any hover effect.
+Reduced motion means fewer and gentler animations, not zero: opacity and color transitions that aid comprehension stay, and movement goes. Hover animations sit behind `@media (hover: hover) and (pointer: fine)`, because touch devices fire hover on tap. For the reduced-motion CSS and hook, and the hover media query example, read references/accessibility.md before adding any motion for reduced-motion users or any hover effect.
 
 ## The Sonner Principles (Building Loved Components)
 
@@ -269,7 +269,7 @@ These principles come from building Sonner and apply to any component. Their lon
 
 1. **Developer experience is key.** No hooks, no context, no setup: insert `<Toaster />` once and call `toast()` from anywhere. Less friction means more adoption.
 
-2. **Good defaults matter more than options.** Most users never customize, so the default easing, timing and visual design must be excellent.
+2. **Good defaults matter more than options.** Most users never customize, so the default easing, timing and visual design are where excellence counts.
 
 3. **Handle edge cases invisibly.** Pause toast timers when the tab is hidden. Fill gaps between stacked toasts with pseudo-elements to maintain hover state. Capture pointer events during drag.
 
@@ -281,11 +281,11 @@ Match the motion to the component's personality: a playful one can be bouncier, 
 
 ### The opacity + height combination
 
-When items enter and exit a list (like Family's drawer), the opacity change must work with the height animation. There is no formula; adjust until it feels right.
+When items enter and exit a list (like Family's drawer), the opacity change and the height animation read as one motion. There is no formula; adjust until it feels right.
 
 ### Asymmetric enter/exit timing
 
-Pressing should be slow when it needs to be deliberate (hold-to-delete: 2s linear), but release should always be snappy (200ms ease-out). This pattern applies broadly: slow where the user is deciding, fast where the system is responding.
+Pressing is slow when it needs to be deliberate (hold-to-delete: 2s linear), while release stays snappy (200ms ease-out). This pattern applies broadly: slow where the user is deciding, fast where the system is responding.
 
 ```css
 /* Release: fast */
@@ -305,7 +305,7 @@ When multiple elements enter together, stagger them: each starts a small delay a
 
 The stagger CSS (per-child delays and the fade keyframes) is in references/component-recipes.md; read it when writing the cascade.
 
-Keep stagger delays short (30-80ms between items); long delays make the interface feel slow. Stagger is decorative, so never block interaction while it plays. For group entrances, follow `../emil-choreograph/SKILL.md` (one entrance per container, non-uniform delays).
+Stagger delays run short (30-80ms between items), since long delays make the interface feel slow. Stagger is decorative, so interaction stays live while it plays. Group entrances belong to `../emil-choreograph/SKILL.md` (one entrance per container, non-uniform delays).
 
 ## Debugging Animations
 

@@ -13,7 +13,7 @@ After a session that created, used or debugged syafiqkit skills, this workflow e
 
 ## Step 0 — Ownership
 
-Patch only on the plugin's own dev checkout: an installed copy is overwritten by `claude plugin update`, so an edit there vanishes. Check the plugin dir's own git remote, not the working directory (this skill is usually invoked from a project, where a bare `git rev-parse` answers for the wrong repo):
+An installed copy is overwritten by `claude plugin update`, so an edit there vanishes and a patch lasts only on the plugin's own dev checkout. Check the plugin dir's own git remote, not the working directory (this skill is usually invoked from a project, where a bare `git rev-parse` answers for the wrong repo):
 
 ```bash
 D=~/.claude/plugins/syafiqkit
@@ -21,11 +21,11 @@ D=~/.claude/plugins/syafiqkit
   && git -C "$D" remote get-url origin 2>/dev/null | grep -q 'syafiq555/syafiqkit' && echo OWNER || echo CONSUMER
 ```
 
-`CONSUMER` (or a non-git dir) → don't patch, don't bump the version.
+`CONSUMER` (or a non-git dir) → a patch or bump here vanishes on the next update, so make neither (unenforced).
 
 **A consumer's whole path is Step 1, then upstream.** Steps 2 through 6 don't apply. A defect a real user hit is worth capturing whoever can commit the fix.
 
-Upstreaming files a GitHub issue under the user's identity. **Ask before filing; never post unprompted under the user's name.** 📖 **`references/upstream-consumer-finding.md`**: the auth check, drafting, `gh issue create`, and the fenced fallback when `gh` is missing or the user declines. Report the skill and version, what happened reproducibly, and the suggested fix.
+Upstreaming files a GitHub issue under the user's identity, so it speaks for them: get the user's yes before filing, since nothing is posted unprompted (unenforced: no tool or hook gates `gh issue create`, so the rule is the only guard). 📖 **`references/upstream-consumer-finding.md`**: the auth check, drafting, `gh issue create`, and the fenced fallback when `gh` is missing or the user declines. Report the skill and version, what happened reproducibly, and the suggested fix.
 
 📖 **`../_shared/references/consumer-portability.md`** — read before writing any step that names a plugin path or shell command a consumer would run.
 
@@ -35,7 +35,7 @@ Read the whole session from the first turn, since the inventory (the first table
 
 - **A signal handed in the invocation's arguments** (a pasted rewrite, "fix X") is the first row, not the scope.
 - **A pushback during work no skill was invoked for** still counts when a skill owns that mechanism; the skill not being invoked may be the defect. So does a user adding a step a skill skipped ("can also use the X reviewer"): it reads as a suggestion, the outcome looks fine, but the skill's rule skipped it and will again.
-- **A skill someone asked for that you answered without invoking**: a prompt naming a skill ("Use the done skill…", a plugin button, a `/name`) followed by a reply written from memory leaves that skill's steps unrun while the reply reads finished, and the transcript shows a summary, not a gap. Grep the session for each skill named in a prompt and check a Skill call followed it. **Tell: a turn answered "already done earlier" to a request that named a skill.**
+- **A skill someone asked for that you answered without invoking**: a prompt naming a skill ("Use the done skill…", a plugin button, a `/name`) followed by a reply written from memory leaves that skill's steps unrun while the reply reads finished, and the transcript shows a summary, not a gap. Grep the session for each skill named in a prompt and check a Skill call followed it; a turn answered "already done earlier" to such a request is the usual sign of the gap.
 
 If invoked with no defect (a session hand-edited a file and nothing misfired, `/done`'s Gate B), skip straight to Step 4.
 
@@ -54,7 +54,7 @@ Capture gaps, not working code. Trigger misfires, wrong steps, missing rules and
 | Skill or reference reads bloated | This file (after this session) | Tightening pass — see Step 4 |
 | Correction to update-plugin's own logic | This file (update-plugin/SKILL.md) | The step that misfired |
 
-Skip project-specific findings and general communication preferences with no skill-trigger implication: those belong in `update-claude-docs` (a project gotcha → project CLAUDE.md, a style preference → global `~/.claude/CLAUDE.md`). Skip vague observations with no actionable pattern.
+Send project-specific findings and general communication preferences with no skill-trigger implication to `update-claude-docs` (a project gotcha → project CLAUDE.md, a style preference → global `~/.claude/CLAUDE.md`). Observations with an actionable pattern are the ones worth a row.
 
 ### Step 1a — When the rule was already there
 
@@ -77,13 +77,13 @@ Read the target before writing, and check whether the fix already exists; if it 
 
 The right target owns the fact, not where the session discovered the gap. **Grep the other skills for the mechanism before writing.** A defect surfaces in whichever skill ran, but the mechanism is typically *written* by one skill, *read* by another, *maintained* by a third and *verified* by a fourth. Fixing the discovery site leaves the rest, and the next session repeats the failure through another door. One signal, four files; a first report naming one is incomplete. "I checked the other roles" and checking them feel identical, so the roles belong in the report's second table (see Output).
 
-⚠️ **Fill the roles from the artifact's life, not from a grep of the fix's words.** A word search finds the skills that prescribe the defect, never the one that creates or reads the artifact. Name the artifact the mechanism governs (a large verbatim copy, a decisions file, a tracker row), walk every skill's description (the session's available-skills list, or `README.md`'s table) and ask whether each creates, reads, changes or checks it. Grep only afterwards, for the line inside each skill that answers yes. A new section in a `references/` file is read only if a skill step names that section at the moment it is needed; a pointer to the file for another section does not count. The 14/11/2026 incident is in `references/routing-gotchas.md` § Roles built from the fix's words. **Tell: every row of your roles table came from a grep hit on words in your own patch.**
+Fill the roles from the artifact's life, not from a grep of the fix's words: a word search finds the skills that prescribe the defect and misses the one that creates or reads the artifact. Name the artifact the mechanism governs (a large verbatim copy, a decisions file, a tracker row), walk every skill's description (the session's available-skills list, or `README.md`'s table) and ask whether each creates, reads, changes or checks it. Grep only afterwards, for the line inside each skill that answers yes. A new section in a `references/` file is read only if a skill step names that section at the moment it is needed; a pointer to the file for another section does not count. The 14/11/2026 incident is in `references/routing-gotchas.md` § Roles built from the fix's words. A roles table whose every row came from a grep hit on words in your own patch is the sign it was built from the fix's words.
 
 📖 **`references/grep-for-sharing.md`** — search strategy and when to route to `_shared/references/` instead of one skill. 📖 **`references/routing-gotchas.md`** — contested files and generated agent copies.
 
 ## Step 3 — Harness Constraints
 
-**A patch is scheduled, not just filed — pick the mechanism by WHEN the rule must fire.** Each row below loads at a different moment, and a rule in the wrong one is correct, present and inert (verified against `code.claude.com/docs`, 2026-09-10):
+A patch is scheduled, not just filed, so the mechanism follows WHEN the rule must fire. Each row below loads at a different moment, and a rule in the wrong one is correct, present and inert (verified against `code.claude.com/docs`, 2026-09-10):
 
 | Must fire | Mechanism | Loads |
 |---|---|---|
@@ -94,7 +94,7 @@ The right target owns the fact, not where the session discovered the gap. **Grep
 | When a task starts | Skill body, first **5,000 tokens** (25,000 shared, most-recent first) | On invoke |
 | Only if chosen | A `📖` reference | Never, unless opened |
 
-⚠️ **A rule that must survive recall — one governing a verdict reached after a background agent returned — needs a different harness row (Step 3), not reworded prose.** Eight prior fixes that moved or reworded a rule all recurred; both positions in one file are equally unread at decision time. A hook is the only mechanism that fires at the verdict rather than leaving it to the model's memory.
+A rule that must survive recall (one governing a verdict reached after a background agent returned) needs a different harness row from this table, not reworded prose. Eight prior fixes that moved or reworded a rule all recurred; both positions in one file are equally unread at decision time. A hook is the only mechanism that fires at the verdict rather than leaving it to the model's memory.
 
 One more fact with a silent failure: `allowed-tools:` **pre-approves and never restricts** — every tool stays callable whether listed or not, so omitting `Agent` only charges a permission prompt.
 
@@ -108,10 +108,10 @@ When a SKILL.md is already dense, a new rule is the moment to ask what it could 
 
 - Two callouts making one point from different angles: keep the sharper one.
 - A worked incident in the instructions: it belongs in git history or the CHANGELOG; the body keeps only the rule it produced.
-- A rule whose trap can't fire anymore (the tool's gone, the format changed): delete it, don't compress it. Check the tool is actually gone first.
+- A rule whose trap can't fire anymore (the tool's gone, the format changed): once the tool is confirmed actually gone, delete it outright.
 - A clear default plus a rare branch, both inlined: the branch can usually move to `references/` with a short pointer, keeping the common path lean.
 
-⚠️ **Retracting a rule reaches every file that prescribed the practice, not only the files you edit.** Grep for the practice's action, not only the files you edited, before writing the CHANGELOG entry. 📖 `references/retracting-a-rule.md`: the measured case and the entry wording.
+Retracting a rule reaches every file that prescribed the practice, so grep for the practice's action beyond the files you edited before writing the CHANGELOG entry. 📖 `references/retracting-a-rule.md`: the measured case and the entry wording.
 
 ## Step 5 — Write: Patch the skill files
 
@@ -119,13 +119,13 @@ When a SKILL.md is already dense, a new rule is the moment to ask what it could 
 
 In plan mode nothing can be written yet: run Step 0, then put each patch (file, anchor, new wording), the version bump, the CHANGELOG entry and the `score-loop` item into the plan file as build items, with a last item to run Step 6 once built. Report the scan and roles tables, and say nothing was written.
 
-**Research the mechanism before writing a new rule or changing a workflow step.** The session's fix is its own guess; vendors and practitioners have usually written down how they handle the same failure. A `haiku` dispatch finds it when the search is wide (📖 `../haiku/SKILL.md`, its "For research" paragraph, sets the brief); a source the session already named needs no search. Open two or three cited pages yourself and find the quoted line. Grade outside advice per `tasks/plugin-maintenance/external-guidance/current.md` (owner checkout; elsewhere, the URL check and the opened pages are the whole check). Moving a trigger word or repositioning an existing rule needs only the adjacent-skill read below. Creating a skill is `skill-creator`, which runs the same step.
+The session's fix is its own guess, and vendors and practitioners have usually written down how they handle the same failure, so research the mechanism before writing a new rule or changing a workflow step. A `haiku` dispatch finds it when the search is wide (📖 `../haiku/SKILL.md`, its "For research" paragraph, sets the brief); a source the session already named needs no search. Open two or three cited pages yourself and find the quoted line. Grade outside advice per `tasks/plugin-maintenance/external-guidance/current.md` (owner checkout; elsewhere, the URL check and the opened pages are the whole check). Moving a trigger word or repositioning an existing rule needs only the adjacent-skill read below. Creating a skill is `skill-creator`, which runs the same step.
 
 Apply the most targeted edit for the kind of change:
 
-- **Trigger description**: the wording rules are in 📖 **`references/trigger-wording.md`**; open it before writing. Keep it at 350 characters or fewer, and re-measure the plugin-wide total after the edit (📖 `references/harness-constraints.md` § The description is the complete trigger surface). **Position is part of the fix:** a missed trigger goes into the opening sentence or trigger list, never a trailing clause. Read the adjacent skills' `description:` lines before adding vocabulary, since a sibling usually claims the category term. **Tell: your description edit lands in its last sentence.** Before committing, run `../skill-creator/scripts/trigger-ab.sh` with the old wording as one arm and yours as the other, on that skill's rows of `../skill-creator/references/trigger-cases-sample.tsv` plus the request that missed (added to the file), and keep the edit only if its total rose; a hand-off a skill body makes (read-summary passing its arguments on) is tested the same way with `--turns 8`. **Tell: your report says a trigger is fixed and carries no `trigger-ab.sh` total.**
-- **Workflow rule**: goes into the most relevant existing section, not a new one for one rule. State the general principle, not a retelling. A marker (`⚠️`, bold, `**Tell:**`) belongs only where the risk is silent or irreversible. Examples must generalize to the mechanism's layer, not name paths users can't run (📖 **`../_shared/references/consumer-portability.md`**). Where output must be identical across contexts (checksums, flag combinations), write the exact specification: a heuristic loses that property, a judgement rule loses it faster.
-- **A rule moved out of a reference and inlined**: place it where that skill acts, not where it explains. Readers walk numbered steps and never return to a rules list.
+- **Trigger description**: the wording rules are in 📖 **`references/trigger-wording.md`**; open it before writing. Stay at 350 characters or fewer, and re-measure the plugin-wide total after the edit (📖 `references/harness-constraints.md` § The description is the complete trigger surface). **Position is part of the fix:** a missed trigger goes into the opening sentence or trigger list, so it leads (an edit landing in the last sentence is the usual miss). Read the adjacent skills' `description:` lines before adding vocabulary, since a sibling usually claims the category term. Before committing, run `../skill-creator/scripts/trigger-ab.sh` with the old wording as one arm and yours as the other, on that skill's rows of `../skill-creator/references/trigger-cases-sample.tsv` plus the request that missed (added to the file), and keep the edit only if its total rose; a hand-off a skill body makes (read-summary passing its arguments on) is tested the same way with `--turns 8`. The report carries the `trigger-ab.sh` total, since a trigger called fixed without one is unmeasured.
+- **Workflow rule**: goes into the most relevant existing section. State the general principle, written unhobbled: the goal, its reason and the finish line, with a "do not X" turned into the outcome wanted plus why (a prohibition stays only for an act that cannot be undone or leaves the machine, stake first). A marker (`⚠️`, bold, `**Tell:**`) earns its place where the risk is silent or irreversible. Examples generalize to the mechanism's layer and name only paths users can run (📖 **`../_shared/references/consumer-portability.md`**). Where output must be identical across contexts (checksums, flag combinations), write the exact specification: a heuristic loses that property, a judgement rule loses it faster.
+- **A rule moved out of a reference and inlined**: place it where that skill acts rather than where it explains, since readers walk numbered steps and do not return to a rules list.
 - **Architecture decision**: append to `decisions/*.md` as `Decision | Rationale`, with the rationale explaining why.
 - **New skill in the registries**: `README.md` and the invocation tables in `.claude-companions/shared/CLAUDE-skills-registry.md`. A wrong-table filing reads as registered and no sweep surfaces it.
 
@@ -137,7 +137,7 @@ Re-read what changed. Does the new text address what was missed? Count how many 
 
 ## Output
 
-**Owner.** The report has three parts, in this order, and is not done without the first two. The one exception is the no-defect path (Step 1's Gate B, which skips to Step 4): it reports the patches alone.
+**Owner.** The report has three parts, in this order, and the first two are required. The one exception is the no-defect path (Step 1's Gate B, which skips to Step 4): it reports the patches alone.
 
 1. **Scan inventory** (Step 1): a table of every skill invocation and every pushback, correction or confusion from the first turn, each with its disposition (patched, routed to a project doc, or skipped and why).
 2. **Roles** (Step 2): for each mechanism you patched, one row naming the skill file and line that writes it, reads it, maintains it and verifies it, or "n/a" with a reason. The skill where the defect showed up counts as one of the four; it is the one most often left out because it is already open. If the user later names a skill this table missed, the table was not really filled in.

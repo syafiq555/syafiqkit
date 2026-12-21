@@ -1,6 +1,6 @@
 # syafiqkit — Product Requirements {#prd}
 
-Frame: Shape Up pitch (problem, appetite, no-gos) plus the sections a reader expects in a `PRD.md`. Written by adoption on 2026-10-07 from the README, `CLAUDE.md`, `CLAUDE.local.md`, `CHANGELOG.md` and `tasks/plugin-maintenance/`. Tags: `[SOURCED]` traces to a recorded statement, `[INFERRED]` is derived from behaviour, `[TBD]` is undecided. Tags are content; do not strip them.
+Frame: Shape Up pitch (problem, appetite, no-gos) plus the sections a reader expects in a `PRD.md`. Written by adoption on 2026-10-07 from the README, `CLAUDE.md`, `CLAUDE.local.md`, `CHANGELOG.md` and `tasks/plugin-maintenance/`. Tags: `[SOURCED]` traces to a recorded statement, `[INFERRED]` is derived from behaviour, `[TBD]` is undecided. Tags are content; keep them, since they show how firmly each claim is known.
 
 ## Problem & positioning {#problem}
 

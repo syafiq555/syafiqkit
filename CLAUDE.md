@@ -35,8 +35,8 @@ Where two disagree, the task doc wins over a derived view, and the files themsel
 The following design constraints exist and should not be "fixed":
 
 - **`claude-md-pruner` scope is wider than its name**: it prunes task docs too. Renaming breaks silent gates in `update-claude-docs` and `agent-setup`; `description:` carries the trigger surface.
-- **Size policy lives in condense skills only**: CLAUDE.md thresholds → `condense-claude-md`; task doc thresholds → `condense-task-doc`. Callers may name a number as a trigger; never enforce size as policy.
-- **A plugin tool that acts outward (sends, posts, pays) is marked `_meta["anthropic/requiresUserInteraction"]: true`, never gated by a code in its own result.** The model can replay any code a tool returns, so a "preview, then call again with this code" gate binds the text, not a human. The flag makes Claude Code prompt on every call, even in bypass mode; headless modes deny it (code.claude.com/docs/en/mcp.md). Pair it with a read-only preview the reply shows, and no `AskUserQuestion` before the prompt. Keep arguments unambiguous, free text within a stated cap (gchat: 4000 characters, one message for a release note), every network call on a timeout, and an idempotency key from the approved values so an UNSURE retry cannot act twice. 📖 `docs/ARCHITECTURE.md` § 13 before reverting to elicitation.
+- **Size policy lives in condense skills only**: CLAUDE.md thresholds → `condense-claude-md`; task doc thresholds → `condense-task-doc`. Callers may name a number as a trigger and leave enforcement to those skills.
+- **A plugin tool that acts outward (sends, posts, pays) is marked `_meta["anthropic/requiresUserInteraction"]: true`, which gates it instead of a code in its own result.** The model can replay any code a tool returns, so a "preview, then call again with this code" gate binds the text, not a human. The flag makes Claude Code prompt on every call, even in bypass mode; headless modes deny it (code.claude.com/docs/en/mcp.md). Pair it with a read-only preview the reply shows, and let the prompt replace any `AskUserQuestion` step, since it fires on every call. Keep arguments unambiguous, free text within a stated cap (gchat: 4000 characters, one message for a release note), every network call on a timeout, and an idempotency key from the approved values so an UNSURE retry cannot act twice. 📖 `docs/ARCHITECTURE.md` § 13 before reverting to elicitation.
 - **Every change = version bump**: a fan-out of parallel edits means re-read before writing, and expect to bump again if it moved.
 - **House style applies to every CLAUDE.md the skills touch, consumer repos included**: `update-claude-docs` and `condense-claude-md` apply `references/structure.md` whoever's repo it is. Consistency proves a pass was uniform, not that it was right; what binds is content: the rule inventory and its diff, with the capture filter as the only licensed deletion. **Task docs are the exception** (`tasks/**`, `task-summary`): there, drift is a section going missing, not a shape that differs.
 
@@ -47,25 +47,25 @@ Invoked as separate commands, not chained:
 1. **Commit + release**: `/commit` + `/ship`, usually one instruction; `/ship` has its own commit step.
 2. **Post-ship docs**: `/update-summary` (delegates to `task-summary`), then `/update-claude-docs`.
 3. **Plugin maintenance**: `/update-plugin` standalone, sometimes much later. "Extend this too" mid-skill widens the current run, not a cue to re-invoke.
-4. **Small sessions**: `/quick-done` or `/done`, never both. `/done` is the default.
+4. **Small sessions**: `/quick-done` or `/done`, one of them. `/done` is the default.
 
 ## Plugin Architecture {#plugin-architecture}
 
 ### Skill and Command Structure {#skill-structure}
 
-**Commands** (`commands/*.md`) take `description:` and `argument-hint:` frontmatter. **Skills** (`skills/<name>/SKILL.md`) take `description` (the only required field; matching uses it), `name`, `when_to_use` (shares description's 1,536-char cap), `allowed-tools`, `disallowed-tools` and `disable-model-invocation` (never add without a request).
+**Commands** (`commands/*.md`) take `description:` and `argument-hint:` frontmatter. **Skills** (`skills/<name>/SKILL.md`) take `description` (the only required field; matching uses it), `name`, `when_to_use` (shares description's 1,536-char cap), `allowed-tools`, `disallowed-tools` and `disable-model-invocation` (add only on a user request).
 
 - **Descriptions**: keep each at 350 characters or fewer. All descriptions share one listing budget, and past it the least-used skills stop auto-firing. `python3 skills/ship/scripts/skill-limits.py --total` measures it; `.githooks/pre-commit` blocks a total over 22,000.
 - **Standing rules**: the body enters context once and is never re-read, so a rule meant to hold for a whole task must be a standing instruction.
 - **Trigger tests**: a mid-session reload registers a skill's name but not its description, so only a session started after the file was written tests auto-fire (measured 2026-09-17).
-- **Compaction**: only each skill's first 5,000 tokens re-attach. Count with a tokenizer, never `bytes ÷ 4` (over-reports by about 12%). Count command: `skills/update-plugin/references/harness-constraints.md`.
-- **Tell: after disproving a figure, fix the method that computed it.** A changelog entry that lists corrected values and names no method repeats the error.
+- **Compaction**: only each skill's first 5,000 tokens re-attach. Count with a tokenizer, since `bytes ÷ 4` over-reports by about 12%. Count command: `skills/update-plugin/references/harness-constraints.md`.
+- **After disproving a figure, fix the method that computed it**, because a changelog entry that lists corrected values and names no method repeats the error.
 
 📖 `.claude-companions/shared/CLAUDE-mechanics.md` § Skill and Command Structure, before writing or editing skill or agent frontmatter or spawning agents: the listing-budget mechanics, the token detail and subagent context.
 
 ### Where a rule goes, by when it must fire {#rule-placement}
 
-A rule in the wrong loading moment is correct, present and silently inert. Choose the home by when the rule must be in front of the reader, not by which file the topic belongs to.
+A rule in the wrong loading moment is correct, present and silently inert. Choose the home by when the rule must be in front of the reader; the topic's own file may load too late.
 
 | Must fire | Put it in | Loads |
 |---|---|---|
@@ -77,23 +77,23 @@ A rule in the wrong loading moment is correct, present and silently inert. Choos
 
 **A rule that failed twice cannot be fixed by rewording it; move it to another row.** Skill bodies and CLAUDE.md are read once, so a verdict reached many turns later is answered from recall, which keeps the parts that matched the situation and drops the one that applied. Failed at least eight times before 2026-09-10. 📖 `docs/ARCHITECTURE.md` § Where a rule goes, by when it must fire.
 
-A `📖` pointer defers a rule and never delivers one, so the sentence telling a reader they *have* a problem stays inline and only the fix procedure moves. A rule that must hold every turn has one home, a hook, the only mechanism the harness executes rather than the model choosing to consult. **Tell: you are about to reword a rule for the second time.**
+A `📖` pointer defers a rule and never delivers one, so the sentence telling a reader they *have* a problem stays inline and only the fix procedure moves. A rule that must hold every turn has one home, a hook, the only mechanism the harness executes rather than the model choosing to consult. A second rewording means moving the rule.
 
 **A headless `claude -p` meant to only read needs `--disallowedTools` as well as an allow list**, because allow patterns leak (measured 27/11/2026): deny `Skill`, `Agent` and git `--output`, and keep Bash patterns to commands that cannot write (`hooks/src/prompt/enhance.js` `FORK_DENIED_TOOLS`, `skills/headless-watch/scripts/watcher.sh` `DENIED_TOOLS`). 📖 `.claude-companions/shared/CLAUDE-mechanics.md` § Where a rule goes, by when it must fire, for the leaked patterns and before moving a rule to another row.
 
 **`allowed-tools:` pre-approves; it never restricts.** It waives the prompt only for what it names, until the user's next message. Remove a tool with `disallowed-tools:` (skills) or `disallowedTools:` (agents, camelCase): each spelling is inert in the other's file, and a misspelling fails silently. *(Verified against `code.claude.com/docs/en/skills.md`, 2026-08-20.)*
 
-**Agent templates** (`skills/agent-setup/templates/*.template.md`) read CLAUDE.md at runtime. `tools:` is an allowlist (omit it to inherit every tool) and `disallowedTools:` resolves before it. Verify a read-only agent by whether its enforcing line exists, never by how the file looks.
+**Agent templates** (`skills/agent-setup/templates/*.template.md`) read CLAUDE.md at runtime. `tools:` is an allowlist (omit it to inherit every tool) and `disallowedTools:` resolves before it. Verify a read-only agent by whether its enforcing line exists, since a file can read read-only yet grant `Write`.
 
 A subagent inherits the CLAUDE.md hierarchy, never the parent's conversation (a `fork` inherits everything); built-in `Explore` and `Plan` skip CLAUDE.md. Subagents can spawn subagents three layers deep; the only mechanical stop is omitting `Agent` from `tools:` (verified 2026-08-20).
 
-**`name:` on `Agent` makes the agent an addressable teammate whose plain-text final output never reaches the caller.** Tell every named agent to report via `SendMessage`, or omit `name:`; keep naming only for mid-flight addressability (correcting an agent, reclaiming a file) (📖 `docs/ARCHITECTURE.md` § 13: six identical spawns, five silent).
+**`name:` on `Agent` makes the agent an addressable teammate whose plain-text final output never reaches the caller.** Tell every named agent to report via `SendMessage`, or omit `name:`; name an agent when it needs mid-flight addressability (correcting an agent, reclaiming a file) (📖 `docs/ARCHITECTURE.md` § 13: six identical spawns, five silent).
 
 ### The SessionStart Hook {#session-start-hook}
 
 `hooks/hooks.json` prints `hooks/RULESET.md` into a session on matchers `startup|resume|clear|compact`; neither manifest declares `hooks`. **`fork` is deliberately absent**, so a forked session (`--fork-session`, `/fork`, `/branch`) gets no ruleset; its behaviour is unverified. 📖 `.claude-companions/shared/CLAUDE-mechanics.md` § The SessionStart Hook, before editing `hooks.json`, `RULESET.md` or `prune-caches.sh`.
 
-**No script file, no `node`, deliberately.** The hook is one inline shell-form line (a `command` string with no `args`) that `cat`s the file, or prints a restart line when the file is gone. **Shell form, not exec form**, with the path from the double-quoted `$CLAUDE_PLUGIN_ROOT`. The fallback is the only branch: a script file, an env-var off-switch or any other guard reopens the design, not a patch. Check with `env -i PATH="/usr/bin:/bin" sh -c 'command -v node'`; `/bin/sh` and `/bin/cat` pass.
+**No script file, no `node`, deliberately.** The hook is one inline shell-form line (a `command` string with no `args`) that `cat`s the file, or prints a restart line when the file is gone. **Shell form** (exec form spawns `/bin/sh` by path, which Windows lacks), with the path from the double-quoted `$CLAUDE_PLUGIN_ROOT`. The fallback is the only branch: a script file, an env-var off-switch or any other guard reopens the design, not a patch. Check with `env -i PATH="/usr/bin:/bin" sh -c 'command -v node'`; `/bin/sh` and `/bin/cat` pass.
 
 **Hook stdout is capped at 10,000 characters**; past it the session gets only a file path and a preview, and the hook still reports success. Measure `RULESET.md` with `wc -m` (UTF-8 locale) before any pass lands; `.githooks/pre-commit` blocks a commit at the cap where `core.hooksPath` is set.
 
@@ -111,7 +111,7 @@ Generated `.claude/agents/<name>.md` must match `skills/agent-setup/templates/<n
 
 **Parity proves the two files agree, never that either is right.** An edit touching both leaves them matching whatever it did. Check the frontmatter's own claims: a `description:` saying read-only beside a `Write`/`Edit` grant, or a `disallowedTools` block a checklist demands and no template produces, is a defect. Run any comparison yourself.
 
-A safety-relevant grant is stated twice, in frontmatter and in the body prose that scopes it; a YAML comment beside a grant is not the second statement; read the body for what the agent is told to spawn. 📖 `skills/_shared/references/agent-may-not-redelegate.md` when a template holds `Agent`: the constraint every such template states in body prose. **Drift is not always one file being behind**: decide per hunk, never by wholesale copy. 📖 `.claude-companions/shared/CLAUDE-mechanics.md` § Agent Definition Parity, before editing an agent template or a `.claude/agents` file. **Agent memory is committed and, here, published** (`.claude/agent-memory/`, the owner's choice, 14/12/2026): write no name, secret or private path into a note.
+A safety-relevant grant is stated twice, in frontmatter and in the body prose that scopes it; a YAML comment beside a grant is not the second statement; read the body for what the agent is told to spawn. 📖 `skills/_shared/references/agent-may-not-redelegate.md` when a template holds `Agent`: the constraint every such template states in body prose. **Drift is not always one file being behind**: decide per hunk, as either side may be right. 📖 `.claude-companions/shared/CLAUDE-mechanics.md` § Agent Definition Parity, before editing an agent template or a `.claude/agents` file. **Agent memory is committed and, here, published** (`.claude/agent-memory/`, the owner's choice, 14/12/2026): a name, secret or private path in a note goes public, so write none (unenforced).
 
 ## Authoring Skills and Commands {#authoring}
 
@@ -120,13 +120,13 @@ A safety-relevant grant is stated twice, in frontmatter and in the body prose th
 Skills and commands follow these principles:
 
 - **Autonomous over interactive**: complete without asking; use smart defaults.
-- **Auto-create over abort**: missing docs become templates; don't block workflow.
+- **Auto-create over abort**: missing docs become templates, so the workflow keeps moving.
 - **Explicit criteria**: "2+ files OR business logic" not "significant changes."
 - **Graceful degradation**: PRIMARY missing → auto-create; SECONDARY missing → skip + suggest.
 - **Bootstrap pattern**: agents read CLAUDE.md at runtime; only essential rules inline.
-- **Prompting style**: constitutional constraints (`❌ Never / ✅ Always` tables) for routing decisions; numbered validation loops for file writes. A skill writing formatted output re-reads its own output against its style rule.
+- **Prompting style (unhobbled, 22/12/2026)**: a skill gives the goal, its reason and the finish line; a routing decision names the outcome for each case with why, and a numbered validation loop stays for file writes, where order matters. A prohibition stays only for an act that cannot be undone or leaves the machine, stake first, marked "unenforced" when nothing enforces it, so `❌ Never / ✅ Always` tables are not the house pattern. A skill writing formatted output re-reads its own output against its style rule.
 - **Command or skill**: a command whose body becomes "run skill X" migrates to a skill.
-- **Self-contained plugin**: never reference `~/.claude/CLAUDE.md`; other users won't have it.
+- **Self-contained plugin**: reference only what a colleague has, since other users lack `~/.claude/CLAUDE.md`.
 - **User preferences in skills, not shared memory**: plugin `memory/` is version-controlled; personal prefs go in project-local memory or skill defaults.
 
 ### Authoring Checklist {#authoring-checklist}
@@ -143,11 +143,11 @@ Silent breaches: a rule shared by 3+ skills copied into each instead of moved to
 
 #### Registering and publishing a skill {#checklist-registry}
 
-Silent breaches: a skill missing from either registry (`.claude-companions/shared/CLAUDE-skills-registry.md`, `README.md`), and `disable-model-invocation` added without a user request. A GitHub install ships `tasks/**` (measured 29/11/2026), but no consumer step may depend on it. A skill step that writes into this plugin routes through `update-plugin`, the only skill with an ownership gate. 📖 `skills/_shared/references/editing-skills-checklist.md` § Touching Any Skill: Registry Sync; § Naming Plugin-Internal Paths.
+Silent breaches: a skill missing from either registry (`.claude-companions/shared/CLAUDE-skills-registry.md`, `README.md`), and `disable-model-invocation` added without a user request. A GitHub install ships `tasks/**` (measured 29/11/2026), but nothing keeps it current, so a consumer step depends on nothing there. A skill step that writes into this plugin routes through `update-plugin`, the only skill with an ownership gate. 📖 `skills/_shared/references/editing-skills-checklist.md` § Touching Any Skill: Registry Sync; § Naming Plugin-Internal Paths.
 
 #### Editing steps, citations or a restructure {#checklist-citations}
 
-Silent breach: a renumber that leaves a `rule N` or `Step N` citation pointing at a different item, since the file still reads as a clean sequence. Sweep the citation syntax, not the retired label. 📖 `skills/_shared/references/editing-skills-checklist.md` § Citations and Renumbering.
+Silent breach: a renumber that leaves a `rule N` or `Step N` citation pointing at a different item, since the file still reads as a clean sequence. Sweep the citation syntax instead of the retired label. 📖 `skills/_shared/references/editing-skills-checklist.md` § Citations and Renumbering.
 
 #### Retracting or deleting a rule {#checklist-retraction}
 
@@ -172,7 +172,7 @@ Version lives in two files and must match:
 | `.claude-plugin/plugin.json` | `"version"` |
 | `.claude-plugin/marketplace.json` | `plugins[0].version` |
 
-Re-read both before editing: working copies may disagree from an uncommitted bump. Take the highest value claimed, and re-number an uncommitted entry that a later commit overtook, since `ship` scopes its release note from the last shipped version. Bump and CHANGELOG entry are one atomic change; if the entry isn't ready, leave the version at baseline. Parallel agents each re-read before bumping. A bump from a remembered number fails silently: `sed` finds nothing to replace, and a read-back of the new number passes on a peer session's bump (01/12/2026, the incident in 📖 `docs/ARCHITECTURE.md` § Version Bumping). **Tell: your bump command names the old version from memory rather than from a read made just before it.** Run the plugin update from Commands once after all changes land, not mid-batch.
+Re-read both before editing: working copies may disagree from an uncommitted bump. Take the highest value claimed, and re-number an uncommitted entry that a later commit overtook, since `ship` scopes its release note from the last shipped version. Bump and CHANGELOG entry are one atomic change; if the entry isn't ready, leave the version at baseline. Parallel agents each re-read before bumping. Read the old version just before bumping, because a bump from a remembered number fails silently: `sed` finds nothing to replace, and a read-back of the new number passes on a peer session's bump (01/12/2026, the incident in 📖 `docs/ARCHITECTURE.md` § Version Bumping). Run the plugin update from Commands once after all changes land.
 
 ### Release Notes {#release-notes}
 
@@ -182,7 +182,7 @@ Release notes state the reader's action, since consumers install without repo ac
 
 After modifying commands or skills, run the plugin update from Commands. No build step: markdown is interpreted directly.
 
-**A plan that adds or changes what a skill does includes a `score-loop` pass before it ships** (Syafiq, 21/11/2026: "Always for skill upgrades"): a rubric frozen from the brief, fresh judges, and at least one fresh headless session given the user's own words, with its tool calls read. Haiku runs the skill in those sessions (Syafiq, 22/12/2026: "if haiku can follow a bit, sonnet will be better"), since a gap shows on the small model first. Syafiq's own words are a `/read-summary <question>` line (27/11/2026: "always find from the readsummary"), taken from the `<command-args>` of his past read-summary calls; a bare question tests a path he never takes, and a skill whose description matched still did not fire through read-summary until its preamble examples named it. Load the checkout with `--plugin-dir`, since a headless run otherwise loads the installed copy. Pass `--disallowedTools SendMessage ListAgents` too: a test session that finds live peers announces itself to them, and on 18/12/2026 two did, interrupting a working desk session. Give a skill that rewrites files a copy of the target in a scratch folder and `--allowedTools Read,Glob,Grep,Skill` (add `Bash` for the table), so the run is a plan and writes nothing. A test run whose working directory is a clone of this repo reads that clone's committed skill files, not your uncommitted edits, and a plugin loaded from the clone makes the clone's own files refuse every write: rsync the working tree's `skills/` into the clone and load the plugin from this checkout (06/12/2026, two wasted runs). The exception is a skill whose run edits the plugin itself: it loads from a throwaway full copy instead, or the test writes into this checkout (same item 7). Full procedure: 📖 `skills/_shared/references/editing-skills-checklist.md` § Verifying Edits After Writing, item 7. Ask the stop rule when planning. A wording fix with no behaviour change does not need one. **The same holds for a change to what the mod does** (`hooks/src/`), judged from the code, kit tests and host types in place of the headless check (Syafiq, 26/11/2026, after a mod build reached him without one and its loop found four real gaps). **Tell: your plan for a skill or mod change ends at "code-reviewer + product-reviewer".**
+**A plan that adds or changes what a skill does includes a `score-loop` pass before it ships** (Syafiq, 21/11/2026: "Always for skill upgrades"): a rubric frozen from the brief, fresh judges, and at least one fresh headless session given the user's own words, with its tool calls read. Haiku runs the skill in those sessions (Syafiq, 22/12/2026: "if haiku can follow a bit, sonnet will be better"), since a gap shows on the small model first. Syafiq's own words are a `/read-summary <question>` line (27/11/2026: "always find from the readsummary"), taken from the `<command-args>` of his past read-summary calls; a bare question tests a path he never takes, and a skill whose description matched still did not fire through read-summary until its preamble examples named it. Load the checkout with `--plugin-dir`, since a headless run otherwise loads the installed copy. Pass `--disallowedTools SendMessage ListAgents` too: a test session that finds live peers announces itself to them, and on 18/12/2026 two did, interrupting a working desk session. Give a skill that rewrites files a copy of the target in a scratch folder and `--allowedTools Read,Glob,Grep,Skill` (add `Bash` for the table), so the run is a plan and writes nothing. A test run whose working directory is a clone of this repo reads that clone's committed skill files, not your uncommitted edits, and a plugin loaded from the clone makes the clone's own files refuse every write: rsync the working tree's `skills/` into the clone and load the plugin from this checkout (06/12/2026, two wasted runs). The exception is a skill whose run edits the plugin itself: it loads from a throwaway full copy instead, or the test writes into this checkout (same item 7). Full procedure: 📖 `skills/_shared/references/editing-skills-checklist.md` § Verifying Edits After Writing, item 7. Ask the stop rule when planning. A wording fix with no behaviour change does not need one. **The same holds for a change to what the mod does** (`hooks/src/`), judged from the code, kit tests and host types in place of the headless check (Syafiq, 26/11/2026, after a mod build reached him without one and its loop found four real gaps). A plan for a skill or mod change that ends at "code-reviewer + product-reviewer" is missing that pass.
 
 ## Dependencies {#dependencies}
 

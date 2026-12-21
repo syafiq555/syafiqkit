@@ -1,6 +1,6 @@
 # Plugin maintenance task docs {#index}
 
-Read this first, then open only the folder whose row matches your question.
+Read this first, then open the folder whose row matches your question.
 
 | Folder | Read it when you are asking |
 |---|---|

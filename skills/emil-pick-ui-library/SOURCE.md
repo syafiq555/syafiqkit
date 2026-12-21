@@ -6,9 +6,10 @@ Vendored from emilkowalski/skills by Emil Kowalski: https://github.com/emilkowal
 
 - Folder and frontmatter `name` are `emil-pick-ui-library` (upstream `pick-ui-library`), so the eight copied skills sort together and don't collide with other plugins' generic names (`animate`, `gestures`).
 - `description`: unchanged (it names no sibling skill).
-- Body unchanged.
+- Body unchanged apart from the 22/12/2026 rewording below.
 - Kept only because `emil-animate` and `emil-gestures` read it by path. Its upstream `disable-model-invocation: true` stays.
-- Nothing else is changed: `diff -r` against the commit above shows only these lines and the added `LICENSE` and `SOURCE.md`.
+- Nothing else is changed: `diff -r` against the commit above shows only these lines, the 22/12/2026 rewording below and the added `LICENSE` and `SOURCE.md`.
+- 22/12/2026 (refresh-instructions): the body prose was reworded reason-first, with narration condensed and negated commands rewritten as the outcome wanted plus its reason; headings, line order, tables, values and links are unchanged, so a three-way merge against `upstream/SKILL.upstream.md` still aligns. Re-apply the rewording on a re-copy.
 
 ## Updating
 

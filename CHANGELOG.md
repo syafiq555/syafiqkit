@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.599.0
+
+**Every skill's instructions were rewritten to give the goal and the reason in place of a list of bans.** Update with `claude plugin update syafiqkit@syafiqkit`; the wording changed and the behaviour should not have, with the same hard stops. If a skill now skips a confirmation it used to ask for, tell us which.
+- A rule that said "never X" now says what to do and why, so a skill handles a case nobody listed. Bans stay only for acts that cannot be undone or leave your machine (commit, push, send, delete, secrets), each with what is at stake and whether anything enforces it.
+- If you generated project agents with `/agent-setup`, re-run it to pick up the same wording; the old agents keep working. Your own `CLAUDE.md` files change only when `/update-claude-docs` next edits a section.
+- `/commit`: when a hook widens a commit, the recovery now unstages only the extra files, so a colleague's staged files on a shared checkout stay staged.
+- `/continue-session` now says to keep secrets, tokens and credentials out of a handoff paste. `/casual-message` puts a visible placeholder where it has no real reason or status for the sender, and `/ci-ssh-deploy-timeout` says to test with read-only checks and keep private keys out of what it writes.
+- `/refresh-instructions` ships a checker (`scripts/check_after.py`) that each pass runs before a rewrite is installed: token size, frontmatter, links, headings and table rows.
+- `/task-summary`, `/update-claude-docs`, `/skill-creator`, `/agent-setup` and `/setup-project-docs` now write new rules this way, and `/task-summary` and `/update-claude-docs` tidy any old-style rule in a section they edit, so your task docs and `CLAUDE.md` files improve as you update them.
+- Worth copying in your own instruction files: write "do Y, because Z" in place of "never X".
+
 ## 1.598.2
 
 **`/sizing`'s working-hours figure now counts the same features as its speed figure.** Update with `claude plugin update syafiqkit@syafiqkit`.

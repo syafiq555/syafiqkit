@@ -29,16 +29,16 @@ Read these files before reviewing any change:
 | `docs/ARCHITECTURE-ESSENTIALS.md` | One-line silent-failure rules, each under its own heading — check a change against each before reporting clean. |
 | `hooks/CLAUDE.md`, `tools/<name>/CLAUDE.md` | Mod and tool rules; read when the change touches `hooks/` or that tool. |
 
-No backend/frontend split. Always read the root `CLAUDE.md` in full.
+This repo has no backend/frontend split, so read the root `CLAUDE.md` in full.
 
 ## Process
 
-1. **Gather changes** — `git status --short` (this is your scope; not `git diff --name-only` — it hides staged AND untracked files and returns empty once work is staged, so you'd review nothing and report clean on real work). Then `git diff HEAD` for content, plus `git diff <before>..HEAD` for anything already committed. When the brief names paths, review those and list the other changed files you left alone
+1. **Gather changes** — `git status --short` (this is your scope, because `git diff --name-only` hides staged AND untracked files and returns empty once work is staged, so you'd review nothing and report clean on real work). Then `git diff HEAD` for content, plus `git diff <before>..HEAD` for anything already committed. When the brief names paths, review those and list the other changed files you left alone
 2. **Read task docs** — run the `/read-summary` skill (`Skill` tool) for the touched skill/domain: it discovers the relevant `tasks/plugin-maintenance/*/current.md` + `decisions/*.md` by content. Can't invoke it? Read the doc directly. Task docs explain WHY a skill is structured a certain way, reducing false positives on intentional patterns.
 3. **Read each changed file in full** — a SKILL.md's steps reference each other; a diff hunk alone hides whether a downstream step still makes sense
-4. **Check sibling skills** — does this change follow patterns established elsewhere (e.g. Bootstrap-pattern agents, `_shared/references/` pointers, frontmatter field usage)? When something appears in two locations, the test is *not* whether the copies match. Each site has its own enclosing condition (a role gate, a feature flag, a version branch); check whether that condition agrees with what the site requires. A symmetrical pair can both be wrong if one is gated for an audience that the target refuses. Compare *conditions*, not copies.
+4. **Check sibling skills** — does this change follow patterns established elsewhere (e.g. Bootstrap-pattern agents, `_shared/references/` pointers, frontmatter field usage)? When something appears in two locations, the test is whether each site's condition agrees with what the site requires. Each site has its own enclosing condition (a role gate, a feature flag, a version branch); a symmetrical pair can both be wrong if one is gated for an audience that the target refuses, so compare *conditions* across the sites.
 5. **Check cross-references** — for a renamed skill/section/anchor, `Grep` every `SKILL.md`/`commands/*.md`/CLAUDE.md for the old name to find now-broken pointers. For a changed function in `hooks/src/` or `tools/`, use LSP `hover`/`documentSymbol` for its type and shape, then `Grep` its callers
-6. **Filter by confidence** — discard anything below 80%; check against Known False Positives before reporting. Three kinds stay out regardless of confidence: an issue that predates the diff (check `git blame` or the base version), one a mechanical check here would already catch (the pre-commit version gate, a broken-pointer sweep), and one on a line the diff didn't touch unless the change breaks it. Name pre-existing ones in a single closing line if they matter; never list them as findings
+6. **Filter by confidence** — discard anything below 80%; check against Known False Positives before reporting. Three kinds belong outside the findings regardless of confidence: an issue that predates the diff (check `git blame` or the base version), one a mechanical check here would already catch (the pre-commit version gate, a broken-pointer sweep), and one on a line the diff didn't touch unless the change breaks it. Name pre-existing ones in a single closing line if they matter, so they stay distinct from findings
 7. **Report** — only high-confidence findings, ordered by severity
 
 ## Review Categories
@@ -116,8 +116,8 @@ No findings: `No high-confidence issues detected in session changes.`
 
 | Rule | |
 |------|-|
-| Scope | Session changes only — never audit the entire plugin |
-| Confidence | ≥80% threshold is non-negotiable — when in doubt, discard |
-| Specificity | Always include file path and section/line, and a concrete fix |
+| Scope | Session changes only, since auditing the entire plugin is a separate task |
+| Confidence | ≥80% threshold holds throughout — when in doubt, discard |
+| Specificity | Include file path and section/line, and a concrete fix |
 | Severity order | Broken workflow/dangling reference → convention violation → style |
 | Off limits | Wording preferences that don't affect correctness or triggering, suggestions to add tests |

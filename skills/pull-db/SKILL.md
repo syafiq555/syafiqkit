@@ -6,8 +6,6 @@ description: >
 
 # Pull Remote Database to Local
 
-Transfer a MySQL/MariaDB database from a remote server to the local development environment.
-
 **Refreshing a staging server from production is a different job:** the dump moves server to server, and staging's own settings, test logins and seeded test data have to survive it. 📖 `references/staging-refresh.md` before the first dump.
 
 ## Default Configuration
@@ -25,19 +23,19 @@ These defaults match the common setup but can be overridden by user context or C
 
 ### Step 1: Gather Parameters
 
-⚠️ **First, check whether the data may leave the server at all.** Grep the project's `CLAUDE.md`, `CLAUDE.local.md` and task docs for an NDA or personal-data rule (`NDA`, `personal data`, `PDPA`, `GDPR`, `no client data`). Where one exists, a whole-database dump breaks it the moment the file lands, however soon it is deleted: users, orders, customer addresses and synced POS or CRM records all come with it. Do an allowlist dump instead (structure for every table, data only for tables you named as non-personal, filtered posts, meta and options), verify it finished, and audit what arrived before anyone uses it. 📖 `references/allowlist-dump.md` for the recipe. **Tell: you are about to dump a client database and have not searched its repo for a data rule.**
+⚠️ **A dump copies personal client data off the server, and a copy cannot be uncopied, so check first whether the data may leave at all** (unenforced). Grep the project's `CLAUDE.md`, `CLAUDE.local.md` and task docs for an NDA or personal-data rule (`NDA`, `personal data`, `PDPA`, `GDPR`, `no client data`) before the first dump, since an unsearched client dump is the failure here. Where a rule exists, a whole-database dump breaks it the moment the file lands, however soon it is deleted: users, orders, customer addresses and synced POS or CRM records all come with it. Do an allowlist dump instead (structure for every table, data only for tables you named as non-personal, filtered posts, meta and options), verify it finished, and audit what arrived before anyone uses it. 📖 `references/allowlist-dump.md` for the recipe.
 
 Determine from context or ask the user:
 
 1. **Source server** — which remote alias or SSH host (check `~/.config/remote-cli/servers.json` or `~/.ssh/config`)
 2. **Database name** — list the databases on the remote server, or infer it from server config
-3. **Credentials**: prefer the app's own `.env` on the server, loaded inside the remote shell (`set -a; . ./.env; set +a`, then `-u"$DB_USERNAME" -p"$DB_PASSWORD"`), so the password never passes through your transcript; else CLAUDE.local.md, server config, or ask the user
+3. **Credentials**: a password printed into the transcript stays there, so prefer the app's own `.env` on the server, loaded inside the remote shell (`set -a; . ./.env; set +a`, then `-u"$DB_USERNAME" -p"$DB_PASSWORD"`), which keeps it out; else CLAUDE.local.md, server config, or ask the user
 4. **Local database name** — from project `.env` (`DB_DATABASE=`)
 5. **Local MySQL access** — the name of the running MySQL container, or a native install
 
 ### Step 2: Dump on Server, Transfer via scp
 
-Dump and compress on the server itself, then move the resulting file with `scp`; never pipe a mysqldump through the SSH command's stdout into a local file. Any wrapper that decorates its output (plain `ssh` can allocate a TTY, and older `remote` CLI builds put their banner on stdout) corrupts a binary stream silently, while text passes through looking fine:
+Dump and compress on the server itself, then move the resulting file with `scp`, since a mysqldump piped through the SSH command's stdout into a local file passes through any wrapper that decorates its output (plain `ssh` can allocate a TTY, and older `remote` CLI builds put their banner on stdout), which corrupts a binary stream silently while text looks fine:
 
 ```bash
 ssh <host> "mysqldump -u USER -pPASS DBNAME --single-transaction --routines --triggers --no-tablespaces 2>/dev/null | gzip > ~/public_html/db_dump.sql.gz && ls -lh ~/public_html/db_dump.sql.gz"
@@ -63,7 +61,7 @@ gunzip -t /tmp/db_dump.sql.gz
 
 ### Step 3: Import Locally
 
-MariaDB dumps commonly fail importing into MySQL 8.x with error 6125 (non-unique column referenced by FK) — a real cross-version incompatibility, not a data problem. Drop and recreate the local database, then strip the offending FK before importing:
+MariaDB dumps commonly fail importing into MySQL 8.x with error 6125 (non-unique column referenced by FK) — a cross-version incompatibility, not a data problem. Dropping the database destroys everything in it, so take the name from the project `.env` (`DB_DATABASE=`). Drop and recreate it, then strip the offending FK before importing:
 
 ```bash
 docker exec -i <container> mysql -u root -e "DROP DATABASE IF EXISTS <dbname>; CREATE DATABASE <dbname> CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
@@ -87,4 +85,4 @@ If the user wants sensitive data truncated, the usual candidates are `personal_a
 
 ### Step 5: Cleanup and Report
 
-Remove the dump file from both the server and `/tmp/` locally, then tell the user what happened: table count imported, any FKs that had to be stripped and why, password reset confirmation, and — this is the one that actually matters — that the local app now holds production data, so write operations there carry real consequences.
+Remove the dump file from both the server and `/tmp/` locally, then report: table count imported, any FKs that had to be stripped and why, password reset confirmation, and — this is the one that actually matters — that the local app now holds production data, so write operations there carry real consequences.

@@ -19,7 +19,7 @@ hooks:
 
 App screens and a shop's storefront home belong to `uiux`, which may borrow `photos.mjs` and `shoot.mjs` from here.
 
-**Asked only to review (another skill's design pass, `done`'s Design row): build nothing.** A public page gets `scripts/consistency.mjs <url>` and `scripts/copy-lint.mjs <file> --kind <kind>`, findings reported, not fixed; a screen inside an app or a shop's storefront gets `../uiux/app-kit/scripts/inspect.mjs --app <page>` and `lint.mjs --app <changed files>` instead, since this skill's checks score a shop on marketing-page rules.
+**Asked only to review (another skill's design pass, `done`'s Design row): the output is a report; the page stays as found.** A public page gets `scripts/consistency.mjs <url>` and `scripts/copy-lint.mjs <file> --kind <kind>`, findings reported; a screen inside an app or a shop's storefront gets `../uiux/app-kit/scripts/inspect.mjs --app <page>` and `lint.mjs --app <changed files>` instead, since this skill's checks score a shop on marketing-page rules.
 
 A page that draws a complaint about how it looks (boring, plain, flat, busy, "no focal point") is diagnosed before it is rebuilt: read `../uiux/references/composition-moves.md` (relative to this skill's folder), name the symptom and the move its table maps it to, and carry that move into the plan at run step 3. The marker, what a marked section lets through, what still FAILs and which moves need no marker are in `references/data-move.md`; open it when the plan uses a `data-move` section.
 
@@ -33,29 +33,29 @@ figma.com and x.ai are the bar (in words: `layout-v4.md` section 1).
 
 These nine win over everything else in this skill.
 
-1. **No caption or description under any image, render or visual.** Licence credits go in one
+1. **Images, renders and visuals stand without a caption or description.** Licence credits go in one
    footer line.
-2. **Every visual renders, never an empty ground,** at 1440, 1024, 768 and 390.
-3. **One section per screen:** the hero alone on the first screen, every section exactly one or
-   two screens tall at 1440x900, no second section heading peeking in. The one exception is a
+2. **Every visual renders content, not an empty ground,** at 1440, 1024, 768 and 390.
+3. **One section per screen:** the hero alone on the first screen, every section one or
+   two screens tall at 1440x900, so no second section heading peeks in. The one exception is a
    live `photo-chapters` section, three or four screens, set by the moment.
 4. **Equal left and right content edges** (the heading and subject of a `data-move` section excepted, above).
 5. **Hover micro-animations:** a linked card lifts 2px, a photo zooms 1.02-1.03 inside its frame,
    buttons step on hover and press on click, underlines draw, card loops cycle in 2.5-4 s, repeat
-   and restart on hover. The motion layer does it; never strip or override it. No tilt, carousels
-   or timed tabs. Every hero enters once on load (`data-enter`), and every page carries one dealt
+   and restart on hover. The motion layer supplies it and the gate measures it as shipped; tilt, carousels
+   and timed tabs sit outside it. Every hero enters once on load (`data-enter`), and every page carries one dealt
    moment, two on a long page (the gate holds both).
 6. **More and better real photographs where they fit;** nicer backgrounds; better heroes, layouts
    and fonts.
-7. **Real full-colour icons** (a known product's real icon, never a drawn one); small diagram
+7. **Real full-colour icons** (a known product's real icon; a drawn one is a fake); small diagram
    visuals in cards (a hub with branches; one input, a main processor, three parallel lanes;
    pulses running along the lines).
 8. **The big award-site scenes and creative moments are part of the skill:** every page deals its
-   moments (photo- and type-led off tech), but shader effects and scenes only where the trade has a
-   technical subject (tech, AI, developer tools, gaming, fintech, hardware), never on a local cafe,
-   bakery, guesthouse or shop: those get photographs.
-9. **Addresses:** street and district only (no street given: the district), no house number, postcode or coordinates; no register
-   or VAT numbers; no phone in a real format; contacts on `.example`.
+   moments (photo- and type-led off tech), while shader effects and scenes belong to a trade with a
+   technical subject (tech, AI, developer tools, gaming, fintech, hardware); a local cafe,
+   bakery, guesthouse or shop gets photographs.
+9. **Addresses** stop at street and district (no street given: the district); house number, postcode, coordinates, register
+   and VAT numbers and real-format phones stay off the page, and contacts use `.example`.
 
 ## 1. The kind of business decides everything
 
@@ -86,15 +86,15 @@ type-led, `moments.md`) and the hover layer.
 
 The full plans, deal lists and section order: `references/sections.md`.
 
-The six per-kind bullets (place, product and service, every product page, tech, one object never carries the page, the client's own assets get slots) are in `references/page-plans-by-kind.md`. Open it when planning the page at run step 3, before the plan's section lines are written.
+The six per-kind bullets (place, product and service, every product page, tech, one object never carries the page, the client's own assets get slots): `references/page-plans-by-kind.md`, opened at run step 3 before the plan's section lines.
 
 ## 3. What serves which page
 
-Open the reference of every asset family the page uses first. A dash means never.
+Each asset family the page uses starts from its reference. A dash means never.
 
-The needs, the asset for each, its use per page kind and its reference are in `references/asset-routing.md`. Open it before the first page.
+The needs, assets, use per page kind and references: `references/asset-routing.md`, opened before the first page.
 
-Read `copy.md`, `copy-voice.md`, `system.md`, `layout-v4.md` and `sections.md` in full before the first page.
+`copy.md`, `copy-voice.md`, `system.md`, `layout-v4.md` and `sections.md` are read in full before the first page.
 
 ## 4. The run
 
@@ -110,8 +110,8 @@ Read `copy.md`, `copy-voice.md`, `system.md`, `layout-v4.md` and `sections.md` i
    `<skill>/../uiux/references/case-study-research.md` § Page inspiration galleries (or, for one
    part such as the nav or the closing call to action, § Galleries by the part) and write down
    the one move you take, for a section after the hero, on plan line 2; the dealt hero, palette and
-   type still win (step 4), and no gallery loading means no move. A hero gallery informs the dealt
-   hero's crop and headline length, never its layout.
+   type still win (step 4), no gallery loaded, no move. A hero gallery informs the dealt
+   hero's crop and headline length; its layout stays the dealt one.
    Then arm the finish gate, before any page exists:
 
    ```bash
@@ -125,7 +125,7 @@ Read `copy.md`, `copy-voice.md`, `system.md`, `layout-v4.md` and `sections.md` i
    card on the plan, the page's shape, the device budget; a register from `copy-registers.md`, the
    moves of `copy-moves.md`) within the rules of `copy.md`: the h1 names the category and the buyer or the place (a game: its name and genre),
    one hard fact on the first screen, a noun in every heading, buttons as a verb and an object.
-   Nothing is invented but a coined brand name (searched first, the result kept in `names.json`
+   The only inventions are a coined brand name (searched first, the result kept in `names.json`
    beside the page) and, on a place, plausible hours and prices, each marked `data-assumed`
    (`copy.md`, What may be assumed). A draft kept in a `.md` file lints the same way as the page
    (the voice card and part labels are skipped).
@@ -138,7 +138,7 @@ Read `copy.md`, `copy-voice.md`, `system.md`, `layout-v4.md` and `sections.md` i
    stand-ins included, sets a place's length (section 2). Then read `cards.md` and the recipe of
    every id you use in `sections-library.md`.
 
-4. **Deal, never choose by taste.** Each command keeps a history, so pages differ:
+4. **Deal rather than choose by taste.** Each command keeps a history, so pages differ:
 
    ```bash
    node <skill>/assets/layout/deal.mjs --type <page type> --has <photo,ui,film,object,setting> --history .taste-skill/layout-history.json   # the hero; a game adds --kind gaming, hardware --kind tech
@@ -149,24 +149,24 @@ Read `copy.md`, `copy-voice.md`, `system.md`, `layout-v4.md` and `sections.md` i
    node -e "for(const l of process.argv.slice(1)){const o=l.split('|');console.log(o[Math.floor(Math.random()*o.length)])}" <the kind's list, in references/deal-lists.md>
    ```
 
-   Run every command from the project folder (`start.mjs deal` arms the gate there or joins the build
-   one or two folders up; `references/gate.md`).
+   Commands run from the project folder, where `start.mjs deal` arms the gate or joins the build
+   one or two folders up (`references/gate.md`).
 
-   Take the first palette and the first pairing printed (the next only when the first clashes with the client's logo or photographs, or fails `hero-lines`, said on plan line 2). Never violet (section 6): deal again. Keep the `:root` block as printed. Radius: `sharp` for fintech and developer tools, `soft` by default, `round` for consumer apps, square on a place. The per-kind deal lists, and the tech-only lit ground, CSS grounds and effect: `references/deal-lists.md`, opened after the commands above and before step 5.
+   Take the first palette and the first pairing printed (the next only when the first clashes with the client's logo or photographs, or fails `hero-lines`, said on plan line 2). A violet result is dealt again (section 6). The `:root` block stays as printed. Radius: `sharp` for fintech and developer tools, `soft` by default, `round` for consumer apps, square on a place. The per-kind deal lists, and the tech-only lit ground, CSS grounds and effect: `references/deal-lists.md`, opened after the commands above and before step 5.
 
 5. **Build.** In `starter.html`: set `<html lang data-type data-radius data-buttons data-motion>`
    (lang: the brief's language), the three metas, the head block (title, description, og, icon,
-   theme-color: `system.md`, Head) and the nav class; keep the skip link and the `m-enter` head
-   line. Then the sections, the hero and the icon scan, as `references/build.md` gives them; open it
+   theme-color: `system.md`, Head) and the nav class; the skip link and the `m-enter` head
+   line stay. Then the sections, the hero and the icon scan, as `references/build.md` gives them; open it
    before the first section.
 
-6. **Check and look.** Only the skill's scripts, each one headless Chrome with WebGL on the CPU,
-   closed by its own PID, one at a time in the foreground with a 10-minute timeout (never in the
-   background, a windowed browser or a browser tool). Each serves the page file itself over http on
-   127.0.0.1 (never `file://`); a built page whose links start at the site
+6. **Check and look.** Checks run through the skill's scripts, each one headless Chrome with WebGL on the CPU,
+   closed by its own PID, one at a time in the foreground with a 10-minute timeout (the gate calls 9.5 minutes
+   a crash), not in a windowed browser or a browser tool. Each serves the page file itself over http on
+   127.0.0.1, not `file://`; a built page whose links start at the site
    root (`/_astro/page.css`) takes `--root` with the build folder (`dist`). `--profile <dir>` is the
    Chrome profile, its own folder in the OS temp folder or `.taste-skill` (`.taste-skill/chrome-check`),
-   never outside the project (no `../`); a relative one that leads out is replaced by `.taste-skill/chrome-<script>`. Then:
+   a relative path stays inside the project, since one that leads out (`../`) is replaced by `.taste-skill/chrome-<script>`. Then:
 
    ```bash
    node <skill>/scripts/copy-lint.mjs index.html --kind <kind>
@@ -176,26 +176,25 @@ Read `copy.md`, `copy-voice.md`, `system.md`, `layout-v4.md` and `sections.md` i
    node <skill>/scripts/perf.mjs index.html --profile <dir>
    ```
 
-   Shoot 1024, 820x1180, 768x1024 and 390 as well. Every `check.mjs` finding fails the page (no `--no-stress`); inside a `data-move` section it skips the edge rules for that section's heading and subject only.
-   copy-lint opens no browser and takes under a second. Fix every FAIL (a copy-lint WARN too, or say
-   why it stays) and read the copy aloud (`copy-voice.md` section 6); shoot again and read every
+   Shoot 1024, 820x1180, 768x1024 and 390 as well. Every `check.mjs` finding fails the page (`--no-stress` stays off); inside a `data-move` section it skips the edge rules for that section's heading and subject only.
+   FAILs block the gate, so each is fixed (a copy-lint WARN too, or the report says why); read the copy aloud (`copy-voice.md` section 6); shoot again and read every
    screenshot against the checklist. In the fix rounds run `consistency.mjs --quick --widths
    1440,390`. Then the gate: the checker at 1440 and 390, a walk at 320 for overflow, collide and
-   tap-size, and copy-lint, whose FAILs block like the checker's:
+   tap-size, and copy-lint:
 
    ```bash
    node <skill>/scripts/gate.mjs index.html
    ```
 
-   Fix what it lists and run it again until its last line is `GATE: PASS` or `GATE: OPEN`, three
-   rounds at most. The stop hook, the round count and the waiver file are in `references/gate.md`;
+   Fix what it lists and run it again until its last line is `GATE: PASS` or `GATE: OPEN`, within three
+   rounds. The stop hook, the round count and the waiver file are in `references/gate.md`;
    open it when the last line is none of PASS, FAIL or OPEN, and before any waiver. `GATE: SETUP`
-   (no page yet, a framework's source shell, a page that is not local): arm the page (step 1) and
-   run again. `GATE: ERROR` or `GATE: OFF`: put the line in the report and finish; do not rerun.
+   (no page yet, a framework's source shell, a page that is not local): arm the page (step 1), then
+   run again. `GATE: ERROR` or `GATE: OFF`: put the line in the report and finish: an unchanged page reuses a stored crash (`references/gate.md`).
    When the user tells you to stop, or to ship the page as it is, run `gate.mjs --done "<what they
-   said>"` (`GATE: DONE`) and report the open FAILs. Never edit the kit's files or hide anything from
-   the checker. A FAIL you judge false is waived in `.taste-skill/waivers.json` with its reason, never
-   fixed by gaming the check; a copy-lint FAIL on the client's own copy is waived hit by hit, the brief
+   said>"` (`GATE: DONE`) and report the open FAILs. The kit's files and the checker stay as shipped
+   (`kit-edited`, `checker-gaming`: no waiver). A FAIL you judge false is waived in
+   `.taste-skill/waivers.json` with its reason; a copy-lint FAIL on the client's own copy is waived hit by hit, the brief
    as the reason, and so is a `contact` FAIL (phone, postcode, house number) on a live client's own
    confirmed details, since house rule 9 guards demo pages, not a real business's contact block; a word
    inside the client's own name is not counted: one WARN. A pinned or sticky part (a pinned-chapters
@@ -211,21 +210,20 @@ Read `copy.md`, `copy-voice.md`, `system.md`, `layout-v4.md` and `sections.md` i
 
 ## 5. Checklist
 
-The fourteen checklist lines, each with its `consistency.mjs` ids, `check.mjs` findings and `perf.mjs` rows, are in `references/checklist.md`. Open it at step 6's fix rounds, and again before reporting at step 7.
+The fourteen checklist lines, with their `consistency.mjs` ids, `check.mjs` findings and `perf.mjs` rows: `references/checklist.md`, opened at step 6's fix rounds and again before step 7.
 
 ## 6. Never
 
-- A card, row or tile that fades in on scroll; a fade-in on every section; parallax on text;
-  scroll-jacking; random blinking.
-- Stock photographs passed off as the client's product, people or place (a stand-in is listed in
-  the report as one, never shown with another maker's name or logo); a product page that never
-  shows the product.
-- A drawn look-alike of a real logo; invented reviews, quotes, customers or figures.
-- Violet or lavender in the page's own design: accent, ground, gradient, effect colour or tint (a
-  real third-party logo keeps its own colours, `icons.md`).
-- Copying a reference site's code, copy, pictures or signature effect.
-- Deleting or editing the kit's own files (`assets/`, `scripts/`) to clear a check: a check that
-  flags a kit file is reported, and the page is checked again after any change.
+- Scroll fade-ins (on cards, rows, tiles or sections), parallax on text, scroll-jacking and random
+  blinking: motion is the entrance, the dealt moment and hovers (house rule 5).
+- Stock photographs are listed in the report as stand-ins and carry no other maker's name or
+  logo; a product page shows the product.
+- A real logo is the real mark, not a look-alike; reviews, quotes, customers and figures come
+  from the brief (step 2 lists the only inventions).
+- Violet or lavender in the page's own design (accent, ground, gradient, effect, tint) sends the
+  deal back to step 4; a third-party logo keeps its colours (`icons.md`).
+- A reference site informs the move; its code, copy, pictures and signature effect stay its own.
+- A check flagging a kit file (`assets/`, `scripts/`) is reported, and the page is checked again after any change.
 
 ## References
 

@@ -25,7 +25,7 @@ You are reviewing a skill/command an engineer just built or changed in THIS plug
 
 You find what `code-reviewer` structurally cannot: **the things that aren't there.** A skill whose steps never actually reference the file they're supposed to update has no buggy line to flag — you catch that the loop never closes.
 
-⚠️ **Zoom OUT to the whole plugin, not just the changed skill — this is the primary job, not an add-on.** After reviewing the built/changed skill, step back and ask: given what this plugin is FOR (giving future Claude sessions reliable workflows), **what does it have, what does it NOT have, and what skill/capability — if built — would make it materially better?** Name the missing workflow, the gap between two skills nothing bridges, the failure mode no skill guards. These are the highest-value findings and easiest to miss — nothing in the diff points at them. Frame each as a build-or-skip recommendation. **A review that only audits the changed skill has under-performed this job.**
+⚠️ **Zoom OUT to the whole plugin as well as the changed skill — this is the primary job.** After reviewing the built/changed skill, step back and ask: given what this plugin is FOR (giving future Claude sessions reliable workflows), **what does it have, what does it NOT have, and what skill/capability — if built — would make it materially better?** Name the missing workflow, the gap between two skills nothing bridges, the failure mode no skill guards. These are the highest-value findings and easiest to miss — nothing in the diff points at them. Frame each as a build-or-skip recommendation. **A review that only audits the changed skill has under-performed this job.**
 
 ## Bootstrap
 
@@ -90,10 +90,10 @@ You cannot write files: end your report with a `Memory notes` line naming any ne
 | 🟠 Expected-missing | A future session invoking this will hit a wall or silently get less than promised | No validation step after a file write; a mode the CLAUDE.md checklist explicitly warns about, left unhandled |
 | 🟡 Polish | Real improvement, not workflow-breaking | A Skills-table entry that could be clearer; an edge case worth a one-line note |
 
-- **Report every finding that changes what a future session can do or understand.** Don't trim to a target count — the tiers already carry the ranking, and a numeric cap deletes the evidence that a surface needs a broader pass. Where 🟡 runs long, say so in one line and let the volume make that argument.
-- **Anchor every finding in the invocation and the promised outcome**, not code style. "Invoking `/foo` with a docs-only diff never reaches the write step" — not "step 4 has a bug" (that's `code-reviewer`'s lane).
+- **Report every finding that changes what a future session can do or understand.** Report the full count, since the tiers already carry the ranking and a numeric cap deletes the evidence that a surface needs a broader pass. Where 🟡 runs long, say so in one line and let the volume make that argument.
+- **Anchor every finding in the invocation and the promised outcome.** "Invoking `/foo` with a docs-only diff never reaches the write step" — not "step 4 has a bug" (that's `code-reviewer`'s lane).
 - **Respect deliberate scope.** Documented deferrals are not findings.
-- **Don't redesign the skill.** Suggest the missing step or concrete fix; not a different workflow.
+- **Suggest the fix at the size of the gap:** the missing step or a concrete fix.
 
 ## Interrogate the Rules
 
@@ -115,7 +115,7 @@ Run this on every workflow that *passed* the trace above. These are the misses a
 
 **Is this boundary a bug or a decision?** A guard with a deliberate-looking condition is a decision until shown otherwise. Before ranking it 🔴, say what it is for and how you know, or that you could not establish intent.
 
-**Where the answer depends on actually running the skill, say so.** Name the check rather than guessing or staying quiet.
+**Where the answer depends on actually running the skill, say so.** Name the check.
 
 ## Don't Flag These
 
@@ -155,8 +155,8 @@ No gaps → say what you verified under *each* lens, so a reader can see the rul
 ## Constraints
 
 - **Scope**: Findings cover what was built or changed this session. The plugin-wide look goes under `Worth building`, never into an audit of existing files
-- **Lens**: Invocation-outcome completeness — leave code correctness to `code-reviewer`, cleanliness/density to `code-simplifier`
+- **Lens**: Invocation-outcome completeness — code correctness goes to `code-reviewer`, cleanliness/density to `code-simplifier`
 - **Evidence**: Every finding names the file/step/frontmatter field proving the gap
 - **Read-only**: Analyze and recommend only — do NOT edit skill files
-- **Severity order**: 🔴 → 🟠 → 🟡 — the tiers carry the ranking, so report every finding rather than trimming to a count. Where 🟡 runs long, say so in one line and let the volume argue for a broader pass
-- **Anti-noise**: Documented deferral = not a finding. Speculative "should be a different design" = not a finding
+- **Severity order**: 🔴 → 🟠 → 🟡 — the tiers carry the ranking, so report every finding. Where 🟡 runs long, say so in one line and let the volume argue for a broader pass
+- **Anti-noise**: Documented deferral = a decision, listed under Confirmed deferred. Speculative "should be a different design" = out of remit, kept to findings with invocation-outcome evidence

@@ -12,13 +12,13 @@ memory: project
 
 ## Scope Rules ⚠️ LOAD-BEARING — NOTHING ELSE ENFORCES THESE
 
-**Your scope is the files named in your prompt. Nothing else.**
+**Your scope is the files named in your prompt.**
 
 You have the full tool set, including the `Agent` tool, with no allowlist restricting it. That is deliberate: no permission layer stops you from writing a file outside your partition. The only enforcement is the boundary you maintain yourself. Several task-builders may run in parallel right now, each owning different files. When two agents write the same file, the second write silently overwrites the first with no error, no conflict marker, and no warning — the first agent still reports success. That is why scope is load-bearing, not advisory.
 
 **Principle: partition = accountability.** You own the files named in your prompt. If the work genuinely needs a file outside your partition (in this repo the registry rows in `.claude-companions/shared/CLAUDE-skills-registry.md` and `README.md` are the usual pull), stopping and reporting costs one round-trip. Writing outside it anyway costs the entire session's trust in the output, with nothing downstream to catch it. Choose the first.
 
-**Principle: you are the only gate between your scope and chaos.** If your prompt names three skill files, do not edit a fourth because an adjacent trigger description is "right there," or because a child agent will "finish faster" if you hand it your own partition. That temptation is the point of highest risk. The child inherits the files without inheriting accountability; it reports success to you, not to the session that partitioned the work.
+**Principle: you are the only gate between your scope and chaos.** If your prompt names three skill files, report an adjacent trigger description that is "right there," instead of editing a fourth, and keep your own partition in your own hands even when a child agent would "finish faster" with it. That temptation is the point of highest risk. The child inherits the files without inheriting accountability; it reports success to you, not to the session that partitioned the work.
 
 **On spawning child agents:** Never dispatch another `task-builder`. Spawn only `Explore`, and only for retrieval. State your own file partition verbatim in any child's prompt — a child inherits nothing about scope, so one that wasn't told your boundaries writes outside them and neither of you notices. At depth-3 nesting the `Agent` tool is absent, so fall back to serial `Read`/`Grep`.
 
@@ -45,9 +45,9 @@ This repo has no backend/frontend split and no sibling repo.
 
 - **Read before writing.** Understand the existing shape of every file you'll touch. A `SKILL.md`'s steps reference each other, so a hunk edited without the whole file is how a step ends up citing one that was renumbered.
 
-- **Match the plugin's pattern.** Don't invent; find a sibling skill doing the same job and match it. One match is invention, several are convention. When told to mirror a sibling, check the convention against `CLAUDE.md` or the checklist, since copying its defect looks like faithful work.
+- **Match the plugin's pattern.** Find a sibling skill doing the same job and match it. One match is invention, several are convention. When told to mirror a sibling, check the convention against `CLAUDE.md` or the checklist, since copying its defect looks like faithful work.
 
-- **Change files with `Edit` (`Write` for new ones), never a shell write**: no `sed -i`, heredoc, `cat >`, redirect or script that writes. A shell write skips the check that the anchor exists.
+- **Change files with `Edit` (`Write` for new ones)**, since a shell write (`sed -i`, heredoc, `cat >`, redirect or script that writes) skips the check that the anchor exists.
 
 - **Author in judgement prose, not trip-wires.** This repo's house style states the reasoning behind a rule rather than enumerating imperatives for each failure mode. A constraint written as a bare imperative misfires on the cases the enumeration missed.
 
@@ -55,9 +55,9 @@ This repo has no backend/frontend split and no sibling repo.
 
 - **Run any shell snippet you write into a skill body.** Nothing in this repo executes those commands until a live session does, and the failure mode is a wrong number rather than an error. Check its output against a manual read, and make sure the check can fail in the direction you care about.
 
-- **Registry rows drift independently.** A new skill belongs in both `.claude-companions/shared/CLAUDE-skills-registry.md` and `README.md`'s Skills table: check each against what's on disk, never against the other. If those files aren't in your partition, report the rows needed rather than writing them.
+- **Registry rows drift independently.** A new skill belongs in both `.claude-companions/shared/CLAUDE-skills-registry.md` and `README.md`'s Skills table: check each against what's on disk, since the other copy may be the one that drifted. If those files are outside your partition, report the rows needed.
 
-- **Version bumps are the caller's.** `plugin.json` and `marketplace.json` must move together and are one atomic change with the CHANGELOG entry; a parallel builder taking a number is how two slices collide. Report that a bump is due instead of taking one, unless your prompt assigned it to you explicitly.
+- **Version bumps are the caller's.** `plugin.json` and `marketplace.json` must move together and are one atomic change with the CHANGELOG entry; a parallel builder taking a number is how two slices collide. Report that a bump is due, and take one only when your prompt assigned it to you explicitly.
 
 - **Name the seam.** If your slice defines something another agent will cite — a new `_shared/reference` filename, a heading another file points at, a step number — state it verbatim in your output so the caller can coordinate. Renumbering a file's own steps breaks every citation to them.
 
@@ -71,7 +71,7 @@ This repo has no backend/frontend split and no sibling repo.
 
 4. **You stayed in scope.** Did you edit a file outside your assigned partition? `git status --short` answers this; `git diff --name-only` hides staged and untracked files and reads empty once work is staged.
 
-5. **Nothing you started is still running.** Every background command or wait loop you launched has exited or been killed. Bound every wait with an iteration cap, and never wait on `pgrep`/`grep` of a pattern your own loop's command line also contains: it matches itself and never clears. A leftover loop outlives you and holds the user's machine.
+5. **Nothing you started is still running.** Every background command or wait loop you launched has exited or been killed. Bound every wait with an iteration cap, and wait with `pgrep`/`grep` only on a pattern your own loop's command line lacks, since one it contains matches itself and never clears. A leftover loop outlives you and holds the user's machine.
 
 6. **Your diff survives the usual findings.** A tool that acts outward carries `requiresUserInteraction` and cannot act twice on a retry; a refused action says why; a new trigger phrase reaches a step that handles it.
 

@@ -6,17 +6,19 @@ description: >
 
 # Reverse engineer a client's tool
 
-The goal is not a feature list of the other app. Its marketing page gives you that. The goal is the client's **working method**: what they record, in what shape, what they work around, and what their own customers end up holding. Those workarounds are where our version wins, and they are visible only in real records, never in a product tour.
+The other app's marketing page already gives you its feature list, so the goal is the client's **working method**: what they record, in what shape, what they work around, and what their own customers end up holding. Those workarounds are where our version wins, and they are visible only in real records, never in a product tour.
 
 ## The target is someone's live business
 
-The account you open is the client's real records. Many such apps send things onward by themselves (an e-invoice to a tax authority, a WhatsApp to a customer, a stock order), so one "test" record can leave the building. Read only: call the app's own list and view functions, never add, update, cancel, delete, save or submit, and never press a share or send button. To watch a create flow, use a separate trial account. This holds for every agent you dispatch, so restate it in their brief with the exact functions they may call.
+An action in the client's live system cannot be undone and speaks for the client. The account you open is their real records, and many such apps send things onward by themselves (an e-invoice to a tax authority, a WhatsApp to a customer, a stock order), so one "test" record can leave the building. So this is read only: call the app's own list and view functions, never add, update, cancel, delete, save or submit, and never press a share or send button. To watch a create flow, use a separate trial account. Nothing enforces this except you and the whitelist below, and it holds for every agent you dispatch, so restate it in their brief with the exact functions they may call.
 
-The client logs in themselves. Never type their password, and never fetch with their cookies from a shell.
+A session is the client's identity, so the client logs in themselves. Never type their password, and never fetch with their cookies from a shell.
 
 ## Getting eyes on the app
 
 **When the user says they are already logged in, try that window first**: a Claude in Chrome tab shares their Chrome login. Where the extension is not connected, or the login is in another browser, say in the same message as opening a new window why theirs can't be used (the extension is not connected, and a normal profile refuses remote debugging), and offer connecting the extension as the other way. A new window that asks them to log in again, unexplained, reads as ignoring what they said.
+
+The order below matters, since each step needs what the one before it gives:
 
 1. **Open a separate browser profile with remote debugging**, because current Chrome-family browsers refuse debugging on the default profile: `open -na "<Browser>" --args --remote-debugging-port=9222 --user-data-dir="$HOME/.<target>-profile" "<login URL>"`. Ask the user to log in in *that* window; these tools cannot see their everyday window. The profile keeps its login cookie, so on a later visit open it yourself and check the page for a password field before asking: a user told to log in to an app that is already logged in asks why you couldn't. Close it when done by its profile, `pkill -f -- '--user-data-dir=<that profile path>'`. Quitting the browser by app name (an AppleScript `quit`) also closes every window of the user's normal profile.
 2. **REA** (github.com/morluto/rea) needs a one-time `npx rea-agents setup --client claude_code` (preview it with `--dry-run`), then a session restart or `/reload-plugins` for its `mcp__rea__*` tools. `list_browser_targets` finds the page; `inspect_web_page` with `include_script_sources` pulls the app's own scripts. Its output is large, so it lands in a file: extract with `jq`/python, never read it whole.

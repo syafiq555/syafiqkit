@@ -164,11 +164,19 @@ Syafiq asked that every skill above 4,000 tokens (21 of 75) be refreshed so each
 - The first audit's byte-share guesses were wrong for four skills it called retain-only or risky: count with the tokenizer per passage.
 - Lessons: an `Edit` with an empty `new_string` eats a newline and fuses list items; Pass 3 added reasons that changed an action or cited nothing, so its brief asks for a quoted repo source per reason; reviewers restored 12 Tells and 3 inline guards.
 
+### 2026-12-22: the full unhobble pass (1.599.0)
+
+Syafiq asked that `refresh-instructions` leave every skill "completely unhobbled", then that a negated order ("do not X") counts as hobbled too (decision: `D-negation-same-hobble` in `decisions/unhobble-rule-writing.md`). All 78 non-private `SKILL.md` files, the seven agent templates with their generated agents, the plugin `CLAUDE.md`, `docs/` and `hooks/CLAUDE.md` went through it; vendored `emil-*`, `impeccable` and `taste` kept line order for a three-way merge, with a dated line in each `SOURCE.md`.
+- Gate checker before every install, Sonnet for the rewrites, Haiku for the before/after tests and the 290-line negation classifier; a Haiku condense stage was skipped for files already under about 8 KB.
+- Kept open on purpose: `references/` trees, `hooks/RULESET.md` and the `decisions/` records, plus the per-skill behaviour test (Next Steps).
+
 ## Next Steps {#next-steps}
 
 **Every row here states a number or a path that nothing re-checks.** Measured 2026-09-12 against the live tree: of twelve open rows, five asserted a figure or a file location that had since moved, and each still read as current. Four of those five were closable or already fixed. A backlog row decays exactly like the static facts this doc warns about elsewhere, with one difference that makes it worse — a deferral reads as a decision to postpone real work, never as a decision resting on a stale number. **Re-measure a row before planning against it, and put the date of the measurement in the row.**
 
 **Automated gates**
+- [ ] Run a Haiku `score-loop` over `/commit push`, `/ship`, `/pull-db` and one agent template after 1.599.0: the stops moved from commands to reasons, and only `ship`, `done`, `read-summary` and four early skills had a before/after run.
+- [ ] Unhobble the `references/` trees (319 files) and `skills/_shared/references`, then `hooks/RULESET.md` (10,000-character cap, measure first). Task docs are tidied as skills update them (`task-summary` § 4), so no sweep.
 - [ ] Watch the arrival-rate gate's impact (Quick Start blocker 3).
 - [ ] 🟢 4,000-token sweep done (Last Session 2026-12-09). Skills still above 4,000 tokens are mostly rules and Tells: the next lever is moving a rule out, not condensing. Re-measure with the tokenizer first.
 - [ ] Confirm `hooks/CLAUDE.md` loads: in a new session, read a file under `hooks/src/` and check `/context` (or the harness's `Loaded` line) lists it. If it does not, move its rules to a `.claude/rules/*.md` with `paths: hooks/**` or back into the root `CLAUDE.md`.

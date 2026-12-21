@@ -39,7 +39,7 @@ Almost every skill reads these before acting and updates them after. That is wha
 
 ## 4. Setting up a new repo (once per project) {#new-repo}
 
-Skip this if the repo already has `docs/ARCHITECTURE-ESSENTIALS.md` and a `.claude/agents/` folder.
+Do this for a repo that lacks `docs/ARCHITECTURE-ESSENTIALS.md` or a `.claude/agents/` folder.
 
 1. **`/setup-project-docs`** writes the project's core docs. It works for a brand-new project (from scope docs and meeting notes) or an existing codebase that never had docs (by reading the code):
    - `docs/PRD.md`: what the product must do, for whom, and what is deliberately left out.

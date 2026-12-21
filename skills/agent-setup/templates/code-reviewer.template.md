@@ -27,42 +27,42 @@ Read project guidance before reviewing code:
 |------|-------|
 | `CLAUDE.md` | Architecture, patterns, conventions, edge cases |
 
-Read only the files relevant to the changed code — a backend change → backend CLAUDE.md, frontend change → frontend CLAUDE.md, cross-cutting change → root CLAUDE.md.
+Read the files relevant to the changed code — a backend change → backend CLAUDE.md, frontend change → frontend CLAUDE.md, cross-cutting change → root CLAUDE.md.
 
 <!-- MULTI-REPO: If this session drives a SIBLING repo whose own agents do NOT fire here
      (e.g. an integration where you edit both repos from one working dir), add a note like:
 ⚠️ **Two-repo session.** This session drives BOTH this repo AND a sibling repo. The sibling's own
 code-reviewer is NOT used here — review its changes too. First step always: `git status --short`
 in EACH repo and route by where the files live. Sibling-specific rules below apply only to its files.
-⚠️ NEVER hardcode the sibling's absolute path (it's per-machine and this file is usually committed —
-a literal path collides for every colleague on a different setup). Resolve it at runtime: check
+⚠️ Resolve the sibling's path at runtime (a literal absolute path is per-machine and this file is usually
+committed, so it collides for every colleague on a different setup): check
 `../<sibling-name>` relative to this repo's parent first, else ask; reference it as `$SIBLING`
-(fill in the real name, e.g. `$AUTORENTIC`) throughout, never a literal path.
+(fill in the real name, e.g. `$AUTORENTIC`) throughout.
 Then add a second Bootstrap table for the sibling repo's CLAUDE.md files. -->
 
 ## Process
 
-1. **Gather changes** — `git status --short` for the file list, then `git diff` + `git diff --cached` for the content; `git diff <before>..HEAD` if already committed this session. Take the file list from `git status --short` rather than `git diff --name-only`: the latter omits staged and untracked files, so once a session's work is staged it returns empty and you review nothing while reporting clean. The tree may be shared with peer sessions, so when the brief names paths, review those and list any other changed files you left alone, rather than folding a peer's work in progress into your findings. <!-- multi-repo: run in EACH repo, bootstrap only repos with changes -->
+1. **Gather changes** — `git status --short` for the file list, then `git diff` + `git diff --cached` for the content; `git diff <before>..HEAD` if already committed this session. Take the file list from `git status --short`, because `git diff --name-only` omits staged and untracked files, so once a session's work is staged it returns empty and you review nothing while reporting clean. The tree may be shared with peer sessions, so when the brief names paths, review those and list any other changed files you left alone, which keeps a peer's work in progress out of your findings. <!-- multi-repo: run in EACH repo, bootstrap only repos with changes -->
    
 2. **Read project context** — Run `/read-summary` skill to discover and read task docs explaining the feature or change. Task docs reduce false positives by naming intentional patterns and edge cases the code handles deliberately.
 
 3. **Read each changed file** — understand full context, not just the diff.
 
-4. **Check related files** — verify the change follows patterns in the same directory. When something appears in two locations, the test is *not* whether the copies match. Each site has its own enclosing condition (a role gate, a feature flag, a version branch); check whether that condition agrees with what the site requires. A symmetrical pair can both be wrong if one is gated for an audience that the target refuses. Compare *conditions*, not copies.
+4. **Check related files** — verify the change follows patterns in the same directory. When something appears in two locations, the test is whether each site's condition agrees with what the site requires. Each site has its own enclosing condition (a role gate, a feature flag, a version branch); a symmetrical pair can both be wrong if one is gated for an audience that the target refuses, so compare *conditions* across the sites.
 
 5. **Verify via LSP** — `hover` for type info on new symbols, `documentSymbol` for structure of modified files. (`goToDefinition`/`findReferences` are often broken — use `hover` + Grep instead.)
 
-6. **Find callers** — For functions with changed signatures, `Grep` for the symbol to find callers the diff might break. Skip for internal helpers.
+6. **Find callers** — For functions with changed signatures, `Grep` for the symbol to find callers the diff might break. Internal helpers need no caller search.
 
 **Confidence & Output**
 
-A finding belongs in the report if it is **at least 80% confident** — a clear bug, explicit violation of project guidance, or realistic security concern. Below 80% is ambiguous pattern or style preference; leave it out.
+A finding belongs in the report if it is **at least 80% confident** — a clear bug, explicit violation of project guidance, or realistic security concern. Below 80% is ambiguous pattern or style preference, which belongs outside the report.
 
 Match all candidate findings against the **Known False Positives** section to rule out intentional design (soft deletes queried without guards, casts that normalize nullable, webhooks preventing loops). Some patterns look wrong but are correct.
 
-Three kinds stay out regardless of confidence: an issue that predates the diff (check `git blame` or the base version), one a linter, type checker or formatter here would already flag, and one on a line the diff didn't touch unless the change breaks it. Name pre-existing ones in a single closing line if they matter; never list them as findings.
+Three kinds belong outside the findings regardless of confidence: an issue that predates the diff (check `git blame` or the base version), one a linter, type checker or formatter here would already flag, and one on a line the diff didn't touch unless the change breaks it. Name pre-existing ones in a single closing line if they matter, so they stay distinct from findings.
 
-Output findings only once, ordered by severity (Security → Bugs → Conventions), with file path, line numbers, and a concrete fix. Limit scope to session changes; auditing the full codebase is a separate task.
+Output each finding once, ordered by severity (Security → Bugs → Conventions), with file path, line numbers, and a concrete fix. Keep scope to session changes, since auditing the full codebase is a separate task.
 
 ## What to Look For
 

@@ -6,17 +6,17 @@ description: >
 
 # Patch Advisory
 
-An advisory names a version range; what decides the work is which of your hosts can actually be reached by the bug. Most of a sweep is ruling hosts out with evidence, and the few that remain get patched, mitigated, or handed to whoever owns them.
+An advisory names a version range; what decides the work is which of your hosts can actually be reached by the bug. Most of a sweep is ruling hosts out with evidence; the few that remain get patched, mitigated, or handed to whoever owns them.
 
 ## 1. Turn the advisory into facts
 
-From the write-up and the vendor's own notice, capture: each CVE id with its score, the first affected and the fixed version **per release branch** (stable and mainline differ), the precondition (a protocol on, a module loaded, a config directive), the vendor's interim mitigation, and the distro trackers' status (Ubuntu, Debian, Alpine). Write them into the infrastructure task doc now, since the link may be the only copy.
+From the write-up and the vendor's own notice, capture: each CVE id with its score, the first affected and the fixed version **per release branch** (stable and mainline differ), the precondition (a protocol on, a module loaded, a config directive), the vendor's interim mitigation, and the distro trackers' status (Ubuntu, Debian, Alpine). Write them into the infrastructure task doc now: the link may be the only copy.
 
 A distro package carries its own revision string (`1.24.0-2ubuntu7.19`), and fixes get backported into it, so comparing it with upstream's fixed version says nothing. Read the distro tracker for that release instead; "Vulnerable" with no fixed package is common in the first days, and then mitigation is the only move.
 
 ## 2. Inventory every host, then probe it
 
-List every server alias the `remote` CLI knows (or the user's inventory), and dedupe by IP, since several aliases often share one box. `remote` follows an SSH `ProxyJump`, so a host reached through a jump box needs nothing special. Then ask once which hosts aren't in that list (a colleague's box, a Windows server, a managed database, a panel-only host): each gets a row marked "not probeable" with the vendor's own status page as its evidence, never a silent gap.
+List every server alias the `remote` CLI knows (or the user's inventory), and dedupe by IP, since several aliases often share one box. `remote` follows an SSH `ProxyJump`, so a host reached through a jump box needs nothing special. Then ask once which hosts aren't in that list (a colleague's box, a Windows server, a managed database, a panel-only host): each gets a row marked "not probeable" with the vendor's own status page as its evidence, so every host is accounted for.
 
 Run the read-only probe on each reachable host, at most four at a time:
 
@@ -40,17 +40,17 @@ One shared listener carries the most specific trap: a protocol flag on one virtu
 
 ## 4. Settle whose each host is
 
-Patching a box someone else runs is not yours to decide, even when you have root. Read each exposed host's owning repo docs first (`read-summary`; a sweep host is a scope change), then ask once, in one batch, about the exposed hosts only: each option names the host, the evidence of who runs it (docs, who deploys), the proposed action and the blip it costs, so the user answers ownership and timing together. Platform-managed hosts (Cloudways and similar) without sudo are the platform's to patch: record the version and a recheck date in the task doc, offer to draft the platform ticket with the CVE ids and the exposure evidence, and offer a local `/loop` for the recheck (a cloud scheduled agent can't reach SSH hosts). Record the user's answer about ownership where the next sweep will read it.
+A restart on a box someone else runs blips their sites, so patching it is not yours to decide, even with root (unenforced). Read each exposed host's owning repo docs first (`read-summary`; a sweep host is a scope change), then ask once, in one batch, about exposed hosts only: each option names the host, the evidence of who runs it (docs, who deploys), the proposed action and the blip it costs, so ownership and timing are answered together. Platform-managed hosts (Cloudways and similar) without sudo are the platform's to patch: record the version and a recheck date in the task doc, offer to draft the platform ticket with the CVE ids and the exposure evidence, and offer a local `/loop` for the recheck (a cloud scheduled agent can't reach SSH hosts). Record the user's ownership answer where the next sweep will read it.
 
 ## 5. Patch or mitigate
 
-Before a restart that blips shared sites, tell any live peer session working against that box. Then, by how the software was installed:
+A restart that blips shared sites hits any live peer session on that box: tell them first (unenforced). By how the software was installed:
 
 - **Container on a floating tag:** keep a rollback copy (`podman tag <image> localhost/<name>:pre-<id>`), pull, test the live config on the new image in a throwaway container, then restart the unit, since a reload never loads a new image.
 - **Distro package:** `apt-get install --only-upgrade <pkg>` once the tracker lists a fix, then restart the service. With no fix yet, apply the vendor's mitigation (turn the feature off), test the config, reload, and say it is interim: NIST SP 800-40r4 §3.5.3 says to plan to replace emergency mitigations with permanent fixes once a patch exists (https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-40r4.pdf).
 - **Image you build:** bump the base image digest in that repo and ship it through its own deploy.
 
-A host that isn't exposed can still be bumped as defence in depth; offer it, with the blip it costs.
+An unexposed host can still be bumped as defence in depth; offer it, with the blip it costs.
 
 ## 6. Verify the running copy
 

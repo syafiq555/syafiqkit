@@ -11,7 +11,8 @@ Vendored from emilkowalski/skills by Emil Kowalski: https://github.com/emilkowal
 - Moved the installed PWA theme-colour line (Fix 10) to `references/rare-branches.md` § Installed PWA theme colour, with a pointer in SKILL.md.
 - Moved the scroll-snap carousel alternative (Fix 9) to `references/rare-branches.md` § Native-scroll carousel, with a pointer in SKILL.md.
 - Moved the overscroll-on-a-scrolling-document note (Baseline) to `references/rare-branches.md` § Scrolling document overscroll, with a pointer in SKILL.md.
-- Apart from these lines, the moves above, and the added `LICENSE`, `SOURCE.md` and `references/rare-branches.md`, `diff -r` against the commit above shows nothing else changed.
+- Apart from these lines, the moves above, and the added `LICENSE`, `SOURCE.md` and `references/rare-branches.md`, `diff -r` against the commit above shows nothing else changed apart from the 22/12/2026 rewording below.
+- 22/12/2026 (refresh-instructions): the body prose was reworded reason-first, with narration condensed and negated commands rewritten as the outcome wanted plus its reason; headings, line order, tables, values and links are unchanged, so a three-way merge against `upstream/SKILL.upstream.md` still aligns. Re-apply the rewording on a re-copy.
 
 ## Updating
 

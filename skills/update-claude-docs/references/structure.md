@@ -89,7 +89,7 @@ Ordered by urgency: commands and boundaries first (a cold-start needs them immed
 
 ## 5. Template family {#templates}
 
-All share `{#anchor}` on sections and ❌/✅ formatting; they differ in structure and weight.
+All share `{#anchor}` on sections and rules written as goal, reason and finish line (a ❌/✅ row only for a literal lookup); they differ in structure and weight.
 
 ### Root-router (multi-repo project root)
 

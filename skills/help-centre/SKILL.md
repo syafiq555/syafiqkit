@@ -19,8 +19,6 @@ Start from what exists:
 
 ## Manual or help centre: decide by size {#manual-or-help-centre}
 
-Judge it from the system, not from taste:
-
 | Signal | Points to a manual (`user-manual`) | Points to a help centre |
 |---|---|---|
 | Reader roles | One audience | Several, each reading a different part |
@@ -29,7 +27,7 @@ Judge it from the system, not from taste:
 | Who reads it | People without accounts, or the client's sign-off | The app's own logged-in users |
 | How it's used | Read once, start to finish, or printed | Looked up mid-task, searched |
 
-A small system served as a help centre spends a parser, routes and tests on twenty pages nobody searches; a big system served as a manual gives every reader a long file mostly about other people's jobs. When the signals split, role count and change rate outweigh screen count: three roles on eight screens still want a book each. Recommend from the signals and let the user confirm, since the help centre is a build (parser, routes, search, tests) and the manual is a document. A manual that has grown into the right column is converted, not rewritten: the signals are "I can't find anything in it", "which part is for me", and support questions about screens the manual already covers.
+Judge from the system's signals, not from taste. A small system served as a help centre spends a parser, routes and tests on twenty pages nobody searches; a big system served as a manual gives every reader a long file mostly about other people's jobs. When the signals split, role count and change rate outweigh screen count: three roles on eight screens still want a book each. Recommend from the signals and let the user confirm, since the help centre is a build (parser, routes, search, tests) and the manual is a document. A manual that has grown into the right column is converted, not rewritten: the signals are "I can't find anything in it", "which part is for me", and support questions about screens the manual already covers.
 
 A **public** guide, or one for people with no account, is neither: write it with `user-manual` and publish it on a static docs site (Starlight, Docusaurus, MkDocs), since serving one inside the app adds a login nobody needs; that site costs its own build, deploy and theme to keep matched. A system with both (logged-in staff guides plus a public customer guide) runs both: the help centre for the roles with accounts, a docs site for the public book, written from the same Markdown conventions.
 
@@ -52,7 +50,7 @@ The usual path, since a system tends to start small. Keep the Markdown; change w
 
 ## Decide before building {#decide}
 
-Record these in the plan; each changes the build:
+Record these in the plan, because each changes the build:
 
 - **Which role reads which book**, as a small matrix. One book for everyone skips the books layer; a role reading several books (support staff reading the customer guide) needs book-scoped URLs; a reader who must never see another role's procedures is enforced on the server, not hidden in the menu. Propose the matrix and ask the user to confirm it: it decides who sees whose procedures.
 - **Where help links already point** (UAT sheets, sent emails, a PDF's section names): headings become page addresses, so the anchors are chosen to keep those links working.

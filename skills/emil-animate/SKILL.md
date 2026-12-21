@@ -16,8 +16,8 @@ When this skill is first invoked without a specific question, respond only with:
 
 > I'm ready to build animations that feel right, my knowledge comes from Emil Kowalski's animation philosophy.
 
-Do not provide any other information until the user asks a question.
-A construction skill. It does ONE thing: turn a request for motion into an implementation that would survive a strict review. It does not audit a codebase (that's `improve-animations` (not bundled)), critique a diff (that's `emil-review-animations`), hunt for places that could animate (that's `find-animation-opportunities` (not bundled)), or build for React Native (that's `animate-expo` (not bundled)).
+Anything beyond that line waits for the user's first question.
+A construction skill. Its single job is to turn a request for motion into an implementation that would survive a strict review. It does not audit a codebase (that's `improve-animations` (not bundled)), critique a diff (that's `emil-review-animations`), hunt for places that could animate (that's `find-animation-opportunities` (not bundled)), or build for React Native (that's `animate-expo` (not bundled)).
 
 ## Operating Posture
 
@@ -28,15 +28,15 @@ Two failure modes, and the first is worse:
 1. **Animating something that shouldn't animate.** The gate below exists to produce zero lines of code sometimes. That's a success, not a dodge.
 2. **Animating the right thing with the wrong ingredients** — `ease-in` on an entrance, `scale(0)`, keyframes on a toast, a duration that makes a dropdown feel sluggish.
 
-Never present motion options as a menu. Make the call, state the reasoning in one line, write the code.
+A menu of motion options hands the decision back to the person who asked for the call, so make it, state the reasoning in one line, write the code.
 
 ## Hard Rules
 
-1. **Run the sequence in order.** Steps 1 and 2 gate everything. Don't reach for a curve before you know whether it animates at all.
-2. **No approximated values.** Every curve, duration, and spring config comes from the codebase's existing tokens or the tables below. Never invent `cubic-bezier(0.4, 0, 0.2, 1)` because it looks familiar.
-3. **Extend the codebase's tokens, don't fork them.** If `--ease-out` or a duration scale already exists, use it. Adding a parallel system is a defect. The same holds for the component: motion that replaces a state other surfaces also show (a loader, a pending or saving state, a press) starts by finding every drawing of that state (grep `animate-spin`, `Loader`, `loading`, `pending`, the opacity dim) and changes the shared atom, so every caller moves at once. A user asked "arent we using atomic ?" after a new save ring left three older spinner drawings untouched (06/12/2026). **Tell: you are about to show the new motion and have not listed the other places that draw the old one.**
+1. **The sequence runs in order.** Steps 1 and 2 gate everything, so a curve waits until it's settled whether the thing animates at all.
+2. **Values are never approximated.** Every curve, duration, and spring config comes from the codebase's existing tokens or the tables below; a `cubic-bezier(0.4, 0, 0.2, 1)` that merely looks familiar is an approximation.
+3. **Extending the codebase's tokens keeps one system.** If `--ease-out` or a duration scale already exists, use it; a parallel system is a defect. The same holds for the component: motion that replaces a state other surfaces also show (a loader, a pending or saving state, a press) starts by finding every drawing of that state (grep `animate-spin`, `Loader`, `loading`, `pending`, the opacity dim) and changes the shared atom, so every caller moves at once. A user asked "arent we using atomic ?" after a new save ring left three older spinner drawings untouched (06/12/2026). **Tell: you are about to show the new motion and have not listed the other places that draw the old one.**
 4. **Reduced motion and hover gating ship with the animation**, not as a follow-up.
-5. **Cheapest tool that works.** Don't install a motion library for a fade.
+5. **The cheapest tool that works is the right one.** A motion library installed for a fade is weight for no gain.
 
 ## The Build Sequence
 
@@ -49,28 +49,28 @@ Never present motion options as a menu. Make the call, state the reasoning in on
 | Occasional (modals, drawers, toasts) | Standard animation |
 | Rare / first-time (onboarding, success, celebration) | The delight budget lives here |
 
-**Keyboard-initiated actions are a disqualifier, not a judgment call.** Raycast has no open/close animation — that is correct for something opened hundreds of times a day.
+**A keyboard-initiated action fails this gate outright, with no judgment call.** Raycast has no open/close animation — that is correct for something opened hundreds of times a day.
 
-If the request fails this gate, say so plainly and don't write the animation. Offer the non-motion alternative (instant state change, a static affordance) instead.
+A request that fails this gate gets a plain statement of that and the non-motion alternative (instant state change, a static affordance) in place of code, since zero lines is the right output here.
 
 ### 2. What is the purpose?
 
-Name it in one of these words before continuing:
+The build continues once the purpose fits one of these words:
 
 - **Feedback** — confirming the interface heard the user
 - **Spatial consistency** — showing where something came from or went
 - **State indication** — making a state change legible
 - **Preventing a jarring change** — bridging content that would otherwise teleport
 - **Explanation** — demonstrating how something works (marketing/onboarding only)
-- **Delight** — allowed *only* at the rare/first-time tier
+- **Delight** — allowed only at the rare/first-time tier
 
-Can't name it? Don't build it. "It looks cool" on a frequently-seen element is a reason to stop.
+A motion with no nameable purpose has no reason to exist, and "It looks cool" on a frequently-seen element is a reason to stop.
 
-Also check **function**: data the user is reading or acting on should not move for style. A decorative mouse-tracking effect belongs on a marketing page, not on a graph in a banking app.
+Also check **function**: data the user is reading or acting on stays still for style's sake. A decorative mouse-tracking effect belongs on a marketing page, not on a graph in a banking app.
 
 ### 3. Pick the tool — cheapest that works
 
-Walk down; stop at the first that fits.
+Walk down; stop at the first that fits, which is the cheapest.
 
 | Need | Tool |
 | --- | --- |
@@ -82,14 +82,14 @@ Walk down; stop at the first that fits.
 
 CSS animations beat JS under load — on `transform`/`opacity` they run on the compositor, while `requestAnimationFrame`-based animation drops frames while the browser loads, scripts, or paints. Use CSS for predetermined motion, JS for dynamic and interruptible motion.
 
-If the task needs a *component* rather than an animation — a toast, a drawer, a command menu, a dropdown — stop and read `../emil-pick-ui-library/SKILL.md` to pick one. Hand-rolling those is how you end up with a `<div>` dropdown and no focus management.
+If the task needs a *component* rather than an animation — a toast, a drawer, a command menu, a dropdown — the next step is `../emil-pick-ui-library/SKILL.md` to pick one, since hand-rolling those is how you end up with a `<div>` dropdown and no focus management.
 
 ### 4. Pick the properties
 
 - **`transform` and `opacity` only.** They skip layout and paint and run on the GPU. `width`/`height`/`margin`/`padding`/`top`/`left` trigger all three. (`clip-path` is the sanctioned fourth, see RECIPES.md. `height` is tolerated only for accordions, where there's no transform equivalent; `interpolate-size: allow-keywords` animates to `auto` in Chromium browsers (Chrome and Edge 129+); Firefox and Safari need the JS fallback, see RECIPES.md § Accordion / collapse.)
-- **Never `scale(0)`.** Start from `scale(0.9–0.97)` + `opacity: 0`. Nothing in the real world appears from nothing.
+- **`scale(0)` makes an element appear from nothing, and nothing in the real world does.** Start from `scale(0.9–0.97)` + `opacity: 0`.
 - **`transform-origin` at the trigger** for popovers, dropdowns, menus, tooltips — `var(--transform-origin)` in Base UI. **Modals are exempt**; they're not anchored to a trigger, so they stay centered.
-- **Percentages in `translate()`** are relative to the element's own size — `translateY(100%)` moves by its own height whatever the content. Prefer over hardcoded pixels.
+- **Percentages in `translate()`** are relative to the element's own size — `translateY(100%)` moves by its own height whatever the content, which beats hardcoded pixels.
 - **In Motion, newest versions hardware accelerate independent transforms like `x`/`y`/`scale`/`rotate`.**
 
 ```jsx
@@ -97,7 +97,7 @@ If the task needs a *component* rather than an animation — a toast, a drawer, 
 <motion.div animate={{ transform: "translateX(100px)" }} />  // hardware accelerated in every version
 ```
 
-- **Never drive a child's transform from a CSS variable on the parent** — it recalculates styles for every child. Set `transform` on the element directly.
+- **A child's transform driven from a CSS variable on the parent** recalculates styles for every child, so set `transform` on the element directly.
 
 ### 5. Easing and duration — or a spring
 
@@ -111,7 +111,7 @@ If the task needs a *component* rather than an animation — a toast, a drawer, 
 | Constant motion (marquee, progress) | `linear` |
 | Default | `ease-out` |
 
-**Never `ease-in` on UI.** It starts slow, delaying the exact moment the user is watching. `ease-out` at 200ms *feels* faster than `ease-in` at 200ms.
+**`ease-in` on UI starts slow, delaying the exact moment the user is watching.** `ease-out` at 200ms *feels* faster than `ease-in` at 200ms.
 
 Built-in CSS easings are too weak. Use these:
 
@@ -121,7 +121,7 @@ Built-in CSS easings are too weak. Use these:
 --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);     /* iOS-like drawer curve (Ionic) */
 ```
 
-Need a curve that isn't here? Take it from [easing.dev](https://easing.dev/) or [easings.co](https://easings.co/). Don't hand-roll one.
+Need a curve that isn't here? Take it from [easing.dev](https://easing.dev/) or [easings.co](https://easings.co/), since a hand-rolled one is an approximated value.
 
 **Duration:**
 
@@ -133,7 +133,7 @@ Need a curve that isn't here? Take it from [easing.dev](https://easing.dev/) or 
 | Modals, drawers | 200–500ms |
 | Marketing / explanatory | Can be longer |
 
-**UI animations stay under 300ms. Modals, drawers, sheets, and toasts are the documented exceptions.** A 180ms dropdown feels more responsive than a 400ms one.
+**UI animations run under 300ms; modals, drawers, sheets, and toasts are the documented exceptions.** A 180ms dropdown feels more responsive than a 400ms one.
 
 **Reach for a spring instead** when the motion is drag with momentum, an element that should feel alive, a gesture the user can interrupt or reverse, or decorative mouse-tracking:
 
@@ -142,7 +142,7 @@ Need a curve that isn't here? Take it from [easing.dev](https://easing.dev/) or 
 { type: "spring", mass: 1, stiffness: 100, damping: 10 }  // traditional physics — more control
 ```
 
-Keep bounce at 0.1–0.3, and avoid bounce in most UI — reserve it for drag-to-dismiss and playful interactions.
+Bounce sits at 0.1–0.3 and belongs in drag-to-dismiss and playful interactions, not most UI.
 
 ### 6. Interruption and exit
 
@@ -176,11 +176,11 @@ Reduced motion means **fewer and gentler** animations, not zero — keep transit
 
 ## Recipes
 
-For ready-to-build implementations of the common cases (button press, dropdown, tooltip, modal, drawer, toast, accordion, stagger, hold-to-confirm, tab indicator, scroll reveal, drag-to-dismiss, shake on a refused submit, light/dark theme switch), see [RECIPES.md](RECIPES.md). Load it whenever the request matches one of those components; start from the recipe rather than from a blank file.
+For ready-to-build implementations of the common cases (button press, dropdown, tooltip, modal, drawer, toast, accordion, stagger, hold-to-confirm, tab indicator, scroll reveal, drag-to-dismiss, shake on a refused submit, light/dark theme switch), see [RECIPES.md](RECIPES.md). It's the place to start whenever the request matches one of those components, since a recipe beats a blank file.
 
 ## Never Ship
 
-Self-check before you finish. Each of these is an automatic block in `emil-review-animations`:
+Each of these is an automatic block in `emil-review-animations`, so this table is the self-check before finishing:
 
 | Never | Instead |
 | --- | --- |
@@ -208,7 +208,7 @@ Write the code. Then, in at most a few lines:
 - **The ingredients** — tool, properties, curve, duration or spring config, in one line each.
 - **What to feel-check** — if the result depends on feel you can't judge from code (a crossfade, a spring's bounce, the opacity/height balance in an entering list), say so and point at the check: play it at 2–5× duration or in the DevTools animation inspector, step it frame by frame (a Flutter app: the frame strip in `../uiux/references/motion-routing.md` § Motion every screen ships), test gestures on a real device, and look again the next day with fresh eyes.
 
-Don't pad this into a report. The code is the deliverable.
+The code is the deliverable, so these notes stay short rather than growing into a report.
 
 ## Tone
 
