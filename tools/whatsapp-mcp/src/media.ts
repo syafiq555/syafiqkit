@@ -81,6 +81,7 @@ function runGroup(script: string, path: string, work: string, ms: number): Promi
         child.kill('SIGKILL')
       }
     }, ms)
+    child.stdout.setEncoding('utf8')
     child.stdout.on('data', (chunk) => (stdout += chunk))
     child.on('error', (err) => {
       clearTimeout(timer)

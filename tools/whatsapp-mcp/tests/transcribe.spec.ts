@@ -30,6 +30,11 @@ describe('voice note transcription', () => {
     expect(existsSync(audio)).toBe(true)
   })
 
+  test('keeps a character whole when it arrives in two chunks', async () => {
+    const { audio, script } = fixture("printf 'esok \\342\\200'; sleep 0.3; printf '\\231\\n'")
+    expect(await transcribe(audio, script)).toEqual({ text: 'esok ’' })
+  })
+
   test('stops the whole process group on timeout', async () => {
     const { audio, script } = fixture('(sleep 1; touch "$1.late") & wait')
     expect(await transcribe(audio, script, 200)).toEqual({ problem: expect.stringContaining('was stopped') })
