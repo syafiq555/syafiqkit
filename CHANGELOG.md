@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.594.2
+
+**`ship` keeps a held release note findable, and the gchat cap is stated as 4,000 everywhere.**
+- `ship` § Held note: a note the user holds for later ("post Monday") is saved to a folder and recorded as an open item in the task doc with the deploy SHA, replacing any older held-note item. On 21/12/2026 a held GB Mart note was found only by searching the old session transcript, while the task doc still called an already-posted note "held unsent".
+- `gchat-mcp` review fixes on 1.594.1: README, the plugin `CLAUDE.md`, the server's `CLAUDE.md` rows, its task doc and the gmail note no longer say 1000; tests read `MAX_SEND_CHARS` instead of a literal; the send description stops repeating the split rule.
+
 ## 1.594.1
 
 **Google Chat sends hold 4,000 characters, so a release note goes as one message.** Syafiq 21/12/2026: "can we include everything 1 message". Google's own limit is 32,000 bytes a message (https://developers.google.com/workspace/chat/create-messages), and a character is at most 4 bytes, so 4,000 is never refused by Google. The 13/11 cap of 1,000 kept the phone permission prompt short but split every release note into two or three posts.

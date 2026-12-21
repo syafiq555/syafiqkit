@@ -6,7 +6,7 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js'
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import type { Chat } from '../src/chat.ts'
-import { editOpening, registerTools } from '../src/tools.ts'
+import { editOpening, MAX_SEND_CHARS, registerTools } from '../src/tools.ts'
 
 const SPACE = { name: 'spaces/AAA', displayName: 'CRP45', spaceType: 'SPACE' as const }
 const MINE = {
@@ -85,11 +85,11 @@ describe('message_edit_preview', () => {
   })
 
   test('says when it is a thread reply, has files, or is over the cap', async () => {
-    const { call } = await connect({ ...MINE, threadReply: true, attachment: [{ contentName: 'a.png' }], text: 'x'.repeat(4200) })
+    const { call } = await connect({ ...MINE, threadReply: true, attachment: [{ contentName: 'a.png' }], text: 'x'.repeat(MAX_SEND_CHARS + 200) })
     const { text } = await call('message_edit_preview', { message: MINE.name, text: NEW_TEXT })
     expect(text).toContain('Edit your message (a reply in a thread) in CRP45')
     expect(text).toContain('It has 1 file, which stay.')
-    expect(text).toContain('The current text is over 4000 characters')
+    expect(text).toContain(`The current text is over ${MAX_SEND_CHARS} characters`)
     expect(text).toContain(`was: ${'x'.repeat(60)}…`)
   })
 

@@ -22,7 +22,7 @@ const MAX_SEARCH_HITS = 150
 const MAX_DOWNLOAD_BYTES = 50 * 1024 * 1024
 const MAX_SEND_BYTES = 50 * 1024 * 1024
 const MAX_SEND_FILES = 10
-const MAX_SEND_CHARS = 4000
+export const MAX_SEND_CHARS = 4000
 
 const CONTENT_TYPES: Record<string, string> = {
   png: 'image/png',
@@ -351,7 +351,7 @@ export function registerTools(
       .string()
       .max(MAX_SEND_CHARS, `Over ${MAX_SEND_CHARS} characters: split it at a section boundary into several messages, each previewed and sent on its own`)
       .default('')
-      .describe(`Message text, up to ${MAX_SEND_CHARS} characters (split anything longer into several messages, in order); may be empty when files are attached. ${MENTIONS_NOTE}`),
+      .describe(`Message text, up to ${MAX_SEND_CHARS} characters; may be empty when files are attached. ${MENTIONS_NOTE}`),
     files: z.array(z.string()).max(MAX_SEND_FILES).optional().describe(`Absolute paths of local files to attach (up to ${MAX_SEND_FILES}, each up to 50 MB). Several files in one message must all be images or videos; any other file goes alone`),
     thread: z.string().optional().describe('Reply inside this thread (spaces/…/threads/…, from messages_list). A reply that cannot land in the thread fails rather than posting to the whole space'),
     quote: z

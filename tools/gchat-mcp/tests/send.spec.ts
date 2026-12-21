@@ -6,7 +6,7 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js'
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import type { Chat } from '../src/chat.ts'
-import { registerTools, sendId } from '../src/tools.ts'
+import { MAX_SEND_CHARS, registerTools, sendId } from '../src/tools.ts'
 import { sendPreview } from '../src/format.ts'
 
 const SPACE = { name: 'spaces/AAA', displayName: 'Autorentic', spaceType: 'SPACE' as const }
@@ -123,9 +123,9 @@ describe('message_send', () => {
     expect(sendId('spaces/AAA', 'spaces/AAA/messages/old', { body: 'hi', files: [], quote: ROOT.name })).not.toBe(a)
   })
 
-  test('text over 4000 characters is refused with a nudge to split it, and nothing is sent', async () => {
+  test('text over the cap is refused with a nudge to split it, and nothing is sent', async () => {
     const { call, sent } = await connect()
-    const { text, isError } = await call('message_send', { recipient: 'Autorentic', space: 'spaces/AAA', text: 'x'.repeat(4001), afterMessage: 'spaces/AAA/messages/old' })
+    const { text, isError } = await call('message_send', { recipient: 'Autorentic', space: 'spaces/AAA', text: 'x'.repeat(MAX_SEND_CHARS + 1), afterMessage: 'spaces/AAA/messages/old' })
     expect(isError).toBe(true)
     expect(text).toContain('split it at a section boundary into several messages')
     expect(sent).toEqual([])
