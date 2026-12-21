@@ -35,17 +35,32 @@ These are the engine's defaults. Change them only for a reason you can name; the
 
 ## Wire it into a film {#wire}
 
-1. Copy `templates/phone-proof/` into the clip folder: `engine.js`, `film.css`, `film.html`, `render.mjs`, and `phone-proof.story.js` saved as `story.js`. Put the logo, a brand font file and the voice-over beside them if the film uses them.
+1. Copy `templates/phone-proof/` into the clip folder: `engine.js`, `film.css`, `film.html`, `render.mjs`, and `phone-proof.story.js` saved as `story.js`. For sound, also copy `scripts/score.py` from this skill, and with a voice-over `scripts/voice.mjs` (plus `kokoro_tts.py` and `words.py` as the brief needs, after the voice setup SKILL.md § 2 points to: 📖 `voice-captions-backgrounds.md#local-tools`). A voice-over reaches the film as `voice: [{ file: 'assets/v/01.wav', at, text }]` in `story.js`: write one entry per line with a first guess for `at`, run `node render.mjs cues cues.json` then `node voice.mjs cues.json` (one wav per line, and it prints each line's spoken span), then move each `at` to the measured speech start and re-time bubbles and cards to it. Put the logo and a brand font file beside them too.
 2. Edit `story.js`: the `brand` block (colours, fonts, logo, wordmark), the `css` string for the redrawn screens, the `screens`, then the schedule (`scroll`, `swaps`, `bubbles`, `cards`, `closer`).
 3. Time the schedule from the voice-over: a bubble's `at` is where its line starts, a card's `a` is a beat after the bubble has entered, its `settle` is where the line is done. Check with `node render.mjs check`, look at stills at 10 fps around one lift, one screen change and one bubble swap (`node render.mjs stills 1.0 1.1 1.2 ...`), then render.
-4. Sound goes on the way it does for any film (📖 `deliver.md`): `node render.mjs cues` writes a `cues.json` skeleton (taps from the cards, ending from the closer) for `score.py`, and `AUDIO=score.wav node render.mjs video out.mp4` muxes it.
+4. Sound goes on the way it does for any film (📖 `deliver.md`). **Regenerate in this order, every time `story.js` changes**, since a leftover `score.wav` is muxed as if it were current (21/12/2026: builder agents muxed an 11:58 `score.wav` older than its cues, and a raw unnormalised copy at -17.2 LUFS):
+
+```
+node render.mjs cues cues.json
+python3 score.py cues.json score_raw.wav
+ffmpeg -i score_raw.wav -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -y score.wav
+AUDIO=score.wav node render.mjs video out/film.mp4      # or render silent and mux
+node render.mjs loudness out/film.mp4
+```
+
+`check` warns, and `video` with `AUDIO` set refuses (`ALLOW_STALE_AUDIO=1` overrides), when the audio file (`AUDIO`, else `score.wav` beside `render.mjs`) is older than `cues.json` or `story.js`. `check` also warns on a `voice[].file` (in the story or `cues.json`) that does not exist, and `video` refuses with "AUDIO file not found" when `AUDIO` points at a missing file. `cues` accepts the old form too (`cues 1080 1920 cues.json`): numeric arguments are ignored. `loudness <file>` prints the integrated LUFS of a wav or mp4 and warns outside -15 to -13.
+
+5. Measure the overlay text at the settled times of each beat: `node render.mjs measure 1.8 4.5 6.2 8.5`. It prints every line's box and cap height (font size x 0.72 x its scale) for the bubbles, the pill, the lifted cards and any element carrying `data-measure`, skipping text inside `.tex` (muted picture rows) and anything under 0.9 opacity, clipped text counted only where it shows. It flags a line outside x 120 to 960, above y 240, below y 1260, in TikTok's button column (right edge past x 780 and bottom past y 840), or with cap under 28, and exits 1 when anything is flagged. Pick times when nothing is moving: measure at a card's `settle + 0.3` or later, since a card mid-settle is scaled down and reads smaller than it will hold.
 
 ```
 export PLAYWRIGHT_DIR=<a project root that has playwright>
 node render.mjs check
+node render.mjs measure 1.8 4.5 6.2 8.5
 node render.mjs stills 0.3 1.6 3.6 7.5
 node render.mjs video out/film.mp4
 ```
+
+Card text defaults (`.k` 44 px, `.v` 56 px, `.v.s` 46 px) clear the 28 px cap. A button or label you add inside a card needs 40 px or more.
 
 ## The data {#data}
 
@@ -53,6 +68,7 @@ node render.mjs video out/film.mp4
 window.PHONE_PROOF = {
   lastWord: 8.4,                     // the film ends 0.7 s later (or set duration)
   step: { n: 2, of: 5 },             // optional "N/M" pill
+  voice: [{ file, at, text }]?,      // voice-over lines for voice.mjs and score.py
   brand: {
     wordmark: 'Name.' | logo: 'assets/logo-white.svg',   // a file wins
     font: { family, file? },         // file only for a font the machine lacks
@@ -65,12 +81,14 @@ window.PHONE_PROOF = {
   scroll:  [{ screen, at, d, to: '#elementId' | px }],  // an id scrolls that element to y 968
   swaps:   [{ at, to: screenId }],
   bubbles: [{ at, kind: 'neutral' | 'accent', html, wrong?, closer? }],
-  cards:   [{ a, settle, screen, hide: [ids], html, tap?: { css, at }, out?, pad? }],
+  cards:   [{ a, settle, screen, hide: [ids], html, tap?: { css, at }, out?, pad?, raise? }],
   closer:  { pill: 'Link in bio', pillTop? },
-  push?, veil?, focusTop?, motion?, onDraw?(t, { typed, OUT, clamp, $ })
+  push?, veil?, veilLift?, focusTop?, motion?, onDraw?(t, { typed, OUT, clamp, $ })
 }
 ```
 
+- `veilLift` (default 0.6) is how much further the screen dims while a card is up: the veil is `veil` (default 0.12) plus `veilLift` times the card's presence. At the old 0.38 the half lines at a card's edges read at full strength and competed with the card.
+- `raise` (px, per card) holds the lifted card that much above its source, then settles it onto the source as usual. Use it when the source sits below y 1260 and the card's text would land in the platform's bottom band: the check's "bottom at y ..., below 1260" warning is the cue. The demo's third card uses `raise: 40`.
 - `hide` lists the ids of the source elements on the screen; the card settles onto their combined rect (plus `pad`, default 12 px), so author the card's rows to match its source's proportions (`PP.rows([[label, value], ...])` builds the usual label-over-value card). The check warns when the shapes differ enough that the settle would stretch the card.
 - `bubbles[i].at` is the moment the previous bubble starts to exit; the new one is fully in about 0.37 s later. The last bubble (or the one with `closer: true`) starts the phone's drop and the pill.
 - Fonts: a brand font that is not installed goes in `brand.font.file`; a wrong `family` silently falls back to a system face.

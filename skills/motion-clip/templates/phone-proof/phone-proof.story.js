@@ -32,7 +32,7 @@ window.PHONE_PROOF = {
     .ok::after{content:'';position:absolute;left:29px;top:20px;width:20px;height:38px;border:solid #fff;border-width:0 7px 7px 0;transform:rotate(40deg)}
     .c{text-align:center}
     .lift .in.flat{padding:0;background:none;border-radius:0}
-    .cbtn{height:96px;border-radius:48px;background:#5b3fd0;color:#fff;font-weight:700;font-size:38px;display:flex;align-items:center;justify-content:center}`,
+    .cbtn{height:96px;border-radius:48px;background:#5b3fd0;color:#fff;font-weight:700;font-size:46px;display:flex;align-items:center;justify-content:center}`,
   screens: [
     {
       id: 'A', headerH: 110,
@@ -70,7 +70,7 @@ window.PHONE_PROOF = {
   cards: [
     { a: 1.0, settle: 2.1, screen: 'A', hide: ['f1', 'f2'], html: rows([['Client', 'Northwind Studio'], ['Description', 'Brand refresh, 2 weeks', 1]]) },
     { a: 2.95, settle: 4.45, screen: 'A', hide: ['send'], html: '<div class="in flat"><div class="cbtn">Send invoice</div></div>', tap: { css: 'right:60px;top:32px', at: 3.9 } },
-    { a: 4.95, settle: 6.4, screen: 'B', hide: ['s1', 's2'], html: rows([['Status', 'Sent'], ['Reminder', 'In 3 days if unpaid', 1]]) },
+    { a: 4.95, settle: 6.4, screen: 'B', raise: 40, hide: ['s1', 's2'], html:rows([['Status', 'Sent'], ['Reminder', 'In 3 days if unpaid', 1]]) },
   ],
   closer: { pill: 'Link in bio' },
 };

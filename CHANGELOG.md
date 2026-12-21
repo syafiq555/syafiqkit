@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.595.0
+
+**`motion-clip` gets a cards template for product explainers with no phone frame, and its phone-proof films now catch stale music and text TikTok would cover.** Update with `claude plugin update syafiqkit@syafiqkit`.
+- New `templates/cards/` and `references/cards.md`: a light field with white floating cards, headline swaps, rows that run off the bottom edge as picture, a tap with a press, and one element travelling from one card into the next. Built from two Autorentic TikTok films (21/12/2026) and generalised to a neutral demo; same `render.mjs` as phone proof.
+- Phone-proof `render.mjs`: `check` warns and `video` refuses when the music file is older than `cues.json` or the story (two films on 21/12/2026 shipped a stale or unnormalised mix); a missing voice file warns; `loudness <file>` reports integrated LUFS and warns outside -15 to -13; `measure <t>...` checks every overlay text line against TikTok's zones and the 28 px cap height and exits 1 on a hit; `cues` accepts the size arguments other films use.
+- Phone-proof defaults: lifted-card text now meets the 28 px cap height (it was 25 px); the veil behind a lifted card is stronger (`veilLift`, default 0.6) so half lines at the card's edges stop reading; a per-card `raise` holds a card above a source that sits below y 1260; the engine passes `voice` lines through to `cues`.
+- `phone-proof.md` § Wire it states the sound order once: `score.py`, then loudnorm with `-y`, then the mux, then `loudness`.
+
 ## 1.594.4
 
 **`ai-animation` no longer says Flow's model has no API, and starts from stills you already have.** Update with `claude plugin update syafiqkit@syafiqkit`; an earlier answer that generation can only be clicked by hand is wrong.

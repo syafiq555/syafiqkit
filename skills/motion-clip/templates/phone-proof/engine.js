@@ -120,7 +120,7 @@ window.PP = (() => {
       const pad = c.pad ?? 12;
       const target = { x: src.x - pad, y: src.y - sy - pad, w: src.w + 2 * pad, h: src.h + 2 * pad };
       const h = el.offsetHeight;
-      const top = target.y + target.h / 2 - h / 2;
+      const top = target.y + target.h / 2 - h / 2 - (c.raise || 0);
       el.style.top = top + 'px'; el.style.transformOrigin = '0 0'; el.style.visibility = 'visible'; el.style.opacity = 0;
       const sx = target.w / CARD_W, sh = target.h / h;
       if (Math.abs(sx / sh - 1) > 0.12) warn(`card ${i + 1}: its shape differs from its source by ${Math.round(Math.abs(sx / sh - 1) * 100)}%, so the settle stretches it. Change the card's padding or rows until the two match`);
@@ -209,7 +209,7 @@ window.PP = (() => {
         }
       });
       cards.forEach((c) => c.hide.forEach((id) => { $('#' + id).style.visibility = hidden.has(id) ? 'hidden' : 'visible'; }));
-      $('#veil').style.opacity = t < closerAt ? (S.veil ?? 0.12) + 0.38 * any : 0;
+      $('#veil').style.opacity = t < closerAt ? (S.veil ?? 0.12) + (S.veilLift ?? 0.6) * any : 0;
 
       const settle = OUT((t - closerAt) / 0.8);
       const push = (S.push ?? 0.07) * clamp(t / closerAt) * (1 - settle) + 0.012 * clamp((t - closerAt) / 5) * settle;
@@ -224,7 +224,7 @@ window.PP = (() => {
     window.warnings = warnings;
     window.cues = () => ({
       bpm: 100, mood: 'calm', duration, groove: [Math.min(firstMotion, 3), closerAt], hats_from: Math.min(firstMotion, 3), intro_bell: 0.4,
-      taps: cards.filter((c) => c.tap).map((c) => c.tap.at), whooshes: [], chimes: [], ending: closerAt, voice: [],
+      taps: cards.filter((c) => c.tap).map((c) => c.tap.at), whooshes: [], chimes: [], ending: closerAt, voice: S.voice || [],
     });
     draw(0);
     window.ready = true;
