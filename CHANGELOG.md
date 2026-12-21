@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.596.2
+
+**`refresh-instructions` now actually loosens rigid files.** Update with `claude plugin update syafiqkit@syafiqkit`.
+- Its third pass was told to restore cut content and loosen rules in one prompt, and mostly only restored. Restoring is now its own step, the third pass is told its goal, and a result that did not loosen or that lost a code snippet is sent back.
+- `unhobble-instructions` keeps every literal snippet when it turns a rule table into prose, and adds a reason only with a source.
+
 ## 1.596.1
 
 **`score-loop` judges now get the reference they score against as the file itself.** Update with `claude plugin update syafiqkit@syafiqkit`.

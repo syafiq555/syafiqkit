@@ -36,7 +36,7 @@ A protection list separates facts (teachable only by this file) from constraints
 
 **Facts stay named by consequence.** A fact that only the file teaches, such as "MySQL in Docker uses `DB_HOST=127.0.0.1`, not `localhost`", survives the pass by name with its cost attached: "remove this and future sessions fail on TCP vs socket." That is what makes blanket protection safe — a loss has a checkable cost.
 
-**Constraints become reasoning.** A rule added to prevent a past mistake, "never edit generated files", is a constraint. A reader would derive it; the rule exists because one time someone didn't and learned hard. Protect it by that narrative ("the 2026-09-03 auto-generated file re-edit incident"), not by form ("keep all `⚠️` callouts").
+**Constraints become reasoning.** A rule added after a past mistake can still be a constraint when its stated reason lets a reader derive it; a safety-critical one is not (`unhobble-instructions` § Routing). Protect it by that narrative ("the 2026-09-03 auto-generated file re-edit incident"), not by form ("keep all `⚠️` callouts").
 
 **Two things earn blanket protection: cross-file contracts.** `{#anchor}`s and `📖` pointers are named by other files and disappear silently if lost. Both are machine-checkable, which makes blanket protection safe. Everything else goes named.
 
@@ -116,7 +116,7 @@ Where Pass 1 turned rows into decision blocks, grep the added `**Rejected**` and
 
 **Verifying a pass and patching it are separate acts.** A patch made between verify and dispatch feels verified, but the next agent may have opened the target before it landed and silently revert it while reporting honestly against its own baseline.
 
-So carry the evidence in the next prompt, not in your memory: after any patch, put the post-patch counts in it as numbers the agent must check before editing (`"this file has 18 gotcha lines and 8 Related paths; if you see fewer, stop and report rather than proceeding"`).
+So carry the evidence in the next prompt, not in your memory: after any patch, put the post-patch state in it for the agent to check before editing: counts for a condense prompt (`"this file has 18 gotcha lines and 8 Related paths; if you see fewer, stop and report rather than proceeding"`), and for Pass 3 the named facts, anchors and pointer targets, never a line or rule count (§ Count gates).
 
 Carry forward the same protected-fact list across all three prompts. Build it once before Pass 1 by reading the target; don't rebuild per pass. A fact that survives Pass 1 reworded needs the same protection in Pass 2's prompt even though its wording changed.
 
