@@ -26,7 +26,7 @@ CLAUDE.md files are **concatenated additively**, filesystem-root → cwd. For *c
 
 ⚠️ **A `paths:` glob does not keep a `.claude/rules/` file out of context.** The file loads in full every session; the glob only changes whether the model acts on it. Measured on CLI 2.1.235: the session's own UI printed `Loaded .claude/rules/_probe-convention.md` and the reply quoted the rule back by full path while declining to apply it, because the file looked like a probe rather than real project guidance. Loading and obeying are two different things: the tokens are spent whatever the glob says, and the scoping a reader thinks they bought isn't there. A negative-control test gave the same result, the file loading in full regardless of frontmatter. So scope file-type rules with a **real subdirectory `CLAUDE.md`**, which does genuinely scope. Use `.claude/rules/` for content wanted every session, for organisation rather than savings, like an `@path` import. `claudeMdExcludes` and rule symlinking are separate features.
 
-**Routing principle**: Put a rule at the narrowest layer where it's ALWAYS LOADED when needed. Test with: "Must this rule load automatically for code to run correctly?"
+**Routing principle**: Put a rule at the narrowest layer where it's always loaded when needed. Test with: "Must this rule load automatically for code to run correctly?"
 
 - **Cross-cutting** (used in siblings under same layer) → stays at the **layer** level
 - **Subdir-only** (passes the seam-test below) → down to **subdir**
@@ -38,7 +38,7 @@ CLAUDE.md files are **concatenated additively**, filesystem-root → cwd. For *c
 
 Example: a "Multi-Agency" section may feel domain-owned, but if its authorization code clusters in `Http/Controllers`, `Middleware` and `Policies` rather than `Domain/*`, it stays at the layer. Let the distribution decide, not the title.
 
-⚠️ **Verify what loaded with `/context`, never by asking the session.** A self-report fails silently: four headless probes concluded the file had not loaded, and an interactive run showed it loading every time. Reasoning about which file *should* have loaded is how a rule ends up written into a file the session never read. A model that finds a payload non-credible answers "no such rule" exactly as one that never received it, and rewriting the payload to look innocuous only produces a better-reasoned refusal. Trust the `Loaded <path>` line or `/context`; treat any negative from self-report as unmeasured. The `InstructionsLoaded` hook logs the same load for a path-scoped rule that isn't firing.
+⚠️ **Verify what loaded with `/context`, since asking the session gives an unreliable answer.** A self-report fails silently: four headless probes concluded the file had not loaded, and an interactive run showed it loading every time. Reasoning about which file *should* have loaded is how a rule ends up written into a file the session never read. A model that finds a payload non-credible answers "no such rule" exactly as one that never received it, and rewriting the payload to look innocuous only produces a better-reasoned refusal. Trust the `Loaded <path>` line or `/context`; treat any negative from self-report as unmeasured. The `InstructionsLoaded` hook logs the same load for a path-scoped rule that isn't firing.
 
 ## 2. The capture filter — does this belong in CLAUDE.md at all? {#capture-filter}
 
@@ -66,10 +66,10 @@ Ordered by urgency: commands and boundaries first (a cold-start needs them immed
 | `## Architecture {#architecture}` | 3-5 key dirs w/ ✅/⚠️ markers in a code block | ✅ If the tree is non-trivial |
 | `## Critical Rules {#critical}` | Mistakes that recur: prose reasoning + consequence | ✅ Every file |
 | Domain sections (e.g. `## Auth`, `## Billing`) | Per-subsystem rules + schema tables | Per domain |
-| `## Gotchas {#gotchas}` | Debugging-time reference: Symptom \| Cause \| Fix rows or prose + pointer | ✅ After a gotcha is confirmed (don't invent) |
+| `## Gotchas {#gotchas}` | Debugging-time reference: Symptom \| Cause \| Fix rows or prose + pointer | ✅ After a gotcha is confirmed (confirmed ones only) |
 | Cross-refs (`> 📖 See parent …`) | Pointer to layer that owns a shared concept | Only where a pointer saves repeating prose |
 
-⚠️ **Block-level HTML comments are stripped before the file enters context**, so an `<!--LLM-CONTEXT-->` header costs nothing at runtime and is invisible to the reader it's addressed to. It is a note for humans and for anything opening the file with `Read`, never a way to brief a session.
+⚠️ **Block-level HTML comments are stripped before the file enters context**, so an `<!--LLM-CONTEXT-->` header costs nothing at runtime and is invisible to the reader it's addressed to. It is a note for humans and for anything opening the file with `Read`; brief a session through content that loads.
 
 ## 4. Formatting conventions — the house style {#conventions}
 
@@ -85,7 +85,7 @@ Ordered by urgency: commands and boundaries first (a cold-start needs them immed
 | **Code block for structure** | Directory trees and exact commands go in ` ``` ` blocks, not tables or prose. |
 | **Tables under a padding formatter** | Where the repo's formatter (Prettier, oxfmt, `vp fmt`) pads markdown tables to the widest cell, one long cell inflates every row, so rules with long cells go in bullets (`**rule**: mechanism`) and tables keep only short lookup cells. |
 | **`@path/import`** | Loads at launch; the path is relative to the importer, not the cwd. Only for always-needed content (no token savings, just DRY). Nests **four hops** max. Backticks mention a path without importing it. An import resolving outside the project prompts once for approval. |
-| **No war stories** | State the rule, never its history ("this bit us twice"). The constraint is the deliverable. |
+| **No war stories** | State the rule and leave its history out ("this bit us twice"). The constraint is the deliverable. |
 
 ## 5. Template family {#templates}
 
@@ -149,11 +149,11 @@ Only the sections that BOTH are needed here AND fail the seam-test elsewhere. No
 
 ### Global (`~/.claude/CLAUDE.md`)
 
-Cross-project rules only: environment, tools, working style, personal conventions. **Never** project-specific facts. Self-contained — no plugin or other project depends on a line here.
+Cross-project rules only: environment, tools, working style, personal conventions, with project-specific facts routed to that project's own file. Self-contained — no plugin or other project depends on a line here.
 
 ## 6. Routing over-budget content — the three structural levers {#budget}
 
-A file exceeding its budget (200 soft, 350 hard) needs **structural fix, not deletion**. Three levers exist; apply in order, and reach for them BEFORE deciding a block "just has to stay inline."
+A file exceeding its budget (200 soft, 350 hard) needs a **structural fix that keeps the content**. Three levers exist; apply in order, and reach for them before deciding a block "just has to stay inline."
 
 **Prerequisite**: Check whether the file declares its own budget in its header. A declared budget overrides the default and is the authority — measure against it.
 
@@ -181,7 +181,7 @@ A file exceeding its budget (200 soft, 350 hard) needs **structural fix, not del
 
 **Gate**: Block is large (100+ rows), cross-layer (no subdir seam), and non-urgent (debugging-time reference, not startup rule).
 
-→ YES: Create `.claude-companions/<shared|local>/CLAUDE-<topic>.md`, move block, replace with **indexed pointer** (not bare `see file`). If its topic overlaps an existing companion, give both a `Not here: <topic> → <file>` line under their opening line.
+→ YES: Create `.claude-companions/<shared|local>/CLAUDE-<topic>.md`, move block, replace with **indexed pointer** (a symptom index, not a bare `see file`). If its topic overlaps an existing companion, give both a `Not here: <topic> → <file>` line under their opening line.
 
 **Pointer anatomy** (example):
 ```markdown
@@ -193,7 +193,7 @@ A file exceeding its budget (200 soft, 350 hard) needs **structural fix, not del
 
 Each line is a **symptom** (greppable, not the file name). Reader matches their bug to a line, opens the file.
 
-**Companion location**: the nearest git-repo root, `shared/` (tracked) or `local/` (gitignored). For global `~/.claude/CLAUDE.md`, ask the VCS whether `~/.claude` is a repo before choosing `~/.claude/.claude-companions/shared/` or a sibling; never assume, since that is a per-machine arrangement.
+**Companion location**: the nearest git-repo root, `shared/` (tracked) or `local/` (gitignored). For global `~/.claude/CLAUDE.md`, ask the VCS whether `~/.claude` is a repo before choosing `~/.claude/.claude-companions/shared/` or a sibling; check rather than assume, since that is a per-machine arrangement.
 
 **Pointer path by owner**: a project's CLAUDE.md writes the relative `.claude-companions/shared/CLAUDE-<topic>.md`, which every teammate's checkout resolves. The personal `~/.claude/CLAUDE.md` loads in every project, so it writes `~/.claude/.claude-companions/shared/...`: a relative path there resolves against whichever project the session is in. Add `#<anchor>` when one section answers the moment. `doc_contract.py --companions` checks both.
 

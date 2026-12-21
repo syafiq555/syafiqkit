@@ -13,17 +13,17 @@ Say what happened or what was done, then the cause in one clause and only if it 
 ## Sentences a colleague types {#register}
 
 - Sentence case after a tag or a name, plain full sentences, `ya` at the end of an invitation ("let us know if got any issue ya"), `can` and `got` as in Manglish ("can set it in Settings", "got 2 to check"), `we` and `us` for the agency.
-- An ask to the client reads "can you confirm ...?", "will your team be able to ...?", "do you need this?", or states the plan and the opt-out ("so it goes under B, let me know if not right"). Not "Could you let us know whether ...", "Kindly advise", "Please be informed".
+- An ask to the client reads "can you confirm ...?", "will your team be able to ...?", "do you need this?", or states the plan and the opt-out ("so it goes under B, let me know if not right"). These forms replace "Could you let us know whether ...", "Kindly advise" and "Please be informed".
 - A choice for them to make ends with what happens on yes ("if yes it goes into December's run"), and on no or silence when the default matters. An ask that their side do something carries the same line ("will your team be able to fix these? if not, we can load them from your sheet").
-- Emoji only if the sender's own latest messages carry one. No em dashes. Money sums in words.
+- Emoji appear only when the sender's own latest messages carry one. No em dashes. Money sums in words.
 
 ## Facts inline {#facts-inline}
 
-Ids, counts, dates and figures sit in the sentence, in brackets when a list of them trails ("6 orders (#1041, #1042 ...)"). A changed rule gets one worked number: "outside the promo it stays RM154". Two topics are two bubbles: an ask about one group of records and a separate gap about another, or a result and an unrelated ask, each go after a blank line so each pastes alone. A side fact either joins its topic by name ("the promo price is also fixed on the 4 products") or waits for its own bubble, never trails a correction. A message holding several things uses "- " lines for items the reader answers one by one, numbers for steps, and one blank line between topics.
+Ids, counts, dates and figures sit in the sentence, in brackets when a list of them trails ("6 orders (#1041, #1042 ...)"). A changed rule gets one worked number: "outside the promo it stays RM154". Two topics are two bubbles: an ask about one group of records and a separate gap about another, or a result and an unrelated ask, each go after a blank line so each pastes alone. A side fact either joins its topic by name ("the promo price is also fixed on the 4 products") or waits for its own bubble, so a correction ends on its own figure. A message holding several things uses "- " lines for items the reader answers one by one, numbers for steps, and one blank line between topics.
 
 ## The reader's words {#readers-words}
 
-Say what the reader sees or did, not our mechanism. "The two accounts are now joined into one" for "merged", "when we loaded your list" for "the import", "the till still showed the old account" for "the outlet link still pointed at it". A menu path is written exactly, with the role that can open it: "Reports > Customer list (Finance and Super Admin only)". A semi-technical contact still gets what they see, not our pipeline: "when your list was loaded" for "the nightly import", "no match in your list" for "couldn't be matched", their own label for "registration type". Keep the reader's own word for a thing (their "report" for our export) unless the difference changes what they do.
+Say what the reader sees or did, not our mechanism. "The two accounts are now joined into one" for "merged", "when we loaded your list" for "the import", "the till still showed the old account" for "the outlet link still pointed at it". A menu path is written exactly, with the role that can open it: "Reports > Customer list (Finance and Super Admin only)". A semi-technical contact still gets what they see, not our pipeline: "when your list was loaded" for "the nightly import", "no match in your list" for "couldn't be matched", their own label for "registration type". Keep the reader's own word for a thing (their "report" for our export), and swap it when the difference changes what they do.
 
 ## Short turns {#short-turns}
 

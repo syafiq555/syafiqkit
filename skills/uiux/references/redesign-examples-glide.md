@@ -167,7 +167,7 @@ Phone screens where something moves wrong or says nothing, most with three numbe
 ### Glide Menu to product: a fade hides the join {#ex-gl-fade-hides-join}
 [DgQXBqUCmSB](https://www.instagram.com/reel/DgQXBqUCmSB/) · "A fade is not a transition. It only hides the join."
 - Let the Flat white icon travel from its Menu row to the top of the product page.
-- Drop the cross-fade, the "muddy middle" where both pages half show.
+- Replace the cross-fade with the travel, since the cross-fade leaves the "muddy middle" where both pages half show.
 - Compare FADE and TRAVEL side by side; keep TRAVEL.
 - Not when: no shared object, such as sign-in to home. Admin: a tile's icon moves into its report header.
 
@@ -231,7 +231,7 @@ Phone screens where something moves wrong or says nothing, most with three numbe
 
 ### Glide Sign-up error: shouts without the fix {#ex-gl-error-shouts}
 [DgLGNkxTaXJ](https://www.instagram.com/reel/DgLGNkxTaXJ/) · "Why does this form shout at me?"
-- Drop the flashing red "ERROR!" and red borders; show a neutral "Invalid input." line.
+- Replace the flashing red "ERROR!" and red borders with a neutral "Invalid input." line.
 - Put that line under the failing field, above the button, not in a banner.
 - Swap it for "Add an @ sign." tagged FIX; the old line is struck through, tagged FAULT.
 - Not when: the user is still typing. Admin: same placement on admin forms.
@@ -312,7 +312,7 @@ Phone screens where something moves wrong or says nothing, most with three numbe
 [DgaqmwIzlfF](https://www.instagram.com/reel/DgaqmwIzlfF/) · "You drag the bar and the video ignores you."
 - The picture follows the thumb live while dragging.
 - A time bubble such as "1:50" rides above the thumb.
-- Do not seek on release: the wrong version said "IT LANDS AT 1:31 · LATE".
+- Seek as the thumb moves, so the time is right on release: the wrong version said "IT LANDS AT 1:31 · LATE".
 - Not when: a live stream that cannot be seeked. Admin: an admin video review scrubs live the same way.
 
 ### Glide Photo gallery: no sign of where it ends {#ex-gl-gallery-end-signs}

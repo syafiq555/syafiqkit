@@ -2,7 +2,7 @@
 
 A place (café, bakery, guesthouse, shop, studio) is its photographs: two or three on every screen, the
 client's own. Software leads with its real interface; a photograph there is a real person or the real
-product. A game leads with its own art (key art, in-engine shots, the trailer's poster), never library frames; with no art files its name is set large over a stand-in photograph of its setting from a live search (`sections.md`, Gaming), never an effect or a random object in its place; a render of its world only when the brief asks for 3D. A physical product without photographs is shown in photographs too: the client's, else stand-ins (below). A photograph never stands where an effect, a drawing or an empty box would.
+product. A game leads with its own art (key art, in-engine shots, the trailer's poster) in place of library frames; with no art files its name is set large over a stand-in photograph of its setting from a live search (`sections.md`, Gaming), in place of an effect or a random object; a render of its world comes only when the brief asks for 3D. A physical product without photographs is shown in photographs too: the client's, else stand-ins (below). A photograph never stands where an effect, a drawing or an empty box would.
 
 ## Where pictures come from (PH-01, PH-02, PH-05)
 
@@ -11,8 +11,8 @@ product. A game leads with its own art (key art, in-engine shots, the trailer's 
    `data-subject`.
 2. **The library** (`scripts/photos.mjs`): Wikimedia Commons and Unsplash frames, vetted one by one. They are
    stock of another place, so they fill **detail slots only**: hands, tools, materials, a process (an oven, dough, a
-   roasting drum, stems, a hammer on a bar). Never the hero, a room, a shopfront, a product or a person, and never more
-   than **1 in 3 of the page's pictures**. `pick` deals exactly that by default and prints the cap with the deal;
+   roasting drum, stems, a hammer on a bar). The hero, a room, a shopfront, a product and a person take the client's own, and the library supplies
+   at most **1 in 3 of the page's pictures**. `pick` deals exactly that by default and prints the cap with the deal;
    the draft path below lifts both limits.
    `fetch` prints `data-source="library-057"`. Every frame was looked at again at 100% (the subject and the centre of
    the 2400 file) for softness, grade, readable brands and recognisable people; a frame that failed is out of
@@ -25,7 +25,7 @@ product. A game leads with its own art (key art, in-engine shots, the trailer's 
    game's setting). Each one is a stand-in, looked at full size and listed in the report; `fetch` prints
    `data-source="stand-in"`.
 4. **Nothing**: the real UI, or type; a product's own render only when the brief asks for 3D (`effects-objects.md`,
-   Product renders). Never a near fit, never mood in place of the subject.
+   Product renders). Only the subject itself fills a slot; a near fit or mood yields to the real UI or type.
 
 With no client photographs, say so plainly in the report: strong pages run on a half-day shoot with a local
 photographer, then a one-morning phone shoot, then products on one backdrop; the library covers details only. The
@@ -42,7 +42,7 @@ any frame fits, and the `statement` hero is left for a place the library holds n
 (no caption, no note). **The count decides, not the trade:** when `pick`, with each word repeated until it says "no new
 motif left", and a live search (`search --trade <trade>`, below) has added what passes the full-size look, still returns
 under eight frames, the page is the short page (PH-07: 2,700 px at most at 1440; `sections.md`
-section 4, The short page), whatever the trade: a bakery (4 in the library), florist, wellness, office, pottery or a restaurant are examples. No drawn box, grid or effect takes the place of a photograph.
+section 4, The short page), whatever the trade: a bakery (4 in the library), florist, wellness, office, pottery or a restaurant are examples. A photograph fills every slot a drawn box, grid or effect might.
 
 Two exceptions, both for a draft or the short page and both named in the report as stand-ins to replace:
 
@@ -93,8 +93,8 @@ model stands in for the client's own), listed in the report, and its source join
 on a plain backdrop becomes a landscape hero by extending the backdrop beside the model:
 `ffmpeg -i in.jpg -vf "scale=-1:1400,pad=2240:1400:1120:0,fillborders=left=1120:mode=smear" -q:v 3 hero.jpg` (the
 model on the right, the words on the calm left). A full-length garment on a model is portrait by nature, so
-`product-shown`'s 60 to 80% width cannot hold for it: waive that one finding with the reason, never shrink the page
-around it (in testing, 25/11/2026: a baju kurung shop whose Commons stand-ins drew "the images really not nice" from
+`product-shown`'s 60 to 80% width cannot hold for it: waive that one finding with the reason and keep the page as built
+(in testing, 25/11/2026: a baju kurung shop whose Commons stand-ins drew "the images really not nice" from
 the user was fixed by one Pexels studio shot).
 
 ## Pick and fetch
@@ -149,8 +149,8 @@ node <skill>/scripts/photos.mjs credits --out . --write     # the footer line an
   counter or product: not the lead, not dealt to a trade that has its own premises (cafe, bakery, hotel, bar, bike,
   florist, workshop, food, shop, farm), and into a mood or interior section only for the rest.
 - `--draft-lead`: a lead may be dealt (a sharp landscape frame of the trade's lead subjects; a latte-art close-up or a
-  soft, hazy older file never opens a page). A hero the library cannot fill comes back empty: never a row picture blown
-  up. `--own-land`: see above. `--detail-only` is accepted and does nothing: it is the default.
+  soft, hazy older file never opens a page). A hero the library cannot fill comes back empty and waits for the client's own photograph, so
+  a row picture is not blown up. `--own-land`: see above. `--detail-only` is accepted and does nothing: it is the default.
 - `--commons-only`: Wikimedia Commons files only (the credit line then reads "Photographs via Wikimedia Commons").
 - `--tone light|dark`, `--mono` (black and white, one deliberate frame), `--shop` (every make).
 - A place page's `pick` prints its hints for a place: words **under** the photograph on the ground, no band, no tab, no
@@ -189,20 +189,19 @@ those sections only, and its workshop bench and whole bikes come from a live sea
   picture per screen or a row of three or four. Frames sit on the container lines (x 120-1320 on a place, 80-1360
   elsewhere; 342 wide at 390): full-bleed only as a hero or section layer. Left and right edges stay the same down the page.
 - One visual world: one light, one grade, one register across the set. Hard sun on one product, a low-key set on
-  dark timber or steel only when the whole set matches. Never studio black with daylight, HDR beside a snapshot,
-  two photographers' grades. Black and white is one deliberate frame. Never the same frame twice on a page (a smaller
-  file, a crop or a mirror of a frame is the same frame) and never three near-identical ones. On a product page
+  dark timber or steel only when the whole set matches. Studio black never sits with daylight, HDR never beside a snapshot, and two photographers' grades never mix. Black and white is one deliberate frame. Each frame appears once on a page (a smaller
+  file, a crop or a mirror of a frame is the same frame) and near-identical ones come at most in twos. On a product page
   the product whole in three sections at most, its use, its parts and the people with it in the rest (`sections.md`, Product, rule 2).
 - **Hero**: plain full colour, as the client's own (Recipe 3 on a place: a full-bleed top photograph, 480 px tall, with
   nothing on it and the words below it); a software or product hero ends inside the screen. **Rooms**: one detail per
   room beside its facts, a place's rooms are the client's own photographs first. **Menu or goods**: the list in plain
   text beside the offer's composition, never one photograph per line, never a tab. **Photo bands**: product one or
-  two; a place one, its `bleed` composition, never next to the hero, and a place closes on a 1:1 shopfront with no
+  two; a place one, its `bleed` composition, set apart from the hero, and a place closes on a 1:1 shopfront with no
   words (PH-72). **Compositions** on a place (`bleed`, `pair`, `trio`, `strip`, `tall-small`): `sections.md`
   section 4, Designed variety; never two sections built round one picture.
-- Text on a photograph: never on a place; elsewhere the hero and one closing band only, on a calm part that is empty and
-  dark (or light) at the desktop and the phone crop, or in a solid box, or off the photograph. No scrim, gradient, fade
-  or blur. For product, service and software `pick` prints `words:` from the photograph's calm side; for a place it
+- Text on a photograph: a place sets words on the ground below it; elsewhere text goes on the hero and one closing band only, on a calm part that is empty and
+  dark (or light) at the desktop and the phone crop, or in a solid box, or off the photograph. Scrim, gradient, fade
+  and blur stay off. For product, service and software `pick` prints `words:` from the photograph's calm side; for a place it
   prints "under it on the ground". At 768 a 3:2 lead is cropped to its middle: when that puts the words over the
   subject, they go under it as on a phone.
 - Every full-bleed photograph that carries words has a crop for 390 (`<picture>`, subject inside the middle 342px).
@@ -220,7 +219,7 @@ those sections only, and its workshop bench and whole bikes come from a live sea
   `perf.mjs` FAILs above. **The hero's 2x at 1440 (2880 wide,
   PH-27) is not in the library**: the library hero is the largest file within 400 KB (1200 to 1800) and looks soft on a
   retina desktop. Another reason to replace it with the client's own.
-- A hero (`--hero id`): `sizes="100vw"` (Recipe 3's top photograph is full width; never a vh term, which sends a tablet
+- A hero (`--hero id`): `sizes="100vw"` (Recipe 3's top photograph is full width; a vh term would send a tablet
   and a 3x phone to the largest file), `fetchpriority="high"`, eager, and a 780x975 (4:5) crop for the phone in a `<picture>`
   `<source media="(max-width: 639px)">` (needs `ffmpeg`; subject inside the middle 342 px via the frame's `focus`;
   without `ffmpeg` the img's sizes get a phone term that covers the same 4:5 box). Both carry `data-phone-fill`: keep it,
@@ -233,25 +232,24 @@ those sections only, and its workshop bench and whole bikes come from a live sea
 - A photograph in a nav menu or a tab panel drops `loading="lazy"`; neither holds more than it must (carousels and
   sideways rows are never built). `object-position` is the subject's place (`focus`), so a phone's square crop keeps the cup or the hand; a
   `wide` one (a row of three) keeps `--ratio: 66.7%` on its frame at every width.
-- **A photograph is visible from the first paint**: never in an element that starts at opacity 0, clipped or moved for a
-  scroll reveal, never under a print, dissolve or mask that develops on load, never a video in its place. Shoot 1440,
+- **A photograph is visible from the first paint**: it sits in an element that starts fully shown, with no scroll reveal, print, dissolve or mask developing on load, and a still photograph in place of a video. Shoot 1440,
   1024, 768 and 390 and look for any empty frame (a grey, blank or half-loaded frame counts): an empty ground is a fault.
-- **No print, grade or effect on any photograph**: no halftone, dither, duotone, engraving, grain, glitch, filter or
-  blend mode, and no canvas over half of it. Mixed light gets a crop and one ratio system, not an effect. A print is a
+- **No print, grade or effect on any photograph**: halftone, dither, duotone, engraving, grain, glitch, filter, blend mode
+  and a canvas over half of it stay off. Mixed light gets a crop and one ratio system in place of an effect. A print is a
   tech page's one effect, on a non-photo ground.
 - **Hover** (PH-25, one wording with `motion.md`): a photograph in a card that links zooms to 1.03 (1.02 to 1.03 is the
   range) over 600 ms inside its own mask (the frame is `overflow: hidden`, never grows or moves); a photograph outside a
   linked card does nothing, so on a place every photograph that leads somewhere is a link (a room to its booking,
-  goods to their card, the place to its story) and the hover shows in every section. No tilt, no rotation, no Ken Burns at rest; on a place the photograph never changes
-  opacity. The linked card also lifts 2px (`motion.md`).
+  goods to their card, the place to its story) and the hover shows in every section. At rest the photograph holds still (tilt, rotation, Ken Burns); on a place its
+  opacity stays fixed. The linked card also lifts 2px (`motion.md`).
 - Place photographs are square-cornered, with no border, shadow, overlay or frame; product and service use one radius
   for every photograph; software windows one radius of 12 to 20px.
 
 ## Credits and words (PH-38, CO-22)
 
-No caption, label or description sits under or on any picture (house rule), and no credit, "sample" or example note: a sold
-item's name and price sit inside its card's padding (`copy.md`), never as a line under a bare picture. The place's name
-goes in the alt text. **Credits are ONE footer line** in the legal row that links or opens the credits list, never a
+Every picture stands bare (house rule): caption, label, description, credit, "sample" and example note stay off it. A sold
+item's name and price sit inside its card's padding (`copy.md`), in place of a line under a bare picture. The place's name
+goes in the alt text. **Credits are ONE footer line** in the legal row that links or opens the credits list, in place of a
 link per photograph in the footer (in testing: 18 and 20 credit links read as a credit wall). `photos.mjs credits --out .`
 prints the line, "Photographs via Unsplash and Wikimedia Commons" (the sources used, never the photographers; at
 most 110 characters), and the list; paste the line in the footer and the list on its own page: `--write` makes `credits.html` in the site's legal-page shell, `--href <page>` points the line elsewhere. The list gives each photographer, licence and

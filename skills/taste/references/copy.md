@@ -1,8 +1,8 @@
 # Copy
 
-Say what it is and what it does, in words a stranger understands in five seconds. No metaphors, poetry, invented terms or ad wording (the one
+Say what it is and what it does, in words a stranger understands in five seconds. Use literal words: metaphors, poetry, invented terms and ad wording stay out (the one
 brand line of rule 3 aside). Every studied site is a description only: copy how the examples are
-written (plain, category first), never their words, code, pictures or signature effect.
+written (plain, category first); their words, code, pictures and signature effect stay theirs.
 
 ## The copy layer
 
@@ -36,19 +36,19 @@ page as a static check: its FAILs block like the checker's (ids `copy-*`), its W
    words: payroll app, dental clinic, standing desk, plus who it is for or where. A place: what and
    where in 40 characters at most ("Bakery on Mill Street, Leith"; "Six-room guesthouse on a fjord").
    A game: its name and genre ("Kelpmoor, a co-op sailing game"), or its wordmark over an h1 naming
-   the genre; the launch date or status the brief gives is the hard fact. Never a riddle, a command, a mood, or a brand line over a plain sub-line.
+   the genre; the launch date or status the brief gives is the hard fact. Plain words replace a riddle, a command, a mood, or a brand line over a plain sub-line.
 2. **The first screen holds one hard fact:** a number, a place, a price or a date.
 3. **Every heading has a noun that names a thing:** the product, a part of it, the place, a section
    noun (prices, rooms, menu, opening hours, questions, getting here, visit) or a digit. One brand
-   line a page at most, never the h1: it is the page's one figure of speech or pun, with a fact in
+   line a page at most, outside the h1: it is the page's one figure of speech or pun, with a fact in
    the line under it.
 4. **Buttons are a verb plus what the visitor gets,** 1 to 5 words, starting with book, buy, order,
    pre-order, reserve, try, start, get, download, compare, see, watch, read, find, join, subscribe,
    sign up, contact, configure, add, send, email or request; a bare noun only where the link opens
-   that thing. Never "Learn more", "Read more", "Discover", "Explore", "More" or "Click here".
+   that thing. A real verb replaces "Learn more", "Read more", "Discover", "Explore", "More" and "Click here".
 5. **Few actions, each with one wording:** at most 2 in the hero (one on a place), 10 different
    labels a page at most. The main action names the transaction (Book a room, Order a cake, Start a
-   free trial; on a place the brief's order or booking, else Get directions, never a side event) and
+   free trial; on a place the brief's order or booking, else Get directions, a side event is not the transaction) and
    reads the same in the nav, the hero, the close and the phone bar, and nowhere else. One screen
    shows it twice at most: the nav's button and the hero's on a desktop (the checker WARNs it, so
    look that nothing else repeats it), the hero's on a phone (system.js keeps the phone bar away
@@ -73,14 +73,14 @@ figure of speech.
   ("Sourdough, rye and cardamom buns from 7:30, Tuesday to Sunday."); a hotel the rooms and the town.
 - **Section headings** name the thing ("Rooms and prices", "Works with your tools") or make a short
   plain claim ("Pays staff on the same day"), 1 to 6 words, at most two lines. A noun phrase, "we
-  do X for Y", or a verb with the thing it acts on ("Send invoices from the van"); never a bare
+  do X for Y", or a verb with the thing it acts on ("Send invoices from the van"). A bare
   command ("Get started", "Come climb"), a question (FAQ entries may be questions), a colon heading
   or a line that only makes sense after the page ("Continuity slips", "It reads everything you
-  decide"). Two fragments ("Twelve rooms. Three ways to stay.") once a page at most (`copy-tells.md`).
-  **Card titles:** a verb and an object ("Warns about double shifts"), one line, real words, never a
+  decide") sits outside these shapes. Two fragments ("Twelve rooms. Three ways to stay.") once a page at most (`copy-tells.md`).
+  **Card titles:** a verb and an object ("Warns about double shifts"), one line, real words in place of a
   coy label ("The market run"). A heading with a grey second half is two sentences: the first ends
   with a full stop before the `.muted` span ("Rooms and prices. <span class="muted">Breakfast
-  included.</span>"), never two phrases that run into one [run-on].
+  included.</span>"), so the two phrases stay apart [run-on].
 - **Under a heading** one line to two sentences (10 to 40 words); a card body 1 or 2 sentences, 25
   words at most, in the buyer's words with one concrete detail; no paragraph over five lines at
   1440. A price does the selling, not a mood heading ("Rooms from 140 € a night, breakfast
@@ -98,10 +98,9 @@ figure of speech.
 - **Numbers** sit in sentences with their unit ("4.5 hours a week"), uneven where real (212, 38%).
   A real claim from the brief that needs a source gets a numbered footnote near the footer (13px
   and up).
-- **Pictures** stand beside short copy, never in place of it, and words never stand where a
-  photograph fits. Every word is live text.
-- **Form words:** a label says what goes in ("Arrival", "Guests"), never a question or a
-  placeholder in its place; an error names the field and what to type ("Write the day you want to
+- **Pictures** stand beside short copy and never replace it, and words never stand where a photograph fits. Every word is live text.
+- **Form words:** a label says what goes in ("Arrival", "Guests"), in place of a question or a
+  placeholder; an error names the field and what to type ("Write the day you want to
   come"); the sent line names what was sent in the button's own words ("Your table request is in. We
   reply within a day."). The rest of the recipe: `system.md`, Forms.
 - **Self-check:** read each line aloud to a customer. Is it clear what the product does? If not,
@@ -112,48 +111,48 @@ figure of speech.
 - **Prices, address, hours and dates come from the brief;** the report lists any you assumed. Only
   two things may be assumed when the brief lacks them: a coined brand name (below), and on a place
   plausible hours and prices for the trade, uneven and in the local currency (3.60, not 4.00).
-  Nothing else is invented: a product or service with no price in the brief says "Price on
+  Everything else comes from the brief: a product or service with no price in the brief says "Price on
   request" or shows none. Each assumed price, hour, date or place carries `data-assumed` on its own
   element (`<span class="rows__value" data-assumed>3.60 €</span>`, `<dl class="hours"
   data-assumed>`); the checker lists every one for the report [assumed], and assumed hours never
   drive an open-now line [open-now].
-- **No invented proof:** no invented reviews, ratings, review counts, quotes, testimonials,
-  statistics, customer counts, customer names, portraits, clients, awards, press lines or products.
+- **No invented proof:** use reviews, ratings, review counts, quotes, testimonials,
+  statistics, customer counts, customer names, portraits, clients, awards, press lines and products only when the brief supplies them.
   Customer logos only for real customers the brief names and that may be shown; a real tool the
-  product works with keeps its real icon in its own colours (`icons.md`), never a drawn imitation.
+  product works with keeps its real icon in its own colours (`icons.md`), in place of a drawn imitation.
   Without proof, a strip of plain facts from the brief, or nothing.
-- **No sample notes:** no "sample", "(sample)", "examples", "illustrative" tag, note or asterisk
-  footnote anywhere. A target value the brief itself gives is worded inside it ("target 2 days").
-- **No placeholders:** no square brackets, "lorem ipsum", "your name here", "to be added", TODO,
-  kit sample text, and no link to `#` or an empty href. Write the real words, or leave the element
-  out. "Coming soon" only for what the brief says is coming.
-- **No caption, label or description under or on any visual** (house rule): not "A drawing made in code",
-  "Photographs follow", "Representative image", not a name, price or link line under a bare picture,
-  no hashtags. A heading names the set; a sold item's name and price sit inside its card's padding.
+- **No sample notes:** no "sample", "(sample)", "examples" or "illustrative" tag, note or asterisk
+  footnote anywhere; write the value itself. A target value the brief itself gives is worded inside it ("target 2 days").
+- **No placeholders:** square brackets, "lorem ipsum", "your name here", "to be added", TODO,
+  kit sample text, a link to `#` and an empty href each give way to the real words, or the element
+  is left out. "Coming soon" only for what the brief says is coming.
+- **No caption, label or description under or on any visual** (house rule): text such as "A drawing made in code",
+  "Photographs follow", "Representative image", a name, price or link line under a bare picture,
+  or hashtags is cut. A heading names the set; a sold item's name and price sit inside its card's padding.
   The picture shows the thing or is left out; the report lists the photographs the client must
   supply.
-- **Credits:** one short line at the end of the footer naming only the sources used, never the
+- **Credits:** one short line at the end of the footer naming the sources used in place of the
   photographers: "Photographs via Unsplash and Wikimedia Commons" (as `photos.mjs credits` prints
   it; 110 characters at most, one line from 1024) that links or opens the credits list. Paste the
-  line and the list exactly as `photos.mjs credits` prints them; never write a credit link per
-  photograph into the footer (in testing: 18 and 20 credit links in a footer read as a credit wall).
+  line and the list exactly as `photos.mjs credits` prints them, one line in place of a credit link per
+  photograph (in testing: 18 and 20 credit links in a footer read as a credit wall).
   Map data credits join it. A page that shows real logos
   adds "Product names and logos are trademarks of their owners".
 - **Each fact once:** an opening time, a price or an address has one value and one wording,
   repeated word for word only where it belongs (the hero, the visit panel, the phone sheet, the
-  close, the footer); never two hours for one day.
+  close, the footer); one day has one set of hours.
 
 ## Contacts the brief does not give
 
 What the brief gives is printed exactly as given. Each kind is separate: a brief that gives only a
 phone number still gets the address, email and imprint rules.
 
-- **Address: a street and a district only** ("Elmgatan, Malmö-Möllevången"). Never a house number,
-  a postcode or map coordinates. One street address a page (the visit block and the footer, at 390
-  too), never readable only on a sign in a photograph. Several shops: each name, then its street. A
+- **Address: a street and a district only** ("Elmgatan, Malmö-Möllevången"). House number,
+  postcode and map coordinates stay unprinted. One street address a page (the visit block and the footer, at 390
+  too), printed as text, never readable only on a sign in a photograph. Several shops: each name, then its street. A
   studio by appointment says so.
 - **A brief with no street:** print the district only ("Eimsbüttel, Hamburg"), the town when no district is named,
-  and never an invented street or number; the type moment `address` sets that district. List the missing street in the report
+  and the street or number stays empty rather than invented; the type moment `address` sets that district. List the missing street in the report
   as the client's to supply.
 - **Maps:** no map loads with the page. Get directions opens
   `https://www.openstreetmap.org/search?query=<street>+<district>`, with no coordinates and no
@@ -169,8 +168,8 @@ phone number still gets the address, email and imprint rules.
   Terms and the credits line; an Imprint link only when the brief gives the company's own details.
 - **Email and web:** a form (`system.md`, Forms: it posts to the client's form address when the
   brief gives one, else its `mailto:` on `.example` stands in and the report lists it), or a button
-  ("Email us") whose `mailto:` is on `.example` (`hello@brand.example`). Never print an email
-  address, a domain or a social handle, not even a `.example` one. `.socials` stays empty unless the brief gives the accounts.
+  ("Email us") whose `mailto:` is on `.example` (`hello@brand.example`). Email address, domain
+  and social handle stay unprinted, `.example` ones included. `.socials` stays empty unless the brief gives the accounts.
 - **Names are coined,** not dictionary words and not a business that exists, unless the brief gives
   the name, and never one that models keep coining (Kestrel, Halcyon, Lumen, Nimbus, Fieldnote:
   `copy-tells.md`; copy-lint FAILs one as the page's own name, in its title or h1, and WARNs one
@@ -178,10 +177,10 @@ phone number still gets the address, email and imprint rules.
   coffee") and as a domain; if a business of that trade or a famous person has that exact name in
   the first 10 results, coin another. Write each query and result in `names.json` beside the page
   (`"searched": false` with no search tool).
-- **Links** go where their label says: a part of the page (`#rooms`) or a page that exists; never
-  "here", never two different labels to one target, never a link to a closed answer.
+- **Links** go where their label says: a part of the page (`#rooms`) or a page that exists; a real name
+  replaces "here", one target takes one label, and no link points to a closed answer.
 - **Newsletter:** asked once, in or just above the footer, "Subscribe" or "Sign up", an email field
-  only; never in a modal, never twice.
+  only; inline on the page, once.
 
 ## Banned
 

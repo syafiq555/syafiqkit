@@ -6,7 +6,7 @@ Real screens from the app running on an emulator, signed in as a demo account, f
 
 ## Data {#data}
 
-Seed a demo account on the local server with fictional people and meetings (never a real account), with fake provider keys so nothing paid can run. Any real action in the app (stopping a recording, an upload) still reaches the server and may queue jobs: delete the row and its jobs right after the capture.
+Seed a demo account on the local server with fictional people and meetings (a demo account only), with fake provider keys so nothing paid can run. Any real action in the app (stopping a recording, an upload) still reaches the server and may queue jobs: delete the row and its jobs right after the capture.
 
 ## Build and reach the local server {#build}
 
@@ -35,4 +35,4 @@ A 1080x1920 canvas in the app's own colours: a headline and one short line on to
 
 ## Uploading {#upload}
 
-Play's asset slot keeps files in the order their uploads finish, not the order picked. To reorder, remove them from the slot (not the library), then multi-select in the library panel in the wanted order and add.
+Play's asset slot keeps files in the order their uploads finish, not the order picked. To reorder, remove them from the slot (the library keeps them), then multi-select in the library panel in the wanted order and add.

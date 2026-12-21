@@ -8,7 +8,7 @@ The craft sensibility behind the rules in `SKILL.md`. Open it when the user asks
 
 Good taste is not personal preference. It is a trained instinct for seeing beyond the obvious and recognizing what elevates. Build it by studying great work and asking why it feels good.
 
-When building UI, don't just make it work. Study why the best interfaces feel the way they do: reverse engineer animations, inspect interactions.
+When building UI, go beyond making it work. Study why the best interfaces feel the way they do: reverse engineer animations, inspect interactions.
 
 ### Unseen details compound
 

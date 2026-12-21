@@ -1,7 +1,7 @@
 # Icons
 
-A page that names a tool shows that tool's real logo, in its own colours. Never draw a look-alike, never put a letter in a
-circle or a generic page glyph where a real icon exists. A fictional client's own mark is designed, never borrowed.
+A page that names a tool shows that tool's real logo, in its own colours. Where a real icon exists, it replaces a drawn look-alike, a letter in a
+circle or a generic page glyph. A fictional client's own mark is designed for it, and no existing logo stands in.
 
 `scripts/icons.mjs` is the one resolver. Pages, `diagram.js` and every other part read the SVG files it writes;
 nothing fetches, tints or judges an icon at runtime, and no page calls a CDN for an icon.
@@ -17,7 +17,7 @@ nothing fetches, tints or judges an icon at runtime, and no page calls a CDN for
 
 `si` is used for Google Docs, Sheets, Slides, Forms, Chat and Tasks, Calendly, Evernote, QuickBooks, Revolut and the
 console and game-store marks (PlayStation, Epic Games, Riot, Battle.net, itch.io, Roblox, EA, Ubisoft, Rockstar, Valve,
-CurseForge, Modrinth, GOG). Xbox and Nintendo are in no permitted set: name the console in type, never a drawn
+CurseForge, Modrinth, GOG). Xbox and Nintendo are in no permitted set: name the console in type, since no permitted set holds its
 mark; a game's store row is Steam, PlayStation and Epic Games (`apps --tag gaming`). The Google editors are in their brand blue, green and yellow; the Microsoft Office
 marks exist in no permitted source, so a Word, Excel or PowerPoint file card uses the file-type icon (`docx`, `xlsx`, `pptx`).
 
@@ -25,8 +25,8 @@ marks exist in no permitted source, so a Word, Excel or PowerPoint file card use
 records per mark is its own label, not a grant by the owner, and 37 of its Microsoft marks say "no express redistribution
 licence supplied". A press-kit download is not a path this skill takes. `brands:` ids now fail with a message that says so.
 
-Every mark is still its owner's trademark: nominative use only. Name tools the product really works with, never imply
-endorsement. The footer carries "Product names and logos are trademarks of their owners" and the site carries
+Every mark is still its owner's trademark: nominative use only. Name tools the product really works with, so the use stays
+nominative and implies no endorsement. The footer carries "Product names and logos are trademarks of their owners" and the site carries
 `icons-credits.json` (file, set, source with the commit, licence, trademark flag, the brand's site).
 
 ## Commands
@@ -51,7 +51,7 @@ as `icons.mjs` printed it.
 ## Which one
 
 - Brand or file type: the colour icon, from the curated list first (`logos`), a `si` mark only where the list says so.
-- Interface glyphs (search, arrow, check, a feature point): `ui:` only, never a second line set. A glyph is an inline svg and takes the text colour.
+- Interface glyphs (search, arrow, check, a feature point): `ui:` only, as the one line set. A glyph is an inline svg and takes the text colour.
 - One-colour (`--mono`) is better in a row of customer logos, in footer social links, and where a brand has no colour version.
   A multi-tone mark keeps its detail in one colour: its paper-coloured parts are cut out of the silhouette instead of filling solid.
 - Black marks (GitHub, Apple, X) carry `ic-ink`: icon.css turns them white on a dark ground. A wordmark-only logo (Stripe, NVIDIA, Go)
@@ -65,7 +65,7 @@ recoloured, but a block of violet breaks the palette. By the share of coloured f
 
 - Half or more (Stripe, Twitch, Google Forms, Terraform, Datadog, ClickUp, Loom, Kotlin, C#, .NET, Bootstrap, ESLint ...): flagged
   `[violet]`. A tool the product really works with keeps its own colours: `fetch` or `scan` it with `--colour` (without it the mark
-  prints in the text colour, and a grey stand-in of a known logo is a fault). The violet ban covers the page's palette, never a third-party logo; `--mono` only for a row of customer logos.
+  prints in the text colour, and a grey stand-in of a known logo is a fault). The violet ban covers the page's palette and leaves a third-party logo as its owner drew it; `--mono` only for a row of customer logos.
 - Under half (Figma 20%, Google Drive 14%): printed as drawn; the real logo is what makes the page look official. `--mono` prints it in one colour.
 
 ## How they sit
@@ -80,5 +80,5 @@ Shapes: `fetch` crops a mark to its measured drawing (2% margin) and gives it a 
 `ic-wide` (over 1.8:1), `ic-land` (over 1.25:1), `ic-tall` (under 0.8:1: Google Docs, Figma). A tile sizes a landscape mark to 70% of its
 width and a portrait one to 68% of its height. The `file` set is not cropped on purpose.
 
-File cards, integration grids and "reads from" lists use real icons at 20 to 40px, never a grey box. A logo keeps its own
+File cards, integration grids and "reads from" lists use real icons at 20 to 40px in place of a grey box. A logo keeps its own
 proportions and colours.

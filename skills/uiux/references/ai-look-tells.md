@@ -43,7 +43,7 @@ Adapted from the anti-pattern lists in impeccable (Apache-2.0, `github.com/pbaka
 Cleaning tells off a screen leaves the template look underneath: grey page, Inter, white text, the brand colour on one button. A redesign names its direction first, in five short lines, before any pass:
 
 - **Product**: what it does and for whom, in its own nouns.
-- **Character**: two or three words for how it should feel. Clean, modern, sleek, minimal and premium do not count: they describe every template.
+- **Character**: two or three words for how it should feel. Pick words that fit this product alone, since clean, modern, sleek, minimal and premium describe every template.
 - **World**: where its colours, materials and references come from (the trade, the place, the customer's day).
 - **Moments**: the one or two places where the richness goes; everything else stays quiet.
 - **Signature**: the one element someone would remember it by.

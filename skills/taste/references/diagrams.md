@@ -9,10 +9,10 @@ kinds it suits (`types`: software, tech, gaming, product, service); `demo.html` 
 
 - A diagram, when the point is how things connect (the layout table below gives each shape).
 - A UI fragment (`assets/ui`), when the point is what the user sees or does: a drafted reply, a
-  calendar, a dashboard. Never a diagram of a screen.
+  calendar, a dashboard. A screen is drawn as a UI fragment.
 - One diagram a section, two a page at most (tech; a product or service page one, held still). A
   place page has none. On a gaming page a diagram shows a system of the game (matchmaking, saves,
-  stores), never in place of the game's own pictures.
+  stores), beside the game's own pictures.
 
 ## Pick a layout and a preset
 
@@ -50,10 +50,10 @@ A spec that does not parse logs a `console.error` and leaves only the names it c
 
 - A tool by its name (Gmail, Zendesk), a step by its result (Reply drafted, Label printed), a place by its city. One to three words.
 - Real-looking numbers in `meta` (2,481, 14 ms).
-- No jargon nodes ("Orchestration layer", "AI engine"): the core is called what the product calls it.
+- Plain nodes in place of jargon ("Orchestration layer", "AI engine"): the core is called what the product calls it.
 - Up to 8 spokes, up to 12 nodes in a card. Crowded means it should be a list.
 - No caption under the diagram. The card title says what it shows; `alt` in the spec says it for screen readers.
-- Tool marks in their own colours, never a letter in a circle. A core without an icon is a pill with its name.
+- Tool marks in their own colours, in place of a letter in a circle. A core without an icon is a pill with its name.
 
 ## The builder page (the tool for building one fast)
 
@@ -81,7 +81,7 @@ moves the folder.
 - A diagram card's pulse is its own loop (not one per card group). The program is laid out as a ripple: each spoke, branch or route
   starts a beat after the one before it (0.24 to 0.5 s, the stagger), and the whole program is then fitted to ONE cycle of 3.2 s
   (`"motion": {"cycle": 2.5..4}`), the lines fading in the rest. `d.T` is always 2.5 to 4 s. It repeats.
-  Below the hero two loops never share a screen: beside a looping fragment one of the two holds (`motion.md`).
+  Below the hero one loop plays per screen: beside a looping fragment one of the two holds (`motion.md`).
 - It restarts from its first beat when the pointer enters the card (mouse and pen) or focus moves into it by keyboard.
 - It runs only on screen. On a phone (under 640px) and under reduced motion it holds one still, the busiest moment; `"pulse": "none"`
   holds it too. `data-dg-still` holds it by hand and plays it while the pointer is on the card. `data-ui-still` does not hold a

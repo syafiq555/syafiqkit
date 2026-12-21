@@ -24,7 +24,7 @@ The engine does not scroll a page, so this route records one: `templates/website
 
 ## Several design options {#options}
 
-When the viewer picks between options, use one rig for all of them: same ground, frames, stops, timing, captions and track, so only the design differs. Name each option by what it looks like ("Big photo", "Price list"), never by internal letters, and keep the same words and prices in every option, so the choice is about design, not copy. Check each option's frame sheet for a stop that flatters one option (a better crop, a richer section) before rendering.
+When the viewer picks between options, use one rig for all of them: same ground, frames, stops, timing, captions and track, so only the design differs. Name each option by what it looks like ("Big photo", "Price list") in place of internal letters, and keep the same words and prices in every option, so the choice is about design, not copy. Check each option's frame sheet for a stop that flatters one option (a better crop, a richer section) before rendering.
 
 ## Adapting the template {#adapting}
 

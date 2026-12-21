@@ -8,7 +8,7 @@ Nesting is a supported capability rather than an accident: a subagent may spawn 
 
 ## The rule
 
-**Spawn agents to gather, never to do your job.** A child is for a slice of retrieval you don't want in your context: find every caller of X, read these nine files, sweep the sibling repo. It is not for the judgment you were dispatched to perform. If the child's task description could be mistaken for your own — same verb, same object, same scope — you are relaying rather than reviewing, and no one downstream can tell.
+**Spawn agents to gather, and do your job yourself.** A child is for a slice of retrieval you don't want in your context: find every caller of X, read these nine files, sweep the sibling repo. The judgment you were dispatched to perform stays with you. If the child's task description could be mistaken for your own — same verb, same object, same scope — you are relaying rather than reviewing, and no one downstream can tell.
 
 For most agents that means `Explore` and nothing else. `Explore` itself is the deliberate exception: nesting is its designed behaviour, since a multi-target sweep genuinely partitions into independent searches.
 
@@ -30,7 +30,7 @@ Re-delegation produces a real report through a plausible path, so every signal a
 - **The dispatcher's own instructions are the first casualty.** A prompt clause like *verify each premise against the code and name file:line* binds the agent you dispatched. What reaches the child is that agent's paraphrase, and the paraphrase is where a verification requirement quietly becomes a topic. You get file:line citations gathered under a brief you never wrote.
 - **It manufactures false corroboration.** A premise you supplied, restated by a child and relayed by a parent, arrives looking like an independent finding that two agents agree on. Convergence is evidence only about what neither of them got from you.
 
-**Tell:** the child's task description restates the parent's, rather than naming a slice of it. In a rendered agent tree that reads as one nested line — `product-reviewer (Scope worklist) └── product-reviewer (Scope Next Steps worklist)` — and is easy to walk past as ordinary fan-out.
+The sign is a child whose task description restates the parent's, rather than naming a slice of it. In a rendered agent tree that reads as one nested line — `product-reviewer (Scope worklist) └── product-reviewer (Scope Next Steps worklist)` — and is easy to walk past as ordinary fan-out.
 
 ## Writing the constraint
 

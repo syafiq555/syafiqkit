@@ -18,18 +18,18 @@ colours and never move (rule 7, MO-57; `sections-library.md` logo-row).
   dither object, a filled headline or stat, the globe, the avatar ring, the logo light, the progress
   light, the prompt glow, the edge-glow plan, `fx-spotlight`, and `fx-button`'s fill (on the one
   primary call to action, or one pair, fading in on hover or focus). It sits in the hero or the one
-  `[data-visual]` frame, or serves a dealt moment in its own section; never beside a live hero
+  `[data-visual]` frame, or serves a dealt moment in its own section, away from a live hero
   ground. Painted panels in a 2x2 are card grounds drawn still, not the effect.
 - **One pointer effect a page:** `fx-button`, `fx-spotlight`, a turning object, or a hover or liquid
   moment (`moments.md`), never two. The street map and a photograph are content, not effects.
 - Everything else stays **quiet**: a search glow only while focused, one ring on the recommended
   plan, chips with a still grain. **One lit border a page** (`fx-prompt` or `fx-pricing`).
 - A glow only on a dark ground, once, behind the key object in the hero or `[data-visual]`, still,
-  never spilling onto text or round a button. One-shot transitions (a tile flip, a melt, a crack)
+  kept off text and clear of any button. One-shot transitions (a tile flip, a melt, a crack)
   only once, on a click or as a hero reveal, inside the `[data-visual]`; scroll-driven only as a
   dealt section moment. Ray marching only in a dark hero, at half resolution; halftone and dither
   only as a still ground, never on a photograph.
-- Nothing moves with scroll; a card never moves by itself. Motion lives inside a visual: a pointer
+- Scroll moves nothing, and a card holds still on its own. Motion lives inside a visual: a pointer
   clicking in a UI window, rotors that spin up under the pointer, a seat that swivels after it.
 
 ## Cost: light enough for a laptop's integrated GPU
@@ -41,8 +41,8 @@ A laptop's graphics chip shares about 2 GB with everything else; too many live c
 - **Stills render once.** An effect that does not move (speed and drift 0) goes through `still()` in
   `shared.js` (or `fill(el, id, { still: true })` for type): drawn once as it nears the screen,
   copied into a plain picture, its context freed. Stills draw one after another, so they never hold
-  more than one context at a time. Never leave a still effect mounted with its frame loop running,
-  and never give a still to a pause button (Play would start its loop).
+  more than one context at a time. Stop a still effect's frame loop once it is drawn,
+  and leave a still off the pause button (Play would start its loop).
 - **Screenshots wait for the stills.** On a CPU renderer each still takes about a second (a new
   context, its shader compiled, one frame), so a screen captured a fixed time after a scroll catches some blank and a panel cut by two screens comes out half lit. While stills near the screen have no
   picture yet, `<html data-cx-baking="n">` says how many. A screenshot must wait until it is gone;
@@ -66,7 +66,7 @@ ground and one UI window that runs out through the panel's bottom edge.
 
 - Ground: `painterly-landscape` (default) or `grain-gradient`, still, drawn once as pictures (the
   cards hold no context at rest).
-- A landscape is a picture, so it takes a natural light near the page, never one hue over everything.
+- A landscape is a picture, so it takes a natural light near the page, its hue varying between panels.
   Each panel names its light in `data-cx-scene` and its composition in `data-cx-params` (horizon,
   side, slope), so no two panels look alike:
   - `day`: a pale sky over hills that step down to a near slope; graphite hills under a warm accent,
@@ -107,16 +107,16 @@ picture or the visual of one split section.
 - Only an object the product really is or sells, on a tech page (a drone, a camera, headphones as
   hardware). One per page, with no caption under the stage: the section
   heading or copy says what it is and gives one real fact from the client.
-- A product none of the four fits gets its own photographs or a render from `assets/objects`, never
-  the nearest of these four and never mood stock in its place.
+- A product none of the four fits gets its own photographs or a render from `assets/objects`, in place of
+  the nearest of these four or mood stock.
 - The print is the render to use. `data-cx-render="studio"` (the same form as a smooth shaded render)
   is not for pages yet: at one sample per CSS pixel its edges stair-step, and next to a real product
-  shot its forms read as toys. Never pick it for a shop or a product page; use the print, or the
+  shot its forms read as toys. A shop or a product page takes the print, or the
   client's own photographs.
 - Under reduced motion it is one still picture with no context and no pause button; without WebGL a
   line drawing of the same object, its accent part filled.
-- It is a drawing of the product, never a filter: no photograph is ever dithered, halftoned or
-  printed (in testing: a halftone over the hero photograph read as broken and low-res at every width).
+- It is a drawing of the product, not a filter: every photograph stays undithered, unhalftoned and
+  unprinted (in testing: a halftone over the hero photograph read as broken and low-res at every width).
 
 ## Street map of the place (`fx-map`)
 
@@ -132,33 +132,33 @@ colours: the judges marked a contour pattern standing in for a map as a fake dra
   150 m to 1.6 km away) or `--from lat,lon --from-name` adds the walk with its minutes at 80 m a minute. Paste the JSON inline
   (`<script type="application/json" class="cx-map__data">`) or name the file in `data-cx-map`.
 - The part fits the pin, the walk and both names into the free part of the frame (right of the card
-  from 900px of width; under 900px the card sits below and the map keeps the whole width), never
-  closer than about 1 m a pixel; names go on the side the walk does not leave by (above or below on a
+  from 900px of width; under 900px the card sits below and the map keeps the whole width), at a
+  scale of about 1 m a pixel or coarser; names go on the side the walk does not leave by (above or below on a
   phone). Street names show only where they fit their street and clear every other label.
 - Light pages: white streets with a hairline casing on a land one step darker than the page. Dark
   pages: lighter streets on a land one step lighter. Water and parks keep a natural blue and green
   mixed into the land (natural colour, like the `meadow` landscape).
 - Pointed at, or its directions link focused, the walk is drawn from the station to the door and the
   pin's halo answers once. Nothing moves at rest or on scroll.
-- Drawn only for a street the brief gives; the pin sits on the street line, never on a building;
+- Drawn only for a street the brief gives; the pin sits on the street line, clear of buildings;
   the card says the walk in words ("5 minutes on foot from The Shore tram stop") and names street and
   district only (`copy.md`, Contacts). Get directions opens
-  `https://www.openstreetmap.org/search?query=<street>+<district>`, never coordinates or a route
+  `https://www.openstreetmap.org/search?query=<street>+<district>`, a search by street in place of coordinates or a route
   link. On a place, and on any other page of kind other, it is baked with `--from none` (no walk, no
-  minutes chip) and nothing moves. The coordinates go only to the bake, never onto the page. The
-  OpenStreetMap credit ("Map data © OpenStreetMap contributors") joins the footer's one credits line,
-  never on or under the map.
+  minutes chip) and nothing moves. The coordinates go only to the bake and stay off the page. The
+  OpenStreetMap credit ("Map data © OpenStreetMap contributors") joins the footer's one credits line
+  and stays off the map.
 - No network at build time, or a street the brief does not give: no map; the visit shows its
-  photograph. Never ship a contour or dot fallback as a map.
+  photograph in place of a contour or dot fallback.
 
 ## A photograph with copy (`fx-photo`)
 
 - The client's photograph in its natural colour, the copy on its calm, dark corner (white type, no
   scrim); in a link it zooms 1.02 to 1.03 inside its frame
   (`motion.md`). Words on a photograph only in the hero and one band a page, never on a place.
-- No filter over it: no halftone, dither, dissolve, print, duotone or blur (`data-cx-grade` stays
+- It stays unfiltered: halftone, dither, dissolve, print, duotone and blur are all off (`data-cx-grade` stays
   off).
-- The photographer's credit goes in the page's one footer credit line, never under the picture.
+- The photographer's credit goes only in the page's one footer credit line.
 - It takes no dealt effect: its `effects` list is empty on purpose and `data-cx-effect` is ignored.
   No WebGL and nothing at rest; under reduced motion the zoom is off.
 
@@ -166,7 +166,7 @@ colours: the judges marked a contour pattern standing in for a map as a fake dra
 
 - `still(el, id)`: an effect that does not move, drawn once and kept as a picture (see Cost).
 - `fill(el, id)`: the glyphs of `el` (or its `[data-fill]` parts) show the effect. The overlay sits
-  next to `el`, never inside it, so the text and HTML stay clean. `{ still: true }` for a still fill.
+  next to `el`, outside it, so the text and HTML stay clean. `{ still: true }` for a still fill.
 - `windows(host, targets)`: one canvas seen through many shapes (chips, bars, cards).
 - `cx-ring`: a host shown only in its padding, a 1.5px border of the effect.
 - `cx-glow`: a host blurred into a soft light behind one object.
@@ -209,8 +209,8 @@ colours: the judges marked a contour pattern standing in for a map as a fake dra
 - **Inside small shapes** (chips, pills, bars): `grain-gradient` with still grain, low contrast. No
   silk, glass or metal sheen in a pill or a bar.
 - **Inside data:** a plain accent fade under a line (the chart default) or a still `ruled-grounds`;
-  bars take a still, low-contrast `grain-gradient`. Never an effect that draws its own grid or moving
-  traces over a chart, and never `halftone-screen` in a chart area (its tone runs across the frame,
+  bars take a still, low-contrast `grain-gradient`. A chart takes effects that add no grid or moving
+  traces of their own, and a chart area takes `ruled-grounds` in place of `halftone-screen` (its tone runs across the frame,
   so half the area goes empty).
 - **A map** (`fx-map`) is the baked streets, never an effect, and has no fallback ground.
 - Each part keeps a table of params per effect it takes and passes only that effect's own: one
@@ -239,5 +239,5 @@ and a green mixed into the land). Never violet or lavender.
 Link `system.css`, `components/base.css` and the part's `component.css`, paste its markup, then
 `const part = init(root)` from its `component.js` (`part.destroy()` to remove). Text, controls and
 data stay real HTML; the effect is the picture or the light on them. Replace every number, name and
-the stand-in photograph with the client's own; a figure the brief does not give is left out, never
-invented and never tagged "sample" (`copy.md`).
+the stand-in photograph with the client's own; a figure the brief does not give is left out, and every figure shown is the
+client's own, with no "sample" tag (`copy.md`).

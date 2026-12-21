@@ -15,14 +15,14 @@ Render two or three options, score them, and let the user pick.
 
 ## Build options in the app's own mail pipeline {#real-pipeline}
 
-Render each option through the renderer the app's real emails use, never as standalone HTML (Laravel: a copy of the mail theme CSS per option plus temporary Markdown views, rendered with `Markdown::theme(<copy>)->render(<view>)`). That pipeline inlines CSS and wraps the layout as a send does, so the pick is what ships. After the pick, delete the losing views and theme copies and move only the winner's classes into the real theme file.
+Render each option through the renderer the app's real emails use, in place of standalone HTML (Laravel: a copy of the mail theme CSS per option plus temporary Markdown views, rendered with `Markdown::theme(<copy>)->render(<view>)`). That pipeline inlines CSS and wraps the layout as a send does, so the pick is what ships. After the pick, delete the losing views and theme copies and move only the winner's classes into the real theme file.
 
 ## Email-safe rules {#email-safe}
 
 Email clients render a small, uneven CSS subset: write for the weakest in use.
 
-- Layout in tables; styling as classes in the theme file, which the renderer inlines. No `style=` attributes or `!important` in the views, and no colour outside the theme file.
-- Facts, figures, dates and buttons as live text, never in an image: many clients block images.
+- Layout in tables; styling as classes in the theme file, which the renderer inlines. Views stay free of `style=` attributes and `!important`, and every colour lives in the theme file.
+- Facts, figures, dates and buttons as live text, since many clients block images.
 - Give grid cells explicit `width` attributes. Two cells at 50% squeeze a gap cell between them to nothing, so the cards touch (measured: 46% / 8% / 46% holds).
 - A full-width row inside a two-column table needs `colspan`, or it fills one column and the rest sits empty.
 - Short product names need `word-break: normal`: an inherited `break-all` splits a word such as "multipack" mid-word at 375 px.
@@ -32,7 +32,7 @@ Email clients render a small, uneven CSS subset: write for the weakest in use.
 
 **Check every block against the rule that decides whether the reader can act on it.** A "spend your points" email showing sale or flash-deal items invites a purchase the points cannot pay for when checkout excludes promoted lines: read the eligibility rule in the code before choosing what a deals block shows (08/12/2026: both reviewers caught flash deals in a points-expiry email; the fix showed regular-price picks).
 
-Live blocks (deals, picks) are fetched when the email renders and cached across a batch, never per recipient, and a failed fetch drops the block rather than the email. Facts that age, such as "N days left", are computed at delivery from a stored date, so a retried send never shows a stale count.
+Live blocks (deals, picks) are fetched when the email renders and cached across a batch (one fetch serves every recipient), and a failed fetch drops the block and keeps the email. Facts that age, such as "N days left", are computed at delivery from a stored date, so a retried send never shows a stale count.
 
 ## Render to a picture {#render-to-picture}
 
@@ -40,5 +40,5 @@ Live blocks (deals, picks) are fetched when the email renders and cached across 
 2. Replace the app-URL logo (`http://<app>/brand/...`) with a `file://` path, or the capture shows a broken image.
 3. Screenshot with Playwright at 375 and 1280 wide, `fullPage: true`, `deviceScaleFactor: 2`, and open both captures.
 4. Compare options side by side: `../scripts/contact-sheet.mjs`.
-5. A copy for a client carries the sender's branding per the user's own client-files rule (for TSB, a "Prepared by" strip with the logo under the email). It uses the client's agreed figures, never demo-data rates.
+5. A copy for a client carries the sender's branding per the user's own client-files rule (for TSB, a "Prepared by" strip with the logo under the email). It uses the client's agreed figures in place of demo-data rates.
 6. Shared by link: replace the file in place when the email changes, so the client's link shows the latest version.

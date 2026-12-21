@@ -5,7 +5,7 @@
 Absorb the three judgment-shaped rules from 📖 `../../_shared/references/writing-style.md` (capture filter, prose-vs-value, mechanism-not-trip-wire). Then apply these as you draft:
 
 - **Rows ≤2 sentences**: State the constraint + the single reason it exists. ≤1 parenthetical per sentence.
-- **No session storytelling**: Never state how the mistake happened or how many times. The rule is the constraint, not its history.
+- **Write the constraint, not its history**: the rule is the constraint, so how the mistake happened or how many times it did stays out of the entry.
 - **One concrete example max**: One symptom string or code snippet — multiple instances of the same failure add length, not clarity.
 - **Corrections need verification**: An entry asserting a doc, an agent, or a prior session got something wrong lands in a team-visible file and is read as settled forever. Verify before writing: if a single command settles it (run it); if not, state the observation, not a verdict.
 - **Pair every prohibition with an alternative**: "don't X" needs "do Y instead".
@@ -22,7 +22,7 @@ A reader not told the command can work one out; they cannot recover from a confi
 
 ### Shape by signal type
 
-On first capture, default to plain statement-of-fact prose — no trigger phrases, no prescribed sequences. Never write `⚠️` into any entry, at any refinement stage — lead with the bolded claim itself; the mechanism-plus-Tell shape carries the weight the emoji would have decorated. Reserve the imperative shape (`**Never X**`) for the "Violations → Escalate" path, after a rule has already been violated. A `**Never X**` entry with a carve-out means the imperative shape came back where prose was cleaner; it marks a repeat violation, not a first discovery.
+On first capture, default to plain statement-of-fact prose — no trigger phrases, no prescribed sequences. Lead every entry, at any refinement stage, with the bolded claim itself in place of `⚠️`; the mechanism-plus-Tell shape carries the weight the emoji would have decorated. Reserve the imperative shape (`**Never X**`) for the "Violations → Escalate" path, after a rule has already been violated. A `**Never X**` entry with a carve-out means the imperative shape came back where prose was cleaner; it marks a repeat violation, not a first discovery.
 
 - **Gotchas / Guidance**: apply the test above.
 - **Behavioral corrections**: the same test applies — if the correction is "you reached for the wrong thing, here's why", that's reasoning and belongs in prose. `❌ NEVER | ✅ ALWAYS` earns its place when the correction is a bare swap with no reasoning worth stating (this command, not that one). Either way, compare against specific past actions rather than general principles.

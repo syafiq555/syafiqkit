@@ -1,8 +1,8 @@
 # Copy tells
 
 What makes website copy read as model-written, with the fix for each. Dated November 2026: the tells
-move with every model generation, so learn why each one reads as a model and do not just memorise the
-list. One tell proves little; clusters and repetition are the signal. `scripts/copy-lint.mjs` counts the
+move with every model generation, so learn why each one reads as a model, since a memorised
+list goes stale. One tell proves little; clusters and repetition are the signal. `scripts/copy-lint.mjs` counts the
 ones that can be counted; its id is in brackets.
 
 Severity: **ban** (one is a tell), **cap** (fine once, a tell when repeated), **context** (counts only
@@ -11,7 +11,7 @@ beside other tells).
 ## Why it happens
 
 The odd true fact gets replaced by a claim that fits any business. So the specific has to
-come from the input (the brief, the client's words), never from style rules; and every rule that bans a
+come from the input (the brief, the client's words), which style rules cannot supply; and every rule that bans a
 habit needs a positive move beside it, or the model reaches for the nearest substitute.
 
 ## First generation: the old tells (mostly avoided now; still checked)
@@ -96,7 +96,7 @@ habit needs a positive move beside it, or the model reaches for the nearest subs
 - **Microcopy left unwritten.** A hand-tuned hero over a stock form error and a stock thank-you. Fix:
   write them in the register (`copy-moves.md`).
 - **Process talk** [copy-reveal]. "This section shows", "Below, you'll find", "Here are 3 reasons",
-  "We've added". The page never talks about itself or about how it was built.
+  "We've added". The page talks about its subject, leaving itself and how it was built out of the copy.
 - **The stale year** [copy-stale-year]. A copyright line older than this year.
 
 ## Over-correction: what the rules themselves produce

@@ -123,8 +123,8 @@ waiver, the first WARNs. `--quick` (the checker at 1440 and 390, the layout chec
 - **When the user ends it.** Only when the user tells you to stop, or to ship the page as it is:
   `gate.mjs --done "<what they said>"` (12+ characters) closes the build with their words: status
   `done` in `gate.json`, `build.json` renamed to `build.done.json`, every later finish allowed. Its
-  last line is `GATE: DONE (...)`; put it, their words and the open FAILs in the report. Never for
-  your own call that the page is good enough: that is what the rounds are for.
+  last line is `GATE: DONE (...)`; put it, their words and the open FAILs in the report. Your own
+  call that the page is good enough belongs to the rounds, so use it only on the user's word.
 - **It never traps an agent.** Every block is counted in `.taste-skill/gate-blocks.json`, which `--start`
   never clears; past the rounds plus 4 blocks for one build (the blocks before the first run by hand
   have that many of their own), or 30 in 6 hours in the folder, every finish is allowed. No page, a framework shell, or checks that crashed or ran past 9.5 minutes block once with

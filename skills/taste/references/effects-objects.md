@@ -12,14 +12,14 @@ Thirteen objects in three families and one builder; each family's README is the 
 
 ## When to use one
 
-- **One strong object moment a page.** Never beside a second effect or over a moving ground.
+- **One strong object moment a page.** Keep it alone: no second effect beside it and no moving ground under it.
 - **Place, service and every page of site-kind other** (cafe, guesthouse, shop, studio, clinic,
   product brand): no object, print or scene; plain photographs lead. House rule: shader
   effects only where the trade has a technical subject. The one exception is below: a product
   whose brief asks for 3D shows its own render.
 - **Product with photographs**: the photograph leads.
 - **Any physical product without photographs** (a lamp, a chair, a bike, a stroller, a robot arm),
-  of site-kind other or tech: **photographs first, never a render by default.** The client's own
+  of site-kind other or tech: **photographs first, a render only on the brief's ask.** The client's own
   photographs, a cut-out or a CAD view the brief supplies; else stand-in photographs of the same
   kind of thing found with `photos.mjs search` and listed in the report (`photos.md`, A product
   without photographs; `sections.md`, Product). In testing, a cargo bike's page that never showed
@@ -29,24 +29,23 @@ Thirteen objects in three families and one builder; each family's README is the 
   product that exists only as a model): `assets/objects/product-render` composes this product from
   a JSON spec of its own parts, sizes and materials (Product renders, below) and it leads the hero
   (`deal.mjs --type product --has object`, hardware adds `--kind tech`), then whole in at most two
-  more sections, each a different view, big in its frame, never in a grey panel; close-ups of its
+  more sections, each a different view, big in its frame, on the section's own ground and not in a grey panel; close-ups of its
   parts carry the others (Views, below; `sections.md` section 1, One object, and Product). It is
   the product's picture, not an effect: on the page's flat ground or the lit ground on tech, stills
   by default, live only when asked (`data-product-mode="live"`), at most one live context, no
   print, no shader ground or moment beside it on site-kind other, no props unless a headline's
-  promise needs one. Never an object of another kind (a wheel is not a bicycle), a drawn SVG, a
+  promise needs one. It is never an object of another kind (a wheel is not a bicycle), a drawn SVG, a
   model of loose primitives the helper did not compose, mood stock or another maker's product. A
-  curved shell is composed of rounded boxes, cylinders and fillets at its real measurements; never
-  a `split` hero holding only an order form, never an effect in its place.
+  curved shell is composed of rounded boxes, cylinders and fillets at its real measurements; the render is the hero, and a `split` hero holding only an order form or an effect never stands in for it.
 - **A game without art files**: its hero is the game's name set large over a stand-in photograph of
   its setting (`deal.mjs --type software --kind gaming --has setting`, the `photo` hero), its world
   section the widest of those photographs full bleed; an effect may sit in a section of its own,
-  never replace the key art (`sections.md`, Gaming). A render of its hero object or world only when
+  with the key art kept as the hero (`sections.md`, Gaming). A render of its hero object or world only when
   the brief asks for 3D.
 - **Software, AI, games with art**: a print object as a print on the card it is about (a globe for
   regions); a game's own world object for `fixed-hero-object` (`scenes.md`).
 - **Photo prints and the photo scenes** print a photograph, and no page prints, dithers or grades a
-  photograph (`photos.md`, `effects-usage.md`): they stay in the kit's gallery, never on a page.
+  photograph (`photos.md`, `effects-usage.md`): they stay in the kit's gallery, off every page.
   `product-turntable` (a generic form, no photograph) is a technical product's object only when the
   form is its own.
 
@@ -65,7 +64,7 @@ only; `data-scene` here is not a big scene, which is `data-big-scene`, `scenes.m
   palette }`; photo prints and scenes `{ src, params, palette }`. Controllers have `pause()`,
   `resume()`, `setPalette()`, `destroy()`.
 - **Placement** (print objects): `card` large, cut by the bottom-left edge; `tile` whole, low in a square
-  tile; `hero` right of centre in a wide frame. Never centred dead. Photo prints and scenes fill their
+  tile; `hero` right of centre in a wide frame, off dead centre. Photo prints and scenes fill their
   box: give it an aspect ratio.
 - **Palette**: the tokens `--bg`, `--surface`, `--ink`, `--muted`, `--accent`, or that object. After a
   theme switch call `setPalette(null)` (photo prints: `setPalette(fx.readPalette(el))`). The globe's sea
@@ -87,7 +86,7 @@ the parts that ask for it); `auto.js` mounts it; `make-posters.mjs` checks the s
 posters and stills. The README beside them is the full contract; `views.html` shows the three worked
 specs in `specs/` (`city-bike` 64 parts, `desk-lamp` 19, `robot-arm` 28) in every view, a scene each
 and two colour switches (`?only=bike|lamp|arm`, `?mode=still|live`); `demo.html` the turntable. Copy
-their format, never ship one as the client's product.
+their format, and never ship one as the client's product.
 
 ### Mount
 
@@ -148,15 +147,15 @@ fills the place's share: no canvas and no WebGL on the page. **Stills by default
 asked (`data-product-mode="live"`), at most one live context:** `auto` (the default) shows the still
 (run `make-posters.mjs` first: with no still made it would turn), `image` the still only, `still`
 rendered once at the frame's size and kept as an `<img>`, its context freed, `live` the turn. A close-up (`detail-*`, `detail:<part>`) keeps the sides where the rest
-of the product runs off at or past the frame's edge (the frame clips it), never a hard cut inside.
+of the product runs off at or past the frame's edge (the frame clips it), with no hard cut inside.
 By script: `(await loadProduct(url)).mount(el, { place, view, scene, color, mode })`; the controller
-adds `setView(v)`, `setScene(s)`, `setColor(id)` (a page's swatches use `data-product-swatch`, below, never this), `ready()`. **What a frame tells** checkers and
+adds `setView(v)`, `setScene(s)`, `setColor(id)` (a page's swatches use `data-product-swatch`, below, not this), `ready()`. **What a frame tells** checkers and
 tests: `data-product-mode`, `data-product-state` (`image` | `still` | `live` | `poster`),
 `data-product-view`, `data-product-color-shown`, and `window.__tpProduct` `{ stills, images, live,
 freed }`; only `live` counts in `window.__tpGl`, and canvases inside a `[data-product]` frame are the
-product's own render, never an effect.
+product's own render, not an effect.
 
-**Big:** a render is transparent, so it stands on the section's ground at anchor scale, never in a
+**Big:** a render is transparent, so it stands on the section's ground at anchor scale, without a
 grey `.panel`: the place's fill is 0.84 to 0.9 of the frame (`size` 0.3 to 1.2 overrides it); in
 the hero and one more section the product's long side is 80 to 100% of its frame, or a `detail:`
 view runs it off the edges; in the `product` hero its widest view spans 80% or more of the wrap
@@ -166,8 +165,8 @@ has that colour) and `value="<colour id>"`; on click or change the frames swap t
 and a button group keeps one `aria-pressed`. No script of the page's own; or
 `frame.dispatchEvent(new CustomEvent('product:set', { detail: { color } }))`, or set
 `data-product-color`. Every colour offered shows once on the page. A still counts as the
-render: one picture per view and colour (its `-half` file only in that picture's `srcset`), never
-the same view twice on a page in two sizes.
+render: one picture per view and colour (its `-half` file only in that picture's `srcset`), so
+each view appears once on a page, in one size.
 
 ### The spec
 
@@ -262,16 +261,15 @@ leaves out the file lines.
 - **It cannot**: text or logos on the product, transparent glass, cloth that drapes, a freeform
   organic shell (a shoe, a car body, a face, a creature), anything thinner than about a texel (it
   is thickened). Those need the client's photographs or renders; a game composes its machines,
-  buildings and props, never a character. A hard device shell (a drone, a camera, a sensor) is
-  rounded boxes, cylinders and fillets at its real measurements, never a reason for a `split` hero
-  with only an order form.
+  buildings and props, and its characters come from the client's art. A hard device shell (a drone, a camera, a sensor) is
+  rounded boxes, cylinders and fillets at its real measurements, so the render leads where a `split` hero would hold
+  only an order form.
 - **Craft**: include the details that name the thing (a bike's spokes, chain, mudguards, saddle
   springs; a lamp's springs, knobs, cord; a robot's caps, seams, gripper pads; a barge's bollards,
   cables and lamps). Accent on the part a maker would paint; metals and rubber stay themselves.
   Check it at 1440 and 390 before it ships.
-- **Never** a product of another kind, never on a place page, never captioned or called a render,
-  model or illustration on the page; it is the thing's picture, not an effect (on tech an effect
-  may sit behind it, never beside it as a second beat).
+- **Keep it to** the product's own kind, off place pages, and uncaptioned (no "render", "model" or "illustration" label on the page); it is the thing's picture, not an effect (on tech an effect
+  may sit behind it, and never beside it as a second beat).
 
 ## GPU cost
 
@@ -287,11 +285,11 @@ tab; one still frame under reduced motion.
 
 ## Never
 
-- **Captioned.** No line under a render or print explaining or apologising ("made in code", "a
-  stand-in"). The heading says what the thing is; credits go in the footer.
+- **Captioned.** A render or print carries no line under it explaining or apologising ("made in code", "a
+  stand-in"); the heading says what the thing is and credits go in the footer.
 - **Animated on scroll,** except inside the dealt big scene (`fixed-hero-object`,
   `object-through-giant-type`). Elsewhere only its own slow turn, the pointer and a click.
-- **Over the hero photograph**, or in place of the client's photographs.
+- **Over the hero photograph**, or in place of the client's photographs (they lead).
 - **Empty.** A failed shader or missing WebGL leaves its poster. After a shader change run
-  `_print-core/lint-glsl.mjs` and `_scenes/lint-glsl.mjs`: no GLSL ES reserved words as names. A
+  `_print-core/lint-glsl.mjs` and `_scenes/lint-glsl.mjs`: names avoid GLSL ES reserved words. A
   product spec: `product-render/make-posters.mjs` (the check and the posters in one).

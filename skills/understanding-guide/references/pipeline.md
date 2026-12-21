@@ -2,7 +2,7 @@
 
 Every step below is a fan-out of haiku agents dispatched through `syafiqkit:haiku` (`Agent(subagent_type: "general-purpose", model: "haiku", ...)`), one agent per disjoint unit, all in one message. Each brief bans git verbs (`commit`, `push`, `stash`, `reset`, `checkout`, `clean`), tells the agent to do the work itself rather than re-dispatching, and names the one file it may write. Between steps the orchestrator verifies; the verification is the step, not a courtesy.
 
-The work folder is a sibling of the guide: `<home>/build/` holding everything below, `<home>/sources/` (or the folder the sources already sit in) and `<home>/guide.html`. `<home>` is where the reader's project keeps docs for this subject, never `~/Downloads`.
+The work folder is a sibling of the guide: `<home>/build/` holding everything below, `<home>/sources/` (or the folder the sources already sit in) and `<home>/guide.html`. `<home>` is where the reader's project keeps docs for this subject, in place of `~/Downloads`.
 
 ## 1. Inventory: one agent per source
 
@@ -11,7 +11,7 @@ Brief: read the WHOLE source in chunks (Read with offset/limit; long lines), tre
 2. one table row per distinct point, `| ID | Line | Type | Point | Quote | URL |`, IDs `S<n>-001`…, type one of `fact`, `inference`, `recommendation`, `decision-needed`, `risk`, `open-question`, `could-not-verify` (keep the source's own fact/inference labels), the strongest short verbatim quote, the URL it cites or "none", the line;
 3. cross-references to other sources or outside documents;
 4. 3-5 bullets on what makes the source hard for a reader with a small working memory;
-5. self-check: count rows, `wc -l` the file. "The source doesn't say" is a valid row; never invent a quote or URL.
+5. self-check: count rows, `wc -l` the file. "The source doesn't say" is a valid row; every quote and URL is copied from the source.
 
 Verify: open 3-5 cited lines per inventory yourself. Every agent's own "contradictions found" list is gold; carry it forward. Then normalise all inventories into `build/rows.json` with a script (the column order differs per agent; map per file, dedupe by ID, keep sub-rows). Count rows per source against each agent's claimed count. The generator reads `rows.json` as a list of `{"id": "S1-001", "report": 1, "line": "177", "type": "fact", "point": "plain words", "quote": "…", "url": "…"}`, where `report` equals that source's `n` in `guide.json`.
 
@@ -19,7 +19,7 @@ Also check every URL the sources cite: `curl -s -o /dev/null -w '%{http_code}' -
 
 ## 2. Topics: tag every row
 
-Define 6-10 topics by what the READER wants to know, not by source (in the worked example: "who holds the money", not "the Android report"), with one catch-all "about the sources" topic. One haiku per source tags each row `ID<TAB>primary<TAB>secondary`, same order, exact line count; the agent verifies with `diff <(cut -f1 in) <(cut -f1 out)`. Join by script and assert every row has a topic. Spot-read ~15 random tags.
+Define 6-10 topics by what the READER wants to know, across sources (in the worked example: "who holds the money", where "the Android report" would sort by source), with one catch-all "about the sources" topic. One haiku per source tags each row `ID<TAB>primary<TAB>secondary`, same order, exact line count; the agent verifies with `diff <(cut -f1 in) <(cut -f1 out)`. Join by script and assert every row has a topic. Spot-read ~15 random tags.
 
 Seven topics is a good ceiling for one sitting; merge the rest (a "wording" topic folds into whichever topic each point concerns).
 
@@ -57,7 +57,7 @@ Read every write-up. The two failures seen: an answer resting on a claim nobody 
 
 ## 4. Claim check: `verified-<family>.json`, one agent per source family
 
-Merge all topics' claims into `build/claims.json` and group by family (each rule-maker, each vendor, "our code and live pages", and "a source's own view"). Brief per family: fetch the PRIMARY text (the regulator's or vendor's own page or official PDF, not a law-firm summary and not the research report), find the exact sentence, return per claim `{"status": "confirmed | differs | not_confirmed", "quote": "verbatim, ≤ 50 words", "url": "the page fetched", "note": "≤ 25 plain words when differs or not_confirmed", "reached_via": "search | typed"}`. A failed fetch is evidence about that URL only: retry with a browser user agent, try one other official address, then `not_confirmed` with "COULD NOT RETRIEVE: <url>, <what happened>". Large pages: `curl` and grep the text rather than reading them whole. PDFs: download, `pdftotext`.
+Merge all topics' claims into `build/claims.json` and group by family (each rule-maker, each vendor, "our code and live pages", and "a source's own view"). Brief per family: fetch the PRIMARY text (the regulator's or vendor's own page or official PDF, in place of a law-firm summary or the research report), find the exact sentence, return per claim `{"status": "confirmed | differs | not_confirmed", "quote": "verbatim, ≤ 50 words", "url": "the page fetched", "note": "≤ 25 plain words when differs or not_confirmed", "reached_via": "search | typed"}`. A failed fetch is evidence about that URL only: retry with a browser user agent, try one other official address, then `not_confirmed` with "COULD NOT RETRIEVE: <url>, <what happened>". Large pages: `curl` and grep the text rather than reading them whole. PDFs: download, `pdftotext`.
 
 Claims about the reader's own system (code, config, live pages, task docs) the orchestrator checks itself with grep and file reads, status `code`, recording the exact line. A fact the reader's records only relay from a person (a figure a banker gave, written into a task doc) is not a document check: its note names whose word it is, or the label tells the reader a document was read when none says it. Claims that are a source's recommendation or reasoning get status `report` with a note saying whose view it is. Corrections go in `verified-overrides.json`, which the generator loads last and merges field by field, so an override carrying only a new `status` and `note` keeps the original quote and URL.
 
@@ -87,7 +87,7 @@ From a folder whose `node_modules` has Playwright: `node <skill>/scripts/check_g
 
 ## 7. After the reader starts reading
 
-The reader asks about a question by its number ("what does 3.2 mean?"). Answer from that question's claims; if the answer needs a fact the claims do not hold, check it against the primary source the same way as step 4. Then change the guide, not just the chat: reword the answer, add the point to `also`, or correct a claim, rebuild, and note the change in the subject's task doc. The guide is the record the reader comes back to, and a reply in chat scrolls away.
+The reader asks about a question by its number ("what does 3.2 mean?"). Answer from that question's claims; if the answer needs a fact the claims do not hold, check it against the primary source the same way as step 4. Then change the guide as well as the chat: reword the answer, add the point to `also`, or correct a claim, rebuild, and note the change in the subject's task doc. The guide is the record the reader comes back to, and a reply in chat scrolls away.
 
 Understanding is reached when the reader marks every topic "Got it" and says so. Only then do the decisions start, one topic at a time, each option carrying the confirmed evidence and its quote.
 

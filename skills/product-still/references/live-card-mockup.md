@@ -9,7 +9,7 @@ When the ask copies something the client or a teammate showed (a competitor's ti
 ## Capture the card {#capture-the-card}
 
 - Playwright script outside the repo. Scroll the whole page first, since cards below the fold render lazily.
-- Pick the card by its visible text (`Add <name> to cart`), not by a price: formatted prices carry a non-breaking space.
+- Pick the card by its visible text (`Add <name> to cart`) rather than a price, since formatted prices carry a non-breaking space.
 - Clone its `article` into a `position:fixed` overlay at card width (320 px at a 2x scale factor). A clone left in a carousel stretches to the carousel's height, and a sticky header lands on top of the shot.
 - Change the clone only where the proposal changes it (a frame background, an extra badge), then `locator.screenshot()` each variant.
 

@@ -16,7 +16,7 @@ Tool: **Pylint `too-many-arguments` (R0913)**. Usually already available if the 
 
 ## Procedure
 
-1. **Measure blast radius with the tool** (not grep — Python signatures wrap across lines too):
+1. **Measure blast radius with the tool** (Python signatures wrap across lines too, so grep undercounts):
    ```bash
    pylint <package>/ --disable=all --enable=too-many-arguments 2>/dev/null | grep -c 'R0913'
    ```
@@ -31,4 +31,4 @@ Tool: **Pylint `too-many-arguments` (R0913)**. Usually already available if the 
 
 - **Dataclass / Pydantic model** for cohesive args that travel together — the Pythonic parameter object.
 - **Keyword-only with defaults** (`def f(a, b, *, timeout=30, retries=3)`) — callers pass only what they need, order-independent.
-- Avoid 2+ boolean positionals — same argument-order hazard as every other language.
+- Keep boolean positionals to one — same argument-order hazard as every other language.

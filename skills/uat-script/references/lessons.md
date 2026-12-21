@@ -19,13 +19,13 @@ Measured on two client projects (a WooCommerce plugin's UAT, October to November
 
 ## Status and sign-off {#status}
 
-- A check a tester can run today is Not run, never Waiting, unless the client asked to hold it: a note leaving "Waiting" as their choice parked two runnable checks.
-- A sign-off tab was drafted and removed: the client accepts UAT by email. Per-module counts give the evidence without signature cells; ask before adding them.
+- A check a tester can run today is Not run; Waiting is for a check the client asked to hold: a note leaving "Waiting" as their choice parked two runnable checks.
+- A sign-off tab was drafted and removed: the client accepts UAT by email. Per-module counts give the evidence in place of signature cells; ask before adding them.
 - A tester can move a Status without writing a name or remark, so a change shows only in the Summary counts: compare those as well as the rows.
 
 ## Once testers are in the sheet {#testers-in-sheet}
 
-- **Never overwrite a tester's Status, Tester, Date or Remarks.** Read the sheet for their edits before every publish; a whole-sheet republish would have overwritten seven cells of unknown authorship.
+- **Never overwrite a tester's Status, Tester, Date or Remarks: their entries are lost (unenforced).** Read the sheet for their edits before every publish; a whole-sheet republish would have overwritten seven cells of unknown authorship.
 - A publisher that rebuilds a whole tab (Logins, Read me) from the build erases any column added by hand on the sheet, such as passwords. Before publishing, compare the tab's header row with the build's; a column you do not own means keep it or skip the tab.
 - For a few changed checks, write only their changed cells in your own columns; when rows are added, merge only the changed rows and append new ones at the tab's end.
 - A check marked Fail is answered in its Remarks, under the tester's line, in the team's colour, signed with the team name and date (not a person's), and its Status goes back to Not run, since testers don't read the tracker.
@@ -34,4 +34,4 @@ Measured on two client projects (a WooCommerce plugin's UAT, October to November
 
 ## Format research {#research}
 
-Checked 17/11/2026: no formal standard exists for UAT scripts. Shared practice is a requirement ID per check, an expected result specific enough that two testers reach the same verdict, tester and date, linked defects, and a sign-off step (TestRail on traceability, https://www.testrail.com/blog/requirements-traceability-matrix/). The Victorian Government's UAT guidance (https://www.vic.gov.au/test-product-or-service) uses pass, fail, inconclusive and test error, ranks defects blocker to trivial, stages sign-off, and warns that vendor-run testing is "extremely risky, and not acceptable". Status must never rely on colour alone (WCAG 1.4.1), which the text-valued status dropdown satisfies.
+Checked 17/11/2026: no formal standard exists for UAT scripts. Shared practice is a requirement ID per check, an expected result specific enough that two testers reach the same verdict, tester and date, linked defects, and a sign-off step (TestRail on traceability, https://www.testrail.com/blog/requirements-traceability-matrix/). The Victorian Government's UAT guidance (https://www.vic.gov.au/test-product-or-service) uses pass, fail, inconclusive and test error, ranks defects blocker to trivial, stages sign-off, and warns that vendor-run testing is "extremely risky, and not acceptable". Status needs a text value beside any colour (WCAG 1.4.1), which the text-valued status dropdown satisfies.

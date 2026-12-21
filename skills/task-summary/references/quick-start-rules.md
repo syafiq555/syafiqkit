@@ -1,6 +1,6 @@
 # Quick Start Section — Detailed Rules
 
-Place immediately after the `# Title` and before `## Overview`. **Rewrite on every update** (edit in place, don't append). On a contested doc, rewrite only your own lines (`../../_shared/references/contested-doc-sections.md`). The heading carries `{#quick-start}`, which readers and the domain index jump to. A cold-start agent reads only this section before acting, so if it can't act from Quick Start alone, the section is insufficient.
+Place immediately after the `# Title` and before `## Overview`. **Rewrite on every update** (edit in place rather than appending). On a contested doc, rewrite only your own lines (`../../_shared/references/contested-doc-sections.md`). The heading carries `{#quick-start}`, which readers and the domain index jump to. A cold-start agent reads only this section before acting, so if it can't act from Quick Start alone, the section is insufficient.
 
 ## Six Questions to Answer
 
@@ -21,4 +21,4 @@ If a Sonnet agent reads only the Quick Start and answers "what do I do first?", 
 
 ## Environment Resources
 
-A named environment resource (a fixture id, a seeded account, a test record, a queue name) decays with nothing in the doc changing: a reseed makes it resolve to nothing while the section still reads as authoritative. Query the ones this session didn't touch, not just the ones it did. If a resource is gone, say what changed and what the environment holds now, since a reader's real question is which fixtures are reachable at all.
+A named environment resource (a fixture id, a seeded account, a test record, a queue name) decays with nothing in the doc changing: a reseed makes it resolve to nothing while the section still reads as authoritative. Query every one, the ones this session didn't touch as well as the ones it did. If a resource is gone, say what changed and what the environment holds now, since a reader's real question is which fixtures are reachable at all.

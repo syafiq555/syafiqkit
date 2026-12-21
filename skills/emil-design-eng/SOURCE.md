@@ -21,7 +21,7 @@ Vendored from emilkowalski/skills by Emil Kowalski: https://github.com/emilkowal
 
 - 10/12/2026 (unhobble pass 3): no change kept. A rewording of the transitions-over-keyframes trigger ("retriggered mid-motion") was reverted, since the Review Checklist still says "rapidly-triggered" and the two would disagree.
 - 13/12/2026, local addition, not upstream: `SKILL.md` gains one bold "Step 0" paragraph right under the title, above § Initial Response: given a task, the reply to the skill loading is one `Goal: for [who], so they [feel or do]: [the change]` line before the next tool call, and a vague ask gets three directions shown as clips or quick renders, pointing at syafiqkit's `../_shared/references/design-intake.md`. Re-apply on a re-copy.
-- 22/12/2026 (refresh-instructions): the body prose was reworded reason-first, with narration condensed and negated commands rewritten as the outcome wanted plus its reason; headings, line order, tables, values and links are unchanged, so a three-way merge against `upstream/SKILL.upstream.md` still aligns. Re-apply the rewording on a re-copy.
+- 22/12/2026 (refresh-instructions): the body prose and the `references/` files were reworded reason-first, with narration condensed and negated commands rewritten as the outcome wanted plus its reason; headings, line order, tables, values and links are unchanged, so a three-way merge against `upstream/SKILL.upstream.md` still aligns. Re-apply the rewording on a re-copy.
 
 ## Updating
 

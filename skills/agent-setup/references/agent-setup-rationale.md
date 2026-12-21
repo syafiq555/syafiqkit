@@ -28,7 +28,7 @@ When two repos are driven from one working directory, only the active repo's age
 
 ## Agents with no template
 
-A project running agents you didn't write is the normal case outside this repo. This is often mishandled: every check in SKILL.md is phrased against a template, and this agent has none, so it reads as unaffected while actually being unexamined. Only the question "can it still do its job here" applies to it, and what does not apply is anything that would reshape it: don't re-section it, don't restate its rules in this plugin's voice, and don't generate a same-named agent on top of it. If an agent genuinely needs to become template-managed, that's the owner's decision to make explicitly, by creating the template first.
+A project running agents you didn't write is the normal case outside this repo. This is often mishandled: every check in SKILL.md is phrased against a template, and this agent has none, so it reads as unaffected while actually being unexamined. Only the question "can it still do its job here" applies to it, and what applies stops short of reshaping it: it keeps its own sections, its rules in its author's voice, and no same-named agent generated on top of it. An agent becomes template-managed only by the owner's explicit decision, made by creating the template first.
 
 ## A row that names a reversed rule
 

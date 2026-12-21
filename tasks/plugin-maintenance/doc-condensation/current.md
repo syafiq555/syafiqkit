@@ -166,6 +166,8 @@ Syafiq asked that every skill above 4,000 tokens (21 of 75) be refreshed so each
 
 ### 2026-12-22: the full unhobble pass (1.599.0)
 
+Follow-up (1.599.1): the `references/` trees and `hooks/RULESET.md` were unhobbled the same day: 223 files by in-place Edit of a copy per batch, gated by `check_after.py`, then six report-only Sonnet reviewers and six fixers restored lost conditions, hard stops and invented reasons. `unhobble-instructions/references` was left alone (its before/after examples are the method), as were 40 files with no instruction lines.
+
 Syafiq asked that `refresh-instructions` leave every skill "completely unhobbled", then that a negated order ("do not X") counts as hobbled too (decision: `D-negation-same-hobble` in `decisions/unhobble-rule-writing.md`). All 78 non-private `SKILL.md` files, the seven agent templates with their generated agents, the plugin `CLAUDE.md`, `docs/` and `hooks/CLAUDE.md` went through it; vendored `emil-*`, `impeccable` and `taste` kept line order for a three-way merge, with a dated line in each `SOURCE.md`.
 - Gate checker before every install, Sonnet for the rewrites, Haiku for the before/after tests and the 290-line negation classifier; a Haiku condense stage was skipped for files already under about 8 KB.
 - Kept open on purpose: `references/` trees, `hooks/RULESET.md` and the `decisions/` records, plus the per-skill behaviour test (Next Steps).
@@ -176,7 +178,6 @@ Syafiq asked that `refresh-instructions` leave every skill "completely unhobbled
 
 **Automated gates**
 - [ ] Run a Haiku `score-loop` over `/commit push`, `/ship`, `/pull-db` and one agent template after 1.599.0: the stops moved from commands to reasons, and only `ship`, `done`, `read-summary` and four early skills had a before/after run.
-- [ ] Unhobble the `references/` trees (319 files) and `skills/_shared/references`, then `hooks/RULESET.md` (10,000-character cap, measure first). Task docs are tidied as skills update them (`task-summary` § 4), so no sweep.
 - [ ] Watch the arrival-rate gate's impact (Quick Start blocker 3).
 - [ ] 🟢 4,000-token sweep done (Last Session 2026-12-09). Skills still above 4,000 tokens are mostly rules and Tells: the next lever is moving a rule out, not condensing. Re-measure with the tokenizer first.
 - [ ] Confirm `hooks/CLAUDE.md` loads: in a new session, read a file under `hooks/src/` and check `/context` (or the harness's `Loaded` line) lists it. If it does not, move its rules to a `.claude/rules/*.md` with `paths: hooks/**` or back into the root `CLAUDE.md`.

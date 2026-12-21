@@ -12,7 +12,7 @@ Ways to raise the keep rate, in order of what they save:
 
 ## Draft only where you are unsure {#draft}
 
-A draft is insurance, not a discount. On Seedance 2.5 (Segmind prices, October 2026) a 480p draft is US$0.1065 a second and finishing it at 1080p costs the same as rendering 1080p directly, so drafting a shot that was right first time costs 18% more; it pays from 1.22 rejected takes, and saves 32% at two attempts (https://hackernoon.com/ai-video-draft-mode-doesnt-make-renders-cheaper-it-makes-mistakes-cheaper). Draft shots with an untested camera move, a new reference or timing you are guessing; render proven, simple shots straight at final. Judge a draft on motion, blocking and whether the character holds, never on texture. Seedance drafts expire after 7 days.
+A draft is insurance, not a discount. On Seedance 2.5 (Segmind prices, October 2026) a 480p draft is US$0.1065 a second and finishing it at 1080p costs the same as rendering 1080p directly, so drafting a shot that was right first time costs 18% more; it pays from 1.22 rejected takes, and saves 32% at two attempts (https://hackernoon.com/ai-video-draft-mode-doesnt-make-renders-cheaper-it-makes-mistakes-cheaper). Draft shots with an untested camera move, a new reference or timing you are guessing; render proven, simple shots straight at final. Judge a draft on motion, blocking and whether the character holds, and leave texture out of the judgement. Seedance drafts expire after 7 days.
 
 Flow differs: 360p is a third of 720p's credits and its upscale is free up to 10 s, so there the low-resolution pass is the final route, not insurance.
 

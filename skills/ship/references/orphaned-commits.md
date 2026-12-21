@@ -52,7 +52,7 @@ Before `git reset --hard`, verify the branch has nothing unpushed:
 git log --oneline @{u}..HEAD  # must be empty
 ```
 
-If it isn't empty, don't reset. Instead, merge directly:
+If it isn't empty, don't reset (it would orphan those commits); merge directly:
 
 ```bash
 git checkout <target> && git merge <current-branch> --no-edit

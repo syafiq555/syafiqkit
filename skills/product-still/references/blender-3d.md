@@ -49,7 +49,7 @@ Keep the Mac awake for the whole batch (`caffeinate -dims -t <seconds>`): a slee
 ## Make it read native {#composition}
 
 From case studies (Stripe's BFCM books, Airbnb's 3D phones, Mercury's paper; 07/12/2026). Small 3D icons placed in leftover space or inside a card were judged "forced and awkward".
-- **One big hero object per slide or scene**, cropped by an edge. It overlaps the giant type or sits where the type is not. Never put a small icon floating in a gap, and never put one inside a card beside a second subject.
+- **One big hero object per slide or scene**, cropped by an edge. It overlaps the giant type or sits where the type is not. A small icon floating in a gap, or inside a card beside a second subject, is what read as forced and awkward, so the one object carries the scene.
 - **The object carries the content.** Show the record itself as 3D paper with its real words, not an icon standing next to a card that holds the words.
 - **One light, one shadow, one style throughout the series.** `stage()` sets three area lights and a shadow catcher; keep its defaults across a set.
 - **Colour against the ground.** A dark-teal object vanishes on a mint ground, so render a deep version for mint and a light version for deep grounds.

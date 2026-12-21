@@ -4,8 +4,8 @@ Read this before a slide shows rows from a spreadsheet the audience owns (their 
 
 ## What goes on the slide
 
-- **Their tab, not a simplified example of ours.** Show their rows with a red box on the one row the point rests on, and say so on the slide: "excerpt, red box added" in the `sub`. A reader who opens their file must find every number.
-- **A full-width `image` mechanism slide, not a `screen` slide.** A `screen` slide beside bullets caps the picture and leaves the lower half empty. A mechanism slide with no `rule`, `waits_on` or `example` gives the picture the full 1184 by 470 area; put the open question in the picture or on the drawn slide before it.
+- **Their tab, in place of a simplified example of ours.** Show their rows with a red box on the one row the point rests on, and say so on the slide: "excerpt, red box added" in the `sub`. A reader who opens their file must find every number.
+- **A full-width `image` mechanism slide, in place of a `screen` slide.** A `screen` slide beside bullets caps the picture and leaves the lower half empty. A mechanism slide with no `rule`, `waits_on` or `example` gives the picture the full 1184 by 470 area; put the open question in the picture or on the drawn slide before it.
 - **Cut rows and columns that carry nothing for the point** (empty seller columns, a total column that repeats another): the excerpt then reads larger. Keep the row labels and the description column.
 - **Cite their rows in `src`** (a `their-sheet.md` copy of the inputs you read, with the tab and cell values). Every figure on the slide must trace to it.
 
@@ -13,7 +13,7 @@ Read this before a slide shows rows from a spreadsheet the audience owns (their 
 
 A headless spreadsheet MCP cannot screenshot. The route that worked:
 
-1. `drive_file_download` the workbook into its own new folder (never open it from the project folder).
+1. `drive_file_download` the workbook into its own new folder (open it only from there, away from the project folder).
 2. `drive_file_upload` with `convertTo: "sheet"` to a private scratch copy, then `drive_file_export` as `pdf`. Google lays out one tab over several pages, each page starting with the tab's title row.
 3. Write a spec and run `python3 -I scripts/crop-sheet-rows.py spec.json` (it needs `pdftotext`, `pdftoppm` and `magick` on PATH). It finds each row by its label with `pdftotext -bbox`, crops it at the chosen width, boxes one row and stacks the rows into one PNG per image.
 4. `drive_file_trash` the scratch copy and delete the downloaded workbook: a client's file does not stay on the machine or in the Drive.

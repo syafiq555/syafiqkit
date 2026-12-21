@@ -5,16 +5,16 @@ A product film where a speech bubble makes a claim and a real screen, redrawn in
 ## When to use it {#when}
 
 - **Use it** for a product explainer, a setup series or a belief-and-answer carousel where each claim has a screen as proof ("it is pre-filled", "the reminder goes out by itself", "you pick who pays the fee"). Each beat is one bubble plus one card.
-- **Do not use it** for a story with no product screen (a normal film with `screens`, or `explainer`), or for one idea in ordered steps a viewer could copy down (that is the whiteboard: 📖 `whiteboard.md`). A claim that needs a number or a quote on its own screen is a `stat` or `number` scene.
+- **Use another route** for a story with no product screen (a normal film with `screens`, or `explainer`), or for one idea in ordered steps a viewer could copy down (that is the whiteboard: 📖 `whiteboard.md`). A claim that needs a number or a quote on its own screen is a `stat` or `number` scene.
 
 ## The look {#look}
 
 - **Field.** A brand gradient (three stops, light to dark, top-left to bottom-right) with a soft glow at two corners. The wordmark sits top-left at y 250 and never fades; a series adds an optional "N/M" pill beside it.
-- **Bubble.** A speech bubble sits on top, tail pointing at the phone. **White (neutral) for a question, a pain or a belief; the accent colour for the answer.** A belief is marked wrong by a small X badge on the bubble's corner, never by striking through its words: a strike made them hard to read. The closer is an accent bubble with a white pill under it (the call to action).
+- **Bubble.** A speech bubble sits on top, tail pointing at the phone. **White (neutral) for a question, a pain or a belief; the accent colour for the answer.** A belief is marked wrong by a small X badge on the bubble's corner, since striking through its words made them hard to read. The closer is an accent bubble with a white pill under it (the call to action).
 - **Phone.** Upright, always. A tilted phone made the screens read weirdly. It runs off the bottom edge, fades into the field there, and has a ring and glow in the accent colour.
-- **A complete screen, redrawn.** Inside the phone: status bar, the real header, the padding, and the real rows below, muted. Every label is copied exactly from a real capture of the product, with demo values only. **Never a capture strip under the notch with empty white below it.** While a card is up the whole screen dims a little more so the rows read as context.
+- **A complete screen, redrawn.** Inside the phone: status bar, the real header, the padding, and the real rows below, muted. Every label is copied exactly from a real capture of the product, with demo values only. **Fill the phone from under the notch down with the real rows; a capture strip over empty white is the failure.** While a card is up the whole screen dims a little more so the rows read as context.
 - **The proof lifts out.** The one element that proves the claim comes out in front as a card that overlaps the bezel, with a ring, a glow and a tap marker on the thing to press. The card covers the element it came from, so a value is never on screen twice.
-- **Camera.** One gentle push on the phone group (to about 1.07x), then the phone settles 250 px lower for the closer. Nothing sways or loops.
+- **Camera.** One gentle push on the phone group (to about 1.07x), then the phone settles 250 px lower for the closer. The camera otherwise holds still.
 
 ### How to find a look worth building {#look-research}
 
@@ -22,13 +22,13 @@ Look options built only from a project's earlier patterns came back flat and tem
 
 ## Motion rules {#motion}
 
-These are the engine's defaults. Change them only for a reason you can name; the console check (`node render.mjs check`) flags a schedule that breaks them.
+These are the engine's defaults. Change them only when you can name the reason; the console check (`node render.mjs check`) flags a schedule that breaks them.
 
 | Moment | Rule |
 |--------|------|
 | Card lift | The source is hidden the instant the card starts. The card comes in over 0.12 s, holds, then **settles by transform onto the source's exact rect over 0.25 s** with `ease-out cubic-bezier(0.23, 1, 0.32, 1)`. The source shows again on the last frame. A lifted card never shows its value twice. |
-| Screen change | Card out (0.15 s, shorter than a normal settle), then a 0.12 s fade-through with a 12 px upward settle on the new screen, then the next card. **These three never overlap.** |
-| Bubble swap | The old bubble exits over 0.10 s on opacity only. The new one enters 0.05 s later, over 0.22 s, from `translateY(8px) scale(0.97)`, its origin at the tail. No overlap, no empty shell. The bubble stays steady while a screen swaps: never time a swap inside a bubble change. |
+| Screen change | Card out (0.15 s, shorter than a normal settle), then a 0.12 s fade-through with a 12 px upward settle on the new screen, then the next card. **These three run one after another.** |
+| Bubble swap | The old bubble exits over 0.10 s on opacity only. The new one enters 0.05 s later, over 0.22 s, from `translateY(8px) scale(0.97)`, its origin at the tail. No overlap, no empty shell. The bubble stays steady while a screen swaps: time a screen swap clear of any bubble change. |
 | Opening | The first bubble is on screen at frame 0 (it is the thumbnail), settling from 0.96 scale over 0.25 s. The first real motion (a card, a scroll, a screen change) lands by 1.5 s. |
 | Ending | The film ends 0.7 s after the last word. The closer's pill enters with its bubble, 0.1 s after the bubble starts to enter. The phone moves down 250 px with the closer. |
 | Safe zone | Text a viewer must read stays above y 1260 on 1080x1920 (the platform's bottom UI band). A card's text counts, so scroll the screen until its source sits near y 968. |
@@ -98,6 +98,6 @@ window.PHONE_PROOF = {
 ## Gotchas {#gotchas}
 
 - The engine measures sources and cards once, on its first frame, so edits to `story.js` show on a fresh page load.
-- A card's end state (scaled big text) differs from its source's real small text, so there is a pop on the last frame. That is the rule (source unhidden on the last frame), not a bug; keep the settle short rather than hiding it.
+- A card's end state (scaled big text) differs from its source's real small text, so there is a pop on the last frame. That is the rule (source unhidden on the last frame), not a bug; keep the settle short and leave the pop visible.
 - A screen that scrolls needs a tall spacer at the end of its body so the last source can reach the focus line.
 - Photo posts of the same look use the carousel builder, with the same X badge and answer bubble (📖 `../../carousel-builder/SKILL.md`).

@@ -45,7 +45,7 @@ Each block: the post, the designer's job line (their words, where they say it), 
 - Title follows the time of day, large and white at top-left ("Tonight", "Breakfast"); "Order in" dropdown pill at top-right.
 - One big dish photo per card, its name under it, three tag pills ("Street food", "Zesty", "Quick"); the next card peeks behind; "Keep swiping" hint.
 - Swipe right opens "It's a match": the dish, "Order from, 2 nearby" rows (name, minutes, rating, price at right) and one white pill "Order for $14" pinned at the bottom.
-- Look: dark red gradient ground, 20px cards. Not when: people already know what they want, since the stack hides search. Admin reading: a review or moderation queue shown one item at a time (photo, three facts, Approve and Reject as the only actions), so you can clear it without opening each row; never for a queue people must compare across.
+- Look: dark red gradient ground, 20px cards. Not when: people already know what they want, since the stack hides search. Admin reading: a review or moderation queue shown one item at a time (photo, three facts, Approve and Reject as the only actions), so you can clear it without opening each row; a queue people must compare across stays a list.
 
 ### Bank home: Monzo {#ex-monzo}
 [DgYKZ6ouMRu](https://www.instagram.com/p/DgYKZ6ouMRu/) · "so your main balance gets the space" · wrong: "Two big stacked cards took over the whole top", "Buttons were spread all over the screen".
@@ -133,7 +133,7 @@ Each block: the post, the designer's job line (their words, where they say it), 
 - An orange "Slide to claim" pill with an arrow knob and one line of trial terms under it.
 - "Hear what's trending" as a row of large square covers with title and author.
 - A rewards card with a mini player and an orange "Get" button above the tab bar; genres as rows with round thumbnails.
-- Look: dark, square covers, orange pills. Not when: the offer should not outrank search. Admin reading: the counter-example: an upgrade or promo banner on an admin screen pushes the work down, so in admin it goes in a dismissible line under the title, never above the list.
+- Look: dark, square covers, orange pills. Not when: the offer should not outrank search. Admin reading: the counter-example: an upgrade or promo banner on an admin screen pushes the work down, so in admin it goes in a dismissible line under the title, with the list starting right below it.
 
 ### Channel page: YouTube {#ex-youtube}
 [DgnoyiRhau5](https://www.instagram.com/p/DgnoyiRhau5/) · "The channel leads the page instead of hiding behind a thin banner."

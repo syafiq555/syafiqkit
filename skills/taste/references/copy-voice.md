@@ -23,7 +23,7 @@ Professional copy uses the same devices. What separates it is five things: its d
 (and often a little inconvenient); each device is used **once**, where it lands hardest; every brand has
 its **own voice**; it takes **risks** (it names an enemy, admits a limit); and its pages are **uneven**,
 leaving out what has nothing true to say. The cause underneath is missing input: with no facts, a model
-fills a template with plausible inventions. **The fix is facts and decisions, never synonyms.** A word
+fills a template with plausible inventions. **The fix is facts and decisions.** A word
 swapped for its synonym is the next tell.
 
 ## 1. The fact sheet, from the brief
@@ -47,7 +47,7 @@ word where you can. Each field feeds a part of the page:
 
 - **Nothing is invented** beyond what `copy.md` allows (a coined name; on a place, plausible hours and
   prices). An empty field stays empty: its section shrinks or goes, and the report lists what the client
-  must supply. Never a `[NEED]`, a bracket or a "coming soon" on the page.
+  must supply. The page carries finished text in place of a `[NEED]`, a bracket or a "coming soon".
 - **A thin brief is no reason to stop:** write the best page the facts allow. Only when a person is in
   the conversation and asks for copy (not a build) ask at most six questions in one message, most useful
   first: who switched to you from what, and why; the one number you would bet on; the objection you hear
@@ -65,7 +65,7 @@ what every model writes now, and readers know it.
 
 Pick one register from `copy-registers.md` by the buyer, the price and the client's real character.
 When the brief does not settle it, take the one least like the last page this session wrote. Write the
-card on the plan (step 3), never on the page:
+card on the plan (step 3), where it guides the page without appearing on it:
 
 ```
 Voice: technical-dry (copy-registers.md 2)
@@ -78,12 +78,12 @@ Never: virtue words about ourselves, a pun on the name, a strip of claims
 ```
 
 - **Copy the client's own voice first.** A writing sample, an old site or the brief's wording overrides
-  the menu (never the five rules or the integrity rules).
+  the menu (the five rules and the integrity rules still hold).
 - **Nine other trades:** picture this voice on nine businesses in nine other trades. If it suits any of
   them, push it further toward this client.
 - **Voice holds, tone moves.** The hero and the story carry the most voice. Prices, the FAQ, booking and
   forms go plain: readers there are anxious. Errors and confirmations are short and kind.
-- **The register never bends copy.md's rules:** the h1 still names the category, every heading still has
+- **The register works inside copy.md's rules:** the h1 still names the category, every heading still has
   its noun, every button is still a verb and an object (`copy.md`). Voice lives in which facts you pick,
   the sentence shapes, the admission and the microcopy.
 
@@ -103,7 +103,7 @@ what does it cost, what if it goes wrong, what do I do now. How much they alread
   are two plans. Zero testimonials is a normal page.
 - **Find the organising idea** when the brief has one: the menu as the page, a timetable, a founder's
   letter, one object carried through every section. Let it break the template once.
-- **Not the skeleton:** eyebrow, claim heading, two-line lede, three cards, figures, in every section.
+- **Leave the skeleton behind:** eyebrow, claim heading, two-line lede, three cards, figures, in every section.
   Vary what goes in the sections: a list, a table, a short letter, one longer paragraph (five lines
   at most, `copy.md`), a heading with one line under it.
 
@@ -126,7 +126,7 @@ Read `copy-moves.md` before drafting a whole page.
   page, the newsletter confirmation, a cookie notice if the page needs one. Write them in the register;
   this is where a dry line is welcome.
 - **Sentence length follows meaning.** A short sentence lands a point; a long one carries an
-  explanation. Not every line punchy; not variety by rule either.
+  explanation. Let meaning set each line's punch; variety by rule is a tic too.
 - **Repeat the product's name** rather than cycling through "the platform, the tool, the solution".
 
 ## 5. The device budget, per page
@@ -170,8 +170,8 @@ At step 6, before the gate (which runs the lint again):
    place. A rule that made a sentence worse is broken on purpose.
 6. **A fresh reader,** when the run can spare a subagent: give it only the page's text and ask what
    this is, who it is for, why this over the alternative, what it costs, what would make it hesitate,
-   and which three lines sound like any other website. Fix what it finds. Never iterate to beat an AI
-   detector.
+   and which three lines sound like any other website. Fix what it finds; the reader's findings are the
+   test, and an AI detector is no part of it.
 
 The report carries the voice card in one line, every assumed price or hour (`copy.md`), and what the
 client must supply.

@@ -115,7 +115,7 @@ Emit only sections that have content. A heading over an empty table is worse tha
 
 The split axis is whatever genuinely separates this doc's gotchas: Backend/Frontend suits most application docs, an infra doc separates better on Hosting/Build-Pipeline, and a doc with one stack needs no split at all. Columns follow what the reader is holding: `| Issue | Rule |` when the fix is a rule to apply, `| Symptom | Cause | Fix |` when a reader arrives holding an error string.
 
-Next Steps is grouped by kind of work, not by when items were found — fix an ungrouped or date-grouped list the moment you touch the doc, regardless of length. Canonical headings (use only the ones that have items — never emit an empty group):
+Next Steps is grouped by kind of work, not by when items were found — fix an ungrouped or date-grouped list the moment you touch the doc, regardless of length. Canonical headings (use only the ones that have items, so every emitted group is filled):
 
 ```markdown
 ## Next Steps {#next-steps}
@@ -148,7 +148,7 @@ Rename a heading to fit the domain (`Blocking the deploy`, `Blocking go-live`, `
 
 For significant features (use the subscription doc as the gold standard). Any section with a shape (branches, stages, data between systems, handoffs between roles) gets a Mermaid diagram beside its text, not only Architecture; SKILL.md § 3 says when.
 
-**Emit only sections that have content** (same rule as Minimal). The headings below are the set to work from, not a checklist: `Architecture` and `Files` on a proposal that tracks no code, or `Bugs Fixed` before anything broke, are omitted, not padded or borrowed from another doc. What separates omitting from losing is whether the subject had anything to say, and the gap-check on the next update re-asks that.
+**Emit only sections that have content** (same rule as Minimal). The headings below are the set to work from, not a checklist: `Architecture` and `Files` on a proposal that tracks no code, or `Bugs Fixed` before anything broke, are omitted rather than padded or borrowed from another doc. What separates omitting from losing is whether the subject had anything to say, and the gap-check on the next update re-asks that.
 
 ```markdown
 <!--LLM-CONTEXT
@@ -325,11 +325,11 @@ Last updated: [today] ([what changed])
 [Optional: theme-owned gotcha or bug rows routed here from the index, per `decision-splits.md`]
 ```
 
-Template headings and fields carry no em dash, since a template that prescribes one puts it in every doc written from it. Existing `D-` headings with dashes stay as written: the `### D-<slug>` prefix is what tools key on.
+Template headings and fields carry no em dash (use a colon or hyphen), since a template that prescribes one puts it in every doc written from it. Existing `D-` headings with dashes stay as written: the `### D-<slug>` prefix is what tools key on.
 
-The sections that belong only to the index stay out: Quick Start, Task Status, Last Session and Next Steps.
+The sections that belong only to the index (Quick Start, Task Status, Last Session and Next Steps) live in the index.
 
-**A theme file that needs those sections, or its own Overview, Files, API and Bugs Fixed, has become a feature.** Don't conform it to the Full Template in place. That produces a second `current.md` hidden under `decisions/`, which no reader opens first. Propose graduating it to `tasks/<domain>/<feature>/current.md` instead, with its ADRs in that feature's own `decisions/`. Graduating changes paths other docs cite, so it is the user's call. Once agreed, follow `merge-rename.md`.
+**A theme file that needs those sections, or its own Overview, Files, API and Bugs Fixed, has become a feature.** Conforming it to the Full Template in place would produce a second `current.md` hidden under `decisions/`, which no reader opens first, so propose graduating it to `tasks/<domain>/<feature>/current.md` instead, with its ADRs in that feature's own `decisions/`. Graduating changes paths other docs cite, so it is the user's call. Once agreed, follow `merge-rename.md`.
 
 ## Domain Index (`tasks/<domain>/CLAUDE.md`) {#domain-index}
 
@@ -357,14 +357,14 @@ Say one line before starting ("No index for N folders in `tasks/<domain>/`; buil
 
 The same ID in LLM-CONTEXT Status, LLM-CONTEXT Gotchas, Quick Start's "Where we are", a Task Status row and a Bugs Fixed row restates one fact 5+ times with drifting wording; an edit that touches one copy and misses the rest creates silent disagreement.
 
-Pick ONE section that owns a fact, cross-reference from the rest:
+Pick one section that owns a fact, cross-reference from the rest:
 - A bug's full story lives in **Bugs Fixed** — other sections reference it by ID (`see Bugs B13`).
 - Current overall state lives in **Quick Start "Where we are"** — LLM-CONTEXT `Status` is a one-line pointer to it.
-- A decision's rationale lives in **Key Technical Decisions** — Quick Start notes THAT a decision was made, not WHY.
+- A decision's rationale lives in **Key Technical Decisions** — Quick Start notes that a decision was made and points there for why.
 
 ## Sentence Style (Bad vs Good)
 
-Rows hold the rule + the single strongest reason. A Key Technical Decisions row stays at two sentences at most (a third means it wants its own `decisions/` entry); a Gotcha row may run to about three, and past that it gets its own subsection (above). Commit hashes live in git log; a doc names at most the one Last Session ends on, plus the deploy SHA a Bugs Fixed fix cell keeps. No metrics, verification narratives, or filler words ("basically", "essentially", "in order to", "please note that", "this means that", "it is important to", "as mentioned").
+Rows hold the rule + the single strongest reason. A Key Technical Decisions row stays at two sentences at most (a third means it wants its own `decisions/` entry); a Gotcha row may run to about three, and past that it gets its own subsection (above). Commit hashes live in git log; a doc names at most the one Last Session ends on, plus the deploy SHA a Bugs Fixed fix cell keeps. Cut metrics, verification narratives, and filler words ("basically", "essentially", "in order to", "please note that", "this means that", "it is important to", "as mentioned").
 
 | Bad (bloated) | Good (condensed) |
 |---------------|------------------|

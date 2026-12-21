@@ -1,8 +1,8 @@
 # System
 
 One system for the whole page, in `assets/system.css` and `system.js`. Use its classes and tokens;
-never add a second grid, spacing scale, type scale, radius, button, card, hairline, fade, link style,
-corner-control size or block template: one of each per page. Section heights,
+keep one grid, spacing scale, type scale, radius, button, card, hairline, fade, link style,
+corner-control size and block template per page, with no second of any. Section heights,
 the hero frame, edges, splits and type sizes: `layout-v4.md`. Grounds: `backgrounds.md`. Every hover
 and loop number: `motion.md`.
 
@@ -52,23 +52,23 @@ under the h2). A place sets `--t-h2: clamp(24px, .762vw + 21px, 32px)`.
   card.</span></h2>`. Large text (24px+) in a muted half or an inactive row 3:1 at least. On a place
   every text is 4.5:1 or more, and every word on the brand band 7:1. Never 14px paragraphs or 15px grey card text.
 - The hero has one quieter level of small text at most (a grey fact line, or a pill above the h1).
-- Highlight by contrast, never by colour: no marker highlights or coloured bars behind words; colour
-  inside a word once a page at most, never on a place.
-- Sentence case everywhere; labels 13px at 500, never tracked capitals or small caps; italic only
-  for quotes, attributions and contact lines. Curly quotes; a number never breaks from its unit
-  (never "250 / W"); lines at most 62 characters (`.measure`). Nothing under 13px: notes, the legal
+- Highlight by contrast rather than colour, with plain words, no marker or bars; colour
+  inside a word once a page at most, and on a place not at all.
+- Sentence case everywhere; labels 13px at 500 in sentence case, not tracked capitals or small caps; italic only
+  for quotes, attributions and contact lines. Curly quotes; a number stays with its unit
+  (not "250 / W"); lines at most 62 characters (`.measure`). Everything is 13px or more: notes, the legal
   line, dropdown heads, image text.
-- One size per kind of element across the page (every card title, address, figure). A figure never
-  outgrows the h2 or the h1, at 390 too. Every word is live text, never baked into a picture; text
-  never shrinks to fit.
+- One size per kind of element across the page (every card title, address, figure). A figure stays
+  under the h2 and the h1, at 390 too. Every word is live text rather than baked into a picture; text
+  keeps its size instead of shrinking to fit.
 
 ## Colour
 
 - **The interface stays 90 to 95% neutral;** colour comes from the photographs, the product, the
-  work and real logos. One near-black ink, often warm, never #000, for text, hairlines (12 to 15% of
+  work and real logos. One near-black ink, often warm and off pure #000, for text, hairlines (12 to 15% of
   it), button borders, interface glyphs and a designed mark.
 - **Real logos keep their own full colours** (house rule): a client's logo or a known product's icon (the
-  Google Docs icon) from `icons.mjs` or the brand's press kit, never redrawn or tinted
+  Google Docs icon) from `icons.mjs` or the brand's press kit, used as supplied and untinted
   (`icons.md`). A fictional client's own mark is designed, not borrowed.
 - **One accent at most,** from the client (its product, shopfront paint, tiles, a bag label): the
   primary button (the only filled accent), the focus ring, links, state in visuals, small marks and
@@ -79,8 +79,8 @@ under the h2). A place sets `--t-h2: clamp(24px, .762vw + 21px, 32px)`.
 - **The grade** (light or evening) is chosen once on load or by a click, never by scrolling; the dark
   evening grade is tech only.
 - **Words on a photograph** only in the hero and one closing band, on tech, product and service, on
-  a crop whose calm part is dark and empty at the phone crop too, or on a solid box; no scrim or
-  gradient over a photograph; never on a place.
+  a crop whose calm part is dark and empty at the phone crop too, or on a solid box; the photograph stays bare of scrim or
+  gradient; a place has none.
 - **Never violet or lavender:** a token whose OKLCH hue falls between about 270 and 330 degrees is
   turned to 255 (blue) or 345 (rose), whichever is nearer; a deal that returns violet is dealt again.
 
@@ -95,8 +95,8 @@ under the h2). A place sets `--t-h2: clamp(24px, .762vw + 21px, 32px)`.
   smaller), label 16px, 24px side padding, at most two in a `.btn-row`, full width on a phone.
   The look is dealt once on `<html data-buttons="solid|pill|tonal|arrow|block">`; the markup never
   changes. Exactly one filled button marks the main action in any view; every secondary takes one
-  style; text links use `.link`. `.btn--xl` once, in the type close. Never a slanted, gradient,
-  ghost or shadowed button, or a third style. Their hover and press: `motion.md`.
+  style; text links use `.link`. `.btn--xl` once, in the type close. Buttons stay upright, flat,
+  solid (not ghost), unshadowed, in two styles. Their hover and press: `motion.md`.
 - The primary carries the drawn arrow `svg.m-arrow` as its last child where the look shows one; one
   arrow style a page, only on the actions that need one.
 
@@ -114,26 +114,26 @@ under the h2). A place sets `--t-h2: clamp(24px, .762vw + 21px, 32px)`.
   data-mark="arc|ring|stack|dots|petal|leaf">`, `<span class="mark mark--initial">K</span>`, or the
   name alone for `wordmark`). The footer repeats it.
 - Four to six plain one-word nouns (ST-09; a place: Menu, Rooms, Workshop, Visit, About) at
-  15px/500 that never wrap, each with its own anchor; a second action as a plain word only when the client has one
+  15px/500 that stay on one line, each with its own anchor; a second action as a plain word only when the client has one
   (Sign in for an app with accounts, Gift cards for a shop that sells them); the main action as the
   one button. One word opens a full-width flat panel on hover after 150ms (link columns and a
   picture card, or picture cards; a place: its photographs with the name and the price from); a click
   on the word goes to its section. On other the panel has no shadow, only its ground and a 1px line.
   The current page: `aria-current="page"` on one word at most, a 2px bar under it.
-- 640 to 1023: the bar keeps the primary button beside the 44x44 menu button, never a bar of only
+- 640 to 1023: the bar keeps the primary button beside the 44x44 menu button, not a bar of only
   the logo and the menu. The menu button takes the secondary button's look.
 - Under 640: the menu opens a full-screen sheet (56px rows, closes on any tap; a place adds the
   street and the week's hours at its foot). `nav.actionbar` (required on a place, optional
   elsewhere) is fixed at the foot, on the ground with a 1px top hairline: one 342x48 main action or
-  two 165x48 buttons; `--bar` is then its height. It never covers a label or link. With the bar
+  two 165x48 buttons; `--bar` is then its height. It leaves every label and link uncovered. With the bar
   the nav's button moves into the sheet (system.css). system.js shows the bar only once the hero's
   main button has scrolled off the top, and hides it again while that button, or a link or button
   that does what one of the bar's does (the same address or the same words, such as the close's
   booking button or the footer's directions), is on the screen: one screen never shows an action
   twice [action-repeat]. Hidden, it is off the screen and inert, so nothing in it takes the focus;
-  it never hides while the focus is in it. The hero does not pad for it then. Without script the
+  it stays shown while the focus is in it. The hero does not pad for it then. Without script the
   bar is simply always at the foot and every section, the hero too, pads for it, so it covers
-  nothing. Write it as the starter does, a child of `body` after the footer, and add no script of your own.
+  nothing. Write it as the starter does, a child of `body` after the footer, and leave the script to system.js.
 
 ## Footer
 
@@ -142,18 +142,18 @@ directory on one ground (link columns, the legal row). Types: `footer-columns`, 
 name large, columns right; on a dark page a step darker), `footer--statement` (the lit ground; tech),
 `footer--visit` (the address set large with the way there and the hours beside it). The legal row:
 the brand, the current year, Privacy, Terms (Imprint only with the company's own details from the
-brief) and the one credits line (`<details class="credits">`, `copy.md`). `.socials` stays empty
-unless the brief gives the accounts.
+brief) and the one credits line (`<details class="credits">`, `copy.md`). `.socials` holds the accounts
+the brief gives, else stays empty.
 
 ## Cards, lists and forms
 
-- `.card` as `cards.md` builds it; one height per row; never text in a box in a box. Open tiles
+- `.card` as `cards.md` builds it; one height per row; text sits in one box at most. Open tiles
   (`.tile`) for rooms, models and people; `.rows` for menus, prices and specs (a 1px rule closing
   each row); FAQs open in full (`.faq`, no accordion).
 - Opening hours: `<dl class="hours">` of `dt`/`dd` pairs with `data-days="tue-sun"` or `data-days="sat,sun"` on each `dt` (the row's label; the `dd` takes none) and
   `data-tz="Europe/Berlin"` on the `dl.hours` itself (the venue's zone; system.js reads it only there): system.js marks today's row (weight 500) and
-  fills `[data-open-now]` ("Open now, until 16:00"; "Closed, opens Tuesday at 7:30"); never
-  `.is-today` by hand. Without `data-tz` the rows read as plain text, and the panel must read right
+  fills `[data-open-now]` ("Open now, until 16:00"; "Closed, opens Tuesday at 7:30"); system.js
+  alone sets `.is-today`. Without `data-tz` the rows read as plain text, and the panel must read right
   without the script. Hours the brief does not give carry `data-assumed` on the `dl` and get no
   open-now line: system.js never fills it from them [open-now].
 - A `[bracketed placeholder]` or "(sample)" tag left in visible text is outlined in red by
@@ -167,7 +167,7 @@ One recipe for every form (booking, enquiry, call request, newsletter); `starter
 - **Where it sends:** `data-endpoint` holds the address of the client's form service when the
   brief gives one; system.js posts to it. Without one the form's `action` is a `mailto:` on
   `.example` (`hello@brand.example`, `copy.md`): a stand-in, listed in the report as the address
-  the client must supply. Never `action="#"`, an empty action or a submit a page script swallows.
+  the client must supply. The action is a real address, not `action="#"`, an empty action or a submit a page script swallows.
 - **Size:** fields 48px with labels at 14px and 16px text (on the phone too, so the browser never
   enlarges the page), tap targets 44px, six fields at most, one column under 640.
 - **Labels you can see:** every field has a `<label for>` above it, in words that say what goes in
@@ -177,7 +177,7 @@ One recipe for every form (booking, enquiry, call request, newsletter); `starter
   the brief asks to collect, `autocomplete="name"`, `inputmode="numeric"` for a count, text fields
   for dates on a page not in English. A visitor may paste into any field, and the button stays live
   until it is pressed [form-fields].
-- **Errors under their fields:** checked on submit, never while typing. Each field that fails gets
+- **Errors under their fields:** checked on submit rather than while typing. Each field that fails gets
   `aria-invalid="true"` and its reason in the `.field__error` under it, named by
   `aria-describedby`; the reason names the field and what to type ("Write an email address with an
   @"). The first field that failed takes the focus, and the status line says how many there are.
@@ -203,8 +203,8 @@ The page works by keyboard and screen reader as it ships; consistency.mjs FAILs 
   `h3` [heading-order].
 - **Tab order is the reading order:** no `tabindex` above 0 [tabindex].
 - **Focus shows at once:** the kit's ring (`:focus-visible`, 2px in `--action`, 3:1 on the
-  ground) never animates; a page that removes it puts a change of the same strength in its place.
-  A focused control is never hidden under the fixed header [focus-visible, focus-hidden].
+  ground) stays still; a page that removes it puts a change of the same strength in its place.
+  A focused control stays visible below the fixed header [focus-visible, focus-hidden].
 - **The menu button says its state:** `aria-expanded` on `.nav__toggle`, which system.js flips
   [menu-toggle].
 
@@ -212,8 +212,8 @@ The page works by keyboard and screen reader as it ships; consistency.mjs FAILs 
 
 Every page's `<head>` holds, as `starter.html` has it:
 
-- `<title>` "Name: what it is for whom or where" and a `meta description` of one sentence; never
-  the same words [page-meta].
+- `<title>` "Name: what it is for whom or where" and a `meta description` of one sentence, in
+  different words from the title [page-meta].
 - `og:title`, `og:description`, `og:type` and `og:image`, with `twitter:card`
   `summary_large_image`. The picture is a still of the page's own hero: copy the hero's tile from
   `shoot.mjs` (`tiles/desktop-sec-01-a.jpg`) beside the page as `share.jpg`.

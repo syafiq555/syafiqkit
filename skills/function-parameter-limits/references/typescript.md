@@ -23,9 +23,9 @@ Tool: **ESLint `max-params`** (built in — no new dependency). `typescript-esli
    ```js
    "max-params": ["warn", { "max": 3 }],
    ```
-   Use `warn` (not `error`) when there are pre-existing violations — `error` + lint-staged/CI would block commits until every one is refactored. `max-params` is not auto-fixable (no safe transform for "wrap these args"), so `warn` is correctly advisory.
+   Use `warn` over `error` when there are pre-existing violations, because `error` + lint-staged/CI would block commits until every one is refactored. `max-params` is not auto-fixable (no safe transform for "wrap these args"), so `warn` is correctly advisory.
 
-4. **Verify** through the project config (no `--no-eslintrc`), confirming warnings not errors and the count matches step 2:
+4. **Verify** through the project config (`--no-eslintrc` would bypass it), confirming warnings not errors and the count matches step 2:
    ```bash
    npx eslint <src-dir> --ext .ts,.tsx -f json 2>/dev/null \
      | node -e '...count + severity...'   # warnings: N | errors: 0
@@ -38,4 +38,4 @@ Tool: **ESLint `max-params`** (built in — no new dependency). `typescript-esli
 - **Options object** (idiomatic, Google TS endorses it): `createUser(name, email, { role, isActive, notify })`. Define the shape as an `interface` with optional fields.
 - **Parameter object** for cohesive args: `{ start, end }: DateRange`.
 - **Discriminated config** when behavior branches: pass `{ mode: 'a' | 'b'; ... }` instead of multiple booleans.
-- Avoid 2+ boolean positionals — they're the worst offender for argument-order bugs even below the limit.
+- Keep boolean positionals to one — they're the worst offender for argument-order bugs even below the limit.

@@ -14,7 +14,7 @@ Send both video files: the user may not know which their editor takes.
 
 ## The renderer {#renderer}
 
-1. **One page, one canvas, a `frame(t)` function.** The page draws the overlays for time `t` onto a canvas the size of the target video and returns `canvas.toDataURL('image/png')`. It starts every frame with `clearRect` (transparent) or a `#00B140` fill (green), chosen by a `bg` option. Timings live in a cue file (`[{ id, t, dur, type, text, x, y }]`), never in the page.
+1. **One page, one canvas, a `frame(t)` function.** The page draws the overlays for time `t` onto a canvas the size of the target video and returns `canvas.toDataURL('image/png')`. It starts every frame with `clearRect` (transparent) or a `#00B140` fill (green), chosen by a `bg` option. Timings live in a cue file (`[{ id, t, dur, type, text, x, y }]`), kept apart from the page.
 2. **A Node script drives it with Playwright.** Open the page at the video's size, call `setup({ W, H, cues, bg })`, then for each frame `f` in `0 .. round(duration × fps)` pipe the decoded PNG of `frame(f / fps)` into ffmpeg's stdin, waiting on `drain` when the write returns false.
 3. **ffmpeg reads PNGs from the pipe:** `ffmpeg -f image2pipe -framerate 30 -c:v png -i - <codec> out`.
    - `.mov`: `-c:v prores_ks -profile:v 4444 -pix_fmt yuva444p10le -alpha_bits 16 -vendor apl0`
@@ -38,7 +38,7 @@ Put this behind one `keyed()` check in the page, so a new overlay type picks it 
 
 ## Checks before handing over {#checks}
 
-- **Placement:** render a still at the middle of each cue on top of a frame of the real edited video (`ffmpeg -ss <t> -i edit.mp4 -frames:v 1 base.png`, then overlay the still), and look at each one. A caption should stay off the person's eyes and mouth and off their own title stickers, handle and buttons. A timeline view does not show this.
+- **Placement:** render a still at the middle of each cue on top of a frame of the real edited video (`ffmpeg -ss <t> -i edit.mp4 -frames:v 1 base.png`, then overlay the still), and look at each one. A caption should sit in clear space, away from the person's eyes and mouth and their own title stickers, handle and buttons. A timeline view does not show this.
 - **Timing:** take word times from the edited video, not the raw clips, since cuts and freezes shift everything after them.
 - **Alpha survived:** `ffprobe -v error -select_streams v:0 -show_entries stream=pix_fmt out.mov` prints `yuva444p10le`.
 - **Green keys cleanly:** composite the green `.mp4` over a test frame with `colorkey=0x00B140:0.3:0.1` and look for halos around shadows and fades.

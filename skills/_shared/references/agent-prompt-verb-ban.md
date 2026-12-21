@@ -20,4 +20,4 @@ The first five are repo-wide and destroy uncommitted work that no partition prot
 
 A one-agent dispatch is not safer than a fan-out; the exposure is per-agent, not per-batch. An agent that runs one of these leaves every other check green, because the work it destroyed is exactly the work nothing else was tracking.
 
-This is a **delegation** rule — what you put in a prompt. The superficially similar rule in `diff-ownership.md` and `contested-doc-sections.md` is self-directed (don't run these yourself to clear contested work); both can apply at once and neither implies the other.
+This is a **delegation** rule — what you put in a prompt. The superficially similar rule in `diff-ownership.md` and `contested-doc-sections.md` is self-directed (you hold these verbs back yourself when clearing contested work); both can apply at once and neither implies the other.

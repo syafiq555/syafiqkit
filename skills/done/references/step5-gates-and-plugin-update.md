@@ -16,7 +16,7 @@ Capture if a skill misfired, a workflow step was wrong, a trigger missed, or an 
 
 For each signal: record what instruction the skill or docs lacked. The fix belongs in the agent file or docs, not in the prompt.
 
-**Gate A is answered by recalling the session, not by status command.** Did a skill send you somewhere wrong? Did you correct a step mid-execution? Did you work around an instruction? A `git status` cannot answer these. On any session where you fixed something, treat Gate A as likelier.
+**Gate A is answered by recalling the session.** Did a skill send you somewhere wrong? Did you correct a step mid-execution? Did you work around an instruction? A `git status` cannot answer these. On any session where you fixed something, treat Gate A as likelier.
 
 ## Gate B: Session Wrote to the Plugin Tree
 
@@ -33,7 +33,7 @@ The checkout is shared by every project, so it may carry another session's work.
 2. Files stamped OUTSIDE your window drop out (earlier = prior work, later = peer writing concurrently)
 3. If the list empties, Gate B did not fire
 
-**Important:** A clean mtime pass is not ownership — read `git diff HEAD -- <file>` on anything you don't remember editing, since a foreign edit is recognisable on sight. `HEAD` matters: a bare `git diff` misses the staged plane the harness auto-stages your own work into, so it reports your files as foreign. Getting this wrong ships someone else's in-flight work under your version bump.
+A clean mtime pass is not ownership — read `git diff HEAD -- <file>` on anything you don't remember editing, since a foreign edit is recognisable on sight. `HEAD` matters: a bare `git diff` misses the staged plane the harness auto-stages your own work into, so it reports your files as foreign. Getting this wrong ships someone else's in-flight work under your version bump.
 
 See `${CLAUDE_SKILL_DIR}/../_shared/references/diff-ownership.md` for the full logic.
 
@@ -47,7 +47,7 @@ For each surviving file, say which happened:
 - **Routed** — content moved to `references/`
 - **Grew** — the file grew and no retirement was available
 
-The third answer is legitimate and worth stating plainly; what it is NOT is the silent default, which is how a corpus reaches 2:1 additions-to-removals with every individual rule justified.
+The third answer is legitimate and worth stating plainly, since a silent default is how a corpus reaches 2:1 additions-to-removals with every individual rule justified.
 
 ## Gate C Examples
 

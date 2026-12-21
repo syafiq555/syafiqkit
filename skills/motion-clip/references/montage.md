@@ -55,7 +55,7 @@ SHAPES="16x9 9x16" AUDIO=score.wav NAME=film bash <skill>/scripts/montage/compos
 - **A camera that never stops over screens is unwatchable.** Every screen gets a near-flat hold of about 0.45 s at about 6 degrees, with moves of about 0.3 s (`wall.hold`, `holdTilt`, `move`).
 - **A steep tilt reads badly.** Keep the overview at about 30 degrees and the holds near flat.
 - **For per-chapter montages, cover flow beat a stepped tilted row**: centre flat and large, neighbours turned about 48 degrees (`flow.turn`).
-- **Put each chapter's montage directly before that chapter's story**, not all at the start. The wall opens the film; the flows sit in the gaps.
+- **Put each chapter's montage directly before that chapter's story**, rather than all at the start. The wall opens the film; the flows sit in the gaps.
 - **The label clears before the flow grows**, or they overlap in 16:9 (`flow.labelClear`, default 1.0 s, is when the label is gone; the flow starts growing at `flow.label` minus 0.3 s, default 1.2 s). Long labels shrink to fit.
 
 ## Gotchas {#gotchas}

@@ -5,14 +5,14 @@ A teaching film where one idea is drawn live on an off-white board in 3 to 5 num
 ## When to use it {#when}
 
 - **Use it** for one idea that splits into 3 to 5 ordered steps a viewer could copy down (how a payment travels, the four ways to do X, what happens after you press the button). The last frame is the one people screenshot, so the idea must read as a list.
-- **Do not use it** for a product tour (real screens are the proof there: `screens` and a device), a claim that needs a number or a quote, more than 5 steps, or anything with a step too detailed for a few simple icons. A step that needs a picture of the real product belongs in a normal film.
+- **Pick another film type** for a product tour (real screens are the proof there: `screens` and a device), a claim that needs a number or a quote, more than 5 steps, or anything with a step too detailed for a few simple icons. A step that needs a picture of the real product belongs in a normal film.
 
 ## The look {#look}
 
-- Off-white paper (the story's `colors.page`) with a faint grain, one deep ink and one accent, nothing else. **Red appears only on a problem mark** (the `cross` icon, a "this fails" beat), so red keeps its meaning.
+- Off-white paper (the story's `colors.page`) with a faint grain, one deep ink and one accent as the whole palette. **Red appears only on a problem mark** (the `cross` icon, a "this fails" beat), so red keeps its meaning.
 - Every line carries a seeded wobble and overshoots at corners, like a person drawing; the wobble comes from `whiteboard.seed`, so frames never shimmer and a render repeats exactly.
-- Letters are traced on in writing order (outline first, fill fading in), never revealed by a box wipe. Boxes and icons are drawn stroke by stroke.
-- **No drawing hand.** An AI-made hand looked "very weird and unrealistic" next to the line art (owner's call, 07/12/2026). A small drawn marker rides the tip of the line being drawn, and nothing else. `pen: false` removes it.
+- Letters are traced on in writing order (outline first, fill fading in) rather than revealed by a box wipe. Boxes and icons are drawn stroke by stroke.
+- **Draw without a hand.** An AI-made hand looked "very weird and unrealistic" next to the line art (owner's call, 07/12/2026). A small drawn marker rides the tip of the line being drawn, and nothing else. `pen: false` removes it.
 - Fonts: two handwriting faces, both free to embed. Get them once:
 
 ```

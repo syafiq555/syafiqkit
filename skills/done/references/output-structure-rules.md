@@ -8,9 +8,9 @@
 
 ## Content Order
 
-1. **Per-change summaries:** For each change, report what Simplify/Review/Product found. A cell reports the finding, not an argument that the work was good; a gap asked about at the end is pointed at, not restated. A change with only ✅/➖ across every row still gets its own heading, so the reader knows it was checked.
+1. **Per-change summaries:** For each change, report what Simplify/Review/Product found. A cell reports the finding rather than an argument that the work was good; a gap asked about at the end is pointed at in a few words. A change with only ✅/➖ across every row still gets its own heading, so the reader knows it was checked.
 
-2. **Add Test row for changes with one:** Concrete command or 1-2 steps the user hasn't seen executed yet. For API/data: a `curl` against the new route, a query for the new column. For UI/workflow: the literal navigation path a user follows to see it. Skip for doc-only edits or pure renames. If the test suite already ran, linking to it is enough.
+2. **Add Test row for changes with one:** Concrete command or 1-2 steps the user hasn't seen executed yet. For API/data: a `curl` against the new route, a query for the new column. For UI/workflow: the literal navigation path a user follows to see it. Doc-only edits and pure renames leave the row out. If the test suite already ran, linking to it is enough.
 
 3. **Session-level rows stay together:** Knowledge, Task docs, Plugin are shared writes, not per-change.
 
@@ -18,9 +18,9 @@
 
 ## What Not to Include
 
-- Omit a row for changes with nothing on it; never fill it with "N/A"
+- Omit a row for changes with nothing on it, so every row shown carries a finding rather than "N/A"
 - Omit roles that produced nothing on that change
-- A session with exactly one change collapses to one `### [Change]` block plus `### Session` — don't invent a second change to justify the grouping
+- A session with exactly one change collapses to one `### [Change]` block plus `### Session` — the grouping follows the real changes, so a second one is not made up
 
 ## Template
 
@@ -57,15 +57,15 @@
 ## Phone-readable Tables
 
 - Every table keeps its `|------|--------|` line under the header. Without it, the phone app and Remote Control show raw pipes instead of a table.
-- A cell holds plain text, no `<br>`, which those views print literally. A row with several points gets one short line, and its points go as bullets under the table (28/11/2026: a Summary without the separator line and with `<br>` lists arrived as pipe-and-tag soup).
+- A cell holds plain text, since those views print a `<br>` literally. A row with several points gets one short line, and its points go as bullets under the table (28/11/2026: a Summary without the separator line and with `<br>` lists arrived as pipe-and-tag soup).
 
 ## Handoff Words
 
-- Words the user still has to send (a handoff prompt, a message) are restated in full in Output, never pointed at ("the message from my earlier reply"). The earlier copy has scrolled away and may be stale.
+- Words the user still has to send (a handoff prompt, a message) are restated in full in Output rather than pointed at ("the message from my earlier reply"). The earlier copy has scrolled away and may be stale.
 
 ## Open Questions
 
-- If the brief was to finish everything, ask before wrapping up. Don't park questions in the task doc.
+- If the brief was to finish everything, ask before wrapping up, in the session where the user can answer them rather than in the task doc.
 - A product-behaviour question held for a later round has its research started now (📖 `../../_shared/references/decision-first-output.md` § Earning the decision).
 
 ## Multi-repo Sessions

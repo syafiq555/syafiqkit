@@ -1,6 +1,6 @@
 # Website Go-Live Check
 
-Run when a site is about to go live or has just gone live ("check the site before launch", "is it ready", "go-live check", a team's launch SOP to compare against). Most of it is measured from outside with `curl` and a browser, so run it rather than listing it. Report each item as done, fixed, not done (with its cost), or not checked (with why), never as a bare checklist.
+Run when a site is about to go live or has just gone live ("check the site before launch", "is it ready", "go-live check", a team's launch SOP to compare against). Most of it is measured from outside with `curl` and a browser, so run it. Report each item as done, fixed, not done (with its cost), or not checked (with why), so the reader gets results in place of a bare checklist.
 
 The item most often missed is the first: a site built behind "discourage search engines" or a `noindex` header goes live still hidden, and every title and description written for it reaches no search result. Check it before anything else.
 
@@ -41,5 +41,5 @@ A hidden login address (WPS Hide Login: `wp-login.php` and `/wp-admin/` answer 4
 - Any public page or template that calls `wp_login_url()` or links `wp-login.php` (a "Log in" button on a members area): point it at the shop's account page instead.
 - WordPress's own new-user email ("To set your password, visit...") links the private slug; for anyone who isn't staff, filter `wp_new_user_notification_email` to the shop's lost-password page with the same key.
 - Signed out, an email deep link into wp-admin or an expired session shows "not found", not a login form: tell staff in the user guide.
-- Test suites and capture scripts sign in at `wp-login.php`; a script that copies production's or staging's active plugins into a local site copies the hider too, so keep it out of local and say where the tests are documented.
-- Staff get the address privately, and shared documents (user guide, test sheets) say "the sign-in address we sent you" rather than printing it.
+- Test suites and capture scripts sign in at `wp-login.php`; a script that copies production's or staging's active plugins into a local site copies the hider too, so leave it out of local and say where the tests are documented.
+- Staff get the address privately, and shared documents (user guide, test sheets) say "the sign-in address we sent you", which keeps the private slug out of print.

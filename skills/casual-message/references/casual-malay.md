@@ -8,7 +8,7 @@ Bubble breaks are in SKILL.md § What this produces; the answer-first, greeting,
 
 ## Spelling {#spelling}
 
-One colleague's shorthand, a fallback only when the sender's own is unknown. Drop any form the sender never uses; spelling it out (`sebab`, `memang`, `dengan`) is always safe.
+One colleague's shorthand, a fallback only when the sender's own is unknown. Keep only the forms the sender uses; spelling it out (`sebab`, `memang`, `dengan`) is always safe.
 
 | Written | Means |
 |---|---|
@@ -67,7 +67,7 @@ Sources: [Elon, digital register](https://elon.io/grammar/malay/interaction/digi
 
 ## Example accepted as written {#example}
 
-One colleague's reply, kept verbatim, to a colleague asking whether two AWS services were available in the Malaysia region. The recipient's name is made up. Copy its shape, not its words: the shorthand (`mmg`, `sbb`, `dgn`, `kot`, `sngt`) is that writer's, and the "dah check" opener answered an explicit request; as a habit across replies it reads automated (SKILL.md, the opener rule).
+One colleague's reply, kept verbatim, to a colleague asking whether two AWS services were available in the Malaysia region. The recipient's name is made up. Copy its shape and write your own words, since the shorthand (`mmg`, `sbb`, `dgn`, `kot`, `sngt`) is that writer's, and the "dah check" opener answered an explicit request; as a habit across replies it reads automated (SKILL.md, the opener rule).
 
 ```
 wsalam ali, dah check

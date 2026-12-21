@@ -22,4 +22,4 @@ Detection rules: size-based skips in `../../_shared/references/declared-budget.m
 
 **Agent prompt**: `Prune these CLAUDE.md files: [list paths]. Run in background.` — plus the sections you wrote in Steps 1–3, named explicitly, since the agent re-checks ownership itself and your uncommitted writes are what it will find. Without that list it cannot tell your edits from a third session's and must either refuse a legitimate dispatch or prune a peer's work. Plus the repo-wide verb ban, written into the prompt verbatim: `stash · checkout -- . · reset · clean · restore · commit · push`. This agent holds `Bash` and `Edit`, so a file slice scopes what it *reads* and never what a `git` command it runs *touches*. 📖 `../../_shared/references/agent-prompt-verb-ban.md` for why each verb is on the list and how to check any agent's real tool grants.
 
-The agent owns its own classification rules, litmus tests, and never-delete safeguards — delegate to it, don't second-guess its instructions from here.
+The agent owns its own classification rules, litmus tests, and never-delete safeguards — delegate to it and leave its instructions as they are.

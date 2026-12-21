@@ -613,11 +613,11 @@ The study holds forms on three screens and one settings page, so this section re
 - A plan-gated feature: a 48px tinted strip with a 32px button directly above the locked panel; the
   panel stays readable.
 - Narrow containers stack: label, 10px, field, then 26px to the next pair.
-- Do not leave the label column empty beside a tall panel (a 250px void is flagged): put the section's
+- Fill the label column beside a tall panel (a 250px void is flagged): put the section's
   help or a summary of its current values there, or narrow the column.
 - **Destructive actions** (house rule; none in the study) go last, in a section of their own, as a text or outlined button in the negative colour, with the consequence in words and a confirmation naming the object.
 - **One view per area** (house rule, from testing). When settings span several areas (general, members, billing, notifications), each sidebar item opens its own view (a hash route suffices in a static build) with the area's name as the h1. One long page of every area, scrolled by anchors, put the brief's first area four screens down and was marked down.
-- **One save model per view**: every control saves itself with a quiet "Saved" stamp, or one Save per panel at its bottom right. Never a mix on one view.
+- **One save model per view**: every control saves itself with a quiet "Saved" stamp, or one Save per panel at its bottom right. One model runs through the whole view.
 - **Show what the setting produces.** Beside the control, a small preview of the result (the invite email, the notification as it will arrive, the next invoice) supplies the product-specific substance a settings screen otherwise lacks.
 - A settings view opens with a usage strip only when usage is its question (a plan or quota view), with figures smaller than its h1.
 
@@ -744,7 +744,7 @@ td.num, th.num { text-align: right; }
   - **Sparse** (6-25): homes, settings, a single object. Card padding 20-24px, rows 56-92px, body 14-16px.
   - **Medium** (25-50): analytics overviews, finance homes, list screens. Rows 44-56px, padding 16-24px.
   - **Dense** (about 120, one screen): research and monitoring, read in long sessions. A 13px body, 28px list rows and 42px table rows, framed with generous air: 100px gutters, 64px between bands, 32px card padding.
-- Density is three settings moved together: row pitch, padding and type size. Do not shrink the type and keep the padding.
+- Density is three settings moved together: row pitch, padding and type size. Shrink the padding along with the type.
 - **Placed space reads as calm; leftover space reads as unfinished.** Emptiness looks deliberate from a fixed grid and repeated gaps, and accidental from a grid that does not fit the data: a column empty in every row (a 300px dead band), a mostly empty top bar, or a card stretched to its neighbour's height.
 - **Design for the data the account has as well as the data it will have.** Several studied screens were built for a busy account and show a new one: a 673x240 plot for a line sitting on zero for two thirds of its length. Keep the honest drawing, but size the block to the question, not to the data the product hopes for.
 
@@ -759,7 +759,7 @@ td.num, th.num { text-align: right; }
 - **An empty side card fills with reference data**, not one dashed box in 400px of white: before anything has sold out, last Sunday's sell-out times as a quiet list under "Nothing has sold out yet today".
 - **Red is a signal, not a texture**: one red mark per object at most, on the overdue or failing fact. Thirteen red strings on one board read as noise, and a deals list needing attention does not repeat the flags of the board beside it.
 - **An empty section keeps its frame and header** and adds one sentence spanning the block (in a row grid, `grid-column: 1 / -1`; a message squeezed into one 34px column broke word by word in testing): a 1px dashed box, radius 8, about 38px tall ("No channel usage in this range."), or a bordered box with an add link ("+ Liability account"). In a builder, an empty slot is a dashed 1px box on the canvas colour.
-- **An empty chart is drawn**: the zero line, missing bars for empty periods, no padded range, no picture. A short history is drawn the same way: a flat zero line with one spike, no "No data" picture. Do not give one point the screen's largest plot: a lone dot in a full-size grid reads as barren (flagged once).
+- **An empty chart is drawn**: the zero line, missing bars for empty periods, no padded range, no picture. A short history is drawn the same way: a flat zero line with one spike, no "No data" picture. Size the plot of a single point to the point, not to the screen's largest block: a lone dot in a full-size grid reads as barren (flagged once).
 - **First run** (whole screen empty): keep the frame and title, and put the first action where the data will appear, with setup progress at its true percentage if there are steps (one screen showed "Complete your setup" at 67%; another a four-cell getting-started strip above its tables).
 - **Loading** (house rule; not in the study): the final layout with each value replaced by a flat grey
   bar at its real size (a 24px value gets a 24px-tall bar; rows keep their pitch), labels and headers

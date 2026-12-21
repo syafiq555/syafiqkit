@@ -11,7 +11,7 @@
 }
 ```
 
-Exact pin, never `^`. The `vcs` type reads `composer.json` at the repo root only — a monorepo of several packages cannot be consumed this way without a subtree split, which is why one package with a namespace per capability is the default shape.
+Exact pin in place of a `^` range. The `vcs` type reads `composer.json` at the repo root only — a monorepo of several packages cannot be consumed this way without a subtree split, which is why one package with a namespace per capability is the default shape.
 
 ## Auth where the install really runs
 
@@ -55,7 +55,7 @@ Resolving a private `vcs` repo locally needs the same token the box has — `com
 "autoload": {"psr-4": {"<Vendor>\\": "src/"}}
 ```
 
-No `extra.laravel.providers`: hosts register `Vendor\Capability\CapabilityServiceProvider` themselves, so a capability's code can sit in `vendor/` unregistered. Each provider does `mergeConfigFrom`, `loadMigrationsFrom(__DIR__.'/../../database/migrations/<capability>')`, `loadViewsFrom`, and `publishes` config/views. Migrations are loaded, not published — two hosts editing published copies is the drift the package exists to prevent — and every `create`/`addColumn` is guarded with `Schema::hasTable`/`hasColumn` so a host that already carries the tables adopts them in place.
+Leave out `extra.laravel.providers`: hosts register `Vendor\Capability\CapabilityServiceProvider` themselves, so a capability's code can sit in `vendor/` unregistered. Each provider does `mergeConfigFrom`, `loadMigrationsFrom(__DIR__.'/../../database/migrations/<capability>')`, `loadViewsFrom`, and `publishes` config/views. Migrations are loaded, not published — two hosts editing published copies is the drift the package exists to prevent — and every `create`/`addColumn` is guarded with `Schema::hasTable`/`hasColumn` so a host that already carries the tables adopts them in place.
 
 Testbench majors map to Laravel majors: 8 → 10, 9 → 11, 10 → 12.
 

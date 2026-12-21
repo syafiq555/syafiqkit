@@ -13,7 +13,7 @@ Everything below assumes git is available. Two separate failure modes exist, and
 | `git rev-parse --git-dir` | is there a repo? | never `git init`ed — a small tool, a scratch prototype, a vendored directory. Everything errors `fatal: not a git repository` |
 | `git rev-parse HEAD` | is there a commit to diff against? | repo exists, no first commit yet. `--git-dir` and `git status` both succeed, so this state passes a repo check and *then* errors `fatal: ambiguous argument 'HEAD'` on every `git diff HEAD` |
 
-The second is the one that catches readers off guard: a session that probed only for a repo proceeds believing git works, and hits the failure at the exit gate instead of during setup. Run both probes once per session and carry the answers forward; don't re-probe per file.
+The second is the one that catches readers off guard: a session that probed only for a repo proceeds believing git works, and hits the failure at the exit gate instead of during setup. Run both probes once per session and carry the answers forward to every file instead of re-probing per file.
 
 ## When Git Cannot Answer
 
@@ -29,7 +29,7 @@ If either probe fails, every file is in the third row's state below, and these s
 
 ## When Git Can Answer
 
-**An empty `git diff` is inconclusive, never proof a write is missing.** Git has a limited perspective: it only sees tracked files and committed history. Three separate causes return empty diff with exit 0, and they need different fixes:
+**An empty `git diff` is inconclusive: it never proves a write is missing.** Git has a limited perspective: it only sees tracked files and committed history. Three separate causes return empty diff with exit 0, and they need different fixes:
 
 | Cause | Diagnose | Fix |
 |-------|----------|-----|
@@ -41,7 +41,7 @@ The first two are recoverable with a different invocation. The third is permanen
 
 **The untracked case is common for local-scoped docs, not an edge case.** `CLAUDE.local.md` and `.claude-companions/local/*` are gitignored by convention and routine write targets. If you're about to report a local doc write as missing or re-run the writing skill on the strength of an empty diff, check whether git can see the target at all first.
 
-**A `respectGitIgnore: false` setting governs Claude Code's search tools (Glob/Grep surfacing ignored files), not git's plumbing.** `git diff` still cannot show an untracked file, so don't conflate the two. The setting does make the file readable — which is why the grep confirmation works when a diff doesn't.
+**A `respectGitIgnore: false` setting governs Claude Code's search tools (Glob/Grep surfacing ignored files), not git's plumbing.** `git diff` still cannot show an untracked file, so the two answer different questions. The setting does make the file readable — which is why the grep confirmation works when a diff doesn't.
 
 ## Trust the Bytes, Not the Report
 

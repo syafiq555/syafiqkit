@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.599.1
+
+**The reference files behind every skill, and the session-start ruleset, were reworded the same way as the skills in 1.599.0.** Update with `claude plugin update syafiqkit@syafiqkit`; wording only, the same hard stops stand, and no regeneration is needed.
+- About 190 files under each skill's `references/` (and the shared ones) now give the goal and the reason in place of lists of bans. A reviewer pass restored every place where a rewrite lost an "only", a named item or a hard stop, or added a reason the file never gave.
+- The session-start ruleset (`hooks/RULESET.md`) loses its warning marks and several "never" phrasings; each measured opener string and every numbered rule is kept, and it stays under its 10,000-character cap.
+- Vendored skills (`taste`, `emil-design-eng`) keep their line-for-line structure, so a merge against upstream still aligns; their `SOURCE.md` notes now say the references were reworded too.
+- Behaviour was checked by diff review, not by running each skill; tell us if a skill now skips a step it used to take.
+
 ## 1.599.0
 
 **Every skill's instructions were rewritten to give the goal and the reason in place of a list of bans.** Update with `claude plugin update syafiqkit@syafiqkit`; the wording changed and the behaviour should not have, with the same hard stops. If a skill now skips a confirmation it used to ask for, tell us which.

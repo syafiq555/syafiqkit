@@ -9,7 +9,7 @@ A launch film where the camera flies through one big space: each scene is a stat
 
 ## Step 0: find the brand's approved video look first {#brand-look}
 
-Do not invent a look. A brand that has shipped video usually has one the team already approved, and it is in the product repo: marketing task docs and their decisions, a series-style sheet, finished films, the brand guide's colour and logo rules. Read those before any option is drawn, and reuse the look; the new film earns its energy from the camera and the sound, not from a new identity.
+Reuse the approved look instead of inventing one. A brand that has shipped video usually has one the team already approved, and it is in the product repo: marketing task docs and their decisions, a series-style sheet, finished films, the brand guide's colour and logo rules. Read those before any option is drawn, and reuse the look; the new film earns its energy from the camera and the sound, not from a new identity.
 
 Rules carried over from the Autorentic series look: no strike-through on a wrong claim, one proof element lifts out, never a capture strip with empty white under it, nothing readable in the bottom third. Three invented looks in a row were each rejected as "patched together" while this approved one sat in the product repo's marketing docs.
 
@@ -37,13 +37,13 @@ One page, pure functions of `t` (`window.seek(t)`, `window.done`), rendered by `
 ## Type {#type}
 
 - Typed text that repeats the narrator is a subtitle. Show only the key phrase, highlighted in a chip, or the opening line already complete on frame 0 (a half-typed first line is a poor thumbnail).
-- Typed per character, with a caret, in time with the narrator; each character is its own span, the chip is drawn per revealed character with a 1 px side shadow (otherwise seams show), and no `<wbr>` inside a chip, or it wraps mid-chip.
+- Typed per character, with a caret, in time with the narrator; each character is its own span, the chip is drawn per revealed character with a 1 px side shadow (otherwise seams show), and a chip holds no `<wbr>`, which would wrap it mid-chip.
 - Leave room under a chip: line-height 1.34, chip padding `2px 0 12px`. Text drifts a few pixels against the camera (clamped to 10 px) so it feels part of the world.
 - Counters and typed progress read `Math.round(t * 30) / 30`, not `t`: the frame blend averages three sub-frames, and counters that differ between them show ghost digits.
 
 ## Choreography {#choreography}
 
-One thing leads at a time ("emil-choreograph"): the typed line finishes before the card it introduces lifts; the card's number counts after it lands; the cursor arrives, presses, leaves; the dive follows the press. Each scene change grows out of the last (dive, ring burst, flip), never a cut.
+One thing leads at a time ("emil-choreograph"): the typed line finishes before the card it introduces lifts; the card's number counts after it lands; the cursor arrives, presses, leaves; the dive follows the press. Each scene change grows out of the last (dive, ring burst, flip) in place of a cut.
 
 ## Sound {#sound}
 
@@ -73,6 +73,6 @@ Frames are drawn at 90 a second and blended three to one (weights 1 2 1) down to
 
 - The logo stays upright, flat and un-glowed (brand rule); it may blur in during its entrance. A team rule of "logo in every visual" may still apply to the channel: say what the film drops, and ask before posting.
 - In a `&&` chain one failed step (macOS `sed -i` needs a suffix) silently skips the render, and the next step runs on stale files.
-- Do not tilt screens or cards; depth comes from scale, parallax and the camera.
-- A station's oversized backdrop (the bright payoff's ground, drawn past 1080x1920 to cover zoom margins) must not reach any other station's 1080x1920 block, or its edge shows as a flat strip over that scene for the rest of the film. Re-check it whenever a station moves (moving one closer to cut a travel's ghosting caused it, 16/12/2026): overlap = this station's y + backdrop top + backdrop height − the next station's y.
+- Keep screens and cards flat; depth comes from scale, parallax and the camera.
+- A station's oversized backdrop (the bright payoff's ground, drawn past 1080x1920 to cover zoom margins) stays clear of any other station's 1080x1920 block, since otherwise its edge shows as a flat strip over that scene for the rest of the film. Re-check it whenever a station moves (moving one closer to cut a travel's ghosting caused it, 16/12/2026): overlap = this station's y + backdrop top + backdrop height − the next station's y.
 - `--stills` names each picture by its time, zero-padded (`0004.50.png`), so a glob tiles a contact sheet in time order.

@@ -1,6 +1,6 @@
 # Violations — Refinement Strategy
 
-A violated rule always needs an update — "the rule is clear" isn't a valid reason to skip. Escalation means making the rule harder and better-placed, not longer. Replace the old text rather than appending a second warning below the first; a repeat violation that grows the rule into a paragraph makes it less likely to be followed.
+A violated rule always gets an update, even when "the rule is clear". Escalation means making the rule harder and better-placed, not longer. Replace the old text rather than appending a second warning below the first; a repeat violation that grows the rule into a paragraph makes it less likely to be followed.
 
 ## Before sharpening
 

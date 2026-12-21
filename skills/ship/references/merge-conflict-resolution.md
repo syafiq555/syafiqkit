@@ -18,7 +18,7 @@ Before resolving any hunk, ask what kind of collision it is:
 
 Two developers shipping the same day both write under `## [YYYY-MM-DD]`, so the conflict lands *inside* one heading with each side's `### Added` / `### Fixed` subsections. The tempting resolution — accept both hunks verbatim — yields a file with the date heading twice and two `### Added` blocks, which reads as a formatting error and invites someone to "tidy" one away.
 
-Merge by **section**, not by hunk: one dated heading, one `### Added`, one `### Fixed`, with both sides' bullets inside each. Restructuring conflict hunks by section is one of the few places a script genuinely beats hand-editing — it is a uniform transformation over several blocks, not a single-occurrence change.
+Merge by **section** rather than by hunk: one dated heading, one `### Added`, one `### Fixed`, with both sides' bullets inside each. Restructuring conflict hunks by section is one of the few places a script genuinely beats hand-editing — it is a uniform transformation over several blocks, not a single-occurrence change.
 
 **Count the bullets on both sides before resolving and against the result afterwards.** A dropped entry is invisible in the merged file: the prose reads fine, the sections are well-formed, and only the person whose bullet vanished will ever notice. The count is the only thing that catches it.
 

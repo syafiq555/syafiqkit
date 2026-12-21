@@ -10,7 +10,7 @@ When input is empty or a task description (not a full path or domain/feature), r
 
 ## Domain Table
 
-**Map existing docs:** match by content, not folder name (`src/modules/qc-review/` does not match `setup/upload-redesign/`). Delegate candidate-gathering to the `Explore` agent (`Glob tasks/**/*.md` plus `Grep` for the concept's vocabulary and synonyms) and keep the mapping judgment inline. While it runs, don't re-Glob or re-grep the same tree; wait for the completion notification (`../../_shared/references/explore-delegation.md`). Follow any `Merged into`/`Supersedes` redirect to the live doc, so no duplicate is created.
+**Map existing docs:** match by content, not folder name (`src/modules/qc-review/` does not match `setup/upload-redesign/`). Delegate candidate-gathering to the `Explore` agent (`Glob tasks/**/*.md` plus `Grep` for the concept's vocabulary and synonyms) and keep the mapping judgment inline. While it runs, wait for the completion notification rather than re-globbing or re-grepping the same tree (`../../_shared/references/explore-delegation.md`). Follow any `Merged into`/`Supersedes` redirect to the live doc, so no duplicate is created.
 
 Build a table of all domains before writing:
 
@@ -21,4 +21,4 @@ Build a table of all domains before writing:
 | freemium tab | WhatsApp msg | tasks/student/freemium/current.md | Create |
 ```
 
-Then create/update each task doc. Every issue mentioned gets one — even if just a 📋 Planning stub. If a session reverse-mapped a whole module because no task doc existed, that mapping work is the argument for creating it now; don't file "no task doc exists for X" without creating it, as that guarantees the next session repeats the same study.
+Then create/update each task doc. Every issue mentioned gets one — even if just a 📋 Planning stub. If a session reverse-mapped a whole module because no task doc existed, that mapping work is the argument for creating it now; create the doc rather than filing "no task doc exists for X", as that guarantees the next session repeats the same study.

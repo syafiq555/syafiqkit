@@ -37,7 +37,7 @@ A device beside captions shows one screen; a film that must say "the whole app" 
 - The beat paints the page colour over the device and draws under captions and subtitles, so on 16:9 leave the caption slot empty for the beat or place one with `captions: [{ y }]`; a lockup or `cards` title after it carries the claim.
 - Give each card at least 0.7 s of rest in `flow` and `deck` and keep a `grid` to nine or fewer, since a phone screen at a ninth of the frame is a shape, not a screen.
 - `templates/examples/showcase.story.js` is a working 9:16 grid, with the `flow` and `deck` lines beside it.
-- With fewer than eight files, `orbit` repeats them to fill the ring (it accepts at most 14), so pass four or more different screens and never let the copy claim more than were passed; with two, use `flow`.
+- With fewer than eight files, `orbit` repeats them to fill the ring (it accepts at most 14), so pass four or more different screens and keep the copy's claim to the number actually passed; with two, use `flow`.
 - A headline over an orbit is an ordinary `captions` entry, placed at the top unless it sets its own `y`.
 - A fly-through tunnel and isometric stacks are not built.
 
@@ -92,8 +92,8 @@ The ending is the last beat of the film's own visual idea, not a template bolted
 
 - **A marketing film's call to action is spoken before the end card and carries a keyword the client can count** ("Mesej BUKIT"): a card in a silent tail with a number nobody can tap left no way to tell which video drove an enquiry (product review, 19/12/2026).
 - Text has hierarchy: the closer largest and bold (about 80 px on 1080), the call-to-action pill the strongest block, note and question smaller. Entrances stagger.
-- Centre the stack near the frame's middle (about y 780 on 1920), not crammed at the top, and hold the final composition about 2.5 to 3 s.
-- Nothing empty pops in before its content: no frame, arch or card that arrives ahead of what it holds. A mascot appears only if it enters as part of the composition.
+- Centre the stack near the frame's middle (about y 780 on 1920) and hold the final composition about 2.5 to 3 s.
+- A container enters together with its content: a frame, arch or card arrives with what it holds, so no empty shell pops in first. A mascot appears only when it enters as part of the composition.
 - On TikTok the safe zone applies (`review-lenses.md#platform-zones`).
 
 ## Counters for before and after {#counters}
@@ -143,7 +143,7 @@ Three full-frame beats from launch-video reels (@wevimotion, read 11/12/2026), e
 
 - A switch `icon` reads best square; a wide wordmark is fitted whole and comes out small.
 - On a tall frame a switch stacks its name above the toggle; keep the name to two or three words.
-- A switch for something the product does not let anyone switch, or a "Now live" pill before the launch, is a false claim on screen.
+- Use a switch for something the product lets anyone switch, and a "Now live" pill once it is launched: either earlier is a false claim on screen.
 - A cloud chip with a logo file is white, or near-black for an all-white logo, so either stays visible.
 - Chip logos are the owners' trademarks: name only integrations that exist, with the files the client supplies.
 
@@ -157,7 +157,7 @@ A film played in a room while someone presents (a pitch, tender or keynote) read
 
 ## Client walkthroughs on a phone {#walkthrough}
 
-A client walkthrough of a web app watched on a phone uses full-frame `photos`, not a device beside captions, as the room-presentation films do. Capture desktop at a real laptop width (1440x900) and phone at 390, never an in-between viewport the client would not recognise as either. A browser-frame walkthrough scoring 16/20 (20/11/2026) was replaced by this format at the user's ask.
+A client walkthrough of a web app watched on a phone uses full-frame `photos`, not a device beside captions, as the room-presentation films do. Capture desktop at a real laptop width (1440x900) and phone at 390, viewports the client recognises as one or the other. A browser-frame walkthrough scoring 16/20 (20/11/2026) was replaced by this format at the user's ask.
 
 Each beat is a composed still from `product-still`: the claim, a tight desktop crop and, on customer beats, the real phone screen, phone-first in 9:16, with a voice-over (word-timed subtitles only if the brief asks).
 
@@ -167,7 +167,7 @@ An anniversary, birthday or family film is a run of full-frame `photos` with `fr
 
 - **Overlap the photos.** With each `to` equal to the next `from`, the old photo fades while the new card is still opening and the page colour flashes at the edges for a few frames. Set each `to` about 0.6 s past the next `from`: the next card is drawn on top, so the old caption never shows through.
 - **Landscape photos in 9:16 keep one face.** A 3:2 photo cropped to 9:16 keeps about a third of its width. Pre-composite each one whole on a blurred, darkened copy of itself (ImageMagick: clone resized to fill and blurred, then the photo resized to the frame width and centred) and use that file.
-- **Choosing from a phone library** is the slow part. On macOS, read the Photos library's index (`Photos.sqlite`, from a copy): it tags people and scores each photo. Pick a person's photos per month by score, export them by id through Photos' AppleScript, and show the user a numbered contact sheet to choose from. Never pick from albums by name alone: they mix in receipts and screenshots.
+- **Choosing from a phone library** is the slow part. On macOS, read the Photos library's index (`Photos.sqlite`, from a copy): it tags people and scores each photo. Pick a person's photos per month by score, export them by id through Photos' AppleScript, and show the user a numbered contact sheet to choose from. Pick by the index's tags and scores, since albums chosen by name mix in receipts and screenshots.
 
 ## Logo blend {#logo-blend}
 
@@ -181,7 +181,7 @@ The logo blends with `multiply`, which suits white; on a dark page set `logoBlen
 
 | Field | What it does |
 |---|---|
-| `device3d: { model, keys: [{ at, rotY, rotX, z, x, y }], supersample, body }` | A modelled phone (`model: 'phone'`) or laptop (`'laptop'`) with the real screen (pushes, taps and spotlights included) as its glass. `rotY`/`rotX` in radians, `x`/`y` fractions of the frame, `z` toward the camera; eased between keys, held before the first and after the last, and each key is a rest (the device stops there), so a drift that should keep moving gets two keys only. Turn only between beats (entry, exit, a pause), never while a tap, push or caption enters (the one-move rule in `#which-move`), and a turned screen is harder to read. A drift under 0.1 rad across the film adds depth without competing |
+| `device3d: { model, keys: [{ at, rotY, rotX, z, x, y }], supersample, body }` | A modelled phone (`model: 'phone'`) or laptop (`'laptop'`) with the real screen (pushes, taps and spotlights included) as its glass. `rotY`/`rotX` in radians, `x`/`y` fractions of the frame, `z` toward the camera; eased between keys, held before the first and after the last, and each key is a rest (the device stops there), so a drift that should keep moving gets two keys only. Turn only between beats (entry, exit, a pause) and hold still while a tap, push or caption enters (the one-move rule in `#which-move`), and a turned screen is harder to read. A drift under 0.1 rad across the film adds depth without competing |
 | `tilt` with `three: true` | The entry and exit swing go through the 3D device, so there is no jump when it settles |
 | `backdrops: [{ depth: true }]` with `three: true` | The same depth push, drawn by three.js (near-identical to the WebGL path, about 89 dB PSNR) |
 | `lockup: { three: true, slabColor, slabDepth, slabRadius }` | The logo on a rounded slab that turns in on the `playful` spring with one light sweep |
@@ -194,6 +194,6 @@ The logo blends with `multiply`, which suits white; on a dark page set `logoBlen
 ## Pictures and sound for these films {#pictures-sound}
 
 - **Product photos**: a Shopify store publishes `/products.json` with each product's image URLs; the client's own packshots are the honest product shot.
-- **Stock**: Pexels serves photo files to scripts at `https://images.pexels.com/photos/<id>/pexels-photo-<id>.jpeg?auto=compress&cs=tinysrgb&w=2400`; find ids through search. Mood only, never presented as the client's customers or staff, and listed in the README.
+- **Stock**: Pexels serves photo files to scripts at `https://images.pexels.com/photos/<id>/pexels-photo-<id>.jpeg?auto=compress&cs=tinysrgb&w=2400`; find ids through search. Mood only: it stands for no real customer or staff of the client, and is listed in the README.
 - **Voice**: `VOICE_SPEED=0.85` read about 3 words a second with `af_heart`. Spell a product code the way it is said ("C.R.P. forty-five"). Nobody in the session can hear the mix, so transcribe `score.wav` with the local Whisper (`mlx_whisper`) and check every line comes back right at its time.
 - **A licensed track**: 📖 `real-track.md`; `score.py --track` mixes it.

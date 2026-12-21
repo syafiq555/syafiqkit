@@ -96,9 +96,9 @@ Private: true
 ## Format notes
 
 - **Entries accumulate; summary blocks stay lean.** Unlike task-summary's Last Session (overwritten each run), journal entries are the permanent chronological record. The blocks that must stay current are Quick Start, Standing Takeaways, and Open Threads.
-- **Decisions supersede, never rewrite.** A *Standing Takeaway* (durable rule) is edited as it evolves; a *decision made at a point in time* is not. When a decision changes, append a new entry referencing the old (`Decided Y, supersedes the 2026-06-18 decision to do X`) and leave the original verbatim — hindsight bias makes the frozen original the whole learning signal. See SKILL.md §4b.
+- **Decisions supersede.** A *Standing Takeaway* (durable rule) is edited as it evolves; a *decision made at a point in time* stays as written. When a decision changes, append a new entry referencing the old (`Decided Y, supersedes the 2026-06-18 decision to do X`) and leave the original verbatim — hindsight bias makes the frozen original the whole learning signal. See SKILL.md §4b.
 - **The review loop keeps it alive.** Set `Review:` in the header when an entry has a real future check; the read path surfaces it when due. This, not writing quality, is what stops a journal rotting (SKILL.md §4c).
-- **Emotional/relational context is in scope** — this is a personal journal. Record how something landed and why, if future-you would act differently knowing it. Skip pure narration ("we talked for an hour").
+- **Emotional/relational context is in scope** — this is a personal journal. Record how something landed and why, if future-you would act differently knowing it. Pure narration ("we talked for an hour") adds nothing future-you can act on, so leave it out.
 - **Mermaid / tables** are fine wherever a visual helps (e.g. a timeline of a multi-message thread).
 - **Anchor links** in the Index use GitHub-style slugs (lowercase, spaces→hyphens, punctuation stripped) so they resolve when the file is viewed as markdown.
-- **Entry style** — one idea per sentence; no filler words ("basically", "essentially", "in order to", "please note that", "this means that", "it is important to", "as mentioned"). If removing the phrase doesn't change meaning, remove it.
+- **Entry style** — one idea per sentence; cut filler words ("basically", "essentially", "in order to", "please note that", "this means that", "it is important to", "as mentioned"). A phrase whose removal leaves the meaning unchanged goes.

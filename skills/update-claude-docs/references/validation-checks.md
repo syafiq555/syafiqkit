@@ -6,9 +6,9 @@ After writing each entry (in Step 3):
 
 2. Ask: "Would removing this let Claude repeat the mistake?" If no, delete. Then ask the same of the section: if a reader absorbed the whole section, what would they default to? A row passing on its own can still be the twentieth mechanical row beside one line of judgment, training the opposite of what it says.
 
-3. Scan for narrative markers ("happened", "repeatedly", "caught", "twice") — rewrite to state the constraint, not its history.
+3. Scan for narrative markers ("happened", "repeatedly", "caught", "twice") — rewrite to state the constraint and drop its history.
 
-4. Check "Fix" columns — must name a specific, verifiable action (file, method, config, exact guard). Not vague ("investigate", "handle better").
+4. Check "Fix" columns — must name a specific, verifiable action (file, method, config, exact guard), in place of vague wording ("investigate", "handle better").
 
 5. If the file is now over budget, flag it (Step 4's pruner handles the shrink). Default: 350 lines; check `../../_shared/references/declared-budget.md` if the file states its own figure.
 

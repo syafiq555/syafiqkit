@@ -8,7 +8,7 @@ Where you hold live access, show the user the exact endpoint, events and setting
 
 ## Step 4b: Side-domain for a side project
 
-A personal side project with no real address yet (its first deploy, or still on an sslip.io host or a raw IP) gets one in this ship, once Prod Verify passes: run `side-domain`, which routes `<name>.<umbrella>`, 301s any old host and moves uploads to R2 only when the app stores any. Whether the project is a side project and which umbrella domain it uses come from the global `CLAUDE.md` `#side-domain` (check `git remote -v` against it); a client or employer app keeps its own deploy docs. Leave search hiding as it is unless the owner chose to open it.
+A personal side project with no real address yet (its first deploy, or still on an sslip.io host or a raw IP) gets one in this ship, once Prod Verify passes: run `side-domain`, which routes `<name>.<umbrella>`, 301s any old host and moves uploads to R2 only when the app stores any. Whether the project is a side project and which umbrella domain it uses come from the global `CLAUDE.md` `#side-domain` (check `git remote -v` against it); a client or employer app keeps its own deploy docs. Search hiding stays as it is until the owner chooses to open it.
 
 ## Step 4b: Server-side fixes after a CI failure
 
@@ -16,7 +16,7 @@ A fix on the server itself (an extension, a secret, a firewall rule) goes throug
 
 ## Step 5: Release-note scope
 
-When the user names the last version they posted ("last posted 1.488.0"), the note starts there however many pushes followed, and a later ship in the same session rebuilds that one note to include its own version rather than replacing the earlier note on the clipboard, unless the user says the earlier one went out. Find the last-deployed version with `git log --oneline <pre-push-SHA>..<pushed-SHA> -- <version-file>`. A note scoped back past this push covers commits already pushed: any that no `/done` Output covered (marked as in `../../done/references/git-variants-by-state.md` § Work Already Committed) go through the Prerequisites review gate before the note is written, since announcing them is releasing them to readers.
+When the user names the last version they posted ("last posted 1.488.0"), the note starts there however many pushes followed, and a later ship in the same session rebuilds that one note to include its own version rather than replacing the earlier note on the clipboard; the user's word that the earlier one went out ends that. Find the last-deployed version with `git log --oneline <pre-push-SHA>..<pushed-SHA> -- <version-file>`. A note scoped back past this push covers commits already pushed: any that no `/done` Output covered (marked as in `../../done/references/git-variants-by-state.md` § Work Already Committed) go through the Prerequisites review gate before the note is written, since announcing them is releasing them to readers.
 
 ## Step 5 item 6: formats the project names
 
@@ -28,15 +28,15 @@ Docs naming no space is not evidence there is none: list the Chat spaces, open t
 
 ## Step 5 item 9: tracker MCP scope
 
-If the tracker's MCP server is project-scoped (a repo's `.mcp.json`), start a session in that repo and hand it the post rather than reporting the tracker unreachable. Multi-repo ships need one entry per repo. No tracker documented: skip silently.
+If the tracker's MCP server is project-scoped (a repo's `.mcp.json`), start a session in that repo and hand it the post rather than reporting the tracker unreachable. Multi-repo ships need one entry per repo. No tracker documented: skip the step silently.
 
 ## Step 5 item 11: sheet reply rules
 
-The reply cell, signature, colour and next status come from the project's own rule for that sheet: a tracker usually hands the row to whoever acts next, a test workbook usually puts the check back to runnable, and a fix that touches a test script's source owes that sync too. The line says what they can now see or do, never that the fix was a setting flipped or something already built (`casual-message` § Replying to their message). Append the reply with `cell_append_line` so other people's colours survive; the status cell takes a plain value write. When the row was only context, the fix is partial, someone wrote after the fix, the line would promise something the user did not choose, or the sheet has no documented rule, write nothing: put the draft in the Output's Decisions block and mark the row "not written" in Client rows.
+The reply cell, signature, colour and next status come from the project's own rule for that sheet: a tracker usually hands the row to whoever acts next, a test workbook usually puts the check back to runnable, and a fix that touches a test script's source owes that sync too. The line says what they can now see or do, and describes the fix by that outcome rather than as a setting flipped or something already built (`casual-message` § Replying to their message). Append the reply with `cell_append_line` so other people's colours survive; the status cell takes a plain value write. When the row was only context, the fix is partial, someone wrote after the fix, the line would promise something the user did not choose, or the sheet has no documented rule, write nothing: put the draft in the Output's Decisions block and mark the row "not written" in Client rows.
 
 ## Step 5 item 12: work log wording
 
-The release card and the team post feel like the whole record, and the user's personal log is the one place nobody else updates. Today's row for the project gets the shipped outcome, ticked, in the log's own conventions, and a plan row the deploy just made true (a later "X to production" row) is rewritten or ticked. Read the instruction's own location and conventions before writing, whether it is a daily huddle sheet, a standup doc or a timesheet. For a huddle sheet the write is a merge into the project's row for that day, never a new row (`done` § Steps a CLAUDE.md Adds to /done).
+The release card and the team post feel like the whole record, and the user's personal log is the one place nobody else updates. Today's row for the project gets the shipped outcome, ticked, in the log's own conventions, and a plan row the deploy just made true (a later "X to production" row) is rewritten or ticked. Read the instruction's own location and conventions before writing, whether it is a daily huddle sheet, a standup doc or a timesheet. For a huddle sheet the write is a merge into the project's row for that day, with no new row (`done` § Steps a CLAUDE.md Adds to /done).
 
 ## Step 5: Release-note scope, the rest
 
@@ -44,7 +44,7 @@ A docs-only range can hide a live release made outside git (the 2026-10-23 incid
 
 ## Step 5: Docs-only post
 
-"No screen changed" is a reason for no release note, not for no post: the post then explains the situation and what was done, per `gchat-format` § Work not shipped. Examples of what the team acts on: a proposal, a plan, a decision record, a tracker row someone owns. A typo or private working notes never needs a post.
+"No screen changed" is a reason for no release note, not for no post: the post then explains the situation and what was done, per `gchat-format` § Work not shipped. Examples of what the team acts on: a proposal, a plan, a decision record, a tracker row someone owns. Those earn a post; a typo or private working notes stay out of the chat.
 
 ## Step 5 item 8: Held note
 
@@ -86,7 +86,7 @@ Search the recent Chat spaces for the pasted text of the ask before choosing a d
 
 ## Step 5 item 8: Posting to the space and captures
 
-Preview with the Chat send tool in this run and show the user its line and the full text. Its permission prompt is the one confirmation, so no `AskUserQuestion` comes before it. A note about a changed screen then gets its captures as a thread reply under the post, in the same run, previewed like the post. Which captures are safe to send, each opened first, is in `ship-deploy-verification.md` § Release Captures. When the session rendered none, take them at ship time per that section rather than posting without.
+Preview with the Chat send tool in this run and show the user its line and the full text. Its permission prompt is the one confirmation, so the preview goes straight to the send with no `AskUserQuestion` step between. A note about a changed screen then gets its captures as a thread reply under the post, in the same run, previewed like the post. Which captures are safe to send, each opened first, is in `ship-deploy-verification.md` § Release Captures. When the session rendered none, take them at ship time per that section so the post carries them.
 
 ## Step 5 item 9: Tracker card state
 
@@ -94,7 +94,7 @@ A posted release-note card is a record: set it to the list's done status and rea
 
 ## Step 5 item 10: Closing tracker cards
 
-Read `git log <pre-push-SHA>..<pushed-SHA> --format=%B` for `Task:` lines; most ships have none. Flip each named card only once the deploy that counts as shipped is verified. That is production by default, since a card closed on a staging-only deploy tells the requester it is live; a project whose `CLAUDE.md` says a verified staging deploy counts (because production later takes everything) closes cards on staging. A card whose work is built but still waits on the client (API access, a gate, an answer) goes to the board's waiting status, not done (04/12/2026: a staging-verified card left open until the user said "Staging can be treated as deploy too, since production will just take everything to production"). Read each card's status back. Leave a parent or project card open when only one child shipped. A card named only in conversation is invisible here.
+Read `git log <pre-push-SHA>..<pushed-SHA> --format=%B` for `Task:` lines; most ships have none. Flip each named card only once the deploy that counts as shipped is verified. That is production by default, since a card closed on a staging-only deploy tells the requester it is live; a project whose `CLAUDE.md` says a verified staging deploy counts (because production later takes everything) closes cards on staging. A card whose work is built but still waits on the client (API access, a gate, an answer) goes to the board's waiting status, not done (04/12/2026: a staging-verified card left open until the user said "Staging can be treated as deploy too, since production will just take everything to production"). Read each card's status back. A parent or project card stays open when only one child shipped. A card named only in conversation is invisible here.
 
 ## Step 5 item 11: Re-reading the row
 

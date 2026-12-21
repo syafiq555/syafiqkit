@@ -10,7 +10,7 @@ Price per video = tool cost per finished minute x length + your hours x your rat
 
 ## Give a list by length {#list}
 
-Clients answer "how much for one video" by length, so send a short list (for example 30 s, 1 minute, 2 minutes) rather than a formula. Name what each price includes (the voice, subtitles, logo, end card with their contact) and not which AI tool you use: then you can switch tools on cost or quality without changing what they were quoted. Add a suggested monthly mix that hits their posting rhythm, with the monthly total, and one plain question at the end.
+Clients answer "how much for one video" by length, so send a short list (for example 30 s, 1 minute, 2 minutes) rather than a formula. Name what each price includes (the voice, subtitles, logo, end card with their contact) and leave the AI tool unnamed, so you can switch tools on cost or quality without changing what they were quoted. Add a suggested monthly mix that hits their posting rhythm, with the monthly total, and one plain question at the end.
 
 Price the fallback too: if the 30 s test forces 720p, the same minute costs three times the credits (`tools-and-prices.md#flow`). Say how many revisions a price includes. A precise-manoeuvre video costs its own sum (tries x seconds x the restyle rate, plus render hours), so check an older flat price for those against it.
 

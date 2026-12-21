@@ -11,13 +11,13 @@ TikTok's own guidance is older than a year but still the only primary source (Cr
 - Close on one clear call to action (the end card).
 - Ranking counts finish rate as well as watch time (TikTok newsroom, 18/03/2024, https://newsroom.tiktok.com/introducing-the-new-creator-rewards-program), so cut anything the ending does not need.
 
-Figures like "65% drop in 3 seconds" or a fixed ideal length have no primary source; ignore them and read your own retention graph after each post.
+Figures like "65% drop in 3 seconds" or a fixed ideal length have no primary source; read your own retention graph after each post instead.
 
 ## Order of a prompt {#order}
 
 Vendors agree on one order, so a prompt survives a switch of model: **look, subject, action, setting, camera, sound, constraints.** Name the medium in the first words ("Pixar-like 3D animation", "cel-shaded animation", "claymation": Google's documented style terms); "animated" alone is too broad (Luma). Luma puts the key details in the first 20 to 30 words.
 
-Words that pull a cartoon toward photoreal, from Google's own lists: "cinematic film look", "shot on 35mm", "8K", "ultra-realistic", "anamorphic", "bokeh", "lens flare". Leave them out of a stylised block. Magnific's guide adds that a hint of handmade imperfection ("subtle stop-motion-inspired imperfections") keeps a stylised look from reading as glossy CGI.
+Words that pull a cartoon toward photoreal, from Google's own lists: "cinematic film look", "shot on 35mm", "8K", "ultra-realistic", "anamorphic", "bokeh", "lens flare". Keep a stylised block free of them. Magnific's guide adds that a hint of handmade imperfection ("subtle stop-motion-inspired imperfections") keeps a stylised look from reading as glossy CGI.
 
 ## The bible: one style paragraph, one character sheet {#bible}
 
@@ -29,7 +29,7 @@ Seedance 2.5 refuses photoreal people as references (`content_policy_violation`,
 
 ## The shot list {#shot-list}
 
-Under the bible, a timed list in 1-second units (`0-3s: ...`), each range carrying one event and starting from the previous range's result. Leave out events added to fill time: "give it one small movement and the extra time usually turns into waiting, repetition, or slow motion" (fal). Describe visible physical motion, not feelings ("jaw tightens, he looks away", not "he is nervous": Pika, Runway). Write cause before reaction as separate beats ("the cup tips only after contact": fal). End with the exact final frame: where the character, objects and camera are.
+Under the bible, a timed list in 1-second units (`0-3s: ...`), each range carrying one event and starting from the previous range's result. Keep to the events the story needs, since padding backfires: "give it one small movement and the extra time usually turns into waiting, repetition, or slow motion" (fal). Describe visible physical motion, not feelings ("jaw tightens, he looks away", not "he is nervous": Pika, Runway). Write cause before reaction as separate beats ("the cup tips only after contact": fal). End with the exact final frame: where the character, objects and camera are.
 
 For Seedance, fal's production-note skeleton keeps a long prompt in order, using only the sections a shot needs: FORMAT (length, 9:16, single take or cuts), REFERENCE ROLES, STARTING STATE, TIMELINE, CAMERA, CONTINUITY, AUDIO, ENDING STATE, CONSTRAINTS.
 
@@ -50,7 +50,7 @@ Sound in its own sentence (Google), ambience and effects only; narration is a se
 
 - **Text that must read correctly.** Subtitles, labels, signs and the logo go on in the edit, where they are exact (SKILL.md: "the edit adds everything that must be exact (words, labels, logo, voice)"); the model draws pictures, not copy.
 - **Negatives: test per model.** Runway and Google say "no X" is unsupported or backfires and want unwanted things listed as nouns in a negative field ("subtitles, captions, background music, watermark"); Seedance, Kling and Pika accept a closing constraint line ("No cuts, no slow motion, no music, no text."). Write it the target model's way.
-- **A crowded take.** Keep the cast to about five subjects and do not rely on exact prop counts: models "are not sensitive to numbers" (Kling).
+- **A crowded take.** Keep the cast to about five subjects and describe props without exact counts: models "are not sensitive to numbers" (Kling).
 
 ## Chaining clips {#chaining}
 
@@ -62,4 +62,4 @@ Drift builds along a chain; the character sheet is what stops it. Compare each c
 
 ## Fixing a miss {#fixing}
 
-Change one thing, the failing moment's start and end state, never the whole prompt (fal). Omni can also fix a finished clip by a one-change edit prompt ("Change the butterfly to a bee", DeepMind) and keeps the rest.
+Change one thing, the failing moment's start and end state, and keep the rest of the prompt as it was (fal). Omni can also fix a finished clip by a one-change edit prompt ("Change the butterfly to a bee", DeepMind) and keeps the rest.

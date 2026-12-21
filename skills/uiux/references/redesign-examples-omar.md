@@ -116,7 +116,7 @@ Weaker source throughout: every product here is invented or unnamed and built by
 
 ### Settings page: Omar's Fieldnote security tabs and accordions {#ex-omar-settings-security}
 [DgVspM1BGvr](https://www.instagram.com/reel/DgVspM1BGvr/) · "We need to bring some organization here." (transcript) · wrong: "instead of having a long feed" (transcript)
-- He took the accordions back: this post's caption opens "Regret the accordions now". Take the grouped nav and the tabs; keep the settings exposed under each tab unless a block is long and rarely opened.
+- He took the accordions back: this post's caption opens "Regret the accordions now". Take the grouped nav and the tabs; keep the settings exposed under each tab, and fold only a block that is long and rarely opened.
 - Layout, top to bottom: left column ("Settings" title, then the grouped nav) · right column ("Security" page title, tab row, then only the active tab's content).
 - Left nav: the same icons kept, items split into four groups with small labels above each: Profile, Password, Notifications, Appearance, Language · General, Members, Roles, Security, Audit log · Plans, Invoices · API keys, Integrations, Webhooks. The group label text is too small to read.
 - Tabs: "Sign-in" · "Privacy & access" · "Sessions" · "Data" under the page title, with an underline on the active tab.

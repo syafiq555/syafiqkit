@@ -6,7 +6,7 @@ Canonical count: `git status --short` (`git diff --name-only` misses new files).
 ```bash
 git status --short
 ```
-Run in EVERY repo of a multi-repo project. Count applied files for agent scaling.
+Run in every repo of a multi-repo project. Count applied files for agent scaling.
 
 ## Work Already Committed
 
@@ -57,4 +57,4 @@ git status  # succeeds, reads empty
 git diff HEAD  # errors on missing revision
 ```
 
-**Solution:** These are NOT "no repo diff to review." The session still has code. Run **full mode** and substitute only the mechanisms — mtime off session start for the changed-file list, re-read/grep for write verification — per `${CLAUDE_SKILL_DIR}/../_shared/references/verifying-a-write-landed.md`.
+**Solution:** These are not "no repo diff to review." The session still has code. Run **full mode** and substitute only the mechanisms — mtime off session start for the changed-file list, re-read/grep for write verification — per `${CLAUDE_SKILL_DIR}/../_shared/references/verifying-a-write-landed.md`.

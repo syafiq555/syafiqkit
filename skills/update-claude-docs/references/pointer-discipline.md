@@ -18,9 +18,9 @@ A pointer usually carries a `Covers: …` list. That list is a claim about the c
 
 ## 4. Following a pointer — verifying what you found
 
-**Companions live outside the normal discovery paths.** Companions sit in `.claude-companions/` (outside version control or in gitignored parts), so a search within the main repo won't find them — they either return nothing (if you didn't know the file existed) or only the pointer line referencing them (if the companion's contents are stale). Verify a companion by reading the file, not by searching: search only reaches tracked, searchable facts.
+**Companions live outside the normal discovery paths.** Companions sit in `.claude-companions/` (outside version control or in gitignored parts), so a search within the main repo won't find them — they either return nothing (if you didn't know the file existed) or only the pointer line referencing them (if the companion's contents are stale). Verify a companion by reading the file, since search only reaches tracked, searchable facts.
 
-The two directions fail differently and neither announces itself. **Zero results in a codebase-wide search reads as "no one has written this down," so the fact gets added fresh — into a file that already covers it, one companion away.** The duplicate is invisible afterward because both copies are correct; they only drift later. **Tell: you concluded a topic was New from a search that excluded the companion directory.**
+The two directions fail differently and neither announces itself. **Zero results in a codebase-wide search reads as "no one has written this down," so the fact gets added fresh — into a file that already covers it, one companion away.** The duplicate is invisible afterward because both copies are correct; they only drift later. **A topic judged New from a search that excluded the companion directory is this failure: read the companion before adding the fact.**
 
 The other direction: **your only hit for a topic in the main codebase is the line that names the file where the topic is documented.** That's evidence the fact is stale in the companion, not present in the main files.
 

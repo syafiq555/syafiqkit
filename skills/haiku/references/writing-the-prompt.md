@@ -18,7 +18,7 @@ Measured 2026-09-01: a `condense` pass reported moving rules to a companion that
 
 Convert the failure into a **verification** demand instead: *confirm a relocation landed by reading the destination*, never *do not relocate*.
 
-**Tell: your prompt forbids something because you watched it fail, rather than because this task genuinely doesn't need it.**
+Check your prompt for this: it forbids something because you watched it fail, rather than because this task genuinely doesn't need it.
 
 ## Banning a mechanism because a concurrent agent might collide with it
 
@@ -28,11 +28,11 @@ Banning the move resolves the collision and silently deletes half the pass. Meas
 
 Scope the write, not the mechanism: *extract if the file calls for it; `ls` the destination and read it back after writing, because another agent is restructuring that directory*. Where even that is unsafe, the honest move is to serialize. A file-and-command partition cannot see this case, since it reasons about files, not about what a named skill's procedure entitles it to do.
 
-**Tell: your partition is disjoint by file, and the mechanism you are banning is one the dispatched skill names as central.**
+Check your prompt for this: the partition is disjoint by file, and the mechanism you are banning is one the dispatched skill names as central.
 
 ### A shared resource the agents queue for: run it yourself
 
-Disjoint files do not make a shared *machine* resource safe: one test runner, one seeded fixture, one dev server. A lock directory the agents take in turn (`mkdir` as the mutex) looks like the fix and fails two ways. An agent that stops or is killed while holding it leaves it held, and nothing in any agent's brief lets it clear a lock it did not create. The opposite failure is worse: an agent that does clear it kills a peer's run (07/12/2026: four film builders shared an `mkdir` render lock; one, tired of waiting, ran `pkill -f "render.mjs video"` and removed the lock, so two peers had to re-verify every film they had rendered). Where a lock is used anyway, the brief says "never kill a process or remove a lock you did not create; if it is held, wait". Measured 2026-10-27: eight guide-writing agents shared one Playwright lock; it was orphaned twice for about 20 minutes each, two agents gave up without running their specs, and four of the five specs that never ran in their agent's session failed on first run in the orchestrator's. Have the agents write and list (compile-only) the thing that needs the resource, and run it yourself after they return, serially, where a failure is yours to read. The same briefs also met a harness guard that refuses a subagent's `Write` of a `.md` file it judges to be a report ("Subagents should return findings as text"), even when the file is the assigned deliverable: two of fourteen agents hit it. Say in the brief that a refused write is answered by returning the full text for the orchestrator to write, not by a shell workaround.
+Disjoint files do not make a shared *machine* resource safe: one test runner, one seeded fixture, one dev server. A lock directory the agents take in turn (`mkdir` as the mutex) looks like the fix and fails two ways. An agent that stops or is killed while holding it leaves it held, and nothing in any agent's brief lets it clear a lock it did not create. The opposite failure is worse: an agent that does clear it kills a peer's run (07/12/2026: four film builders shared an `mkdir` render lock; one, tired of waiting, ran `pkill -f "render.mjs video"` and removed the lock, so two peers had to re-verify every film they had rendered). Where a lock is used anyway, the brief says "never kill a process or remove a lock you did not create; if it is held, wait". Measured 2026-10-27: eight guide-writing agents shared one Playwright lock; it was orphaned twice for about 20 minutes each, two agents gave up without running their specs, and four of the five specs that never ran in their agent's session failed on first run in the orchestrator's. Have the agents write and list (compile-only) the thing that needs the resource, and run it yourself after they return, serially, where a failure is yours to read. The same briefs also met a harness guard that refuses a subagent's `Write` of a `.md` file it judges to be a report ("Subagents should return findings as text"), even when the file is the assigned deliverable: two of fourteen agents hit it. Say in the brief that a refused write is answered by returning the full text for the orchestrator to write, with no shell workaround around the guard.
 
 ## Content whose home lies outside the scope
 
@@ -46,7 +46,7 @@ Measured 2026-09-04: a rate-validation floor read off a 2025 stories file went i
 
 So a protected fact that describes code, config or a route gets one `grep` against the thing it describes before it goes in the prompt. A fact that fails that grep is not a loss to prevent but a correction to instruct: tell the agent the doc is wrong and what the code says.
 
-**Tell: your must-survive list was built by reading the target rather than by reading what the target describes.**
+Check your prompt for this: the must-survive list was built by reading the target rather than by reading what the target describes.
 
 ### The unfalsifiable half: protecting a category by its form
 
@@ -56,7 +56,7 @@ Measured 2026-09-11, dispatching `unhobble-instructions` on a frontend `CLAUDE.m
 
 Two rules follow. **Protect instances, not patterns**: an entry belongs on the list when you can state what a reader loses without that specific thing. **Where you want a class treated carefully, say what it is for** and let the agent judge each member: "a Tell names the moment a reader is in, which is usually not what the rule's headline states; keep the ones that add a moment, cut the ones that restate it" gives the agent something to apply and something to disagree with. Cross-file contracts are the real exception: `{#anchor}`s and `📖` pointers are referenced by files outside the agent's view and are machine-checkable afterwards, so blanket protection there costs no judgement.
 
-**Tell: an entry on your must-survive list quantifies over a pattern rather than naming one thing.**
+Check your list for this: an entry on it quantifies over a pattern rather than naming one thing.
 
 ## Offering a reading as an observation
 

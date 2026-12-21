@@ -4,7 +4,7 @@ Pass the motion task as the argument (bare, most only greet): `emil-design-eng` 
 
 A case with a ready recipe is built from it rather than designed again: a refused submit such as a wrong password (a shake beside the error text), an accordion opening to its natural height, a light/dark switch without a colour flash, and the rest of the list in `emil-animate`'s `RECIPES.md`. Open that file before writing the motion.
 
-For how a real app moves the same thing, look at 60fps.design (top iOS apps' interactions recorded frame by frame) before choosing, then build the idea with the Emil skills' values, never the recording's timings; other galleries are in `case-study-research.md` § Galleries and component sources, and spring and text animation snippets (Kinetics) in § Sources by craft.
+For how a real app moves the same thing, look at 60fps.design (top iOS apps' interactions recorded frame by frame) before choosing, then build the idea with the Emil skills' values in place of the recording's timings; other galleries are in `case-study-research.md` § Galleries and component sources, and spring and text animation snippets (Kinetics) in § Sources by craft.
 
 ## Motion every screen ships
 
@@ -23,7 +23,7 @@ A finished screen explains itself by moving, not only by saying so.
 - **React Native**: build the moment here with Reanimated, keeping `emil-design-eng`'s frequency, duration and reduced-motion rules; `emil-animate` is web only.
 - **Phone**: check on a small phone (375px wide) by touch. Press states, never hover alone; the graphic leaves the primary action on the first screen; it moves by transform and opacity, and stops once played or off screen.
 - **Reduced motion** (`prefers-reduced-motion`, Flutter's `MediaQuery.disableAnimations`, React Native's `AccessibilityInfo`): the same information as a still or a plain fade.
-- **No motion graphic** on a screen with none of those moments (a dense staff table) or in an email: say why in one line.
+- **A screen with none of those moments** (a dense staff table), or an email, ships without a motion graphic: say why in one line.
 - **Show it** (stills cannot prove motion): record, read the frames and show them.
   - Web: `scripts/record-clickthrough.mjs <url> --steps steps.json --from-load` (entrance, loading and, with its steps in the same run, success), and a `--reduced-motion` run, each `--out <pass>/motion-<screen>` or `reduced-<screen>` (`check-pass.mjs --help`), signed in with `--storage-state` where the screen needs it. Steps that change saved data take one width per run.
   - Flutter: copy `scripts/flutter-capture/frame_strip_test.dart` into the app's `test/` as a `zz_` scratch file; it pumps to each time, captures, pastes the frames into one PNG, repeats with `disableAnimations`, and fails if a one-shot graphic never comes to rest. Its boundary wraps the fixed-size cell: one around a full-view `Center` makes each frame view-wide, so they paint over each other and working motion reads as broken (13/12/2026). For a whole screen's motion, take the screen-capture test's scratch copy and swap its settle for the same pump-and-capture calls. SwiftUI (`accessibilityReduceMotion`) and Compose (animator duration scale 0) record from the simulator as below.
@@ -34,7 +34,7 @@ A finished screen explains itself by moving, not only by saying so.
 
 Each is shown in `redesign-examples-glide.md`; grep its heading.
 
-- **Travel, don't cut or fade**: the tapped thing becomes the next screen, or flies to where it went (Glide Product card to page, Menu to product, Add button).
+- **Travel in place of a cut or fade**: the tapped thing becomes the next screen, or flies to where it went (Glide Product card to page, Menu to product, Add button).
 - **Open from the control that called it, close back into it** (Glide Menu origin, Share sheet).
 - **Say the state in words beside the motion**: "Paying...", then each real step (Glide Checkout, Book table button).
 - **Hold the space, keep the place, offer undo** (Glide Trips page, Search back, Notes swipe).

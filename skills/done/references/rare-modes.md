@@ -8,9 +8,9 @@ Fires when the diff is **entirely code that configures or operates an environmen
 
 That test also admits the provisioning, promotion and guard scripts beside the config: an ops script or safety-gate check is infra even though no list of config formats names it, and they are where the reviewer earns its place, since nothing else exercises their logic.
 
-⚠️ **Exception: a compose/env change that FLIPS A FEATURE FLAG on is NOT infra-only.** It exposes a user-facing capability, so run the product reviewer.
+⚠️ **Exception: a compose/env change that flips a feature flag on is not infra-only.** It exposes a user-facing capability, so run the product reviewer.
 
-**Step 1**: reviewer ONLY, in the usual case. Skip the product reviewer — no user journey. Size-independent; the trigger is file KIND, not count. Prompt the reviewer adversarially: give it the change's PURPOSE, what it must not break, and ask for empirical verification. Two call sites of the same command can need opposite treatments.
+**Step 1**: reviewer ONLY, in the usual case. The product reviewer is left out because there is no user journey to review. Size-independent; the trigger is file KIND, not count. Prompt the reviewer adversarially: give it the change's PURPOSE, what it must not break, and ask for empirical verification. Two call sites of the same command can need opposite treatments.
 
 **Add the simplifier when the infra is imperative rather than declarative.** Skipping it is right for compose/nginx/YAML, where there is no logic to DRY. A shell or ops script is different: promote/rollback pairs and any two lists that must stay in step are the duplication a simplifier catches, and a reviewer finds that drift only if prompted about it.
 
@@ -22,7 +22,7 @@ Steps 2-5 as normal.
 
 Fires when the session changed a **running system rather than the repo** — provisioning/seeding an environment, a data migration or backfill, a deploy or config flip applied out-of-band — and produced **no repo diff and no session commit** in any repo.
 
-**Step 1**: skip all three code agents; there is no repo code to review. Do NOT substitute the docs-only integrity check either — nothing was edited yet at that point.
+**Step 1**: run none of the three code agents, since there is no repo code to review. The docs-only integrity check is no substitute either, because nothing was edited yet at that point.
 
 **The state you changed is the deliverable, so verification is a READ-BACK, not an agent.** Query the live system for each value the session claimed to set and report what it returned. An action's own return value is not evidence. This replaces Step 1's Output row.
 

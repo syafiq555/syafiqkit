@@ -8,7 +8,7 @@ The plugin's author works in a git checkout on macOS. Most people running these 
 
 | Assumption | Reality |
 |---|---|
-| "It ships, so a step can rely on it" | **`tasks/` ships with a GitHub install (measured 29/11/2026 from a clean config), but nothing keeps it current for a consumer's project**, so no step may depend on it. Check what ships by listing a **git-sourced** install, never by reading `marketplace.json`'s `source` field. On the author's machine the marketplace is a `directory` source (`known_marketplaces.json`), so its cache is a copy of the working tree: it holds even uncommitted files and proves nothing about what a colleague receives |
+| "It ships, so a step can rely on it" | **`tasks/` ships with a GitHub install (measured 29/11/2026 from a clean config), but nothing keeps it current for a consumer's project**, so steps rely on nothing there. Check what ships by listing a **git-sourced** install, never by reading `marketplace.json`'s `source` field. On the author's machine the marketplace is a `directory` source (`known_marketplaces.json`), so its cache is a copy of the working tree: it holds even uncommitted files and proves nothing about what a colleague receives |
 | `~/.claude/plugins/<name>/` | Installs are **version-scoped**: `plugins/cache/<marketplace>/<plugin>/<version>/`. Any literal path is stale on the user's next update |
 | `~` resolves | Not on native Windows (`%USERPROFILE%`). A `~/.claude` shared with WSL stores paths broken on the other side ([#36575](https://github.com/anthropics/claude-code/issues/36575), closed as not-planned) |
 
@@ -22,7 +22,7 @@ It does not make a file useful to a consumer. A variable in front of a `tasks/` 
 
 ## Identity: ask the plugin dir, anchored against walk-up
 
-⚠️ **`git -C <dir>` walks UP to an enclosing repo.** Pointed at a plugin dir under a dotfiles-managed `~/.claude`, it answers about *that* repo and reports a confident, wrong remote — succeeding rather than erroring. Fix: require the resolved toplevel to EQUAL the probed dir. Never substitute the CWD — that's the calling project, and it answers CONSUMER for the owner.
+⚠️ **`git -C <dir>` walks UP to an enclosing repo.** Pointed at a plugin dir under a dotfiles-managed `~/.claude`, it answers about *that* repo and reports a confident, wrong remote — succeeding rather than erroring. Fix: require the resolved toplevel to EQUAL the probed dir. Probe the plugin dir itself, since the CWD is the calling project and answers CONSUMER for the owner.
 
 ```bash
 D=<plugin-dir>
@@ -40,7 +40,7 @@ Published skills across the ecosystem simply assume bash; there is no official A
 
 - **A command whose output the model interprets** — state the INTENT alongside it ("count the skills"), so a non-POSIX session can reach the same answer differently.
 - **A command that must run verbatim** (a measurement whose exact form matters) — fine to embed, but it belongs to a maintainer workflow, not a consumer path. Say which.
-- **Never** make a consumer-facing step's success depend on a tool you never verified is present.
+- Make a consumer-facing step's success depend only on tools you verified are present.
 
 ## Examples: a rule illustrated with a tool only the author has
 

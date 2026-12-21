@@ -102,7 +102,7 @@ Pick one link kind:
 - **A one-use cache code** (random, 10 minutes, dead once the Claude token is revoked): the default.
 - **A temporary signed URL**, only after `composer audit` shows no signed-URL advisory: Laravel 12.x below 12.72 and 13.x below 13.41 had expiry bypasses. An app on 13.23.0 carried two "Temporary signed URL expiration bypass" advisories (35 in all) that the session found only afterwards.
 
-The tool's reply holds the link and the filename only, never the content.
+The tool's reply holds the link and the filename only: the content travels by the link.
 
 ## Traps {#traps}
 

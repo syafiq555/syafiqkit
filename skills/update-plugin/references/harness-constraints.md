@@ -36,7 +36,7 @@ The frontmatter `description:` (capped at 1,536 characters including `when_to_us
 
 `disable-model-invocation: true` removes a skill from the listing entirely (`/name` still works). Use it only for a skill nothing calls and nobody expects to fire on its own, and only on the user's request (decision record: `tasks/plugin-maintenance/skill-authoring/decisions/skill-listing-budget.md`).
 
-The description carries routing vocabulary, not enforcement logic. A boundary clause belongs there as the one phrase that routes a near-miss to another skill; the reasoning behind the boundary lives in the body, which is not read until after the skill has fired. Stacked negations (`Do NOT use for…`) usually did not improve triggering; they only lengthened the description, because the body's constraint already says what they enforce.
+The description carries routing vocabulary, and enforcement logic lives in the body. A boundary clause belongs there as the one phrase that routes a near-miss to another skill; the reasoning behind the boundary lives in the body, which is not read until after the skill has fired. Stacked negations (`Do NOT use for…`) usually did not improve triggering; they only lengthened the description, because the body's constraint already says what they enforce.
 
 ## `allowed-tools` pre-approves, never restricts
 

@@ -21,7 +21,7 @@ Sources: AIDA, `en.wikipedia.org/wiki/AIDA_(marketing)`; STAR, `en.wikipedia.org
 The word list the checker enforces lives in `rules.json` `banned`; the template ships a starter list, and a series adds its own. The fuller list for page copy, with why each word fails and what to write instead, is `../taste/references/copy-tells.md`; use it for the read-through. What a word list cannot catch:
 
 - **"Not just X, but Y"** and "It's not X, it's Y": a contrast with a claim nobody made. State Y.
-- **Emoji at the start of every line or heading.** The checker blocks emoji by default; a series that allows them still keeps them out of line starts.
+- **Emoji at the start of every line or heading.** The checker blocks emoji by default; a series that allows them still keeps line starts free of them.
 - **Bold on every other phrase.** Bold one thing per slide, or nothing.
 - **Groups of three by reflex** (fast, simple, secure). A weak sign alone, since people write in threes too; it counts when every list on the post has three items.
 - **A claim with no reference**: "+40%" with no "vs last month", "thousands of customers" with no number. Give the comparison and the source, or cut it.

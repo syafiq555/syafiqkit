@@ -1,6 +1,6 @@
 # Fetching a designer's feed {#fetching}
 
-Measured on this plugin's author's Mac: Instagram on 08/12/2026 (one designer, 99 posts), TikTok on 09/12/2026 with `yt-dlp` 2026.11.23 and `gallery-dl` 1.32.22. Everything goes to `/tmp/learn-designer/<handle>/`, never into a repo.
+Measured on this plugin's author's Mac: Instagram on 08/12/2026 (one designer, 99 posts), TikTok on 09/12/2026 with `yt-dlp` 2026.11.23 and `gallery-dl` 1.32.22. Everything goes to `/tmp/learn-designer/<handle>/`, so no repo holds a designer's posts.
 
 ## Tools {#tools}
 
@@ -60,18 +60,18 @@ This adds only a reel's `.mp4`, beside what § Captions first already wrote: an 
 gallery-dl -D <post id> --write-metadata <link>
 ```
 
-A slideshow comes down as `<id>_01.jpg`, `_02.jpg`... plus its `.mp3`; a video as `.mp4`. The caption is `desc` in each `.json`. Do not use `yt-dlp` for TikTok downloads: it fetches only a slideshow's audio and cover, and its maintainers say slideshow images will never be supported (yt-dlp issue 17865: "Use gallery-dl to download them").
+A slideshow comes down as `<id>_01.jpg`, `_02.jpg`... plus its `.mp3`; a video as `.mp4`. The caption is `desc` in each `.json`. Download TikTok with `gallery-dl`: `yt-dlp` fetches only a slideshow's audio and cover, and its maintainers say slideshow images will never be supported (yt-dlp issue 17865: "Use gallery-dl to download them").
 
 ## Videos: frames and voice {#videos}
 
-- **Contact sheet**: 12 frames, evenly spaced, in one image: `ffmpeg -i v.mp4 -vf "fps=12/<seconds>,scale=360:-1,tile=4x3" -frames:v 1 sheet.jpg` (get `<seconds>` from `ffprobe -v error -show_entries format=duration -of csv=p=0 v.mp4`). This `ffmpeg` may lack `drawtext`, so label frames by grid position, not on-frame text. For measuring sizes, pull single full-resolution frames instead (`-ss <t> -frames:v 1`).
-- **Transcript**: pull the audio first (`ffmpeg -i v.mp4 -vn -ac 1 -ar 16000 v.wav`; some transcribers reject `.mp4`), then transcribe the whole file, never slices under about 5 seconds, which come back as invented text. A slideshow's `.mp3` is usually music: skip it unless it has speech.
+- **Contact sheet**: 12 frames, evenly spaced, in one image: `ffmpeg -i v.mp4 -vf "fps=12/<seconds>,scale=360:-1,tile=4x3" -frames:v 1 sheet.jpg` (get `<seconds>` from `ffprobe -v error -show_entries format=duration -of csv=p=0 v.mp4`). This `ffmpeg` may lack `drawtext`, so label frames by grid position. For measuring sizes, pull single full-resolution frames instead (`-ss <t> -frames:v 1`).
+- **Transcript**: pull the audio first (`ffmpeg -i v.mp4 -vn -ac 1 -ar 16000 v.wav`; some transcribers reject `.mp4`), then transcribe the whole file, since slices under about 5 seconds come back as invented text. A slideshow's `.mp3` is usually music: transcribe it only when it has speech.
 - Check a transcribed quote against the frames before using it: Whisper misheard "row" as "role" on 08/12/2026.
 - **A reel set to music has no voiceover**: Whisper returns nothing or a made-up line (a music-only reel came back as "Oct. 20, 2020 you", 09/12/2026). The words on screen are then the designer's voice, so the agents read them from the frames, and the brief says so. A feed where most reels are music (a component library's) needs larger frames for small on-screen text than the 360px contact sheet gives.
 
 ## When a fetch fails {#failures}
 
-One failed post never stops the run.
+The run continues past one failed post.
 
 - Retry it once after the batch (09/12/2026: 7 of 25 Instagram reels failed first with "Instagram sent an empty media response", and all 7 downloaded on the retry).
 - If it fails again, put it on a "could not fetch" list with the error's last line, and carry on.

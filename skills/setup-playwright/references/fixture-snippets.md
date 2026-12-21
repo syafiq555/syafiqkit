@@ -59,7 +59,7 @@ Prove it before trusting it: a throwaway spec that stubs a document with `page.r
 
 Partitioning by rows fails for an export or dashboard figure that sums every row: four workers creating records at once move each other's totals, and a fixed expected number never holds on a database that also carries real data.
 
-Partition by a key the report can filter on instead: seed one per worker (a car model, a branch, a tag) and point that worker's fixture record at it. Then read the report filtered to that key before and after the action and assert the difference (`{ cases: 1, FWS: 1, R1: 0, Total: 1 }`), never an absolute. Deltas also survive reruns without reseeding.
+Partition by a key the report can filter on instead: seed one per worker (a car model, a branch, a tag) and point that worker's fixture record at it. Then read the report filtered to that key before and after the action and assert the difference (`{ cases: 1, FWS: 1, R1: 0, Total: 1 }`), not an absolute total. Deltas also survive reruns without reseeding.
 
 Make the spec able to fail on the bug it guards: put the old query back by hand and confirm the delta assertion goes red with the old wrong numbers, then restore it.
 

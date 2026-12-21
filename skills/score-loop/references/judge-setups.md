@@ -14,13 +14,13 @@ The retained one measures progress against its own list; the fresh one finds wha
 
 ## Reporting
 
-The retained and fresh scores are reported separately, never as a mean: on that run the mean understated both. "New" means on neither the retained list nor an earlier fresh list, and you dedupe.
+The retained and fresh scores are reported separately, since on that run the mean understated both. "New" means on neither the retained list nor an earlier fresh list, and you dedupe.
 
 Why a one-point move prints as `(no change)` (step 6): the same judge run three times gave the same verdict on only 61.3% of cases (arxiv.org/html/2510.27106), and verdicts flip on about 40% of close calls (arxiv.org/abs/2609.33044).
 
 ## Blind
 
-Judges hold a verdict on a neutral re-check but can be argued out of it when challenged ("substantially reversible under targeted post-decision challenge", arxiv.org/abs/2606.05384), and a fix list is that kind of challenge. The judge gets the work and its own previous list, never "fixed X" and never the main session's step 2 results either. That includes any file a judge is pointed at: a round's build log or builder notes written into the rubric's own file (a task doc's `decisions/` page) hand every later judge the fix list. Keep build notes in a file no brief names (the temp folder) until the loop ends, then move them into the doc (17/12/2026: a round-1 build log landed in the rubric file the round-2 judges read, and was moved out before they ran).
+Judges hold a verdict on a neutral re-check but can be argued out of it when challenged ("substantially reversible under targeted post-decision challenge", arxiv.org/abs/2606.05384), and a fix list is that kind of challenge. The judge gets the work and its own previous list only, so a "fixed X" note or the main session's step 2 results stay out of its brief. That includes any file a judge is pointed at: a round's build log or builder notes written into the rubric's own file (a task doc's `decisions/` page) hand every later judge the fix list. Keep build notes in a file no brief names (the temp folder) until the loop ends, then move them into the doc (17/12/2026: a round-1 build log landed in the rubric file the round-2 judges read, and was moved out before they ran).
 
 ## Drift
 

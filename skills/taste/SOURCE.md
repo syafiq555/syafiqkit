@@ -35,7 +35,7 @@ Vendored from tasteskill 2.5.1 by Leonxlnx: https://github.com/Leonxlnx/taste-sk
 
 - The app-screen pipeline (`scripts/draw.mjs --app`, `scripts/lib/app-draw.mjs`, `inspect.mjs --app`, `library/app.json`, `references/app-screens.md`, `assets/app.css`, `assets/charts.js`) lives in `skills/uiux/app-kit/` now. Upstream 2.5.1 no longer has it.
 - Patches to files upstream 2.5 deleted, so they cannot apply: `library/heroes.json` (the "Waterline headline" one-`h1` build), `references/imagery.md` (reject a find with another business's name, logo or phone number legible; upstream's `references/photos.md` already rejects a readable name, sign or logo of another business), `references/layout.md` (the "Three planes on a subject screen" paragraph, kept in `skills/uiux/references/composition-moves.md`), and `scripts/lib/cdp.mjs`, `scripts/inspect.mjs`, `scripts/scenes.mjs` (the scheme emulation and Chrome fallback, re-applied above to the 2.5 scripts that replace them).
-- 22/12/2026 (refresh-instructions): the body prose was reworded reason-first, with narration condensed and negated commands rewritten as the outcome wanted plus its reason; headings, line order, tables, values and links are unchanged, so a three-way merge against `upstream/SKILL.upstream.md` still aligns. Re-apply the rewording on a re-copy.
+- 22/12/2026 (refresh-instructions): the body prose and the `references/` files were reworded reason-first, with narration condensed and negated commands rewritten as the outcome wanted plus its reason; headings, line order, tables, values and links are unchanged, so a three-way merge against `upstream/SKILL.upstream.md` still aligns. Re-apply the rewording on a re-copy.
 
 ## Updating
 

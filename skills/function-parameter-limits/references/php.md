@@ -4,10 +4,10 @@ Tool: **PHPMD `ExcessiveParameterList`**. Usually a **new dev dependency** — m
 
 ## Key facts
 
-- `composer require --dev "phpmd/phpmd:^2.15"`. Vendors `vendor/bin/phpmd`. PHP `^8.1` is compatible. A `phpmd/phpmd` line in `composer.lock` is often transitive metadata of another package — confirm with `test -f vendor/bin/phpmd`, don't assume it's installed.
+- `composer require --dev "phpmd/phpmd:^2.15"`. Vendors `vendor/bin/phpmd`. PHP `^8.1` is compatible. A `phpmd/phpmd` line in `composer.lock` is often transitive metadata of another package — confirm with `test -f vendor/bin/phpmd` before treating it as installed.
 - `ExcessiveParameterList` fires when param count **≥ `minimum`**. So `minimum=6` flags methods with 6+ params (an acceptable "limit 5").
 - **It cannot exclude by method name** — there's no `exclude-method` property. This matters because DI constructors will dominate the hits (see below).
-- Pull in **only** this one rule, not PHPMD's full `codesize.xml`/`cleancode.xml` rulesets — those flood the project with unrelated findings.
+- Pull in **only** this one rule, since PHPMD's full `codesize.xml`/`cleancode.xml` rulesets flood the project with unrelated findings.
 - Recommended PHP limit: flag at **6** (`minimum=6`), looser than the TS "3". PHP method signatures and DI tolerate more args, and a stricter limit fights idiomatic controller/Action code.
 
 ## The constructor problem (the whole reason PHP is different)
@@ -18,7 +18,7 @@ In Laravel DDD, Services/Actions constructor-inject 4+ collaborators, and Mailab
 
 1. **Install:** `composer require --dev "phpmd/phpmd:^2.15"`, then `test -f vendor/bin/phpmd`.
 
-2. **Measure blast radius with the real tool** (NOT a grep — multi-line constructor signatures defeat single-line regex):
+2. **Measure blast radius with the real tool** (a grep misses multi-line constructor signatures, which defeat single-line regex):
    ```bash
    ./vendor/bin/phpmd app/ text <ruleset.xml> 2>/dev/null | grep -c 'ExcessiveParameterList'
    # split constructors vs methods:
@@ -39,7 +39,7 @@ In Laravel DDD, Services/Actions constructor-inject 4+ collaborators, and Mailab
    </ruleset>
    ```
 
-4. **Add a composer script** that excludes constructors and strips PHP 8.4 vendor deprecation noise. **Composer scripts run under `/bin/sh`, not bash** — use POSIX pipes only (no process substitution `>(...)`, no `[[ ]]`, or you get `syntax error near unexpected token`):
+4. **Add a composer script** that excludes constructors and strips PHP 8.4 vendor deprecation noise. **Composer scripts run under `/bin/sh`, not bash** — use POSIX pipes only (process substitution `>(...)` and `[[ ]]` give `syntax error near unexpected token`):
    ```json
    "lint:php": "phpmd app/ text phpmd.xml 2>&1 | grep -v 'Deprecated:' | grep 'ExcessiveParameterList' | grep -vE 'method __construct ' || echo 'lint:php — no method param-count violations'"
    ```

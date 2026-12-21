@@ -15,7 +15,7 @@ The reasoning in `SKILL.md` carries over unchanged; only the mechanics differ. V
 "peerDependencies": {"react": "^18 || ^19"}
 ```
 
-Consumers import `@<org>/platform/tenancy` and bundle only what they touch. Framework and runtime dependencies the host already has go in `peerDependencies` with the union of the consumers' ranges, never in `dependencies` (two copies of React or an ORM is the npm equivalent of reaching into host tables).
+Consumers import `@<org>/platform/tenancy` and bundle only what they touch. Framework and runtime dependencies the host already has go in `peerDependencies` with the union of the consumers' ranges, in place of `dependencies` (two copies of React or an ORM is the npm equivalent of reaching into host tables).
 
 ## Hosting and auth
 
@@ -32,7 +32,7 @@ Pin exact: `"@<org>/platform": "1.0.0"`, and commit the lockfile.
 
 ## Local iteration
 
-`npm link` (or `pnpm link --global`) symlinks the package into the consumer without touching `package.json`; `"file:../platform"` does touch it and must not be committed. Watch for duplicate peer copies under a symlink — a hooks-rules or "invalid hook call" error is usually two Reacts, fixed with the bundler's `resolve.dedupe`/alias for the peer.
+`npm link` (or `pnpm link --global`) symlinks the package into the consumer without touching `package.json`; `"file:../platform"` does touch it and must be kept out of commits. Watch for duplicate peer copies under a symlink — a hooks-rules or "invalid hook call" error is usually two Reacts, fixed with the bundler's `resolve.dedupe`/alias for the peer.
 
 ## Multi-version proof
 

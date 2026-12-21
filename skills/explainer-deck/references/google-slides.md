@@ -22,7 +22,7 @@ Without the MCP in this project, the same sign-in's refresh token (the server's 
 A rebuild replaces the whole file, so it wipes every hand edit, and a new upload is a new link the audience does not have. Change the deck in place, in the owner's signed-in Chrome, only where the user asked for that deck to change:
 
 1. **Export it first** (`drive_file_export` as pdf and pptx). The export says what is really on the slides: a colleague's "fixed" can mean their own copy, not the shared file.
-2. **Wording:** Find and replace (Cmd+Shift+H) reaches slides, tables and speaker notes. Read the "0 of N" count before Replace all; where N covers slides you must not touch, use Next or Previous and Replace one. To delete a whole note, switch on regular expressions and match `first words[\s\S]*last words` with the replacement empty.
+2. **Wording:** Find and replace (Cmd+Shift+H) reaches slides, tables and speaker notes. Read the "0 of N" count before Replace all; where N covers slides outside the change, use Next or Previous and Replace one, so only the intended slides change. To delete a whole note, switch on regular expressions and match `first words[\s\S]*last words` with the replacement empty.
 3. **New slides:** build only those as their own small .pptx, upload it as a private draft, and finish every check on the draft, since anything imported is live to the audience at once. Then select the slide they go after, File, Import slides, pick the draft, keep the original theme ticked. Cmd+Up moves a selected slide.
 4. **Slide numbers:** update the agenda and divider notes that name slide ranges.
 5. **Compare** `pdftotext` of the new export with the first one: only the lines you meant to change may differ. Render the changed slides.

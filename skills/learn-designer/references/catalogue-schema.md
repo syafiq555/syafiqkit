@@ -12,7 +12,7 @@ The schema is the shape of an example block in `../../uiux/references/redesign-e
 - **tip**: a principle or technique shown on a generic example.
 - **personal**: life, career, promotion.
 
-A post showing the designer's own screen before and after is a **concept** (a **redesign** if the product is real), never a tip, even when framed as numbered rules on a generic example ("5 table rules"): each rule becomes a bullet in its block, with any sizes or values shown.
+A post showing the designer's own screen before and after is a **concept** (a **redesign** if the product is real), rather than a tip, even when framed as numbered rules on a generic example ("5 table rules"): each rule becomes a bullet in its block, with any sizes or values shown.
 
 Only redesigns and concepts get a block. A tip that states a principle the designer applies in their redesigns goes in a separate "principles" list with its post link and their exact words.
 
@@ -27,7 +27,7 @@ Only redesigns and concepts get a block. A tip that states a principle the desig
 - Look: <light or dark, radius, type, density>. Not when: <the screen this move would harm>. Admin reading: <the same idea on an admin screen, or "none" with why>.
 ```
 
-The link is copied from the post list, never built from the code (an Instagram carousel is `/p/`, a reel `/reel/`), and a number counted off the screen (dots, rows, steps) is counted on a full-size frame or left out.
+The link is copied from the post list, not built from the code (an Instagram carousel is `/p/`, a reel `/reel/`), and a number counted off the screen (dots, rows, steps) is counted on a full-size frame or left out.
 
 What makes a block good, in the order judges dock it:
 
@@ -43,7 +43,7 @@ One markdown file per agent: the type line for every post in its batch, then the
 
 ## Phrase counts {#counts}
 
-The designer's recurring phrases ("so you can", "at a glance", "under your thumb") are counted by a script over the captions, transcripts and the agents' verbatim slide text, lowercased and whitespace collapsed, as the number of design posts containing each phrase, with the post codes listed. Agents do not count.
+The designer's recurring phrases ("so you can", "at a glance", "under your thumb") are counted by a script over the captions, transcripts and the agents' verbatim slide text, lowercased and whitespace collapsed, as the number of design posts containing each phrase, with the post codes listed. Counting is the script's job.
 
 ## Rubric for the merged recipe {#rubric}
 

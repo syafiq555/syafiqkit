@@ -20,7 +20,7 @@ One lever among several (the choosing-a-lever table in `structural-splits.md`), 
 2. Move the exact value(s), verbatim, unrounded, unparaphrased, to the companion under that anchor, as a table row or short list.
 3. Make the companion entry self-sufficient: someone opening only the companion, with no memory of the prose, must be able to act on it.
 
-This differs from a plain compress pass, which shortens wording. This lever changes the row's form (table to prose) while relocating, not deleting, what the table carried.
+This differs from a plain compress pass, which shortens wording. This lever changes the row's form (table to prose) while relocating what the table carried, so the content survives the move.
 
 ## The failure mode this guards against
 

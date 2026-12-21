@@ -33,8 +33,8 @@ pills, back-to-top squares, badges, award strips or asks in a modal; nothing els
 **The section box.** `main > section` and `footer.closing` are `height: calc(var(--h,1) * 100svh)`,
 padded `--padt` above and `--padb + --bar` below; `--h` is 1 or 2. Under 640px non-hero sections use
 `100lvh` and `--hm` (set it when stacking makes the content taller). `.wrap` is a section's only
-in-flow child (`z-index: 1`); a layer sits beside it. Never `min-height` alone, never `dvh`, never a
-third screen, never a height set by script.
+in-flow child (`z-index: 1`); a layer sits beside it. Use that formula in CSS, at one or
+two screens: no `min-height` alone, no `dvh`, no third screen, no height set by script.
 
 ```html
 <section class="section" id="features" style="--h: 2"><div class="wrap"> the h2 first, then the content </div></section>
@@ -75,10 +75,9 @@ fails a section that is not one or two screens at the tablet too (the default ru
   no second h2, starting `--padt` under the second screen's top, so the second tile looks like any
   other section. A total of 708 to 780 has no legal height: add or cut up to 72px.
 - **Top-aligned:** the one h2 is the first content, `--padt` (120, 96 on a phone) under the section
-  top, 48 under the header in the tile, like the hero's h1. Never centre content vertically; never a
-  second h2.
+  top, 48 under the header in the tile, like the hero's h1. Content sits at the top, never centred vertically, under that one h2 with no second h2.
 - **Fill** 0.55 or more; the gap to the next content is then 2 x padding at least (192px; 144 + bar
-  on a phone). A short block is merged or given its picture, never centred alone in an empty screen.
+  on a phone). A short block is merged or given its picture, so the screen is filled.
   A quote, logo row, stat row or FAQ that alone holds under 495px (464 at 390) merges into the
   section above as its last element, with no heading or ground of its own. No strip sections.
 - **Separation** by a full-width ground change or space only: no rules, shadows or inner hairlines
@@ -295,5 +294,5 @@ node <skill>/assets/layout/check.mjs --url index.html --profile <own dir> \
 | `lines` | text starts on more than two left lines |
 | `overflow-x` | the page scrolls sideways |
 
-Run it without `--no-stress`; every finding fails the page. In another script:
+Run it with its stress test on (`--no-stress` turns it off); every finding fails the page. In another script:
 `await page.evaluate(src + ';window.lyCheck()')` returns `{ vw, vh, L, R, nav, screen, hero, sections, findings }`.

@@ -4,7 +4,7 @@ The recipe (`../../uiux/references/redesign-recipe.md`) is one playbook that `ui
 
 ## Where the merge lands {#where}
 
-Edit only the recipe set (§ Adding a designer):
+Make the merge only in the recipe set (§ Adding a designer):
 
 - a designer who already has a `redesign-examples-<name>.md` stays in it;
 - others go in `redesign-examples.md`, or in a new file of their own when they would take it past 40 KB.
@@ -106,4 +106,4 @@ A designer with a distinct look (radius, type, density, colour habit) gets a loo
 - **Sizes** (if measured): one table as under Mahsa's, each row naming its posts.
 ```
 
-Adding them as a dealt style in `uiux`'s app-kit library is a separate decision for the user, not part of this merge.
+Adding them as a dealt style in `uiux`'s app-kit library is a separate decision for the user, taken apart from this merge.

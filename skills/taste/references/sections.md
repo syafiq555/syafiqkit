@@ -37,8 +37,8 @@ section 2) and, on tech, the section that holds the effect, the scene or a momen
   key art, in-engine screenshots, CAD renders, an exploded model or a motion video, each gets a slot
   that reads finished now: the frame at the file's final ratio, holding a stand-in photograph (a
   kept live-search frame of the game's setting or of the product's kind in use, `photos.md`; a kit
-  render still only when the brief asks for 3D), named in a comment for the client's file, never an
-  empty, grey or broken frame and never a line saying the file is missing. The slots
+  render still only when the brief asks for 3D), named in a comment for the client's file, so the frame
+  is full and whole and no line says the file is missing. The slots
   (`sections-library.md`, client-slots): the **trailer or motion video frame** (a real `<video>`
   with a stand-in poster, and a play control only when there is a page or file to play), the **screenshot strip** (three to five
   stand-in photographs of the setting, framed like captures), the **CAD or render frame**, the **exploded
@@ -67,7 +67,7 @@ section 2) and, on tech, the section that holds the effect, the scene or a momen
   a `mailto:` on `.example` (`copy.md`). Never `#contact` from outside the footer: `footer.closing`
   carries that id, and the checker WARNs a link that lands in the footer. Privacy, Terms and
   Imprint go to small pages you write (Imprint only when the brief gives the company's own details),
-  or are left out. Never `/contact`, `/[page]` or a bare `#`.
+  or are left out. Every link is an `#id` on the page, never `/contact`, `/[page]` or a bare `#`.
 - **At 390** the page keeps the desktop's grounds, photographs and order, each photograph after
   its text.
 - **At 768 and 820** (the judges' tablet, held upright) plan the screens again: each section's
@@ -198,15 +198,15 @@ either only when the brief asks for 3D or a render (below).
      above the fold and the product as tall as the stage, so its widest view spans 80% or more of
      the wrap at 1440 (the kit's city bike: its `side` 1046 of 1280; its `three-quarter` only
      818, under 8 columns); a product photograph runs edge to edge down to the fold, cropped
-     (`--ly-pos`) so the product spans 80% of the wrap. Never a mid-size product inside a grey
-     rounded `.panel` on a grey ground: a render is transparent and stands on the ground itself
+     (`--ly-pos`) so the product spans 80% of the wrap. The product stands at that scale (a mid-size product in a grey
+     rounded `.panel` on a grey ground fails): a render is transparent and stands on the ground itself
      (`layout.css` takes the fill, border and padding off every `.frame[data-product]`), a
      cut-out the same; a photograph is the frame.
   2. **The whole product in three sections at most, a different picture in every section.** The
      product whole (any angle, any colour) in the hero and two more; the rest carried by its use
      (loaded, at the bench, at home: the setting fills the frame), close-ups of its parts, an
      exploded view, people with it, a diagram card held still or a type moment (section 1, One
-     object). Never one view twice: a smaller file (`-700`), a recolour or a mirror of a view is
+     object). Each view appears once: a smaller file (`-700`), a recolour or a mirror of a view is
      the same view. Each plan line names its section's picture and its kind; no two alike.
   3. **Every promise in a headline is shown in a picture.** A family bike shows the child bench
      with its belts; a lamp shows the light it throws on the table; "takes four crates" shows four
@@ -230,11 +230,11 @@ either only when the brief asks for 3D or a render (below).
      swaps the `src` and `alt`), and every colour offered is shown at least once on the
      page (one colour per section: the hero, the split, the use scene and the order frame each in
      another colour). A colour offered and never shown is a fault.
-  6. **No fact twice.** A stat strip never repeats the spec rows below it: the strip takes the
+  6. **No fact twice.** A stat strip and the spec rows below it split the facts: the strip takes the
      three figures that sell (load, range, price), the rows the rest (sizes, weight, motor,
      battery, warranty). One fact, one place, one wording.
   7. **Buttons step on hover and press on click.** The motion layer does it (`motion.md`,
-     Button); no page CSS sets a `.btn`'s `transform` or `transition`. A feature card that leads
+     Button); page CSS leaves a `.btn`'s `transform` and `transition` to it. A feature card that leads
      somewhere is a linked card (it lifts 2px, its picture zooms 1.03).
 - **No photographs: the product is shown, never hidden, in photographs** (in testing: a cargo
   bike's page that never showed the bike scored 3 of 10, and pages carried by renders and their
@@ -255,8 +255,8 @@ either only when the brief asks for 3D or a render (below).
   says so. **Hardware without photographs goes here too** (in testing: a robot arm's page with a
   silk shader and an order form lost): stand-ins of the same kind of machine at work; CAD renders,
   an exploded model or a film the brief names but does not supply each get their slot (section 1,
-  client slots). Never a `split` hero holding only an order form or the effect in place of the
-  product; the order card is its own section, last.
+  client slots). A `split` hero shows the product, not only an order form or the effect;
+  the order card is its own section, last.
 - **A render only when the brief asks for 3D or a render** (a configurator, "show it in 3D", a
   product that exists only as a model): one crafted studio render of this product with the objects
   kit's product-render helper (`effects-objects.md`, Product renders): a short JSON spec of its own
@@ -344,7 +344,7 @@ These three names mean only these lengths everywhere in the skill.
 
 ### The deal
 
-Never by taste; the hero and the splits are never dealt, the close is `close-photo` while a
+Dealt by the list, with the hero and the splits left out of the deal; the close is `close-photo` while a
 photograph is left to show (else the re-deal of section 2):
 
 ```bash
@@ -364,7 +364,7 @@ A place earns its creativity from photographs, their arrangement and one moment 
 from an effect (in testing: correct cafe and guesthouse pages scored creativity 2.5 to 4 and motion 3
 to 4.5 because every section was text beside one picture and nothing answered the pointer).
 
-- **Never two sections built round one picture.** The visit keeps its 6/6 split with one
+- **Each picture builds one section.** The visit keeps its 6/6 split with one
   photograph; every other photographed section takes a composition, the offer and the place each a
   different one, neighbours never the same. Text beside a single photograph happens once a page
   besides the visit (`story`, or the booking form).
@@ -404,8 +404,8 @@ to 4.5 because every section was text beside one picture and nothing answered th
   address linked to the map, never a button (in testing: Get directions in the bar, the hero and the
   footer read as clutter).
 - **List text at 16px:** menu rows, descriptions, room facts and hours at 16/24 at least (the muted
-  colour, never a smaller size, marks a description); 13px only for a group label.
-- **Credits:** the one footer line that links the credits list (`photos.md`, Credits), never one
+  colour, at that same size, marks a description); 13px only for a group label.
+- **Credits:** the one footer line that links the credits list (`photos.md`, Credits), in place of one
   link per photograph in the footer.
 
 ### The sections (1200 column, x 120 to 1320)
@@ -476,8 +476,8 @@ to 4.5 because every section was text beside one picture and nothing answered th
 - **Booking** (rooms, or classes with dates): the head row ("Book a room"; "We reply within a
   day."), then a 4:3 photograph on span-6 (588x441) and beside it the form on `--g-alt`, the same
   height, 48px padding: arrival and departure on one row, guests and name on the next, email, the
-  main action, the reply line at 14px. Text fields, not `type=date`, on a page not in English. Never
-  a photograph, texture or glass under the form. A booking system the brief names replaces the form.
+  main action, the reply line at 14px. Text fields in place of `type=date` on a page not in English. No photograph, texture or glass sits under the form.
+  A booking system the brief names replaces the form.
 - **Close:** `close-photo`: the h2 (eight words at most), one line ("Open today 7:30 to 16:00"), the
   main action, a 1:1 photograph never used above and never with words on it. On `colour-band` it
   sits on `.ground-brand`, every word at 7:1 (`backgrounds.md`), the button inverted.
@@ -492,8 +492,8 @@ to 4.5 because every section was text beside one picture and nothing answered th
   phone the brief gives). system.js keeps it off the phone's first screen until the hero's button has scrolled away,
   and away from any screen that already shows one of its actions (`system.md`, Nav; `copy.md` rule 5).
 - **Notice line** (a florist's delivery cut-off, changed or holiday hours): one still 14px line with
-  a number above the h1 (`layout-v4.md`), repeated where the fact belongs; never rotating.
-- **Splits** 6/6, text left, top-aligned, never mirrored; on a phone the text first.
+  a number above the h1 (`layout-v4.md`), repeated where the fact belongs; one still line.
+- **Splits** 6/6, text left, top-aligned, in the same direction every time; on a phone the text first.
 
 ### Order by trade
 
@@ -619,8 +619,8 @@ short page is for a place whose frames, counted as in Plan and length, total und
   rewrite every name, number, subject and logo, and a loop's arriving text in `data-ui-opts` (its
   `meta.json` `edit`). A pasted `<img src="assets/ui/icons/x.svg">` is the kit's sample mark: write
   each as the client's tool, `<img data-icon="<id>" src="assets/icons/<id>.svg" alt="">`, and
-  `icons.mjs scan --colour` fetches it. The product UI section shows the product's own subject, never a stand-in
-  fragment. `data-ui-load` shows the kit's sample text: drafts only. None on gaming.
+  `icons.mjs scan --colour` fetches it. The product UI section shows the product's own subject, with its own fragment.
+  `data-ui-load` shows the kit's sample text: drafts only. None on gaming.
 - **Diagram cards** (`diagrams.md`): when the point is how things connect; tech 0 to 2 with pulses,
   product and service one held still, place none.
 - **Real icons** (`icons.md`): every tool, app or file type the page names, in its own colours; on

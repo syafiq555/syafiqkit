@@ -15,13 +15,13 @@ tmux capture-pane -p -t ui
 tmux kill-session -t ui
 ```
 
-`sleep` keeps a command that exits on screen. Wait until it has drawn before capturing, and kill only the session you named (never `kill-server`, which closes every session on the machine) before the next width.
+`sleep` keeps a command that exits on screen. Wait until it has drawn before capturing, and kill only the session you named before the next width, since `kill-server` closes every session on the machine.
 
 - **Which widths**: the reader's own first, then one narrower (40) and one wide (100 or more, to show the wide layout did not change). A phone over SSH or Mosh is about 40 to 50 columns; with a screenshot, count the characters across a full line instead of guessing.
 - **Height counts as much as width.** Count the rows spent before the first line of content at the reader's real height, then recapture tall (`-y 200`) to read what is below the fold. A host may give a panel only part of the screen unless asked for more.
 - **Trying a direction** that needs real code: build it in a throwaway copy and capture that, so the working tree stays as it is until the pick.
 - **Directions** are always shown as text blocks at the reader's width, beside today's capture. They are layouts: the look deal (palette, type) does not apply, and "before and after" means two text blocks at that width, not pictures at 375 and 1280.
-- **Before the first edit on a vague ask** ("improve it for phone"), write three layouts as text blocks at the reader's width, beside today's capture, with your pick marked. A run nobody can answer repeats them in its report and builds the pick. **Tell: you are about to edit the screen and your reply holds no three blocks.**
+- **Before the first edit on a vague ask** ("improve it for phone"), write three layouts as text blocks at the reader's width, beside today's capture, with your pick marked. A run nobody can answer repeats them in its report and builds the pick; a reply that is about to edit the screen without three blocks has skipped this step.
 
 ## What a capture cannot show {#blind}
 
@@ -32,7 +32,7 @@ So the last check is the reader's own device: ask for a screenshot of the longes
 
 ## What to feed it {#data}
 
-The longest real names, warnings and counts, and each toggled state (a selection, a menu open, an expanded item), since a short fixture passes while a real name is cut away. A test that checks a widget tree and does no layout says nothing about clipping; where the framework can set a terminal size, set the reader's (Textual's [`run_test(size=...)`](https://textual.textualize.io/guide/testing/)).
+The longest real names, warnings and counts, and each toggled state (a selection, a menu open, an expanded item), since a short fixture passes while a real name is cut away. A test that checks a widget tree without doing layout says nothing about clipping; where the framework can set a terminal size, set the reader's (Textual's [`run_test(size=...)`](https://textual.textualize.io/guide/testing/)).
 
 ## Judging it {#judging}
 

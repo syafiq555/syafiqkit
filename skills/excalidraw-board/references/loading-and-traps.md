@@ -5,7 +5,7 @@
 1. **Clipboard paste (default).** `build_board.py … --clipboard` puts `{"type":"excalidraw/clipboard","elements":[…]}` on the macOS clipboard. In the excalidraw.com tab: click the canvas, `cmd+a`, `Delete`, `cmd+v`, `Escape`, click empty canvas, `shift+1` (zoom to fit), screenshot. Nothing leaves the machine, no payload rides in a tool argument, and it works for any size. The pasted scene persists in that browser profile's local storage, so the tab survives reloads.
 2. **The `.excalidraw` file.** Saved beside the task doc; the user opens it with `Cmd+O` on excalidraw.com or in the desktop app. Excalidraw never writes back to disk by itself, so tell the user to `Cmd+S` over the same file after the meeting, or the repo copy is stale.
 3. **`localStorage` patch via `javascript_tool`.** Read `localStorage.excalidraw`, mutate element fields by id, bump `version` and `versionNonce` on everything you touched, write back, reload. Fine for a few field changes; a full scene in a tool argument is 20 to 60 KB of tokens each time, which is why paste wins.
-4. **`mcp__excalidraw__export_to_excalidraw`.** Uploads to excalidraw.com's share backend and returns a public link. That is publishing: partner names and internal decisions leave the machine. Do it only when the user asks for a link.
+4. **`mcp__excalidraw__export_to_excalidraw`.** Uploads to excalidraw.com's share backend and returns a public link. That is publishing: partner names and internal decisions leave the machine, so do it only when the user asks for a link (unenforced).
 
 ## Traps, indexed by what you saw
 

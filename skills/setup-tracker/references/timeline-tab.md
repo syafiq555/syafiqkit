@@ -31,7 +31,7 @@ The tab is built **hidden** by default, at position 1 beside the tracker. Milest
 
 ## Words on the tab {#words}
 
-**A "Needed for" label claims no more than the contract.** Take each label from the signed quotation or scope's stage split, and check every label that names a deadline against the line it rests on. A question labelled as holding up go-live is wrong when the contract names a manual fallback that covers launch. A late answer only moves a date the contract ties to it, so name the stage it feeds ("Stage 1"), never a build week it does not block. A later-stage question can still be due early, and the subtitle says why (answers come early so each stage can be planned).
+**A "Needed for" label claims no more than the contract.** Take each label from the signed quotation or scope's stage split, and check every label that names a deadline against the line it rests on. A question labelled as holding up go-live is wrong when the contract names a manual fallback that covers launch. A late answer only moves a date the contract ties to it, so name the stage it feeds ("Stage 1") rather than a build week it does not block. A later-stage question can still be due early, and the subtitle says why (answers come early so each stage can be planned).
 
 ## What breaks {#traps}
 

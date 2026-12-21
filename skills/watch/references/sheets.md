@@ -48,5 +48,5 @@ Replying is a separate step that follows the project's tracker rules.
 
 - **Drafting:** every line drafted for the sheet goes through `casual-message`, with those rules as its register: a line written in the session's own words carries the check's vocabulary to a client who never saw it.
 - **Writing:** use `cell_append_line`, which keeps each person's colours and writes black unless given the writer's own colour.
-- **Go-ahead:** a pick that already says what to tell them ("just ask them to do it", "tell her it's fixed") is the go-ahead: draft the line, write it, and show what was written in the report, rather than asking a second time whether to post it. Ask again only when the text says something the user did not choose (a fact you had to work out, a new commitment).
+- **Go-ahead:** a pick that already says what to tell them ("just ask them to do it", "tell her it's fixed") is the go-ahead: draft the line, write it, and show what was written in the report, so the user is asked once. Ask again only when the text says something the user did not choose (a fact you had to work out, a new commitment).
 - **Fix requests:** a row the user asked to have fixed counts as picked for a plain "fixed, live on X" line, which `ship` writes once the deploy is verified; anything more (a partial fix, a new commitment) still asks.

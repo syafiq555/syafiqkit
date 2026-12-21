@@ -5,7 +5,7 @@ The voices to choose from, drawn from how professional sites wrote before langua
 file, for a made-up client. A register shapes the sub-line, the body, the story and the microcopy; it
 never bends the rules of `copy.md` (the h1's category, the headings' nouns, the buttons' verbs).
 
-**None is the default.** Choose by the buyer, the price and the client's real character; when the brief
+**No register is the default.** Choose by the buyer, the price and the client's real character; when the brief
 does not settle it, take the register least like the last page this session wrote.
 
 ## 0. The model's default (the one to avoid)
@@ -19,7 +19,7 @@ the footer. Use it only when the client asks for it, and then within the device 
 - **Sounds like:** "Kessler Partners advises family firms on succession. Founded 1994, nine partners,
   offices in Basel and Freiburg."
 - **Moves:** plain declaratives with names, dates and counts; third person or a terse first person;
-  exclusivity shown by a rule or a fact, never by an adjective.
+  exclusivity shown by a rule or a fact, in place of an adjective.
 - **Fits:** a strong track record, professional services, B2B infrastructure, clubs, consultants.
 - **Fails when:** the facts are weak. Then it reads as an empty CV.
 
@@ -50,7 +50,7 @@ the footer. Use it only when the client asks for it, and then within the device 
 - **Sounds like:** "Hot sauce from one farm in Kent. Medium is hot. Hot is a mistake you make once."
 - **Moves:** a straight face about a small product; the joke in the sub-line or a card, with the fact
   right under it; house words the brief gives; the microcopy in full voice; failures on display. Hype
-  words stay out even as a joke: copy-lint FAILs them, ironic or not.
+  words are replaced by plain ones even for a joke, since copy-lint FAILs them, ironic or not.
 - **Fits:** drinks, snacks, small consumer goods, small studios, playful apps.
 - **Fails when:** the jokes are random, aimed at the customer, or put on a serious purchase (money,
   health).
@@ -59,8 +59,8 @@ the footer. Use it only when the client asks for it, and then within the device 
 
 - **Sounds like:** "A balm for hands worn by cold water and rope. Citrus, cedar, a little smoke. 75 ml,
   34 euro."
-- **Moves:** an exact, slightly raised vocabulary; "clients", not "customers"; sensory notes in tight
-  lists; materials and botanicals by name; never an exclamation mark; the price plain on the button.
+- **Moves:** an exact, slightly raised vocabulary; "clients" in place of "customers"; sensory notes in tight
+  lists; materials and botanicals by name; sentences close on full stops; the price plain on the button.
 - **Fits:** skincare, fragrance, design objects, high-end retail.
 - **Fails when:** it turns ornate without being exact ("a luxurious ritual of the senses").
 
@@ -69,8 +69,8 @@ the footer. Use it only when the client asks for it, and then within the device 
 - **Sounds like:** "The old customs house above the harbour, built 1871. Eight rooms face the strait;
   the ferry to the island leaves below the terrace at 7:40."
 - **Moves:** places, history, buildings and geography do the work; unhurried physical verbs (overlook,
-  stroll, reside); no prices in the hero, no quotes; the story in three sentences and a date. The word
-  "luxury" never appears.
+  stroll, reside); the hero carries no price and no quote; the story in three sentences and a date. The place and its
+  facts say "luxury" without the word.
 - **Fits:** luxury hotels, heritage houses, architecture practices, galleries.
 - **Fails when:** there is no real place or history in the brief to name.
 
@@ -80,7 +80,7 @@ the footer. Use it only when the client asks for it, and then within the device 
   and again at 11:00."
 - **Moves:** what the reader will see, smell, hear or carry, each one a literal fact of the place (the
   oven, the hour, the floor, the weight); craft shown as a repeated step and a constraint; one defining
-  absence ("no mirrors in the studio"); odd human numbers. Never a metaphor or a mood paragraph: the
+  absence ("no mirrors in the studio"); odd human numbers. Facts replace metaphor and mood paragraphs: the
   floor of `copy.md` holds.
 - **Fits:** cafes, food, bars, fitness, yoga, spas, anything consumed with the body.
 - **Fails when:** every section turns sensory. Prices and booking stay plain.
@@ -90,7 +90,7 @@ the footer. Use it only when the client asks for it, and then within the device 
 - **Sounds like:** "In 1958 the tram stopped outside, and the bakery opened at five for the drivers. It
   still does."
 - **Moves:** opens on a dated moment, not on the brand; streets, furniture and people named; old
-  photographs as evidence, never captioned on the page (`copy.md`).
+  photographs as evidence, left uncaptioned on the page (`copy.md`).
 - **Fits:** restaurants, family firms, anything with a real lineage in the brief.
 - **Fails when:** the history is invented or generic ("rooted in tradition").
 
@@ -116,7 +116,7 @@ the footer. Use it only when the client asks for it, and then within the device 
 
 - **Sounds like:** "The X2 runs 140 minutes on a charge and climbs a 2 cm sill. It maps the flat on the
   first run."
-- **Moves:** almost no "we"; the product is the subject of every sentence; a turn of phrase is followed
+- **Moves:** "we" appears rarely; the product is the subject of every sentence; a turn of phrase is followed
   at once by a spec; one moment from life ("crumbs under the sofa at 22:00").
 - **Fits:** hardware, physical products, apps with one strong feature.
 - **Fails when:** a play on words has no fact under it.

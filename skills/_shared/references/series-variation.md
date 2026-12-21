@@ -14,8 +14,8 @@ Before building, name for each piece the variation it takes on each axis below, 
 - **Story structure**: myth vs fact with the cost before the fix; a numbered list of mistakes, each with its cost; a checklist; problem, agitate, solve; before and after; a question answered by an expert (SCQA); a tutorial (result, steps, one mistake).
 - **Caption and on-screen text**: phrase-chunked caption pills timed to the voice; a term card that names the one word to hold; one accent-coloured figure per card; a box and short label on one field of a real screen.
 - **Credibility** (for an expert voice): the source cited on the slide where the rule appears (a statute section, the authority's page); a real-looking document with one field boxed; a numbered series under a fixed header.
-- **Real-story format, kept honest**: a labelled demo customer's month told through real screens with a "demo data" line; a named, clearly fictional persona; staff on camera labelled as staff. Never a testimonial, a user count or a customer's face the product has no permission to use.
-- **Picture material**: real product screens, the mascot, drawn diagrams, and free stock footage or stills for mood (a city at night, keys on a table, a hand on a phone) mixed with them so the viewer can picture the situation. Stock never stands in for the product, its UI or its customers; check each clip's own licence allows commercial use, since one site can carry several (Mixkit has a Free and a Restricted stock video licence, https://mixkit.co/license/, checked 07/12/2026, so the clip page must name the Free one), and record the clip page and licence beside the file.
+- **Real-story format, kept honest**: a labelled demo customer's month told through real screens with a "demo data" line; a named, clearly fictional persona; staff on camera labelled as staff. Testimonials, user counts and customer faces appear only where the product has permission to use them.
+- **Picture material**: real product screens, the mascot, drawn diagrams, and free stock footage or stills for mood (a city at night, keys on a table, a hand on a phone) mixed with them so the viewer can picture the situation. Stock carries mood while the product, its UI and its customers appear as themselves; check each clip's own licence allows commercial use, since one site can carry several (Mixkit has a Free and a Restricted stock video licence, https://mixkit.co/license/, checked 07/12/2026, so the clip page must name the Free one), and record the clip page and licence beside the file.
 - **Series format**: a recurring named series gives the account a reason to follow (a street-guess format, a weekly myth, a numbered tip series), each episode still varying inside it.
 
 ## Research every batch, in parallel
@@ -24,4 +24,4 @@ Before the first build, dispatch one `haiku` agent per style family (📖 `../..
 
 ## Judging a varied batch
 
-A judge scores whether each piece stays inside the system and shows its idea, never whether it matches its siblings. "Consistent with the other posts" means the same brand, voice and rules, not the same layout.
+A judge scores whether each piece stays inside the system and shows its idea; resemblance to its siblings is not the measure. "Consistent with the other posts" means the same brand, voice and rules, not the same layout.

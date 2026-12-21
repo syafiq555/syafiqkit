@@ -80,13 +80,13 @@ The check warns on: an exit that overlaps an entry by more than 0.05 s, an exit 
 
 ## Gotchas {#cards-gotchas}
 
-- **Redraw the proof, do not crop it.** A crop of a real row at 28 px cap needed the row at about 1.05 times the capture's scale, wider than the 840 px card, which sliced the row's border and chevron. Redraw it in HTML with the real labels in the real order, demo values only, and say so in the notes. A real still is fine as a held picture (a card holding an `img`), never as the only text on screen.
+- **Redraw the proof rather than cropping it.** A crop of a real row at 28 px cap needed the row at about 1.05 times the capture's scale, wider than the 840 px card, which sliced the row's border and chevron. Redraw it in HTML with the real labels in the real order, demo values only, and say so in the notes. A real still is fine as a held picture (a card holding an `img`), with redrawn text carrying the words on screen.
 - **A real still cut to a redrawn card:** make the redrawn card's boxes the same size as the still's fields and cut in one frame, so no label shows twice. Fade the real block you leave out below the button so the button stays above y 1260.
 - **Keep the proof above y 1260.** Scroll a list so the chosen row sits above it, and let the less important rows run off the bottom edge as `tex`. Rows visible only for the first 0.3 s are acceptable; rows visible all film are not.
 - **Muted is a contrast, not a fade.** `texInk` about 5.5:1 against white keeps a quiet row readable on a phone in sunlight; a 50 percent opacity block is picture and carries no measured text.
 - **The landing needs room.** The traveller lands after the receiving card has finished entering, and the headline's fade-through runs while it travels, so the viewer reads one continuous move. Hold the card for about 1.5 s after the landing.
-- **A drawn device is not a product screen.** A toggle or switch drawn only to show "turned on" is a device: say so in the notes, never present it as the settings page.
-- **Entry timings differ from the phone proof** (0.3 s and 12 to 14 px against 0.22 s and 8 px; exits 0.15 s against 0.10 s). The heaviest entry may settle from a 0.92 scale (`from: 0.92`). Do not mix the two sets in one film.
+- **A drawn device is not a product screen.** A toggle or switch drawn only to show "turned on" is a device: say so in the notes and present it as a drawn device, since it is not the settings page.
+- **Entry timings differ from the phone proof** (0.3 s and 12 to 14 px against 0.22 s and 8 px; exits 0.15 s against 0.10 s). The heaviest entry may settle from a 0.92 scale (`from: 0.92`). Keep one set per film, since the two differ.
 - **The engine measures on its first frame**, so edits to `story.js` show on a fresh page load.
-- **No phone, no sway, no loops.** Nothing in y 1260 to 1920 except a card and the ground. Text a viewer must read stays above 1260, cards included.
+- **No phone, no sway, no loops.** Only a card and the ground sit in y 1260 to 1920. Text a viewer must read stays above 1260, cards included.
 - **Names.** The engine global is `CARDFILM`, the story global `CARDS`: two files that share one global overwrite each other and the page fails with "start is not a function".

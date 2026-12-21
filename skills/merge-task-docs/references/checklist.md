@@ -4,7 +4,7 @@ Quick reference for repeated runs. Read SKILL.md first.
 
 ## Implementation Checklist
 
-| ❌ Never | ✅ Always |
+| Tempting move | Do this instead |
 |---------|---------|
 | Leave a `# Merged into:` redirect stub | Delete the source; Step 6 replaces discoverability |
 | Decide to merge based on shared keywords | Merge on shared subsystem (same tables, services, journey) |

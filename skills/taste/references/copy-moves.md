@@ -7,7 +7,7 @@ heading has its noun, buttons are a verb and an object, nothing is invented.
 
 ## The hero
 
-Professional heroes are short (2 to 9 words), one clause, never two adjectives stacked. On a tasteskill
+Professional heroes are short (2 to 9 words), one clause, with one adjective at most. On a tasteskill
 page the h1 names the category, so the form is chosen among the ones that do:
 
 | Form | Example | When |
@@ -22,7 +22,7 @@ page the h1 names the category, so the form is chosen among the ones that do:
 | Name and genre | "Kelpmoor, a co-op sailing game" | a game |
 
 The other forms professionals use (a greeting, a line to the reader's state of mind, a question, an
-imperative, an enemy, a twisted idiom, product news) never take the h1. They can take the sub-line, a
+imperative, an enemy, a twisted idiom, product news) stay off the h1. They can take the sub-line, a
 section's first line, the close, or the page's one brand line, each with a fact beside it:
 
 - **The reader's state:** "Three hundred emails since Friday? The inbox sorts them by sender before you
@@ -32,31 +32,31 @@ section's first line, the close, or the page's one brand line, each with a fact 
 - **Product news, plain:** "New this spring: the 12-litre model, same price."
 
 **The sub-line:** software and services: how it works and the main benefit, 15 to 30 words, one fact or
-one mechanism, never a row of adjectives. A place: the fact with today's hours, 80 characters at most.
+one mechanism in place of a row of adjectives. A place: the fact with today's hours, 80 characters at most.
 
 ## Section headings
 
 - **The name with a claim under it** is the default: a heading that names the part ("Rooms and
   prices") and one line under it that claims ("Six rooms, all with the lake on one side").
 - **A verb and the thing** works where the reader does something: "Send invoices from the van", "Plan
-  the week's shifts". Never a bare command ("Get started", "Come climb").
+  the week's shifts". A bare command ("Get started", "Come climb") has no thing in it, so give it one.
 - **A plain claim with its noun:** "Pays staff on the same day".
 - **A figure from the brief:** "212 routes, reset every Tuesday".
-- **Questions only in the FAQ.** A heading is never a question (`copy.md`); the line under the close's
+- **Questions only in the FAQ.** A heading is a statement (`copy.md`); the line under the close's
   heading may ask once, plainly, when the register allows it.
 
 ## About and story
 
 1. **Start in a moment the brief gives, not a thesis:** the day the oven arrived, the first market
    stall, the season the river flooded the cellar.
-2. **Anecdotes, a timeline or questions, never value pillars** ("Our values: quality, community,
+2. **Anecdotes, a timeline or questions in place of value pillars** ("Our values: quality, community,
    passion" is the weakest about page there is).
 3. **Failure and luck belong in the plot** when the brief has them: the first plan that did not work,
    the landlord who said yes.
-4. **Founders as people, not titles,** and only the names the brief gives.
+4. **Founders as people, with their names, not titles,** and only the names the brief gives.
 5. **Values as behaviours with numbers:** "We pay growers twice the market price"; a rule, not an
    adjective.
-6. **End in a modest present tense,** not a vision: "Eleven of us now, and the same oven."
+6. **End in a modest present tense** in place of a vision: "Eleven of us now, and the same oven."
 7. **Say how to reach them:** the form, the street, the hours.
 
 A portfolio's about: one line with what the person does (a deflating word welcome), what they make and
@@ -70,7 +70,7 @@ for whom, one or two projects with dates, one sentence of belief, availability a
   reminder works.
 - **A moment, not a use case:** "Your drummer cancels at six; the stand-in gets the set list at
   6:01."
-- **Real values in the examples:** times, sizes, amounts, never "customisable".
+- **Real values in the examples:** times, sizes, amounts in place of "customisable".
 - **The product doing the work:** UI fragments with the client's own data, names and numbers
   (`cards.md`). On tech the UI carries most of the words (`copy.md`, the tech word budget).
 - **Names are copy too:** rooms, plans, blends and models the brief names, used the same way every
@@ -109,7 +109,7 @@ for whom, one or two projects with dates, one sentence of belief, availability a
 
 ## Microcopy: where a voice is most welcome
 
-Write these whenever the page has them; a stock form error under a hand-tuned hero gives the game
+Write these whenever the page has them, because a stock form error under a hand-tuned hero gives the game
 away. The form rules of `copy.md` hold (a label says what goes in, an error names the field and what to
 type, the sent line names what was sent in the button's words); the register shows in the words around
 them:
@@ -125,14 +125,14 @@ them:
 ## The footer
 
 Facts only: the legal row of `copy.md` (the brand, this year, Privacy, Terms, the credits line), the
-street and district, the hours on a place. No sign-off, no pun built on the name.
+street and district, the hours on a place. The footer ends on the last fact: no sign-off, and the name used plainly with no pun built on it.
 
 ## Numbers and humour
 
 - **Odd human numbers beat round big ones:** "eleven people came to the first tasting", "45 seconds
   per side", when the brief gives them.
 - **Every number sits in a sentence,** beside the claim it proves.
-- **Humour points at ourselves, never the customer,** and lives in brackets, asides and microcopy, not
-  at the end of every paragraph. None on a serious purchase (money, health) beyond the microcopy.
+- **Humour points at ourselves, away from the customer,** and lives in brackets, asides and microcopy, in a few places
+  and not at the end of every paragraph. A serious purchase (money, health) keeps its humour to the microcopy.
 - **Rhythm on purpose, once:** a run of short sentences that paints a scene, a list that ends on a
   surprise, one long sentence beside a short one.

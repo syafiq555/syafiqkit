@@ -13,7 +13,7 @@ The stop is not random. It lands where a nested `Skill(...)` call returns, becau
 Two consequences for anyone writing or following such a chain:
 
 - **A restatement in the preamble does not reach the boundary.** The reader is many steps past it, holding a freshly-written summary that feels terminal. A parent workflow needs the cue *at* each step that hands off to a sub-skill, in that step's own text — not only at the top of the file.
-- **A sub-skill invoked as a step of a parent workflow should not sign off.** Its closing summary is for a standalone invocation. Inside a chain, it is the thing that manufactures the stopping point.
+- **A sub-skill invoked as a step of a parent workflow closes without a sign-off.** Its closing summary is for a standalone invocation. Inside a chain, it is the thing that manufactures the stopping point.
 
 ## The same trap at the artifact-write boundary
 

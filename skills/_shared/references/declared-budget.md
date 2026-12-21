@@ -22,18 +22,18 @@ These are prose signals, not a formal field — match on meaning, not an exact s
 
 | Found? | Action |
 |--------|--------|
-| A declared budget | That number is the threshold. Report size against **it**, never the default |
-| Pruning/splitting recorded as decided | Do not spawn a pruner and do not propose the split. Report current size against the file's own budget and stop |
-| Under half the **hard ceiling** (declared figure, else 350 → under 175), **and** this session added ≤5 net lines to it | Same as above — too small for a spawn to find anything. Report the size, skip |
+| A declared budget | That number is the threshold. Report size against **it**; the default no longer applies |
+| Pruning/splitting recorded as decided | Report current size against the file's own budget and stop; skip the pruner spawn and the split proposal, since the question is settled |
+| Under half the **hard ceiling** (declared figure, else 350 → under 175), **and** this session added ≤5 net lines to it | Same as above — too small for a spawn to find anything. Report the size and skip the spawn |
 | Anything else, including under-ceiling-but-grown-by->5-lines | Defaults govern unchanged — ~200 soft target, 350 hard ceiling; `condense-claude-md`'s ≤200 / >250 split-offer trigger |
 
 A no-op result is not a success worth paying an agent for — it burns a run, and on the decided case re-litigates a settled question.
 
-⚠️ **The floor measures against the HARD ceiling, never the soft target** — a soft/hard pair makes "half the budget" two different numbers (100 vs 175), and the last row is a catch-all precisely so a file that clears the size test but grew this session still gets a real pass. Both conditions must hold to skip; either one failing spawns.
+⚠️ **The floor measures against the HARD ceiling, not the soft target** — a soft/hard pair makes "half the budget" two different numbers (100 vs 175), and the last row is a catch-all precisely so a file that clears the size test but grew this session still gets a real pass. Both conditions must hold to skip; either one failing spawns.
 
-⚠️ **A declared budget suppresses the DECISION, not the MEASUREMENT.** Still run `wc -lc`, still report the number, and still flag an overage — against the declared figure. A file 200 lines past its own stated 460 is over budget and must be told so; deferring to the owner's threshold is not deferring on whether it was met. **Tell: you skipped the size report entirely because the file declared a budget.**
+⚠️ **A declared budget suppresses the DECISION, not the MEASUREMENT.** Still run `wc -lc`, still report the number, and still flag an overage — against the declared figure. A file 200 lines past its own stated 460 is over budget and must be told so; deferring to the owner's threshold is not deferring on whether it was met. Skipping the size report because the file declared a budget is the failure.
 
-⚠️ **A declared budget decides when a condense runs, never where it stops** (📖 `../../condense-claude-md/SKILL.md` Trigger paragraph).
+⚠️ **A declared budget decides when a condense runs and nothing about where it stops** (📖 `../../condense-claude-md/SKILL.md` Trigger paragraph).
 
 ⚠️ **A budget declared *below* the default is still authoritative.** The signal is "the owner decided", not "the owner wants more room" — a file declaring ~150 is held to 150, not to 200.
 

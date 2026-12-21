@@ -1,10 +1,10 @@
 # Refreshing a staging server from production
 
-Use when testers want production's latest data on staging: the database moves server to server, never through this machine. Run the skill's data-rule check (Step 1 of `SKILL.md`) first: a personal-data rule can forbid real customers on a test server too, not only on this machine. The load takes minutes. What goes wrong is what staging held that production lacks: its settings, test logins and the test data its scripts rely on. A load replaces all three silently, and real customers' rows arrive on a box that may still send mail.
+Use when testers want production's latest data on staging: the database moves server to server and stays off this machine. Run the skill's data-rule check (Step 1 of `SKILL.md`) first: a personal-data rule can forbid real customers on a test server too, not only on this machine. The load takes minutes. What goes wrong is what staging held that production lacks: its settings, test logins and the test data its scripts rely on. A load replaces all three silently, and real customers' rows arrive on a box that may still send mail.
 
 ## 1. Compare the two boxes first (read-only)
 
-Snapshot both sides with one script that prints no personal data: code version, active plugins or packages, names (never values) of environment or config constants, database-stored on/off switches (payment gateway modes, SMS or notification switches, integration push switches, staff copy addresses), API keys and webhooks by label, and row counts. Diff the two. Two kinds of rows matter:
+Snapshot both sides with one script that prints only non-personal data: code version, active plugins or packages, names only (no values) of environment or config constants, database-stored on/off switches (payment gateway modes, SMS or notification switches, integration push switches, staff copy addresses), API keys and webhooks by label, and row counts. Diff the two. Two kinds of rows matter:
 
 - **Staging-only settings** to save and put back: test payment mode, SMS off, integration test-app ids, the site URL, a hidden-orders guard.
 - **Real behaviour differences**, where staging ran other rules than production. The copy fixes those, so name them to the user.
@@ -13,7 +13,7 @@ Settings in environment files or config constants survive a load; settings in da
 
 ## 2. List what the staging tests need that production lacks
 
-Grep the test scripts (UAT workbooks, their CSV sources, seed scripts) for every login and made-up record they name, and check each against production. Test logins are often deleted from production before launch, and seeded test records (made-up agents, customers, sales with worked figures) never existed there. **Tell: you checked the settings and not the test scripts' data.** Whatever only staging holds is re-added after the load from the pre-load backup (step 6).
+Grep the test scripts (UAT workbooks, their CSV sources, seed scripts) for every login and made-up record they name, and check each against production. Test logins are often deleted from production before launch, and seeded test records (made-up agents, customers, sales with worked figures) never existed there, so a check of the settings alone misses them. Whatever only staging holds is re-added after the load from the pre-load backup (step 6).
 
 ## 3. Make staging safe before any data arrives
 
@@ -24,15 +24,15 @@ Grep the test scripts (UAT workbooks, their CSV sources, seed scripts) for every
 
 ## 4. Move the dump server to server
 
-Dump on production with `--single-transaction`, gzip it, and stream it straight to staging. When both boxes share an internal network, a port that refuses (rather than timing out) means the box is reachable: test with 100 KB first, then listen on staging with `sudo -S sh -c 'nc -d -l <port> > file < /dev/null'` and send from production with `| nc -N <staging-ip> <port>`. Keep the redirect inside `sh -c`, or it takes sudo's own stdin and the password never arrives; `-d` stops nc sending its stdin to the sender. The listener takes the first connection from any host, so start the sender straight away and compare `sha256sum` on both ends. If the boxes can't see each other, use a jump host the team controls. Never route it through this machine where a personal-data rule applies.
+Dump on production with `--single-transaction`, gzip it, and stream it straight to staging. When both boxes share an internal network, a port that refuses (rather than timing out) means the box is reachable: test with 100 KB first, then listen on staging with `sudo -S sh -c 'nc -d -l <port> > file < /dev/null'` and send from production with `| nc -N <staging-ip> <port>`. Keep the redirect inside `sh -c`, or it takes sudo's own stdin and the password never arrives; `-d` stops nc sending its stdin to the sender. The listener takes the first connection from any host, so start the sender straight away and compare `sha256sum` on both ends. If the boxes can't see each other, use a jump host the team controls. Where a personal-data rule applies, never route the dump through this machine (unenforced).
 
 Check the checksum, `gunzip -t` and the dump's final "Dump completed" line before loading.
 
 ## 5. Load, then put staging back
 
 - Load the dump into staging's database.
-- **Flush the object cache (Redis, Memcached) straight away, before any app command or lookup.** Until then it serves staging's old settings and users: an app command that compares against the cached value skips its write ("no change") while the database keeps production's value, "username already registered" describes rows that no longer exist, and a key attached to that id lands on a real customer. Read switches back with direct SQL, not through the app.
-- Put the saved setting rows back by their natural key (`option_name`, a config key), never by primary key: a `REPLACE` carrying the old id deletes whatever production row holds that id.
+- **Flush the object cache (Redis, Memcached) straight away, before any app command or lookup.** Until then it serves staging's old settings and users: an app command that compares against the cached value skips its write ("no change") while the database keeps production's value, "username already registered" describes rows that no longer exist, and a key attached to that id lands on a real customer. Read switches back with direct SQL, which sidesteps the cache.
+- Put the saved setting rows back by their natural key (`option_name`, a config key) rather than primary key, since a `REPLACE` carrying the old id deletes whatever production row holds that id.
 - Delete production's API keys and webhooks, then re-insert staging's own.
 - Turn notification and SMS switches off through the app's own command, so the change is audited.
 - Remove production's queued jobs that call outside services (payment re-checks, integration pushes). Move any "since" timestamp that would read production's recent records as overdue to now.

@@ -29,4 +29,4 @@ Fresh agent each round (Sonnet), report only, banned verbs named (no edits, no g
 
 ## Plateau {#lessons}
 
-Scores moved 14 to 16 over three rounds (margins, a complete line on frame 0, line before card), then 15 with no change beyond noise. A plateau after round 3 is the cue to stop scoring and let the owner watch, not to reword the rubric. Gaps that stayed: tiny text inside the phone at phone size, a one-word beat, the series teal in place of the guide's navy.
+Scores moved 14 to 16 over three rounds (margins, a complete line on frame 0, line before card), then 15 with no change beyond noise. A plateau after round 3 is the cue to stop scoring and let the owner watch, and the rubric stays as it is rather than being reworded. Gaps that stayed: tiny text inside the phone at phone size, a one-word beat, the series teal in place of the guide's navy.

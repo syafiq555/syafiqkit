@@ -35,7 +35,7 @@ Then set `PlayStore.enabled=yes` (avdmanager writes `no`) and `hw.keyboard=yes` 
 ## The Play Developer API
 
 - **Never-published apps take only `draft` releases.** A commit with status `completed` fails with a message naming a "draft app"; the retry needs a fresh edit with the bundle uploaded again, since the failed edit is discarded. The draft is then rolled out by hand in Play Console.
-- **A publish-only service account works within minutes.** Create it with no Cloud roles, invite its email in Play Console > Users and permissions with "Release apps to testing tracks" on the one app (that permission also covers internal app sharing uploads). RevenueCat's service account, which needs financial permissions, can take up to 36 hours; this one did not.
+- **A publish-only service account works within minutes.** Create it with its Cloud roles left empty, invite its email in Play Console > Users and permissions with "Release apps to testing tracks" on the one app (that permission also covers internal app sharing uploads). RevenueCat's service account, which needs financial permissions, can take up to 36 hours; this one did not.
 - `bundles.list` in an edit shows only the active bundles, not every version ever uploaded.
 
 ## Test subscriptions

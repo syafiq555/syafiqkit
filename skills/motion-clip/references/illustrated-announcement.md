@@ -5,20 +5,20 @@ A casual feature announcement drawn from simplified UI pieces on one flat colour
 ## When to use it {#when}
 
 - **Use it** for a feature announcement, "what's new" post, teaser or anything meant to feel exciting and quick rather than teach a flow. The viewer should take away one sentence about the feature.
-- **Do not use it** for a tutorial, a store listing (real screens, `store-presets.md`), a claim that needs the real product as proof, or a brand with strict UI guidelines you cannot match. Those use captured screens.
+- **Use captured screens instead** for a tutorial, a store listing (real screens, `store-presets.md`), a claim that needs the real product as proof, or a brand with strict UI guidelines you cannot match.
 
 ## The rule that lets it exist {#rule}
 
-Real-screen films never show UI Claude draws (SKILL.md, D-real-pixels). This style is the one exception, kept honest by four conditions:
+Real-screen films show captured pixels only, so UI Claude draws stays out of them (SKILL.md, D-real-pixels). This style is the one exception, kept honest by four conditions:
 
 1. Every word on a piece is a real label from the product (feature name, button text, a real count). Anything else is a skeleton bar. List those strings in `announce.labels` (required): a piece carrying any other word stops the render. The starter's "Item one", "Item two" and lockup "Product name" are placeholders to replace with the product's real words.
 2. Colours and fonts come from the product's own brand.
-3. The brief says "illustrated announcement", and the film never claims to be a recording of the app.
-4. No invented figure: a count-up ends on a number the user gave or the product shows, and every `count` needs a `source` saying which (the render stops without one).
+3. The brief says "illustrated announcement", and the film presents itself as an illustration, not a recording of the app.
+4. Every figure is real: a count-up ends on a number the user gave or the product shows, and every `count` needs a `source` saying which (the render stops without one).
 
 ## The look {#look}
 
-- One flat colour field (`announce.bg`) for the whole film, with a hard offset shadow under every piece (a darker tint of the field, never a blur). `announce.shadow` overrides the tint.
+- One flat colour field (`announce.bg`) for the whole film, with a hard offset shadow under every piece (a darker tint of the field, with a hard edge). `announce.shadow` overrides the tint.
 - Skeleton bars (`line` colour) stand for text that is not the point. Only the labels that carry the announcement are real.
 - Camera moves are the motion: a tight crop on one piece, then a slide to the next. Pieces pop with a springy overshoot (`playful`), tilted stickers a little tilted more than the rest.
 - Real photos only where the product shows photos (`photo` piece); avatars are drawn silhouettes unless `files` are given.

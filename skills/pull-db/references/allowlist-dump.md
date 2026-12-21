@@ -22,10 +22,10 @@ Copied images and files are personal data too when customers uploaded them (revi
 
 ## Proving the dump finished {#prove-finished}
 
-`sh` on Debian and Alpine images is `dash`, which has no `pipefail`, so in `{ dump1; dump2; } | gzip` a failed dump ends the left side and the pipeline reports gzip's success: an empty-tabled copy imports cleanly. Write the dump to a file, append a marker line (`-- dump complete`), then gzip, and refuse to import unless the last line is the marker.
+`sh` on Debian and Alpine images is `dash`, which has no `pipefail`, so in `{ dump1; dump2; } | gzip` a failed dump ends the left side and the pipeline reports gzip's success: an empty-tabled copy imports cleanly. Write the dump to a file, append a marker line (`-- dump complete`), then gzip, and import only when the last line is the marker.
 
 ## After import {#after-import}
 
-Before anyone uses the copy, grep it for what should not be there: email addresses outside the company's own domains, IC or national-ID and phone patterns, review-photo files. Fix the filter and re-run rather than deleting rows by hand, so the next pull stays clean. Report what was kept and what was left empty, not just a table count.
+Before anyone uses the copy, grep it for what should not be there: email addresses outside the company's own domains, IC or national-ID and phone patterns, review-photo files. Fix the filter and re-run rather than deleting rows by hand, so the next pull stays clean. Report what was kept and what was left empty, as well as the table count.
 
 Writes on the server stay inside one temporary directory that a `trap` removes on exit, including when the download fails.

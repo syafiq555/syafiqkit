@@ -14,9 +14,9 @@ Which sections get a mermaid diagram, and the render check, are in SKILL.md § 3
 
 ## When Updating
 
-Docs describe current state, not session history. A fact that changed gets edited into its existing row rather than added beside it; a finished work stream collapses to one summary row ("Phase 2 built + reviewed + committed ✅") rather than staying itemized. Don't wait for every row to tick ✅ first — summarize as you go.
+Docs describe current state, not session history. A fact that changed gets edited into its existing row rather than added beside it; a finished work stream collapses to one summary row ("Phase 2 built + reviewed + committed ✅") rather than staying itemized. Summarize as you go, before every row ticks ✅.
 
-Quick Start and Last Session are rewritten wholly rather than edited row by row. When §1's ownership guard fires (contested doc), you rewrite only your own Quick Start lines, leave Last Session alone, and route your facts to typed sections instead. See `../../_shared/references/contested-doc-sections.md`.
+Quick Start and Last Session are rewritten wholly rather than edited row by row. When §1's ownership guard fires (contested doc), you rewrite only your own Quick Start lines, keep Last Session as it stands, and route your facts to typed sections instead. See `../../_shared/references/contested-doc-sections.md`.
 
 When rewriting Quick Start or Last Session on a normal (uncontested) update, **route facts before overwriting**. Read what's there and ask whether each fact describes the session (a thing that happened this turn) or the system (a behaviour that shipped, a state a reader needs, an action pending). Move system facts into their owning typed sections (Next Steps, architecture table, Gotchas); discard session narration. Only then rewrite. A skipped routing step looks like compliance, and the loss surfaces sessions later as a fact nobody can find. Confirm by grepping after rewriting; a fact already covered elsewhere needs no home.
 
@@ -38,7 +38,7 @@ New rows in Bugs Fixed and Critical Gotchas get composed already-condensed: para
 
 ### Maintenance
 
-Three sections require regular pruning to stay clear. `## Bugs Fixed` past 10 rows keeps the last 5 and summarizes the rest; `## Files` stays a living map of ~15 key files (per-phase subsections collapse into it); `## Next Steps` deletes done items rather than checking them off. A `## Completed (date)` section shouldn't exist — merge its content into the sections that own it.
+Three sections require regular pruning to stay clear. `## Bugs Fixed` past 10 rows keeps the last 5 and summarizes the rest; `## Files` stays a living map of ~15 key files (per-phase subsections collapse into it); `## Next Steps` deletes done items rather than checking them off. A `## Completed (date)` section shouldn't exist: merge its content into the sections that own it.
 
 ## MADR Blocks — Edit-in-Place vs Append
 
@@ -47,4 +47,4 @@ Three sections require regular pruning to stay clear. `## Bugs Fixed` past 10 ro
 | Signal | Action |
 |--------|--------|
 | Record of an already-recorded decision got more accurate (status `planned`→`shipped`, Consequence changed, implementation evolved) | Edit the existing block's fields in place — same principle as Quick Start and all other sections. Update Status/date. |
-| The decision itself changed — genuinely new, or a Rejected option got reconsidered | Append a new block with `Supersedes D-[id]` in its Status line (slug ID like `D-gateway-fee-cap`). Don't rewrite the old block — that D-[id] was later reversed is itself worth keeping. |
+| The decision itself changed — genuinely new, or a Rejected option got reconsidered | Append a new block with `Supersedes D-[id]` in its Status line (slug ID like `D-gateway-fee-cap`). Keep the old block as written: that D-[id] was later reversed is itself worth keeping. |

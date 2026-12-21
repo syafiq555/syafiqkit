@@ -24,7 +24,7 @@ remote <server> "ls -l <path>/<file>"
 remote <server> "grep 'expected-string' <path>/<file>"
 ```
 
-Never trust the upload command's exit code. Verify the file exists on the destination and contains what you deployed.
+Verify the file exists on the destination and contains what you deployed; the upload command's exit code is not evidence of either.
 
 ### Git Repository
 
@@ -33,7 +33,7 @@ remote <server> "cd <deploy-path> && git log --oneline -1"
 remote <server> "cd <deploy-path> && grep 'expected-change' <file>"
 ```
 
-The deployed checkout may not be a git repo (rsync deploys land plain files), so verify the actual file content and behavior, not just the commit history. Skip this check when `remote` isn't configured or no prod server is documented. Non-git deployments: grep the changed file, or confirm config through the app's bootstrap.
+The deployed checkout may not be a git repo (rsync deploys land plain files), so verify the actual file content and behavior, not just the commit history. This check applies when `remote` is configured and a prod server is documented. Non-git deployments: grep the changed file, or confirm config through the app's bootstrap.
 
 ### Database Schema (Migrations)
 
@@ -86,7 +86,7 @@ Any verification returning "not found" needs a positive control before it's trus
 - The deploy broke
 - The search string was never going to match (a closure-dispatched job doesn't print its class name; a bundler hoists a shared string out of the file you searched)
 
-Chain probes with `;`, never `&&`:
+Chain probes with `;` rather than `&&`, so the control still runs after a zero-hit grep:
 
 ```bash
 grep -c 'my-string' file && echo "CONTROL" file  # ← stops short if first grep hits 0
@@ -114,4 +114,4 @@ So before concluding from a live read, ask what the system is currently doing ra
 
 ## Release Captures (Step 5 item 6)
 
-A release note that changes something a person sees names the captures the session rendered (a design-review capture, a verification screenshot) above the fence. In Chat they go as a reply in the thread, with their own preview, and then send. Local and staging hold real customer data, so open each capture before it goes out and keep only seeded demo data: grep the seeders for the agency or person name shown. Test-fixture data is not demo data, since it reads as test to the team: worker ids ("E2E Worker 0"), generated codes, far-future dates or a dev "99+" badge get a retake on the project's demo seed, which is cleaned and reseeded after (01/12/2026: E2E-fixture shots were sent back for a retake on the help-site demo agency). Drop, and name as dropped in the commentary, any capture you cannot view or that shows a real name, amount or account switcher. Judge each capture by its own content, not by the environment it came from. A broken image, error box or placeholder in a capture is fixed at its cause on the box (the missing file, the seed) and retaken, never cropped out (`casual-message` `references/incidents.md#broken-capture`). A full-page capture draws fixed elements (a dialog and its backdrop, a sheet, a sticky bar, a toast) over the first screen only, so the page below reads as undimmed or covered halfway; show those states with a screen-sized capture. A long page whose point is what sits below the first screen (a shop home of rails and sections, a long report) also goes as one full-page capture per width, with the fixed bars hidden for that shot, since a phone's bottom tab bar otherwise lands mid-page (23/11/2026: a home sent as first-screen shots only drew "the home page can show the below sections one ?"). When the session rendered no capture of a changed screen, take one at ship time rather than posting the note without: after Prod Verify, on the project's demo or help seed (the agency its help guides use), with a throwaway spec built on the project's capture helpers, desktop and phone width. Rebuild the local frontend first when its build is older than the change, or the shot shows the old screen. Delete the spec after, and reseed the demo data if the capture created rows. Open each shot before it goes, as above. Incidents behind this: 📖 `ship-incidents.md` (15/11/2026, two entries; 03/12/2026).
+A release note that changes something a person sees names the captures the session rendered (a design-review capture, a verification screenshot) above the fence. In Chat they go as a reply in the thread, with their own preview, and then send. Local and staging hold real customer data, so open each capture before it goes out and keep only seeded demo data: grep the seeders for the agency or person name shown. Test-fixture data is not demo data, since it reads as test to the team: worker ids ("E2E Worker 0"), generated codes, far-future dates or a dev "99+" badge get a retake on the project's demo seed, which is cleaned and reseeded after (01/12/2026: E2E-fixture shots were sent back for a retake on the help-site demo agency). Drop, and name as dropped in the commentary, any capture you cannot view or that shows a real name, amount or account switcher. Judge each capture by its own content rather than by the environment it came from. A broken image, error box or placeholder in a capture is fixed at its cause on the box (the missing file, the seed) and retaken rather than cropped out (`casual-message` `references/incidents.md#broken-capture`). A full-page capture draws fixed elements (a dialog and its backdrop, a sheet, a sticky bar, a toast) over the first screen only, so the page below reads as undimmed or covered halfway; show those states with a screen-sized capture. A long page whose point is what sits below the first screen (a shop home of rails and sections, a long report) also goes as one full-page capture per width, with the fixed bars hidden for that shot, since a phone's bottom tab bar otherwise lands mid-page (23/11/2026: a home sent as first-screen shots only drew "the home page can show the below sections one ?"). When the session rendered no capture of a changed screen, take one at ship time rather than posting the note without: after Prod Verify, on the project's demo or help seed (the agency its help guides use), with a throwaway spec built on the project's capture helpers, desktop and phone width. Rebuild the local frontend first when its build is older than the change, or the shot shows the old screen. Delete the spec after, and reseed the demo data if the capture created rows. Open each shot before it goes, as above. Incidents behind this: 📖 `ship-incidents.md` (15/11/2026, two entries; 03/12/2026).

@@ -8,9 +8,9 @@ A connected Chrome often holds several Google accounts, and a task doc's note ab
 
 ## 1. Add the site and get the tag {#tag}
 
-**Search Console → Add a website → URL prefix** (the right-hand box), `https://<name>.<umbrella>/`, Continue. Use URL prefix, not Domain: Domain needs a DNS TXT record and covers every project under the umbrella.
+**Search Console → Add a website → URL prefix** (the right-hand box), `https://<name>.<umbrella>/`, Continue. Use URL prefix, since Domain needs a DNS TXT record and covers every project under the umbrella.
 
-Search Console tries a check by itself and then lists methods. Open **HTML tag**. The `<meta name="google-site-verification" content="...">` line sits in a textbox; the Chrome tool reads it from the page tree even while it is hidden, so nobody has to copy and paste. **Don't press Verify yet.**
+Search Console tries a check by itself and then lists methods. Open **HTML tag**. The `<meta name="google-site-verification" content="...">` line sits in a textbox; the Chrome tool reads it from the page tree even while it is hidden, so nobody has to copy and paste. **Hold Verify until the tag is live (step 2).**
 
 ## 2. Put the tag on the live page before Verify {#deploy}
 

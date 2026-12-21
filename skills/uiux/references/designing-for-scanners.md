@@ -22,10 +22,10 @@ For each sentence or label on the screen, ask in turn:
 3. **Would the reader act differently without it?** If yes (a deadline, a fee, a limit, who sees it, an action that cannot be undone), it stays, in the reader's words, beside the control it governs.
 4. **Is it in the reader's vocabulary?** Internal names (a status code, a setting key, a module name) cost a reader a lookup; the word they would say aloud costs nothing.
 
-Legal, consent, tax and policy wording is the owner's text: restructure where it sits, never its words, and ask before shortening it. A short screen can still hold its only consequence line: "This screen shows your payouts" goes, "Held until the e-invoice is validated, and cannot be changed after you submit" stays, beside Submit.
+Legal, consent, tax and policy wording is the owner's text: restructure where it sits and keep its words as written; ask the owner before shortening it. A short screen can still hold its only consequence line: "This screen shows your payouts" goes, "Held until the e-invoice is validated, and cannot be changed after you submit" stays, beside Submit.
 
 - Buttons: verb plus outcome ("Send invoice", not "Submit").
-- Errors: what happened, why, what to do next. Never an apology alone.
+- Errors: what happened, why, what to do next, with any apology beside those three.
 - Empty states: what this is, what appears here once it exists, the action that makes it exist.
 - Defaults over choices. A form that pre-fills the common answer asks one question fewer.
 
@@ -35,7 +35,7 @@ Check the result by opening each changed screen's capture and writing one line a
 
 - Only home, search and print are close to universal. Every other icon carries a visible label.
 - Five-second rule: if it takes more than five seconds to think of an icon for a concept, an icon will not communicate it. Use the word.
-- Labels sit beside the icon, never only in a tooltip.
+- Labels sit beside the icon, visible without hovering.
 - An emoji is not an icon: it renders differently on every platform and cannot be themed or sized by token. Structural icons come from one vector family at token sizes.
 
 ## Progressive disclosure

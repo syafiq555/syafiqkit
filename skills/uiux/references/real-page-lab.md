@@ -58,7 +58,7 @@ A page outside Inertia is simpler: render its component with props and the same 
 - **One URL per thing to look at**: `?v=today|a|b|c` for options beside today's page, `?state=busy|many|one|empty` (the longest name and note go in `many`), `?fail=1`, `?dark=1`. Options live in the worktree only; the picked one is rebuilt in the repo from the app's atoms.
 - **All names, phones and ICs are invented**, with lengths taken from the real extremes.
 - **Every later build**: `rsync -a --delete resources/js/ /tmp/<app>-lab/resources/js/` and copy the stylesheet. Adjust the stub when the contract gains a field, or the page shows `undefined`.
-- **Capture the viewport or the element, not the full page**, when the app has a fixed bar: a full-page shot paints the bar over the middle of the content.
+- **Capture the viewport or the element, not the full page,** when the app has a fixed bar: a full-page shot paints the bar over the middle of the content.
 - **Judges get the URLs** and the worktree as the folder to run Playwright from. They can't disturb the repo, and a builder can't change the page under them until you sync.
 - **It proves the screen, not the server.** On the first run the lab was green while the real database broke Undo; the browser suite against the real app still decides.
 - **Afterwards**: stop Vite, `git worktree remove --force /tmp/<app>-lab`, and save the picked render to the task doc first, since the folder is gone with it.

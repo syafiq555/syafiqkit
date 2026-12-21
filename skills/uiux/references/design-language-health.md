@@ -1,6 +1,6 @@
 # Is the existing design language healthy?
 
-Read this when the app has a language and the job is to decide whether to work inside it, modernise it, or propose leaving it. The verdict is a finding, never a licence to migrate during a polish.
+Read this when the app has a language and the job is to decide whether to work inside it, modernise it, or propose leaving it. The verdict is a finding, and a polish stays a polish: migration is its own task.
 
 ## Signals, by layer
 
@@ -12,7 +12,7 @@ A dated system shows itself at three layers, each with its own repair. Judge the
 
 **Framework and tooling:** DOM wired by jQuery selectors alongside a component framework; no bundler, so no code splitting and no dead-code removal; fixed-pixel layouts with no responsive units; no `prefers-reduced-motion` handling anywhere; a build that cannot produce a modern output target.
 
-Confirm the stack from what *loads* it: the layout's script tags, the entry point, the actual import sites, not from a manifest. A declared dependency is routinely installed and never wired.
+Confirm the stack from what *loads* it: the layout's script tags, the entry point, the actual import sites, since a manifest only declares. A declared dependency is routinely installed and never wired.
 
 ## Verdict routes
 
@@ -24,7 +24,7 @@ A framework or tooling verdict has the largest blast radius: state it as a propo
 
 ## Working inside an app's language
 
-Work inside the app's conventions unless told otherwise, and say which one you break and why. A brief that pins a direction overrides them. A verdict beyond the visual layer is a finding with a blast radius, stated before designing, never inside a polish request.
+Work inside the app's conventions unless told otherwise, and say which one you break and why. A brief that pins a direction overrides them. A verdict beyond the visual layer is a finding with a blast radius, stated before designing, as its own task apart from a polish request.
 
 ## Sources
 

@@ -86,7 +86,7 @@ Blocks for redesign-recipe.md, from Ale's posts read 11/12/2026. The real-produc
 ### Motion: Ale five motion fixes {#ex-ale-motion}
 [Dgw94UMBJPl](https://www.instagram.com/p/Dgw94UMBJPl/) · "same app, same pixels, but one feels cheap" · wrong: linear, all at once, no press feedback.
 - Layout: one to-do list, cheap and premium side by side.
-- Ease-out, never linear; under 300 ms (Ale: 200 to 300), and faster or none for anything done many times a day.
+- Ease-out in place of linear; under 300 ms (Ale: 200 to 300), and faster or none for anything done many times a day.
 - List items stagger about 40 ms apart.
 - A pressed button scales to 0.96 and springs back.
 - A menu opens from the button tapped, not from the screen centre.
@@ -97,7 +97,7 @@ Blocks for redesign-recipe.md, from Ale's posts read 11/12/2026. The real-produc
 [Df8GpU_JRPy](https://www.instagram.com/p/Df8GpU_JRPy/), [DgMoCGnp12H](https://www.instagram.com/p/DgMoCGnp12H/), [DgZgBT9pGqw](https://www.instagram.com/p/DgZgBT9pGqw/) · "if every button shouts, nobody knows where to click" · wrong: "SUBMIT", "LOG IN", "SKIP" all filled alike.
 - Layout, top to bottom: title · fields · one filled "Create account" · outlined "Log in" · text links for the rest.
 - The label says what happens: "Create account" not "Submit", "Book trip" not "OK".
-- A confirm dialog titled "Delete account?" says what is lost, then a red filled "Delete account" beside a quiet "Keep" or "Cancel", stacked or side by side; never "Yes" and "No".
+- A confirm dialog titled "Delete account?" says what is lost, then a red filled "Delete account" beside a quiet "Keep" or "Cancel", stacked or side by side, labelled with the action in place of "Yes" and "No".
 - 48 tall, 32 at each side, label at 4.5:1.
 - States drawn for each: hover, pressed, loading (locked), disabled, done ("Booked ✓").
 - Look: dark card, light-blue filled primary with a soft glow.
@@ -172,7 +172,7 @@ Blocks for redesign-recipe.md, from Ale's posts read 11/12/2026. The real-produc
 
 ## 2024 concept reels, visual only {#ale-concepts}
 
-Music-only reels with no stated job or fault. Use them as an idea for a look, never as a convention, and none for admin screens. Not when: anyone must compare, search or read long text.
+Music-only reels with no stated job or fault, so use them as an idea for a look only, not a convention; admin screens take none of them. Not when: anyone must compare, search or read long text.
 
 | Look or move | Posts |
 |---|---|

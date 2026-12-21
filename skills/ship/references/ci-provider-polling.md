@@ -1,6 +1,6 @@
 # Polling a CI provider for a deploy's result
 
-Read when a repo HAS a CI provider and you need to confirm it deployed your change. A repo with no CI config deploys manually — skip this entirely.
+Read when a repo HAS a CI provider and you need to confirm it deployed your change. A repo with no CI config deploys manually, and nothing here applies to it.
 
 ## Establish the provider first
 

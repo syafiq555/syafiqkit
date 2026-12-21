@@ -117,7 +117,7 @@ A section protected by name has no count to fail, and the count gate and named l
 
 ## Budget figures {#budget-figures}
 
-A byte target derived from the 5,000-token re-attach limit let a skill pass `done` at 5,026 tokens (2026-10-27). Count with a tokenizer after the last pass, never bytes. A figure in the prompt becomes the floor: on 29/11/2026 two skills told "under 5,000" ended at 4,969 and 4,909 tokens, and with no figure they went to 4,597 and 4,230.
+A byte target derived from the 5,000-token re-attach limit let a skill pass `done` at 5,026 tokens (2026-10-27). Count with a tokenizer after the last pass, not bytes. A figure in the prompt becomes the floor: on 29/11/2026 two skills told "under 5,000" ended at 4,969 and 4,909 tokens, and with no figure they went to 4,597 and 4,230.
 
 ## A manager per unit {#manager-per-unit}
 
@@ -125,7 +125,7 @@ A set of a dozen or more units (22/11/2026: 20 docs) is too much for one context
 
 A manager reads its own judgement as an exit: in that run, 3 of the first 6 hand-edited an over-budget file, called it "already tight" or "risk higher than gain", skipped the passes and the fresh reviewer, and reported done. The brief carries, in so many words:
 
-- a file over budget is never too tight to skip; a hand edit does not replace a pass;
+- a file over budget goes through the passes however tight it looks, and a hand edit does not replace a pass;
 - if the `Agent` tool is unavailable, say so in the first line and stop, rather than doing the passes by hand;
 - the between-pass reviewer, step 8's final reviewer and, where the unit was split or rules moved between files, step 8b's reader-task walker are fresh agents, not the manager's own read or greps, and the report names each one's dispatch with its finding count; a report missing any of them is incomplete, and the caller runs the missing one before committing that unit (28/11/2026: four managers replaced both reviewers with their own greps; the losses they missed included a deleted "check each sentence against BRS" to-do and a softened "Never");
 - both budgets the reader's dashboard checks (for a task doc: about 300 lines for `current.md` and about 40 KB per `decisions/` file), since a unit cut under one can still end over the other (two units ended at 317 and 301 lines);
@@ -220,11 +220,11 @@ Step 9's commands, by the condense skill that owns each file. Run them after the
 
 ## A push that lands mid-refresh {#mid-run-push}
 
-Step 9b. Skip it outside git or with no upstream, and if the fetch fails, say in the report that upstream was not checked. `U` is the upstream branch (`git rev-parse --abbrev-ref @{u}`). `H` is the commit `HEAD` pointed at when the snapshot was taken (`git reflog --date=iso` against the snapshot folder's time), and `M` is `git merge-base H U`. Today's `HEAD` will not do: another session may have moved it, which empties the diff. `H` alone will not do either: an unpushed commit of yours then reads as a line they removed.
+Step 9b. It applies inside git with an upstream; if the fetch fails, say in the report that upstream was not checked. `U` is the upstream branch (`git rev-parse --abbrev-ref @{u}`). `H` is the commit `HEAD` pointed at when the snapshot was taken (`git reflog --date=iso` against the snapshot folder's time), and `M` is `git merge-base H U`. Today's `HEAD` will not do: another session may have moved it, which empties the diff. `H` alone will not do either: an unpushed commit of yours then reads as a line they removed.
 
 1. `git fetch`, then `git diff --name-status M U`. Nothing listed that is a target or a record about one: done. Otherwise read those with `git show "${U}:<path>"`, since the working tree holds the old copy or none. A new record counts even when no target changed.
 2. **A target they changed.** Outside the repo, write `git show "${M}:<file>"` and `git show "${U}:<file>"` (braces and quotes: zsh reads `$M:t` as a modifier). A failed `git show` stops the merge, because an empty base and an empty theirs merge "cleanly" and drop their lines; a renamed or deleted target is handled by hand. Run `git merge-file <copy of the working file> <base> <theirs>`, resolve each overlap (your wording stands, their facts go into it; `--ours` would drop their side without a word) and write the copy back over the working file.
-3. Their diff is the checklist. Every added line in `git diff M U -- <targets, and files they changed that you split or merged>` is findable in the final files, or you can say what replaced it. A new file of theirs stays theirs: don't copy it in, step 4 reads it for what it settles. A line they removed or replaced goes from wherever the refresh moved it. Their change to a file you split or merged away goes to the file that took its content.
+3. Their diff is the checklist. Every added line in `git diff M U -- <targets, and files they changed that you split or merged>` is findable in the final files, or you can say what replaced it. A new file of theirs stays theirs: don't copy it in, and step 4 reads it for what it settles. A line they removed or replaced goes from wherever the refresh moved it. Their change to a file you split or merged away goes to the file that took its content.
 4. **Sweep open claims.** For each answer, decision or record that arrived, grep the targets for its ID (old numbering too) and its nouns, and rewrite every "open", "blocked" or "waiting on" line it settles, Quick Start and status header included. A clean merge changes none of these, since the stale line is yours and theirs is in another file.
 5. Committing and pushing stay with `commit`. This section changes only the working files. First re-run step 9's measure on what you wrote here, and step 8b if text moved between files. If `commit`'s replay refuses (same or neighbouring lines, or a file you split), stop and report the files, adding that the working copies already hold both sides, so whoever integrates keeps them. Shell variables do not survive between tool calls, so set `H`, `M` and `U` inside each command that uses them: an empty `U` makes `git show ":<path>"` print your own copy without an error.
 
@@ -232,6 +232,6 @@ Step 9b. Skip it outside git or with no upstream, and if the fetch fails, say in
 
 ## Syafiqkit conventions
 
-When editing this skill: read 📖 `../../update-plugin`, which owns ownership checks (never edit a consumer-side install), shared-mechanism searches (never assume a fix is single-file), and version bump + CHANGELOG entry. For a third-party file, none of it applies.
+When editing this skill: read 📖 `../../update-plugin`, which owns ownership checks (edit the source checkout, not a consumer-side install), shared-mechanism searches (a fix may span files), and version bump + CHANGELOG entry. For a third-party file, none of it applies.
 
 Changes to the sequence live here; changes to how `syafiqkit:haiku` works live in its body.

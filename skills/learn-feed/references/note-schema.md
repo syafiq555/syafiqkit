@@ -25,7 +25,7 @@ status: active | superseded | needs-recheck
 ## Checked by agent   added at filing: the one verdict line for the Check later claim (verdict, claim, note, URL); absent when Check later is `- none`, and never kept for a claim the note no longer states
 ```
 
-A post whose point is only a news figure (a price, a count) with no principle behind it is not filed.
+File a post when a principle stands behind its figure; one whose point is only a news figure (a price, a count) is left out.
 
 A note on a film's technique takes `type: motion-technique` (`motion-clip` searches for it). It is the reader's own observation, not something the creator said: its `Example` ends "(seen in frames, as of <as_of>)" and `as_of` is the post's date.
 

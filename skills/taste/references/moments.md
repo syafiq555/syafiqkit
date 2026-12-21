@@ -9,7 +9,7 @@ entrance and the hover layer (`motion.md`, The rule). Each is a folder in `asset
 dealt by kind (below).
 
 **Which pages: every page.** One moment on a short page, two on a long one (eight sections or more,
-in two different sections), never three, on every kind. The place's short page (under 8
+in two different sections), two at most, on every kind. The place's short page (under 8
 photographs, `sections.md` section 4) skips the type moment: its one moment is `picture-develops`
 on the section's photograph (`--fits section --photo`, dealt again with `--exclude photo-chapters`
 when it gives `photo-chapters`), or, with no photograph, `word-highlight` in a one-screen statement
@@ -75,9 +75,9 @@ node <skill>/scripts/moments.mjs pick --page <kind> --count 1|2 --fits section,s
 - **The rest of the deal.** Placed in different sections. The history's `moments` list is read as
   cycles: once every moment that fits has been dealt, the next cycle starts empty, so an id comes
   back only after all the others and never straight after itself (the three dealt last stay out
-  even across a cycle's end). Never two of one kind (hover and liquid count as one: one pointer
-  effect a page), never two of one slot, never two that avoid each other, a moment that needs a
-  photograph only with `--photo`; on a place, product or service page one statement and one
+  even across a cycle's end). One of each kind (hover and liquid count as one: one pointer
+  effect a page), one of each slot, moments that avoid each other kept apart, a moment that needs a
+  photograph dealt only with `--photo`; on a place, product or service page one statement and one
   section, or two kinds (`picture-develops` with a chapters moment). Write each id, its section and its purpose in the plan (`motion.md`, Why it moves). A dealt moment with
   nothing to carry is dealt again with it added to `--exclude`.
 - **Retired** (`meta.retired`, weight 0, never dealt): `headline-arrives` (every hero now enters
@@ -135,7 +135,7 @@ The host is a section of the page (or, for the text moments, the headline or the
 mark it as the moment's header comment shows (`data-moment="<id>"`, options in `data-moment-opts`).
 Every section stays one or two screens tall (`layout-v4.md`, `--h`), live and at rest, but the two
 chapters moments: `photo-chapters` is (hold + 1) screens live (three for three chapters, four for
-four or five; write no `--h` and no `data-screen` on it: the checker reads a
+four or five; leave `--h` and `data-screen` off it: the checker reads a
 live photo-chapters section as whole screens, four at most) and both are as tall as their content at rest. A transition's
 host is the whole section that sits on the new ground, a statement moment is one section with its h2
 first, a marquee or counter row merges into the section above as its last row. In `<head>`, the one line plus a `modulepreload` for
@@ -167,36 +167,36 @@ model.
 ## Rules
 
 - **The kind's count, an id once.** `data-moments-over` and `data-moments-repeat` on `<html>` are faults.
-- **No random effects as you scroll.** A scroll moment is scrubbed to the scrollbar inside its own
+- **Scroll effects are purposeful, never random.** A scroll moment is scrubbed to the scrollbar inside its own
   section, which stays one or two screens tall (`photo-chapters` three or four), and does one purposeful thing; at the section's top
   and bottom it shows a finished state (every transition and `letters-assemble` finish before the
-  section's top is a fifth of the screen down). No card,
-  row or tile ever enters on scroll. `consistency.mjs` reports a scroll finding inside the dealt
+  section's top is a fifth of the screen down). Every card,
+  row and tile stands in place as the page scrolls. `consistency.mjs` reports a scroll finding inside the dealt
   `[data-moment]` section; that one is expected, any other is a fault.
 - **Content is readable without the motion:** the words are in the HTML, in their finished place; a
-  moment never hides a headline on load (the hero's own entrance is the motion layer's, `motion.md`).
+  moment leaves the headline visible on load (the hero's own entrance is the motion layer's, `motion.md`).
 - **Photo-led on the other kinds:** a place, product or service page's moment carries the client's
   own photographs (or library ones that pass `photos.md`), each used once on the page, and its
-  words are the page's real copy; never a stand-in picture to give the moment something to move.
+  words are the page's real copy; a moment moves a real photograph, in place of a stand-in picture put there to give it something to move.
 - **One count a page:** `counter-rolls` or `data-m-count` (`motion.md`), never both.
-- **Nothing blinks, bounces or overshoots.** Ease-outs (cubic-bezier(.22,1,.36,1) for a settle),
+- **Moments ease out and settle, in place of a blink, bounce or overshoot.** Ease-outs (cubic-bezier(.22,1,.36,1) for a settle),
   600-1,000 ms for a reveal, 1.6-1.8 s for a photograph developing; a scrubbed wipe or change takes
   about half of its chapter's share of the scroll and holds for the rest; a loop runs its rounds and
   rests, or carries a pause button.
 - **The page's edges.** A moment's text sits in a `.container` or `.wrap` like every other section: its
   words end on the page's left and right edges. A transition's cover is an inset panel inside the host
   section with an even gutter on every side (card corners, never touching the section's edges), its
-  line or ring inside the panel; every heading, paragraph, button and picture appears whole, never cut
+  line or ring inside the panel; every heading, paragraph, button and picture appears whole, uncut
   by the line or the disc (each moment's `meta.json`, `look`, says how).
-- **Cost:** no WebGL but `liquid-hover` (tech only) (one context, only near the screen; a plain photograph without
+- **Cost:** WebGL belongs to `liquid-hover` alone (tech only) (one context, only near the screen; a plain photograph without
   WebGL or when the shader fails). `liquid-type` is one SVG filter on one headline, on only while a
   ripple is alive. Every other moment costs CSS variables, a transform or a clip and a passive
   listener.
 - **One pointer effect a page:** a hover or liquid moment rules out `fx-button`, `fx-spotlight` and an
   object that turns to the pointer, and the reverse; `pick` never deals two of them.
 - **Photographs:** `giant-type-pass` and `liquid-hover` (tech) want mid to dark tones with edges and detail; a
-  pale dusk sky reads lavender in a letter and a flat sea shows no ripple. Never violet or lavender.
-- **No captions;** the photograph's credit goes in the footer line.
+  pale dusk sky reads lavender in a letter and a flat sea shows no ripple. Choose hues other than violet or lavender.
+- **Captions are left off;** the photograph's credit goes in the footer line.
 
 ## Check it
 

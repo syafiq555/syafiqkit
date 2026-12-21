@@ -13,9 +13,9 @@ object render for the two object scenes.
   `software`, `tech` and `gaming`.
 - **At most one a page,** and only when the brief has what the scene `needs` (its own photographs,
   its own screen, its own words; a game's key art and in-engine shots are its photographs). No need
-  met, no scene: never a stand-in for the client's pictures. A game without art files sets its name
+  met, no scene, and a scene never uses a stand-in for the client's pictures. A game without art files sets its name
   large over stand-in photographs of its setting (the `photo` hero and its world section; a render
-  only when the brief asks for 3D), never an effect in its place (`sections.md`, Gaming).
+  only when the brief asks for 3D), in place of an effect (`sections.md`, Gaming).
 - **Deal at random** among the scenes whose `fits` has the section, whose `types` has the page's
   type and whose `needs` the brief meets, weighted by `weight`, away from the last three in
   `.taste-skill/scenes-history.json` (the command is in `effects-usage.md`). Name the scene and its
@@ -26,12 +26,12 @@ object render for the two object scenes.
   two-screen section (`--h: 2`) whose heading is an h2; the hero is then dealt as usual.
 - **The two object scenes** (`fixed-hero-object`, `object-through-giant-type`) draw a WebGL render
   of an object of the client's own trade (a deck of cards for a card-game engine, a globe for an
-  edge network); never an object of another trade, never a cup on a cafe.
-- **The rest of the page stays calm:** no card, row or tile moves because the page scrolled. Beside
+  edge network), which rules out another trade's object and a cup on a cafe.
+- **The rest of the page stays calm:** every card, row and tile holds still as the page scrolls. Beside
   a scene the page may still take one or two section moments (the house overrides: one big scene and
   one or two scroll moments), dealt as `moments.md` says (one on a short page, two on eight
-  sections or more), never in the scene's section or the one beside it, never one in the scene's
-  `avoidMoments` or its twin (`effects-usage.md`, Big scene).
+  sections or more), placed outside the scene's section and the one beside it, and clear of the scene's
+  `avoidMoments` and its twin (`effects-usage.md`, Big scene).
 
 | id | fits | types | needs | WebGL | restH | phone |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -47,7 +47,7 @@ object render for the two object scenes.
 | `dot-becomes-the-full-stop` | statement | software, tech, gaming | one claim of 4-6 words | - | 1 | light |
 | `letter-bar-floods-the-ground` | between, statement | software, tech, gaming | two statements, an inverse section after | - | 1 | still |
 
-`powers-of-ten-pullback` is never the hero: its first screen has no headline and no action.
+`powers-of-ten-pullback` goes below the hero: its first screen holds no headline and no action.
 Every scene's header comment in `scene.js` holds its markup and options; `meta.json` holds its
 `look`, `needs`, `never` and `avoidWith`.
 
@@ -84,8 +84,8 @@ words under the nav. Live it is (hold + 1) screens; `lib.js` and every scene def
 so the live section is two screens (1800px at 1440x900). At rest (a phone, reduced motion, no
 script) `scenes.css` keeps the section's `--h` and padding as a minimum height, so give it `--h` =
 the scene's `restH` (the table above) and write no page CSS for it: a fixed height would cut the
-composition and run it over the next section. Never hide a scene from the check with
-`data-screen="free"`. Look at the 390 shot: a rest composition that fills under half its screen
+composition and run it over the next section. Keep every scene inside the check, since
+`data-screen="free"` hides it. Look at the 390 shot: a rest composition that fills under half its screen
 reads empty (rule 2).
 
 ## Rules
@@ -95,7 +95,7 @@ reads empty (rule 2).
 - **Readable without it:** the scene's words are real text in the markup, in reading order; the
   finished composition says everything the scene says.
 - **Native scroll only:** the stage sticks for `hold` screens; nothing captures the wheel.
-- **Phones get the still or the light version, never the full scene:** under 768px every scene
+- **Phones get the still or the light version:** under 768px every scene
   shows its finished composition, except the two type scenes marked light (no depth, nothing
   overlapping).
 - **Reduced motion, no script, a failed module:** the finished composition, which is also the
@@ -103,14 +103,14 @@ reads empty (rule 2).
 - **WebGL:** one context at most a scene, taken from the page's shared budget (`lib.glBudget`,
   `window.__tpGl`, four on a page), mounted only while the section is live and within a screen of
   the viewport, destroyed when it leaves; a still picture under it whenever WebGL or the shader
-  fails. Never a GLSL ES reserved word as a name.
-- **Nothing moving crosses words being read;** statements read whole at every rest. Text over a
+  fails. Names come from outside GLSL ES's reserved words.
+- **Moving parts stay clear of words being read;** statements read whole at every rest. Text over a
   photograph stands on a flat band of the page's ground or on the photograph's calm, dark part at
-  4.5:1 (3:1 for display text); never a scrim or gradient over a photograph (`system.md`).
-- **Cost:** transform, opacity and clip-path on fixed-size layers; never width, height or an SVG
-  clip repainted every frame.
-- **No captions** that explain the scene, under it or beside it; no card chrome, chips or labels
-  flying with the scroll.
+  4.5:1 (3:1 for display text); a scrim or gradient over a photograph stays out (`system.md`).
+- **Cost:** transform, opacity and clip-path on fixed-size layers, with width, height and a per-frame SVG
+  clip repaint left out.
+- **The scene explains itself:** captions under or beside it, card chrome, chips and labels
+  flying with the scroll stay out.
 
 ## Check it
 
@@ -121,7 +121,7 @@ node <skill>/assets/scenes/_demo/shoot.mjs index [--out <file|dir>]   # from the
 
 `index` writes the project's own `assets/scenes/index.json` when run from a project folder that has `assets/scenes` (or with `--out <file|dir>`).
 Inside the installed skill it refuses and writes nothing; `--in-skill` rewrites the skill's own index on purpose, which
-is not a page's work. A page needs it only after a scene's `meta.json` changes, so on a normal page skip it.
+is not a page's work. A page needs it only after a scene's `meta.json` changes, so a normal page leaves it out.
 
 One headless Chrome with WebGL on the CPU, closed by its own PID: start, middle and end at 1440 and
 390, a contact sheet a scene. Read every sheet; shoot `--reduced` once.

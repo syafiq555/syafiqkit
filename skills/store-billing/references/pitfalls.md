@@ -16,7 +16,7 @@ RevenueCat keys a Play base plan as `product:basePlan` or by product with `produ
 
 ## A spent subscriber falls through to the operator's keys
 
-A rule that said where a subscriber with no hours left could NOT go (back to plan) let them reach an older default that handed paid accounts the operator's hosted keys, uncapped. **Fix:** a spent subscriber stays on the plan source and waits, unless they have their own key to fall back on. Test the path with every other allowance switched off.
+A rule that said where a subscriber with no hours left could not go (back to plan) let them reach an older default that handed paid accounts the operator's hosted keys, uncapped. **Fix:** a spent subscriber stays on the plan source and waits, unless they have their own key to fall back on. Test the path with every other allowance switched off.
 
 ## Plan switching double-bills
 

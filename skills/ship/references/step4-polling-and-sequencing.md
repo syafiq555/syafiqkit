@@ -6,7 +6,7 @@ Before verifying deployed artifacts, resolve the CI/deploy and check for sequenc
 
 **Non-CI deploy paths:** Some projects document rsync hotfixes or manual sync that bypass CI. Check `CLAUDE.local.md` for a non-CI path and follow it if documented, still verifying at destination the same way.
 
-**Match the run to YOUR commit** (the rule is in SKILL.md Step 4a). Key the wait on the SHA or commit subject you just pushed, never on position in the list. Treat "green" as a starting point and verify the artifact at destination (Step 4b).
+**Match the run to YOUR commit** (the rule is in SKILL.md Step 4a). Key the wait on the SHA or commit subject you just pushed, rather than position in the list. Treat "green" as a starting point and verify the artifact at destination (Step 4b).
 
 📖 `ci-provider-polling.md` for per-provider commands, the full-SHA requirement and sibling-run traps.
 
