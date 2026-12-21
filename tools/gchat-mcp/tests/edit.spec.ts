@@ -85,11 +85,11 @@ describe('message_edit_preview', () => {
   })
 
   test('says when it is a thread reply, has files, or is over the cap', async () => {
-    const { call } = await connect({ ...MINE, threadReply: true, attachment: [{ contentName: 'a.png' }], text: 'x'.repeat(1200) })
+    const { call } = await connect({ ...MINE, threadReply: true, attachment: [{ contentName: 'a.png' }], text: 'x'.repeat(4200) })
     const { text } = await call('message_edit_preview', { message: MINE.name, text: NEW_TEXT })
     expect(text).toContain('Edit your message (a reply in a thread) in CRP45')
     expect(text).toContain('It has 1 file, which stay.')
-    expect(text).toContain('The current text is over 1000 characters')
+    expect(text).toContain('The current text is over 4000 characters')
     expect(text).toContain(`was: ${'x'.repeat(60)}…`)
   })
 

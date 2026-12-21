@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.594.1
+
+**Google Chat sends hold 4,000 characters, so a release note goes as one message.** Syafiq 21/12/2026: "can we include everything 1 message". Google's own limit is 32,000 bytes a message (https://developers.google.com/workspace/chat/create-messages), and a character is at most 4 bytes, so 4,000 is never refused by Google. The 13/11 cap of 1,000 kept the phone permission prompt short but split every release note into two or three posts.
+- `gchat-mcp`: `MAX_SEND_CHARS` 4000 for sends and edits; the refusal names splitting at a section boundary; the server instructions say a note that fits goes as one message, never split to look shorter.
+- `gchat-format`, `casual-message` (`structured-messages.md`) and `weekly-report` now split only past 4,000 characters.
+- Run `/mcp reconnect gchat` (or restart Claude Code) after `claude plugin update syafiqkit@syafiqkit` so the running server picks up the new cap.
+
 ## 1.594.0
 
 **New skill `ai-animation`: a fully AI-drawn animated story series from written prompts, and a price list per video for the client.** Built from a 21/12/2026 session where a driving school asked for "full animation" like a 3D Malay explainer page. Update with `claude plugin update syafiqkit@syafiqkit`.

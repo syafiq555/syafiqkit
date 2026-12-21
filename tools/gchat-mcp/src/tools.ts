@@ -22,7 +22,7 @@ const MAX_SEARCH_HITS = 150
 const MAX_DOWNLOAD_BYTES = 50 * 1024 * 1024
 const MAX_SEND_BYTES = 50 * 1024 * 1024
 const MAX_SEND_FILES = 10
-const MAX_SEND_CHARS = 1000
+const MAX_SEND_CHARS = 4000
 
 const CONTENT_TYPES: Record<string, string> = {
   png: 'image/png',
@@ -349,7 +349,7 @@ export function registerTools(
     space: z.string().regex(/^spaces\/[^/]+$/).describe('The space name, spaces/AAAA… (from spaces_list or messages_list)'),
     text: z
       .string()
-      .max(MAX_SEND_CHARS, `Over ${MAX_SEND_CHARS} characters, too long to read in the phone permission prompt: split it into several messages, each previewed and sent on its own`)
+      .max(MAX_SEND_CHARS, `Over ${MAX_SEND_CHARS} characters: split it at a section boundary into several messages, each previewed and sent on its own`)
       .default('')
       .describe(`Message text, up to ${MAX_SEND_CHARS} characters (split anything longer into several messages, in order); may be empty when files are attached. ${MENTIONS_NOTE}`),
     files: z.array(z.string()).max(MAX_SEND_FILES).optional().describe(`Absolute paths of local files to attach (up to ${MAX_SEND_FILES}, each up to 50 MB). Several files in one message must all be images or videos; any other file goes alone`),
@@ -484,7 +484,7 @@ export function registerTools(
     text: z
       .string()
       .min(1, 'Give the new text. An edit cannot empty a message.')
-      .max(MAX_SEND_CHARS, `Over ${MAX_SEND_CHARS} characters, too long to read in the phone permission prompt`)
+      .max(MAX_SEND_CHARS, `Over ${MAX_SEND_CHARS} characters: shorten it, or post the rest as a new message`)
       .describe(`The whole new text, replacing the old (up to ${MAX_SEND_CHARS} characters). Attached files stay. ${MENTIONS_NOTE} An edit notifies nobody: to notify someone, post a new message instead`),
   }
 

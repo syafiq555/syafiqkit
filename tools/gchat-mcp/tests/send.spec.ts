@@ -123,11 +123,11 @@ describe('message_send', () => {
     expect(sendId('spaces/AAA', 'spaces/AAA/messages/old', { body: 'hi', files: [], quote: ROOT.name })).not.toBe(a)
   })
 
-  test('text over 1000 characters is refused with a nudge to split it, and nothing is sent', async () => {
+  test('text over 4000 characters is refused with a nudge to split it, and nothing is sent', async () => {
     const { call, sent } = await connect()
-    const { text, isError } = await call('message_send', { recipient: 'Autorentic', space: 'spaces/AAA', text: 'x'.repeat(1001), afterMessage: 'spaces/AAA/messages/old' })
+    const { text, isError } = await call('message_send', { recipient: 'Autorentic', space: 'spaces/AAA', text: 'x'.repeat(4001), afterMessage: 'spaces/AAA/messages/old' })
     expect(isError).toBe(true)
-    expect(text).toContain('split it into several messages')
+    expect(text).toContain('split it at a section boundary into several messages')
     expect(sent).toEqual([])
   })
 

@@ -49,6 +49,6 @@ Leave out what `sources.md` lists. Before the preview, scan the draft for what s
 
 ## Sending
 
-Draft through `gchat-format`'s send-tool route in its document shape (the user chose it over `casual-message` on 26/11/2026), opening with the user's line. Split it at headings into messages under 1,000 characters, preview every part, show them all in one reply, then send them in order to the recipient `sources.md` names; a denied part stops the parts after it.
+Draft through `gchat-format`'s send-tool route in its document shape (the user chose it over `casual-message` on 26/11/2026), opening with the user's line. Send it as one message when it fits the send tool's 4,000 characters; only past that, split it at headings, preview every part, show them all in one reply, then send them in order to the recipient `sources.md` names; a denied part stops the parts after it.
 
 Then save `~/.claude/references/weekly-report/<yyyy-mm-dd>.md` (the run's date): each pending item as `item | owner | source | first seen` with per-project totals, the status line, the ideas, and the text as sent. A denied part is saved as not sent, so next week carries it. The file is an internal baseline and may keep exact client dates in the source column; never copy them into the next report.
