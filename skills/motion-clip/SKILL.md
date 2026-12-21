@@ -43,7 +43,7 @@ The five beats are a starting shape; followed blindly they make every film look 
 
 **A film to make strangers want a product, or one held against a studio's reel, is the travelling world** (a how-to or small announcement stays on the slower styles; 📖 `references/travelling-world.md`): reuse the brand's approved video look from its repo first (`#brand-look`), then build in layers, each approved before the next. Score from frames: 📖 `references/film-judging.md`. **Tell: a launch or ad film's `story.js` is the phone-and-captions starter on `film.html`.**
 
-A news-style teaching film uses `explainer` instead of a device: 📖 `references/explainer.md` (its 9:16 safe-zone line before the first draft). One idea in 3 to 5 numbered steps, drawn live on a hand-drawn board that pulls back to the whole list, is the whiteboard style: 📖 `references/whiteboard.md` (when to use it, the look, the data, `templates/whiteboard/`). An explainer where a bubble makes each claim and a real screen in a phone proves it is the phone proof style: 📖 `references/phone-proof.md`. One answer proved by a card or two on a light gradient, no phone (a row that lifts out of one card and lands in the next): 📖 `references/cards.md`.
+A news-style teaching film uses `explainer` instead of a device: 📖 `references/explainer.md` (its 9:16 safe zone before drafting). One idea in 3 to 5 numbered steps, drawn live on a hand-drawn board that pulls back to the whole list, is the whiteboard style: 📖 `references/whiteboard.md` (when, look, data, `templates/whiteboard/`). An explainer where a bubble makes each claim and a real screen in a phone proves it is the phone proof style (📖 `references/phone-proof.md`; no phone: `references/cards.md`).
 
 **A store listing clip** follows its store's rules from the brief on, not a social clip's (📖 `references/store-presets.md`: the presets for `check`, `video` and `verify`, including the App Store 886x1920 render command; screenshot sizes in `#store-screenshots`).
 
@@ -95,8 +95,7 @@ ffmpeg -i score_raw.wav -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -y score.wav
 node render.mjs check 1080 1920
 ```
 
-This `check` also measures `score.wav`'s loudness; regenerate `score.wav` each time, since a leftover one is measured as current. A phone proof or cards film has its own `render.mjs` instead: its `check` takes no size and instead warns on a stale `score.wav` or a missing voice file, and loudness is `node render.mjs loudness <mp4>` on the muxed file (`cues cues.json` or `cues 1080 1920 cues.json` both work; 📖 `references/phone-proof.md#wire`).
-
+This `check` also measures `score.wav`'s loudness; regenerate `score.wav` each time, since a leftover one is measured as current.
 Run it with plain `python3`, not `python3 -I`: isolated mode drops the user site-packages where numpy lives. `music.mood` matches the brief's feeling (📖 `references/real-track.md#generated-bed`: the three moods).
 
 **A real track** gives a genuinely different sound. Check licence and Content ID before the user downloads it (📖 `references/real-track.md`, which also covers the drop cut and the README entry).
@@ -111,8 +110,7 @@ Start with the automatic check, once per size you will deliver:
 node render.mjs check 1080 1920
 ```
 
-A pass says the film is consistent, not good; the sheet judges that (📖 `references/review-lenses.md#check-warnings` lists what fails and what warns). A phone proof or cards film (own `render.mjs`) adds `node render.mjs measure <settled times>`, which flags overlay text outside the safe zone or under 28 px cap, and `node render.mjs loudness <mp4>` on the muxed file (📖 `references/phone-proof.md#wire`).
-
+A pass says the film is consistent, not good; the sheet judges that (📖 `references/review-lenses.md#check-warnings` lists what fails and what warns).
 **A film for TikTok, Reels or Shorts is checked with that platform's preset.** Fix a flagged line in the story, never by dropping the preset: without it (or `SAFE_ZONE`) `check` does not measure that platform's overlay zones (the `PRESET` names, the `SAFE_ZONE` alternative and the TikTok fix order: 📖 `references/review-lenses.md#check-failures`). "Fill the frame" means pictures and colour below y 1260, never text. Before placing or redrawing a screen, enlarging one into the bottom band or drawing a ring, 📖 `references/review-lenses.md#screens-and-rings`.
 
 Then render one still per beat and tile them into a contact sheet (a run with `STORY=<file>` prints its own stills folder; glob that one):
