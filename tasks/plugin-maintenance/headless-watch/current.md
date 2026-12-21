@@ -4,8 +4,8 @@ Domain: plugin-maintenance / headless-watch; not here: connecting Sheets, Chat o
 Gotchas (critical; full list in ## Critical Gotchas below):
   - Never `--channels` on a scheduled run: the Telegram plugin kills the existing poller on load
   - The installed copy at ~/.claude/watchers/bin/watcher.sh only changes on `install`
-Related: skills/watch-sheets/SKILL.md (its "Unattended run" paragraph), ~/.claude/.claude-companions/shared/CLAUDE-headless.md#phone-channel
-Last updated: 2026-11-27
+Related: skills/watch/SKILL.md (§ Unattended run), ~/.claude/.claude-companions/shared/CLAUDE-headless.md#phone-channel
+Last updated: 2026-12-21
 -->
 
 # syafiqkit: headless-watch Summary
@@ -41,7 +41,7 @@ flowchart TD
   W -- no --> X[exit, no log]
   W -- yes --> G[gate.md on haiku: drive_file_get modifiedTime]
   G -- unchanged --> S1[merge state, log quiet]
-  G -- changed --> M[prompt.md on sonnet: watch-sheets unattended]
+  G -- changed --> M[prompt.md on sonnet: watch unattended]
   M --> V{alert?}
   V -- no --> S2[save state, log quiet]
   V -- yes --> T[curl Bot API sendMessage]
@@ -68,7 +68,7 @@ flowchart TD
 
 - `skills/headless-watch/SKILL.md`: when to use, setup steps 0 to 6, managing jobs, limits.
 - `skills/headless-watch/scripts/watcher.sh`: `run [--now]`, `install`, `uninstall`, `kick`, `test-alert`, `status`.
-- `skills/watch-sheets/SKILL.md`: "Unattended run" paragraph (state holds ids, statuses, counts, dates; never text or names) and the session-vs-closed fork in Setup.
+- `skills/watch/SKILL.md`: § Unattended run (never cell text or names) and the session-vs-closed fork in Setup; `skills/watch/references/sheets.md` holds what a sheets state keeps. Named `watch-sheets` until 1.597.0 (21/12/2026).
 
 ---
 
@@ -113,7 +113,7 @@ Alerts are one-way. Answering happens in an interactive session.
 | Issue | Rule |
 |-------|------|
 | `run` outside the window does nothing | use `run <name> --now`; `kick` writes `.force` so the launchd run ignores the window too |
-| First full run with empty state can alert | `watch-sheets` raises what is our turn as it stands; say so before the first run |
+| First full run with empty state can alert | `watch` raises what is our turn as it stands; say so before the first run |
 | `permission_denials` in `.main.json` | a tool is missing from `ALLOWED_TOOLS`; a job with `SKILL=` needs a plain `Read` (since 1.494.0 `Skill` is always denied) |
 | A pasted crontab line left installed | runs beside the job with no state or failure alert; `uninstall` won't stop it |
 
@@ -128,6 +128,8 @@ Alerts are one-way. Answering happens in an interactive session.
 ---
 
 ## Next Steps {#next-steps}
+
+- [ ] After the 1.597.0 rename, `crp45-sheets` and `gbmart-tracker` name `SKILL=syafiqkit:watch` (old files: `job.env.bak-watch`); neither is scheduled and no run has been made under the new name, so the first one is the check.
 
 ### Missing failure signals
 - [ ] 🟠 Keychain login under launchd with the screen locked is unverified; if a locked-screen run fails, move the job to a `claude setup-token` token (`claude-server-token`).

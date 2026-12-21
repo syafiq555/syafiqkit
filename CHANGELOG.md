@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.597.1
+
+**Renaming a skill now also repoints background watchers that name it.** Update with `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.597.0
 
 **`watch-sheets` is now `watch`, and it watches more than sheets.** Update with `claude plugin update syafiqkit@syafiqkit`.
