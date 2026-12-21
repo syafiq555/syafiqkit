@@ -50,7 +50,7 @@ A docs-only range can hide a live release made outside git (the 2026-10-23 incid
 
 For a provider switched to live, the note stays in the fenced block until the check passes. The Release Note, Cards, Client rows and Work log rows read "held: provider not verified", and everything goes out once the user confirms the live settings exist and the check passes on a re-run.
 
-**A note the user holds for later ("post Monday") is written where the next session looks, not only in this session's Output.** Save the draft and its captures to a folder, then record that folder, the deploy SHA and "held, not posted" as an open item in the project's task doc, replacing any earlier held-note item it supersedes. On 21/12/2026 a held 19/12 GB Mart note was found only by searching the old session transcript, while the task doc still called an already-posted 17/12 note "held unsent".
+**A note the user holds for later ("post Monday") is written where the next session looks, not only in this session's Output.** Save the draft and its captures to a folder, then record that folder, the deploy SHA and "held, not posted" as an open item in the project's task doc, replacing any earlier held-note item it supersedes; the run that posts it deletes that item. On 21/12/2026 a held 19/12 GB Mart note was found only by searching the old session transcript, while the task doc still called an already-posted 17/12 note "held unsent".
 
 ## Step 3: sync-push exit codes
 

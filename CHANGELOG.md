@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.594.3
+
+**`ship` § Held note: the run that posts a held note deletes its task-doc item.** Without it the item outlives the post, the way a 17/12 GB Mart note still read "held unsent" four days after it went out.
+
 ## 1.594.2
 
 **`ship` keeps a held release note findable, and the gchat cap is stated as 4,000 everywhere.**
