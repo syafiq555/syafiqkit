@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.596.5
+
+**A new tracker from `setup-tracker` comes with a summary tab.** Update with `claude plugin update syafiqkit@syafiqkit`.
+- The first note on each row now starts with who wrote it and the date, like every reply after it.
+
 ## 1.596.4
 
 **Voice notes that cannot be transcribed now say why.** Update with `claude plugin update syafiqkit@syafiqkit`.
