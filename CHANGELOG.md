@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.598.1
+
+**`/sizing` finds older history and stops counting testing twice.** Update with `claude plugin update syafiqkit@syafiqkit`.
+- When the last 3 months hold fewer than 5 similar features, it looks back a year by itself, so a repo you last built in months ago still gives your real pace.
+- The parts are checked against your measured pace. In a test with Haiku, a trainer list went from 5.5 hours to 3.
+- Ask "how many hours will this take", "size this", or for invoice lines, as in 1.598.0.
+
 ## 1.598.0
 
 **`/commit-invoice-generator` is now `/sizing`, and it also sizes work before it starts.** Update with `claude plugin update syafiqkit@syafiqkit`.

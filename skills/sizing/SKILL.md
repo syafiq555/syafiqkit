@@ -18,8 +18,9 @@ What makes a figure hold up:
 
 - **It covers what is missing, not what was asked for.** A feature list prices every line as new work, while the routes, models and screens often show half of it built already. In an empty project everything is new, setup and first deploy included.
 - **It comes from the pace of the person doing the work** (§ Pace), since the same job takes different people different time.
-- **It can be taken apart.** Minutes beside each part (a status, a report, a screen) and a past feature to compare with let someone else find the mistake. One round number for an item hides that nobody looked.
-- **It separates building from waiting.** Client testing, fixes after it, the manual, going live and an outside service take as long as the people involved, so they shrink the total only when left out by accident. Lines of their own keep them visible.
+- **It can be taken apart.** Minutes beside each part, and the past feature each was compared with, let someone else find the mistake: `list screen, 50 min, like the standings screen (44 min)`. One round number for an item hides that nobody looked.
+- **It agrees with the measured pace, or says why not.** Parts priced one by one grow, because each gets rounded up and testing gets added again. Past features already had their tests and screen check inside the time, so a sum well above the pace of similar features usually means something was counted twice.
+- **It separates building from waiting.** Client testing, fixes after it, the manual, going live and an outside service take as long as the people involved, however fast the building goes. As rows in the same table, with hours or whose wait it is, they stay in the total the reader plans around; in a sentence underneath they get lost.
 - **It says how sure it is, and why.** Work against an outside service or a file nobody has opened is the least certain; naming what would settle it turns a doubt into a next step.
 - **It gets checked later** (§ Estimates against actuals), which is how the next one improves.
 
@@ -29,7 +30,7 @@ What makes a figure hold up:
 
 | Source, in order | When it answers | How |
 |---|---|---|
-| This repo's commits | It lists five or more similar features | `python3 ${CLAUDE_SKILL_DIR}/scripts/pace.py <repo> --like <expected added lines>` |
+| This repo's commits | It lists five or more similar features (the script looks back 3 months, then a year by itself) | `python3 ${CLAUDE_SKILL_DIR}/scripts/pace.py <repo> --like <expected added lines>` |
 | The person's saved profile | A new repo, or too little history here | `pace.py --profile` |
 | Their other repos | No profile, or one over a month old | `pace.py <repo> <repo> ... --sessions --save`, on the repos closest in kind |
 | Their Claude sessions | Work that leaves no commits (a quote, a document, a design) | A past session that did the same kind of job, timed from its first and last messages with gaps over 10 minutes left out |
@@ -39,7 +40,7 @@ With none of these, a range labelled as a guess is the honest answer, and the sm
 
 The script prints three figures, each a clue and not a timesheet:
 
-- **Speed**, the time between commits. It can include breaks and work running in parallel, and leaves out later fixes.
+- **Speed**, the time between commits. It holds the building and the testing done before the commit, may hold breaks and work running in parallel, and leaves out later fixes.
 - **Quality**, the share of added lines that went into fixes. A high share means the building figure needs a fixing line beside it.
 - **Efficiency**, working hours in Claude sessions per feature shipped. Sessions running side by side count once and work done from another folder is missed, so it comes out low, which suits it to comparing one period or project with another and rules it out for sizing an item.
 
@@ -63,7 +64,7 @@ The question behind every wording is whether this work continues the previous in
 - **Starting** ("new invoice", or no entry covering the date) takes the next number in sequence.
 - **Unclear, with an entry already covering today**, usually means continuing, since same-day and next-day work tends to belong together.
 
-**A shared date is not a shared invoice.** With several contributors, today's entry may bill someone else's work, and going by dates merges two people's billing under one total. The SHAs settle it: an entry that names none of the commits being billed is a different piece of work, however well the dates fit, and gets a separate entry beside it. A line in each saying why both exist saves them from a later reader who sees a duplicate and quietly merges them.
+**A shared date is not a shared invoice.** With several contributors, today's entry may bill someone else's work, and going by dates merges two people's billing under one total. The SHAs settle it: an entry that names none of the commits being billed is a different piece of work, however well the dates fit, and gets a separate entry beside it. A line in each saying why both exist ("separate from 0012, which bills Sam's work") saves them from a later reader who sees a duplicate and quietly merges them.
 
 **The doc knows only what was recorded in it, and billing happens outside it.** "Pending" may mean unbilled or may mean nobody updated the heading, and the file cannot say which. The user can, so an unbilled total waits for their word on which entries have gone out; without it the client may be billed twice. Marking the billed ones in the doc's own style spares the next reader the question. Three such entries once read as 13.00h unbilled (📖 `references/incidents.md#incident-2026-10-20`).
 

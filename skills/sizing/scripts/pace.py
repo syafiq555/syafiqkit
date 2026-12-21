@@ -6,7 +6,9 @@ pace.py REPO ... --sessions        also count working hours from Claude Code ses
 pace.py REPO ... --sessions --save keep the result as this person's profile
 pace.py --profile                  print the saved profile (for a repo with no history)
 
-Options: --since "3 months ago"  --author REGEX  --min 200  --max 900  --like LINES  --show 8
+Looks back 3 months, then a year when that holds fewer than 5 similar features, unless --since is given.
+
+Options: --since "6 months ago"  --author REGEX  --min 200  --max 900  --like LINES  --show 8
 """
 import argparse
 import json
@@ -80,7 +82,7 @@ def working_hours(repo, start):
 
 
 def summary(result):
-    out = [f"measured {result['measured']} over {', '.join(result['repos'])}"]
+    out = [f"measured {result['measured']} over {', '.join(result['repos'])} since {result.get('since', '3 months ago')}"]
     if result["features"]:
         out.append(
             f"speed: {result['typical_minutes']} min per feature of {result['size'][0]} to {result['size'][1]} added lines "
@@ -98,10 +100,28 @@ def summary(result):
     return "\n".join(out)
 
 
+def measure(options, since):
+    found, hours, shipped = [], 0.0, 0
+    features, fixes = [], []
+    for repo in options.repos or ["."]:
+        author = options.author or git(repo, "config", "user.email").strip()
+        rows = commits(repo, since, author)
+        found += features_in(rows, options.min, options.max)
+        features += [row["lines"] for row in rows if FEATURE.match(row["subject"])]
+        fixes += [row["lines"] for row in rows if FIX.match(row["subject"])]
+        if options.sessions and rows:
+            worked, first = working_hours(repo, rows[0]["at"])
+            if first:
+                hours += worked
+                shipped += sum(1 for row in rows if row["at"] >= first and FEATURE.match(row["subject"]))
+    timed = [item for item in found if 5 <= item["minutes"] <= 240]
+    return timed, features, fixes, hours, shipped
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("repos", nargs="*")
-    parser.add_argument("--since", default="3 months ago")
+    parser.add_argument("--since")
     parser.add_argument("--author", help="defaults to each repo's git user.email")
     parser.add_argument("--min", type=int, default=200)
     parser.add_argument("--max", type=int, default=900)
@@ -118,20 +138,11 @@ def main():
         print(summary(json.loads(PROFILE.read_text())))
         return
 
-    found, hours, shipped = [], 0.0, 0
-    features, fixes = [], []
-    for repo in options.repos or ["."]:
-        author = options.author or git(repo, "config", "user.email").strip()
-        rows = commits(repo, options.since, author)
-        found += features_in(rows, options.min, options.max)
-        features += [row["lines"] for row in rows if FEATURE.match(row["subject"])]
-        fixes += [row["lines"] for row in rows if FIX.match(row["subject"])]
-        if options.sessions and rows:
-            worked, first = working_hours(repo, rows[0]["at"])
-            if first:
-                hours += worked
-                shipped += sum(1 for row in rows if row["at"] >= first and FEATURE.match(row["subject"]))
-    timed = [item for item in found if 5 <= item["minutes"] <= 240]
+    since = options.since or "3 months ago"
+    timed, features, fixes, hours, shipped = measure(options, since)
+    if not options.since and len(timed) < 5:
+        since = "12 months ago"
+        timed, features, fixes, hours, shipped = measure(options, since)
     if not timed:
         print("No comparable features here. Use --profile, or measure the person's other repos.")
         return
@@ -139,6 +150,7 @@ def main():
     result = {
         "measured": datetime.now().strftime("%d/%m/%Y"),
         "repos": [Path(repo).resolve().name for repo in options.repos or ["."]],
+        "since": since,
         "size": [options.min, options.max],
         "features": len(timed),
         "typical_minutes": round(statistics.median(spans)),
