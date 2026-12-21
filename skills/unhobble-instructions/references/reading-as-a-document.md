@@ -1,16 +1,16 @@
 # Reading the File as a Document — the six questions expanded
 
-The six questions live in `SKILL.md`; this file is what each one means once you are holding it against a real file, plus the two traps that make a whole-file read go wrong while looking thorough.
+The six questions live in `SKILL.md`; this file gives each one's meaning against a real file, and the sampling-bias trap that makes a whole-file read look thorough.
 
 ## Grading an outside source before you adopt it
 
-When the pass is motivated by an outside source — an article, a vendor's guidance, a tool's audit report — search the project's own decision records for that source before adopting anything from it. A team that has met it before will have graded it, and the grading is what stops a rejected claim returning in new words.
+When an outside source (an article, vendor guidance, an audit report) motivates the pass, search the project's decision records for that source before adopting anything from it: a team that met it before has graded it, and that grading stops a rejected claim returning in new words.
 
-The failure this prevents is specific and has happened: a session worked for hours from an article whose verdict already sat in the repo, then wrote a compressed restatement into a skill that *inverted* what the verdict said.
+This has happened: a session worked for hours from an article whose verdict already sat in the repo, then wrote a restatement into a skill that *inverted* it.
 
 A prior verdict also records which **lever** was rejected rather than which outcome — "we rejected cutting 80% of the rules" usually means the cut alone doesn't hold, not that a large cut is wrong.
 
-A source the pass leans on gets the same end-to-end treatment as the target: an article summarised from memory yields a reading that is plausible, specific, and wrong in the details that decide the rewrite.
+A source the pass leans on gets the same end-to-end read as the target, since a summary from memory is plausible, specific and wrong in the details that decide the rewrite.
 
 ## The four shape questions
 
@@ -30,14 +30,10 @@ A source the pass leans on gets the same end-to-end treatment as the target: an 
 
 ## Sampling bias
 
-A verdict built on a sample is a claim about that sample. "Well-shaped, no edit needed" after skimming several tables says nothing about the sections never opened, and a large target is exactly where this substitution happens — a file announcing its own recent restructure reads as already done, and the question quietly drifts from *are these rules judgement dressed as mandate* (this pass) to *is this file big* (`condense-claude-md`).
+A verdict on a sample is a claim about that sample: "well-shaped" after skimming several tables says nothing about the sections never opened. A large target invites this, and a file announcing its own recent restructure reads as already done. The question then drifts from *are these rules judgement dressed as mandate* (this pass) to *is this file big* (`condense-claude-md`).
 
-A marker count locates candidates and nothing more; the densest file is often the healthiest and the one with no markers can be the badly shaped one. Only reading settles it. On a large file, open at least one table and actually attempt a conversion before concluding there are no clusters — a failed attempt is evidence, an unattempted one is a guess.
+A marker count locates candidates and nothing more; the densest file is often the healthiest and the one with no markers can be the badly shaped one. Only reading settles it. On a large file, "there are no clusters" is a guess until a conversion has been attempted on at least one table; a failed attempt is evidence.
 
-## Degrees of freedom: where the principle stops
+## Drafting a new file
 
-The framing is *degrees of freedom*: match how tightly you specify something to how fragile it is. Where several approaches are valid and the right one depends on context, a rigid rule is worse than useless: it fires on the cases it was written for and misfires on every neighbour, and a reader who absorbed twenty of them reaches for an instrument instead of thinking. That is what the unhobble pass exists to undo. The same principle sends fragile, must-be-identical operations the other way: an exact command, a literal threshold or a specific sequence is *low* freedom by design, and converting it to judgement prose is the same error inverted. The test that separates them is what happens when the reader is wrong: a misjudged heuristic costs a rethink, a mangled command costs the operation.
-
-## Shape questions versus content questions
-
-The first four questions are about shape and the last two about content, and that split is why a pass can go wrong while looking thorough. Reordering sections, merging duplicate homes and regrouping a table all answer the shape questions completely, and a file can come out better organised with every rule it started with. That is reorganisation, not this pass.
+Drafting a new file under this lens: there is no baseline to diff, so the six-question read happens while drafting and again on the finished file, judged against the file itself.

@@ -1,20 +1,20 @@
 # Routing Content Out of a File
 
-Read when something should leave a file and you're deciding where it goes and what shape the destination takes. The four residency questions are below; `SKILL.md` carries the principle and the traps, this file the full test.
+Read when something should leave a file and you're deciding where it goes. `SKILL.md` carries the principle and traps; this file carries the four residency questions and the full test.
 
 ## The four residency questions
 
-Run them in sequence.
+They run in sequence.
 
-1. **Is it derivable?** If a reader could reconstruct it with `ls`, `grep`, reading the manifest, or running `--help`, cut it outright rather than rewriting it. Name the command before cutting; "a competent reader would know this" is not one, and it is the phrase under which a harness quirk (`git checkout HEAD --` because the harness auto-stages) or a version constraint leaves a file that was its only home.
+1. **Is it derivable?** What `ls`, `grep`, the manifest or `--help` would reconstruct is cut outright. The test is being able to name that command: "a competent reader would know this" is not one, and it is the phrase under which a harness quirk (`git checkout HEAD --` because the harness auto-stages) or a version constraint loses its only home.
 
-2. **Is it safety-critical?** Prohibitions that *must* fire even if ignored by a prior session ("never edit generated files", "never push to main") are always resident, never deferred. Their cost is fixed; their value is irreplaceable.
+2. **Is it safety-critical?** A prohibition like "never edit generated files" or "never push to main" stays resident however seldom it applies, because it has to reach even a session that follows no pointer. Its cost is fixed; its value is irreplaceable.
 
-3. **Does it need to arrive before action, or only during failure?** A rule governing a routine choice (which tool to use, what to check before an action) needs to be resident and absorbed preemptively — deferring it behind a pointer means it only fires again after someone violates it. A consultation rule, implementation detail, or symptom-indexed gotcha is different: it's read by someone already holding a failure, so moving it behind a pointer costs nothing and gains resident clarity.
+3. **Does it need to arrive before action, or only during failure?** A routine-choice rule (which tool, what to check before acting) stays resident: behind a pointer it fires only after someone violates it. A consultation rule, implementation detail or symptom-indexed gotcha is read by someone already holding a failure, so a pointer costs nothing.
 
-4. **Is it a reference table or lookup?** A section reading like a catalog (error strings, commands, configuration paths) should usually move behind a pointer or become a lazy-load skill, even if you've just finished sharpening its prose.
+4. **Is it a reference table or lookup?** A catalog (error strings, commands, config paths) usually moves behind a pointer or into a lazy-load skill, even after its prose is sharpened.
 
-⚠️ **A file that is *already* a lookup table still has two levels to judge, and "rows stay rows" settles only the first.** The second is the shape a reader meets: whether related rows sit together under a heading they can jump to, whether one kind of content wears one frame (a NEVER/ALWAYS header over rows that are symptoms trains a reader to see rules), and whether two rows share a cause and belong as one. Clustering and reframing are the pass on that file, so reporting "it should stay tabular" after three row edits is a first-level answer to a second-level question. Reframing has a cost of its own: a column the source never had is a slot every row must now fill, and where the source recorded no cause the honest cell is `—`, never a mechanism supplied from what usually causes that symptom — a measured pass filled such a column with six wrong causes in the same register as the rows it copied.
+A file that is *already* a lookup table has two levels to judge, and "rows stay rows" settles only the first. The second is the shape a reader meets: related rows under a jumpable heading, one frame per kind of content (a NEVER/ALWAYS header over symptom rows trains a reader to see rules), and rows sharing a cause merged. "It should stay tabular" after three row edits answers the first level only. A new column asks every row for a value, and where the source recorded no cause the honest cell is `—`, since a mechanism guessed from what usually causes the symptom reads as recorded (a measured pass filled such a column with six wrong causes in the rows' own register).
 
 ## Pick the destination by why it failed
 
@@ -24,7 +24,7 @@ Passing all four means it stays resident. There is no fifth option where content
 
 ## A file with no destination changes the bar
 
-Some files reach their reader without a working directory: a hook payload, a prompt assembled at runtime, a manifest concatenated by CI. A `📖` line in one of those resolves nowhere and a lazy-load skill is unreachable, so the only moves are keep or delete — and that raises the bar on cutting, because content that would normally be relocated is now being destroyed. **Establish how a file reaches its reader before applying any routing test.**
+Some files reach their reader without a working directory: a hook payload, a prompt assembled at runtime, a manifest concatenated by CI. A `📖` line in one of those resolves nowhere and a lazy-load skill is unreachable, so the only moves are keep or delete — and that raises the bar on cutting, because content that would normally be relocated is now being destroyed. How a file reaches its reader therefore decides which routing tests mean anything, and is the first thing to establish.
 
 ## Multiple tiers in one file is the split signal
 
@@ -34,10 +34,10 @@ A SKILL.md holding both resident rules and lazy-loaded material has two audience
 
 Measured on a real corpus: a 74.7 KB `CLAUDE.md` left 17 KB resident, and a 184 KB companion became a 31 KB hub over six files with no anchor lost.
 
-Cluster by the symptom a reader searches on, never by the headings the file already has — a split that follows existing headings rebuilds the same wall one file over.
+The clusters follow the symptom a reader searches on rather than the headings the file already has — a split that follows existing headings rebuilds the same wall one file over.
 
-Inheriting the source's structure is the default outcome rather than a lapse: the content arrives already grouped that way, and regrouping reads as a second job the move didn't ask for. It also passes every check — the destination exists, the pointers resolve, the resident file shrank — so nothing in the result exposes it. The cost is paid by the reader, who arrives holding a symptom ("the flag reads as never-set", "my rows silently disappeared") rather than a category name. A file indexed by category asks them to already know which category their symptom belongs to, which is the knowledge they came for; that is the difference between a lookup and a hunt, and it is invisible to whoever performed the split.
+Inheriting the source's structure is the default outcome, not a lapse: the content arrives grouped that way, and regrouping reads as a second job. It passes every check (the destination exists, pointers resolve, the resident file shrank), so nothing in the result exposes it. The cost falls on the reader, who arrives holding a symptom ("the flag reads as never-set", "my rows silently disappeared") and not a category name. A category index asks them to already know their symptom's category, which is the knowledge they came for: the difference between a lookup and a hunt.
 
-⚠️ **Adding a symptom table to the top of the single large file is the near-miss that reads as the fix.** It answers "how does a reader find their row" while leaving "the bodies are all still in one file" untouched, so the file grows and the reader still scrolls a wall once they arrive. The index earns its name only when the bodies live in separate topic-scoped files and the index is the thing that routes between them — at which point the index becomes its own small file the parent points at, per `../../condense-claude-md/references/structural-splits.md` §"The pointer is the whole ballgame". Judge the outcome by whether one file now answers one symptom, never by whether an index exists.
+A symptom table atop the single large file is the near-miss that reads as the fix. It answers "how does a reader find their row" and leaves every body in one file. The index earns its name only when bodies live in separate topic-scoped files it routes between (itself a small file the parent points at), per `../../condense-claude-md/references/structural-splits.md` §"The pointer is the whole ballgame". Judge by whether one file now answers one symptom, not by whether an index exists.
 
 📖 `../../condense-claude-md/references/structural-splits.md` — the clustering method, the per-category index requirement, the maintenance rule, and the rows that have no symptom and therefore cannot be evicted at any frequency.

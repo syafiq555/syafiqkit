@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.596.3
+
+**`refresh-instructions` and `unhobble-instructions` are shorter.** Update with `claude plugin update syafiqkit@syafiqkit`.
+- Both went through their own three passes: less text to load, and command-style rules now give their reason.
+- A rule kept with "reason unknown" no longer gets the pass sent back, and `unhobble-instructions` run on its own now checks that it actually loosened the file.
+
 ## 1.596.2
 
 **`refresh-instructions` now actually loosens rigid files.** Update with `claude plugin update syafiqkit@syafiqkit`.
