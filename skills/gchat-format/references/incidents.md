@@ -14,6 +14,10 @@ Measured 26/11/2026: such a reply drafted as casual prose came back "U didnt use
 
 Measured 2026-10-14: a reply to a colleague's three review messages was drafted as four fenced documents and came back as "a lot of filler". Measured 2026-10-21, the other direction: a 25-point reply cut to labels came back as "need ellaboration a bit".
 
+## Scope written as a chat to one colleague {#scope-to-one-colleague}
+
+Twice in one night (21 and 22/12/2026) a write-up asked for through `/gchat-format` for one colleague, a fix's release status and then a priced module scope, came out conversational ("You were right that many parts already exist"). The user answered "dont make it conversational", then "dont make it into conversational, put more details". The version that was sent had a title, one section per module with current state, to build and complete when, and lists of what was left out and what the client owed.
+
 ## Summarised result sent as a paraphrase {#summarised-result}
 
 29/11/2026: a summarised advisory answer was refused with "put in the result, not paraphrase", then "put here ill send my self".

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.597.2
+
+**A scope, price breakdown, estimate or status write-up from `/gchat-format` now reads as a formal document, even when it goes to one colleague.** Update with `claude plugin update syafiqkit@syafiqkit`.
+- Each item says what exists, what gets built, what counts as complete and what is left out, with no "I" or "you".
+- Anything nobody stated goes under "To confirm" instead of being promised.
+- A reply to a colleague's message still comes out short and conversational.
+
 ## 1.597.1
 
 **Renaming a skill now also repoints background watchers that name it.** Update with `claude plugin update syafiqkit@syafiqkit`.
