@@ -4,7 +4,7 @@ description: >
   Build or update a client UAT script: per-role checks in an Excel workbook with status dropdowns
   and a defects tab. Use whenever a client must sign off a build, even if they never say UAT.
   Phrases: "prepare UAT", "UAT pack", "clean up the uat script". Not a tracker (setup-tracker) or
-  watching testers (watch-sheets).
+  watching testers (watch).
 ---
 
 # UAT script

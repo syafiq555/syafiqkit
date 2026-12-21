@@ -1,6 +1,16 @@
 # Channel reporting
 
-Read when the session runs with `--channels` and an alert must reach a phone. The rules stay in SKILL.md § Reporting: alerts go through the channel's `reply` tool, and `AskUserQuestion` is not used there.
+What to raise is in SKILL.md § Reporting; this file is how it travels.
+
+## Sending the alert
+
+`AskUserQuestion` is not used with a channel: it reaches a phone only through Remote Control, and it holds the turn. Send the alert through the channel's `reply` tool as plain text with the options numbered, write the same text in the transcript, and end the turn; the next message from that chat, or from the terminal, is the pick.
+
+The message leaves for a third party's servers, so it carries the row, who wrote and a short gist, with no source text and no personal details.
+
+## Drafts and stop confirmations
+
+Drafts the user asks for go back to the chat for a yes before anything is written to the sheet, and a stop confirmation goes there too: transcript text never reaches the chat.
 
 ## Choosing the chat
 

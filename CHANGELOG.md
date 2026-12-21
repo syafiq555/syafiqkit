@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.597.0
+
+**`watch-sheets` is now `watch`, and it watches more than sheets.** Update with `claude plugin update syafiqkit@syafiqkit`.
+- Say "watch X every 20 min" for a tracker, a Chat space, another skill (a customer-desk recheck) or a command.
+- The sheet steps moved unchanged into their own file.
+- A `headless-watch` job with `SKILL=syafiqkit:watch-sheets` in its `job.env` needs `SKILL=syafiqkit:watch`.
+
 ## 1.596.5
 
 **A new tracker from `setup-tracker` comes with a summary tab.** Update with `claude plugin update syafiqkit@syafiqkit`.

@@ -39,7 +39,7 @@ These skills accept explicit user command:
 | `product-still` | Designed still from real captured screens, a branded bar chart from data (`scripts/bar-chart.mjs`), or a designer layout pack PDF of a built site's pages (`scripts/layout-pack.mjs`), rendered to PNG with phone and transparent variants. Video is `motion-clip` |
 | `carousel-builder` | TikTok or Instagram photo carousel as HTML slides rendered to JPEG, with measured safe-zone, cap-height, clipping, font and copy checks that fail the build. One image is `product-still` |
 | `setup-tracker` | Shared tracker sheet for a project or master, built from a JSON config. UAT scripts and huddles are out of scope |
-| `watch-sheets` | One check of shared sheets (and a team Chat space beside them) on a repeating loop; `AskUserQuestion` only when it is our turn. Building a tracker is `setup-tracker` |
+| `watch` | One check on a repeating schedule (shared sheets with a team Chat space, another skill, a command); alerts only when it is our turn. Building a tracker is `setup-tracker` |
 | `weekly-report` | The user's feed for a lead's weekly report to the boss: one haiku per project verifies a draft, last week's items carried forward, sent in Chat format. Sources in `~/.claude/references/weekly-report/` |
 | `headless-watch` | Scheduled check with Claude closed: launchd runs `claude -p`, alerts by Telegram `sendMessage` or ntfy (never `--channels`, which steals the bot's poller). A session-only repeat is `/loop`; a cloud agent is `schedule` |
 | `understanding-guide` | Large text the user must understand → offline question-and-answer page, every claim checked. Decisions wait until the reader understands |
@@ -47,7 +47,7 @@ These skills accept explicit user command:
 | `reverse-engineer` | Rebuild a web app's mechanism the client uses, read through REA, into a task doc a sonnet reviewer verifies |
 | `user-manual` | End-user manual for a small system from user tasks, Diátaxis shape; Word/PDF editions. Distinct from `md-to-pdf`; in-app help for a big system is `help-centre` |
 | `help-centre` | In-app help centre for a big system, or a manual converted into one: book per role, search, "Help for this screen" map, upkeep rule. Writing the pages is `user-manual` |
-| `uat-script` | Client UAT script rendered to a workbook, each check quoting the screen it proves. Trackers are `setup-tracker`, watching testers is `watch-sheets` |
+| `uat-script` | Client UAT script rendered to a workbook, each check quoting the screen it proves. Trackers are `setup-tracker`, watching testers is `watch` |
 | `design-handoff` | Brief for someone ELSE to design a screen, layout decisions withheld. Designing it yourself is `uiux` |
 | `learn-designer` | "Learn from this designer": list and fetch every post of an Instagram or TikTok profile, catalogue the redesigns on haiku agents, merge the recurring moves into `uiux`'s redesign recipe (clashes kept as scenario choices). Their images never enter the repo |
 | `learn-feed` | "Extract the information from this account": list and fetch a creator's posts (film studios included, UI designers not), write one note per post on haiku agents, spot-check agent-verified claims, file the notes in the private `~/.claude/knowledge/` store with a one-line-per-note index that `read-summary` greps when a question's subject matches |
@@ -93,7 +93,7 @@ These skills accept explicit user command:
 | `product-still` | Website or marketing images built from the product's screens are outdated or wanted ("update the images on our site", "feature image", "transparent version", "phone version"), or a client asks for the "skeleton" or layout of the built site for their designers, without naming the skill |
 | `carousel-builder` | Asked for a carousel, photo slides, a swipe or slide post, or to check a slide set's safe zone or text size, without naming the skill |
 | `setup-tracker` | A tracker sheet is asked for or complained about ("set up a tracker", "issue log", "the remarks column is too long", "client can't tell what's waiting on them", "put a gantt chart in the tracker"), or a tracker screenshot arrives. Not a per-person weekly huddle or timesheet |
-| `watch-sheets` | Asked to keep checking or monitor a tracker or UAT sheet ("check the tracker every 10m", "alert me when the client replies"), or a `/loop` prompt that checks one |
+| `watch` | Asked to keep checking or monitor something ("check the tracker every 10m", "recheck every 20 min", "alert me when the client replies"), or to stop watching |
 | `weekly-report` | Asked what to report or feed the lead this week ("weekly update for KL", "what do we report to HL"), or a boss's message asking for a summary report of all projects |
 | `headless-watch` | A check should run on a schedule with Claude closed ("every 10 minutes during work hours", "alert me on Telegram, otherwise stay quiet"), or a pasted crontab line calling `claude -p` |
 | `uat-script` | Test scenarios for a client's acceptance testing are asked for or out of date ("prepare UAT", "test cases for sign-off", "the UAT sheet is out of date"), or a contract promises a test scenario per module |

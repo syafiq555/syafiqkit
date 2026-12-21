@@ -45,7 +45,7 @@ s24	update-plugin	the skill fired at the wrong time, fix it in the plugin
 s25	skill-creator	i keep doing this deploy checklist by hand, make it reusable as a skill
 s26	condense-task-doc	this current.md is massive, trim it down
 s27	setup-tracker	the client keeps losing track of what they owe us, build a shared sheet for it
-s28	watch-sheets	ping me when the client writes something new on the tracker
+s28	watch	ping me when the client writes something new on the tracker
 s29	uat-script	prepare test scenarios for the client to sign off the new module
 s30	user-manual	the staff need a step by step guide with screenshots for the new system
 s31	weekly-report	what do i send my lead for this week's report
@@ -75,3 +75,8 @@ ca1	claude-access	let Claude read my Laravel app's data so i can ask it what hap
 ca2	claude-access	add a tool to the MCP server in my laravel app so Claude can export a recording's transcript
 ca3	claude-access	i want Claude to hand me a download link for a file from the app, not paste the content into the chat
 ca4	claude-access	new export-transcript tool on our existing /mcp endpoint, Claude should give me a curl line to save the file
+w1	watch	check the tracker every 10 minutes
+w2	watch	recheck the customer desk every 20 min and stop when i say
+w3	watch	stop watching
+w4	watch	can you keep an eye on that sheet and only tell me when its my turn
+w5	watch	watch the chat space, alert me if someone asks me something
