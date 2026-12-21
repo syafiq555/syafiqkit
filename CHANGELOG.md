@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.598.2
+
+**`/sizing`'s working-hours figure now counts the same features as its speed figure.** Update with `claude plugin update syafiqkit@syafiqkit`.
+- Before, hours were divided by every small commit, so a feature looked several times faster than it was. A profile saved by 1.598.0 or 1.598.1 should be measured again: "measure my pace across my repos and save it".
+- It says how many features it left out because they were committed together or after a long gap.
+- A saved profile is no longer replaced by a colleague's pace or by a much smaller measurement, and it no longer holds project names.
+- Sessions run in worktrees are counted, and an unreadable session file no longer stops it.
+
 ## 1.598.1
 
 **`/sizing` finds older history and stops counting testing twice.** Update with `claude plugin update syafiqkit@syafiqkit`.

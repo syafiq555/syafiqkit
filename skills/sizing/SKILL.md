@@ -40,13 +40,13 @@ With none of these, a range labelled as a guess is the honest answer, and the sm
 
 The script prints three figures, each a clue and not a timesheet:
 
-- **Speed**, the time between commits. It holds the building and the testing done before the commit, may hold breaks and work running in parallel, and leaves out later fixes.
+- **Speed**, the time between commits, with the ones that landed together or after a long gap left out and counted. It holds the building and the testing done before the commit, may hold breaks and work running in parallel, and leaves out later fixes.
 - **Quality**, the share of added lines that went into fixes. A high share means the building figure needs a fixing line beside it.
-- **Efficiency**, working hours in Claude sessions per feature shipped. Sessions running side by side count once and work done from another folder is missed, so it comes out low, which suits it to comparing one period or project with another and rules it out for sizing an item.
+- **Efficiency**, working hours in Claude sessions per feature of the same size, as far back as session files are kept (often a few weeks). Sessions running side by side count once and work done from another folder is missed, so it comes out low, which suits it to comparing one period or project with another and rules it out for sizing an item.
 
 ### Estimates against actuals {#estimates-log}
 
-An estimate nobody compares with the result teaches nothing. `~/.claude/sizing/estimates.md` holds one row per item sized for real work: date, project, item, estimated hours, source used, and the actual, blank until the item ships and its commits or sessions show it. Actuals that keep landing on one side are a ratio to correct the next figure by, and saying so tells the reader why it moved. The rows name clients and their work, so the file belongs on this machine and nowhere shared.
+An estimate nobody compares with the result teaches nothing. `~/.claude/sizing/estimates.md` holds one row per item sized for real work: date, project, item, estimated hours, source used, and the actual, blank until the item ships and its commits or sessions show it. Actuals that keep landing on one side are a ratio to correct the next figure by, and saying so tells the reader why it moved. The rows name clients and their work, so the file belongs on this machine and nowhere shared. `profile.json` beside it holds figures only.
 
 ## Bill Work Done {#bill-done}
 

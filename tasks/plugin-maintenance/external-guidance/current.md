@@ -1,5 +1,5 @@
 <!--LLM-CONTEXT
-Status: ✅ Grading method proven on sources #1 to #27; verdicts live in the decisions files
+Status: ✅ Grading method proven on sources #1 to #28; verdicts live in the decisions files
 Domain: plugin-maintenance/external-guidance; not here: skill-density and condense decisions → ../doc-condensation/
 Gotchas (critical; full list in ## Critical Gotchas below):
   - A generic-advice claim describes a different system: match its assumed dynamics before weighing it (D55)
@@ -9,14 +9,14 @@ Related:
   - ../agent-architecture/current.md (sibling feature: agent delegation + verification rigor)
   - ../madr-structure/current.md (sibling feature: the MADR format itself)
   - ../output-style-hook/current.md (sibling feature: the ayghri/i-have-adhd source: findings adopted, structure rejected)
-Last updated: 2026-12-17 (source #27: @ux.kia merged into the redesign recipe)
+Last updated: 2026-12-22 (source #28: loosening instructions, tested on Haiku)
 -->
 
 # Plugin Maintenance: Evaluating External Guidance
 
 ## Quick Start (read this first in next session) {#quick-start}
 
-**Where we are**: Outside guidance is judged per claim against measured local evidence: adopt, already adopted, reject or unverified, each with the command or ADR that decided it. A usable artifact also gets a build decision (depend / adapt / build) per capability. Sources #1 to #27 are graded; the record is under Sources graded and in the decisions files.
+**Where we are**: Outside guidance is judged per claim against measured local evidence: adopt, already adopted, reject or unverified, each with the command or ADR that decided it. A usable artifact also gets a build decision (depend / adapt / build) per capability. Sources #1 to #28 are graded; the record is under Sources graded and in the decisions files.
 
 **Immediate next actions** (any order):
 1. Reply to the consumer on their sequencing question (companion dirs first). Draft under Next Steps; Syafiq sends it, since who they are is not recorded here. It is ready to send (1.437.1 shipped long ago).
@@ -203,11 +203,13 @@ The other gotchas here live in the Grading a claim table above, in Bugs Fixed (`
 | B1 | - | Article credits `claude doctor` with rightsizing skills/CLAUDE.md "matching the 80% reduction". Root cause: the installed v2.1.220 CLI reports **installation health only**: version, platform, install method, search binary, auto-update status. No skill inspection, no CLAUDE.md analysis | Ran it before relying on it. Nothing in the plan was allowed to depend on it. A vendor's claim about its own tooling is still a claim |
 | B2 | - | This doc's own prior wording read as "doctor does nothing," which would have discouraged running the useful one. Root cause: **Two different tools share the name.** `claude doctor` (CLI) is the installation check above; in-session **`/doctor` is a 10-check audit**: memory files, plugins, MCP usage, hooks, context weight, version, denied commands | Distinguish them wherever either is named. `/doctor` is worth running; its *findings* still need local re-measurement before they count as verdicts: D56 |
 
+- **Source #28 (2026-12-22)** was vendor and practitioner guidance on loosening instructions, from two haiku agents; the five Anthropic lines below were found on the page by the session. Already adopted: a rule with its reason generalises ("Claude can generalize from the explanation", [prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)); emphasis makes current models over-apply a rule, and a rule that can't bend belongs in a hook ([Claude Code best practices](https://code.claude.com/docs/en/best-practices)). Adopted: on Haiku 5.5 a blanket "always search" rule searched on half the prompts that needed none, while a reasoned nudge did so 0 to 3 percent of the time, and at low effort Haiku may skip a check, so a needed check stays visible with what goes wrong without it ([Haiku 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5)). Unverified: no study found compares a rule with its reason against the bare rule, and Google's guide could not be read.
+
 ---
 
-## Last Session (2026-12-13) {#last-session}
+## Last Session (2026-12-22) {#last-session}
 
-- Source #26 graded and merged (Sources graded); motion graphics became part of every `uiux` screen (`../skill-authoring/current.md#motion-floor`).
+- Source #28 graded; what it changed is in `../skill-authoring/current.md` (the refreshed-skill decision).
 
 ## Next Steps {#next-steps}
 

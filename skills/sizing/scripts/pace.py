@@ -24,15 +24,17 @@ PROFILE = HOME / "sizing" / "profile.json"
 SKIP = re.compile(
     r"(\.lock$|package-lock|pnpm-lock|(^|/)(build|dist|vendor|node_modules)/|\.(md|json|sql|svg|csv|snap|map)$|\.min\.|\.generated\.)"
 )
-FEATURE = re.compile(r"(feat|add|build|introduce)\b", re.I)
-FIX = re.compile(r"(fix|hotfix|bugfix)\b", re.I)
+FEATURE = re.compile(r"(feat\w*|add\w*|introduce\w*|build\b(?![:(]))", re.I)
+FIX = re.compile(r"(hot|bug)?fix\w*", re.I)
 STAMP = re.compile(rb'"timestamp":"(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)')
 IDLE = 10 * 60
+ENOUGH = 5
+SHORTEST, LONGEST = 5, 240
 
 
-def git(repo, *args, allow_empty=False):
+def git(repo, *args, tolerate_failure=False):
     done = subprocess.run(["git", "-C", repo, *args], capture_output=True, text=True, errors="ignore")
-    if done.returncode and not allow_empty:
+    if done.returncode and not tolerate_failure:
         sys.exit(f"{repo}: {done.stderr.strip()}")
     return done.stdout
 
@@ -40,7 +42,7 @@ def git(repo, *args, allow_empty=False):
 def commits(repo, since, author):
     git(repo, "rev-parse", "--git-dir")
     log = git(
-        repo, "log", "--no-merges", f"--since={since}", f"--author={author}", "--format=@@%h|%at|%s", "--numstat", allow_empty=True
+        repo, "log", "--no-merges", f"--since={since}", f"--author={author}", "--format=@@%h|%at|%s", "--numstat", tolerate_failure=True
     )
     rows = []
     for line in log.splitlines():
@@ -55,26 +57,30 @@ def commits(repo, since, author):
 
 
 def features_in(rows, low, high):
-    found = []
-    for index, row in enumerate(rows):
-        if not FEATURE.match(row["subject"]) or not low <= row["lines"] <= high:
-            continue
-        if index:
-            found.append({**row, "minutes": (row["at"] - rows[index - 1]["at"]) / 60})
-    return found
+    return [
+        {**row, "minutes": (row["at"] - previous["at"]) / 60}
+        for previous, row in zip(rows, rows[1:])
+        if FEATURE.match(row["subject"]) and low <= row["lines"] <= high
+    ]
+
+
+def session_files(repo):
+    root = Path(git(repo, "rev-parse", "--show-toplevel").strip()).resolve()
+    name = re.sub(r"[^A-Za-z0-9]", "-", str(root))
+    folders = [HOME / "projects" / name, *(HOME / "projects").glob(f"{name}--claude-worktrees-*")]
+    return [path for folder in folders for path in folder.glob("*.jsonl")]
 
 
 def working_hours(repo, start):
-    folder = HOME / "projects" / re.sub(r"[^A-Za-z0-9]", "-", str(Path(repo).resolve()))
     stamps = set()
-    for path in folder.glob("*.jsonl"):
-        if path.stat().st_mtime < start:
+    for path in session_files(repo):
+        try:
+            if path.stat().st_mtime < start:
+                continue
+            with path.open("rb") as handle:
+                stamps.update(match.group(1) for match in map(STAMP.search, handle) if match)
+        except OSError:
             continue
-        with path.open("rb") as handle:
-            for line in handle:
-                match = STAMP.search(line)
-                if match:
-                    stamps.add(match.group(1))
     moments = sorted(datetime.fromisoformat(stamp.decode() + "+00:00").timestamp() for stamp in stamps)
     moments = [moment for moment in moments if moment >= start]
     active = sum(after - before for before, after in zip(moments, moments[1:]) if after - before <= IDLE)
@@ -82,40 +88,47 @@ def working_hours(repo, start):
 
 
 def summary(result):
-    out = [f"measured {result['measured']} over {', '.join(result['repos'])} since {result.get('since', '3 months ago')}"]
+    out = [f"measured {result['measured']} over {result['repos']} since {result.get('since', '3 months ago')}"]
     if result["features"]:
         out.append(
             f"speed: {result['typical_minutes']} min per feature of {result['size'][0]} to {result['size'][1]} added lines "
             f"(middle half {result['middle'][0]} to {result['middle'][1]}, {result['features']} features)"
         )
-        if result["features"] < 5:
-            out.append("fewer than 5 features: too few to size from alone")
+        if result["left_out"]:
+            out.append(f"left out: {result['left_out']} committed within {SHORTEST} minutes of another commit or after more than {LONGEST // 60} hours")
+        if result["features"] < ENOUGH:
+            out.append(f"fewer than {ENOUGH} features: too few to size from alone")
     if result["feature_lines"]:
         out.append(
             f"quality: {result['fix_commits']} fix commits against {result['feature_commits']} feature commits; "
             f"fixes are {result['fix_share']}% of the lines added by both"
         )
-    if result.get("hours_per_feature"):
-        out.append(f"efficiency: {result['hours_per_feature']} working hours per feature shipped, all other work in those sessions included ({result['working_hours']} h, {result['features_in_sessions']} features)")
+    if "hours_per_feature" in result:
+        out.append(
+            f"efficiency: {result['hours_per_feature']} working hours per feature of that size, all other work in those sessions included "
+            f"({result['working_hours']} h, {result['features_in_sessions']} features, only as far back as session files are kept)"
+        )
     return "\n".join(out)
 
 
 def measure(options, since):
-    found, hours, shipped = [], 0.0, 0
-    features, fixes = [], []
-    for repo in options.repos or ["."]:
-        author = options.author or git(repo, "config", "user.email").strip()
+    found, feature_lines, fix_lines, hours, shipped = [], [], [], 0.0, 0
+    for repo in options.repos:
+        author = options.author or git(repo, "config", "user.email", tolerate_failure=True).strip()
+        if not author:
+            sys.exit(f"{repo}: no git user.email, so pass --author")
         rows = commits(repo, since, author)
-        found += features_in(rows, options.min, options.max)
-        features += [row["lines"] for row in rows if FEATURE.match(row["subject"])]
-        fixes += [row["lines"] for row in rows if FIX.match(row["subject"])]
+        sized = features_in(rows, options.min, options.max)
+        found += sized
+        feature_lines += [row["lines"] for row in rows if FEATURE.match(row["subject"])]
+        fix_lines += [row["lines"] for row in rows if FIX.match(row["subject"])]
         if options.sessions and rows:
             worked, first = working_hours(repo, rows[0]["at"])
             if first:
                 hours += worked
-                shipped += sum(1 for row in rows if row["at"] >= first and FEATURE.match(row["subject"]))
-    timed = [item for item in found if 5 <= item["minutes"] <= 240]
-    return timed, features, fixes, hours, shipped
+                shipped += sum(1 for row in sized if row["at"] >= first)
+    timed = [item for item in found if SHORTEST <= item["minutes"] <= LONGEST]
+    return timed, len(found) - len(timed), feature_lines, fix_lines, hours, shipped
 
 
 def main():
@@ -129,8 +142,10 @@ def main():
     parser.add_argument("--show", type=int, default=8)
     parser.add_argument("--sessions", action="store_true")
     parser.add_argument("--save", action="store_true")
+    parser.add_argument("--mine", action="store_true", help="the --author given is you, under another email")
     parser.add_argument("--profile", action="store_true")
     options = parser.parse_args()
+    options.repos = options.repos or ["."]
 
     if options.profile:
         if not PROFILE.exists():
@@ -139,31 +154,37 @@ def main():
         return
 
     since = options.since or "3 months ago"
-    timed, features, fixes, hours, shipped = measure(options, since)
-    if not options.since and len(timed) < 5:
+    timed, left_out, feature_lines, fix_lines, hours, shipped = measure(options, since)
+    if not options.since and len(timed) < ENOUGH:
         since = "12 months ago"
-        timed, features, fixes, hours, shipped = measure(options, since)
+        timed, left_out, feature_lines, fix_lines, hours, shipped = measure(options, since)
     if not timed:
         print("No comparable features here. Use --profile, or measure the person's other repos.")
         return
     spans = sorted(item["minutes"] for item in timed)
     result = {
         "measured": datetime.now().strftime("%d/%m/%Y"),
-        "repos": [Path(repo).resolve().name for repo in options.repos or ["."]],
+        "repos": f"{len(options.repos)} repo{'s' if len(options.repos) > 1 else ''}",
         "since": since,
         "size": [options.min, options.max],
         "features": len(timed),
+        "left_out": left_out,
         "typical_minutes": round(statistics.median(spans)),
         "middle": [round(spans[len(spans) // 4]), round(spans[3 * len(spans) // 4])],
-        "feature_commits": len(features),
-        "fix_commits": len(fixes),
-        "feature_lines": sum(features),
-        "fix_share": round(100 * sum(fixes) / max(1, sum(features) + sum(fixes))),
+        "feature_commits": len(feature_lines),
+        "fix_commits": len(fix_lines),
+        "feature_lines": sum(feature_lines),
+        "fix_share": round(100 * sum(fix_lines) / max(1, sum(feature_lines) + sum(fix_lines))),
     }
     if shipped and hours:
-        result.update(working_hours=round(hours, 1), features_in_sessions=shipped, hours_per_feature=round(hours / shipped, 1))
+        result.update(working_hours=round(hours, 1), features_in_sessions=shipped, hours_per_feature=round(hours / shipped, 2))
     print(summary(result))
     if options.save:
+        kept = json.loads(PROFILE.read_text()) if PROFILE.exists() else {}
+        if options.author and not options.mine:
+            sys.exit("not saved: the profile holds your own pace, so add --mine when --author is you")
+        if len(timed) < max(ENOUGH, kept.get("features", 0) // 2):
+            sys.exit("not saved: far fewer features than the saved profile, so measure more repos")
         PROFILE.parent.mkdir(parents=True, exist_ok=True)
         PROFILE.write_text(json.dumps(result, indent=2) + "\n")
         print(f"saved to {PROFILE}")
