@@ -198,3 +198,12 @@ describe('missed chats', () => {
     expect(store.missedChats(0).map((c) => c.jid)).toEqual(['888222@lid', PN])
   })
 })
+
+describe('missed chats beside a mapped number', () => {
+  test('a message from a number that already has its @lid does not hide another empty chat', () => {
+    ingestMappings(store, [{ lid: LID, pn: PN }])
+    ingestChats(store, [{ id: '888222@lid', conversationTimestamp: 2000 }])
+    ingestMessages(store, [text('M', PN, 2001, 'lain orang')])
+    expect(store.missedChats(0).map((c) => c.jid)).toEqual(['888222@lid'])
+  })
+})

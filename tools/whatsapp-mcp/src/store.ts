@@ -181,7 +181,8 @@ export class Store {
            AND c.last_ts > COALESCE((SELECT MAX(m.ts) FROM messages m WHERE m.chat = c.jid), 0) + 60
            AND NOT (c.jid LIKE '%@lid'
              AND NOT EXISTS (SELECT 1 FROM messages m WHERE m.chat = c.jid)
-             AND EXISTS (SELECT 1 FROM messages m WHERE m.chat LIKE '%@s.whatsapp.net' AND m.from_me = 0 AND m.ts BETWEEN c.last_ts - 5 AND c.last_ts + 5))
+             AND EXISTS (SELECT 1 FROM messages m WHERE m.chat LIKE '%@s.whatsapp.net' AND m.from_me = 0 AND m.ts BETWEEN c.last_ts - 5 AND c.last_ts + 5
+               AND NOT EXISTS (SELECT 1 FROM aliases a WHERE a.pn = m.chat)))
          ORDER BY c.last_ts DESC`,
       )
       .all(sinceSec) as { jid: string; ts: number }[]

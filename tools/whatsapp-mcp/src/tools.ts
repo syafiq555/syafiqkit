@@ -30,7 +30,7 @@ function missedNote(store: Store, nowSec: number): string {
   if (!missed.length) return ''
   const names = missed.slice(0, MISSED_SHOWN).map((c) => `${store.labelOf(c.jid)} (${localTime(c.ts)})`)
   const more = missed.length > MISSED_SHOWN ? ` and ${missed.length - MISSED_SHOWN} more` : ''
-  return ` WhatsApp showed activity in these chats after their newest stored message, so a message probably reached the phone but not this store (a pin can do this too): ${names.join('; ')}${more}. Read them on the phone before saying nothing is waiting there.`
+  return ` WhatsApp showed activity in these chats that this store has no message for, so a message probably reached the phone but not this store (a pin can do this too): ${names.join('; ')}${more}. Read them on the phone before saying nothing is waiting there.`
 }
 
 export function messageLine(store: Store, m: MessageRow, withChat = false): string {
