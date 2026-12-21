@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.596.1
+
+**`score-loop` judges now get the reference they score against as the file itself.** Update with `claude plugin update syafiqkit@syafiqkit`.
+- A judge brief carrying the orchestrator's description of a client mockup, spec or screenshot, rather than its path, had one check judged against a section order written from memory and wrong (GB Mart, 21/12/2026). Step 1 now says the reference goes in as its path.
+
 ## 1.596.0
 
 **A WhatsApp voice note now comes back as text in one step.** Update with `claude plugin update syafiqkit@syafiqkit`, then reconnect the WhatsApp servers.
