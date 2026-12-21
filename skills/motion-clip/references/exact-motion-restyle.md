@@ -44,6 +44,13 @@ ffmpeg -framerate <the plan's fps, 30 by default> -i out/f_%05d.jpg -i score.wav
 
 The cues give a whoosh per cut, a chime per banner, an alert per red banner, and the voice ducking the music. Open frames from the finished file, listen to it, then make the share copy and cover as the main skill's step 6 says. `render.mjs verify` reads an engine story, so it does not apply here.
 
+**Changing a line or two in a finished film is a patch, not a rebuild.** Used 21/12/2026 to replace two shots and two lines in a 93 s film:
+
+1. Record only the new lines, passing the script before and after them as ElevenLabs `previous_text` and `next_text`, with the same voice, model and speed change as the original. Splice them into the voice file inside the silences either side, and shift the later word times by the difference.
+2. Run `voice_cues.py` and `score.py` again on the new timeline, so later sounds move with the voice.
+3. Render only the changed shots. `voice_cut.py` unpacks every clip in the plan when it starts, even with `ONLY=`, and long 4K sources take minutes, so give it a plan copy whose other shots point at any still.
+4. Join old film, new frames, old film by frame number, then open the three frames either side of each join: one leftover frame of the old shot showed there as a flash.
+
 Measured on one film, a 77 s Malay explainer (27 shots, 13/12/2026): swapping the voice moved all 27 cuts with no plan edits.
 
 ## Controls panel over the cut {#controls-panel}

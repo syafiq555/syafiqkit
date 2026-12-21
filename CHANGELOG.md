@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.594.4
+
+**`ai-animation` no longer says Flow's model has no API, and starts from stills you already have.** Update with `claude plugin update syafiqkit@syafiqkit`; an earlier answer that generation can only be clicked by hand is wrong.
+- `tools-and-prices.md`: Omni Flash 1.2 is on the paid Gemini API, with its per-second prices; the choosing table has a row for it.
+- `ai-animation` § 3: the first test uses stills from the client's earlier films as start frames when there are any. On 21/12/2026 the test was written text-only while a finished cast sat in the project folder.
+- `motion-clip` `exact-motion-restyle.md` § Cutting to a voice-over: how to change one or two lines of a finished film without rendering it again.
+
 ## 1.594.3
 
 **`ship` § Held note: the run that posts a held note deletes its task-doc item.** Without it the item outlives the post, the way a 17/12 GB Mart note still read "held unsent" four days after it went out.

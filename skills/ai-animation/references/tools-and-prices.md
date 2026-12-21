@@ -16,7 +16,9 @@ Read 21/12/2026 from https://support.google.com/flow/answer/16526234 (Google's c
 
 **At 720p** (if the 360p upscale is not sharp enough): about 540 credits a finished minute, so Plus carries about 3 finished minutes and Pro (RM97.90, about 2,500 credits with the daily ones) about 4.5. Re-check the price list against this before quoting more than Plus carries.
 
-**Limits**: no API, so every clip is made by hand in the browser, and its Upload opens a system file picker an agent cannot drive. Non-subscribers may be blocked from video around 2 to 5 PM UTC.
+**The same model through an API**: the Flow website has none, but its model does. Omni Flash 1.2 on the Gemini API costs US$0.023 a second at 360p, US$0.07 at 720p and US$0.104 at 1080p (upsampled), paid tier only, and its price table lists no free upscale (https://ai.google.dev/gemini-api/docs/pricing, read 21/12/2026). At three generations per kept clip a finished minute is about US$4 at 360p or US$13 at 720p. It suits a user who does not want to paste and click each clip; untested here.
+
+**Limits of the website**: every clip is made by hand in the browser, and its Upload opens a system file picker an agent cannot drive. Non-subscribers may be blocked from video around 2 to 5 PM UTC.
 
 ## Seedance 2.5 (ByteDance) {#seedance}
 
@@ -44,6 +46,7 @@ Narration is a separate track, never the video model's speech. ElevenLabs Starte
 |---|---|
 | Steady 1 to 3 videos a week, low budget | Flow on the cheapest plan with free upscale |
 | Above the plan's monthly capacity | Upgrade the Flow plan first (Pro carries about 13 finished minutes at 360p); Seedance per second only where the client pays its higher cost |
-| A 30 s one-take scene, or you want to script generation end to end | Seedance (API) |
+| You want to script generation end to end, clips up to 15 s | Omni Flash through the Gemini API |
+| A 30 s one-take scene | Seedance (API) |
 | Character drifts across 10 s clips in the 30 s test | Seedance with 30 s takes, or add reference stills |
 | A path that must be exact | Neither: `exact-motion-restyle` |
