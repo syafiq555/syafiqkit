@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.596.0
+
+**A WhatsApp voice note now comes back as text in one step.** Update with `claude plugin update syafiqkit@syafiqkit`, then reconnect the WhatsApp servers.
+- `media_download` transcribes voice notes and audio files on this computer (`mlx_whisper`, through the `setup-tools` script) and deletes the audio. Without a transcriber it saves the file and says so. Reading one note used to take a download, a transcribe command and a clean-up.
+
 ## 1.595.1
 
 **The WhatsApp tools now warn about a chat that moved but never delivered a single message here.** Update with `claude plugin update syafiqkit@syafiqkit`, then reconnect the WhatsApp servers.
