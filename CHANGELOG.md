@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.596.4
+
+**Voice notes that cannot be transcribed now say why.** Update with `claude plugin update syafiqkit@syafiqkit`.
+- A timeout, a silent recording or a failed run no longer reports that no speech-to-text tool is installed.
+- A transcription that runs too long is stopped completely and leaves no transcript behind, and two downloads of one note no longer share a file.
+- `setup-tools` only offers the transcriber the plugin can actually use.
+
 ## 1.596.3
 
 **`refresh-instructions` and `unhobble-instructions` are shorter.** Update with `claude plugin update syafiqkit@syafiqkit`.

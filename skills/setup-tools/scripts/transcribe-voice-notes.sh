@@ -21,7 +21,7 @@ for f in "$@"; do
   total=$((total + 1))
   name=$(basename "$f")
   secs=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f" 2>/dev/null | cut -d. -f1)
-  out=$(mktemp -d)
+  out=$(mktemp -d "${TMPDIR:-/tmp}/transcribe.XXXXXX")
   "$tool" "$f" --model "$model" --language "$lang" --output-dir "$out" --output-format txt >/dev/null 2>&1
   txt="$out/${name%.*}.txt"
   echo "=== $name (${secs:-?}s)"

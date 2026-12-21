@@ -16,13 +16,25 @@ function fixture(script: string): { audio: string; script: string } {
 describe('voice note transcription', () => {
   test('returns the spoken lines only and deletes the audio', async () => {
     const { audio, script } = fixture('echo "=== note.ogg (3s)"; echo "esok test"; echo "transcribed 1 of 1"')
-    expect(await transcribe(audio, script)).toBe('esok test')
+    expect(await transcribe(audio, script)).toEqual({ text: 'esok test' })
     expect(existsSync(audio)).toBe(false)
   })
 
-  test('keeps the audio when there is no transcriber', async () => {
-    const { audio, script } = fixture('echo "no mlx_whisper found" >&2; exit 2')
-    expect(await transcribe(audio, script)).toBeNull()
+  test.each([
+    ['there is no transcriber', 'exit 2', 'no speech-to-text tool'],
+    ['the tool fails', 'echo "FAILED: no transcript"; exit 1', 'failed on this file'],
+    ['nothing is said', 'echo "=== note.ogg (3s)"; echo "transcribed 1 of 1"', 'no speech was recognised'],
+  ])('keeps the audio and says why when %s', async (_, body, why) => {
+    const { audio, script } = fixture(body)
+    expect(await transcribe(audio, script)).toEqual({ problem: expect.stringContaining(why) })
+    expect(existsSync(audio)).toBe(true)
+  })
+
+  test('stops the whole process group on timeout', async () => {
+    const { audio, script } = fixture('(sleep 1; touch "$1.late") & wait')
+    expect(await transcribe(audio, script, 200)).toEqual({ problem: expect.stringContaining('was stopped') })
+    await new Promise((done) => setTimeout(done, 1500))
+    expect(existsSync(`${audio}.late`)).toBe(false)
     expect(existsSync(audio)).toBe(true)
   })
 })
