@@ -6,6 +6,7 @@
 - About 190 files under each skill's `references/` (and the shared ones) now give the goal and the reason in place of lists of bans. A reviewer pass restored every place where a rewrite lost an "only", a named item or a hard stop, or added a reason the file never gave.
 - The session-start ruleset (`hooks/RULESET.md`) loses its warning marks and several "never" phrasings; each measured opener string and every numbered rule is kept, and it stays under its 10,000-character cap.
 - Vendored skills (`taste`, `emil-design-eng`) keep their line-for-line structure, so a merge against upstream still aligns; their `SOURCE.md` notes now say the references were reworded too.
+- `/refresh-instructions` notes how to brief a review pass over a rewrite: name the four losses to fix and leave a conversion that kept its meaning.
 - Behaviour was checked by diff review, not by running each skill; tell us if a skill now skips a step it used to take.
 
 ## 1.599.0

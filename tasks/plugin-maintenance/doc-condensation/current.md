@@ -166,11 +166,10 @@ Syafiq asked that every skill above 4,000 tokens (21 of 75) be refreshed so each
 
 ### 2026-12-22: the full unhobble pass (1.599.0)
 
-Follow-up (1.599.1): the `references/` trees and `hooks/RULESET.md` were unhobbled the same day: 223 files by in-place Edit of a copy per batch, gated by `check_after.py`, then six report-only Sonnet reviewers and six fixers restored lost conditions, hard stops and invented reasons. `unhobble-instructions/references` was left alone (its before/after examples are the method), as were 40 files with no instruction lines.
-
 Syafiq asked that `refresh-instructions` leave every skill "completely unhobbled", then that a negated order ("do not X") counts as hobbled too (decision: `D-negation-same-hobble` in `decisions/unhobble-rule-writing.md`). All 78 non-private `SKILL.md` files, the seven agent templates with their generated agents, the plugin `CLAUDE.md`, `docs/` and `hooks/CLAUDE.md` went through it; vendored `emil-*`, `impeccable` and `taste` kept line order for a three-way merge, with a dated line in each `SOURCE.md`.
 - Gate checker before every install, Sonnet for the rewrites, Haiku for the before/after tests and the 290-line negation classifier; a Haiku condense stage was skipped for files already under about 8 KB.
-- Kept open on purpose: `references/` trees, `hooks/RULESET.md` and the `decisions/` records, plus the per-skill behaviour test (Next Steps).
+- Kept open on purpose: the `decisions/` records, plus the per-skill behaviour test (Next Steps).
+- 1.599.1 follow-up: the `references/` trees and `hooks/RULESET.md` were unhobbled the same day: 223 files by in-place Edit of a copy per batch, gated by `check_after.py`, then six report-only Sonnet reviewers and six fixers restored lost conditions, hard stops and invented reasons. `unhobble-instructions/references` was left alone (its before/after examples are the method), as were 40 files with no instruction lines.
 
 ## Next Steps {#next-steps}
 

@@ -171,3 +171,4 @@ Every instruction phrased as what to avoid (not, no, avoid, skip, without, unles
 
 **Status**: committed · **Reversible**: yes
 
+- References pass (1.599.1, 22/12/2026): 223 `references/` files and `hooks/RULESET.md` went through the same standard by in-place `Edit` of a copy per batch, which costs only the changed lines (a full rewrite per file would have cost the whole file). A review pass told to flag "meaning lost" also flagged every legitimate negation-to-positive conversion, so its fix list could not be applied as given. The fixers therefore ran under a policy: restore only a lost condition or named item ("only", "nothing else", a list entry), a weakened hard stop, an invented reason, or a sentence unreadable as an instruction, and leave a conversion that kept its meaning. Agents had again added reasons the files never gave ("adds a hop", "pushes the news down"), so the final check is reading the added reasons, not the gate script.

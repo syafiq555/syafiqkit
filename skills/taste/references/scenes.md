@@ -107,8 +107,8 @@ reads empty (rule 2).
 - **Moving parts stay clear of words being read;** statements read whole at every rest. Text over a
   photograph stands on a flat band of the page's ground or on the photograph's calm, dark part at
   4.5:1 (3:1 for display text); a scrim or gradient over a photograph stays out (`system.md`).
-- **Cost:** transform, opacity and clip-path on fixed-size layers, with width, height and a per-frame SVG
-  clip repaint left out.
+- **Cost:** transform, opacity and clip-path on fixed-size layers; leave width, height and an SVG
+  clip out, since they repaint every frame.
 - **The scene explains itself:** captions under or beside it, card chrome, chips and labels
   flying with the scroll stay out.
 
