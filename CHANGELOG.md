@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.601.1
+
+**The stale-docs check in `/done` and `/quick-done` is quieter, catches more wording, and no longer stops on a file it cannot open.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+- How it works: at wrap-up it searches your `PRD` and `ARCHITECTURE` docs and `.claude/agents/` for the old rule and the feature's name, and lists lines calling a feature unbuilt. It does not read a README, manual or help page; to include one, name it in your CLAUDE.md as a derived doc.
+- Open questions marked `[TBD]` no longer come back at every wrap-up, and a session where nothing changed prints one line.
+- It now knows "not yet supported", "not available", "coming in", "future work" and a pending hourglass, and finds "18 Nov" when searching "18 November". Other wording is found only through the words the session searches for.
+- Projects with task docs directly under `tasks/`, symlinked docs folders, and home folders with a space in the name now work.
+- `task-summary` run on its own can still leave a "planned" line behind (seen in one of two test runs); `/quick-done` fixed it.
+
 ## 1.601.0
 
 **`/done` and `/quick-done` now catch project docs and agent files that still state an old rule or call a shipped feature "planned".** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

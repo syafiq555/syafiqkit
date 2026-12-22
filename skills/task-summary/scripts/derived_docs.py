@@ -2,31 +2,36 @@
 
 Usage:
   python3 -I derived_docs.py <repo> "<term>" ["<term>" ...] [--also <glob> ...]
-  python3 -I derived_docs.py <repo>          # no terms: the files, and every line that says something is not built
+  python3 -I derived_docs.py <repo>          # nothing moved: the summary line only; add --list for every line that
+                                             # says something is not built
   python3 -I derived_docs.py --features tasks/<domain>   # doc_contract.py runs this: NOT-BUILT lines beside a
                                                          # feature folder's name, no terms to choose
 
-<repo> is any folder inside the repo; the whole repo is searched. Terms are plain text, matched in any letter case,
-with a space and a hyphen treated alike. A phrase broken over two lines is not found. Give both kinds:
+<repo> is any folder inside the repo; the whole repo is searched. Give both kinds of term:
   the OLD value of whatever changed ("1 January", "unentitled"), and
   the NAME of each feature that shipped or whose rule changed ("Jodoo", "guest checkout"), since a line
   saying "planned" or "not built yet" holds no old value to search for.
 
-A longer term also shows the NOT-BUILT lines around each of its words, and every line of its rarest word when the
-whole phrase is nowhere, so "Jodoo nightly sync" finds "Jodoo ... Planned" and "not entitled" finds "unentitled".
+Terms are plain text, matched in any letter case, with a space and a hyphen treated alike and a month found long or
+short ("18 November", "18 Nov"). A phrase broken over two lines is not found. A longer term also shows the NOT-BUILT lines around each of its words, and every line of its
+rarest word when the whole phrase is nowhere, so "Jodoo nightly sync" finds "Jodoo ... Planned" and "not entitled"
+finds "unentitled".
 
 Files read: every PRD*.md and ARCHITECTURE*.md, a sub-project's set (docs/<project>/) and any docs/**/architecture/
 or prd/ folder included, and .claude/agents/*.md, whose inline rule tables are copies nothing refreshes.
-Files git ignores count only under the top docs/ folder and .claude/agents/, so third-party docs stay out. --also adds paths the project's CLAUDE.md names as derived views. Task docs (tasks/), archives, templates, dependency folders and
-nested repos are left out. A folder that is not in a git repo is searched as it is, child repos included.
+Files git ignores count only under the top docs/ folder and .claude/agents/, so third-party docs stay out. --also
+adds paths the project's CLAUDE.md names as derived views. Task docs (tasks/), archives, templates, dependency folders
+and nested repos are left out. A folder that is not in a git repo is searched as it is, child repos included.
 
 Each hit prints file:line and the text around it; NOT-BUILT marks one whose nearby words say the thing does not
-exist yet or is undecided. A hit is a line to read, not a defect. The last line is the summary a wrap-up quotes.
+exist yet or is undecided. It knows a fixed list of such phrases, so other wording is found only through the terms.
+A hit is a line to read, not a defect. The last line is the summary a wrap-up quotes.
 Exit 0, or 2 for a missing folder or a bad option.
 """
 import fnmatch
 import os
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -34,17 +39,19 @@ from pathlib import Path
 
 SKIP = {"archive", "archives", "node_modules", "vendor", "templates", "template", "dist", "build"}
 NOT_BUILT = re.compile(
-    r"(?<!vs )(?<!versus )(?<!or )\bplanned\b(?! from)|\bunbuilt\b|\bcoming soon\b|\bstill to (?:be )?(?:build|built)\b"
+    r"(?<!vs )(?<!versus )(?<!or )\bplanned\b(?! from)|\bunbuilt\b|\bcoming soon\b|\bstill to (?:be )?(?:build|built)\b|\bcoming in\b|\bfuture work\b|\badded later\b|\u23f3"
     r"|(?<!what is )(?<!means )\b(?:not|isn't|aren't|hasn't been|haven't been) (?:yet )?(?:been )?"
-    r"(?:built|live|wired|implemented|shipped|deployed|agreed|decided)\b"
+    r"(?:built|live|wired|implemented|shipped|deployed|supported|available|agreed|decided)\b"
     r"|\bto be (?:built|re-pointed|wired|decided|confirmed)\b|\b(?:undecided|unanswered|unresolved)\b"
-    r"|\bdoes(?:n't| not) exist yet\b|\bno [\w`./-]+(?: [\w`./-]+)? yet\b|\bnot (?:started|yet available)\b|\bnothing writes\b|\[TBD\b",
+    r"|\bdoes(?:n't| not) exist yet\b|\bno [\w`./-]+(?: [\w`./-]+)? yet\b|\bnot started\b|\bnothing writes\b|\[TBD\b",
     re.I,
 )
+ROUTINE = re.compile(r"\[TBD$|no .* yet$|undecided$", re.I)
+MONTHS = "January February March April May June July August September October November December".split()
 NEAR = 160
 SHOW = 90
 MAX_PER_TERM = 40
-COMMON = {"the", "and", "for", "new", "not", "all", "are", "was", "has", "with", "from", "this", "that", "every", "start", "starts"}
+COMMON = {"the", "and", "any", "open", "via", "for", "new", "not", "all", "are", "was", "has", "with", "from", "this", "that", "every", "start", "starts"}
 
 
 def fail(message):
@@ -61,22 +68,32 @@ def root_of(folder):
     return (folder, False) if run.returncode else (Path(run.stdout.rstrip("\n")), True)
 
 
+def follow(rel, folder):
+    place = (rel / folder).as_posix()
+    return place.split("/")[0] in ("docs", ".claude")
+
+
 def markdown_files(root, in_repo):
-    found = []
-    for here, folders, names in os.walk(root):
-        rel = Path(here).relative_to(root)
+    found, seen = [], set()
+    for here, folders, names in os.walk(root, followlinks=True):
+        rel, real = Path(here).relative_to(root), os.path.realpath(here)
+        if real in seen:
+            folders[:] = []
+            continue
+        seen.add(real)
         folders[:] = sorted(
             d
             for d in folders
             if d.lower() not in SKIP
             and (d == ".claude" or not d.startswith("."))
             and not (in_repo and (Path(here) / d / ".git").exists())
+            and (follow(rel, d) or not (Path(here) / d).is_symlink())
         )
         found += [(rel / name).as_posix() for name in names if name.lower().endswith(".md")]
     return sorted(found)
 
 
-def ignored(root):
+def ignored_paths(root):
     run = subprocess.run(
         ["git", "-C", str(root), "ls-files", "-z", "--others", "--ignored", "--exclude-standard", "--directory"],
         capture_output=True,
@@ -84,13 +101,15 @@ def ignored(root):
     return tuple(p for p in run.stdout.decode("utf-8", "replace").split("\0") if p)
 
 
-def own(path, skipped):
-    return path.startswith("docs/") or ".claude/agents/" in path or not path.startswith(skipped)
+def in_scope(path, ignored):
+    return path.startswith("docs/") or ".claude/agents/" in path or not path.startswith(ignored)
 
 
-def is_derived(path, also):
-    if any(fnmatch.fnmatch(path, glob) for glob in also):
-        return True
+def matches_any(path, globs):
+    return any(fnmatch.fnmatch(path, glob) for glob in globs)
+
+
+def is_derived(path):
     parts = path.split("/")
     if parts[0] == "tasks":
         return False
@@ -101,13 +120,34 @@ def is_derived(path, also):
     return re.match(r"(prd|architecture)(?![a-z])", parts[-1], re.I) is not None
 
 
+def read_derived(repo, in_repo, paths, also):
+    ignored = ignored_paths(repo) if in_repo else ()
+    text = {}
+    for path in paths:
+        if matches_any(path, also) or is_derived(path) and in_scope(path, ignored):
+            try:
+                text[path] = (repo / path).read_text("utf-8", "replace").splitlines()
+            except OSError as problem:
+                print(f"not read: {path} ({problem.strerror})")
+    return text
+
+
+def word_pattern(word):
+    month = next((m for m in MONTHS if len(word) > 2 and m.lower().startswith(word.lower())), None)
+    return f"{month[:3]}(?:{month[3:]})?" if month and month != "May" else re.escape(word)
+
+
+def phrase(words):
+    return r"[\s-]+".join(word_pattern(w) for w in words)
+
+
 def excerpt(line, start, end):
     left, right = max(0, start - SHOW), min(len(line), end + SHOW)
     return ("..." if left else "") + line[left:right].strip() + ("..." if right < len(line) else "")
 
 
 def search(text, words):
-    wanted = re.compile(r"[\s-]+".join(re.escape(w) for w in words), re.I)
+    wanted = re.compile(phrase(words), re.I)
     hits = []
     for path, lines in text.items():
         for number, line in enumerate(lines, 1):
@@ -116,6 +156,11 @@ def search(text, words):
                 near = next((s for s in spans if NOT_BUILT.search(line[max(0, s[0] - NEAR) : s[1] + NEAR])), None)
                 hits.append((0 if near else 1, path, number, excerpt(line, *(near or spans[0]))))
     return sorted(hits)
+
+
+def mark(hits, read, flagged):
+    read |= {(path, number) for _, path, number, _ in hits}
+    flagged |= {(path, number) for plain, path, number, _ in hits if not plain}
 
 
 def show(hits):
@@ -130,19 +175,22 @@ def show(hits):
 
 def features(domain):
     repo, in_repo = root_of(domain)
+    if not in_repo:
+        repo = next((p.parent for p in (domain, *domain.parents) if p.name == "tasks"), repo)
     names = sorted(p.parent.name for p in domain.glob("*/current.md"))
-    skipped = ignored(repo) if in_repo else ()
-    files = [p for p in markdown_files(repo, in_repo) if is_derived(p, []) and own(p, skipped)]
-    if not files or not names:
+    if not names:
+        return 0
+    text = read_derived(repo, in_repo, markdown_files(repo, in_repo), [])
+    if not text:
         return 0
     found = {}
-    for path in files:
-        for number, line in enumerate((repo / path).read_text("utf-8", "replace").splitlines(), 1):
+    for path, lines in text.items():
+        for number, line in enumerate(lines, 1):
             for name in names:
-                wanted = r"\b" + r"[\s-]+".join(re.escape(w) for w in name.split("-")) + r"\b"
-                for match in re.finditer(wanted, line, re.I):
+                for match in re.finditer(rf"\b{phrase(name.split('-'))}\b", line, re.I):
                     start, end = match.span()
-                    if NOT_BUILT.search(line[max(0, start - SHOW) : end + SHOW]):
+                    around = line[max(0, start - SHOW) : end + SHOW]
+                    if any(not ROUTINE.search(m.group()) for m in NOT_BUILT.finditer(around)):
                         found.setdefault((path, number), (name, excerpt(line, start, end)))
                         break
     print(f"\nPRD, architecture docs and agent files: {len(found)} lines beside a {domain.name} feature's name say not built or undecided.")
@@ -150,19 +198,22 @@ def features(domain):
         print("Compare each with that feature's task doc, whether or not this session edited it, and fix the wrong ones:")
     for (path, number), (name, around) in found.items():
         print(f"  [{name}] {path}:{number}: {around}")
-    print(f'STILL OWED for each rule, date or status that changed: python3 -I {Path(__file__).resolve()} "{repo}" "<old value>" "<name>"')
+    command = shlex.join(["python3", "-I", str(Path(__file__).resolve()), str(repo)])
+    print(f'STILL OWED for each rule, date or status that changed: {command} "<old value>" "<name>"')
     return 0
 
 
 def main(argv):
     if argv[:1] == ["--features"] and len(argv) == 2:
         return features(Path(argv[1]).resolve())
-    also, args = [], []
+    also, args, listed = [], [], False
     rest = iter(argv)
     for arg in rest:
         if arg == "--also":
             glob = next(rest, None) or fail("--also needs a path or glob")
             also.append(glob.removeprefix("./"))
+        elif arg == "--list":
+            listed = True
         elif arg.startswith("--") and arg != "--help":
             fail(f"unknown option {arg}")
         else:
@@ -176,46 +227,42 @@ def main(argv):
     for glob in also:
         if not any(fnmatch.fnmatch(path, glob) for path in every):
             fail(f"--also {glob} matches no .md file")
-    skipped = ignored(repo) if in_repo else ()
-    files = [p for p in every if is_derived(p, also) and (own(p, skipped) or any(fnmatch.fnmatch(p, g) for g in also))
-             and (repo / p).is_file()]
-    if not files:
-        print("DERIVED DOCS: none in this project")
+    text = read_derived(repo, in_repo, every, also)
+    if not text:
+        print("DERIVED DOCS: none found (only PRD, ARCHITECTURE and .claude/agents files are read)")
         return 0
-    text = {p: (repo / p).read_text("utf-8", "replace").splitlines() for p in files}
 
     if not terms:
         count = 0
         for path, lines in text.items():
-            print(path)
+            if listed:
+                print(path)
             for number, line in enumerate(lines, 1):
                 match = NOT_BUILT.search(line)
-                if match:
-                    count += 1
+                count += match is not None
+                if match and listed:
                     print(f"  {number}: {excerpt(line, *match.span())}")
-        print(f"DERIVED DOCS: {len(files)} files, no terms given, {count} not-built phrases")
+        print(f"DERIVED DOCS: {len(text)} files, no terms given, {count} not-built phrases")
         return 0
 
     read, flagged = set(), set()
     for term in terms:
         words = [w for w in re.split(r"[\s-]+", term.strip()) if w]
         hits = search(text, words)
-        read |= {h[1:3] for h in hits}
-        flagged |= {h[1:3] for h in hits if h[0] == 0}
+        mark(hits, read, flagged)
         print(f"'{term}': {len(hits)} lines, {sum(h[0] == 0 for h in hits)} NOT-BUILT")
         show(hits)
         if len(words) > 1:
-            found = {w: search(text, [w]) for w in words if len(w) > 2 and w.lower() not in COMMON}
-            rarest = min((w for w in found if found[w]), key=lambda w: len(found[w]), default=None)
-            for word, lines in found.items():
-                whole = not hits and word == rarest
-                extra = [h for h in lines if (h[0] == 0 or whole) and h[1:3] not in read]
-                read |= {h[1:3] for h in extra}
-                flagged |= {h[1:3] for h in extra if h[0] == 0}
+            by_word = {w: search(text, [w]) for w in words if len(w) > 2 and w.lower() not in COMMON}
+            rarest = min((w for w in by_word if by_word[w]), key=lambda w: len(by_word[w]), default=None)
+            for word, word_hits in by_word.items():
+                every_line = not hits and word == rarest
+                extra = [h for h in word_hits if (h[0] == 0 or every_line) and h[1:3] not in read]
+                mark(extra, read, flagged)
                 if extra:
                     print(f"  around the word '{word}':")
                     show(extra)
-    print(f"DERIVED DOCS: {len(files)} files, {len(terms)} terms, {len(read)} lines to read, {len(flagged)} NOT-BUILT")
+    print(f"DERIVED DOCS: {len(text)} files, {len(terms)} terms, {len(read)} lines to read, {len(flagged)} NOT-BUILT")
     return 0
 
 

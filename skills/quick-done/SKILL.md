@@ -47,7 +47,7 @@ What survives both checks was hand-edited this session: invoke `syafiqkit:update
 
 ## Exit gate
 
-Each Output row claims a step ran. Substantiate both doc steps with `git diff HEAD --stat -- <path>`, since invoking a skill is not the same as it having changed anything. A diff you did not write does not substantiate your step: in a shared checkout a peer may already have run these skills against these findings, leaving accurate content on the paths you were about to touch. Reading it confirms the content is right; whether your step ran is a separate question (📖 `../_shared/references/verifying-a-write-landed.md` for that trap and the empty-diff ones). The one asymmetry: `update-claude-docs` legitimately writes nothing when the session surfaced no reusable pattern, so an empty diff there is a result to report, while an empty diff from `task-summary` means the step still needs running, unless nothing moved and its check ran with no terms. A row you can't substantiate is a step to go run. No `DERIVED DOCS:` line since the last change means the check never ran, even when `task-summary` had no doc to change: do that step of `task-summary` (§ After Writing) now.
+Each Output row claims a step ran. Substantiate both doc steps with `git diff HEAD --stat -- <path>`, since invoking a skill is not the same as it having changed anything. A diff you did not write does not substantiate your step: in a shared checkout a peer may already have run these skills against these findings, leaving accurate content on the paths you were about to touch. Reading it confirms the content is right; whether your step ran is a separate question (📖 `../_shared/references/verifying-a-write-landed.md` for that trap and the empty-diff ones). The one asymmetry: `update-claude-docs` legitimately writes nothing when the session surfaced no reusable pattern, so an empty diff there is a result to report, while an empty diff from `task-summary` means the step still needs running, unless nothing moved and its check ran with no terms. A row you can't substantiate is a step to go run. No `DERIVED DOCS:` line since the last rule, status or feature change means the check never ran, even when `task-summary` had no doc to change: do that step of `task-summary` (§ After Writing) now.
 
 New work arriving from the user mid-wrap-up is the likeliest way these steps get lost: fixing it produces its own endpoint that reads as the turn's conclusion, and the steps still owed drop out of view. If this turn was interrupted, resume where you left off and re-read this file, since recall is where owed steps drop out. 📖 `../_shared/references/one-turn-chain.md`.
 
@@ -61,7 +61,7 @@ A landed diff proves bytes moved, never that the right fact moved: a doc step ca
 | Step | Result |
 |------|--------|
 | CLAUDE.md | [file path → what was captured, or "nothing reusable surfaced"] |
-| Task doc | [doc path → one-line summary; the `DERIVED DOCS:` line `task-summary`'s `derived_docs.py` printed, and what was fixed] |
+| Task doc | [doc path → one-line summary; the `DERIVED DOCS:` line `task-summary`'s `derived_docs.py` printed, the terms, and what was fixed] |
 | Plugin | [skill files patched + version bump, or "none" + what was checked; never omitted] |
 
 Skipped by design: code review, simplify, product review, cleanup scan. The code was not read for defects.

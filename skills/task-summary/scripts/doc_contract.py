@@ -494,7 +494,7 @@ def main(argv):
                 errors.append(f'{index}: no row for folder {name}/, which this run checked; add it and re-read the mix-up lines against its topics')
     code = report(errors, warnings)
     for domain in sorted(domains):
-        if domain.parent.name == 'tasks':
+        if 'tasks' in (domain.name, domain.parent.name):
             sys.stdout.flush()
             subprocess.run([sys.executable, '-I', str(Path(__file__).with_name('derived_docs.py')), '--features', str(domain)])
     return code

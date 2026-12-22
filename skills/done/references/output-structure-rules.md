@@ -43,7 +43,7 @@
 |------|--------|
 | Knowledge | [N entries → files] |
 | Task docs | [path → summary]; `doc_contract.py`: [0 errors, or legacy docs listed by path] |
-| Derived docs | `DERIVED DOCS: …` [the script's last line, copied; one per repo] · terms: [old values and feature names searched] · fixed: [file:line → new value, or "none wrong"]; no terms when nothing moved; never omitted |
+| Derived docs | `DERIVED DOCS: …` [the script's last line, copied; one per repo] · terms: [old values and feature names searched] · `doc_contract.py`'s unbuilt list: [N compared] · fixed: [file:line → new value, or "none wrong"]; no terms when nothing moved; never omitted |
 | Plugin | A: [signals → update-plugin, or "none" naming the invocations and corrections checked] · B: [plugin tree writes or none] · C: [reusable artifact or none] · [files + bump or issue URL]; never omitted |
 | User args | [actions taken] (omit if none) |
 
