@@ -8,7 +8,7 @@ description: >
 
 **Step 0, before any tool call: write one text line, `Goal: for [who watches], so they [feel or do]: [the film]`.** If a client has a say, search recorded calls first and write `Calls:` (📖 `../_shared/references/recorded-calls.md`).
 
-A prompt-generated film is cheap per second and expensive in redos, so the work is choosing where the redos happen: in cheap drafts, not in finals. The model draws the pictures and the motion; the edit adds everything that must be exact (words, labels, logo, voice). Two things it cannot do: a precise path (a car through a test manoeuvre, a product turning to a set angle) goes to 📖 `../motion-clip/references/exact-motion-restyle.md`, and real app screens go to `motion-clip`.
+A prompt-generated film is cheap per second and expensive in redos, so the work is choosing where the redos happen: in cheap drafts, not in finals. The model draws the pictures and the motion; the edit adds everything that must be exact (words, labels, logo, voice). Two things it cannot do: a precise path (a car through a test manoeuvre, a product turning to a set angle) is rendered plain first and then restyled, on Flow or MAGI-2 (📖 `../motion-clip/references/exact-motion-restyle.md`, its `#flow-restyle` for Flow), and real app screens go to `motion-clip`.
 
 ## 1. Study the reference
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.601.6
+
+**`motion-clip` and `ai-animation` can now restyle an exact move on Google Flow, not only on MAGI-2.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+- If you already pay for a Google AI plan, a car or object that must follow an exact path can be repainted there for about 1 credit a second. New section with the prompt wording and the colours the plain render needs.
+- Flow's free 720p upscale is confirmed sharp enough for a phone.
+- The cost guide now includes a real film: 59 seconds, 88 credits, 13 of 17 clips kept.
+
 ## 1.601.5
 
 **`ai-animation` watches each generated clip before calling it done, and stops the model inventing objects.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

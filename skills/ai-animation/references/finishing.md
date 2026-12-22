@@ -2,7 +2,7 @@
 
 ## Yield: plan for three tries a shot {#yield}
 
-invideo's documented 3-minute episode kept 41 of 164 generated clips (25%), about 3 generations per usable shot, used about 5 s of each 15 s clip, and built 17 final shots from two or more takes of the same prompt (https://invideo.io/faq/what-percentage-of-ai-generated-video-clips-are-actually/, 27/07/2026). One product-video test kept 7 of 14 (https://aijourn.com/the-hidden-cost-of-ai-product-video-is-the-retry/, 12/10/2026). Budget three generations per kept shot until your own log says otherwise.
+invideo's documented 3-minute episode kept 41 of 164 generated clips (25%), about 3 generations per usable shot, used about 5 s of each 15 s clip, and built 17 final shots from two or more takes of the same prompt (https://invideo.io/faq/what-percentage-of-ai-generated-video-clips-are-actually/, 27/07/2026). One product-video test kept 7 of 14 (https://aijourn.com/the-hidden-cost-of-ai-product-video-is-the-retry/, 12/10/2026). Our first film on Flow (59 s, 22 to 23/12/2026) kept 13 of 17 clips for 88 credits: every character shot animated from a finished still held first time, and all four rejects were restyles of our own render, fixed by its colours, its car model or the prompt wording. Budget three generations per kept shot until your own log says otherwise.
 
 Ways to raise the keep rate, in order of what they save:
 1. **Lock the character sheet and style before any video** (`prompt-recipe.md#bible`); consistency re-rolls cost the most.
