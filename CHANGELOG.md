@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.601.8
+
+**A heads-up to a colleague now names and links the card it belongs to.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+- When the fact came from a recorded call, `casual-message` also quotes the line that was said, so your colleague can check it without asking.
+
 ## 1.601.7
 
 **`refresh-instructions` now looks for facts turned around, not only facts lost.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

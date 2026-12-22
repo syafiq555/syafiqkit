@@ -50,6 +50,8 @@ Measured 23/11/2026: "21 oct" came back "reword it in a way he can flash back", 
 
 Backs: SKILL.md § What this produces.
 
+22/12/2026, the other direction: a heads-up that a shared rate sheet exists was declined twice before it went out, first for the related card, then for the words from the recorded call. Both were already found in the session and left out of the draft.
+
 Measured 07/12/2026: three drafts cut to 191 characters, "dont make it as command, put short details only, can refer to the tracker".
 
 Measured 06/12/2026: a reply built from a council run came back "seems very hard to understand", and the sent version kept two asks.
