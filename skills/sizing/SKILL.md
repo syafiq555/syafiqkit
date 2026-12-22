@@ -30,7 +30,7 @@ What makes a figure hold up:
 
 | Source, in order | When it answers | How |
 |---|---|---|
-| This repo's commits | It lists five or more similar features (the script looks back 3 months, then a year by itself) | `python3 ${CLAUDE_SKILL_DIR}/scripts/pace.py <repo> --like <expected added lines>` |
+| This repo's commits | It lists five or more similar features (the script looks back 3 months, then a year by itself) | `python3 ${CLAUDE_SKILL_DIR}/scripts/pace.py <repo> --like <expected added lines>`; for an item over about 900 lines add `--max <twice that>`, since the script otherwise leaves every larger feature out and lists small ones as the closest |
 | The person's saved profile | A new repo, or too little history here | `pace.py --profile` |
 | Their other repos | No profile, or one over a month old | `pace.py <repo> <repo> ... --sessions --save`, on the repos closest in kind |
 | Their Claude sessions | Work that leaves no commits (a quote, a document, a design) | A past session that did the same kind of job, timed from its first and last messages with gaps over 10 minutes left out |

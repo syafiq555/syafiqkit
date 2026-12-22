@@ -83,3 +83,7 @@ Measured 19/11/2026: a plan post drafted as a `Decided` list was turned back fou
 ## Repeated caveat in a follow-up {#open-line-follow-up}
 
 09/12/2026: the sender's answer to a follow-up that restated "nothing confirmed yet" in a thread already treating the topic as open: "mmg obvious".
+
+## Second post for a newer version {#one-post-per-version}
+
+22/12/2026: a revised PDF went out as a second post twelve minutes after the first, opening "This replaces the PDF from 4:06pm". The sender: "no need to send multiple delete the older msg, then send 1 only". The Chat tool could edit but not delete, so the sender deleted the old post by hand.

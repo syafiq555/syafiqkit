@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.599.10
+
+**A newer version of a posted file now leaves one Chat post, not two, and sizing sees large features.** Update with `claude plugin update syafiqkit@syafiqkit`; no regeneration needed.
+- `/gchat-format` edits the first post when only words changed, and says up front when a changed file means the old post has to be deleted.
+- `/sizing` tells you to add `--max` for items over about 900 lines, which the pace script otherwise leaves out.
+- Wording only, checked by running the pace script with and without `--max`; no skill test was run.
+
 ## 1.599.9
 
 **The skill-testing checklist now says a headless run can't write into `.claude/`.** Update with `claude plugin update syafiqkit@syafiqkit`; no regeneration needed.
