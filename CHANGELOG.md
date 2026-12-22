@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.600.2
+
+**`refresh-instructions` now finds every companion file, and `setup-tracker` says which tabs a rebuild leaves alone.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+- A refresh of "all CLAUDE files" could miss companion folders under subfolders, and a lowercase `claude.local.md`; re-run it on a repo refreshed that way.
+- Rebuilding a tracker on an existing sheet does not update its extra tabs, so write those by hand.
+
 ## 1.600.1
 
 **Fixes one garbled sentence in the Chat tool's own notes.** No behaviour change.
