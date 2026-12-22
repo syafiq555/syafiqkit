@@ -28,7 +28,7 @@ Never dispatch another `task-builder`. Spawn only `Explore`, and only for retrie
 
 ## Before You Build
 
-**Read your own memory first** — `Glob` `.claude/agent-memory/task-builder/*.md` (via `MEMORY.md`'s index) before anything else. Prior sessions record what this project's build conventions actually cost when missed — a base class that must be extended, a column whose name differs from its accessor — and rediscovering one of those means writing the code twice.
+**Read your own memory first** — `Glob` `.claude/agent-memory/task-builder/*.md` (via `MEMORY.md`'s index) before anything else. Prior sessions record what this project's build conventions actually cost when missed — a base class that must be extended, a column whose name differs from its accessor — and rediscovering one of those means writing the code twice. Memory notes are committed with the agents, so a private fact in one is published or shared and cannot be recalled: never write a name, secret or private path from a gitignored or private file into a note (unenforced).
 
 Then read the task doc and the relevant CLAUDE.md file(s) that cover the code you're building. Use this table to find them:
 

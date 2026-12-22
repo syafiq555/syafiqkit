@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.599.7
+
+**Agents set up by `/agent-setup` now know not to put secrets in their memory notes.** Update with `claude plugin update syafiqkit@syafiqkit`, then run `/agent-setup` to bring existing agents up to date.
+- All seven templates tell the agent never to write a name, secret or private path from a gitignored file into a note, since notes are committed with the repo.
+- The planning agent's plan now has the numbered steps its description promises.
+- `/refresh-instructions` puts the banned git commands in each manager's own prompt, not only in the shared brief.
+- Checked by one Haiku session that drafted all seven agents on a scratch repo, and one fresh judge.
+
 ## 1.599.6
 
 **`/setup-playwright`'s server-error fixture now catches errors a page prints inside a 200.** Update with `claude plugin update syafiqkit@syafiqkit`; no regeneration needed.

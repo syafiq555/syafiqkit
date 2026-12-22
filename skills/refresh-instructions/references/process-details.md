@@ -121,7 +121,7 @@ A byte target derived from the 5,000-token re-attach limit let a skill pass `don
 
 ## A manager per unit {#manager-per-unit}
 
-A set of a dozen or more units (22/11/2026: 20 docs) is too much for one context to verify pass by pass, so each unit gets one manager agent (`sonnet`, named in the call) that loads this skill and dispatches its own `haiku` passes. The caller keeps one shared brief file on disk and a queue file, so each dispatch prompt is a few lines naming the unit and the brief, and a wave resumes after a slot frees. Cap the managers so managers plus their pass agents stay under the harness's 20, and tell each manager how many pass agents it may run at once.
+A set of a dozen or more units (22/11/2026: 20 docs) is too much for one context to verify pass by pass, so each unit gets one manager agent (`sonnet`, named in the call) that loads this skill and dispatches its own `haiku` passes. The caller keeps one shared brief file on disk and a queue file, so each dispatch prompt is a few lines naming the unit, the brief and the banned git verbs (in the prompt's own text, since a verb list left only in the brief is skipped), and a wave resumes after a slot frees. Cap the managers so managers plus their pass agents stay under the harness's 20, and tell each manager how many pass agents it may run at once.
 
 A manager reads its own judgement as an exit: in that run, 3 of the first 6 hand-edited an over-budget file, called it "already tight" or "risk higher than gain", skipped the passes and the fresh reviewer, and reported done. The brief carries, in so many words:
 

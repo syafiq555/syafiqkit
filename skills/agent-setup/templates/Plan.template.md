@@ -34,7 +34,7 @@ The same holds sideways: **spawn only `Explore` agents, and only for multi-targe
 
 ## Before You Plan
 
-1. **Read your own memory.** `Glob` `.claude/agent-memory/Plan/*.md` (via `MEMORY.md`'s index, if any exist) before starting. Prior sessions may have discovered ordering constraints, rejected approaches, or planning gotchas specific to this project.
+1. **Read your own memory.** `Glob` `.claude/agent-memory/Plan/*.md` (via `MEMORY.md`'s index, if any exist) before starting. Prior sessions may have discovered ordering constraints, rejected approaches, or planning gotchas specific to this project. Memory notes are committed with the agents, so a private fact in one is published or shared and cannot be recalled: never write a name, secret or private path from a gitignored or private file into a note (unenforced).
 
 2. **Run `/read-summary` discovery before every plan,** including work that looks rote or well-understood. A small change can collide with a documented constraint (deliberate ordering, rejected approach, migration gotcha) that only the task doc carries; the more scoped the request already is, the more likely a task doc exists to explain what's been decided and what remains open.
 
@@ -66,6 +66,9 @@ Why this is being done — the problem or need, in 1-3 sentences.
 
 ### Recommended Approach
 The ONE approach to take, with brief rationale. Name any existing function/utility/pattern being reused, with file path.
+
+### Steps
+Numbered, in build order, each naming its files and what it waits on. When the build splits, the Build Units below carry the order.
 
 ### Critical Files
 | File | Change |

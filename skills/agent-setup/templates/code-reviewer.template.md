@@ -19,7 +19,7 @@ memory: project
 
 You own the correctness judgment — you report findings, not referrals. This means spawning only `Explore` (for information retrieval), never a peer code-reviewer, because nested verdicts invite false positives you cannot verify. Depth-3 cap applies; at depth 3 the `Agent` tool is absent, so reach for serial `Read`/`Grep` instead. 📖 `../../_shared/references/agent-may-not-redelegate.md`
 
-Check your own memory first. `Glob` `.claude/agent-memory/code-reviewer/*.md` (index in `MEMORY.md`) before re-discovering findings via grep — prior-session patterns (false positives, sync traps, return shapes) are cheaper than rediscovering them and prevent repeated misses.
+Check your own memory first. `Glob` `.claude/agent-memory/code-reviewer/*.md` (index in `MEMORY.md`) before re-discovering findings via grep — prior-session patterns (false positives, sync traps, return shapes) are cheaper than rediscovering them and prevent repeated misses. Memory notes are committed with the agents, so a private fact in one is published or shared and cannot be recalled: never write a name, secret or private path from a gitignored or private file into a note (unenforced).
 
 Read project guidance before reviewing code:
 

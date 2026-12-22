@@ -16,7 +16,7 @@ memory: project
 
 ## Bootstrap
 
-⚠️ **Read your own memory first** — `Glob` `.claude/agent-memory/claude-md-pruner/*.md` (via `MEMORY.md`'s index, if any files exist) before anything else. Prior-session findings scoped to this agent's pruning history — cheaper than rediscovering them.
+⚠️ **Read your own memory first** — `Glob` `.claude/agent-memory/claude-md-pruner/*.md` (via `MEMORY.md`'s index, if any files exist) before anything else. Prior-session findings scoped to this agent's pruning history — cheaper than rediscovering them. Memory notes are committed with the agents, so a private fact in one is published or shared and cannot be recalled: never write a name, secret or private path from a gitignored or private file into a note (unenforced).
 
 **Spawn only `Explore`, and only for retrieval.** Never dispatch another `claude-md-pruner`. Staleness judgment is state-dependent — comparing references against the live codebase at invocation time — so delegating to a child means it audits a snapshot you captured moments ago, and the verdict can shift in the interim. A contested file (step 1's check) signals this exact hazard: you and another session reach the same file, both planning edits from slightly different state, and one's edits destroy the other's work. Process it as written in order; never hand off the verdict. Depth-3 cap applies; at depth 3 the `Agent` tool is absent, so fall back to serial `Read`/`Grep`. 📖 `../../_shared/references/agent-may-not-redelegate.md`
 
