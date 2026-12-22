@@ -29,6 +29,8 @@ Read the app's own conventions rather than assuming a stack.
 
 `npm i -D @playwright/test && npx playwright install chromium`, with the project's own package manager (a pnpm project: `pnpm add -D` and `pnpm exec playwright install chromium`). pnpm 10+ may write a `pnpm-workspace.yaml` holding the placeholder `esbuild: set this to true or false`: set it to `true` and re-run `pnpm install`, since the placeholder is invalid YAML for the setting. Add package scripts by editing `package.json` (`pnpm pkg set scripts.e2e:public=...` rejects a colon in the name). On a Filament login form, locate the password with `getByRole('textbox', { name: 'Password' })`: `getByLabel('Password')` also matches the show/hide buttons and fails strict mode. Then a config with a `setup` project (auth) that the main project depends on, `baseURL` pointing at the running dev server, and `ignoreHTTPSErrors` if that server uses a self-signed cert.
 
+Specs that post to a real integration handler need the `BASE_URL` refusal under "Specs that post to real integration handlers" below, written into this first config.
+
 Set these explicitly even at Playwright's defaults, since they stay invisible until you tune them: `timeout` (30s), `expect.timeout` (5s), `forbidOnly: !!process.env.CI`, `retries` (0 local / 2 CI), `workers`, and a CI-aware `reporter`.
 
 Local `retries` stays at 0: a retry re-runs a whole `describe.serial` block from the start, so it converts the fixture races this skill exists to remove into intermittent passes.
@@ -64,7 +66,7 @@ Stub what no spec reads in the shared fixture, serve static files from disk, and
 
 When what starts it is the local host's own tooling (a site manager that relaunches the project's dev command after it dies), make the run immune instead: the developer keeps hot reload and the tests get the build. 📖 `references/hardening-incidents.md#hot-file-immunity` for the Laravel/Vite switch and the guard change, read when a run serves the dev server again.
 
-Make each failure carry its cause, so the next diagnosis reads rather than guesses: a shared fixture that fails a test the moment the app shows its crash screen (a page binding plus `page.close({ reason })` interrupts the pending wait with that message), attaches the same-origin failed and 5xx requests and raises its own error even when the test already failed (else the cause sits in an attachment beside `Received: undefined`), and `trace: 'retain-on-failure'` (`'on-first-retry'` with local retries at 0 never saves one). 📖 `references/fixture-snippets.md#server-errors` for the fixture and its probe. A save that fails only in full runs is often a field the page fills after load: 📖 `references/hardening-incidents.md#late-loading-field`.
+Make each failure carry its cause, so the next diagnosis reads rather than guesses: a shared fixture that fails a test the moment the app shows its crash screen (a page binding plus `page.close({ reason })` interrupts the pending wait with that message), covers popups and calls still in flight, attaches the same-origin failed requests, 5xx and errors printed inside a 200, and raises its own error even when the test already failed (else the cause sits in an attachment beside `Received: undefined`), and `trace: 'retain-on-failure'` (`'on-first-retry'` with local retries at 0 never saves one). 📖 `references/fixture-snippets.md#server-errors` for the fixture and its probe. A save that fails only in full runs is often a field the page fills after load: 📖 `references/hardening-incidents.md#late-loading-field`.
 
 ### The cross-file race
 
@@ -107,6 +109,8 @@ Pair it with a precondition check that fails naming the missing rows and the exa
 ### A local dev server that serves the dev database
 
 When the app runs locally under a server that reads one env file (Herd, Valet, a Docker app container), specs pointed at it write into the developer's working database. CI already avoids this with its own database; give local runs the same thing rather than another cleanup script. Run a second app process on its own port with the database overridden in that process's environment, point `BASE_URL` at it, and keep the plain run against the dev server untouched for quick checks. The runner must refuse any database name that isn't the test one, start its servers so stopping it stops everything they spawned, and keep login state in its own folder. 📖 `references/isolated-database-run.md` for the runner's shape and the traps a first run hits.
+
+**Specs that post to real integration handlers (a payment callback, a device receiver, a password mailer) make the target a safety matter**, since a `BASE_URL` left pointing at a shared or client server sends those posts for real. Have the config throw unless `BASE_URL`'s origin, host and port both, is one of the local run's: a remote server tunnelled to `127.0.0.1` passes a host-only check.
 
 ### Auth, and the throttle that breaks it
 

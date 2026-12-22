@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.599.6
+
+**`/setup-playwright`'s server-error fixture now catches errors a page prints inside a 200.** Update with `claude plugin update syafiqkit@syafiqkit`; no regeneration needed.
+- It also covers popups, waits for calls still in flight, and reports dropped connections.
+- The skill now has the config refuse a `BASE_URL` that is not the local run when specs post to real integration handlers.
+- Checked by 19 pass and fail cases against a throwaway server, one Haiku session and two fresh judges (14 then 16 of 20). Still open: a page left at once can hide its printed error.
+
 ## 1.599.5
 
 **`/refresh-instructions` no longer fails a file for the loosening it asked for.** Update with `claude plugin update syafiqkit@syafiqkit`; no regeneration needed.

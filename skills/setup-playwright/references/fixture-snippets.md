@@ -6,7 +6,7 @@ Each snippet comes from a suite where it was proven by making it fail on purpose
 
 ## A fixture that fails on server errors {#server-errors}
 
-What it does: records every same-origin response with status 500 or above, attaches them as `server-errors.json`, fails the test naming each request, and closes the page with a reason the moment a main-frame navigation returns 5xx, so the pending wait fails at once with that message instead of timing out as "element not found".
+What it does: fails a test naming each same-origin request that answered 500 or above, dropped, never answered, or printed a server error inside a 200. It attaches them as `server-errors.json`, and closes the page with a reason on a 5xx main-frame navigation, so the pending wait fails at once instead of timing out as "element not found".
 
 Three details decide whether it works:
 
@@ -15,45 +15,70 @@ Three details decide whether it works:
 - **A guest variant.** Specs that must start signed out cannot use the fixture that sets `storageState`; export the same auto fixture without it.
 
 ```ts
-import { test as base, type BrowserContext, type TestInfo } from '@playwright/test'
+import { test as base, type BrowserContext, type Request, type Response, type TestInfo } from '@playwright/test'
 
-type ServerError = { status: number; method: string; url: string; type: string }
-const trackers = new WeakMap<TestInfo, ServerError[]>()
+type ServerError = { method: string; url: string; problem: string }
+type Check = { request: Request; problem: Promise<string | null> }
+const trackers = new WeakMap<TestInfo, Check[]>()
+const PRINTED_ERROR = /(?:Fatal error|Parse error)(?:<\/b>)?:\s.{0,200}|(?:Warning|Notice|Deprecated)(?:<\/b>)?:\s[^\n]{0,600}? in (?:<b>)?[^\n<]+?\.php(?:<\/b>)? on line (?:<[bi]>)?\d+|SQLSTATE\[?\w*/
+const WAIT_MS = 10_000
+
+async function problemWith(request: Request): Promise<string | null> {
+    const response = await request.response()
+    if (/abort|cancel/i.test(request.failure()?.errorText ?? '')) return null
+    if (!response) return request.failure()?.errorText ?? null
+    const status = response.status()
+    if (status >= 500) {
+        if (request.isNavigationRequest()) await closeWithReason(request, response, status)
+        return `answered ${status}`
+    }
+    const type = response.headers()['content-type'] ?? ''
+    if (status >= 300 || !/html|json|text\/plain/.test(type)) return null
+    const printed = (await response.text().catch(() => '')).match(PRINTED_ERROR)
+    return printed ? `printed: ${printed[0]}` : null
+}
+
+async function closeWithReason(request: Request, response: Response, status: number) {
+    try {
+        const page = request.frame().page()
+        if (request.frame() !== page.mainFrame()) return
+        const title = (await response.text().catch(() => '')).match(/<title>([^<]*)<\/title>/i)?.[1]?.trim()
+        await page.close({ reason: `Server error ${status} on ${request.method()} ${request.url()}${title ? ` (${title})` : ''}` })
+    } catch {}
+}
 
 export function trackServerErrors(context: BrowserContext, testInfo: TestInfo = base.info()) {
-    const errors = trackers.get(testInfo) ?? []
-    trackers.set(testInfo, errors)
+    const checks = trackers.get(testInfo) ?? []
+    trackers.set(testInfo, checks)
     const origin = new URL(testInfo.project.use.baseURL!).origin
-    context.on('response', (response) => {
-        if (response.status() < 500 || new URL(response.url()).origin !== origin) return
-        const request = response.request()
-        errors.push({ status: response.status(), method: request.method(), url: response.url(), type: request.resourceType() })
-        const page = request.frame()?.page()
-        if (request.isNavigationRequest() && page && request.frame() === page.mainFrame()) {
-            void response.text().catch(() => '')
-                .then((body) => {
-                    const title = body.match(/<title>([^<]*)<\/title>/i)?.[1]?.trim() ?? ''
-                    return page.close({ reason: `Server error ${response.status()} on ${request.method()} ${response.url()}${title ? ` (${title})` : ''}` })
-                })
-                .catch(() => {})
-        }
+    context.on('request', (request) => {
+        if (new URL(request.url()).origin === origin) checks.push({ request, problem: problemWith(request).catch(() => null) })
     })
+}
+
+async function settle({ request, problem }: Check): Promise<ServerError | null> {
+    let timer: NodeJS.Timeout | undefined
+    const late = new Promise<string>((resolve) => { timer = setTimeout(() => resolve('never answered'), WAIT_MS) })
+    const found = await Promise.race([problem, late]).finally(() => clearTimeout(timer))
+    return found ? { method: request.method(), url: request.url(), problem: found } : null
 }
 
 export const guestTest = base.extend<{ serverErrors: void }>({
     serverErrors: [async ({ context }, use, testInfo) => {
         trackServerErrors(context, testInfo)
         await use()
-        const errors = trackers.get(testInfo) ?? []
+        const errors = (await Promise.all((trackers.get(testInfo) ?? []).map(settle))).filter((e): e is ServerError => e !== null)
         if (errors.length === 0) return
         await testInfo.attach('server-errors.json', { body: JSON.stringify(errors, null, 2), contentType: 'application/json' })
-        throw new Error(`Server returned ${errors.length} error response(s): ${errors.map((e) => `${e.status} ${e.method} ${e.url}`).join('; ')}`)
+        throw new Error(`Server errors: ${errors.map((e) => `${e.method} ${e.url} ${e.problem}`).join('; ')}`)
     }, { auto: true }],
 })
 // export const test = guestTest.extend({ storageState: ... })  // the signed-in variant
 ```
 
-Prove it before trusting it: a throwaway spec that stubs a document with `page.route(..., { status: 500 })` must fail in well under a second naming the URL, and one that fires a stubbed 500 XHR on an otherwise passing page must fail too. Delete the probes afterwards. A spec that legitimately expects a 5xx needs an opt-out; 4xx (a 403 guard test, a 419) is below the threshold on purpose.
+`PRINTED_ERROR` is PHP's (printed into a 200 when `display_errors` is on); swap it for what the stack prints. An event stream is left alone by the content-type check, but a long poll still open at the end reports "never answered", so give it an opt-out. A body is lost when the page moves on before it is read, so a printed error on a screen the spec leaves at once can pass: assert something on a screen before navigating away.
+
+Prove it before trusting it, with throwaway specs on `context.route` that are deleted afterwards: a 500 document fails in well under a second naming the URL; a 500 XHR, a 500 in a popup and a printed error in a 200 each fail; a clean page passes. A spec that legitimately expects a 5xx needs an opt-out; 4xx (a 403 guard test, a 419) is below the threshold on purpose.
 
 ## Testing a report that totals the whole table {#aggregate-report}
 
