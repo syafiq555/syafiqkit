@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.601.9
+
+**A reply to someone who is still sending messages now waits for them to finish.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+- When they say more is coming, `casual-message` tells you what has arrived instead of drafting. Once they stop, you get one reply that covers every point.
+
 ## 1.601.8
 
 **A heads-up to a colleague now names and links the card it belongs to.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

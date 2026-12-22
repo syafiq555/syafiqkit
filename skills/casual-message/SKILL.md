@@ -28,6 +28,8 @@ Before any follow-up, read the sender's last message there. If it asked somethin
 
 Answer the message being replied to rather than summarising it back. Find it first: it may be pasted, screenshotted, or sit turns earlier in the prompt to another skill. Relayed text in someone else's first person reads as the user's own words, so check before treating it as context. Open `references/structured-messages.md#reply-to-their-message` before replying: restating their point, answering past their doubt, a question about their own draft, a non-technical reader's word for a mechanism.
 
+**Someone sending a run of messages or voice notes gets one reply, once they stop, that covers every point**, since a reply to the latest one reads as the rest unheard. While they are still going (they said more is coming, or the last landed moments ago), say what has arrived and wait, with no draft to send yet. A point the sender has no view on gets a short "noted" or is named outside the fence as left out, and a long run is grouped into two or three parts.
+
 Before telling or replying to a client about a problem they raised or something the team fixed, or to a colleague who asked for a task, open `references/client-messages.md#client-replies`.
 
 An answer that doesn't fit the question usually means the question was unclear, and a reply that argues against an answer naming something your question never offered is the sign. Re-ask in plain words with the thing itself attached (a screenshot of the screen or field the question is about) before arguing; a term of the trade ("byline") is a coined name to them (📖 `references/incidents.md#answer-past-question`).
