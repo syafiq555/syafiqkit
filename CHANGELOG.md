@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.600.4
+
+**`refresh-instructions` is now fully under its size limit.** No behaviour change.
+
 ## 1.600.3
 
 **Keeps `refresh-instructions` within its size limit.** No behaviour change.
