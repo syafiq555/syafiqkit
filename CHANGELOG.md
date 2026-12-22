@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.601.2
+
+**Fixes the stale-docs check from 1.601.1, which matched ordinary words when a session searched for a month.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+- Searching "March" listed every line with "Mart" or "market"; it now matches only March, Mar and the like. Update if you are on 1.601.1.
+- Lines such as "no export yet" are listed again at wrap-up; only `[TBD]` rows stay quiet.
+- An unreadable folder no longer stops the check. Linked folders are read under the project's top `docs/` and `.claude/` only.
+
 ## 1.601.1
 
 **The stale-docs check in `/done` and `/quick-done` is quieter, catches more wording, and no longer stops on a file it cannot open.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

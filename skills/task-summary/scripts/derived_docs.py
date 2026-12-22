@@ -46,7 +46,7 @@ NOT_BUILT = re.compile(
     r"|\bdoes(?:n't| not) exist yet\b|\bno [\w`./-]+(?: [\w`./-]+)? yet\b|\bnot started\b|\bnothing writes\b|\[TBD\b",
     re.I,
 )
-ROUTINE = re.compile(r"\[TBD$|no .* yet$|undecided$", re.I)
+ROUTINE = re.compile(r"\[TBD$", re.I)
 MONTHS = "January February March April May June July August September October November December".split()
 NEAR = 160
 SHOW = 90
@@ -73,24 +73,29 @@ def follow(rel, folder):
     return place.split("/")[0] in ("docs", ".claude")
 
 
+def walk_links_last(root):
+    linked = []
+    for here, folders, names in os.walk(root):
+        yield here, folders, names
+        linked += [Path(here) / d for d in folders if (Path(here) / d).is_symlink()]
+    for link in linked:
+        yield from os.walk(link)
+
+
 def markdown_files(root, in_repo):
-    found, seen = [], set()
-    for here, folders, names in os.walk(root, followlinks=True):
-        rel, real = Path(here).relative_to(root), os.path.realpath(here)
-        if real in seen:
-            folders[:] = []
-            continue
-        seen.add(real)
+    found = []
+    for here, folders, names in walk_links_last(root):
+        rel = Path(here).relative_to(root)
         folders[:] = sorted(
             d
             for d in folders
             if d.lower() not in SKIP
             and (d == ".claude" or not d.startswith("."))
-            and not (in_repo and (Path(here) / d / ".git").exists())
+            and not (in_repo and os.path.exists(Path(here) / d / ".git"))
             and (follow(rel, d) or not (Path(here) / d).is_symlink())
         )
         found += [(rel / name).as_posix() for name in names if name.lower().endswith(".md")]
-    return sorted(found)
+    return found
 
 
 def ignored_paths(root):
@@ -122,19 +127,24 @@ def is_derived(path):
 
 def read_derived(repo, in_repo, paths, also):
     ignored = ignored_paths(repo) if in_repo else ()
-    text = {}
+    text, seen = {}, set()
     for path in paths:
-        if matches_any(path, also) or is_derived(path) and in_scope(path, ignored):
+        real = os.path.realpath(repo / path)
+        if real not in seen and (matches_any(path, also) or is_derived(path) and in_scope(path, ignored)):
+            seen.add(real)
             try:
                 text[path] = (repo / path).read_text("utf-8", "replace").splitlines()
             except OSError as problem:
                 print(f"not read: {path} ({problem.strerror})")
-    return text
+    return dict(sorted(text.items()))
 
 
 def word_pattern(word):
     month = next((m for m in MONTHS if len(word) > 2 and m.lower().startswith(word.lower())), None)
-    return f"{month[:3]}(?:{month[3:]})?" if month and month != "May" else re.escape(word)
+    if not month or month == "May":
+        return re.escape(word)
+    forms = "|".join(dict.fromkeys((month, month[:4], month[:3])))
+    return f"(?<![a-z])(?:{forms})(?![a-z])"
 
 
 def phrase(words):
