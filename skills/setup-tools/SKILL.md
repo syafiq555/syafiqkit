@@ -13,7 +13,7 @@ Six tools ship inside syafiqkit, all off until each person sets them up:
 | Tool | Gives Claude | Needs |
 |---|---|---|
 | gsheets | Read and write Google Sheets, find and fetch Drive files, reply in shared tracker cells without wiping others' colours | Any Google account (Workspace or personal Gmail) and their own Google Cloud project |
-| gchat | Read, search, send and edit Google Chat messages as them, every send behind a permission prompt | A **Google Workspace** (Business or Enterprise) account. Google's Chat API guide lists that as a prerequisite, so a personal Gmail cannot use it |
+| gchat | Read, search, send, edit and delete their own Google Chat messages as them, every send, edit and delete behind a permission prompt | A **Google Workspace** (Business or Enterprise) account. Google's Chat API guide lists that as a prerequisite, so a personal Gmail cannot use it |
 | gmail | Search and read their mail, download attachments, and send or reply in a thread as them, every send behind a permission prompt | The Gmail API in the same Cloud project. Its read scope is one Google calls restricted: fine for a Workspace (Internal) client; a personal Gmail must get past the unverified-app screen |
 | whatsapp | Read and search their WhatsApp chats and groups, download files, send after an approval prompt on every message | A WhatsApp account and the phone to scan a QR code; unofficial client, see the WhatsApp section |
 | webread | `read_page`: a web page's own text word for word, with a verdict saying whether it is the real page or a login wall, a block page or a missing page | Nothing to sign in to; `bun`, and `poppler` for PDFs |

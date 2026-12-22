@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.600.0
+
+**The Google Chat tool can now delete one of your own messages.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session; no new sign-in needed.
+- It shows the message first, then Claude Code asks for your permission every time, with the time it was sent and its file names, so two versions of one post can be told apart.
+- It cannot delete someone else's message, and a message people replied to in its thread stays.
+- `/gchat-format` uses it when a new version of a file replaces an old post.
+- Checked by 125 tests and one reviewer; the preview ran on real messages, no real message was deleted.
+
 ## 1.599.10
 
 **A newer version of a posted file now leaves one Chat post, not two, and sizing sees large features.** Update with `claude plugin update syafiqkit@syafiqkit`; no regeneration needed.

@@ -86,4 +86,4 @@ Measured 19/11/2026: a plan post drafted as a `Decided` list was turned back fou
 
 ## Second post for a newer version {#one-post-per-version}
 
-22/12/2026: a revised PDF went out as a second post twelve minutes after the first, opening "This replaces the PDF from 4:06pm". The sender: "no need to send multiple delete the older msg, then send 1 only". The Chat tool could edit but not delete, so the sender deleted the old post by hand.
+22/12/2026: a revised PDF went out as a second post twelve minutes after the first, opening "This replaces the PDF from 4:06pm". The sender: "no need to send multiple delete the older msg, then send 1 only". The Chat tool could edit but not delete, so the sender deleted the old post by hand; it gained `message_delete` the same day.

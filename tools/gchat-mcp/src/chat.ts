@@ -281,6 +281,10 @@ export class Chat {
     return this.g.call('PATCH', `${CHAT}/${name}${query({ updateMask: 'text' })}`, { text })
   }
 
+  async remove(name: string): Promise<void> {
+    await this.g.call('DELETE', `${CHAT}/${name}${query({ force: false })}`)
+  }
+
   async send(space: string, msg: OutgoingMessage): Promise<ChatMessage> {
     const { text, thread, attachments = [], messageId, quote } = msg
     const body: Record<string, unknown> = { text }

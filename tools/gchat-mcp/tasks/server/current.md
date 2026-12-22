@@ -18,7 +18,7 @@ Last updated: 2026-11-18: real @-mentions of the chat's human members (preview s
 
 ## Overview
 
-Google Chat as the signed-in user: list spaces and DMs, read one, search across them, download a message's attached files, send (with files) and edit one of your own messages, both behind Claude Code's permission prompt. Editing follows the same two steps as sending (preview, then the locked call), checking the recipient, the message's opening words (`was`) and its last-edit time; there is no delete tool, though the `chat.messages` sign-in could delete. Setup and tools are in `../../README.md`; why it is built this way is in `../../CLAUDE.md`.
+Google Chat as the signed-in user: list spaces and DMs, read one, search across them, download a message's attached files, send (with files) and edit one of your own messages, both behind Claude Code's permission prompt. Editing follows the same two steps as sending (preview, then the locked call), checking the recipient, the message's opening words (`was`) and its last-edit time; deleting (since 22/12/2026) works the same way and also checks when it was sent and its file names, and Google refuses it when the message has threaded replies.messages` sign-in could delete. Setup and tools are in `../../README.md`; why it is built this way is in `../../CLAUDE.md`.
 
 ```mermaid
 flowchart LR
