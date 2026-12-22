@@ -172,3 +172,19 @@ Every instruction phrased as what to avoid (not, no, avoid, skip, without, unles
 **Status**: committed · **Reversible**: yes
 
 - References pass (1.599.1, 22/12/2026): 223 `references/` files and `hooks/RULESET.md` went through the same standard by in-place `Edit` of a copy per batch, which costs only the changed lines (a full rewrite per file would have cost the whole file). A review pass told to flag "meaning lost" also flagged every legitimate negation-to-positive conversion, so its fix list could not be applied as given. The fixers therefore ran under a policy: restore only a lost condition or named item ("only", "nothing else", a list entry), a weakened hard stop, an invented reason, or a sentence unreadable as an instruction, and leave a conversion that kept its meaning. Agents had again added reasons the files never gave ("adds a hop", "pushes the news down"), so the final check is reading the added reasons, not the gate script.
+
+### D-deep-pass-3-always — `refresh-instructions` Pass 3 Is Always the Deep Version — committed — 2026-12-22
+
+**Problem**
+Round one on the global `CLAUDE.md` and its 16 companions (22/12/2026) ran an unhobble pass that mostly swapped commands for "since X" clauses: the router kept 19 absolute-word lines, 12 companions got Pass 3 alone, three managers skipped every pass as "already tight", and three deep-pass managers skipped the fresh reviewer. Syafiq: "all wording even if seen like maybe it's fine to be hobbled, but it always hv better ways of writing to be unhobbled", then "always for this skill".
+
+**Decision**
+Pass 3 is the deep version on every file however tight: step lists collapse to a goal and finish line, command bullets become outcome plus reason, each surviving absolute gets a fate (irreversible act, recorded decision, fact, rewritten), passive orders are rewritten. A run that skips every pass has failed. The final reviewer keeps voice-only changes and restores only lost force on an irreversible act, a dropped trigger or hedge, a changed figure, or an unsourced added claim. The brief is `skills/refresh-instructions/references/process-details.md` § Deep Pass 3 brief.
+
+**Consequences**
+- Reviewers still flagged many instruction-to-description changes as lost force; about 60 restorations (scope words "only"/"never", "before X" triggers, outward-facing commands) went back by patch agents, each listed from reviewer findings.
+- Round two moved absolute-word lines, for example `CLAUDE.md` 38 to 23, communication 48 to 29, shell-gotchas 33 to 6; it also stripped bold from most `CLAUDE.md` lines, left for Syafiq to decide.
+- `SKILL.md` went over the 5,000-token re-attach limit by 211 tokens and was trimmed to 4,928 by moving detail into the brief.
+- Not run: a `score-loop` pass or a headless behaviour check on the changed skill.
+
+**Status**: committed · **Reversible**: yes
