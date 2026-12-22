@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.600.1
+
+**Fixes one garbled sentence in the Chat tool's own notes.** No behaviour change.
+
 ## 1.600.0
 
 **The Google Chat tool can now delete one of your own messages.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session; no new sign-in needed.
