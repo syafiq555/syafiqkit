@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.599.9
+
+**The skill-testing checklist now says a headless run can't write into `.claude/`.** Update with `claude plugin update syafiqkit@syafiqkit`; no regeneration needed.
+- A test of `/agent-setup` judges the drafts it leaves elsewhere. No behaviour change.
+
 ## 1.599.8
 
 **The seven `/agent-setup` templates are shorter and fix two instructions that said the wrong thing.** Update with `claude plugin update syafiqkit@syafiqkit`, then run `/agent-setup` to bring existing agents up to date.
