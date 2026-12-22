@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
-"""Usage: check_after.py <before.md> <after.md>. Prints a gate table and exits 1 when a hard gate fails: tokens (CAP env, default 5000 for a SKILL.md), frontmatter, backtick spans, quoted strings, pointers, headings and anchors, numbered items, table rows, added em dashes. A quoted-string FAIL can come from quotes paired across paragraphs: check it by eye."""
+"""Usage: check_after.py [--loosened] <before.md> <after.md>. --loosened is for a result the unhobble pass rewrote: lost numbered items and headings print CHECK for a read by eye instead of failing. Prints a gate table and exits 1 when a hard gate fails: tokens (CAP env, default 5000 for a SKILL.md), frontmatter, backtick spans, quoted strings, pointers, headings and anchors, numbered items, table rows, added em dashes. A quoted-string FAIL can come from quotes paired across paragraphs: check it by eye."""
 import re, sys
+loosened = "--loosened" in sys.argv
+if loosened:
+    sys.argv.remove("--loosened")
 try:
     import tiktoken
 except ImportError:
@@ -65,6 +68,7 @@ ABS = re.compile(r"\b(never|always|must|do not|don.t|cannot)\b", re.I)
 rows.append(("absolutes", "%d -> %d" % (len(ABS.findall(before)), len(ABS.findall(after))), True))
 ok = True
 for name, val, passed in rows:
-    print(f"{'OK  ' if passed else 'FAIL'} {name}: {val}")
-    ok &= passed
+    soft = loosened and not passed and name.startswith(("headings", "numbered"))
+    print(f"{'CHECK' if soft else 'OK  ' if passed else 'FAIL'} {name}: {val}")
+    ok &= passed or soft
 sys.exit(0 if ok else 1)

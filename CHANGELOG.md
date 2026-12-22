@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.599.5
+
+**`/refresh-instructions` no longer fails a file for the loosening it asked for.** Update with `claude plugin update syafiqkit@syafiqkit`; no regeneration needed.
+- After the unhobble pass, collapsed step lists and renamed headings show as `CHECK` (read them by eye) instead of `FAIL`. Before that pass they still fail.
+- Script run with and without the flag on a sample pair; the skill step is not checked by a headless run or score loop.
+
 ## 1.599.4
 
 **`/refresh-instructions` keeps instructions readable as instructions, and its file check runs without `tiktoken`.** Update with `claude plugin update syafiqkit@syafiqkit`; no regeneration needed.
