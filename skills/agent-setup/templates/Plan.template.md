@@ -83,7 +83,7 @@ Only when the build splits across task-builders: one row per unit, no file in tw
 |------|-------------|----------------------------------------|------------|---------------|-------|
 
 ### Pre-Verification Checklist
-Things to confirm BEFORE writing code, e.g. "Confirm this model has no subclass overriding the method being changed".
+Only what reading the code could not settle, for the caller to confirm BEFORE writing code, e.g. "production rows satisfy the new constraint". "None" when reading settled everything.
 
 ### Verification
 How to confirm this works end-to-end once built: a specific command, endpoint or check.
