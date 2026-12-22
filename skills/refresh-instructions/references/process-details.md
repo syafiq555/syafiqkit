@@ -95,6 +95,7 @@ Cross-file contracts alone earn blanket protection: `{#anchor}`s and `📖` poin
 ## Protected-list incidents {#protected-list-incidents}
 
 - **Locked stories (14/11/2026):** about 20 locked stories held a pass at 41 KB. Only a sentence that nothing else records and no rule line restates is locked in place.
+- **A null column read as a fact (23/12/2026):** a brief said a change's two metrics "have no minimum" because the database column was empty; the project's rule gives counts none, so only one was missing. Two passes copied it into the docs. A value read from a record goes on the list with the rule that says what it means.
 - **Facts not checked:** a fact listed as "keep as is" without a check was a false write-guard claim that survived three passes, so the list holds facts checked this session.
 
 ## Split briefs for over-limit files {#split-brief}
@@ -182,6 +183,7 @@ Words that outlive their fact: "unfixed" or "still missing" survive every pass, 
 
 ## Losses past every count {#extract-loss-incidents}
 
+- **23/12/2026:** a condense kept every date, number and code span and reversed a claim: sessions that "missed the venv" and used another Whisper binary by mistake became that binary "is the one used". The agent reported nothing lost. Bullets that name a wrong tool or a failed attempt are the ones to read against the snapshot.
 - **18/11/2026:** six unnamed rules vanished past every count.
 - **20/11/2026:** about 50 facts were lost between a condense and its reviewer, found only by comparing the pre-condense snapshot section by section.
 - **08/12/2026:** both `/done` reviewers found four rules moved behind a pointer, each with the sentence telling the reader they have the problem gone with the detail, that the refresh's own reviewers had passed.

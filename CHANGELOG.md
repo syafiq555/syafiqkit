@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.601.7
+
+**`refresh-instructions` now looks for facts turned around, not only facts lost.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+- A shortened doc can keep every date and number and still say the opposite: one pass turned "used by mistake" into "the one used". The reviewer between passes now checks for that.
+
 ## 1.601.6
 
 **`motion-clip` and `ai-animation` can now restyle an exact move on Google Flow, not only on MAGI-2.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

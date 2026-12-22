@@ -108,7 +108,7 @@ With one agent per file in parallel, none sees the others, so the cross-file cit
 
    Before Pass 3, a fresh reviewer (its prompt read-only, naming the banned git verbs) compares the pre-condense snapshot with the result section by section, since a merge moves claims while tokens survive (📖 § Losses past every count), for:
    - rules deleted rather than moved
-   - a figure or quote now credited to a different source
+   - a claim reversed or credited to another source
    - a hedge ("likely", "not proven", "untested") that went missing
    - each dropped Tell, judged DUPLICATE or DISTINCT
    - a rule now only behind a pointer, where the sentence telling the reader they have the problem went with the detail
