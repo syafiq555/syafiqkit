@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.599.8
+
+**The seven `/agent-setup` templates are shorter and fix two instructions that said the wrong thing.** Update with `claude plugin update syafiqkit@syafiqkit`, then run `/agent-setup` to bring existing agents up to date.
+- The simplifier template told the agent to dispatch another simplifier; it now rules that out.
+- The search agent can write its own memory notes, which its template had forbidden.
+- The code reviewer ranks architecture findings and reads the task doc directly when `/read-summary` is unavailable; the doc pruner hands an oversized `CLAUDE.md` to `condense-claude-md`.
+- All seven went through restructure, condense and unhobble with fresh reviewers. No generated agent was run afterwards.
+
 ## 1.599.7
 
 **Agents set up by `/agent-setup` now know not to put secrets in their memory notes.** Update with `claude plugin update syafiqkit@syafiqkit`, then run `/agent-setup` to bring existing agents up to date.
