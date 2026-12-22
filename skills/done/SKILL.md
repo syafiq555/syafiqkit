@@ -13,7 +13,7 @@ Run the steps in one turn. Naming a step instead of invoking it is a pause; wait
 
 **User args**: address any `/done` instructions first, since they override the defaults, and put them in the Output's **User args** row (omitted when none).
 
-**The contract.** You owe six rows: Simplify · Review · Product · Knowledge · Task docs · Plugin, plus Design whenever the diff changes something a person sees, and Motion always ("no motion in diff" when none). A row claims a step ran: an agent dispatched, or a skill invoked *and confirmed to have changed something on disk*. An unsubstantiated row is a skipped step, so run it before writing `✅`.
+**The contract.** You owe seven rows: Simplify · Review · Product · Knowledge · Task docs · Derived docs · Plugin, plus Design whenever the diff changes something a person sees, and Motion always ("no motion in diff" when none). A row claims a step ran: an agent dispatched, or a skill invoked *and confirmed to have changed something on disk*. An unsubstantiated row is a skipped step, so run it before writing `✅`.
 Re-read this file whenever its body has left view (compaction, agents returning, an interrupted turn): recalled steps read as `✅` without having run.
 
 **"Has /done run?" is answered by git, not memory, whoever asks.** Find the commit the last Output covered and list code commits after it (`git log --oneline <that-sha>..HEAD -- <code paths>`): any you wrote means run it now, and the reply is the run, not "done already". A session that wrote nothing (fresh, or after `/clear`), or args naming a release ("then /ship, last posted 1.488.0"), scopes the run to every commit since that release no `/done` Output covered, whoever wrote it: where a push is the ship, a peer's unreviewed push has already gone out (📖 `${CLAUDE_SKILL_DIR}/references/git-variants-by-state.md` § Work Already Committed). Git settles only whether Step 1 needs agents: a `/done` the user types is a run, so Steps 3 to 5 and the Output always follow, since "nothing new since <sha>" with those steps unrun is the failure (18/12/2026: the user answered "run the whole /done").
@@ -106,6 +106,8 @@ Run Step 3 before Step 4: in parallel, a fact may land in both docs or neither.
 
 **Step 4, Update Task Docs:** Invoke `syafiqkit:task-summary` bare for a multi-domain scan (an explicit path misses related docs); a scoped invoke to what's NEW counts only if it already ran this session. **A builder's or agent's doc edits are not `task-summary` having run**, so args containing "already wrote", "already updated" or "scoped to what's new" are wrong unless `task-summary` ran earlier in this session (📖 `${CLAUDE_SKILL_DIR}/references/step4-task-doc-invocation.md`).
 
+**The Derived docs row quotes the `DERIVED DOCS:` line `task-summary`'s `derived_docs.py` printed, and what was fixed.** No such line since the last change means it never ran: do that step of `task-summary` (§ After Writing) now.
+
 **Before leaving this step, measure what it wrote.** 📖 `${CLAUDE_SKILL_DIR}/references/task-doc-measurement.md`. Over budget: run `condense-task-doc` in the same turn, or say in the Output it was skipped. Then run `python3 -I ${CLAUDE_SKILL_DIR}/../task-summary/scripts/doc_contract.py tasks/<domain>` on each domain touched: an error or warning in a doc this session wrote (the script names each check) is fixed now, a size one through `condense-task-doc` and the rest (anchors, `not here:`, links, index rows) through `task-summary`; one in a doc nobody touched goes in the Task docs row as legacy, not owed. A "no CLAUDE.md index" warning on a domain this session wrote into is owed, not legacy: build it now by `task-summary`'s recipe.
 
 **A project whose `.claude/syafiqkit.json` names `taskDocs` keeps some task docs as one file each outside `tasks/`.** Step 4's update lands in that file when the work is covered by one, not in a new `tasks/` doc beside it, so the Task docs row names that file, and a `tasks/` path there is the slip; only `wc -lc` checks its size, since `doc_contract.py` does not read it (📖 `../_shared/references/task-doc-setting.md` § What changes when it names files).
@@ -140,7 +142,7 @@ Report what was built, grouped by **what was built**, not by workflow step; end 
 
 **Quick rules:**
 - One to four open questions: one `AskUserQuestion` call after the Summary, in place of a written list; five or more add `## Decisions` after the Summary, directly above that call.
-- Omit empty rows rather than writing "N/A". The Plugin row is the exception: it always states its three gates.
+- Omit empty rows rather than writing "N/A", except Derived docs and Plugin (its three gates), which always show.
 - Every table keeps its `|------|--------|` line under the header, or the phone app shows raw pipes.
 - One change = one `### [Change]` + `### Session`. A change with only ✅ still gets its heading.
-- Skeleton (cell formats in the reference): `## /done Summary`, then `## Decisions` per the rule above. Each `### [Change]` carries a `| Step | Result |` table with rows Review, Simplify, Product, Design, Motion, Cleanup, Test. `### Session` carries Knowledge, Task docs, Plugin (gates A, B, C) and User args.
+- Skeleton (cell formats in the reference): `## /done Summary`, then `## Decisions` per the rule above. Each `### [Change]` carries a `| Step | Result |` table with rows Review, Simplify, Product, Design, Motion, Cleanup, Test. `### Session` carries Knowledge, Task docs, Derived docs, Plugin (gates A, B, C) and User args.

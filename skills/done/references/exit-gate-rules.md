@@ -11,7 +11,8 @@ Every row of the Output table is a claim that a step ran. Before writing it, ver
 | Product | spawned the product-reviewer agent **with a product prompt**, and asked as a question, after the Summary, every gap it surfaced that survived triage (the row cannot carry the gap text) | exactly 1 |
 | Knowledge | invoked `syafiqkit:update-claude-docs`, **confirmed the target CLAUDE.md changed**, **and can say what the machine-local sweep returned** (a team-visible write alone never ran the private half) | 1 skill call, edits landed, private sweep answered (a stated "nothing reached that a fresh session couldn't" counts) |
 | Task docs | invoked `syafiqkit:task-summary`, **re-read the doc to confirm its `Last updated` and content changed** (invoking is not updating), **and measured the doc SET, with any overage condensed this turn or stated as skipped in the Output** (measuring is not condensing), **and `doc_contract.py` run on each touched domain with 0 errors left in docs this session wrote** | 1 skill call, doc verified changed, set measured |
-| Plugin | invoked `syafiqkit:update-plugin` | Fires when **any** Step 5 gate does: a real skill signal (Gate A, usually absent), a write to a skill, command or agent file this session (Gate B), **or** reusable work built in a project that no skill or plugin tool carries yet (Gate C). Never omitted: when none fired, it reads A/B/C "none", with A naming the invocations and corrections checked. A session that is not the owner still runs it; the skill switches to upstream-report mode. |
+| Derived docs | ran `task-summary`'s `derived_docs.py` with the old values **and** the names of what shipped or changed, read the lines it printed, and fixed the wrong ones | The script's `DERIVED DOCS:` line, copied from its output. "no terms given" is right only when no feature shipped and no date, status or rule changed |
+| Plugin | invoked `syafiqkit:update-plugin` | Fires when **any** Step 5 gate does: a real skill signal (Gate A, usually absent), a write to a plugin skill, command or agent file this session (Gate B; a project's own `.claude/agents/` does not count), **or** reusable work built in a project that no skill or plugin tool carries yet (Gate C). Never omitted: when none fired, it reads A/B/C "none", with A naming the invocations and corrections checked. A session that is not the owner still runs it; the skill switches to upstream-report mode. |
 
 A row you cannot substantiate is a step you skipped; go run it before writing `✅`. If you spawned only one agent role, the step is half-run: spawn the missing role before proceeding.
 
@@ -47,7 +48,7 @@ An agent that returns FAILURE leaves its row unfillable: re-run it. On a spawn o
 
 Measured 2026-08-28: a decision block was written and the sequencing plan stayed in conversation, so the check never ran before Output.
 
-Six filled rows read as thorough, which makes skipping this check likelier: structure that looks complete is not evidence a check ran.
+A full set of filled rows reads as thorough, which makes skipping this check likelier: structure that looks complete is not evidence a check ran.
 
 ## Steps a CLAUDE.md Adds to /done
 

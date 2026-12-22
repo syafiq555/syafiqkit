@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.601.0
+
+**`/done` and `/quick-done` now catch project docs and agent files that still state an old rule or call a shipped feature "planned".** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+- A new check (`task-summary`'s `derived_docs.py`) searches every `PRD` and `ARCHITECTURE` doc, sub-project sets included, and the rules written inside `.claude/agents/`, for the old value and for the feature's name. It marks lines whose words say the thing isn't built or is undecided.
+- `doc_contract.py`, which both wrap-ups already run, now also lists the project-doc and agent-file lines that call one of the domain's features unbuilt or undecided, with nothing to choose or type.
+- Both summaries carry the check's own result line, so a missing line means it never ran. A session where nothing moved runs it with no search terms.
+- A reversed rule is now corrected in agent files too; a new fact still needs no agent edit.
+- A project whose docs drifted before this version is not repaired by it: run `/setup-project-docs` and `/agent-setup` once. Nothing to regenerate otherwise.
+- Docs with other names are added with `--also`. A phrase split over two lines is not found, so search one or two words.
+- `/agent-setup`'s check no longer asks for agent memory notes to be ignored by git, matching its 1.580.16 rule that they are committed.
+
 ## 1.600.4
 
 **`refresh-instructions` is now fully under its size limit.** No behaviour change.

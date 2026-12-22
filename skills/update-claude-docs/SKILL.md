@@ -65,7 +65,7 @@ Scan for five signal classes:
 - **Undocumented facts** — gotchas, environment surprises, discoveries code can't explain.
 - **Violated rules** — moments when this session ignored an existing CLAUDE.md rule.
 - **Repeating patterns** — same approach 2+ times, or same mistake corrected twice.
-- **Rules made FALSE**: work that stales existing instructions. Ask what the docs previously said before the change, then search using those old terms, in the project's derived views (`docs/PRD.md`, `docs/ARCHITECTURE*.md`) as well as CLAUDE.md: a date or status moved only in CLAUDE.md reaches no other step that opens them. A session that only read (a chat, a sheet, an email) stales docs too: a new yearly sheet, a changed owner or a moved id makes every doc naming the old one false, and "derivable" doesn't cover it, since the doc still states the old value.
+- **Rules made FALSE**: work that stales existing instructions. Ask what the docs previously said before the change, then search CLAUDE.md for those old terms, and for the name of anything that shipped (a "planned" line holds no old value). Where no `task-summary` follows in this session, run its derived-docs check too (`python3 -I ${CLAUDE_SKILL_DIR}/../task-summary/scripts/derived_docs.py "<repo folder>" "<old value>" "<feature name>"`), since nothing else opens the PRD, architecture docs and agent files; which hits to fix, leave and report: 📖 `${CLAUDE_SKILL_DIR}/../task-summary/references/reconciling-references.md` § A Changed Project Fact in a Derived View. A session that only read (a chat, a sheet, an email) stales docs too: a new yearly sheet, a changed owner or a moved id makes every doc naming the old one false, and "derivable" doesn't cover it, since the doc still states the old value.
 - **Machine-local context** — credentials, CLI patterns (3+ reuse), infrastructure handles, routing to `CLAUDE.local.md` rather than CLAUDE.md. Ask **what did I have to know to reach a system this session, that a fresh session would not know?** and answer it by walking the session's actual commands — every host connected to, database queried, container entered, token or path read — since a recipe that worked first time leaves no narrative trace and reads as common knowledge. 📖 `${CLAUDE_SKILL_DIR}/references/local-md-checklist.md` for the item-by-item list and the extraction patterns worth saving verbatim.
 
 The four classes above ask what went WRONG, so working them to exhaustion feels like a finished scan and the fifth never runs. A credential is something that went *right*, so this class sits last, after the list reads as closable. An unstated answer looks identical to a skipped step, so the report names this class even when empty. If the session touched a live system (host, database, container, token or path), the omission matters.
@@ -116,7 +116,7 @@ An entry earns its line when removing it would let Claude repeat the mistake; ot
 
 ## 6. Agent Sync
 
-Agents read CLAUDE.md at runtime via Bootstrap, so a capture usually needs no agent edit; one is due when a signal in the pointer's table fired. 📖 `${CLAUDE_SKILL_DIR}/references/agent-sync.md`.
+Agents read CLAUDE.md at runtime via Bootstrap, so a new fact usually needs no agent edit. A reversed one does, wherever an agent file carries the old rule inline, and so does any other signal in the pointer's table. 📖 `${CLAUDE_SKILL_DIR}/references/agent-sync.md`.
 
 ## 7. Measure what you wrote (every mode) {#measure}
 

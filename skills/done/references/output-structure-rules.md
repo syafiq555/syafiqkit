@@ -12,7 +12,7 @@
 
 2. **Add Test row for changes with one:** Concrete command or 1-2 steps the user hasn't seen executed yet. For API/data: a `curl` against the new route, a query for the new column. For UI/workflow: the literal navigation path a user follows to see it. Doc-only edits and pure renames leave the row out. If the test suite already ran, linking to it is enough.
 
-3. **Session-level rows stay together:** Knowledge, Task docs, Plugin are shared writes, not per-change.
+3. **Session-level rows stay together:** Knowledge, Task docs, Derived docs, Plugin are shared writes, not per-change.
 
 4. **Close with open questions:** A product gap that stayed a recommendation, or any call the user owns, after everything above. One to four go in one `AskUserQuestion` call, never a written list; five or more add a `## Decisions` block directly above that call. See `${CLAUDE_SKILL_DIR}/../_shared/references/decision-first-output.md` for shape, tests, and rationale. Nothing open means no block at all.
 
@@ -43,6 +43,7 @@
 |------|--------|
 | Knowledge | [N entries → files] |
 | Task docs | [path → summary]; `doc_contract.py`: [0 errors, or legacy docs listed by path] |
+| Derived docs | `DERIVED DOCS: …` [the script's last line, copied; one per repo] · terms: [old values and feature names searched] · fixed: [file:line → new value, or "none wrong"]; no terms when nothing moved; never omitted |
 | Plugin | A: [signals → update-plugin, or "none" naming the invocations and corrections checked] · B: [plugin tree writes or none] · C: [reusable artifact or none] · [files + bump or issue URL]; never omitted |
 | User args | [actions taken] (omit if none) |
 

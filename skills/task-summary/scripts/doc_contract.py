@@ -21,6 +21,9 @@ Next Steps with four or more "Detail"/"Full text" lines pointing at decisions fi
 items than Next Steps itself lists (open items kept out of the section readers stop at); and a domain of three
 or more folders with no index yet, when the whole domain is passed.
 
+After the counts it lists the lines in the project's PRD, architecture docs and agent files that call one of the
+domain's features unbuilt or undecided (derived_docs.py --features). They never change the exit code.
+
 Companion mode, for a CLAUDE.md that routes to companion files through backticked pointers:
   python3 -I doc_contract.py --companions ~/.claude/CLAUDE.md [companion-dir ...]
 Companion dirs default to .claude-companions/shared and references beside the root file. A pointer is a
@@ -453,7 +456,7 @@ def main(argv):
             return 2
         companions_mode(argv[1:], errors, warnings)
         return report(errors, warnings)
-    written = {}
+    written, domains = {}, set()
     for arg in argv:
         target = Path(arg)
         if target.is_dir() and (target / 'current.md').is_file():
@@ -468,6 +471,7 @@ def main(argv):
                 check_doc(doc, errors, warnings)
             if docs:
                 check_index(target, [d.parent.name for d in docs], errors, warnings)
+                domains.add(target.resolve())
         elif target.is_file():
             check_doc(target, errors, warnings)
             feature = target.resolve().parent
@@ -476,6 +480,7 @@ def main(argv):
             written.setdefault(feature.parent, set()).add(feature.name)
         else:
             errors.append(f'{target}: not found')
+    domains.update(written)
     for domain, features in sorted(written.items()):
         if domain.name == 'tasks':
             continue
@@ -487,7 +492,12 @@ def main(argv):
             rows = {m.group(1) for line in read_doc(index).split('\n') if (m := ROW_DIR.match(line))}
             for name in sorted(features - rows):
                 errors.append(f'{index}: no row for folder {name}/, which this run checked; add it and re-read the mix-up lines against its topics')
-    return report(errors, warnings)
+    code = report(errors, warnings)
+    for domain in sorted(domains):
+        if domain.parent.name == 'tasks':
+            sys.stdout.flush()
+            subprocess.run([sys.executable, '-I', str(Path(__file__).with_name('derived_docs.py')), '--features', str(domain)])
+    return code
 
 
 if __name__ == '__main__':
