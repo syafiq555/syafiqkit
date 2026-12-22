@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.601.4
+
+**Fixes banners in narrated films cut with `motion-clip`'s `voice_cut.py`.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+- A banner joined with `~` no longer stops the build or shows an empty first line.
+- Cut times in `timeline.json` are now exact, so a graphic drawn over a shot no longer disappears one frame before the cut.
+
 ## 1.601.3
 
 **The stale-docs check reads folders linked inside other linked folders again, and says when it could not open one.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

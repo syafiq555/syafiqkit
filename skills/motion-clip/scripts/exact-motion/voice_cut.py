@@ -224,18 +224,19 @@ LOGO_IM = Image.open(BASE / LOGO["image"]).convert("RGBA") if LOGO and LOGO.get(
 
 
 def wrap(text, f, maxw, d):
+    wide = lambda t: d.textlength(t.replace("~", " "), font=f)
     lines = [""]
     for w in text.split():
         test = (lines[-1] + " " + w).strip()
-        if d.textlength(test, font=f) <= maxw:
+        if not lines[-1] or wide(test) <= maxw:
             lines[-1] = test
         else:
             lines.append(w)
     if len(lines) == 2:
         ws = text.split()
-        best = min((abs(d.textlength(" ".join(ws[:n]), font=f) - d.textlength(" ".join(ws[n:]), font=f)), n) for n in range(1, len(ws)))
+        best = min((abs(wide(" ".join(ws[:n])) - wide(" ".join(ws[n:]))), n) for n in range(1, len(ws)))
         cand = [" ".join(ws[:best[1]]), " ".join(ws[best[1]:])]
-        if max(d.textlength(c, font=f) for c in cand) <= maxw:
+        if max(wide(c) for c in cand) <= maxw:
             lines = cand
     return lines
 
@@ -367,8 +368,8 @@ if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "timeline.json").write_text(json.dumps({
         "duration": DUR, "voice_end": VOICE_END,
-        "cuts": [{"start": round(s["start"], 2), "end": round(s["end"], 2), "at": s["at"], "banner": s.get("banner"),
-                  "banner_start": round(s["bstart"], 2), "red": s.get("banner") in RED} for s in shots]}, indent=1))
+        "cuts": [{"start": round(s["start"], 4), "end": round(s["end"], 4), "at": s["at"], "banner": s.get("banner"),
+                  "banner_start": round(s["bstart"], 4), "red": s.get("banner") in RED} for s in shots]}, indent=1))
     only = os.environ.get("ONLY")
     if only:
         for t in map(float, only.split(",")):
