@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.599.3
+
+**`/refresh-instructions` manager agents no longer keep re-notifying you after they finish.** Update with `claude plugin update syafiqkit@syafiqkit`; no regeneration needed.
+- On a large set, each manager now ends its turn while its pass agents run instead of starting its own wait timer.
+- Wording only, not checked by a headless run.
+
 ## 1.599.2
 
 **`/refresh-instructions` now always runs its unhobble pass in the deep form.** Update with `claude plugin update syafiqkit@syafiqkit`; wording only, no regeneration needed.
