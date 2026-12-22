@@ -241,7 +241,7 @@ Changes to the sequence live here; changes to how `syafiqkit:haiku` works live i
 
 ## Deep Pass 3 brief {#deep-pass-3-brief}
 
-Round one on the global `CLAUDE.md` and its 16 companions (22/12/2026) turned imperatives into "since X" clauses, grew most files and left a router at 19 absolutes; Syafiq: "always for this skill". Pass 3's prompt carries this, and a manager's brief carries it word for word:
+Round one on the global `CLAUDE.md` and its 16 companions (22/12/2026) turned imperatives into "since X" clauses, grew most files and left a router at 19 absolutes; Syafiq: "always for this skill". Pass 3's prompt carries this, and a manager's brief carries it word for word. Syafiq, 22/12/2026: "all wording even if seen like maybe it's fine to be hobbled, but it always hv better ways of writing to be unhobbled", then "always for this skill". Lookup tables (symptom to fix, values), code blocks and literal code spans stay.
 
 - Goal: loosen, reaching past sentences to structure. Step lists and "do A, then B, then C" bullets collapse to the goal and its finish line, keeping any step that is a literal command, path or flag. Command bullets (Before X do Y; never Z; always W; must; do not) become the outcome wanted plus the reason, in the file's own words.
 - A Tell or bold-lead imperative that repeats the rule beside it merges into it; a Tell stays only where it names a symptom the rule beside it doesn't. Lookup tables (symptom to fix, values), code blocks and literal code spans stay.
