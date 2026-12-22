@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.601.5
+
+**`ai-animation` watches each generated clip before calling it done, and stops the model inventing objects.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+- A clip is checked from a contact sheet, so a mirror that appears from nowhere is caught before you see it.
+- Anything a character looks at or touches goes into the start picture first.
+- Claude can now upload your files to Google Flow in Chrome; you still agree to Flow's rights notice yourself.
+
 ## 1.601.4
 
 **Fixes banners in narrated films cut with `motion-clip`'s `voice_cut.py`.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

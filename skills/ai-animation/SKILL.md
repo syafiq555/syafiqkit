@@ -30,7 +30,7 @@ Write the script and voice first, shaped for a short explainer (📖 `references
 
 ## 5. Generate cheap, finish once
 
-On Flow, 360p plus the free upscale is the route itself. On Seedance a draft is insurance that costs extra when the take was right first time, so draft only shots with something untested (📖 `references/finishing.md#draft`). Chain each clip from the previous clip's last frame, fix a miss the way `references/prompt-recipe.md#fixing` describes, and keep a log of every generation and its cost: it becomes the yield the next quote uses.
+Watch each clip before reporting it done: a contact sheet at about one frame a second (`ffmpeg -vf "fps=1,scale=240:-1,tile=5x2"`), read for anything that appears, vanishes, moves to an impossible place or misses the final frame. Size and duration say only that a file exists, and the client finds the broken mirror (22/12/2026). On Flow, 360p plus the free upscale is the route itself. On Seedance a draft is insurance that costs extra when the take was right first time, so draft only shots with something untested (📖 `references/finishing.md#draft`). Chain each clip from the previous clip's last frame, fix a miss the way `references/prompt-recipe.md#fixing` describes, and keep a log of every generation and its cost: it becomes the yield the next quote uses.
 
 ## 6. Touch up in the edit
 

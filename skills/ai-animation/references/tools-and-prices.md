@@ -18,7 +18,7 @@ Read 21/12/2026 from https://support.google.com/flow/answer/16526234 (Google's c
 
 **The same model through an API**: the Flow website has none, but its model does. Omni Flash 1.2 on the Gemini API costs US$0.023 a second at 360p, US$0.07 at 720p and US$0.104 at 1080p (upsampled), paid tier only, and its price table lists no free upscale (https://ai.google.dev/gemini-api/docs/pricing, read 21/12/2026). At three generations per kept clip a finished minute is about US$4 at 360p or US$13 at 720p. It suits a user who does not want to paste and click each clip; untested here.
 
-**Limits of the website**: every clip is made by hand in the browser, and its Upload opens a system file picker an agent cannot drive. Non-subscribers may be blocked from video around 2 to 5 PM UTC.
+**Limits of the website**: every clip is made by hand in the browser, or by an agent in the user's Chrome. Upload creates its file input only on click and opens the system picker, so before clicking, run `HTMLInputElement.prototype.click` through an override that, for `type=file`, appends the input to the page instead; then give that input to `file_upload`, and reload afterwards to undo the override. A rights notice then asks the account owner to agree, which is their yes to give (22/12/2026). The agent panel shows each video's credit cost before generating. Non-subscribers may be blocked from video around 2 to 5 PM UTC.
 
 ## Seedance 2.5 (ByteDance) {#seedance}
 

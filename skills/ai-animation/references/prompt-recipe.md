@@ -33,6 +33,8 @@ Under the bible, a timed list in 1-second units (`0-3s: ...`), each range carryi
 
 For Seedance, fal's production-note skeleton keeps a long prompt in order, using only the sections a shot needs: FORMAT (length, 9:16, single take or cuts), REFERENCE ROLES, STARTING STATE, TIMELINE, CAMERA, CONTINUITY, AUDIO, ENDING STATE, CONSTRAINTS.
 
+**With a start frame, everything the subject looks at or touches is already in that picture.** A model asked to look at a side mirror the frame lacked invented one at the back of the window, which vanished before the end (22/12/2026, Omni Flash). Add the object to the still first and check where it sits. Say where the head and hands are in every range, not only the face, since a range silent on them lets the pose drift back.
+
 ## Camera {#camera}
 
 - **One move per clip** (Kling, Luma, Pika); contradictory moves ("static with fast push-in and orbit") give mixed results.
