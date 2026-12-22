@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.600.3
+
+**Keeps `refresh-instructions` within its size limit.** No behaviour change.
+
 ## 1.600.2
 
 **`refresh-instructions` now finds every companion file, and `setup-tracker` says which tabs a rebuild leaves alone.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
