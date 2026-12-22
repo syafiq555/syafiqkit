@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.599.2
+
+**`/refresh-instructions` now always runs its unhobble pass in the deep form.** Update with `claude plugin update syafiqkit@syafiqkit`; wording only, no regeneration needed.
+- A file that is already tight still gets the unhobble pass, and a run that skips every pass counts as failed.
+- The pass now collapses step lists into a goal and finish line, merges repeated warnings and gives every remaining "never" or "must" a reason for staying (undoable act, recorded decision, plain fact) or a rewrite, in place of only adding "since X" clauses.
+- The reviewer after it keeps a change of voice and restores only lost force on an irreversible act, a dropped trigger, a changed figure or an unsourced claim.
+- Behaviour was checked by reading the diff, not by a headless run.
+
 ## 1.599.1
 
 **The reference files behind every skill, and the session-start ruleset, were reworded the same way as the skills in 1.599.0.** Update with `claude plugin update syafiqkit@syafiqkit`; wording only, the same hard stops stand, and no regeneration is needed.

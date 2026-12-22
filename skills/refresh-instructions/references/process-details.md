@@ -126,6 +126,7 @@ A set of a dozen or more units (22/11/2026: 20 docs) is too much for one context
 A manager reads its own judgement as an exit: in that run, 3 of the first 6 hand-edited an over-budget file, called it "already tight" or "risk higher than gain", skipped the passes and the fresh reviewer, and reported done. The brief carries, in so many words:
 
 - a file over budget goes through the passes however tight it looks, and a hand edit does not replace a pass;
+- a file under budget still gets a deep Pass 3 agent, so a unit reported with no pass run, or with Pass 3 only swapping commands for "since X" clauses, has failed and is re-dispatched (22/12/2026: three of sixteen managers skipped every pass as "already tight"; round one's other Pass 3 runs only added reasons and files grew);
 - if the `Agent` tool is unavailable, say so in the first line and stop, rather than doing the passes by hand;
 - the between-pass reviewer, step 8's final reviewer and, where the unit was split or rules moved between files, step 8b's reader-task walker are fresh agents, not the manager's own read or greps, and the report names each one's dispatch with its finding count; a report missing any of them is incomplete, and the caller runs the missing one before committing that unit (28/11/2026: four managers replaced both reviewers with their own greps; the losses they missed included a deleted "check each sentence against BRS" to-do and a softened "Never");
 - both budgets the reader's dashboard checks (for a task doc: about 300 lines for `current.md` and about 40 KB per `decisions/` file), since a unit cut under one can still end over the other (two units ended at 317 and 301 lines);
@@ -237,3 +238,16 @@ Step 9b. It applies inside git with an upstream; if the fetch fails, say in the 
 When editing this skill: read 📖 `../../update-plugin`, which owns ownership checks (edit the source checkout, not a consumer-side install), shared-mechanism searches (a fix may span files), and version bump + CHANGELOG entry. For a third-party file, none of it applies.
 
 Changes to the sequence live here; changes to how `syafiqkit:haiku` works live in its body.
+
+## Deep Pass 3 brief {#deep-pass-3-brief}
+
+Round one on the global `CLAUDE.md` and its 16 companions (22/12/2026) turned imperatives into "since X" clauses, grew most files and left a router at 19 absolutes; Syafiq: "always for this skill". Pass 3's prompt carries this, and a manager's brief carries it word for word:
+
+- Goal: loosen, reaching past sentences to structure. Step lists and "do A, then B, then C" bullets collapse to the goal and its finish line, keeping any step that is a literal command, path or flag. Command bullets (Before X do Y; never Z; always W; must; do not) become the outcome wanted plus the reason, in the file's own words.
+- A Tell or bold-lead imperative that repeats the rule beside it merges into it; a Tell stays only where it names a symptom the rule beside it doesn't. Lookup tables (symptom to fix, values), code blocks and literal code spans stay.
+- Each added reason has a source in the report: the file's own incident, or plain behaviour of the named command. A reason explains a rule without changing what the reader does.
+- Each surviving absolute (never, always, must, do not, don't, only, required) gets a fate in the report: (a) an act that cannot be undone or leaves the machine, kept stake first and marked "unenforced" where nothing enforces it; (b) a hard rule the file records as Syafiq's decision, kept; (c) a fact, not an order; (d) rewritten. Rewrite wherever the rule is derivable from its reason.
+- Passive orders ("is asked before", "is read", "is checked", "is compared") are commands in disguise: grep `(is|are) (asked|read|checked|compared)` and rewrite each hit.
+- Untouched: anchors, 📖 pointers, dated incidents, measured figures, quoted decisions with speaker and date, hedges, people's names. Cite headings, never line numbers, in the doc. A removal via `Edit` uses a non-empty replacement.
+- The report counts absolutes, command marks, passive orders and bullets before and after, and lists each survivor's fate and each reason's source.
+- The final reviewer keeps a change of voice alone and restores only lost force on an irreversible act, a dropped trigger, a changed hedge or figure, or an unsourced added claim; restoring a rule because it is shorter is a defect.
