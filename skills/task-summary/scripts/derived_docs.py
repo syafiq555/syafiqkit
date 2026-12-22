@@ -5,7 +5,7 @@ Usage:
   python3 -I derived_docs.py <repo>          # nothing moved: the summary line only; add --list for every line that
                                              # says something is not built
   python3 -I derived_docs.py --features tasks/<domain>   # doc_contract.py runs this: NOT-BUILT lines beside a
-                                                         # feature folder's name, no terms to choose
+                                                         # feature folder's name ([TBD] rows left out)
 
 <repo> is any folder inside the repo; the whole repo is searched. Give both kinds of term:
   the OLD value of whatever changed ("1 January", "unentitled"), and
@@ -13,7 +13,8 @@ Usage:
   saying "planned" or "not built yet" holds no old value to search for.
 
 Terms are plain text, matched in any letter case, with a space and a hyphen treated alike and a month found long or
-short ("18 November", "18 Nov"). A phrase broken over two lines is not found. A longer term also shows the NOT-BUILT lines around each of its words, and every line of its
+short ("18 November", "18 Nov"). A phrase broken over two lines is not found.
+A longer term also shows the NOT-BUILT lines around each of its words, and every line of its
 rarest word when the whole phrase is nowhere, so "Jodoo nightly sync" finds "Jodoo ... Planned" and "not entitled"
 finds "unentitled".
 
@@ -46,7 +47,6 @@ NOT_BUILT = re.compile(
     r"|\bdoes(?:n't| not) exist yet\b|\bno [\w`./-]+(?: [\w`./-]+)? yet\b|\bnot started\b|\bnothing writes\b|\[TBD\b",
     re.I,
 )
-ROUTINE = re.compile(r"\[TBD$", re.I)
 MONTHS = "January February March April May June July August September October November December".split()
 NEAR = 160
 SHOW = 90
@@ -68,18 +68,20 @@ def root_of(folder):
     return (folder, False) if run.returncode else (Path(run.stdout.rstrip("\n")), True)
 
 
-def follow(rel, folder):
-    place = (rel / folder).as_posix()
-    return place.split("/")[0] in ("docs", ".claude")
+def unreadable(problem):
+    print(f"not read: {problem.filename} ({problem.strerror})")
 
 
 def walk_links_last(root):
-    linked = []
-    for here, folders, names in os.walk(root):
-        yield here, folders, names
-        linked += [Path(here) / d for d in folders if (Path(here) / d).is_symlink()]
-    for link in linked:
-        yield from os.walk(link)
+    queue, entered = [root], set()
+    while queue:
+        start = queue.pop(0)
+        if os.path.realpath(start) in entered:
+            continue
+        entered.add(os.path.realpath(start))
+        for here, folders, names in os.walk(start, onerror=unreadable):
+            yield here, folders, names
+            queue += [Path(here) / d for d in folders if (Path(here) / d).is_symlink()]
 
 
 def markdown_files(root, in_repo):
@@ -92,7 +94,7 @@ def markdown_files(root, in_repo):
             if d.lower() not in SKIP
             and (d == ".claude" or not d.startswith("."))
             and not (in_repo and os.path.exists(Path(here) / d / ".git"))
-            and (follow(rel, d) or not (Path(here) / d).is_symlink())
+            and ((rel / d).parts[0] in ("docs", ".claude") or not (Path(here) / d).is_symlink())
         )
         found += [(rel / name).as_posix() for name in names if name.lower().endswith(".md")]
     return found
@@ -108,10 +110,6 @@ def ignored_paths(root):
 
 def in_scope(path, ignored):
     return path.startswith("docs/") or ".claude/agents/" in path or not path.startswith(ignored)
-
-
-def matches_any(path, globs):
-    return any(fnmatch.fnmatch(path, glob) for glob in globs)
 
 
 def is_derived(path):
@@ -130,7 +128,7 @@ def read_derived(repo, in_repo, paths, also):
     text, seen = {}, set()
     for path in paths:
         real = os.path.realpath(repo / path)
-        if real not in seen and (matches_any(path, also) or is_derived(path) and in_scope(path, ignored)):
+        if real not in seen and (any(fnmatch.fnmatch(path, glob) for glob in also) or is_derived(path) and in_scope(path, ignored)):
             seen.add(real)
             try:
                 text[path] = (repo / path).read_text("utf-8", "replace").splitlines()
@@ -200,7 +198,8 @@ def features(domain):
                 for match in re.finditer(rf"\b{phrase(name.split('-'))}\b", line, re.I):
                     start, end = match.span()
                     around = line[max(0, start - SHOW) : end + SHOW]
-                    if any(not ROUTINE.search(m.group()) for m in NOT_BUILT.finditer(around)):
+                    in_path = re.search(r"\btasks/[^\s`|]*$", line[:start])
+                    if not in_path and any(m.group().upper() != "[TBD" for m in NOT_BUILT.finditer(around)):
                         found.setdefault((path, number), (name, excerpt(line, start, end)))
                         break
     print(f"\nPRD, architecture docs and agent files: {len(found)} lines beside a {domain.name} feature's name say not built or undecided.")
@@ -252,7 +251,7 @@ def main(argv):
                 count += match is not None
                 if match and listed:
                     print(f"  {number}: {excerpt(line, *match.span())}")
-        print(f"DERIVED DOCS: {len(text)} files, no terms given, {count} not-built phrases")
+        print(f"DERIVED DOCS: {len(text)} files, no terms given, {count} not-built phrases (nothing owed if nothing changed; --list shows them)")
         return 0
 
     read, flagged = set(), set()

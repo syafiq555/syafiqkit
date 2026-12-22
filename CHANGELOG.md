@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.601.3
+
+**The stale-docs check reads folders linked inside other linked folders again, and says when it could not open one.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+- 1.601.2 skipped a link inside a linked `docs/` or `.claude/` folder without saying so.
+- A folder it cannot open is now named in a "not read" line.
+- When nothing changed, its one line now says nothing is owed. The unbuilt list no longer picks up a feature's name inside a task doc's path.
+
 ## 1.601.2
 
 **Fixes the stale-docs check from 1.601.1, which matched ordinary words when a session searched for a month.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
