@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.599.4
+
+**`/refresh-instructions` keeps instructions readable as instructions, and its file check runs without `tiktoken`.** Update with `claude plugin update syafiqkit@syafiqkit`; no regeneration needed.
+- The unhobble pass no longer aims to turn an order into a description of what happens, which had dropped duties and left sentences hard to read.
+- `check_after.py` used to crash on a machine without `tiktoken`. It now runs every other check and says the token count was skipped.
+- Script run on one file without `tiktoken`; the wording change is not checked by a headless run or score loop.
+
 ## 1.599.3
 
 **`/refresh-instructions` manager agents no longer keep re-notifying you after they finish.** Update with `claude plugin update syafiqkit@syafiqkit`; no regeneration needed.

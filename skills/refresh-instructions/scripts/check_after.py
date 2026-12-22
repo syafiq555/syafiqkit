@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Usage: check_after.py <before.md> <after.md>. Prints a gate table and exits 1 when a hard gate fails: tokens (CAP env, default 5000 for a SKILL.md), frontmatter, backtick spans, quoted strings, pointers, headings and anchors, numbered items, table rows, added em dashes. A quoted-string FAIL can come from quotes paired across paragraphs: check it by eye."""
-import re, sys, tiktoken
+import re, sys
+try:
+    import tiktoken
+except ImportError:
+    tiktoken = None
 
 before = open(sys.argv[1]).read()
 after = open(sys.argv[2]).read()
-enc = tiktoken.get_encoding("cl100k_base")
 
 def fm(t):
     m = re.match(r"---\n(.*?)\n---", t, re.S)
@@ -27,8 +30,12 @@ def anchors(t):
 
 hard = []
 rows = []
-tb, ta = len(enc.encode(before)), len(enc.encode(after))
-rows.append(("tokens", f"{tb} -> {ta}", ta <= int(__import__("os").environ.get("CAP","5000"))))
+if tiktoken:
+    enc = tiktoken.get_encoding("cl100k_base")
+    tb, ta = len(enc.encode(before)), len(enc.encode(after))
+    rows.append(("tokens", f"{tb} -> {ta}", ta <= int(__import__("os").environ.get("CAP","5000"))))
+else:
+    rows.append(("tokens", "NOT COUNTED (pip install tiktoken); the other gates ran", True))
 rows.append(("frontmatter identical", str(fm(before) == fm(after)), fm(before) == fm(after)))
 sb, sa = spans(before), spans(after)
 lost_spans = sorted({x for x in set(sb) if sb.count(x) > sa.count(x)})
