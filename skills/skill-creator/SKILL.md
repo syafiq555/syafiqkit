@@ -41,6 +41,10 @@ A skill distils a procedure from one session, and that session's way of doing it
 
 When a first draft runs much longer than expected, the usual cause is a rare branch inlined beside the common path; it moves to `references/` with a pointer left behind.
 
+## Reading it as a stranger
+
+The writer knows what every line meant, so a rigid or contradictory draft reads fine to them. Before registering, give a fresh agent the file alone and about ten situations drawn from the real run: each option in `argument-hint` used on its own, a case the original run did not have (no existing code, one file instead of two), someone in a hurry, a missing answer. It says what it would do, which sentence decided it, and what was unclear. An answer you did not intend is a line to rewrite, and an order with no reason behind it usually shows up as a guess. On 24/12/2026 a new skill passed its writer's own read and was published with a finish line of "two files" beside an option for one.
+
 ## Registering it
 
 A plugin skill isn't done when the file exists. Update the plugin's `.claude-companions/shared/CLAUDE-skills-registry.md` and `README.md` (hand-maintained skill tables), version-bump `.claude-plugin/*.json`, and add a CHANGELOG entry, matching the neighbouring rows' shape.

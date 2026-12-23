@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.603.1
+
+**`/scope-doc` reads less like a rulebook, and works for more cases.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+- Asking for the client copy only now gives you one file. Before, the skill still said two were needed.
+- It covers a client with no existing system.
+- `skill-creator` now has a fresh agent try a new skill on real situations before it is published, so a contradiction like that is caught first.
+
 ## 1.603.0
 
 **New: `/scope-doc`, a detailed scope in Word for a quotation.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
