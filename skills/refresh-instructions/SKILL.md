@@ -135,7 +135,3 @@ With one agent per file in parallel, none sees the others, so the cross-file cit
 9b. **`git fetch` before committing or reporting.** Where upstream changed a target or added a record about one, keep every line of theirs and re-read your "open" and "blocked" claims against it: 📖 § A push that lands mid-refresh.
 
 10. **Report pass-by-pass**, not net diff: readers need to know what each pass moved. A credential target's snapshots and check file stay until `/done`'s reviewers return, not until this report (📖 § A target that holds credentials).
-
-## Key Principles
-
-Each sits at its step: 1, 4 to 5, 8 and 9, and file organization at 6b.
