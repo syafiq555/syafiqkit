@@ -66,7 +66,7 @@ It draws nothing in the VS Code panel or `claude -p`. It runs with your permissi
 | Give a side project its own address (and R2 for its photos, if it has any) | `/side-domain` |
 | Let your own Claude Code read or change the data in an app you run | `/claude-access` |
 | Sell subscriptions or top-ups in an app through Google Play or the App Store | `/store-billing` |
-| Wrap up after a task (review, tidy, update docs) | `/done` — or `/quick-done` for a small session |
+| Wrap up after a task (review, tidy, update docs) | `/done` — or `/quick-done` for a small session, `/full-done` for a special one |
 | Read a task doc before answering or building | `/read-summary <path>` |
 | See what you can do now, what's blocked and on whom, checked against git, tracker and chat | `/unblock` |
 | Hand work off to a new or parallel session | `/continue-session` |
@@ -152,6 +152,7 @@ Four skills can rewrite a CLAUDE.md, so pick by what you want: `/condense-claude
 | `/learn-designer` | Learn a UI designer's Instagram or TikTok feed: lists and downloads every post to a scratch folder (carousel slides, TikTok slideshows, video frames, voiceover transcripts), catalogues the redesigns on parallel agents, then merges the moves they repeat into `/uiux`'s redesign recipe, keeping both where they disagree with an earlier designer. The designer is credited and their images never enter the plugin. Needs `yt-dlp`, `gallery-dl`, `ffmpeg`, a speech-to-text tool, and the Chrome extension for Instagram |
 | `/learn-feed` | Keep what a creator's Instagram, TikTok or YouTube feed teaches, a film studio's techniques included (a UI designer's goes to `/learn-designer`): lists the posts, fetches the ones you choose, writes one note per post on parallel agents and files them in a private `~/.claude/knowledge/` folder with a one-line-per-note index. Each note names the decision it helps and marks figures as the creator's claims; an agent's fact-check is kept as a lead, not proof. `/read-summary` opens the index only when a question's subject matches. Needs the same tools as `/learn-designer` |
 | `/quick-done` | Cheap docs-only wrap-up for a small session — CLAUDE.md capture + task-doc update, and no review of any kind (no code review, simplifier, or product lens) |
+| `/full-done` | The long wrap-up for special cases: design skills with research on changed screens, `/done`, then a full `/refresh-instructions` on the docs it touched. `/full-done ship` also puts it live; without that word nothing deploys (typed only) |
 
 ## Usage
 

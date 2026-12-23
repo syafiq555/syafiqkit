@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.602.0
+
+**New: `/full-done`, the long wrap-up in one command.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+- It runs the design skills with research on the screens you changed, then `/done`, then a full `/refresh-instructions` on the docs you touched. `/done` and `/quick-done` work as before.
+- Add `ship` to put the work live too: `/full-done ship`. Without that word nothing is deployed.
+- Put anything to finish first after it: `/full-done fix the empty state, then ship`. Type the command at the start of your message, because only you can start it, never Claude.
+
 ## 1.601.10
 
 **Asking for a softer message no longer loses your points.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

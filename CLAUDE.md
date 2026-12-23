@@ -47,7 +47,7 @@ Invoked as separate commands, not chained:
 1. **Commit + release**: `/commit` + `/ship`, usually one instruction; `/ship` has its own commit step.
 2. **Post-ship docs**: `/update-summary` (delegates to `task-summary`), then `/update-claude-docs`.
 3. **Plugin maintenance**: `/update-plugin` standalone, sometimes much later. "Extend this too" mid-skill widens the current run, not a cue to re-invoke.
-4. **Small sessions**: `/quick-done` or `/done`, one of them. `/done` is the default.
+4. **Wrap-up size**: `/quick-done`, `/done` or `/full-done`, one of them. `/done` is the default; `/full-done` is typed only and chains the design skills, `/done` and `/refresh-instructions` (plus `/ship` when typed).
 
 ## Plugin Architecture {#plugin-architecture}
 
