@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.601.10
+
+**Asking for a softer message no longer loses your points.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+- `casual-message` now changes only the wording when you say a draft is too harsh or too targeting. If it thinks a point should go, it tells you and you decide.
+
 ## 1.601.9
 
 **A reply to someone who is still sending messages now waits for them to finish.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

@@ -42,6 +42,8 @@ Read the register off the phrasing; its degree follows who they are (📖 `refer
 
 A supplied draft or the thread's messages are the register; match it as it stands, and what is already shaped as the message goes as typed. A gist is not a draft: a line the sender types to you in shorthand or another language ("for X, oh ya, this one only if we settle early lah") is the point to make, so reword it into the thread's language and their voice before showing it, because text going out in a different language from the thread, straight from the sender's instruction to you, is the failure.
 
+**A softer redraft ("too targeting", "not rude") changes the wording and keeps every point the sender gave**, since the points are why they are writing: move blame from the person to what happens ("after it's built it doesn't get checked"), then check the redraft against their own lines, first message included. A point you would leave out is named outside the fence for them to decide (📖 `references/incidents.md#softened-points-kept`).
+
 **A made-up status, answer or reason goes out in the sender's name, so where neither the request, the thread nor the record gives one, the draft carries a visible placeholder ("[alasan]") and you say outside the fence what is missing.**
 
 ## Language

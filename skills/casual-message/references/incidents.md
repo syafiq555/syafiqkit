@@ -337,3 +337,9 @@ Backs: SKILL.md § Speaking for the sender.
 Backs: `structured-messages.md#decision-maker-not-in-the-work` (the approval-ask paragraph).
 
 17/12/2026. The sender asked for a message telling the CEO, who does not follow the work, that a rule in his own content template had changed (a government record now decides completion dates), and asking if he agreed. The first draft was three plain paragraphs; the user declined the send: "use gchat format, I think will be easier to understand". The second had bold sections and bullets but no attachments; declined again: "can send some screenshots, I'm afraid he's still clueless and suddenly gives premature judgement or conclusion". The skill's own pointer to the decision-maker section was in view and not opened. What went out: a Background section explaining the record, What changed, then an Example with three numbered captures (the brochure line, the government record's extension tab, the live page's table) and the Ask, split into two sends at the 1000-character cap.
+
+### Points kept when a draft is softened {#softened-points-kept}
+
+Backs: SKILL.md § Register is inferred, not asked.
+
+23/12/2026: a reply to a boss was called "too targetting". The softer version listed facts only and dropped what the sender had asked to say (proposals not matching what he wants, the same work redone many times). The send was refused: "u think we should leave what i tell u just now ?". The version that went out kept each of those points, worded about the process.
