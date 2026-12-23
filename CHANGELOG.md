@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.603.2
+
+**Teaching films made with `motion-clip` get an honest "turn now" moment, and `ai-animation` knows a second way to run Google's video model.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+- The car path tool can now turn the steering wheel at a learner's speed (`rate=` on `move()`), so a cue that only works with instant steering is caught. Films made before compute the same as they did.
+- The guide says to draw boxes and lanes to real size, to tie a "now" sign to the car's position instead of the voice, and how to render guide clips several times faster.
+- `ai-animation` lists fal.ai's price for Omni Flash 1.2 and a quicker order of work on the Flow website. Neither has been tried on a finished film yet.
+
 ## 1.603.1
 
 **`/scope-doc` reads less like a rulebook, and works for more cases.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

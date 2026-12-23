@@ -44,11 +44,18 @@ def clear(state, layout, margin=0.3, car=CAR):
     return not any(_contains(cs, p) for p in layout.get("inner_corners", []))
 
 
-def move(state, direction, steer, stop, dt=0.02, car=CAR, limit=5000):
-    """Drive from state; direction +1 forward, -1 reverse; steer in radians (+ is left); stop(x, y, yaw) ends it."""
+def move(state, direction, steer, stop, dt=0.02, car=CAR, limit=5000, rate=None, wheel=0.0):
+    """Drive from state; direction +1 forward, -1 reverse; steer in radians (+ is left); stop(x, y, yaw) ends it.
+
+    rate: radians of road wheel per metre travelled, starting from the angle `wheel`. None turns the wheel instantly,
+    which makes a "turn here" cue look safer than it is: a learner at a crawl reaches full lock in about 1 m (rate 0.65).
+    """
     x, y, yaw = state
     out = []
+    goal, steer = steer, steer if rate is None else wheel
     for _ in range(limit):
+        if rate is not None:
+            steer += max(-rate * dt, min(rate * dt, goal - steer))
         x += direction * dt * math.cos(yaw)
         y += direction * dt * math.sin(yaw)
         yaw += direction * dt * math.tan(steer) / car["L"]
