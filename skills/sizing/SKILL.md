@@ -17,11 +17,11 @@ A figure is only as good as the evidence under it, and the first one spoken is t
 What makes a figure hold up:
 
 - **It covers what is missing, not what was asked for.** A feature list prices every line as new work, while the routes, models and screens often show half of it built already. In an empty project everything is new, setup and first deploy included.
-- **It comes from the pace of the person doing the work** (§ Pace), since the same job takes different people different time.
+- **It comes from the pace of the person doing the work** (§ Pace), since the same job takes different people different time. Asked to size something again, every row is looked at again, and a row kept from an earlier estimate is marked as kept, since the reader takes the new total as all new.
 - **It can be taken apart.** Minutes beside each part, and the past feature each was compared with, let someone else find the mistake: `list screen, 50 min, like the standings screen (44 min)`. One round number for an item hides that nobody looked.
-- **It agrees with the measured pace, or says why not.** Parts priced one by one grow, because each gets rounded up and testing gets added again. Past features already had their tests and screen check inside the time, so a sum well above the pace of similar features usually means something was counted twice.
+- **It agrees with the measured pace, or says why not.** Parts priced one by one grow, because each gets rounded up and testing gets added again. Past features already had their tests and screen check inside the time, so a sum well above the pace of similar features usually means something was counted twice. Item hours stay as measured, and any margin is a row of its own that the reader can see and remove.
 - **It separates building from waiting.** Client testing, fixes after it, the manual, going live and an outside service take as long as the people involved, however fast the building goes. As rows in the same table, with hours or whose wait it is, they stay in the total the reader plans around; in a sentence underneath they get lost.
-- **It says how sure it is, and why.** Work against an outside service or a file nobody has opened is the least certain; naming what would settle it turns a doubt into a next step.
+- **It says how sure it is, and why.** Work against an outside service or a file nobody has opened is the least certain; naming what would settle it turns a doubt into a next step. A label carries that doubt ("provisional, confirmed after access") rather than extra hours, since padding reads as work.
 - **It gets checked later** (§ Estimates against actuals), which is how the next one improves.
 
 **Hours are not the price.** Whoever asked for hours gets them as sized. A buyer who has a per-module price and a day count will divide one by the other, so mentioning the rate that comes out lets the user decide whether the count belongs in the message. Padding the count to justify the price misstates the work to the person paying for it.
@@ -33,7 +33,7 @@ What makes a figure hold up:
 | This repo's commits | It lists five or more similar features (the script looks back 3 months, then a year by itself) | `python3 ${CLAUDE_SKILL_DIR}/scripts/pace.py <repo> --like <expected added lines>`; for an item over about 900 lines add `--max <twice that>`, since the script otherwise leaves every larger feature out and lists small ones as the closest |
 | The person's saved profile | A new repo, or too little history here | `pace.py --profile` |
 | Their other repos | No profile, or one over a month old | `pace.py <repo> <repo> ... --sessions --save`, on the repos closest in kind |
-| Their Claude sessions | Work that leaves no commits (a quote, a document, a design) | A past session that did the same kind of job, timed from its first and last messages with gaps over 10 minutes left out |
+| Their Claude sessions | Work that leaves no commits (a quote, a document, a design, reading an unfamiliar database or codebase, getting connected to a server) | A past session that did the same kind of job, timed from its first and last messages with gaps over 10 minutes left out |
 | The person | Nothing above exists | One or two similar jobs they finished and how long each took, asked of them |
 
 With none of these, a range labelled as a guess is the honest answer, and the smallest item, built first, turns it into a measurement for the rest. One person's pace says nothing about another's, so someone else's work rests on their own commits (`--author`) or what they say it took.

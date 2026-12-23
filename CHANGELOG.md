@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.602.2
+
+**`sizing` no longer hides extra hours.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+- Margin now sits on its own row, so you can see it and take it out.
+- Reading an unfamiliar system and getting connected are timed from how long you took before, like the build rows. Something nobody has seen yet is marked provisional instead of getting more hours.
+- When you ask it to size again, it looks at every row, or says which ones it kept from last time.
+
 ## 1.602.1
 
 **`/full-done` now runs the whole refresh.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
