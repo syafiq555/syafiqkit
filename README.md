@@ -121,6 +121,7 @@ Four skills can rewrite a CLAUDE.md, so pick by what you want: `/condense-claude
 | `/reverse-engineer` | Rebuild something your client already does in another web app (their accounting, booking or POS system) inside your own: reads their real records without changing anything, finds the habits and hand-written workarounds that become your requirements, and writes it up in a task doc that a second reviewer checks before any design |
 | `/user-manual` | Write an end-user manual for a small system: scope, tutorials, E2E screenshots, Word/PDF editions |
 | `/help-centre` | Put the guides inside a big app as a help centre, or convert a manual that has outgrown one document: a guide per reader role, search, a "Help for this screen" link on each screen, and a rule that keeps each page in step with its screen |
+| `/scope-doc` | (Type its name to run it.) Turn a client's requirements into a detailed scope in Word that a quotation can be copied from: every ask included, unclear items as provisional sums, a client copy and one with internal hours pages |
 | `/uat-script` | Build a client UAT script: checks per role tied to the requirement and quotation line they prove, rendered to a workbook, with a check that quoted screen text still exists |
 | `/brainstorming` | Design exploration before creative/architectural work |
 | `/agent-setup` | Create/update project agents using Bootstrap pattern |

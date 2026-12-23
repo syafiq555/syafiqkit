@@ -25,6 +25,7 @@ These skills accept explicit user command:
 | `done` | Post-task cleanup orchestrator |
 | `quick-done` | Fast cleanup for sessions known to be small and low-risk |
 | `full-done` | Special cases: design skills with research, `done`, then `refresh-instructions` on the docs it touched; `ship` in the arguments also deploys (typed only) |
+| `scope-doc` | A client's requirements become a detailed Word scope for a quotation, with a client copy and an internal hours version (typed only) |
 | `read-summary` | Read task docs or project CLAUDE.md before answering, investigating or implementing |
 | `unblock` | "What can I do now / what's blocked / what's left" across a project: every open item read whole (haiku per big doc), checked against git, tracker and chat, sorted into can-do, waiting and decisions, with what wasn't checked named; stale doc lines reported, not edited. Then builds the can-do list here on a go |
 | `judgement` | Mid-task finding not yet yours to decide: measure who it affects, then decide or escalate. Shaping a decided question is `decision-first-output.md` |

@@ -1,0 +1,30 @@
+{
+  "title": "Room Booking System: Detailed Scope",
+  "preparedBy": "Example Studio",
+  "date": "1 March 2027",
+  "version": 1,
+  "about": [
+    "This document describes each item in enough detail to quote, build and test against. It is based on the Client’s requirement document and the call on 25 February 2027.",
+    "Items that cannot be sized yet are marked as provisional sums. “To confirm” lines are collected with a suggested answer near the end."
+  ],
+  "sections": [
+    { "title": "Booking", "items": [
+      { "id": "R-01", "name": "Import members from Excel", "purpose": "Load existing members without typing them again.",
+        "included": ["One Excel template, prepared by Example Studio.", "Members matched by membership number. Older members keep their old number.", "A list of rows not saved, with the reason. Staff correct a row and try again, or dismiss it with a reason."],
+        "how": ["Staff download the template, fill it in and upload it.", "Example: 120 rows are uploaded, 118 are saved and 2 are listed because the phone number is missing."],
+        "confirm": ["What happens when a member is already in the system."] }
+    ] },
+    { "title": "Provisional sums", "short": "Provisional sum",
+      "intro": "The items below are included as provisional sums. The amount in the quotation for each is an allowance only. Once the open details are known, Example Studio sends the final scope and price in writing, which may be higher or lower than the allowance. Work on an item starts only after the Client approves it in writing, and the difference is added to or deducted from the quotation. If the Client does not approve, the item is not built and its allowance is deducted.",
+      "items": [
+        { "id": "R-02", "name": "Door access connection", "purpose": "Let a booking open the room’s door.", "included": ["A one-way connection from bookings to the door system."], "note": "The door system has not been seen yet, so the price is confirmed after access is given." }
+      ] }
+  ],
+  "delivery": {
+    "order": [["1", "Booking", "R-01"], ["2", "Provisional sums", "After each price is confirmed"]],
+    "included": ["Testing by Example Studio, and fixes to faults in these items reported during the Client’s testing period.", "Each new action is a permission the Client’s administrator gives to user roles."],
+    "needed": ["Access to the door system.", "Sample data with made-up names."],
+    "basis": ["The scope covers the work listed in this document. New requests are sized and agreed in writing before they are started."]
+  },
+  "questions": [["R-01", "What happens when a member is already in the system?", "Update the phone number and email only."]]
+}

@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.603.0
+
+**New: `/scope-doc`, a detailed scope in Word for a quotation.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+- Give it the client's requirement. It writes each item with what is included, how it works and what is still to confirm, and builds two Word files: one with internal hours pages in front, one clean copy for the client.
+- Work that cannot be sized yet goes in as a provisional sum instead of being left out. The hours come from `/sizing`, with no price.
+- The text is checked against the client's documents and code before you send it.
+- Only you can start it, by typing its name. Building the file needs Node.
+- The provisional sum wording follows how contracts use the term: https://www.designingbuildings.co.uk/wiki/Provisional_sum
+
 ## 1.602.2
 
 **`sizing` no longer hides extra hours.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

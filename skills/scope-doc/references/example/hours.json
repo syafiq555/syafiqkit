@@ -1,0 +1,7 @@
+{
+  "blocks": [
+    { "rows": [["Part", "Hours"], ["Building the items", "2.0"], ["Testing and going live", "6.0"], ["Total for the client’s list", "8.0"], ["Door access, provisional (system not seen)", "3.0"], ["Total with everything", "11.0"]], "widths": [80, 20] },
+    { "title": "Hours by item, checked against their code", "rows": [["Item", "Work", "What the code shows", "Hours"], ["R-01", "Import members", "No import exists. The member screen already checks for a repeated number.", "2.0"], ["", "Total", "", "2.0"]], "widths": [10, 22, 55, 13] },
+    { "title": "What could change the hours", "points": ["The door system has not been seen."] }
+  ]
+}
