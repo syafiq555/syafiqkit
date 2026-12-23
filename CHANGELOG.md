@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.602.1
+
+**`/full-done` now runs the whole refresh.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+- Before, it could run only the last of the three passes when your docs already looked tidy. It now restructures, condenses and loosens them every time.
+- `/refresh-instructions` does the same when you ask it for a full pass.
+
 ## 1.602.0
 
 **New: `/full-done`, the long wrap-up in one command.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

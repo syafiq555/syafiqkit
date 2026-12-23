@@ -14,7 +14,7 @@ All mechanics live in `syafiqkit:haiku`. Every `📖 § X` in this file is a sec
 
 | Condition | Action |
 |---|---|
-| File is already well-structured AND tight | Run only `unhobble-instructions`, deep form (📖 § Deep Pass 3 brief); a run that skips every pass has failed |
+| File is already well-structured AND tight, and nobody asked for a full pass | Run only `unhobble-instructions`, deep form (📖 § Deep Pass 3 brief); a run that skips every pass has failed. A user or caller asking for a full pass (`full-done` does) gets all three |
 | File is bloated OR misordered | Run all three |
 | File is already a pointer router (always-loaded `CLAUDE.md`) | Byte-count its movable mass (incident stories, quotes, one-moment detail) first; when small, say in the scope line it is near its floor and the lever is loading scope (step 6b), not condensing (📖 § Router near its floor) |
 | File is structured but density unknown | Check bytes per line (`wc -c` ÷ `wc -l`): 120–150 or more is a cue to condense, not a verdict |
