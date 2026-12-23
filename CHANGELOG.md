@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.603.3
+
+**`/watch` checks the facts in a tracker reply before it is written to a client's sheet.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+- Each line that says what the system does or what was agreed is confirmed in the code, the signed document or the meeting record first. A long batch goes to several checkers, one claim each.
+
 ## 1.603.2
 
 **Teaching films made with `motion-clip` get an honest "turn now" moment, and `ai-animation` knows a second way to run Google's video model.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
