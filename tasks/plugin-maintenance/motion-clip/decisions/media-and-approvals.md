@@ -2,10 +2,10 @@
 Status: shipped in 1.406.17 (2026-10-21); Cloudflare image path verified with a real token
 Domain: plugin-maintenance / motion-clip (free media sources, approval gates)
 Gotchas (critical):
-  - SKILL.md sits at 4,994 of the 5,000 tokens re-attached after compaction; any addition needs a matching cut or a move to references/
+  - SKILL.md sits at 4,999 of the 5,000 tokens re-attached after compaction; any addition needs a matching cut or a move to references/
   - Depth Anything V2 Base/Large/Giant and FLUX.2 Klein 9B are non-commercial; only Small and Klein 4B are Apache-2.0
 Related: `../current.md` (index)
-Last updated: 2026-10-21 (approval gates, local voice, word captions, backdrops, Cloudflare images; OpenFilm dropped; round two: text, first-seconds and store checks)
+Last updated: 2026-12-24 (the 1.509.0 verify rules moved in from the index); 2026-10-21 (approval gates, local voice, word captions, backdrops, Cloudflare images; OpenFilm dropped; round two: text, first-seconds and store checks)
 -->
 
 # motion-clip: free media and approval gates
@@ -59,13 +59,14 @@ Chosen by the user from a ranked list of five (flash check left out):
 - `PRESET=app-store|google-play`: app-store `video` refuses sizes outside Apple's list and FPS over 30 and encodes `-b:v 11M -maxrate 12M -bufsize 24M -profile:v high -level 4.0`; `check` errors outside 15 to 30 s or with backdrops (2.3.4), warns when the product is off screen at 5 s, on a price or date in the story's words, and on a size outside the list. google-play: product by 10 s, over 30 s, "Best"/"Download now". SKILL.md §5's music mux moved to 256k stereo 48 kHz for everyone.
 - Contact-sheet review in four passes (design, readability, pacing, brand), parallel agents where the session can spawn them (`references/review-lenses.md`).
 - Measured: the subtitle test film (Kokoro) speaks 3.9 to 4.2 words a second and its three-word groups show 0.44 to 0.88 s; the Autorentic `say` draft line 2 is 6 words in 1.35 s. Autorentic stills byte-identical to the previous engine; its 886x1920 layout fits.
+- `verify` (1.509.0, 29/11/2026) under `PRESET=app-store` checks the muxed file against Apple's app preview rules (read on developer.apple.com/help/app-store-connect/reference/app-preview-specifications 29/11/2026: at most 500 MB, 15 to 30 s with 0.15 s slack for AAC priming, at most 30 fps, H.264, an accepted size, AAC stereo at 44.1 or 48 kHz, 256 kbps asked, under 200 only warns). A store-sized file verified without the preset warns that it was not store-checked. Google Play takes only a YouTube URL ("by entering a YouTube URL in the "preview video" field", support.google.com/googleplay/android-developer/answer/9866151; its other rules are the table row above), so its preset has no file rules. `SAFE_ZONE` margins in percent replace a platform preset at any shape (4:5 included; both set stops). A generated bad file (10 s, 60 fps, mono, 22 kHz) failed all four rules; a good one passed.
 
 **Rejected**
 - A hard error for reading time. Why not: the thresholds come from subtitle guides for long-form TV; a short promo may break them on purpose.
 - Checking text inside captured screens for prices and dates inside `check` itself. Why not: `check` stays a fast story-words linter. Since 1.478.0 (26/11/2026) `references/store-presets.md` has the session OCR each captured screen with `doc-to-md`'s `ocr_to_md.py` (Apple Vision on a Mac) and search for `RM`, currency signs and dates, then look at the sheet (the Autorentic screens show "RM 1,649.91" and due dates). See `tasks/plugin-maintenance/doc-to-md/current.md`.
 
 **Consequences**
-Two App Store questions stay open for the user per film: the engine animates still screenshots rather than recording the app, and draws a device frame; Apple's pages name neither. Nothing checks the muxed MP4 (size, audio bitrate) for a store upload.
+Two App Store questions stay open for the user per film: the engine animates still screenshots rather than recording the app, and draws a device frame; Apple's pages name neither. `verify` checks the muxed MP4 against the store rules under `PRESET=app-store` (the 1.509.0 bullet above).
 
 **Status**: committed · **Reversible**: yes
 

@@ -47,22 +47,29 @@ def clear(state, layout, margin=0.3, car=CAR):
 def move(state, direction, steer, stop, dt=0.02, car=CAR, limit=5000, rate=None, wheel=0.0):
     """Drive from state; direction +1 forward, -1 reverse; steer in radians (+ is left); stop(x, y, yaw) ends it.
 
-    rate: radians of road wheel per metre travelled, starting from the angle `wheel`. None turns the wheel instantly,
-    which makes a "turn here" cue look safer than it is: a learner at a crawl reaches full lock in about 1 m (rate 0.65).
+    rate: radians of road wheel per metre travelled, starting from the angle `wheel`; None turns the wheel instantly.
+    A learner at a crawl reaches full lock in about 1 m (rate 0.65). The next chained move() starts with the wheel
+    where this one left it: pass it wheel=angles[-1], angles being wheel_angles() given this move's own steer, rate and wheel.
     """
     x, y, yaw = state
     out = []
-    goal, steer = steer, steer if rate is None else wheel
+    angle = steer if rate is None else wheel
     for _ in range(limit):
         if rate is not None:
-            steer += max(-rate * dt, min(rate * dt, goal - steer))
+            angle += max(-rate * dt, min(rate * dt, steer - angle))
         x += direction * dt * math.cos(yaw)
         y += direction * dt * math.sin(yaw)
-        yaw += direction * dt * math.tan(steer) / car["L"]
+        yaw += direction * dt * math.tan(angle) / car["L"]
         out.append((x, y, yaw))
         if stop(x, y, yaw):
             break
     return out
+
+
+def wheel_angles(seg, steer, rate, wheel=0.0, dt=0.02):
+    """The wheel angle at each point of a move(); pass the steer, rate, wheel and dt that move() was given."""
+    turned = [rate * dt * (i + 1) for i in range(len(seg))]
+    return [wheel + max(-t, min(t, steer - wheel)) for t in turned]
 
 
 def violations(moves, layout, margin=0.3, ignore=lambda s: False, car=CAR):
@@ -70,6 +77,7 @@ def violations(moves, layout, margin=0.3, ignore=lambda s: False, car=CAR):
 
 
 def save(path, moves, steers, layout, car=CAR):
-    """moves: one list of (x, y, yaw) per numbered move; steers: the wheel angle shown during each move."""
+    """moves: one list of (x, y, yaw) per numbered move; steers: per move, the wheel angle shown, or a list of one per point (wheel_angles)."""
     assert len(moves) == len(steers)
+    assert all(len(st) == len(seg) for seg, st in zip(moves, steers) if isinstance(st, list))
     json.dump({"moves": moves, "steers": steers, "car": car, "layout": layout}, open(path, "w"))

@@ -63,3 +63,15 @@ A decision-maker who isn't in the work day to day may not remember the feature t
 ## Chat send Markdown {#chat-send-markdown}
 
 A message posted through a Chat send tool is Markdown: `**bold**` is bold, a single `*bold*` turns italic, and two plain lines with only a line break join into one paragraph (`gchat-format` § Key Rules). So a send-tool draft puts a blank line between plain lines that must stay apart, numbered items included, so the copy approved is the text that posts. `- ` bullet items are the exception: each already renders on its own line, and a blank line after every one posts as a column of white space, so they stay together under their lead line (`incidents.md#bullets-respaced-at-send`). A Chat send holds 4,000 characters, so only a draft past that is shown already split into the messages that will post, one fence each (`incidents.md#chat-length`). Write a person to notify as their exact display name (`@Full Name`): a send tool that tags people matches only that. In a busy space, a reply to a top-level post that has no thread replies yet goes as a quote reply (the send tool's `quote`, which posts it to the main feed under a quote of that post), since few people open a thread reply and an unanchored new post needs a line saying what it answers (07/12/2026: "or use reply in quote better"). A post whose thread is already running, a small space, or a sender's ask to reply in the thread keeps it in the thread; there, a reply answering one earlier message that is not the newest passes both `thread` and `quote`, so it sits under what it answers (`incidents.md#estimate-basis-no-ok`).
+
+## Options and priced choices {#options-and-priced}
+
+Lists that stay inline are, for example, what the sender did, steps, facts or offers. On a proposed change the closing ask reads like "what do u think?", since a last line asking the decider to pick ("which one u prefer?") reads as already decided.
+
+Backs: SKILL.md § What this produces (alternatives).
+
+## WhatsApp send tool {#whatsapp-send}
+
+A `message_send` draft holds at most 65,536 characters (why a quote replaces a lead-in: 📖 `incidents.md#quote-not-lead-in`). A message about several screens sends the first picture with the text and the rest as captioned replies.
+
+Backs: SKILL.md § Syntax; § Speaking for the sender (pictures of screens).

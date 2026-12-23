@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.603.4
+
+**Fixes to the two releases below: a wrong price, and a turn test that could still pass too easily.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+- `ai-animation`: a one-minute film through fal.ai costs about US$7.40, not US$5. The first figure left out the upscale, so redo any quote made from it.
+- `motion-clip`: with a learner's steering speed, each part of a manoeuvre now carries on from where the wheel was left (`wheel_angles`), and the drawn front wheels turn at that speed too. Redo a "turn now" test made on 1.603.2.
+- `motion-clip`: the plain render saves the car's position for every frame (`frames.json`), so a "now" sign can be placed exactly, and `SAMPLES=10` makes guide renders about three times faster.
+- `/watch`: a tracker line whose fact fails the check is not written; you are shown what the source says and asked again. Messages written by `casual-message` check what a setting allows as well.
+- The `motion-clip` guide for exact car moves is now short steps, each with its own section, and `casual-message`, `/watch` and the price list were tidied. Their rules are the same.
+
 ## 1.603.3
 
 **`/watch` checks the facts in a tracker reply before it is written to a client's sheet.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
@@ -7,7 +16,7 @@
 
 ## 1.603.2
 
-**Teaching films made with `motion-clip` get an honest "turn now" moment, and `ai-animation` knows a second way to run Google's video model.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+**Teaching films made with `motion-clip` get an honest "turn now" moment, and `ai-animation` knows one more way to run Google's video model.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
 - The car path tool can now turn the steering wheel at a learner's speed (`rate=` on `move()`), so a cue that only works with instant steering is caught. Films made before compute the same as they did.
 - The guide says to draw boxes and lanes to real size, to tie a "now" sign to the car's position instead of the voice, and how to render guide clips several times faster.
 - `ai-animation` lists fal.ai's price for Omni Flash 1.2 and a quicker order of work on the Flow website. Neither has been tried on a finished film yet.

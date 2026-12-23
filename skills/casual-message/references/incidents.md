@@ -96,6 +96,8 @@ Measured 18/11/2026: "which point is this assumption for?" got a four-part mappi
 
 Backs: SKILL.md § Replying to their message.
 
+The attachment is a screenshot of the screen or field the question is about. A term of the trade ("byline") is a coined name to the recipient.
+
 Measured 01/12/2026: asked "Dourr Team or a name?", the boss answered with the brand persona's name; the reply drafted to argue against it was refused, "he didnt understand what was my questions".
 
 ### Mechanism term corrected in the first line {#mechanism-term}
@@ -147,6 +149,8 @@ Measured 23/11/2026: a reply arguing the recipient had decided something came ba
 ### Another system checked before "we need to build" {#other-system-check}
 
 Backs: SKILL.md § Speaking for the sender.
+
+Another system means an integration, a vendor or the client's own tool, and what it offers is read from its docs or help centre. Our repo alone proves only our side.
 
 Measured 07/12/2026: "we should add it before launch" went out on our code alone, then "i'm not sure whether sitegiant got or not?".
 
@@ -294,7 +298,7 @@ Measured 14/12/2026: two WhatsApp group replies to a client contact opened "Hi V
 
 ### Quote instead of an "about X" lead-in {#quote-not-lead-in}
 
-Backs: SKILL.md § Syntax, the WhatsApp send paragraph.
+Backs: SKILL.md § Syntax, the WhatsApp send paragraph, and `structured-messages.md#whatsapp-send`.
 
 Measured 14/12/2026: two questions about a price photo sent minutes earlier were drafted as a greeting plus "pasal list harga ... tu" and a numbered list. The sender answered "drop the greeting", then "instead of pasal, use quote in reply". This holds even when that message is the newest. Where a picture has a text line beside it, quote the text, since quoted media shows as words only.
 
@@ -304,6 +308,8 @@ Measured 14/12/2026: two questions about a price photo sent minutes earlier were
 
 Backs: SKILL.md § Speaking for the sender.
 
+Access is set before the message goes, since a "share it first" note is read after it has gone.
+
 Measured 09/11/2026: a team message pointed at a slide deck only its owner could open, and the sender asked "i dont think the slide able to view ?".
 
 **Open to anyone, with people's data.** Ask Google signed out, headers only, so no data lands on the machine: `curl -sIL -o /dev/null -w '%{http_code} %{url_effective}'` on `https://drive.google.com/uc?export=download&id=<id>` for an uploaded file, or on `https://docs.google.com/spreadsheets/d/<id>/export?format=csv` for a Google Sheet. 200 from a `googleusercontent.com` host means anyone with the link can download it. A HEAD of the `/edit` page answers 200 either way, so it proves nothing. Measured 10/12/2026: a sender asked to post a customer data sheet's link in a client group, and the sheet and two earlier lists all downloaded signed out.
@@ -311,6 +317,8 @@ Measured 09/11/2026: a team message pointed at a slide deck only its owner could
 ### Repo file sent as a link {#repo-file-link}
 
 Backs: SKILL.md § What this produces.
+
+"Full breakdown is in the doc" is such a pointer to the sender's private workspace.
 
 Measured 07/12/2026: a task doc linked from its GitHub page drew "dont put the link", then "send file md instead".
 
@@ -322,7 +330,7 @@ Measured 07/12/2026: seven slide links came back as "can give folder instead lol
 
 ### Clause as a cropped screenshot {#clause-screenshot}
 
-Backs: SKILL.md § Speaking for the sender. Pasted clause text reads as the sender's own copy, and a whole-section crop buries the line.
+Backs: SKILL.md § Speaking for the sender. Pasted clause text reads as the sender's own copy, and a whole-section crop buries the line. The message text says in plain words what the screenshot shows.
 
 Measured 06/12/2026: "can ss instead of quote from the quotation", then "can crop more".
 

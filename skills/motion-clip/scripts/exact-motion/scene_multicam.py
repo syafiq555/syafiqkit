@@ -4,7 +4,9 @@ Run with Blender's Python (bpy), e.g.:
   $BPY scene_multicam.py -- path.json cameras.json <camera> out/ [scale]
   $BPY scene_multicam.py -- path.json cameras.json top out/ 0.4 --stills     (five check stills)
 Env: MOVES=1,2 (which numbered moves to render, default all), FRAC=0,1 (part of that range),
-     MARKS=1 (draw the trail dots and move numbers, for a diagram; leave off for restyle input).
+     MARKS=1 (draw the trail dots and move numbers, for a diagram; leave off for restyle input),
+     SAMPLES=10 (fewer render samples than Blender's default, for restyle input).
+Also writes out/frames.json: for each rendered frame its clip second "t", x, y, yaw, wheel angle and move number.
 The car is a white box hatchback with glowing headlights and red tail lights: the AI restyle uses
 them to tell the front from the back, and turned the car round in one shot before they were added.
 """
@@ -97,13 +99,14 @@ for nm, (wx, wy) in dict(rl=(0, -1), rr=(0, 1), fl=(L, -1), fr=(L, 1)).items():
     bpy.ops.mesh.primitive_cylinder_add(radius=0.33, depth=0.26, rotation=(math.pi / 2, 0, 0))
     w = bpy.context.object; w.data.materials.append(M["tyre"]); w.parent = piv; wheels[nm] = piv
 
-# frames: a short hold before each move (the wheel turns first), the move, a hold after
+# frames: a short hold before each move (one steer per move: the wheel turns here; a list per point: it turns during the move), the move, a hold after
 sc.render.fps = 30
 frames = []
 for k, (seg, st) in enumerate(zip(P["moves"], P["steers"]), start=1):
+    turn = st if isinstance(st, list) else [st] * len(seg)
     if frames:
-        frames += [(*frames[-1][:3], st, k)] * 12
-    frames += [(x, y, yaw, st, k) for (x, y, yaw) in seg[::3]]
+        frames += [(*frames[-1][:3], turn[0], k)] * 12
+    frames += [(x, y, yaw, a, k) for (x, y, yaw), a in zip(seg[::3], turn[::3])]
     frames += [frames[-1]] * 10
 for f, (x, y, yaw, st, k) in enumerate(frames, start=1):
     car.location = (x, y, 0); car.rotation_euler = (0, 0, yaw)
@@ -162,6 +165,12 @@ w.node_tree.nodes["Background"].inputs["Color"].default_value = (*srgb("#cfe8ff"
 sc.render.engine = "BLENDER_EEVEE"; sc.view_settings.view_transform = "Standard"
 sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 1080, 1920, int(SCALE * 100)
 sc.render.image_settings.file_format = "PNG"
+if os.environ.get("SAMPLES"):
+    sc.eevee.taa_render_samples = int(os.environ["SAMPLES"])
+os.makedirs(OUT, exist_ok=True)
+with open(f"{OUT}/frames.json", "w") as fh:
+    json.dump([{"frame": f, "t": round((f - sc.frame_start) / sc.render.fps, 3), "x": x, "y": y, "yaw": yaw, "steer": st, "move": k}
+               for f, (x, y, yaw, st, k) in enumerate(frames, start=1) if sc.frame_start <= f <= sc.frame_end], fh)
 if STILLS:
     for f in [sc.frame_start + int((sc.frame_end - sc.frame_start) * q) for q in (0, 0.25, 0.5, 0.75, 1)]:
         sc.frame_set(f); sc.render.filepath = f"{OUT}/still_{f:04d}.png"; bpy.ops.render.render(write_still=True)
