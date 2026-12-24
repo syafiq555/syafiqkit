@@ -129,6 +129,8 @@ Syafiq: motion graphics are a required part of UI in every project, phone includ
 
 ### Score-loop judges
 
+- [ ] 🟡 The findability test (1.607.0) has not been run end to end in its final wording: the next menu or settings-page loop is its first real run. 📖 `decisions/score-findability-test.md`
+
 `score-loop` (1.464.2) runs a retained judge beside one fresh judge each round, with judges messaging fixes to `main` mid-review. Evidence from a 12-round Autorentic design run (21/11/2026):
 - Fresh-only judges sat at 29–30/40 for 7 rounds and reversed each other's asks (a button moved up, then down; "(optional)" labels removed, then asked back).
 - With the pair, the retained judge went 31, 33, 35, 37, 38 while fresh judges stayed near 31, so the mean (~34.5) understated progress.

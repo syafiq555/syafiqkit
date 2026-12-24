@@ -118,7 +118,7 @@ Shallow UI breaks silently in loading, zero-row, one-row, error, disabled and te
 
 ## Design for people who scan
 
-One bold action per screen, rare actions in a menu, and only home, search and print work unlabelled. 📖 `references/designing-for-scanners.md` § Scanning checklist, for the rest and the progressive-disclosure traps.
+One bold action per screen, rare actions in a menu, and only home, search and print work unlabelled. People cannot find things in a menu: 📖 `../score-loop/references/findability.md` before drawing a new one or moving a page. 📖 `references/designing-for-scanners.md` § Scanning checklist, for the rest and the progressive-disclosure traps.
 
 **Passes edit wording as hard as the layout.** A first-time reader gets the fewest words they need to act correctly: what the screen already says is cut, and structure carries the rest. The fact that changes what the reader does (a deadline, a fee, who will see it, what is irreversible) stays, since cutting a consequence's only mention leaves the reader without it. 📖 `references/designing-for-scanners.md` § Words. A design diff that changed classes and no strings left the wording unedited.
 

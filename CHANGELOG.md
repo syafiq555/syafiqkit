@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.607.0
+
+**`/score-loop` can now test whether people find things in a menu.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+- Say a menu, settings page or layout is hard to find your way in and ask for a score loop. It writes about 40 everyday jobs before anything is redesigned, scores today's menu first, then has three separate judges choose where they would click.
+- About 10 of them are held back from the builder, so a menu tuned to the test shows up. On the first run a menu that found 27 of 30 found only 7 of 10 extra jobs written after the first round.
+- You get two figures, one for finding things and one for the design rubric, never one mixed score.
+- `/uiux` points to the same test before it draws a new menu or moves a page.
+- The judges are AI, so the score compares two menus. It does not predict what your staff will find: the skill offers you the same jobs to try with one or two real users.
+- Loops already running keep their rubric. Nothing needs regenerating.
+
 ## 1.606.3
 
 **`/score-loop`: judges no longer stop to ask you about a command, and they check the screen that follows Save.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
