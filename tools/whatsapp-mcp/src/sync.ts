@@ -215,6 +215,69 @@ export function deleteMessage(chat: string, id: string, log?: (line: string) => 
   return sendPayload(chat, { delete: ownKey(chat, id) }, { log, record: (store) => store.removeMessage(chat, id) })
 }
 
+export function saveFailure(message: string, warnings: string[]): SendResult {
+  const why = warnings.length ? ` (WhatsApp library said: ${warnings.slice(-3).join('; ')})` : ''
+  const beforeSending = /not synchronized|App state key|app state key/.test(message)
+  return { state: beforeSending ? 'not-sent' : 'unsure', detail: `save failed: ${message}${why}` }
+}
+
+export async function saveContact(jid: string, name: string, log: (line: string) => void = () => {}): Promise<SendResult> {
+  let outcome: SendResult = { state: 'not-sent', detail: `could not reach WhatsApp within ${CAP_MS / 1000}s` }
+  let attempted = false
+  const warnings: string[] = []
+  const ran = await withConnection(async (store, controller) => {
+    const { runListener } = await import('./listener.ts')
+    let sock: Parameters<NonNullable<Parameters<typeof runListener>[0]['onSocket']>>[0] | undefined
+    let caughtUp = false
+    let pending: ReturnType<typeof setTimeout> | undefined
+    const save = (): void => {
+      if (attempted || !sock || !caughtUp) return
+      attempted = true
+      pending = setTimeout(() => {
+        const live = sock
+        if (controller.signal.aborted || !live) return
+        outcome = { state: 'unsure', detail: 'the save was started but WhatsApp did not confirm it' }
+        const lid = store.aliasesOf(jid).find((alias) => alias.endsWith('@lid'))
+        live
+          .addOrEditContact(jid, { fullName: name, firstName: name.split(' ')[0], saveOnPrimaryAddressbook: true, ...(lid ? { lidJid: lid } : {}) } as never)
+          .then(() => {
+            outcome = { state: 'sent', detail: `${jid.split('@')[0]} saved as "${name}"` }
+            try {
+              store.renameContact(jid, name)
+            } catch (err) {
+              log(`could not rename locally: ${(err as Error).message}`)
+            }
+          })
+          .catch((err: Error) => {
+            outcome = saveFailure(err.message, warnings)
+          })
+          .finally(() => setTimeout(() => controller.abort(), SEND_SETTLE_MS))
+      }, QUIET_MS)
+    }
+    const reason = await runListener({
+      store,
+      signal: controller.signal,
+      historyMessages: 'on-demand',
+      log,
+      onWarning: (why) => {
+        warnings.push(why)
+      },
+      onSocket: (live) => {
+        sock = live
+        save()
+      },
+      onCaughtUp: () => {
+        caughtUp = true
+        save()
+      },
+    })
+    clearTimeout(pending)
+    return { ok: true, detail: reason }
+  })
+  if (ran.held || !ran.ok) return { state: 'not-sent', detail: ran.detail }
+  return outcome
+}
+
 export async function sendToSelf(text: string, log: (line: string) => void = () => {}): Promise<SyncResult> {
   const r = await sendText(SELF, text, undefined, undefined, log)
   return { ok: r.state === 'sent', detail: r.state === 'sent' ? `${r.detail}; confirm it on your phone` : r.detail }

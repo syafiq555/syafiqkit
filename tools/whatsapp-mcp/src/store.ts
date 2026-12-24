@@ -132,6 +132,11 @@ export class Store {
       .run(jid, name || null, push || null)
   }
 
+  renameContact(jid: string, name: string): void {
+    this.upsertContact(jid, name)
+    this.db.query('UPDATE chats SET name = NULL WHERE jid = ?1').run(jid)
+  }
+
   upsertAlias(lid: string, pn: string): void {
     if (!lid.endsWith('@lid') || !pn.endsWith('@s.whatsapp.net')) return
     this.db.transaction(() => {

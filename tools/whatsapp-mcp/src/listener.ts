@@ -19,6 +19,7 @@ export interface ListenerOptions {
   onUnreadable?: () => void
   onSocket?: (sock: ReturnType<typeof baileys>) => void | Promise<void>
   onUploadError?: (why: string) => void
+  onWarning?: (why: string) => void
   log: (line: string) => void
 }
 
@@ -30,6 +31,11 @@ export function uploadErrorOf(line: string): string | undefined {
   if (!host) return
   const cause = (trace?.split('\n')[0] || 'no answer (the connection failed or timed out)').replace(/(auth|token)=[^&\s"]+/g, '$1=…')
   return `${host}: ${cause.slice(0, 200)}`
+}
+
+export function warningOf(line: string): string {
+  const { msg, name, err } = JSON.parse(line) as { msg?: string; name?: string; err?: { message?: string } }
+  return [msg, name, err?.message].filter(Boolean).join(' · ').slice(0, 200)
 }
 
 function newestPerChat(messages: Loose[]): Loose[] {
@@ -66,6 +72,8 @@ export async function runListener(o: ListenerOptions): Promise<ExitReason> {
       write: (line: string) => {
         const why = uploadErrorOf(line)
         if (why) o.onUploadError?.(why)
+        const warning = warningOf(line)
+        if (warning) o.onWarning?.(warning)
       },
     },
   )

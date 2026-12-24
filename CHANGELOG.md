@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.606.0
+
+**WhatsApp can now save a contact name against a number.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+- New `contact_save_preview` and `contact_save`: you see the number, what it reads now and the new name, then approve a prompt. One contact a call, and it replaces any name the number had.
+- A linked device that lacks WhatsApp's contact sync key cannot save, and says so without changing anything.
+- Whether the name also reaches the phone's own contacts is not confirmed yet.
+
 ## 1.605.4
 
 **`/uiux`: pressing Enter in a recorded click-through now submits the form.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
