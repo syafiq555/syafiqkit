@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.605.3
+
+**`/full-done` no longer tidies the same docs twice.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+- `/full-done`: when a session changed only docs that the refresh step will rewrite, `/done`'s code simplifier is not sent out. Reviews still run.
+
 ## 1.605.2
 
 **Corrections to 1.605.0 and 1.605.1 after a review.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
