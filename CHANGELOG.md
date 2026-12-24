@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.605.4
+
+**`/uiux`: pressing Enter in a recorded click-through now submits the form.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+- A `{ "press": "Enter" }` step used to reach the page without submitting, so a sign-in or search form stayed where it was. It now submits, presses a focused button and adds a line in a text box, as a real key does.
+
 ## 1.605.3
 
 **`/full-done` no longer tidies the same docs twice.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

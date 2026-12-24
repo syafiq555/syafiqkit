@@ -78,9 +78,9 @@ export async function runStep(page, step, { width, pauseMs }) {
   if (step.press) {
     const code = KEYS[step.press];
     if (!code) return 'unknown key';
-    for (const type of ['rawKeyDown', 'keyUp']) {
-      await page.send('Input.dispatchKeyEvent', { type, key: step.press, code: step.press, windowsVirtualKeyCode: code });
-    }
+    const key = { key: step.press, code: step.press, windowsVirtualKeyCode: code };
+    await page.send('Input.dispatchKeyEvent', step.press === 'Enter' ? { type: 'keyDown', text: '\r', ...key } : { type: 'rawKeyDown', ...key });
+    await page.send('Input.dispatchKeyEvent', { type: 'keyUp', ...key });
     await sleep(pauseMs);
     return null;
   }
