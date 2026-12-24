@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.605.0
+
+**Videos and carousels for TikTok, Reels and Shorts now get a stronger opening, a rules check and a routine for after posting; `/ai-animation` plans before it spends and knows how to fix the "looks like AI" problem.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+- Openings: three are written and tested before the script. A first line a viewer could answer "duh" to is rewritten, and the main answer lands near the end.
+- No topic yet: ask for one and it looks in five places, then drops ideas any other business could have made.
+- Before posting, it tells you which AI label to switch on. A cartoon with a lifelike AI voice can still need one on Facebook and Instagram. It steers you away from "comment WORD and I'll send it", since Meta bans making people engage to get promised content.
+- After posting, it reads where viewers leave and changes one thing in the next film. It also says how many views a fair test needs: about 390 for each version to see a 10 point difference.
+- `/ai-animation` sketches the shots and lists every character, place and prop first. Say "it looks fake" or "it looks flat" and it names the fault and the one thing to change.
+- **Redo Seedance character sheets that show several angles on one page:** its guide advises against them, because the model can take the angles for different people. Use one headshot and one full body picture. Google Flow can save a character and reuse it by name; Kling takes up to four angles or a short clip.
+- New dated prices for Wan 3.0 and Kling 4.5. A Seedance draft on fal can be finished for 14 days, not 7.
+
 ## 1.604.0
 
 **`/pull-db` can test your change on a server's real rows without pulling the whole database.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

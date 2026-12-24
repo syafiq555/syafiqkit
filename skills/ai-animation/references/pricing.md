@@ -4,7 +4,7 @@
 
 Price per video = tool cost per finished minute x length + your hours x your rate.
 
-- **Tool cost** from `tools-and-prices.md`, at three generations per kept shot (`finishing.md#yield`) until your own log says otherwise, plus the one-off character sheet. On a flat plan, divide the month's cost by the videos it will really carry, not by its maximum: a quiet month still costs the plan.
+- **Tool cost** from `tools-and-prices.md`, at three generations per kept shot (`finishing.md#yield`) until your own log says otherwise, plus the one-off character pictures. On a flat plan, divide the month's cost by the videos it will really carry, not by its maximum: a quiet month still costs the plan.
 - **Hours**: writing the script and bible, generating and choosing, the edit. Your first video takes longest; log the time and use the repeat figure after it.
 - **Round up** to a figure the client can remember.
 

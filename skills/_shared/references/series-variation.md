@@ -6,6 +6,8 @@ Read before building a batch of social posts, films or tutorials (carousels, sho
 
 A batch shares a system: the brand (palette, type, logo), the platform's safe zone, the allowed claims and the voice. Everything else varies per piece, and each piece picks its own variation to show its own idea as a picture. A batch where every post has the same colour order, the same layout and the same story shape reads as a template, and viewers scroll past the second one. "There's no limit, we got a lot of variations. No need to be same. Express your creativity." (the user, 07/12/2026, after a 20-post TikTok batch built from one template was judged "not nice").
 
+No topics yet? Five places to look and two filters: 📖 `short-video.md#topics`.
+
 Before building, name for each piece the variation it takes on each axis below, and make neighbouring pieces differ on at least two. Name the system the series shares too, so variation never breaks it.
 
 ## Axes to vary

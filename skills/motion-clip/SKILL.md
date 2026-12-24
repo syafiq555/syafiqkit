@@ -24,7 +24,7 @@ Not for long teaching videos or editing shot footage. Manoeuvres, animated still
 
 ## 0. Check the tools
 
-Confirm `node -v`, `ffmpeg -version`, `python3 -c "import numpy"`, and a folder where `playwright` resolves with Chromium. If none, run `npm i playwright && npx playwright install chromium` in a scratch folder, then point `PLAYWRIGHT_DIR` at it.
+Confirm `node -v`, `ffmpeg -version`, `python3 -c "import numpy"`, and a folder where `playwright` resolves with Chromium, else run `npm i playwright && npx playwright install chromium` in a scratch folder and point `PLAYWRIGHT_DIR` at it.
 
 A voice-over, spoken captions or a depth background each need local tools for the part the brief names: 📖 `references/voice-captions-backgrounds.md#local-tools` (the setup prints the Python path, `PY` below).
 
@@ -35,11 +35,11 @@ A voice-over, spoken captions or a depth background each need local tools for th
 A personal film (anniversary, birthday, family) is `none` with full-frame `photos`: 📖 `references/premium-motion.md#photo-film` before writing the story. A film with no pictures (a logo animation, a type-only teaser) leaves out `screens` and runs on the hook, a stat and the lockup. **A feature announcement or what's-new clip in a casual register asks "real screens or drawn pieces?" in the same `AskUserQuestion`; drawn pieces means 📖 `references/illustrated-announcement.md` and no step 3 captures.**
 Make a clip folder outside any product repo with `docs/brief.md`: who is watching, the one idea to leave with, the feeling, visual rules (brand colours, fonts, what's banned, and any opening or closing card the user's own instructions require on files sent outside the team, which then go in the story table as beats rather than as options; studio credit and end card: 📖 `references/premium-motion.md#studio-credit`), a timed story table, and an "open" list. Twenty seconds fits about five beats: a hook in a few large words, the product by 3 s, two or three real actions or images of what it does, one number, then logo and call to action, built from the film's own picture (📖 `references/premium-motion.md#ending`).
 
-Every claim on screen is a true one. Sessions invent metrics in the number beat, so a number needs a citable fact (a limit in the code, a figure on the product's site, a number someone gives you) with its source written in the brief; with none, the number is dropped. A claim that stops being true while the clip circulates forces a re-render: "coming soon" or a date does when it passes. Write the call to action as it will read after launch ("on iOS and Android"); a dated line needs a stale-date note in the brief.
+Every claim on screen is true. Sessions invent metrics in the number beat, so a number needs a citable fact (a limit in the code, a figure on the product's site, a number someone gives you) with its source written in the brief; with none, the number is dropped. A claim that stops being true while the clip circulates forces a re-render: "coming soon" or a date does when it passes. Write the call to action as it will read after launch ("on iOS and Android"); a dated line needs a stale-date note in the brief.
 
-The five beats are a starting shape. Ask whether the film could belong to another company with the logo swapped; a hook, caption or number that fits any product is filler, to be replaced with something only this product can say or show. Write the answer as one line in the brief. Who is watching sets the voice: a showcase speaks from its user's side, even when the client paid for it, and a family film keeps the owner's name off screen. Voice and local-language caption rules: 📖 `references/review-lenses.md#brand`.
+The five beats are a starting shape. Ask whether the film could belong to another company with the logo swapped; a hook, caption or number that fits any product gives way to one only this product can say or show. Write the answer as one line in the brief. **A public post** (TikTok, Reels, Shorts) reads 📖 `../_shared/references/short-video.md` before the story: opening, topics, call-to-action rules, earlier posts' log. Who is watching sets the voice: a showcase speaks from its user's side, even when the client paid for it, and a family film keeps the owner's name off screen. Voice and local-language caption rules: 📖 `references/review-lenses.md#brand`.
 
-**Research before the story.** First `grep -iwE 'motion-technique|film|video|promo|launch|explainer' ~/.claude/knowledge/INDEX.md` (the user's `learn-feed` notes, if any), open up to 5 that fit (`sources/<creator>/<id>.md`), and name in the brief and your reply what you borrowed, as seen in that creator's reel. Then an agent fetches a URL per claim on how strong teams make this kind of film; without web access, it uses examples it knows and says so. An earlier film for the same client is evidence of what worked, not the structure to reuse. Starting points, lit 3D objects, batch variation: 📖 `references/brief-research.md#research`, `#three-d-objects`, `#series`. Shapes: `#shapes`. **A film teaching a physical skill researches where learners get stuck first:** `#teaching-film`.
+**Research before the story.** First `grep -iwE 'motion-technique|film|video|promo|launch|explainer' ~/.claude/knowledge/INDEX.md` (the user's `learn-feed` notes, if any), open up to 5 that fit (`sources/<creator>/<id>.md`), and name in the brief and your reply what you borrowed, as seen in that creator's reel. Then an agent fetches a URL per claim on how strong teams make this kind of film; without web access, it uses examples it knows and says so. An earlier film for the client shows what worked, not the structure to reuse. Starting points, lit 3D objects, batch variation: 📖 `references/brief-research.md#research`, `#three-d-objects`, `#series`. Shapes: `#shapes`. **A film teaching a physical skill researches where learners get stuck first:** `#teaching-film`.
 
 **A film to make strangers want a product, or one held against a studio's reel, is the travelling world** (a how-to or small announcement stays on the slower styles; 📖 `references/travelling-world.md`): reuse the brand's approved video look from its repo first (`#brand-look`), then build in layers, each approved before the next; a launch or ad film whose `story.js` is the phone-and-captions starter on `film.html` skipped this. Score from frames: 📖 `references/film-judging.md`.
 
@@ -51,7 +51,7 @@ A news-style teaching film uses `explainer` instead of a device: 📖 `reference
 
 Copy the engine, scripts and helpers into the clip folder, with `assets/` beside them (the file list and the example film: 📖 `references/story-starters.md#starters`). Copy pictures in (📖 `references/review-lenses.md#render-pitfalls`: the server serves only the clip folder).
 
-`film.html` is the engine and is not edited per film. Everything about one film lives in `story.js`: frame, colours, fonts (a `file` per brand font, or none for a system font), logo, picture size, when each picture shows and how it enters (`via: 'push'` or `'fade'`), taps, camera, captions, number scene, lockup and `showcase` (several screens at once). Each delivered film keeps its own engine copy, and an old engine ignores a newer key without an error, so an older film gets a newer key by porting that one feature into its `film.html` (📖 `references/review-lenses.md#render-pitfalls`, "Engine copies"). Wrap a story built by code first (📖 `references/review-lenses.md#render-pitfalls`).
+`film.html` is the engine and is not edited per film. Everything about one film lives in `story.js`: frame, colours, fonts (a `file` per brand font, or none for a system font), logo, picture size, when each picture shows and how it enters (`via: 'push'` or `'fade'`), taps, camera, captions, number scene, lockup and `showcase` (several screens at once). Each delivered film keeps its own engine copy, and an old engine silently ignores a newer key, so port that one feature into its `film.html` (📖 `references/review-lenses.md#render-pitfalls`, "Engine copies"). Wrap a story built by code first (📖 `references/review-lenses.md#render-pitfalls`).
 
 Every value comes from `t`, so nothing depends on timers or state between frames (`check` fails it, 📖 `references/review-lenses.md#check-warnings`). Centred text stays `align: 'center'`. Engine features (springs, one camera timeline, 3D devices, title cards): 📖 `references/story-starters.md#engine`; readable camera sizes, centring, 3D fields, title cards: 📖 `references/premium-motion.md#camera-size`, `#centring`, `#three-d`, `#title-cards`. A 3D object enters with one smooth move, then holds on a slow push-in (📖 `references/brief-research.md#three-d-objects`).
 
@@ -78,10 +78,10 @@ Collect the pictures into `assets/screens/<name>.png` (or give any path as a scr
 - **Flutter app**: a throwaway widget test with goldens (📖 `references/capture-real-ui.md`: fonts, icon fonts and the DEBUG ribbon all pass silently). Simulator screenshots signed in as a team demo account also work.
 - **Web app or website**: Playwright screenshots at the frame's viewport and `deviceScaleFactor` (table above), signed in via the suite's storageState and seeded demo user (`setup-playwright`). Fix an old build, dev overlays or fake-reading fixture names before shooting: 📖 `references/capture-web-ui.md` has the checks and how to record tap points from real buttons.
 - **A screen recording** (a phone or desktop capture of the real flow): crop the device's status bar off before use, since it carries a recording pill and the real clock (📖 `references/capture-real-ui.md#screen-recording`).
-- **Products, places, brands**: photos and logos from the brand kit, shop listing or the user. Ask for them (invented ones are false claims).
+- **Products, places, brands**: photos and logos from the brand kit, shop listing or the user (invented ones are false claims).
 - **Mood backgrounds** behind the hook or lockup only (real pictures for the product, UI and customers): free stock or `node image.mjs` (📖 `references/voice-captions-backgrounds.md#images`). The prompt goes to Cloudflare and an unreleased name cannot be taken back, so the user agrees first (unenforced).
 
-Capturing into the product repo: check `git status` first and remove only what you added afterwards (📖 `references/capture-web-ui.md`). Look at a sheet of every picture; fix fake-reading demo data (`INV-1`) at the source. Check it for private data (real emails and phone numbers, keys and tokens, notifications, other tabs and bookmarks) and hide it or reshoot. Read each picture against the film's own claim too: a real screen can carry the very thing the film says the viewer doesn't need, so crop it out (📖 `references/review-lenses.md#brand`).
+Capturing into the product repo: check `git status` first, then remove only what you added (📖 `references/capture-web-ui.md`). On a sheet of every picture, fix fake-reading demo data (`INV-1`) at the source, check for private data (real emails and phone numbers, keys and tokens, notifications, other tabs and bookmarks) and hide it or reshoot. Read each picture against the film's own claim too: a real screen can carry the very thing the film says the viewer doesn't need, so crop it out (📖 `references/review-lenses.md#brand`).
 
 ## 4. Music and sound
 
@@ -98,13 +98,13 @@ node render.mjs check 1080 1920
 This `check` measures `score.wav`'s loudness; regenerate `score.wav` each time, since a leftover one is measured as current.
 Run it with plain `python3`: `python3 -I` drops the user site-packages where numpy lives. `music.mood` matches the brief's feeling (📖 `references/real-track.md#generated-bed`: the three moods).
 
-**A real track** gives a genuinely different sound. Check licence and Content ID before the user downloads it (📖 `references/real-track.md`, which also covers the drop cut and the README entry).
+**A real track** sounds genuinely different. Check licence and Content ID before the user downloads it (📖 `references/real-track.md`, which also covers the drop cut and the README entry).
 
-You cannot hear the result. Check what you can (the beat's start on the waveform, the loudness figure, no clipping) and say a human ear is still needed.
+You cannot hear the result: check the beat's start on the waveform, the loudness and clipping, and say a human ear is still needed.
 
 ## 5. Review and render
 
-Start with the automatic check, once per size you will deliver:
+Start with the automatic check, once per delivered size:
 
 ```
 node render.mjs check 1080 1920
@@ -113,13 +113,13 @@ node render.mjs check 1080 1920
 A pass says the film is consistent, not good (📖 `references/review-lenses.md#check-warnings` lists what fails and what warns).
 **A film for TikTok, Reels or Shorts is checked with that platform's preset.** Fix a flagged line in the story; without the preset (or `SAFE_ZONE`), `check` does not measure its overlay zones (the `PRESET` names, the `SAFE_ZONE` alternative and the TikTok fix order: 📖 `references/review-lenses.md#check-failures`). "Fill the frame" means pictures and colour below y 1260, with text kept out of it. Before placing or redrawing a screen, enlarging one into the bottom band or drawing a ring, 📖 `references/review-lenses.md#screens-and-rings`.
 
-Then render one still per beat and tile them into a contact sheet (a run with `STORY=<file>` prints its own stills folder; glob that one):
+Then tile one still per beat into a contact sheet (`STORY=<file>` prints its own stills folder; glob that one):
 
 ```
 ffmpeg -pattern_type glob -i 'out/stills/1080x1920_*.png' -vf "scale=270:-1,tile=6x2:padding=8" -frames:v 1 out/contact_9x16.png
 ```
 
-One sheet per size (change `1080x1920` in the glob): frames of different shapes distort when tiled, and a clean vertical cut says nothing about the square one. Review the sheets four times, one lens per pass, because a film reviewed only by the agent that made it is unreviewed: design, readability, pacing, brand (📖 `references/review-lenses.md` has each lens's questions). Merge, fix the worst three problems and re-render the sheet. A builder agent cannot spawn the lens agents, so its own look at the sheet is not this review: it reports the sheet paths, and the dispatching session runs the four lenses (with `impeccable` critique and `emil-review-animations` on the story; 📖 `references/review-lenses.md` intro).
+One sheet per size (change `1080x1920` in the glob): mixed shapes distort when tiled, and a clean vertical cut proves nothing about the square one. Review the sheets four times, one lens per pass: design, readability, pacing, brand (📖 `references/review-lenses.md` has each lens's questions). Fix the worst three problems and re-render the sheet. The maker's own look is not this review, and a builder agent cannot spawn the lens agents: it reports the sheet paths, and the dispatching session runs the four lenses (with `impeccable` critique and `emil-review-animations` on the story; 📖 `references/review-lenses.md` intro).
 
 Full renders take minutes: once pictures, voice and a first `score.wav` exist (§4), send the draft and review page together and render in full after a yes.
 
@@ -130,7 +130,7 @@ PRESET=tiktok node render.mjs review 1080 1920      # after check; same PRESET a
 
 The review page (`out/review_1080x1920.html`; a run with `STORY=story_ms.js` writes `out/review_story_ms_1080x1920.html` and `out/draft_story_ms_1080x1920.mp4`, so language cuts keep separate files) is what the user or client sees, apart from your four lenses (📖 `references/review-lenses.md#review-page` for its contents; `#approval-gates` for why).
 
-Then render the videos (1.5 to 3 minutes each for 20 s; run in the background, plugged in, each command prefixed with `caffeinate -dims` so the display and system stay awake):
+Then render the videos (1.5 to 3 minutes each for 20 s; in the background, plugged in, each prefixed with `caffeinate -dims` against sleep):
 
 | Format | Size | Command |
 |---|---|---|
@@ -150,4 +150,4 @@ Then run `node render.mjs verify 1080 1920 out/clip_9x16_music.mp4` on each muxe
 
 ## 6. Deliver
 
-Send the MP4s, the contact sheet and a cover per shape (`PLAYWRIGHT_DIR=<dir> node <skill>/scripts/cover.mjs`, 📖 `references/deliver.md#cover`), keep the silent versions beside the ones with music, and make a share copy of each one under 30 MB (📖 `references/deliver.md#share-copy` for the encode command). Then write a clip-folder README with the capture and render commands (with a voice: provider, voice and model; a key in a shared README cannot be taken back, so none goes in; unenforced). List what needs a person: the call to action, the music if the generated one isn't good enough, a listen to the voice, any generated background, and any demo names marketing wants changed.
+Send the MP4s, contact sheet and a cover per shape (`PLAYWRIGHT_DIR=<dir> node <skill>/scripts/cover.mjs`, 📖 `references/deliver.md#cover`), keep the silent versions beside the ones with music, and make a share copy of each one under 30 MB (📖 `references/deliver.md#share-copy` for the encode command). Write a clip-folder README with the capture and render commands (with a voice: provider, voice and model; a key in a shared README cannot be taken back, so none goes in; unenforced). List what needs a person: the call to action, the music if the generated one isn't good enough, a listen to the voice, any generated background, demo names marketing wants changed, and a public post's AI label and follow-up figures (📖 `../_shared/references/short-video.md#rules`).

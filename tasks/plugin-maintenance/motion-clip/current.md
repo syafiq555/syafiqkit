@@ -112,6 +112,20 @@ Chosen: an opt-in `announce` beat in `film.html` (pieces `card`, `tabs`, `tag`, 
 
 **Status**: committed · **Reversible**: yes
 
+### D-short-video-reference: one shared page for public posts, read by three skills [committed] · 2026-12-24
+
+`skills/_shared/references/short-video.md` holds openings, topics, platform rules and the after-posting routine for `motion-clip`, `ai-animation` and `carousel-builder`, so a rule has one home. Source: 89 posts from viralish and tudormorari.ai, filed as 32 notes in the knowledge store, each claim checked against vendor or platform pages on 24/12/2026.
+
+| Claim from the feeds | What the check found |
+|---|---|
+| 90% retention at 6 s is the top 1%; 1,000 views pick a winner | No source; the page gives sample sizes instead |
+| Hold the answer to the very end | Kept as "near the end", with the stake clear by 6 s |
+| Comment WORD to get it | Against Meta's spam policy on gating |
+| Character sheet as a video; nine angles | Kling documents a clip or up to 4 pictures; BytePlus advises against multi-view sheets on Seedance, which also corrected our own older text |
+| 3D blockout before every hard shot | fal documents it; his own demo came out better without it on a simple shot |
+
+Score loop: 11, 15, 16 of 20 (fresh sonnet judges, target 18 not met at the three-round cap); the last five defects were fixed after round 3 and not re-scored. Headless haiku: `ai-animation` opened neither page until § 4 made reading them the first step, then opened both. Untested here: Flow saved characters, the Seedance blockout, `clip_on_twos` on a real clip, Wan 3.0 and Kling 4.5.
+
 ### D-video-provider: MAGI-2 stays the AI video route; Meta Muse not added [committed] · 2026-12-17
 
 **Problem**: Meta launched Muse Video 2 and Muse Image 2 on its Model API (16/12/2026 per news reports; Meta's pages give no date). Syafiq asked whether it is cheaper than MAGI-2 and should be wired in.
