@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.605.2
+
+**Corrections to 1.605.0 and 1.605.1 after a review.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+- `/ai-animation`: Seedance 2.5 on fal no longer needs an access request (US endpoints), so it is open to try. The "approved pictures only" rule now leaves out the last frame you chain from and the 30 second test, and a film already under way keeps its file names.
+- `/motion-clip`: three steps shortened in 1.605.0 say again what to do: render one still per beat before tiling the sheet, merge the four review lists before fixing the worst three, and ask for photos and logos.
+- `/learn-feed`: a claim that will change a skill is read on its own page first, and slides whose text types itself in are read from their last frame.
+
 ## 1.605.1
 
 **`/ai-animation` keeps a film's plan in files, so another session can carry on with it.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

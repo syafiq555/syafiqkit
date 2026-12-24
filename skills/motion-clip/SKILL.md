@@ -51,7 +51,7 @@ A news-style teaching film uses `explainer` instead of a device: 📖 `reference
 
 Copy the engine, scripts and helpers into the clip folder, with `assets/` beside them (the file list and the example film: 📖 `references/story-starters.md#starters`). Copy pictures in (📖 `references/review-lenses.md#render-pitfalls`: the server serves only the clip folder).
 
-`film.html` is the engine and is not edited per film. Everything about one film lives in `story.js`: frame, colours, fonts (a `file` per brand font, or none for a system font), logo, picture size, when each picture shows and how it enters (`via: 'push'` or `'fade'`), taps, camera, captions, number scene, lockup and `showcase` (several screens at once). Each delivered film keeps its own engine copy, and an old engine silently ignores a newer key, so port that one feature into its `film.html` (📖 `references/review-lenses.md#render-pitfalls`, "Engine copies"). Wrap a story built by code first (📖 `references/review-lenses.md#render-pitfalls`).
+`film.html` is the engine and is not edited per film. Everything about one film lives in `story.js`: frame, colours, fonts (a `file` per brand font, or none for a system font), logo, picture size, when each picture shows and how it enters (`via: 'push'` or `'fade'`), taps, camera, captions, number scene, lockup and `showcase` (several screens at once). Each delivered film keeps its own engine copy, and an old engine silently ignores a newer key, so an older film gets one by porting that feature into its own `film.html` (📖 `references/review-lenses.md#render-pitfalls`, "Engine copies"; a story built by code is wrapped first, same section).
 
 Every value comes from `t`, so nothing depends on timers or state between frames (`check` fails it, 📖 `references/review-lenses.md#check-warnings`). Centred text stays `align: 'center'`. Engine features (springs, one camera timeline, 3D devices, title cards): 📖 `references/story-starters.md#engine`; readable camera sizes, centring, 3D fields, title cards: 📖 `references/premium-motion.md#camera-size`, `#centring`, `#three-d`, `#title-cards`. A 3D object enters with one smooth move, then holds on a slow push-in (📖 `references/brief-research.md#three-d-objects`).
 
@@ -78,7 +78,7 @@ Collect the pictures into `assets/screens/<name>.png` (or give any path as a scr
 - **Flutter app**: a throwaway widget test with goldens (📖 `references/capture-real-ui.md`: fonts, icon fonts and the DEBUG ribbon all pass silently). Simulator screenshots signed in as a team demo account also work.
 - **Web app or website**: Playwright screenshots at the frame's viewport and `deviceScaleFactor` (table above), signed in via the suite's storageState and seeded demo user (`setup-playwright`). Fix an old build, dev overlays or fake-reading fixture names before shooting: 📖 `references/capture-web-ui.md` has the checks and how to record tap points from real buttons.
 - **A screen recording** (a phone or desktop capture of the real flow): crop the device's status bar off before use, since it carries a recording pill and the real clock (📖 `references/capture-real-ui.md#screen-recording`).
-- **Products, places, brands**: photos and logos from the brand kit, shop listing or the user (invented ones are false claims).
+- **Products, places, brands**: photos and logos from the brand kit, shop listing or the user. Ask for them (invented ones are false claims).
 - **Mood backgrounds** behind the hook or lockup only (real pictures for the product, UI and customers): free stock or `node image.mjs` (📖 `references/voice-captions-backgrounds.md#images`). The prompt goes to Cloudflare and an unreleased name cannot be taken back, so the user agrees first (unenforced).
 
 Capturing into the product repo: check `git status` first, then remove only what you added (📖 `references/capture-web-ui.md`). On a sheet of every picture, fix fake-reading demo data (`INV-1`) at the source, check for private data (real emails and phone numbers, keys and tokens, notifications, other tabs and bookmarks) and hide it or reshoot. Read each picture against the film's own claim too: a real screen can carry the very thing the film says the viewer doesn't need, so crop it out (📖 `references/review-lenses.md#brand`).
@@ -95,7 +95,7 @@ ffmpeg -i score_raw.wav -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -y score.wav
 node render.mjs check 1080 1920
 ```
 
-This `check` measures `score.wav`'s loudness; regenerate `score.wav` each time, since a leftover one is measured as current.
+This `check` measures `score.wav`'s loudness; regenerate it each time, since a leftover one passes as current.
 Run it with plain `python3`: `python3 -I` drops the user site-packages where numpy lives. `music.mood` matches the brief's feeling (📖 `references/real-track.md#generated-bed`: the three moods).
 
 **A real track** sounds genuinely different. Check licence and Content ID before the user downloads it (📖 `references/real-track.md`, which also covers the drop cut and the README entry).
@@ -113,13 +113,13 @@ node render.mjs check 1080 1920
 A pass says the film is consistent, not good (📖 `references/review-lenses.md#check-warnings` lists what fails and what warns).
 **A film for TikTok, Reels or Shorts is checked with that platform's preset.** Fix a flagged line in the story; without the preset (or `SAFE_ZONE`), `check` does not measure its overlay zones (the `PRESET` names, the `SAFE_ZONE` alternative and the TikTok fix order: 📖 `references/review-lenses.md#check-failures`). "Fill the frame" means pictures and colour below y 1260, with text kept out of it. Before placing or redrawing a screen, enlarging one into the bottom band or drawing a ring, 📖 `references/review-lenses.md#screens-and-rings`.
 
-Then tile one still per beat into a contact sheet (`STORY=<file>` prints its own stills folder; glob that one):
+Then render one still per beat (`stills`) and tile them into a contact sheet (`STORY=<file>` prints its own stills folder; glob that one):
 
 ```
 ffmpeg -pattern_type glob -i 'out/stills/1080x1920_*.png' -vf "scale=270:-1,tile=6x2:padding=8" -frames:v 1 out/contact_9x16.png
 ```
 
-One sheet per size (change `1080x1920` in the glob): mixed shapes distort when tiled, and a clean vertical cut proves nothing about the square one. Review the sheets four times, one lens per pass: design, readability, pacing, brand (📖 `references/review-lenses.md` has each lens's questions). Fix the worst three problems and re-render the sheet. The maker's own look is not this review, and a builder agent cannot spawn the lens agents: it reports the sheet paths, and the dispatching session runs the four lenses (with `impeccable` critique and `emil-review-animations` on the story; 📖 `references/review-lenses.md` intro).
+One sheet per size (change `1080x1920` in the glob): mixed shapes distort when tiled, and a clean vertical cut proves nothing about the square one. Review the sheets four times, one lens per pass: design, readability, pacing, brand (📖 `references/review-lenses.md` has each lens's questions). Merge the four lists, fix the worst three problems overall and re-render the sheet. One look by the maker is not this review, and a builder agent cannot spawn the lens agents: it reports the sheet paths, and the dispatching session runs the four lenses (with `impeccable` critique and `emil-review-animations` on the story).
 
 Full renders take minutes: once pictures, voice and a first `score.wav` exist (§4), send the draft and review page together and render in full after a yes.
 

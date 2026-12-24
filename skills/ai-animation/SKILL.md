@@ -30,7 +30,7 @@ Before the first paid video, make one 30 s scene and look at it at phone size. F
 
 1. Write the script and voice, shaped for a short explainer (📖 `references/prompt-recipe.md#story`), with three openings tried against the four checks and the winner named.
 2. Sketch the panels on the script's phrases, drop any that changes nothing, and mark each one simple or hard.
-3. List every character, place and prop by name with the panels it appears in; each place and prop gets one approved picture, and each character its set (`references/prompt-recipe.md#bible`), before any video credit.
+3. List every character, place and prop by name with the panels it appears in; each gets its approved pictures (a character's set: `references/prompt-recipe.md#bible`) before any video credit.
 4. Write the prompts: 📖 `references/prompt-recipe.md` for prompt order, the bible and character pictures, the shot list, camera, chaining and exclusions; for a transformation, a loop, a hidden cut or a drawn character in real footage, 📖 `references/plan-and-look.md#shots`.
 
 ## 5. Generate cheap, finish once

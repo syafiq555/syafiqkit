@@ -29,10 +29,9 @@ Read 21/12/2026 from https://support.google.com/flow/answer/16526234 (Google's c
 ### Cheapest route {#flow-cheapest}
 
 - Keep each clip at 360p and 10 s or less, so its upscale is free.
-- A finished minute is six 10 s clips; at three generations per kept clip (`finishing.md#yield`) that is about 180 credits, so Plus's 200 monthly credits cover about one finished minute, or about 9 if the daily 50 also arrive on the plan (unconfirmed, see below) and you generate on most days.
+- A finished minute is six 10 s clips; at three generations per kept clip (`finishing.md#yield`) that is about 180 credits, so Plus's 200 monthly credits cover about one finished minute, or about 9 if the daily 50 also arrive on the plan and you generate on most days. That was not seen on a paid plan, so check the balance before promising more than one.
 - Character pictures cost no video credits.
 - The 720p upscale of a 360p clip is clearly sharper and good enough for a phone, and the balance did not move after downloading it (22/12/2026).
-- Whether the daily 50 still arrives on a paid plan was not seen; without it Plus's 200 credits carry one to two finished minutes, so check the balance before promising more.
 - If the 360p upscale is not sharp enough, fall back to generating at 720p: about 540 credits a finished minute, so Plus carries about 3 finished minutes and Pro (RM97.90, about 2,500 credits with the daily ones) about 4.5. Re-check the price list against this before quoting more than Plus carries.
 
 ### Through an API {#flow-api}
@@ -57,7 +56,7 @@ Read 21/12/2026 from https://support.google.com/flow/answer/16526234 (Google's c
 ## Seedance 2.5 (ByteDance) {#seedance}
 
 - **What it adds**: one take up to 30 s with a timed shot list inside the prompt, up to 30 reference images, 10 videos and 10 audio clips, extension from a clip's last 30 s up to 120 s, native audio (Malay among its listed languages), a 480p draft mode, first and last frame control, and a 3D blockout as a reference whose paths and camera it keeps (https://fal.ai/seedance-2.5, read 21/12/2026; vendor claims, untested here).
-- **fal**: Seedance 2.5 is early access there, and its terms say you serve business customers only and pass an `end_user_id` (https://fal.ai/models/bytedance/seedance-2.5/pricing, read 21/12/2026). Listed per second: 480p US$0.2205, 720p US$0.473, 1080p US$1.164; Flash 480p US$0.1345, 720p US$0.3024.
+- **fal**: the US endpoints (`bytedance/seedance-2.5/us/...`) need no access request and take companies in any country (https://fal.ai/seedance-2.5, read 24/12/2026). The other endpoints' terms, read 21/12/2026, said business customers only with an `end_user_id` (https://fal.ai/models/bytedance/seedance-2.5/pricing), so read the terms before client work. Listed per second: 480p US$0.2205, 720p US$0.473, 1080p US$1.164; Flash 480p US$0.1345, 720p US$0.3024.
 - **Segmind**: no waitlist, US$0.1065 a second at 480p and US$0.2389 at 720p; a tester's five clips billed within 0.7% of that, and each response carries an `x-cost` header with the exact charge (https://blog.segmind.com/seedance-2-5-api-pricing-5-clips-tested-real-costs/, read 21/12/2026). Failed validation costs nothing.
 - **Seedance 2.0 on fal** (no waitlist): 720p US$0.30, 1080p US$0.68 a second, 4 to 15 s clips (https://fal.ai/models/bytedance/seedance-2.0/image-to-video, read 21/12/2026).
 - A Seedance 2.6 appears in BytePlus's docs menu and invideo's model list (21/12/2026); not priced here yet.
@@ -75,4 +74,4 @@ Read 21/12/2026 from https://support.google.com/flow/answer/16526234 (Google's c
 
 ## Voice {#voice}
 
-Narration is a separate track, never the video model's speech. ElevenLabs Starter (US$6 a month, first month US$1, commercial use; https://elevenlabs.io/pricing) with `eleven_multilingual_v2` read a Malay script cleanly through the API on 13/12/2026; free Malay voices failed a native listener and carry no confirmed commercial licence. The routes and settings: `../../motion-clip/references/voice-captions-backgrounds.md#voice`. Have whoever owns the client relationship listen to the first line before generating the rest, so a voice they reject costs one line.
+Narration is a separate track, not the video model's speech, unless the test in SKILL.md § 3 proved that speech good enough. ElevenLabs Starter (US$6 a month, first month US$1, commercial use; https://elevenlabs.io/pricing) with `eleven_multilingual_v2` read a Malay script cleanly through the API on 13/12/2026; free Malay voices failed a native listener and carry no confirmed commercial licence. The routes and settings: `../../motion-clip/references/voice-captions-backgrounds.md#voice`. Have whoever owns the client relationship listen to the first line before generating the rest, so a voice they reject costs one line.

@@ -1,5 +1,5 @@
 <!--LLM-CONTEXT
-Status: in use; newest work is exact-motion's learner steering speed (1.603.2, corrected in 1.603.4; § Files). Open work is listed in § Next Steps.
+Status: in use; newest work is the shared page for public posts (1.605.0, D-short-video-reference) and exact-motion's learner steering speed (1.603.2, corrected in 1.603.4; § Files). Open work is listed in § Next Steps.
 Domain: plugin-maintenance / motion-clip skill; not here: how skills are authored and verified to fire → skill-authoring/
 Gotchas (critical; full list in ## Critical Gotchas below):
   - A trigger test only means something in a session started after the skill was written
@@ -114,7 +114,7 @@ Chosen: an opt-in `announce` beat in `film.html` (pieces `card`, `tabs`, `tag`, 
 
 ### D-short-video-reference: one shared page for public posts, read by three skills [committed] · 2026-12-24
 
-`skills/_shared/references/short-video.md` holds openings, topics, platform rules and the after-posting routine for `motion-clip`, `ai-animation` and `carousel-builder`, so a rule has one home. Source: 89 posts from viralish and tudormorari.ai, filed as 32 notes in the knowledge store, each claim checked against vendor or platform pages on 24/12/2026.
+`skills/_shared/references/short-video.md` holds openings, topics, platform rules and the after-posting routine for `motion-clip`, `ai-animation` and `carousel-builder`, so a rule has one home. Source: 89 posts from viralish and tudormorari.ai, filed as 33 notes in the knowledge store, each claim checked against vendor or platform pages on 24/12/2026.
 
 | Claim from the feeds | What the check found |
 |---|---|
@@ -124,7 +124,7 @@ Chosen: an opt-in `announce` beat in `film.html` (pieces `card`, `tabs`, `tag`, 
 | Character sheet as a video; nine angles | Kling documents a clip or up to 4 pictures; BytePlus advises against multi-view sheets on Seedance, which also corrected our own older text |
 | 3D blockout before every hard shot | fal documents it; his own demo came out better without it on a simple shot |
 
-Score loop: 11, 15, 16 of 20 (fresh sonnet judges, target 18 not met at the three-round cap); the last five defects were fixed after round 3 and not re-scored. Headless haiku: `ai-animation` opened neither page until § 4 made reading them the first step, then opened both. Untested here: Flow saved characters, the Seedance blockout, `clip_on_twos` on a real clip, Wan 3.0 and Kling 4.5.
+Score loop: 11, 15, 16 of 20 (fresh sonnet judges, target 18 not met at the three-round cap); the last five defects were fixed after round 3 and not re-scored. Headless haiku: `ai-animation` opened neither page until § 4 made reading them the first step, then opened both. 1.605.1 adds the film's plan as four files (bible, shots, assets, takes) with `_approved` in a picture's name; his eight separate agents were left out, since in his own walkthrough they are one chat. What is untested is in § Next Steps.
 
 ### D-video-provider: MAGI-2 stays the AI video route; Meta Muse not added [committed] · 2026-12-17
 
@@ -174,7 +174,7 @@ Engine and story file, music cues, OpenFilm checks, voice-over, the HyperFrames 
 
 ## Last Session
 
-- 24/12/2026 (1.603.4): the learner-speed cue test checked by two code reviews, a Blender render and a fresh Haiku session that followed the guide to a working sweep.
+- 24/12/2026 (1.605.0 and 1.605.1): openings, platform rules and after-posting shared by three skills, checked by three judges and four headless Haiku runs.
 
 ---
 
@@ -195,6 +195,7 @@ Scores (fresh judge each round): 14, 15, 17, 18. Round 3 added two readings (con
 - [ ] 🔴 Trigger test in a session started after the upgrades ship ("make a launch clip for X" or "make a promo video for <product>", without the skill name)
 
 ### Next build
+- [ ] 🟡 Not run for 1.605.0 and 1.605.1 (D-short-video-reference), each to be tried on the next real film: Flow saved characters, the Seedance 3D blockout, holding frames on twos on a real clip, Wan 3.0, Kling 4.5
 - [ ] 🟡 If teaching films continue: a `sign` key in `voice_cut.py` that switches a "now" sign on from `frames.json` (today it is drawn by hand or through `controls_panel.py`'s `cap`), and a `sweep_cue.py` that varies start point, lane width and steering speed and prints what clears
 - [ ] 🟡 Illustrated announcement gaps from round 4 (14 and 12 of 20): the 9:16 frame leaves empty bands above and below (a vertical stack layout), no photo sample in the starter, `labels` is self-declared so a placeholder listed there passes. Not these gaps: 1.578.21 built, from the `/done` motion and simplify reviews, confetti burst and fall, `drift`, per-key `snap`, ease-out exits and shared drawing helpers; not re-judged
 - [ ] 🟡 Illustrated announcement round-4 asks, not proven either way: the "You" tab clipped in the opening close-up; a duplicate 0 and 0.8 s frame; the closing counter scene mostly an empty field; a `source` that only has to be non-empty.

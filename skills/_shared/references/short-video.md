@@ -58,7 +58,7 @@ Label when unsure. An unlabelled realistic film can be removed or restricted. On
 
 ## After posting {#after-posting}
 
-A film is finished when its numbers have changed the next one, so a new script starts by reading the log's last few lines.
+Each film's numbers change the next one, so a new script starts by reading the log's last few lines.
 
 1. **After a few days, note four figures** for each post in the project's posting log (its marketing task doc, else a `posts.md` beside the films): views, average watch time, the share who finished, and shares. TikTok says it predicts finishing, skipping, time spent, sharing and following, and names no top signal.
 2. **Find the second where viewers leave** on the retention graph, open the film at that second, and write down what is on screen. One drop usually has one cause: a slow introduction, an answer given too early, a repeated point, a logo card.

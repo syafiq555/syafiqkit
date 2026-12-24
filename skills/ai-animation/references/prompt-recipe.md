@@ -6,7 +6,7 @@ Sources, read 21/12/2026 unless marked: fal's Seedance 2.5 guide (https://fal.ai
 
 The opening's checks, where the answer goes and the close: 📖 `../../_shared/references/short-video.md#opening`. TikTok's own guidance is older than a year but still the only primary source (Creative Codes, May 2023, https://ads.tiktok.com/business/library/Creative_Codes_May_2023.pdf; ad studies, not organic explainers):
 
-- Make the stake clear within the first 6 seconds (the answer itself lands near the end); a suspense or question opener ("Kenapa ramai gagal kat bukit?") is the shape its studies favour.
+- A suspense or question opener ("Kenapa ramai gagal kat bukit?") is the shape its studies favour.
 - Fast scene changes early.
 - Ranking counts finish rate as well as watch time (TikTok newsroom, 18/03/2024, https://newsroom.tiktok.com/introducing-the-new-creator-rewards-program), so cut anything the ending does not need.
 
@@ -20,7 +20,7 @@ Words that pull a cartoon toward photoreal, from Google's own lists: "cinematic 
 
 ## The bible: one style paragraph, one set of character pictures {#bible}
 
-Write one paragraph that fixes the world and paste it word for word into every prompt: the medium, palette, lighting ("warm night street, glowing shop signs, volumetric light"), each character's named features, and the place. With character pictures attached, name only 2 or 3 fixed features (hair, outfit colours, vehicle); a text-only run spells out the face too.
+Write one paragraph that fixes the world and paste it word for word into every prompt: the medium, palette, lighting ("warm night street, glowing shop signs, volumetric light"), each character's named features, and the place. With character pictures attached, name only 2 or 3 fixed features (hair, outfit colours, vehicle), tied to the picture's tag and under the same label in every prompt, since a long face description beside a reference gives the model two answers (Seedance's guide asks for 2 or 3; Google wants words that complement the picture). A text-only run spells out the face too.
 
 **Text alone does not hold a face.** A 13-clip benchmark gave Kling a 70-word description of a woman and got "a consistent, well-lit, believable woman. She just wasn't the same woman", while every clip made from her reference photos kept her (https://dev.to/ref_vid/we-checked-13-ai-video-clips-from-7-models-frame-by-frame-words-alone-gave-us-a-different-woman-11h4, 17/12/2026; one judge). invideo calls consistency re-rolls the biggest credit drain and locked a character in about 5 image generations, about US$9.78 (https://invideo.io/faq/what-percentage-of-ai-generated-video-clips-are-actually/, 27/07/2026). So for a recurring character, make the **character pictures** first, always a face close-up and a full body on a plain grey background, plus one still of the main location. How many angles to add depends on the tool (table below): Kling wants them, Seedance is confused by them. Feed them as references (Seedance `@Image1`, one job per image: "@Image1 controls only the pakcik's face, @Image2 only his outfit"; Flow a saved character, or "ingredients", up to 3, where extra angles go on one combined image). Whether a Flow start frame and ingredients work together is untested: if they clash, re-anchor each clip from the character pictures rather than chaining last frames. A text-only series is the fallback when references are refused or unavailable, and its 30 s test must show the character holding across clips.
 
@@ -33,8 +33,6 @@ Write one paragraph that fixes the world and paste it word for word into every p
 | Seedance | Two separate pictures, a headshot and a full body, plus one scene picture. **No turnaround or multi-view sheet**: "the model may easily identify them as multiple different subjects", which brings drift and twins. A person in a reference video can also be named as a subject (https://docs.byteplus.com/docs/en/modelark/seedance-2-0-prompt-guide.md, written for 2.0) |
 
 A clip of the character turning and reacting on plain grey is an AI animator's favourite sheet. On Kling it is a documented input; on Seedance it is possible, so try it beside the two stills once before relying on it. No side-by-side test was found.
-
-**Keep describing the character, briefly.** Seedance's guide wants 2 or 3 fixed features (clothing, hair) tied to the picture's tag, the same label in every prompt; Google wants the words to complement the picture, never contradict it. A long face description next to a reference gives the model two answers.
 
 Seedance 2.5 refuses photoreal people as references (`content_policy_violation`, same benchmark); drawn characters are accepted.
 
@@ -61,7 +59,7 @@ Sound in its own sentence (Google), ambience and effects only; narration is a se
 
 ## Leave out of the prompt {#leave-out}
 
-- **Text that must read correctly.** Subtitles, labels, signs and the logo go on in the edit, where they are exact (SKILL.md: "the edit adds everything that must be exact (words, labels, logo, voice)"); the model draws pictures, not copy.
+- **Text that must read correctly.** Subtitles, labels, signs and the logo go on in the edit, where they are exact.
 - **Negatives: test per model.** Runway and Google say "no X" is unsupported or backfires and want unwanted things listed as nouns in a negative field ("subtitles, captions, background music, watermark"); Seedance, Kling and Pika accept a closing constraint line ("No cuts, no slow motion, no music, no text."). Write it the target model's way.
 - **A crowded take.** Keep the cast to about five subjects and describe props without exact counts: models "are not sensitive to numbers" (Kling).
 

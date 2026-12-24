@@ -19,7 +19,7 @@ Craft from an AI animator's feed (tudormorari.ai, read 24/12/2026), kept where a
 | `assets.md` | Every character, place and prop, its panels, its picture's file name |
 | `takes.md` | Every generation: panel, prompt, cost, kept or why not (the generation log in SKILL.md § 5) |
 
-A picture the user or client has agreed to gets `_approved` in its file name, and only approved pictures go into a video prompt.
+A picture the user or client has agreed to gets `_approved` in its file name, and the character, place and prop references in a video prompt come from those. Two pictures need no approval: a chained last frame, checked against the approved set instead, and anything in the 30 s test (SKILL.md § 3). A film already under way keeps its file names.
 
 One session can do every step in order. Separate agents per role (one animator runs eight) earn their cost only on a long film with several shots in progress at once.
 
@@ -27,9 +27,8 @@ Then the prompts: `prompt-recipe.md`.
 
 ## Rehearse only the hard shots {#rehearsal}
 
-A plain grey 3D version of the shot, with the camera already moving, can steer the final clip. fal documents it for Seedance 2.5: a coarse blockout fixes paths, entrances, camera and cut points, and each shape is mapped in the prompt to what it stands for; a fine one is re-rendered with new materials (https://fal.ai/seedance-2.5). For Flow and MAGI-2 the same idea is the plain render and restyle: 📖 `../../motion-clip/references/exact-motion-restyle.md`.
-
-**Which one:** on a Seedance job, a camera path or a fixed order of actions takes the blockout (documented, untested here). On Flow, simplify the camera to one named move first, and use the plain render and restyle when that fails. An object whose own path must be exact (a car through a test manoeuvre) takes the plain render and restyle on either job, which is proven here. Every other shot takes neither: in the animator's own 20-minute walkthrough the take without the blockout came out better, "simple enough to not need" one. A blockout with several cuts in it also made the model morph at the cuts, so rehearse one shot at a time.
+A plain grey 3D version of the shot, with the camera already moving, can steer the final clip. fal documents it for Seedance 2.5: a coarse blockout fixes paths, entrances, camera and cut points, and each shape is mapped in the prompt to what it stands for; a fine one is re-rendered with new materials (https://fal.ai/seedance-2.5).
+**Which one:** on a Seedance job, a camera path or a fixed order of actions takes the blockout (documented, untested here). On Flow, simplify the camera to one named move first, and use the plain render and restyle (📖 `../../motion-clip/references/exact-motion-restyle.md`) when that fails. An object whose own path must be exact (a car through a test manoeuvre) takes the plain render and restyle on either job, which is proven here. Every other shot takes neither: in the animator's own 20-minute walkthrough the take without the blockout came out better, "simple enough to not need" one. A blockout with several cuts in it also made the model morph at the cuts, so rehearse one shot at a time.
 
 Claude can build the scene with Blender's Python directly. The usual connector (https://github.com/ahujasid/mcp-for-blender) is a third party's, and runs whatever code it is sent, so save the Blender file first.
 
