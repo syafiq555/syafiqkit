@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.606.3
+
+**`/score-loop`: judges no longer stop to ask you about a command, and they check the screen that follows Save.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+- Each judge's brief now asks for plain commands with full paths and nothing deleted, since a command Claude Code cannot read holds the round until you answer it. The same wording is in the shared rule other skills use when they start an agent.
+- On a private copy of the database, the judge saves and applies for real, then scores what comes next. On real or shared data it still leaves nothing behind. The copy is reset between rounds, so every judge meets the same data.
+- Earlier scores stay valid, but a judge that was told not to save has not seen the screen after it.
+
 ## 1.606.2
 
 **`/weekly-report`: asking it to tidy or plan your huddle now does only that.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
