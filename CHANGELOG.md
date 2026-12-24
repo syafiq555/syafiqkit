@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.606.1
+
+**`/uat-script`: the check of a shared UAT sheet now also reports rows missing from its other tabs.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+- `check_published.py` used to look only at the check tabs, so a test record added later stayed off the sheet with nothing saying so. It now gives the workbook row numbers of what is missing from Read me, Logins, Modules and Test records, never their text.
+- The skill now says to build from the version the test site runs, and to run the check again after publishing.
+- A project that copied the script keeps its old copy: copy `skills/uat-script/scripts/check_published.py` over it.
+
 ## 1.606.0
 
 **WhatsApp can now save a contact name against a number.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

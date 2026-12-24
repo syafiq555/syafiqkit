@@ -4,8 +4,8 @@
 Usage: GOOGLE_SHEETS_TOKEN=... python3 check_published.py <workbook.xlsx> <spreadsheet-id>
 
 Compares the text of the check tabs (first header cell "ID"). Every other tab
-(Read me, Logins, Modules) is only tested for columns added by hand on the
-sheet. Summary and Defects are not looked at.
+(Read me, Logins, Modules, Test records) is only tested for columns added by
+hand on the sheet and for rows of the workbook whose first cell is not on it. Summary and Defects are not looked at.
 
 Prints check IDs, tab names, row numbers, column letters and header names, never
 any other cell: a Logins tab can hold passwords. Exit 0 no findings, 1 findings,
@@ -136,6 +136,18 @@ def added_columns(tab: str, built: list[list], shared: list[list]) -> list[str]:
     return [f'{tab}: column(s) only on the sheet: {", ".join(extra)} (a publish that rebuilds this tab would erase them)']
 
 
+def missing_rows(tab: str, built: list[list], shared: list[list]) -> list[str]:
+    known = {cell(row, 0) for row in shared}
+    missing = [
+        number for number, row in enumerate(built, start=1)
+        if cell(row, 0) and not cell(row, 0).startswith('=') and cell(row, 0) not in known
+    ]
+    if not missing:
+        return []
+    return [f'{tab}: workbook row(s) not on the sheet, or their first cell reads differently: '
+            f'{", ".join(map(str, missing))} (publish_sheet.py does not write this tab)']
+
+
 def compare(token: str, workbook: str, sheet_id: str) -> tuple[int, list[str]]:
     book = load_workbook(workbook, read_only=True)
     shared_tabs = [s['properties']['title'] for s in sheets_call(token, sheet_id, '?fields=sheets.properties.title')['sheets']]
@@ -152,6 +164,8 @@ def compare(token: str, workbook: str, sheet_id: str) -> tuple[int, list[str]]:
         built = built_rows(book, tab)
         if header(built)[:1] == [CHECK_KEY]:
             checks += compare_checks(tab, built, shared, found)
+        else:
+            found += missing_rows(tab, built, shared)
         found += added_columns(tab, built, shared)
     return checks, found
 
