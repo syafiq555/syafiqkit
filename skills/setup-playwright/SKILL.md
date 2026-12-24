@@ -100,7 +100,7 @@ Write a seeder that builds N self-contained fixture sets, one per worker, idempo
 
 **`firstOrCreate`-style helpers apply their defaults only on insert**, so a re-run never repairs a column a killed worker left mutated, and the "just re-run it" recovery silently does nothing. Re-assert those fields explicitly after the create. 📖 `references/hardening-incidents.md#seeder-mechanics` for the parent-FK scoping rule.
 
-Seed the untidy shapes real data holds (an empty JSON column, a legacy row missing a newer foreign key, a record with no optional children) alongside the tidy ones.
+Seed the untidy shapes real data holds (an empty JSON column, a legacy row missing a newer foreign key, a record with no optional children) alongside the tidy ones. To run a spec on the rows a server really holds: 📖 `../pull-db/references/test-copy.md`.
 
 Prove idempotence by running it twice and diffing row counts, and prove self-healing by sabotaging a field, re-running, and reading the field back.
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.604.0
+
+**`/pull-db` can test your change on a server's real rows without pulling the whole database.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+- Ask for it in your own words, such as "use pull-db for staging and check it with e2e". It copies only the tables the screen reads into a throwaway copy of your test database, runs a browser or feature test on it, then removes everything on both machines.
+- People, orders and anything a person typed stay on the server. Your project's own rule on personal data still decides whether anything may leave.
+- The guide lists what quietly goes wrong: ids that differ between databases, lookup rows missing on your side, names with an apostrophe, two runs at once. The SQL parts are for MySQL and MariaDB.
+- A full pull and a staging refresh work as before.
+
 ## 1.603.7
 
 **The `/casual-message` rule from 1.603.6, in fewer words.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

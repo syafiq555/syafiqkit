@@ -8,6 +8,8 @@ description: >
 
 **Refreshing a staging server from production is a different job:** the dump moves server to server, and staging's own settings, test logins and seeded test data have to survive it. 📖 `references/staging-refresh.md` before the first dump.
 
+**Checking a screen or a change against a server's real rows needs only the tables that screen reads**, copied into a throwaway test database and driven by a test, not a whole pull: it leaves the developer's database alone, and no real account comes with it. When the ask mentions testing, e2e or "check with staging's data", read 📖 `references/test-copy.md` before planning or dumping: a plan written from this paragraph alone leaves out matching ids between the two databases, stopping on a short load, and clearing the server's folder.
+
 ## Default Configuration
 
 These defaults match the common setup but can be overridden by user context or CLAUDE.local.md:

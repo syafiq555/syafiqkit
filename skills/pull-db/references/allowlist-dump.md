@@ -2,6 +2,8 @@
 
 Use when the project forbids client personal data on this machine. The goal is a local copy that behaves like the server (settings, catalogue, pages, configuration) while nothing person-shaped ever crosses the wire.
 
+For a test run that needs only a few tables, use `test-copy.md` instead.
+
 ## Why an allowlist, not a denylist {#why-allowlist}
 
 A denylist ("skip `users`, `orders`") silently passes every table a plugin adds next month, and personal data leaks through the gap with nothing failing. An allowlist inverts the default: a table you did not name arrives empty. So:
