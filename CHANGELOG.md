@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.603.7
+
+**The `/casual-message` rule from 1.603.6, in fewer words.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+- The skill is back under the size that stays loaded in a long session. The rule is the same.
+
 ## 1.603.6
 
 **`/casual-message` softens a message without adding to it.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
