@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.603.5
+
+**`/casual-message` checks what people have already refused before it suggests something.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+- A drafted message no longer proposes a route the affected team has already turned down in the chat, a call or the project's notes; it offers the nearest one they would accept. Messages already sent are not affected.
+
 ## 1.603.4
 
 **Fixes to the two releases below: a wrong price, and a turn test that could still pass too easily.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

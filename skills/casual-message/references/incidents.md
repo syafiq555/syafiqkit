@@ -160,6 +160,12 @@ Measured 07/12/2026: "we should add it before launch" went out on our code alone
 
 Newest messages show where the chat stands, not what was settled before. Search the whole stored chat for the topic's words (the product, the bank, "connect"), and the recordings where the team keeps them (📖 `../../_shared/references/recorded-calls.md` § How: the person's name first, then the topic's words on that day). When they already asked or agreed, report that with the quote and date, and name the step that is left; a point they were never told goes into that step, not into a new round of questions.
 
+### Suggestion the client had already refused {#already-refused}
+
+24/12/2026. A reply to the sender's lead on a payment provider suggested that the client's finance team pay sellers by hand until the provider was ready. The task doc the session had read an hour earlier quoted that team: "I don't want anything manual". The user declined the send: "finance don't want the manual". The version that went out kept the payout automatic and offered, as the backup, one bank file the team only uploads and approves.
+
+A stopgap is where this slips in, because it reads as cautious rather than as a proposal. Search the records for the affected team's own words on that step before suggesting it, and where they refused it, offer the nearest route that respects the refusal.
+
 ## Asks and suggestions to others {#asks-and-suggestions}
 
 ### Suggestion wording varies {#suggestion-wording}
