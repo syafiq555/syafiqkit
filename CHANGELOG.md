@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.606.2
+
+**`/weekly-report`: asking it to tidy or plan your huddle now does only that.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+- A request that names the huddle skips the report's opening questions and drafts nothing for your lead, and the reply says so. Ask for the report too and the huddle comes first.
+- Next week's rows are drawn from open items, the week's calls and client chats, and a row already planned is checked first in case the work is done.
+- A row says "corrected", "fixed" or "sent" only after the file that went out has been opened.
+- The file is reordered so the report's steps come first and the two other runs sit at the end.
+
 ## 1.606.1
 
 **`/uat-script`: the check of a shared UAT sheet now also reports rows missing from its other tabs.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
