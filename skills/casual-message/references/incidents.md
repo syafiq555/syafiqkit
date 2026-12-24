@@ -357,3 +357,5 @@ Backs: `structured-messages.md#decision-maker-not-in-the-work` (the approval-ask
 Backs: SKILL.md § Register is inferred, not asked.
 
 23/12/2026: a reply to a boss was called "too targetting". The softer version listed facts only and dropped what the sender had asked to say (proposals not matching what he wants, the same work redone many times). The send was refused: "u think we should leave what i tell u just now ?". The version that went out kept each of those points, worded about the process.
+
+24/12/2026: asked to "reword empathic", the redraft kept every point and softened the lines, but also gained a thank-you paragraph on top and a closing offer to make the edits. The sender cut both ("no need to offer anything, drop the top text one") and sent the softened lines as they were.

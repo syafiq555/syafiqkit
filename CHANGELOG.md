@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.603.6
+
+**`/casual-message` softens a message without adding to it.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+- Asked for a kinder or more empathic version, it rewords the lines you have and no longer adds a thank-you opening or an offer of help you didn't ask for.
+
 ## 1.603.5
 
 **`/casual-message` checks what people have already refused before it suggests something.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
