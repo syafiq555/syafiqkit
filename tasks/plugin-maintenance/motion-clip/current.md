@@ -1,10 +1,10 @@
 <!--LLM-CONTEXT
 Status: in use; newest work is the shared page for public posts (1.605.0, D-short-video-reference) and exact-motion's learner steering speed (1.603.2, corrected in 1.603.4; § Files). Open work is listed in § Next Steps.
 Domain: plugin-maintenance / motion-clip skill; not here: how skills are authored and verified to fire → skill-authoring/
-Gotchas (critical; full list in ## Critical Gotchas below):
+Gotchas (critical; more in ## Critical Gotchas below):
   - A trigger test only means something in a session started after the skill was written
   - film.html is the engine all films share, so a film's own content goes in its story.js
-  - SKILL.md is at 4,999 of the 5,000 tokens kept after compaction (24/12/2026, `skills/ship/scripts/skill-limits.py`), so new detail fits in references/, behind a pointer that replaces words already there
+  - SKILL.md is at 4,683 of the 5,000 tokens kept after compaction (24/12/2026, `skills/ship/scripts/skill-limits.py`), so new detail goes in references/, behind a short pointer
   - `voice.mjs`'s ElevenLabs/OpenAI paths have never run with a real key (ElevenLabs' API itself was run directly for Malay on 13/12/2026)
 Related: tasks/plugin-maintenance/skill-authoring/current.md, decisions/media-and-approvals.md
 Last updated: 2026-12-24
@@ -17,46 +17,30 @@ Last updated: 2026-12-24
 `/motion-clip` makes 15 to 30 second promo and explainer films from real pictures, as code, in three aspect ratios, with an optional music bed and voice-over. The engine is the only path; each film is one `story.js` file.
 
 - **Built**: the engine, the illustrated-announcement style (1.578.18) and the exact-motion scripts, whose newest part is the learner steering speed for "turn now" films (1.603.2, corrected in 1.603.4; § Files).
-- **Unblocked, next** (each is a Next Steps checkbox): the illustrated-announcement gaps from round 4 (its score loop ended 12 to 14 of 20 at its four-round cap, short of 18+); the trigger test in a fresh session, still open and marked 🔴 blocking in Next Steps (the skill itself is already on origin/master); the Autorentic App Store cut recaptured with demo data; the travelling-world gaps (target 18 not met, phone text unreadable).
+- **Unblocked, next** (Next Steps checkboxes): the illustrated-announcement gaps from round 4 (its score loop ended 12 to 14 of 20 at its four-round cap, short of 18+); the trigger test in a fresh session, still open and marked 🔴 blocking in Next Steps (the skill itself is already on origin/master); the Autorentic App Store cut recaptured with demo data; the travelling-world gaps (target 18 not met, phone text unreadable).
 - **Waiting on a decision or a key**: the first App Store upload (Apple's rule 2.3.4 on animated stills is unsettled, so the question goes to Apple before anything is uploaded); the paid voice paths in `voice.mjs` (ElevenLabs, OpenAI) until a real key runs them.
 
 ---
 
 ## Overview
 
-Came from a third-party PDF playbook ("the prompt is 10%, the harness is 90%": a renderer drawn from time `t`, contact-sheet self-critique, springs, sound on a beat grid, three aspect ratios). The session applied it to the Autorentic tenant app, packaged it as a skill, and on the user's instruction ("it's to be meant for anything, not Autorentic only") generalised it: three frames (`phone`, `browser`, `none`) and a per-film story file. Not covered: long teaching videos and footage editing. Manoeuvres, animated stills and AI clips cut to a voice go to exact-motion (films drawn wholly from AI prompts go to `ai-animation`), and drawn pieces are allowed for casual announcements; character animation left the out-of-scope list in 1.578.84.
+Came from a third-party PDF playbook ("the prompt is 10%, the harness is 90%": a renderer drawn from time `t`, contact-sheet self-critique, springs, sound on a beat grid, three aspect ratios). It was applied to the Autorentic tenant app, packaged as a skill, then generalised on the user's instruction ("it's to be meant for anything, not Autorentic only") to three frames (`phone`, `browser`, `none`) and a per-film story file. Not covered: long teaching videos and footage editing. Manoeuvres, animated stills and AI clips cut to a voice go to exact-motion (films drawn wholly from AI prompts go to `ai-animation`); drawn pieces are allowed for casual announcements; character animation left the out-of-scope list in 1.578.84.
 
 ---
 
 ## Files
 
-- `skills/motion-clip/SKILL.md`: steps 0 to 6 (tools check, brief, gather pictures, write the story, self-review, music, deliver) and what it does not cover. Step 1 greps the knowledge store for film techniques (`knowledge-store/current.md`, 13/12/2026). At 4,999 of 5,000 tokens, an addition fits by cutting something or moving it to references/. SKILL.md refresh (13/12/2026): a three-pass refresh took it from 4,998 to about 4,900 tokens; voice-over detail and the TikTok fix order now sit in their references.
-- `skills/motion-clip/templates/film.html`: the engine. Loads `story.js` (or `?story=`), defaults every optional field and fails fast with a named error on a bad story, springs, masked text reveals that shrink to fit, phone / browser / frameless frames, pictures cropped to fill, camera, layouts per aspect ratio, a "missing" card for uncaptured pictures, `number` and `stat` scenes, `window.cues`. A film with no `screens` runs on hook, stat and lockup alone.
-- `skills/motion-clip/templates/story.js`: starter, a 15-second browser film with placeholder words and system fonts.
-- `skills/motion-clip/templates/examples/autorentic.story.js`: the finished 20-second phone film.
-- `skills/motion-clip/scripts/render.mjs`: serves the folder over HTTP, drives Chromium; modes `stills`, `video` (PNG frames into ffmpeg, H.264 yuv420p CRF 16, tagged BT.709), `cues` and `check` (D-openfilm-borrow); `STORY` env picks the story file, `AUDIO` the sound `check` measures (default `score.wav`), `PRESET` the App Store or Google Play rules, `WORKERS` the number of pages rendering `video`/`draft` in parallel (D-hyperframes-trial). `STORY=<file>` stills go to `out/stills/<path with / as ->/`, except `story.js`.
-- `skills/motion-clip/scripts/score.py`: numpy music bed plus taps, whooshes, chimes from a cues JSON; `mood` picks `bright` (Fmaj7, Am7, Bbmaj7, C6, the original), `calm` (half-time kick, no clap) or `dark` (Dm7, Bbmaj7, Gm7, A7sus). With `cues.voice`, ducks the whole mix to 0.35 under each line (0.12 s in, 0.3 s out), adds the voice at peak 0.85, renormalises to 0.89; stops if a voice file is missing.
-- `skills/motion-clip/scripts/voice.mjs`: text to `assets/voice/NN.wav` (48 kHz mono s16) for each `cues.voice` line; Kokoro by default when installed, through `kokoro_tts.py`; D-voice-over, D-local-voice-captions.
-- `skills/motion-clip/scripts/words.py`, `depth.py`, `image.mjs`, `setup-local.sh`: word timing, depth maps, Cloudflare images, the local-tools installer (decisions/media-and-approvals.md). On Syafiq's machine the venv is `~/.local/share/motion-clip/venv` (Homebrew Python 3.12), with Whisper and Kokoro in the Hugging Face cache; colleagues run `setup-local.sh <parts>` (1.406.17). `render.mjs` also has `draft` and `board` modes, and `film.html` `backdrops`, `subtitles` and the `?draft=1` stamp.
-- `skills/motion-clip/references/voice-captions-backgrounds.md`: setup, voices, subtitles, images and backdrops in detail, moved out of SKILL.md for the token budget.
-- `skills/motion-clip/references/capture-real-ui.md`: the Flutter golden-test capture.
-- `skills/motion-clip/references/review-lenses.md`, `store-presets.md`, `real-track.md`: the four review lenses, the App Store and Google Play rules behind `PRESET`, and cutting a licensed track to the film (D-text-store-checks).
-- `skills/_shared/vendor/three/` (three r187 `three.module.js` + `three.core.js`, unmodified, with LICENSE and a sha256 README) and `skills/_shared/scripts/device3d.js` (`createStage`, `createDevice`, `poseAt`, `createSlab`; no imports, THREE passed in): the 3D shared by `film.html` (`three: true`) and product-still's `still.html` (`device3d` key).
-- `skills/motion-clip/templates/examples/three-demo.story.js`: 15 s phone film using `align`, `three`, `device3d`, `cards` and `lockup.three`; it names the Autorentic clip's screens, logo and fonts.
-- `skills/motion-clip/references/premium-motion.md` `#centring`, `#three-d`, `#title-cards`; `references/deliver.md#cover`; `references/store-presets.md#store-screenshots`.
-- `skills/motion-clip/references/explainer.md`: the news-style explainer fields.
-- `skills/product-still/templates/examples/film-cover.html` (the file name picks 16x9, 9x16 or 1x1) and `hero-3d.html`.
-- `skills/motion-clip/scripts/cover.mjs`: covers in three shapes from a story, run in place from the clip folder (it reaches product-still's `film-cover.html` and `render.cjs` through its own location).
-- `skills/motion-clip/references/illustrated-announcement.md` and `templates/examples/announcement.story.js`: the `announce` beat (cards, tabs, tags, counters, avatars, drawn stickers, spring camera with `tall` overrides) for casual feature announcements; `film.html` `validateAnnounce` stops the render on an unlisted label, a counter with no source, or an emoji without `announce.emoji` (D-illustrated-announcement). The starter's "Item one", "Item two" and "Product name" are deliberate placeholders, not owed work.
-- `skills/motion-clip/templates/launch.story.js` and `templates/placeholder/` (`screen-1.png`, `screen-2.png`, `logo.png`): the launch-film starter and the placeholders it runs on.
-- `skills/motion-clip/templates/examples/launch-moves.story.js` and `references/premium-motion.md` `#launch-cards`, `#showcase`: the switch, pill and cloud card kinds and the `orbit` showcase (D-launch-beats).
+- `skills/motion-clip/SKILL.md`: steps 0 to 6 (tools check, brief, gather pictures, write the story, self-review, music, deliver) and what it does not cover. Step 1 greps the knowledge store for film techniques (`knowledge-store/current.md`, 13/12/2026). It sits at its token budget (LLM-CONTEXT), so an addition fits by cutting something or moving it to references/ (13/12/2026 refresh record: decisions/engine-and-voice.md).
+- `skills/motion-clip/templates/film.html`: the engine every film shares; each film is its own `story.js` (or `?story=`). A film with no `screens` runs on hook, stat and lockup alone. `window.cues` feeds the music. `backdrops` and `subtitles` are opt-in story fields, and `?draft=1` stamps the frame as a draft.
+- Starters and examples: `templates/story.js` (15 s browser starter, placeholder words, system fonts), `templates/examples/autorentic.story.js` (the finished 20 s phone film), `templates/launch.story.js` on `templates/placeholder/` (`screen-1.png`, `screen-2.png`, `logo.png`), and the moves and modes in `templates/examples/` (`three-demo`, `announcement`, `launch-moves`, `showcase`, `einvoice-explainer`) and `templates/cards/`, `phone-proof/`, `whiteboard/`, `website-scroll/`, `examples/world/`. The starter's "Item one", "Item two" and "Product name" are deliberate placeholders, not owed work (`announce` pieces: `references/illustrated-announcement.md`).
+- `skills/motion-clip/scripts/render.mjs`: serves the folder over HTTP and drives Chromium; modes `stills`, `video`, `cues`, `check`, `draft`, `board`, `review`, `verify`. Env: `STORY` picks the story, `AUDIO` the sound `check` measures (default `score.wav`), `PRESET` the App Store or Google Play rules (D-text-store-checks), `WORKERS` the parallel pages (D-hyperframes-trial).
+- Sound, voice, images and setup: `scripts/score.py` (D-cues-from-film, D-voice-over), `voice.mjs` and `words.py` (D-local-voice-captions), `depth.py`, `image.mjs` and `setup-local.sh` (D-backdrops-and-images; decisions/media-and-approvals.md). On Syafiq's machine the venv is `~/.local/share/motion-clip/venv` (Homebrew Python 3.12), with Whisper and Kokoro in the Hugging Face cache; colleagues run `setup-local.sh <parts>` (1.406.17).
+- Other scripts: `cover.mjs` (covers in three shapes; reaches product-still's `film-cover.html` and `render.cjs` through its own location), `world.mjs`, `montage/`, `judge-pack.sh`.
+- References the steps point to: `references/voice-captions-backgrounds.md`, `capture-real-ui.md` (Flutter golden capture), `review-lenses.md`, `store-presets.md`, `real-track.md` (D-text-store-checks), `premium-motion.md` (`#centring`, `#three-d`, `#title-cards`, `#launch-cards`, `#showcase`), `deliver.md#cover`, `explainer.md`, `illustrated-announcement.md`, `overlay-on-footage.md`, `website-scroll.md`.
+- Shared 3D: `skills/_shared/vendor/three/` (three r187, unmodified, with LICENSE and a sha256 README) and `skills/_shared/scripts/device3d.js` (no imports, THREE passed in), used by `film.html` (`three: true`) and product-still's `still.html` (`device3d` key).
+- Product-still: `skills/product-still/templates/examples/film-cover.html` (the file name picks 16x9, 9x16 or 1x1) and `hero-3d.html`.
 - `skills/setup-playwright/SKILL.md`: recording section points promo-video requests here.
-- `skills/motion-clip/scripts/exact-motion/` with `references/exact-motion-restyle.md` (1.578.81 to 1.578.83, built on Syafiq's Azlan Drive tiga penjuru explainer):
-  - `vehicle_path.py` also turns the wheel at a learner's speed (`rate=`, 1.603.2), carried between chained moves by `wheel_angles` (1.603.4: without it a full-lock turn at rate 0.65 straightened at 90.1 degrees instead of 97.4, so a cue test passed too easily). `scene_multicam.py` writes `frames.json` (position and wheel angle per rendered frame) and takes `SAMPLES`.
-  - `vehicle_path.py` and `example_three_point_turn.py` compute a manoeuvre's path; `scene_multicam.py` renders it plain in Blender from several cameras; `magi.py` restyles each clip with MAGI-2 (Sand AI) from reference videos; `cut.py` joins silent shots with banners.
-  - `magi_frame.py` (1.578.82) animates a still as the first frame of a clip. MAGI-2's native `/v2/generations` takes references only, so it uses the Ark-compatible route (`role: first_frame`). It saves `<out>.task` before polling, retries a failed poll, and `--resume` fetches a paid task. Measured: 6 clips of 4 s at 1080x1920, about 6.5 minutes each, US$0.08 a second, faces and outfits held. The start still's camera decides how a head turn reads (a back-seat camera made "facing the lens" read as looking back).
-  - `voice_cut.py` and `voice_cues.py` (1.578.82) cut a narrated film from a JSON plan where each shot starts on a spoken phrase in the mlx_whisper word timings. A re-recorded voice re-times every cut, banner and sound cue. `voice_cut.example.json` (1.578.84) is the plan to copy. Verified: they reproduced the 77 s Malay film's 27 cuts with 0.0 s difference from its project script, and a fresh headless Sonnet session given a plain Malay request picked both scripts and the right steps.
-  - 1.578.84 (13/12/2026, from `/done`): the product review found no cost and consent gate before MAGI-2, no shot-list approval, no full mux command and no starter plan. All added. Also fixed: font fallback sized, end-card padding, polling that retries network and parse errors.
+- `skills/motion-clip/scripts/exact-motion/` (guide: `references/exact-motion-restyle.md`; built 1.578.81 to 1.578.83 on Syafiq's Azlan Drive tiga penjuru explainer): `vehicle_path.py` (wheel at a learner's speed, `rate=`, 1.603.2; `wheel_angles`, 1.603.4), `example_three_point_turn.py`, `scene_multicam.py` (`frames.json`, `SAMPLES`), `magi.py` and `magi_frame.py` (MAGI-2), `voice_cut.py` and `voice_cues.py` (`voice_cut.example.json`), `cut.py`. Their measured records and the 1.578.84 review findings (MAGI-2 consent gate, shot-list approval) are in decisions/media-and-approvals.md (§ Exact-motion and MAGI-2 records).
 
 ---
 
@@ -112,6 +96,17 @@ Chosen: an opt-in `announce` beat in `film.html` (pieces `card`, `tabs`, `tag`, 
 
 **Status**: committed · **Reversible**: yes
 
+### D-video-provider: MAGI-2 stays the AI video route; Meta Muse not added [committed] · 2026-12-17
+
+**Problem**: Meta launched Muse Video 2 and Muse Image 2 on its Model API (16/12/2026 per news reports; Meta's pages give no date). Syafiq asked whether it is cheaper than MAGI-2 and should be wired in.
+
+**Chosen** (Syafiq, from options: keep MAGI-2 only, add Muse for animated stills, save the comparison): no code change; the comparison went to the knowledge store (`research/meta-muse-2026-12`). Measured from the vendors' own pages 17/12/2026: Muse Video 2 bills US$0.08 a second generated plus US$0.08 a second of input video, 720p only, 4 to 30 s with sound, 1 to 4 minutes a render ([pricing](https://dev.meta.ai/docs/pricing-rate-limits), [guide](https://dev.meta.ai/docs/muse-video)); MAGI-2 bills US$0.08 (US$0.05 batch) at 1080p ([Sand AI](https://platform.sand.ai/docs/model-pricing/)). So animating a still costs the same, restyling costs double on Muse (ten 4 s shots: US$6.40 against US$3.20), and Muse Image 2's US$0.01 a picture loses to Cloudflare FLUX's free allowance in `image.mjs`.
+
+**Rejected**
+- A Muse route for animated stills. Why not: same price at lower resolution; worth revisiting only if speed, native sound or clips over 10 s matter more than 1080p, or Muse adds 1080p, a batch price or stops billing input seconds.
+
+**Status**: committed · **Reversible**: yes
+
 ### D-short-video-reference: one shared page for public posts, read by three skills [committed] · 2026-12-24
 
 `skills/_shared/references/short-video.md` holds openings, topics, platform rules and the after-posting routine for `motion-clip`, `ai-animation` and `carousel-builder`, so a rule has one home. Source: 89 posts from viralish and tudormorari.ai, filed as 33 notes in the knowledge store, each claim checked against vendor or platform pages on 24/12/2026.
@@ -125,17 +120,6 @@ Chosen: an opt-in `announce` beat in `film.html` (pieces `card`, `tabs`, `tag`, 
 | 3D blockout before every hard shot | fal documents it; his own demo came out better without it on a simple shot |
 
 Score loop: 11, 15, 16 of 20 (fresh sonnet judges, target 18 not met at the three-round cap); the last five defects were fixed after round 3 and not re-scored. Headless haiku: `ai-animation` opened neither page until § 4 made reading them the first step, then opened both. 1.605.1 adds the film's plan as four files (bible, shots, assets, takes) with `_approved` in a picture's name; his eight separate agents were left out, since in his own walkthrough they are one chat. What is untested is in § Next Steps.
-
-### D-video-provider: MAGI-2 stays the AI video route; Meta Muse not added [committed] · 2026-12-17
-
-**Problem**: Meta launched Muse Video 2 and Muse Image 2 on its Model API (16/12/2026 per news reports; Meta's pages give no date). Syafiq asked whether it is cheaper than MAGI-2 and should be wired in.
-
-**Chosen** (Syafiq, from options: keep MAGI-2 only, add Muse for animated stills, save the comparison): no code change; the comparison went to the knowledge store (`research/meta-muse-2026-12`). Measured from the vendors' own pages 17/12/2026: Muse Video 2 bills US$0.08 a second generated plus US$0.08 a second of input video, 720p only, 4 to 30 s with sound, 1 to 4 minutes a render ([pricing](https://dev.meta.ai/docs/pricing-rate-limits), [guide](https://dev.meta.ai/docs/muse-video)); MAGI-2 bills US$0.08 (US$0.05 batch) at 1080p ([Sand AI](https://platform.sand.ai/docs/model-pricing/)). So animating a still costs the same, restyling costs double on Muse (ten 4 s shots: US$6.40 against US$3.20), and Muse Image 2's US$0.01 a picture loses to Cloudflare FLUX's free allowance in `image.mjs`.
-
-**Rejected**
-- A Muse route for animated stills. Why not: same price at lower resolution; worth revisiting only if speed, native sound or clips over 10 s matter more than 1080p, or Muse adds 1080p, a batch price or stops billing input seconds.
-
-**Status**: committed · **Reversible**: yes
 
 Engine and story file, music cues, OpenFilm checks, voice-over, the HyperFrames trial and the one-line decisions table (centring, Three.js, title cards, showcase, store presets, 30 fps and the rest) live in `decisions/engine-and-voice.md`: D-engine-and-story, D-cues-from-film, D-openfilm-borrow, D-voice-over, D-openfilm-default (superseded 2026-10-21), D-hyperframes-trial.
 
@@ -153,7 +137,7 @@ Engine and story file, music cues, OpenFilm checks, voice-over, the HyperFrames 
 | Tiling stills of different sizes into one sheet distorts them | One contact sheet per aspect ratio |
 | Judges read a borderless tiled sheet as pieces in corners (four of six did, 10/12/2026) | Tile with `padding=8:margin=8:color=0x222222` so each frame is separate, and say in the brief that each frame centres its pieces |
 | `-color_primaries`/`-color_trc` flags left the video tagged `unknown` once a `scale` filter ran (the filter's frame properties win) | Set them in the chain: `setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709:range=tv`. Untagged, `#2D6EE9` played back as `#256DEE`; tagged, `#2C6CE7` |
-| An engine edit changes what an existing film renders | A regression check is passed when old and new engine give identical output (Syafiq's machine only): two scratch copies of `~/herd/autorentic-launch-clips-1406`, one of them carrying the skill's `templates/film.html` and `scripts/render.mjs`, with matching sha256 on the stills from `PLAYWRIGHT_DIR=~/herd/autorentic node render.mjs stills <w> <h> x <times>` and a clean `cmp` of the `render.mjs cues` output. Byte-identical at 12 timestamps across three sizes on 2026-10-21 |
+| An engine edit changes what an existing film renders | Count an edit as safe when old and new engine give identical output, compared (Syafiq's machine only) in two scratch copies of `~/herd/autorentic-launch-clips-1406`, one of them carrying the skill's `templates/film.html` and `scripts/render.mjs`: matching sha256 on the stills from `PLAYWRIGHT_DIR=~/herd/autorentic node render.mjs stills <w> <h> x <times>` and a clean `cmp` of the `render.mjs cues` output. Byte-identical at 12 timestamps across three sizes on 2026-10-21 |
 | A longer earlier render left stale frames, and a frame cache keyed by name alone reused them | `scripts/exact-motion/voice_cut.py` clears old `f_*.jpg` before each render; the cache keys on mtime, size and fps and builds in a `.part` folder (1.578.84, verified on the Azlan film) |
 
 ### Capture (Flutter)
@@ -174,11 +158,14 @@ Engine and story file, music cues, OpenFilm checks, voice-over, the HyperFrames 
 
 ## Last Session
 
-- 24/12/2026 (1.605.0 and 1.605.1): openings, platform rules and after-posting shared by three skills, checked by three judges and four headless Haiku runs.
+- 24/12/2026: 1.605.0 and 1.605.1 (D-short-video-reference) checked by three judges and four headless Haiku runs; 1.605.2 was review fixes to ai-animation, motion-clip and learn-feed (Seedance on fal is open, approved-picture exceptions, last-frame reads).
 
 ---
 
 ## Next Steps {#next-steps}
+
+### Blocking release to colleagues
+- [ ] 🔴 Trigger test in a session started after the upgrades ship ("make a launch clip for X" or "make a promo video for <product>", without the skill name)
 
 ### Score loop: launch moves, 1.578.60 (11/12/2026)
 
@@ -190,9 +177,6 @@ Scores (fresh judge each round): 14, 15, 17, 18. Round 3 added two readings (con
 - [ ] 🟡 Launch moves, not built from the score: joined transitions between beats.
 - [ ] 🟡 Launch moves, not built from the score: a text-overlap test in `render.mjs check`.
 - [ ] 🟡 Not run for 1.578.60: a real brand film with real screens and logos, and a listen to the sound mix (nobody has listened to it yet).
-
-### Blocking release to colleagues
-- [ ] 🔴 Trigger test in a session started after the upgrades ship ("make a launch clip for X" or "make a promo video for <product>", without the skill name)
 
 ### Next build
 - [ ] 🟡 Not run for 1.605.0 and 1.605.1 (D-short-video-reference), each to be tried on the next real film: Flow saved characters, the Seedance 3D blockout, holding frames on twos on a real clip, Wan 3.0, Kling 4.5

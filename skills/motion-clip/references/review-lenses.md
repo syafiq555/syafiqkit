@@ -73,6 +73,8 @@ A ring goes round one line big enough to read (28 px cap or more on the 1080 fra
 
 `node render.mjs review <w> <h>` writes `out/review_<w>x<h>.html`: one still per beat (hook, each caption, cut, voice line, number, lockup), each with its words and voice line, the zone hits from the last `check` under the frame they belong to, the other check results at the top, the platform's bands shaded (with the same `PRESET`), a note box per beat and a "Copy change list" button. The idea follows ghost-editor's `scripts/approval_sheet.py` and ffmpeg-skill's `scripts/_review.py` (both MIT). It needs `review-page.mjs` beside `render.mjs`.
 
+A run with `STORY=story_ms.js` writes `out/review_story_ms_1080x1920.html` and `out/draft_story_ms_1080x1920.mp4`, so language cuts keep separate files.
+
 ## Approval gates {#approval-gates}
 
 Each change to a finished film costs a full re-render. Two gates before the expensive render (the storyboard, then the draft with sound) took Lago from about twelve feedback rounds to one.

@@ -23,16 +23,16 @@ Read 21/12/2026 from https://support.google.com/flow/answer/16526234 (Google's c
 - **Omni Flash 1.2**: 1 credit a second at 360p, 3 at 720p, for clips up to 10 s. Seconds 11 to 15 (subscribers only) cost double: 2 and 6.
 - **Upscale to 720p or 1080p: 0 credits for clips of 1 to 10 s** (subscribers only, any paid plan), then 1 credit a second past 10 s.
 - **Veo 3.1 Lite**: 10 credits for a 4, 6 or 8 s clip at 720p (5 on Ultra).
-- Plan prices, Malaysia App Store (https://costgoat.com/pricing/google-flow, updated 01/12/2026): Plus RM23.99, Pro RM97.90 a month. Those are Malaysia's prices, so elsewhere check your own country's row there.
-- **Images**: Nano Banana Pro was due to retire in Flow on 22/12/2026 (https://support.google.com/flow/answer/16352836), so make character pictures on Nano Banana 3 or 2.1 and compare a new one with the old before mixing them in a series.
+- Plan prices, Malaysia App Store (https://costgoat.com/pricing/google-flow, updated 01/12/2026): Plus RM23.99, Pro RM97.90 a month. Elsewhere, check your own country's row there.
+- **Images**: Nano Banana Pro was due to retire in Flow on 22/12/2026 (https://support.google.com/flow/answer/16352836), so make character pictures on Nano Banana 3 or 2.1, and put a new one beside the old before mixing them in a series.
 
 ### Cheapest route {#flow-cheapest}
 
-- Keep each clip at 360p and 10 s or less, so its upscale is free.
-- A finished minute is six 10 s clips; at three generations per kept clip (`finishing.md#yield`) that is about 180 credits, so Plus's 200 monthly credits cover about one finished minute, or about 9 if the daily 50 also arrive on the plan and you generate on most days. That was not seen on a paid plan, so check the balance before promising more than one.
-- Character pictures cost no video credits.
-- The 720p upscale of a 360p clip is clearly sharper and good enough for a phone, and the balance did not move after downloading it (22/12/2026).
-- If the 360p upscale is not sharp enough, fall back to generating at 720p: about 540 credits a finished minute, so Plus carries about 3 finished minutes and Pro (RM97.90, about 2,500 credits with the daily ones) about 4.5. Re-check the price list against this before quoting more than Plus carries.
+Clips at 360p and 10 s or less upscale free, so build the film from those. The 720p upscale of a 360p clip is clearly sharper and good enough for a phone, and the balance did not move after downloading it (22/12/2026). Character pictures cost no video credits.
+
+A finished minute is six 10 s clips; at three generations per kept clip (`finishing.md#yield`) that is about 180 credits, so Plus carries about 9 finished minutes a month when you generate on most days, since the free 50 a day keeps arriving on the paid plan (seen on Plus, 24/12/2026). Its 200 monthly credits alone cover about one, so a film made in one or two sittings is quoted from those.
+
+Where the 360p upscale is too soft, generating at 720p costs about 540 credits a finished minute: Plus then carries about 3 finished minutes and Pro (RM97.90, about 2,500 credits with the daily ones) about 4.5. A price list that quotes more than Plus carries needs a fresh check against these figures first.
 
 ### Through an API {#flow-api}
 
@@ -40,18 +40,15 @@ Read 21/12/2026 from https://support.google.com/flow/answer/16526234 (Google's c
 
 **The same model on fal.ai** (read 23/12/2026, https://fal.ai/models/google/gemini-omni-flash/v1.2/edit): edit and image-to-video US$0.0273 a second at 360p, US$0.0819 at 720p; `.../v1.2/upscale` 360p to 720p US$0.041 a second. Clips up to 15 s, pay as you go, no Google key. Drafting at 360p and upscaling only kept clips puts a one-minute film at about US$7.40 at three generations per kept clip (US$4.90 of drafts, US$2.50 of upscale). Untested here.
 
-**API credit and unofficial tools**: on Google's own API, a Google AI Plus plan includes no credit and Pro includes US$10 a month (https://aistudio.google.com/docs/google-ai-plans.md). Unofficial Flow tools drive your signed-in Google account: gflow-cli's own page says "real account risk".
+**API credit**: on Google's own API, a Google AI Plus plan includes no credit and Pro includes US$10 a month (https://aistudio.google.com/docs/google-ai-plans.md).
 
 ### Website {#flow-website}
 
-- **Working faster on the website**: 15 clips sent, awaited and downloaded one at a time took 68 minutes (23/12/2026); five sent back to back took under a minute each. So batch the clips that do not depend on each other, such as restyles of plain renders (a clip chained from the last frame before it still waits for that one): upload their guides together, write the shared look once into the Agent's instructions (https://support.google.com/flow/answer/17093911), and send them all before checking any. Spend upscales only on the clips you keep.
-- Google's page also says to "select multiple videos to edit at once" (https://support.google.com/flow/answer/16935718): untested here, so prove it on two clips.
-- Spent credits do not come back, so "Confirm before generating" stays on Always (unenforced).
-- **Limits of the website**: every clip is made by hand in the browser, or by an agent in the user's Chrome.
-- Upload creates its file input only on click and opens the system picker. So before clicking Upload, run `HTMLInputElement.prototype.click` through an override that, for `type=file`, appends the input to the page instead; then give that input to `file_upload`, and reload afterwards to undo the override.
-- A rights notice then asks the account owner to agree, which is their yes to give (22/12/2026, unenforced).
-- The agent panel shows each video's credit cost before generating.
-- Non-subscribers may be blocked from video around 2 to 5 PM UTC.
+**Working faster on the website**: 15 clips sent, awaited and downloaded one at a time took 68 minutes (23/12/2026); five sent back to back took under a minute each. So clips that do not depend on each other, such as restyles of plain renders, go as one batch, with their guides uploaded together, the shared look written once into the Agent's instructions (https://support.google.com/flow/answer/17093911), and all of them sent before you check any. A clip chained from the last frame before it still waits for that one. Google's page also says to "select multiple videos to edit at once" (https://support.google.com/flow/answer/16935718): untested here, so prove it on two clips.
+
+Spent credits do not come back, so "Confirm before generating" stays on Always (unenforced) and upscales go only on the clips you keep. The agent panel shows each video's credit cost before generating.
+
+**Limits of the website**: every clip is made by hand in the browser, or by an agent in the user's Chrome. Upload creates its file input only on click and opens the system picker. To get a file in, override `HTMLInputElement.prototype.click` before clicking Upload so that a `type=file` input is appended to the page instead, give that input to `file_upload`, and reload afterwards to undo the override. A rights notice then asks the account owner to agree; that yes is theirs to give, so the notice waits for them (22/12/2026, unenforced). Non-subscribers may be blocked from video around 2 to 5 PM UTC. Unofficial Flow tools drive your signed-in Google account: gflow-cli's own page says "real account risk".
 
 ## Seedance 2.5 (ByteDance) {#seedance}
 
@@ -74,4 +71,4 @@ Read 21/12/2026 from https://support.google.com/flow/answer/16526234 (Google's c
 
 ## Voice {#voice}
 
-Narration is a separate track, not the video model's speech, unless the test in SKILL.md § 3 proved that speech good enough. ElevenLabs Starter (US$6 a month, first month US$1, commercial use; https://elevenlabs.io/pricing) with `eleven_multilingual_v2` read a Malay script cleanly through the API on 13/12/2026; free Malay voices failed a native listener and carry no confirmed commercial licence. The routes and settings: `../../motion-clip/references/voice-captions-backgrounds.md#voice`. Have whoever owns the client relationship listen to the first line before generating the rest, so a voice they reject costs one line.
+Narration is a separate track, not the video model's speech, unless the test in SKILL.md § 3 proved that speech good enough. ElevenLabs Starter (US$6 a month, first month US$1, commercial use; https://elevenlabs.io/pricing) with `eleven_multilingual_v2` read a Malay script cleanly through the API on 13/12/2026; free Malay voices failed a native listener and carry no confirmed commercial licence. The routes and settings: `../../motion-clip/references/voice-captions-backgrounds.md#voice`. A rejected voice should cost one line, so have whoever owns the client relationship hear the first before you generate the rest.

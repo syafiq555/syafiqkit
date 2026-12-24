@@ -2,7 +2,7 @@
 Status: shipped in 1.406.17 (2026-10-21); Cloudflare image path verified with a real token
 Domain: plugin-maintenance / motion-clip (free media sources, approval gates)
 Gotchas (critical):
-  - SKILL.md sits at 4,999 of the 5,000 tokens re-attached after compaction; any addition needs a matching cut or a move to references/
+  - SKILL.md sits near the 5,000 tokens re-attached after compaction (measured figure: `../current.md`); any addition needs a matching cut or a move to references/
   - Depth Anything V2 Base/Large/Giant and FLUX.2 Klein 9B are non-commercial; only Small and Klein 4B are Apache-2.0
 Related: `../current.md` (index)
 Last updated: 2026-12-24 (the 1.509.0 verify rules moved in from the index); 2026-10-21 (approval gates, local voice, word captions, backdrops, Cloudflare images; OpenFilm dropped; round two: text, first-seconds and store checks)
@@ -84,7 +84,7 @@ Chosen: `render.mjs board` writes `out/storyboard.md` from the story (backdrops,
 - Stills in the board. Why not: the board approves words, numbers and timing; the contact sheet in §4 covers pictures.
 
 **Consequences**
-`board` is text only. The user's yes is asked in conversation; nothing records it in the clip folder.
+`board` is text only. Ask for the user's yes in conversation; nothing records it in the clip folder.
 
 **Status**: committed · **Reversible**: yes
 
@@ -129,3 +129,10 @@ Chosen: `backdrops: [{ name|file, from, to, depth, dim, dimColor, zoom, drift, s
 First real run 2026-10-21: a 1088x1920 Klein 4B still in 16 s, `result.image` base64 as documented, quality good enough for a hero background (Kuala Lumpur blue-hour test). A token from the Workers AI template cannot list accounts (`/accounts` returns empty, `/memberships` and `/user` refuse), so the account ID comes from the dashboard address bar. Neuron use per still is not yet read from the dashboard.
 
 **Status**: committed · **Reversible**: yes
+
+## Exact-motion and MAGI-2 records (moved from the index Files, 24/12/2026)
+
+- `vehicle_path.py` turns the wheel at a learner's speed (`rate=`, 1.603.2), carried between chained moves by `wheel_angles` (1.603.4: without it a full-lock turn at rate 0.65 straightened at 90.1 degrees instead of 97.4, so a cue test passed too easily). `scene_multicam.py` writes `frames.json` (position and wheel angle per rendered frame) and takes `SAMPLES`.
+- `magi_frame.py` (1.578.82) animates a still as the first frame of a clip. MAGI-2's native `/v2/generations` takes references only, so it uses the Ark-compatible route (`role: first_frame`). It saves `<out>.task` before polling, retries a failed poll, and `--resume` fetches a paid task. Measured: 6 clips of 4 s at 1080x1920, about 6.5 minutes each, US$0.08 a second, faces and outfits held. The start still's camera decides how a head turn reads (a back-seat camera made "facing the lens" read as looking back).
+- `voice_cut.py` and `voice_cues.py` (1.578.82) cut a narrated film from a JSON plan where each shot starts on a spoken phrase in the mlx_whisper word timings. A re-recorded voice re-times every cut, banner and sound cue. `voice_cut.example.json` (1.578.84) is the plan to copy. Verified: they reproduced the 77 s Malay film's 27 cuts with 0.0 s difference from its project script, and a fresh headless Sonnet session given a plain Malay request picked both scripts and the right steps.
+- 1.578.84 (13/12/2026, from `/done`): the product review found no cost and consent gate before MAGI-2, no shot-list approval, no full mux command and no starter plan. All added. Also fixed: font fallback sized, end-card padding, polling that retries network and parse errors.

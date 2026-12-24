@@ -1,9 +1,9 @@
 <!--LLM-CONTEXT
-Status: ✅ 1.578.12 shipped (09/12/2026); 1.578.76 makes the gate topic-free: the index Subjects line is read on demand (12/12/2026); 97 notes from three feeds and one research note; ✅ 1.580.4 (13/12/2026): film studios are filed too and `motion-clip` reads the store; 165 notes indexed (24/12/2026)
+Status: ✅ 1.578.12 shipped (09/12/2026); 1.578.76 makes the gate topic-free, reading the index Subjects line on demand (12/12/2026); 97 notes from three feeds and one research note; ✅ 1.580.4 (13/12/2026): film studios are filed too and `motion-clip` reads the store; 165 notes indexed (24/12/2026)
 Domain: plugin-maintenance / knowledge-store; not here: a designer's feed feeding uiux's redesign recipe → external-guidance
 Gotchas (critical; full list in ## Gotchas below):
   - Agent fact-check verdicts are snippet-level leads: 3 of 5 hand-checked DIFFERS were wrong (09/12 and 11/12/2026)
-  - The store holds third-party content and lives in `~/.claude/knowledge/`, never in this public repo
+  - This repo is public and a push cannot be taken back, so the store's third-party content stays in `~/.claude/knowledge/` (unenforced: no hook in `.githooks` checks for it)
 Related: tasks/plugin-maintenance/external-guidance/current.md (learn-designer, the sibling feed skill); tasks/plugin-maintenance/doc-routing/current.md (how read-summary finds docs)
 Last updated: 2026-12-24
 -->
@@ -13,14 +13,14 @@ Last updated: 2026-12-24
 ## Quick Start (read this first in next session) {#quick-start}
 
 **Next action**: none owed; open items are in Next Steps.
-**Current state**: 165 notes indexed (24/12/2026), of which 33 on short-video openings and AI animation craft (@viralish, @tudormorari.ai) also feed three skills (`motion-clip/current.md`, D-short-video-reference); film studios, two interface design tips (@ux.kia: fonts by use, words for motion) and three `motion-technique` notes from one creator's reels (@withian.t, filed from a single shared reel link, a feed of one; 20/12/2026) included. `read-summary` consults the index for how-to, choose, price and design questions; `motion-clip` greps it before writing a film's story.
+**Current state**: 165 notes indexed (24/12/2026), of which 33 on short-video openings and AI animation craft (@viralish, @tudormorari.ai) also feed three skills (`motion-clip/current.md`, D-short-video-reference). Also included: film studios, two interface design tips (@ux.kia: fonts by use, words for motion), and three `motion-technique` notes from one creator's reels (@withian.t; filed from a single shared reel link, a feed of one; 20/12/2026).
 **Success looks like**: a later session asked about margins or a free replacement reads the index unprompted, quotes figures as the creator's claims, and skips the store for how a project's own code or setup works.
 **Blocked**: nothing blocked.
 **Gotchas**: agent verdicts are leads, not proof; the whisper `small` model misspells company names, so the caption's spelling wins.
 
 ## Overview
 
-`learn-feed` turns a creator's feed (a film studio's included, a UI designer's not) into one note per post (a principle, one example, one claim to check) under `~/.claude/knowledge/sources/<creator>/`, plus `INDEX.md`, a one-line-per-note index with the gate rules at its top. `read-summary` greps the index only when a question's subject matches; `motion-clip` greps it for film techniques.
+`learn-feed` turns a creator's feed (a film studio's included, a UI designer's not) into one note per post (a principle, one example, one claim to check) under `~/.claude/knowledge/sources/<creator>/`, plus `INDEX.md`, a one-line-per-note index with the gate rules at its top. `read-summary` greps the index only when a question's subject matches; `motion-clip` greps it for film techniques before writing a film's story.
 
 ## Key Technical Decisions
 
@@ -30,7 +30,7 @@ Last updated: 2026-12-24
 | Plain-markdown index, grep, no embeddings | Under ~500 notes one grep is enough and an index has nothing to go stale; Claude Code's own memory is an index plus topic files read on demand. Revisit past 500 notes or when questions stop sharing words with titles |
 | A note keeps the principle plus ONE example and at most one claim to check, never every figure (user, 09/12/2026) | The goal is how to think about a situation; a table of numbers goes stale and buries the idea. A post that is only a news figure is not filed. The 54 first notes were rewritten this way (53 kept, 1 removed), 27% smaller overall and 40% smaller outside the unchanged verdict lists |
 | Each note carries `use_when`, `as_of`, `source_kind`, `verification`, `status` | Provenance and a relevance line are what a later reader needs to decide whether and how far to trust a note |
-| Gate: the index's `Subjects:` line is read on demand, by one inline bullet in `read-summary`'s Reading Order (any how-to, choose, price or design question) and by a `## Knowledge Store` section near the top of the user's global `CLAUDE.md` that fires it outside a project (Syafiq, 12/12/2026); no question kinds are listed anywhere | A short pointer to a reference failed 3 of 3 fresh runs; the bullet naming the moment (before WebSearch or memory) worked. A list of question kinds had to be widened per feed (11/12/2026: the 30 developer-tool notes were unreachable until it was), and a plain logo question never opened the store at all. Headless `claude -p --model haiku` (3 how-to questions and 2 controls, 2 runs each, 12/12/2026): before, 0 of 6 opened the store; with the global bullet as a list item deep in `~/.claude/CLAUDE.md` (line 108 of 195), 13 of 18 did (runs of 6, 5 and 2; misses went straight to WebSearch); moved to its own `## Knowledge Store` section near the top as "your first tool call is...", 12 of 12 did and 7 of 8 controls skipped it (a recipe question once opened it). A temporary new topic added only to `Subjects:` plus one note was found. A SessionStart hook also scored 7 of 7 and was dropped: Syafiq prefers CLAUDE.md, so where a rule sits in that file is the lever |
+| Gate: on-demand reading of the index's `Subjects:` line. Two places name the moment: one inline bullet in `read-summary`'s Reading Order (any how-to, choose, price or design question), and a `## Knowledge Store` section near the top of the user's global `CLAUDE.md` that fires outside a project (Syafiq, 12/12/2026). No question kinds are listed anywhere. | A short pointer to a reference failed 3 of 3 fresh runs. The bullet naming the moment (before WebSearch or memory) worked. A list of question kinds had to be widened per feed (11/12/2026: the 30 developer-tool notes were unreachable until it was), and a plain logo question never opened the store at all. Headless `claude -p --model haiku` (3 how-to questions and 2 controls, 2 runs each, 12/12/2026): before, 0 of 6 opened the store. With the global bullet as a list item deep in `~/.claude/CLAUDE.md` (line 108 of 195), 13 of 18 did (runs of 6, 5 and 2; misses went straight to WebSearch). Moved to its own `## Knowledge Store` section near the top as "your first tool call is...", 12 of 12 did, and 7 of 8 controls skipped it (a recipe question once opened it). A temporary new topic added only to `Subjects:` plus one note was found. A SessionStart hook also scored 7 of 7 and was dropped: Syafiq prefers CLAUDE.md, so where a rule sits in that file is the lever. |
 | The store may answer tool and process questions, never how a project's own code, deploys or screens work now (user chose widening, 11/12/2026) | The earlier header rule ("never for code, deploys, UI") blocked the developer notes |
 | A URL inside a note is not a page the session saw | A test answer cited a note's old agent-checked URL as its own source |
 | `Check later` is the one claim the Example's figure rests on (or a real-world input to a modelled one); the agent verdict list keeps only that line; a model note's Principle ends with one sentence naming the calculation's shape (user, 09/12/2026) | The earlier shape verified a side fact, left 77 verdicts describing claims the note no longer states, and lost the recipe a session needs to rebuild a break-even. Notes with no matching claim say `- none (no claim checked behind the example)` and carry no verdict list. Notes shrank from 2,776 to 1,405 bytes on average |
@@ -43,24 +43,31 @@ Last updated: 2026-12-24
 | Issue | Rule |
 |-------|------|
 | Agent fact-check verdicts, 29 of 129 `DIFFERS` | Two of two hand-checked were wrong: one compared a different fact (station margin against a price cut), one compared a 2024 page with a 2026 figure. Store as "agent, snippet level"; check at the primary source before a decision |
-| An agent's summary reversed a study's finding, and another read a creator's clip length as the model's maximum (24/12/2026) | A claim that will enter a skill is read on its page by the session, with the sentence in view; the reversed one had reached a skill and two notes before a judge caught it |
+| An agent's summary reversed a study's finding, and another read a creator's clip length as the model's maximum (24/12/2026) | Before a claim enters a skill, read it on its page in your own session, with the sentence in view: the reversed one had reached a skill and two notes before a judge caught it |
 | 7 of 25 reels failed the first download | "Empty media response" on first try; all downloaded on retry |
 | "Exactly ONE example" in a brief | Agents returned 2 to 3 bullet fragments of figures, a table in disguise. The schema now says ONE sentence, no bullets, only figures the post states; a second pass collapsed all 53 |
 | A reframed claim in an Example | A rewrite turned "cost of matching the RM3,400 floor for 20 staff" into "cost of raising the floor". Check a sample of rewritten Examples against the old note's wording, not only its numbers |
 | Transcriber started before retries | `transcribe.py` takes only the files present at start; rerun it on the late ones |
-| `read-summary` sits near its 5,000-token limit (4,894 on 12/12/2026) | Any growth in that file pushes its tail past compaction: move text to `references/` or cut first |
+| `read-summary` sits near its 5,000-token limit (4,968 of 5,000 on 24/12/2026, measured by `skills/ship/scripts/skill-limits.py`) | Any growth in that file pushes its tail past compaction: move text to `references/` or cut first |
 | A feed on a new subject | Add it to the index header's `Subjects:` line when filing (step 7); nothing else, since no skill lists question kinds any more |
 | Testing an unreleased plugin change headless | `claude -p --model haiku --plugin-dir <checkout>` loads the checkout instead of the installed cache copy; count `tool_use` inputs naming `knowledge` in `--output-format stream-json --verbose`. Back up `INDEX.md` before adding a test topic and restore it, since an interrupted run leaves the fixture in the real store |
-| A headless test of `read-summary` writes | A run found a note wrong at its primary source and set `needs-recheck` on the real store despite `--disallowedTools "Edit" "Write"`, and another ran a command on a server. Deny `remote` and `ssh`, and expect store writes through `Bash` |
+| A headless test of `read-summary` writes | A test run can reach a server and the real store: one ran a command on a server, and another found a note wrong at its primary source and set `needs-recheck` despite `--disallowedTools "Edit" "Write"`. So deny `remote` and `ssh`, and expect store writes through `Bash` |
 
 ## Next Steps {#next-steps}
 
+### Verification still owed
 - [ ] The headless `motion-clip` run that found the notes ran before the sentence was shortened and the skill refreshed (13/12/2026); re-run it on the next film request or before relying on it
-- [ ] Skill listing is at 21,982 of 22,000 characters (13/12/2026): the next description growth is blocked by the pre-commit
+
+### Retrieval and answer quality
 - [ ] A consumer-phrased money question ("how much of a beer is tax") bypassed the store twice; widen the `read-summary` bullet's trigger only if it recurs
 - [ ] Tool answers rarely show what a note added beyond a web search (fresh judge 7/10, 11/12/2026): have the answer apply the note's principle or say it added nothing
+
+### Budgets and tooling
+- [ ] Skill listing is at 21,982 of 22,000 characters (13/12/2026): the next description growth is blocked by the pre-commit
 - [ ] `status` flips by hand today (`needs-recheck` on a failed primary-source check, `superseded` on replacement); decide whether a step or script should do it
 - [ ] Product review gaps not built: a recheck route from `/done` or `update-claude-docs` into the store, and scaling step 6 to the claim count on a re-run
+
+### Note content (user's calls)
 - [ ] Product review gaps still open (user's calls): `DguBRYzSazA` lost the pay benchmarks its `use_when` promises; a few Principles are platitudes (`DgHvto3STgF`, `Df60uBmMNpB`); the pre-rewrite notes exist only in a temp folder, so copy them somewhere durable if a restore may be wanted
 
 ## Score loop (09/12/2026) {#score-loop}

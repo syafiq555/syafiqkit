@@ -1,16 +1,18 @@
 # Plan the shots, then fix the look {#plan-and-look}
 
-Craft from an AI animator's feed (tudormorari.ai, read 24/12/2026), kept where a vendor page or film practice supports it; the rest is marked as his. Most of his posts are paid by Higgsfield or invideo, so his methods are used here and his tool praise is not.
+Craft from an AI animator's feed (tudormorari.ai, read 24/12/2026), kept where a vendor page or film practice supports it; the rest is marked as his. Most of his posts are paid by Higgsfield or invideo: his methods are used here, his tool praise is not.
 
 ## Before any credit is spent {#plan}
 
-1. **Story in one sentence, then three to five beats**, with the feeling of each. Anything left vague, the model fills with something average.
-2. **Rough storyboard, up to nine panels for a short scene.** Pencil quality is enough: shot size, where the camera stands, what changes. A panel that changes nothing in the story is dropped, and a dropped panel is a clip not paid for. Show this to the client, since a change here costs a sketch.
-3. **Asset list by name**: every character, place and prop that appears, and in which panels. Each place and prop gets one approved picture before any video; a character gets the set its tool wants (📖 `prompt-recipe.md#bible`). A thing in two shots with no picture of its own will look different in each.
-4. **The look, written as rules a checker could apply** ("two tones, hard shadows, no gradients"), beside three to six reference frames. Adjectives ("cinematic", "stunning") fall back to the generic polish.
-5. **Mark each panel**: simple (straight to video), or hard (rehearse first, below).
+A change here costs a sketch, and whatever stays vague the model fills with something average. The plan is ready for video when it has:
 
-**Keep the plan in files in the film's folder, not only in the chat**, so another session can pick the film up and a changed shot changes in one place:
+- **The story in one sentence and three to five beats**, each with its feeling.
+- **A rough storyboard, up to nine panels for a short scene**, pencil quality: shot size, where the camera stands, what changes. Drop a panel that changes nothing in the story: it is a clip not paid for. Show it to the client.
+- **Every character, place and prop by name, with its panels.** A thing in two shots with no picture of its own looks different in each, so before any video each place and prop has one approved picture, and each character the set its tool wants (📖 `prompt-recipe.md#bible`).
+- **The look as rules a checker could apply** ("two tones, hard shadows, no gradients"), beside three to six reference frames. Adjectives ("cinematic", "stunning") fall back to the generic polish.
+- **Each panel marked** simple (straight to video) or hard (rehearsed first, below).
+
+A plan held in chat is lost to the next session, so put it in files in the film's folder, where a changed shot also changes in one place:
 
 | File | Holds |
 |---|---|
@@ -21,20 +23,28 @@ Craft from an AI animator's feed (tudormorari.ai, read 24/12/2026), kept where a
 
 A picture the user or client has agreed to gets `_approved` in its file name, and the character, place and prop references in a video prompt come from those. Two pictures need no approval: a chained last frame, checked against the approved set instead, and anything in the 30 s test (SKILL.md § 3). A film already under way keeps its file names.
 
-One session can do every step in order. Separate agents per role (one animator runs eight) earn their cost only on a long film with several shots in progress at once.
+One session is enough until a long film has several shots in progress at once; that is where separate agents per role (one animator runs eight) earn their cost.
 
 Then the prompts: `prompt-recipe.md`.
+
+## Shots worth knowing {#shots}
+
+- **Transformation**: give the start and end pictures and let the model invent the middle.
+- **Loop** (a walking character for a page or sticker): the same picture as first and last frame, side view, plain background.
+- **Cut hidden in the action**: something in the scene covers the lens and the next shot is behind it, such as a lorry passing.
+- **Drawn character in real footage**: make the real shot first with the character's place left empty and the actor looking there, then a second pass that adds the character and keeps everything else the same.
+- **No video model at all**: generate only still pieces and move them in code to the voice. Every move is exact and a change costs no credits. That is `motion-clip`'s engine, and a good fit for a diagram or collage explainer.
 
 ## Rehearse only the hard shots {#rehearsal}
 
 A plain grey 3D version of the shot, with the camera already moving, can steer the final clip. fal documents it for Seedance 2.5: a coarse blockout fixes paths, entrances, camera and cut points, and each shape is mapped in the prompt to what it stands for; a fine one is re-rendered with new materials (https://fal.ai/seedance-2.5).
-**Which one:** on a Seedance job, a camera path or a fixed order of actions takes the blockout (documented, untested here). On Flow, simplify the camera to one named move first, and use the plain render and restyle (📖 `../../motion-clip/references/exact-motion-restyle.md`) when that fails. An object whose own path must be exact (a car through a test manoeuvre) takes the plain render and restyle on either job, which is proven here. Every other shot takes neither: in the animator's own 20-minute walkthrough the take without the blockout came out better, "simple enough to not need" one. A blockout with several cuts in it also made the model morph at the cuts, so rehearse one shot at a time.
+**Which one:** on a Seedance job, a camera path or a fixed order of actions takes the blockout (documented, untested here). On Flow, try one named camera move, with the plain render and restyle (📖 `../../motion-clip/references/exact-motion-restyle.md`) as the fallback. An object whose own path must be exact (a car through a test manoeuvre) takes the plain render and restyle on either job, which is proven here. Other shots go straight to video: in the animator's own 20-minute walkthrough the take without the blockout came out better, "simple enough to not need" one. A blockout with several cuts in it also made the model morph at the cuts, so rehearse one shot at a time.
 
 Claude can build the scene with Blender's Python directly. The usual connector (https://github.com/ahujasid/mcp-for-blender) is a third party's, and runs whatever code it is sent, so save the Blender file first.
 
 ## When it looks like AI {#ai-look}
 
-Name the fault first, then change one thing. Rerolling the same prompt teaches nothing.
+Rerolling the same prompt teaches nothing, so name the fault and change the one thing that answers it.
 
 | What you see | Change |
 |---|---|
@@ -57,18 +67,10 @@ Name the fault first, then change one thing. Rerolling the same prompt teaches n
 | Painted, dark, epic | Slow and heavy, few moves |
 | 3D cartoon, classic feature | Fluid, with squash and stretch |
 
-These follow how each style was really made (limited animation holds a drawing for two or three frames); the prompt words are the animator's and no vendor page promises them. If the model keeps smoothing it, hold each picture for two frames in the edit. This gives 12 drawings a second in a 24 fps file (command checked 24/12/2026; the look on a real clip is untested, so view one first, and keep panning shots smooth since they judder):
+These follow how each style was really made (limited animation holds a drawing for two or three frames); the prompt words are the animator's, and no vendor page promises them. If the model keeps smoothing, hold each picture for two frames in the edit: 12 drawings a second in a 24 fps file (command checked 24/12/2026; untested on a real clip, so view one first, and keep panning shots smooth since they judder):
 
 ```bash
 ffmpeg -i clip.mp4 -vf "fps=12,fps=24" -c:a copy clip_on_twos.mp4
 ```
 
 A joke lands on a hold, a snap and a beat of silence before the reaction.
-
-## Shots worth knowing {#shots}
-
-- **Transformation**: give the start and end pictures and let the model invent the middle.
-- **Loop** (a walking character for a page or sticker): the same picture as first and last frame, side view, plain background.
-- **Cut hidden in the action**: something in the scene covers the lens and the next shot is behind it, such as a lorry passing.
-- **Drawn character in real footage**: make the real shot first with the character's place left empty and the actor looking there, then a second pass that adds the character and keeps everything else the same.
-- **No video model at all**: generate only still pieces and move them in code to the voice. Every move is exact and a change costs no credits. That is `motion-clip`'s engine, and a good fit for a diagram or collage explainer.

@@ -4,17 +4,17 @@
 
 Price per video = tool cost per finished minute x length + your hours x your rate.
 
-- **Tool cost** from `tools-and-prices.md`, at three generations per kept shot (`finishing.md#yield`) until your own log says otherwise, plus the one-off character pictures. On a flat plan, divide the month's cost by the videos it will really carry, not by its maximum: a quiet month still costs the plan.
-- **Hours**: writing the script and bible, generating and choosing, the edit. Your first video takes longest; log the time and use the repeat figure after it.
-- **Round up** to a figure the client can remember.
+- **Tool cost** from `tools-and-prices.md`, at three generations per kept shot (`finishing.md#yield`) until your own log says otherwise, plus the one-off character pictures. A quiet month still costs a flat plan, so divide its monthly cost by the videos it will really carry rather than its maximum.
+- **Hours**: writing the script and bible, generating and choosing, the edit. Your first video takes longest, so log the time and quote from the repeat figure after it.
+- **Final figure**: rounded up to one the client can remember.
 
 ## Give a list by length {#list}
 
-Clients answer "how much for one video" by length, so send a short list (for example 30 s, 1 minute, 2 minutes) rather than a formula. Name what each price includes (the voice, subtitles, logo, end card with their contact) and leave the AI tool unnamed, so you can switch tools on cost or quality without changing what they were quoted. Add a suggested monthly mix that hits their posting rhythm, with the monthly total, and one plain question at the end.
+Clients answer "how much for one video" by length, so send a short list (for example 30 s, 1 minute, 2 minutes) rather than a formula. The list is ready when each price says what it includes (the voice, subtitles, logo, end card with their contact, how many revisions), a suggested monthly mix hits their posting rhythm with its monthly total, and it ends on one plain question. Leave the AI tool unnamed, so you can switch tools on cost or quality without changing what they were quoted.
 
-Price the fallback too: if the 30 s test forces 720p, the same minute costs three times the credits (`tools-and-prices.md#flow`). Say how many revisions a price includes. A precise-manoeuvre video costs its own sum (tries x seconds x the restyle rate, plus render hours), so check an older flat price for those against it.
+If the 30 s test forces 720p, the same minute costs three times the credits (`tools-and-prices.md#flow`), so price that fallback too.
 
-Keep separate prices for videos made another way (a precise manoeuvre from `exact-motion-restyle`, a simple animation with no AI video) so the client sees why they differ.
+Videos made another way (a precise manoeuvre from `exact-motion-restyle`, a simple animation with no AI video) get their own prices, so the client sees why they differ. A precise-manoeuvre video costs its own sum (tries x seconds x the restyle rate, plus render hours), so check an older flat price for those against it.
 
 ## Worked example (21/12/2026) {#example}
 

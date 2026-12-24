@@ -6,6 +6,9 @@
 - `/ai-animation`: Seedance 2.5 on fal no longer needs an access request (US endpoints), so it is open to try. The "approved pictures only" rule now leaves out the last frame you chain from and the 30 second test, and a film already under way keeps its file names.
 - `/motion-clip`: three steps shortened in 1.605.0 say again what to do: render one still per beat before tiling the sheet, merge the four review lists before fixing the worst three, and ask for photos and logos.
 - `/learn-feed`: a claim that will change a skill is read on its own page first, and slides whose text types itself in are read from their last frame.
+- `/ai-animation`: Google AI Plus carries about 9 finished minutes a month when you generate on most days, since the free 50 credits a day keep arriving on it. Quote a film made in one or two sittings from the 200 monthly credits, about one minute.
+- `/motion-clip`: to use a newer feature in an old clip folder, port that feature into the folder's own `film.html`. One page still said to copy the whole new file over, which breaks the older film.
+- These skills and `/carousel-builder` were also tidied: same rules, with rare detail moved to pages opened when needed.
 
 ## 1.605.1
 
