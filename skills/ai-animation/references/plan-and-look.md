@@ -10,6 +10,19 @@ Craft from an AI animator's feed (tudormorari.ai, read 24/12/2026), kept where a
 4. **The look, written as rules a checker could apply** ("two tones, hard shadows, no gradients"), beside three to six reference frames. Adjectives ("cinematic", "stunning") fall back to the generic polish.
 5. **Mark each panel**: simple (straight to video), or hard (rehearse first, below).
 
+**Keep the plan in files in the film's folder, not only in the chat**, so another session can pick the film up and a changed shot changes in one place:
+
+| File | Holds |
+|---|---|
+| `bible.md` | The story sentence, beats, look rules, the style paragraph pasted into every prompt |
+| `shots.md` | One row per panel: what changes, shot size, camera, seconds, simple or hard |
+| `assets.md` | Every character, place and prop, its panels, its picture's file name |
+| `takes.md` | Every generation: panel, prompt, cost, kept or why not (the generation log in SKILL.md § 5) |
+
+A picture the user or client has agreed to gets `_approved` in its file name, and only approved pictures go into a video prompt.
+
+One session can do every step in order. Separate agents per role (one animator runs eight) earn their cost only on a long film with several shots in progress at once.
+
 Then the prompts: `prompt-recipe.md`.
 
 ## Rehearse only the hard shots {#rehearsal}

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.605.1
+
+**`/ai-animation` keeps a film's plan in files, so another session can carry on with it.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+- The film's folder holds the story and look, the shots, the assets and every take with its cost. A picture you agree to gets `_approved` in its name, and only those go into a video.
+- Films already under way are not affected. Everything in 1.605.0 below still applies: openings, topics, AI labels, after-posting and the new Seedance character pictures.
+
 ## 1.605.0
 
 **Videos and carousels for TikTok, Reels and Shorts now get a stronger opening, a rules check and a routine for after posting; `/ai-animation` plans before it spends and knows how to fix the "looks like AI" problem.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
