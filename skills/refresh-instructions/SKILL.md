@@ -67,6 +67,8 @@ Invoking this skill authorises the whole sequence, its passes chosen then, so go
 
 2. **Snapshot** the files (a copy of each, the pass-0 snapshot step 8's reviewer reads), with byte and line counts, before Pass 1, into a folder named for this session, not the date alone, outside every git repo (`git check-ignore` on it, or `/tmp`) (📖 § Target-set incidents). Probe git once; where it fails, use `wc`/`cmp` and mtime (📖 `../_shared/references/verifying-a-write-landed.md`). A target holding passwords or keys would print them in a diff, so it gets a masked copy and a token-set survival check (📖 § A target that holds credentials).
 
+2a. **More than one file: map them as one body before any pass** (Syafiq, 25/12/2026: "we need to combine all then work from there instead of keep it separated"), since an agent working one file cannot see that a fact lives twice or belongs in another. One `sonnet` agent reads every target whole and writes a plan beside the snapshots: each repeated fact with the one home that keeps it, contradictions and stale lines, rules that load at the wrong moment and where they go, and what each file cuts or rewords. The passes then work from that plan: each prompt or manager brief carries its file's part, and a move or merge across files is one dispatch holding both ends.
+
 3. **Load `Skill(haiku)` before each pass's prompt** (Pass 1, 2 and 3). A repeat load can answer "already loaded" and attach nothing; the fallback is in 📖 § Why load Skill(haiku) three times, not once. One skill per prompt, since several overwrite each other. Each prompt needs:
 
    **Every prompt**
