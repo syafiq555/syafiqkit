@@ -35,8 +35,8 @@ On files without a template owner (README, runbook, design doc), "well-structure
 | Task doc theme file (`decisions/*.md`) | `task-summary` (theme-file shape per `templates.md#theme-file`) | `condense-task-doc` | `unhobble-instructions` |
 | Project doc set (`docs/PRD.md`, `ARCHITECTURE.md`, `ARCHITECTURE-ESSENTIALS.md`) | `setup-project-docs` (update) | `condense-task-doc` | `unhobble-instructions` |
 | CLAUDE.md companion (`.claude-companions/**/*.md`) | `update-claude-docs` (rewrite, symptom-router shape) | `condense-claude-md` | `unhobble-instructions` |
-| Skill or agent file (`SKILL.md`, its `references/*.md`, a module entry file, `.claude/agents/*.md`) | restructure by own shape (the steps a session walks first; rare branches to `references/` with a pointer) | `condense-claude-md` | `unhobble-instructions` |
-| Any other living doc (README, runbook, spec sibling) | restructure by own shape | `condense-task-doc` | `unhobble-instructions` |
+| Skill or agent file (`SKILL.md`, its `references/*.md`, a module entry file, `.claude/agents/*.md`) | `update-claude-docs` (rewrite, own shape: steps walked first, rare branches in `references/`) | `condense-claude-md` | `unhobble-instructions` |
+| Any other living doc (README, runbook, spec sibling) | about one task or feature: `task-summary`; else `update-claude-docs` (rewrite, own shape) | `condense-task-doc` | `unhobble-instructions` |
 
 ## Process
 

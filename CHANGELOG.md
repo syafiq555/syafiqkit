@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.610.3
+
+**`/refresh-instructions` now restructures every instruction file with a skill.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+- Skill files, agent files and runbooks were reshaped freehand. They now go through `/update-claude-docs`, which keeps their frontmatter and step order; a file about one task or feature goes through `/task-summary`.
+- Several files joined into one are named as the file they will become, so the right method is picked.
+
 ## 1.610.2
 
 **`/refresh-instructions` now reads several files together before changing any.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
