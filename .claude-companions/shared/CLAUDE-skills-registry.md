@@ -19,6 +19,7 @@ These skills accept explicit user command:
 | `ship` | End-to-end release: commit → changelog → push → CI verify → release note |
 | `claude-access` | Give the owner's own Claude Code a private MCP server inside their Laravel app |
 | `side-domain` | Put a side project on `<name>.<umbrella>` on the VPS, 301 its temporary host, and move uploads to R2 only when it stores any |
+| `rolling-deploy` | Make deploys of a Docker app behind Traefik stop taking it down: new version beside the old, swap when healthy, `previous` to go back |
 | `store-billing` | In-app subscriptions or top-ups through Google Play or the App Store via RevenueCat: server sync, entitlement, plan switches, paywall |
 | `score-loop` | "Score it out of 20 and keep improving": frozen rubric, fresh judge per round. A single review is `done`/`uiux`/`impeccable` |
 | `posthog-replay-frames` | "What did this user see", "check the replay": one person's PostHog events, then screenshots of the shared replay at the moments they point to (typed only) |
@@ -105,6 +106,7 @@ These skills accept explicit user command:
 | `store-billing` | A build reaches taking payment inside an app (a paywall, a plan, a top-up, "Play billing", a RevenueCat webhook), even when the request names only the screen or the plan |
 | `claude-access` | Someone wants Claude to look things up or act in an app they run ("let Claude read my app", "build an MCP server"), wants a tool added to an existing MCP server or a file handed back as a download link, or a session keeps querying that app's production database for answers |
 | `side-domain` | A side project is asked onto a real address or R2 ("put it on auraa.stream", "move it off sslip.io", "move the photos to R2"), or `ship` verifies a side project still on a temporary host |
+| `rolling-deploy` | Pushing or restarting causes 502s or downtime ("don't let the system go down when deploying"), without naming the skill |
 | `setup-tools` | Someone asks how to get or set up the Sheets, Chat, WhatsApp, web page reader or `remote` tools, or one won't connect on their machine |
 | `claude-server-token` | A server's Claude agent reports "credentials expired", "OAuth session expired", a blank `refreshToken` or a 401, or keeps losing its login every few weeks |
 | `setup-playwright` | "E2E tests are flaky", "specs pass alone but fail together" |

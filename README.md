@@ -63,6 +63,7 @@ It draws nothing in the VS Code panel or `claude -p`. It runs with your permissi
 | Commit and push | `/commit push` |
 | Release to production (commit, changelog, push, check CI) | `/ship` |
 | Give a side project its own address (and R2 for its photos, if it has any) | `/side-domain` |
+| Stop deploys taking a Docker app down for a few seconds each time | `/rolling-deploy` |
 | Let your own Claude Code read or change the data in an app you run | `/claude-access` |
 | Sell subscriptions or top-ups in an app through Google Play or the App Store | `/store-billing` |
 | Wrap up after a task (review, tidy, update docs) | `/done` — or `/quick-done` for a small session, `/full-done` for a special one |
@@ -95,6 +96,7 @@ Four skills can rewrite a CLAUDE.md, so pick by what you want: `/condense-claude
 | `/update-plugin` | Scan the session for plugin learnings and patch the affected skill files — the plugin equivalent of update-claude-docs |
 | `/ship` | End-to-end ship: commit → changelog → push → CI verify → release note |
 | `/side-domain` | Put a side project on its own subdomain of your umbrella domain (Docker and Traefik on your VPS), permanently redirect the temporary address it had, and move uploaded files to Cloudflare R2 only when the app keeps any. You click in Cloudflare; it does the server, the app settings and every check. `/ship` runs it when a side project goes live on a temporary address |
+| `/rolling-deploy` | For a Docker Compose app behind Traefik: a deploy starts the new version beside the old one, moves visitors over once it is healthy, and keeps the old one if it is not. Carries the deploy script, a local test rig that counts failed requests, and the list of things two running versions share (migrations, sessions, page files, scheduled and queue jobs) |
 | `/claude-access` | Add a private MCP server to your Laravel app, so your own Claude Code answers from it and acts in it without touching the production database. It asks whether Claude may change things, makes a token that opens nothing else, tests it with a real Claude session on throwaway data, then connects your Claude Code |
 | `/store-billing` | Build the server and app side of in-app subscriptions and top-ups through RevenueCat: a signed webhook that only triggers a re-read, one writer of what each user bought, an hourly re-sync, plan switches that replace the old subscription, and a paywall that says "done" only once the server agrees. Carries the mistakes a real build made before launch, so the next app skips them |
 | `/pull-db` | Transfer MySQL/MariaDB DB from remote server to local dev, refresh a staging server from production, or copy a few safe tables into a throwaway test database to check a change on real rows |

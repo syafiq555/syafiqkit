@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.609.0
+
+**New: `/rolling-deploy` stops a deploy taking your app down.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+- For an app run by Docker Compose behind Traefik on one server. Say "the site goes down every time I push" or type `/rolling-deploy`.
+- The new version starts beside the old one and takes over once its health check passes. If it fails to start, or fails during the handover, the old one stays. `./deploy.sh previous` goes back a version; database changes stay.
+- It tests on your computer first, with requests running all through each deploy, and shows how many failed. On the two apps it came from, 12 seconds of errors per deploy became none.
+- It also goes through what two running versions share: migrations, sessions, page files, scheduled jobs and queue jobs. A PHP image without `pcntl` kills the running queue job on every deploy and says nothing.
+- It won't fit an app that publishes its own ports, or one that must never run twice.
+- The method matches `docker-rollout` (github.com/wowu/docker-rollout), with going back a version and the first switch from an ordinary container added.
+- Nothing needs regenerating.
+
 ## 1.608.1
 
 **`/done`: a helper that has finished no longer stays in your agent list.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
