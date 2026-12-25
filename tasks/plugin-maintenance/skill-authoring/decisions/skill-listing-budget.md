@@ -1,10 +1,18 @@
-# Skill listing budget {#skill-listing-budget}
+<!--LLM-CONTEXT
+Status: Settled 01/12/2026; the listing total is measured by `skill-limits.py --total`, not kept here
+Domain: plugin-maintenance / skill-authoring (skill listing budget); not here: the listing-budget mechanics → .claude-companions/shared/CLAUDE-mechanics.md
+Gotchas (critical): over the cap, Claude Code drops descriptions from the least-invoked skills first, silently, so a skill can stop auto-firing with no error
+Related: `../current.md` (index), sibling theme files `score-findability-test.md`, `score-setup-playwright-server-errors.md`
+Last updated: 2026-12-25 (conformed to theme-file header)
+-->
+
+# Skill listing: description budget {#skill-listing-budget}
 
 ## Problem (29/11/2026) {#problem}
 
 Claude Code shows the model every skill's name plus `description` (and `when_to_use`), capped at `skillListingBudgetFraction` of the context window (default `0.01`; code.claude.com/docs/en/settings-reference.md#skilllistingbudgetfraction). Over the cap it keeps every name and drops descriptions from the least-invoked skills first (code.claude.com/docs/en/skills.md, "Skill descriptions are cut short"). syafiqkit's 74 descriptions totalled 61,393 characters (~15k tokens) against a ~10k-token budget on a 1M window, so in a live session 31 proactive-table skills (`unblock`, `judgement`, `taste`, `patch-advisory`, `design-handoff`…) were listed as a bare name. On a 200K window the budget is ~2k tokens, so a colleague kept about 13% of descriptions.
 
-## Decisions {#decisions}
+## Key Technical Decisions {#decisions}
 
 - Trigger phrases are mined from Syafiq's prompts for their shape, then written so any colleague would type them: no project, person or team-ritual names (Syafiq, 01/12/2026, after "check latest dourr chat" landed in `read-summary`: "im not the only one using also"). It became "check the latest chat on this project". Criterion 4 below reads "the user" as every plugin user.
 
@@ -15,6 +23,8 @@ Claude Code shows the model every skill's name plus `description` (and `when_to_
 - Casual and Malay check 01/12/2026 (Syafiq picked "Manglish on sonnet only"): 16 cases, 10 real short-form lines from `~/.claude/history.jsonl` (skill names stripped) and 6 Malay-heavy ones written in his style, since real Malay is rare in his prompts. Old (1.510.27) 35/48, new (1.510.31) 31/48; every Malay case routed right in both. The loss was two production questions ("can check the commission run on production ?"), because the rewrite had cut "a deploy question" from `read-summary`; restoring it as "asks a deploy or production question" brought that case from 1/3 to 3/3, leaving the two arms level on the missed cases (8/15 each). Complaint-shaped asks ("u didnt update group ?") reach no skill in either arm: they read as a question to answer, not a task. Run with `skills/skill-creator/scripts/trigger-ab.sh`, built from this session's harness; `--plugin-dir` alone already replaces the installed copy (checked), the script disables it as well. A smoke run of the reviewed script (1.510.35) on haiku sent "save my staged changes to git with a good message" and "turn this scanned contract pdf into something i can grep" to no skill, while sonnet routed the first 2/2: haiku-tier agents reach skills far less, so a description tested on sonnet says nothing about them.
 - Hidden with `disable-model-invocation: true` (Syafiq, 29/11/2026, picked "just the 2 clear ones"): `self-organize-agent-memory`, `extract-shared-package` (unused, no callers, not proactive), plus alias shortcuts `write-summary`, `update-summary`, `commands/read-notes.md`, `commands/update-notes.md`, which stay typeable. `agent-setup` and `emil-choreograph` stay listed. `emil-pick-ui-library` was already hidden (support-only), so seven are hidden in all.
 - Syafiq's own `~/.claude/settings.json` sets `skillListingBudgetFraction: 0.02`; colleagues get the default, so the source trim is what reaches them.
+- 200K windows: not pursued. Syafiq, 29/11/2026: "we only support 1m one", so the budget target is the 1M window's ~10k tokens and the `emil-*` cut was dropped.
+- Angle brackets in a description render as `&lt;` `&gt;` in the listing the model sees, so a placeholder like `<project>` costs characters and reads badly; write a plain phrase.
 
 ## Score loop {#score-loop}
 
@@ -42,5 +52,3 @@ Conventions: wording judged against the user's real phrasing, not a judge's tast
 - Guard (Syafiq picked "warn at /ship and block in pre-commit"): `skills/ship/scripts/skill-limits.py` warns on a listed description over 350 and prints the listing total; `--total --staged --strict` in `.githooks/pre-commit` blocks a commit over 22,000. One measuring method from then on: the script (18,993 at 1.510.0; the earlier YAML count read about 1% higher).
 - Round 2 (01/12/2026, 1.510.21, fresh `product-reviewer` judge on sonnet): 18/20, ceiling 8/10, 12 headless cases with 11 right and 1 silent ("soo all done ?", no skill), no misfire. Stop rule met. The one fail is criterion 9 ("diff touches only frontmatter, no description changed"), which was written for the 1.510.0 pass itself: `motion-clip` and `product-still` descriptions changed with real body features in 1.510.17 and 1.510.21. A later loop rewrites that criterion before round 1. The 1.510.17 rewrite of `motion-clip` had dropped "add music" and `product-still` had dropped "transparent", both named in the CLAUDE.md proactive table; both restored.
 - Headroom built after round 2, from a haiku sweep of 161 real prompts since 29/11 and the judge's ceiling list: "use score loop" (`score-loop`), "update plugin" plus any edit under syafiqkit (`update-plugin`), "update to the group" and "send to team" (`gchat-format`), "check the latest chat on this project" (`read-summary`). Five fresh headless sessions each routed to the intended skill. Listing 19,138 characters. Left for the user: whether a bare "so all done?" should route anywhere.
-- Angle brackets in a description render as `&lt;` `&gt;` in the listing the model sees, so a placeholder like `<project>` costs characters and reads badly; write a plain phrase.
-- 200K windows: not pursued. Syafiq, 29/11/2026: "we only support 1m one", so the budget target is the 1M window's ~10k tokens and the `emil-*` cut was dropped.

@@ -4,6 +4,7 @@ description: >
   Sign and date a PDF form with the user's signature image, initial each page, and save a copy,
   never overwriting or sending it. Use whenever a PDF needs signing or initials. Phrases: "sign this form", "put my signature", "tandatangan borang ni", "initial every page".
   Not PAdES certificates or DocuSign.
+disable-model-invocation: true
 ---
 
 # Sign a PDF with the user's signature

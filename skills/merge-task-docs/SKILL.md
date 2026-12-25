@@ -1,37 +1,41 @@
 ---
 name: merge-task-docs
 description: >
-  Merge related current.md task docs (a domain, keyword or sweep-doc-overlaps pair) into one,
-  fix back-references, then delete the sources. Use whenever docs repeat a subsystem or task-summary
-  finds content elsewhere. Phrases: "merge these
-  docs", "consolidate task docs", "these docs overlap".
+  Merge related current.md task docs into one, fix back-references, delete the sources; with no
+  domain named, scan all of tasks/ for overlaps first. Use whenever docs may repeat each other.
+  Phrases: "merge these docs", "these docs overlap", "is anything duplicated across domains",
+  "sweep all task docs for merges".
 ---
 
 # Merge Task Docs
 
 Combines related `current.md` task docs into fewer, more complete documents. Source docs are deleted (Step 5), back-references point to the new path, and the merged doc reads as one current-state document.
 
+**No domain, keyword or pair named** ("is anything duplicated across domains", "sweep all task docs"): the candidates are still unknown, so the work starts with the scan in 📖 `references/sweep.md`. It is read-only, and a question about overlap ends at its table.
+
 ## Merge Fit — Subsystem Test
 
-Merge when two docs share the **same subsystem** (same DB tables, service classes, user journey or deploy lifecycle). The test: would a session editing one almost certainly need the other? If yes, merge.
+Two docs belong together when they share the **same subsystem** (same DB tables, service classes, user journey or deploy lifecycle), so that a session editing one would almost certainly need the other.
 
-**Subsystem coupling beats keyword overlap.** "Payment" appears in 10 docs, yet `bank-warning` and `payout` belong together because both touch the `agencies.bank_warning_sent_at` → `payouts` lifecycle, while a shared keyword alone links unrelated docs.
+**Subsystem coupling beats keyword overlap.** `bank-warning` and `payout` belong together because both touch the `agencies.bank_warning_sent_at` → `payouts` lifecycle; a shared keyword alone links unrelated docs.
 
-Keep docs separate when they are only **topically adjacent**: different subsystems or deploy cadences, or a merge would top 300 lines of already-dense sources (Step 2's structure fork).
+Docs that are only **topically adjacent** stay separate: different subsystems or deploy cadences, or a merge that would top 300 lines of already-dense sources (Step 2's structure fork).
 
 Signals of a real merge: both name the same model, table or service as primary concern; or one is a UI layer on (payout PM visibility + payout disbursement, same `payouts` table), a sub-concern of (gateway channel config + gateway integration, same 2C2P system), a debugging tool for (analytics instrumentation + stuck payment, same triage loop), or the customer-facing framing of (fee FAQ + fee passthrough engineering, same canonical fact) the other.
 
 ## Workflow
 
+The file order, 1, 2, 3, 4, 6, 5, 7, is the running order: referrers are reconciled while the sources still exist.
+
 ### Step 1 — Read all candidates
 
-Given a domain or keyword (e.g. "all payment docs"), list the candidates (every `tasks/<domain>/*/current.md` plus flat/archive docs, and the files a `.claude/syafiqkit.json` `taskDocs` pattern names, which merge into one such file, outside any `tasks/` tree or `decisions/` split: 📖 `../_shared/references/task-doc-setting.md`). Use the `Explore` agent for a wide set, since its listing stays out of your context; one domain folder you can list yourself. Then read the candidates yourself, because titles mislead.
+For a domain or keyword (e.g. "all payment docs"), the candidates are every `tasks/<domain>/*/current.md` plus flat/archive docs, and the files a `.claude/syafiqkit.json` `taskDocs` pattern names (those merge into one such file, outside any `tasks/` tree or `decisions/` split: 📖 `../_shared/references/task-doc-setting.md`). A wide set is cheaper listed by the `Explore` agent, whose output stays out of your context; one domain folder you can list yourself. Titles mislead, so the judgement rests on your own reading of each candidate.
 
-**Dead redirect stubs from a PRIOR merge** (a body reading "# Merged into: ..." or "content now lives at X") get reconciled as in Step 6, then deleted as in Step 5 (ownership check and every sibling file accounted for first), even outside this session's scope. Procedure: 📖 `references/checklist.md` § Rare Cleanup: Dead Redirect Stubs.
+**Dead redirect stubs from a PRIOR merge** (a body reading "# Merged into: ..." or "content now lives at X") are cleanup even outside this session's scope. They pass the same gates as any source: references reconciled (Step 6), then ownership checked and every sibling file accounted for before the delete (Step 5). Procedure: 📖 `references/checklist.md` § Rare Cleanup: Dead Redirect Stubs.
 
 ### Step 2 — Build a merge plan and confirm decisions
 
-Present a table to the user before writing:
+The plan goes to the user as a table while nothing is written yet:
 
 ```
 | Source | Merge Into | Reason |
@@ -40,89 +44,80 @@ Present a table to the user before writing:
 | payout-visibility | payout | PM listing/export is a UI layer on the same payouts table |
 ```
 
-List what stays standalone and why. Confirm via `AskUserQuestion` as three separate forks, each raised where the plan reveals it, so the user answers each decision on its own rather than one flat "does this look right?":
+Beside it goes what stays standalone and why. The decisions are three separate `AskUserQuestion` forks, each raised where the plan reveals it, since one flat "does this look right?" hides them from the user:
 
-1. **Scope**: does the grouping match the user's intent? If the user asks for a grouping the subsystem test rejects, pause and confirm the tradeoffs.
-2. **Structure**: if the merged docs would exceed 300 lines OR ~15KB (check both; a MADR-heavy pair can pass the line budget while running dense), choose: condense (if bloat exists) or split into index + `decisions/<theme>.md` (if facts are dense and neither source is verbose). Decide before writing.
-3. **Naming**: if the merge changes canonical paths, ask for the merged doc's name.
+1. **Scope**: does the grouping match the user's intent? A grouping the user wants but the subsystem test rejects needs its tradeoffs confirmed first.
+2. **Structure**, when the merged docs would exceed 300 lines OR ~15KB (both count, since a MADR-heavy pair can pass the line budget while running dense): condense where there is bloat, or split into index + `decisions/<theme>.md` where the facts are dense and neither source is verbose. It shapes the writing, so it is settled first.
+3. **Naming**, when the merge changes canonical paths: the merged doc's name.
 
-Each decision carries a recommended option so the user can accept by default. The plan ends in deleted folders, so writing starts once the user has confirmed it.
+Each carries a recommended option so the user can accept by default. The plan ends in deleted folders, so writing starts once the user has confirmed it.
 
 ### Step 3 — Scan back-references BEFORE writing
 
-Before writing anything, build the "needs updating" set from one sweep for every source doc's path, as raw `file path + line + matched line`. A repo-wide sweep is what the `Explore` agent is for, since its raw output stays out of your context. One sweep gives the set one source.
+Take the "needs updating" set while every source path is still intact: one sweep for every source doc's path, returned as raw `file path + line + matched line` (hand a repo-wide one to the `Explore` agent, to keep that output out of your context).
 
-**List every file in each source folder, siblings of `current.md` included.** A task folder holds sibling files (`stories.md`, `script.sql`, screenshots) that a plain scan never reads, and Step 5's `rm -rf` deletes the whole folder unreviewed. For each non-`current.md` file: read it, then fold its content into the merged doc or a theme file, or verify it can be deleted cleanly. A source folder with uncommitted edits (`git status --short <folder>` not empty) gets copied whole to a temp folder now, since git can only restore what was committed and Step 5 may need to restore it.
+**Step 5's `rm -rf` takes the whole folder unreviewed**, and a task folder holds sibling files (`stories.md`, `script.sql`, screenshots) that a plain scan never reads. So list every file in each source folder, siblings of `current.md` included, read each one, then fold it into the merged doc or a theme file, or satisfy yourself it is safe to delete. Git restores only what was committed, so copy a source folder with uncommitted edits (`git status --short <folder>` not empty) whole to a temp folder now, in case Step 5 has to restore it.
 
 ### Step 4 — Write the merged docs
 
 For each merge group:
 
-1. **Read both docs in full** before writing.
-2. **Read `task-summary/references/templates.md`** for structure (section headings, table columns, MADR layout, one fact per home) and `task-summary/references/quick-start-rules.md` for the Quick Start (≤15 non-blank lines, `{#quick-start}`). Two Quick Starts merged rarely fit 15 lines: re-measure the survivor's with that file's command and condense it before Step 6. The aim is the authoritative rules themselves, so copy them as written.
-3. **Choose the canonical path** from Step 2's naming decision, or keep the richer doc's path if no renaming was confirmed.
-4. **Write the merged doc** to `templates.md`: LLM-CONTEXT (`Status`, `Domain`, `Related`, `Last updated`), Quick Start, Overview, Architecture, Files, Task Status, Key Technical Decisions, Critical Gotchas, Next Steps, Last Session. Regroup multi-doc Next Steps by kind of work. Strip `<content>` tags from `Read` results before writing.
-5. **Merge without duplication**: each fact gets one home (one Gotchas table, one Files map), since a second copy goes stale on the next edit. Absorb rows from both sources.
-6. **Last Session** notes the merge, naming the sources by folder name, so Step 5's stale-reference grep doesn't match the survivor's own note. If a source doc is contested (a peer's uncommitted work), fold its contested sections into typed sections instead of collapsing them. Where uncontested, one Last Session entry survives, not both docs'.
-7. **Size check before writing**: measure source line AND byte counts (`wc -lc`). If the line sum + 10% padding exceeds 300, or the byte sum exceeds ~15KB even under that, decide:
+1. **Read the sources in full**, since whatever goes unread is lost with the delete.
+2. **Take the house shape**: read `task-summary/references/templates.md` for structure (section headings, table columns, MADR layout, one fact per home) and `task-summary/references/quick-start-rules.md` for the Quick Start (≤15 non-blank lines, `{#quick-start}`). Two Quick Starts merged rarely fit 15 lines, so re-measure the survivor's with that file's command and condense it before Step 6. The aim is the authoritative rules themselves, copied as written.
+3. **The canonical path** is Step 2's naming decision, or the richer doc's path if no renaming was confirmed.
+4. **The merged doc** follows `templates.md`: LLM-CONTEXT (`Status`, `Domain`, `Related`, `Last updated`), Quick Start, Overview, Architecture, Files, Task Status, Key Technical Decisions, Critical Gotchas, Next Steps, Last Session. Next Steps from several docs read best regrouped by kind of work. `<content>` tags from `Read` results are wrapper, not doc text, and stay out.
+5. **One home per fact** (one Gotchas table, one Files map), with the rows of both sources absorbed, since a second copy goes stale on the next edit.
+6. **Last Session** notes the merge, naming the sources by folder name, which keeps Step 5's stale-reference grep from matching the survivor's own note. One entry survives, not both docs'. A contested source (a peer's uncommitted work) is the exception: its contested sections are folded into typed sections instead of collapsed.
+7. **Size**, measured before writing as source line AND byte counts (`wc -lc`). Past 300 for the line sum + 10% padding, or past ~15KB of bytes even under that, the choice is:
    - **Condense** (bloat exists): collapse completed Task Status rows, trim Files to a living map, cut Gotchas to rule + symptom. Structure stays flat.
-   - **Structural split** (facts dense, neither verbose): open 📖 `references/checklist.md` § Rare Branch: Structural Split before writing either doc.
-
-### Step 5 — Delete source docs
-
-Deleting a peer's uncommitted work is unrecoverable, while merging without deleting is recoverable. Re-check ownership at delete-time, since a source folder can be contested by work that never touched Last Session: run the diff-ownership check on each source folder; if contested, skip the delete, leave the merged doc alongside it, and record the delete as owed in Next Steps. Nothing enforces this check but you. Run Step 6 first and delete only once its referrer check is clean, so nothing points at a deleted folder. Confirm every folder file was accounted for in Step 3 (carried forward or absorbed).
-
-```bash
-rm -rf tasks/<domain>/<source-feature>/
-```
-
-A source named by the `taskDocs` setting is one file: delete that file (and its own screenshots folder only if the target now holds what it pointed at), and grep the workspace for its file name instead of using the index row and `doc_contract.py`.
-
-In the same change, drop the source's row from the domain index. Then run the checks that only work once the folder is gone: `python3 -I ${CLAUDE_SKILL_DIR}/../task-summary/scripts/doc_contract.py tasks/<domain>` (it resolves every relative `../<deleted-feature>` link in the domain's `current.md`, `decisions/*.md` and index, which a path grep misses, and fails on an index row with no folder) and the zero-stale grep:
-
-```bash
-grep -rnE "(tasks/<domain>/|\.\./)<deleted-feature>([^A-Za-z0-9_-]|$)" /path/to/tasks/ /path/to/app/ /path/to/CLAUDE.md /path/to/CLAUDE.local.md /path/to/.claude-companions/
-grep -rn "current.md" /path/to/tasks/ | head -1   # control: sanity check the search works
-```
-
-Confirm the control returned a hit before trusting a zero: a broken search is indistinguishable from a clean tree once docs are deleted. A grep hit, or a `doc_contract.py` error naming the deleted folder (a dead link, an index row with no folder), means Step 6 missed a referrer: restore the folder (from git, or from Step 3's copy when it had uncommitted edits) and finish Step 6 before deleting again. Other `doc_contract.py` errors are legacy docs the merge never touched: list them in the Output, and the delete proceeds.
-
-**Delete each source folder whole.** Step 6's back-reference reconciliation already replaces discoverability, and a redirect stub left behind is clutter.
+   - **Structural split** (facts dense, neither verbose): 📖 `references/checklist.md` § Rare Branch: Structural Split has the shape both docs are written to, so it comes before either one.
 
 ### Step 6 — Reconcile ALL back-references (before Step 5's delete)
 
-For every source path being merged away, update every file that references it:
+When this step ends, nothing outside the source folders points at a path being merged away. Referrers hide in:
 
 - `Related:` fields in other task docs
 - Inline path mentions (`tasks/payment/analytics-instrumentation/current.md`)
-- Domain `CLAUDE.md` pointers and the domain index (`tasks/<domain>/CLAUDE.md`): the survivor's row and its `Domain: ...; not here:` line take the source's boundary wording; repoint any mix-up line naming the source (the source's own row goes with Step 5's delete)
-- Roadmap/hub tables and the project root `CLAUDE.md` doc table (grep it by folder path too)
-- Scripts, builds and CI reading a file at a fixed path (grep the whole repo, beyond `tasks/`). A verbatim copy such as a quotation or contract is often one, and a moved copy breaks its script silently. Prefer leaving it in place; if it must move, update the script's path in the same change and run it. A generated `<name>-outline.md` beside it moves with the copy and is regenerated.
+- Domain `CLAUDE.md` pointers and the domain index (`tasks/<domain>/CLAUDE.md`): the survivor's row and its `Domain: ...; not here:` line take the source's boundary wording, and any mix-up line naming the source is repointed (the source's own row goes with Step 5's delete)
+- Roadmap/hub tables and the project root `CLAUDE.md` doc table (search it by folder path too)
+- Scripts, builds and CI reading a file at a fixed path (grep the whole repo, beyond `tasks/`). A verbatim copy such as a quotation or contract is often one, and a moved copy breaks its script silently, so it is better left in place. A move that has to happen takes the script's path with it in the same change, proven by running the script, and a generated `<name>-outline.md` beside the copy moves too and is regenerated.
 
-**Referrer check, while the sources still exist:** grep for each source's path and its relative form, with the name's end anchored (a bare `storefront` also matches `storefront-asks`), then drop hits inside the merge group's own source folders; expect zero before Step 5 deletes:
+**Referrer check, while the sources still exist.** It covers each source's path and its relative form, with the name's end anchored (a bare `storefront` also matches `storefront-asks`) and hits inside the merge group's own source folders dropped. Zero is what clears Step 5:
 
 ```bash
 grep -rnE "(tasks/<domain>/|\.\./)<source-feature>([^A-Za-z0-9_-]|$)" /path/to/tasks/ /path/to/app/ /path/to/CLAUDE.md /path/to/CLAUDE.local.md /path/to/.claude-companions/ \
   | grep -vE "^/path/to/tasks/<domain>/(<source-a>|<source-b>)/"
 ```
 
+### Step 5 — Delete source docs
+
+Deleting a peer's uncommitted work is unrecoverable, while merging without deleting is recoverable. A source folder can be contested by work that never touched Last Session, so each one gets the diff-ownership check again at delete-time (📖 `../_shared/references/diff-ownership.md`). A contested folder is not deleted: the merged doc sits alongside it and the delete is recorded as owed in Next Steps. Nothing enforces this check but you. Hold the delete for Step 6's referrer check to come back clean, so nothing points at a deleted folder, and for every folder file to be accounted for in Step 3 (carried forward or absorbed).
+
+A cleared folder goes whole: Step 6 already replaces discoverability, and a redirect stub left behind is clutter.
+
+```bash
+rm -rf tasks/<domain>/<source-feature>/
+```
+
+A source named by the `taskDocs` setting is one file, so only that file goes, plus its own screenshots folder only if the target now holds what it pointed at. A workspace grep for its file name then stands in for the index row and `doc_contract.py`.
+
+The source's row leaves the domain index in the same change. Two checks work only once the folder is gone: `python3 -I ${CLAUDE_SKILL_DIR}/../task-summary/scripts/doc_contract.py tasks/<domain>` (it resolves every relative `../<deleted-feature>` link in the domain's `current.md`, `decisions/*.md` and index, which a path grep misses, and fails on an index row with no folder) and the zero-stale grep:
+
+```bash
+grep -rnE "(tasks/<domain>/|\.\./)<deleted-feature>([^A-Za-z0-9_-]|$)" /path/to/tasks/ /path/to/app/ /path/to/CLAUDE.md /path/to/CLAUDE.local.md /path/to/.claude-companions/
+grep -rn "current.md" /path/to/tasks/ | head -1   # control: sanity check the search works
+```
+
+The zero counts once the control has hit, since after a delete a broken search looks the same as a clean tree. A grep hit, or a `doc_contract.py` error naming the deleted folder (a dead link, an index row with no folder), means Step 6 missed a referrer: restore the folder (from git, or from Step 3's copy when it had uncommitted edits), finish Step 6, then delete again. Other `doc_contract.py` errors are legacy docs the merge never touched, so list them in the Output and let the delete stand.
+
 ### Step 7 — Validate
 
-For each merged doc, verify:
-- LLM-CONTEXT: Status, Domain, Related, Last updated = today
-- Quick Start answers: next action, current state, gotchas, success criteria
-- Each section's content has one home
-- Every source row is absorbed
-- Last Session notes the merge
-- The file ends at its last line, with the `</content>` wrapper tag stripped
+A finished merged doc reads as current: LLM-CONTEXT filled (Status, Domain, Related, Last updated = today), a Quick Start that answers next action, current state, gotchas and success criteria, one home for each section's content, every source row absorbed, the merge noted in Last Session, and no stray `</content>` wrapper tag at the end.
 
-**Absence gate**: the checks above find excess, not missing sections, and a merge that drops a whole section type passes them because the content exists elsewhere. Run the additive check (📖 `references/checklist.md` § Absence Gate Procedure). Step 5 has deleted the sources from the tree, so compare against them as committed (`git show HEAD:<source path>`); a source that had uncommitted edits is compared against its Step 3 copy instead. Every section TYPE in any source survives somewhere, and `Task Status` / `Bugs Fixed` / `Critical Gotchas` / `Next Steps` sit in the index as well as any `decisions/*.md` theme files.
+**Absence gate**: those checks find excess, not missing sections, and a merge that drops a whole section type passes them because the content exists elsewhere. Run the additive check (📖 `references/checklist.md` § Absence Gate Procedure), which catches it. Step 5 has taken the sources out of the tree, so the comparison is with them as committed (`git show HEAD:<source path>`), or with the Step 3 copy for a source that had uncommitted edits. It passes when every section TYPE in any source survives somewhere, and `Task Status` / `Bugs Fixed` / `Critical Gotchas` / `Next Steps` sit in the index as well as any `decisions/*.md` theme files.
 
 ## Output
 
-Tell the user:
-- What was merged into what (the table from Step 2)
-- How many docs went from N → M
-- Zero stale back-references confirmed
+The run is finished when the user has heard from you what was merged into what (the table from Step 2), how many docs went from N → M, and that zero stale back-references were confirmed.
 
 📖 `references/checklist.md`: the rules as a quick reference for repeated runs, once the workflow is learned.

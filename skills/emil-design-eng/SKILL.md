@@ -123,6 +123,8 @@ Springs suit drag, momentum, interruptible gestures and decorative mouse trackin
 
 ## Component Building Principles
 
+Before adding or choosing a library (toasts, drawers, command menus, charts, drag and drop, state), read references/pick-ui-library.md, a curated list with one pick per task.
+
 ### Buttons must feel responsive
 
 `transform: scale(0.97)` on `:active` gives instant feedback.

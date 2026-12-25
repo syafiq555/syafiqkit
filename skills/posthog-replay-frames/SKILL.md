@@ -2,6 +2,7 @@
 name: posthog-replay-frames
 description: >
   Find what one user did and saw in PostHog: events, then replay screenshots at key moments. Use whenever someone asks what one person saw or where they got stuck, even if they paste only a summary. Phrases: "check the replay", "where did they get stuck", a us.posthog.com/shared link. Not for a product-wide funnel audit.
+disable-model-invocation: true
 ---
 
 # PostHog Replay Frames

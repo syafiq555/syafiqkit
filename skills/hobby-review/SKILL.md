@@ -5,6 +5,7 @@ description: >
   passed and failed axes and new taste signals. Use whenever they finished, dropped or played
   a hobby item and wants to talk it over, even if just the title is named.
   Phrases: "I finished X", "I watched or read or played X".
+disable-model-invocation: true
 ---
 
 # Hobby Review — Socratic Debrief

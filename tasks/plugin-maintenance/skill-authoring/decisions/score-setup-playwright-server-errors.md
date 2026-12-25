@@ -1,3 +1,11 @@
+<!--LLM-CONTEXT
+Status: Done: stop rule met in round 2 (16/20); the open limit is stated in the snippet's notes, not fixed
+Domain: plugin-maintenance / skill-authoring (score loop on the setup-playwright server-error fixture); not here: the fixture snippet itself → skills/setup-playwright/references/fixture-snippets.md
+Gotchas (critical): the pattern also flags clean page text starting "Parse error:" or mentioning SQLSTATE, and misses .inc and eval'd-code warnings; a body lost on immediate navigation passes
+Related: `../current.md` (index), sibling theme files `skill-listing-budget.md`, `score-findability-test.md`
+Last updated: 2026-12-25 (LLM-CONTEXT header added)
+-->
+
 # Score loop: setup-playwright server-error fixture {#score-server-errors}
 
 Brief (22/12/2026): a plain-PHP suite showed the fixture snippet missed errors printed inside a 200, popups and calls still in flight, and specs posting to integration handlers could be aimed at a shared server. Stop rule (the user's): 16 of 20 (80%), at most 4 rounds.

@@ -106,7 +106,7 @@ Skill families and which skills spawn which are in `.claude-companions/shared/CL
 |---|---|
 | Rule reaches the reader | Ruleset adherence hand-measured across transcripts (those from 2026-09-17 to 2026-10-08 saw only a truncated payload, so they test rule 1 alone); skill ceiling measured with a tokenizer. [TBD] no routine |
 | Safe for non-authors | Review against the portability references; consumer issues |
-| One home per fact | Greps for the mechanism's own words; `sweep-doc-overlaps` |
+| One home per fact | Greps for the mechanism's own words; `merge-task-docs`' cross-domain scan |
 | Version integrity | `.githooks/pre-commit`, if armed |
 
 ## 11. Risks & technical debt {#risks}

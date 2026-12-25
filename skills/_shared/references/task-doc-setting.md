@@ -6,7 +6,7 @@ Some projects keep one `.md` per task outside `tasks/<domain>/<feature>/current.
 { "taskDocs": ["Knowledge/projects/*.md"] }
 ```
 
-Read by `read-summary`, `unblock`, `task-summary`, `done`, `quick-done`, `condense-task-doc`, `refresh-instructions`, `unhobble-instructions`, `merge-task-docs`, `sweep-doc-overlaps`, `excalidraw-board`, `commit`, `continue-session`, the `claude-md-pruner` agent template and the mod's `/task-docs` pane, so all of them agree on where task docs live.
+Read by `read-summary`, `unblock`, `task-summary`, `done`, `quick-done`, `condense-task-doc`, `refresh-instructions`, `unhobble-instructions`, `merge-task-docs`, `excalidraw-board`, `commit`, `continue-session`, the `claude-md-pruner` agent template and the mod's `/task-docs` pane, so all of them agree on where task docs live.
 
 ## Finding it {#finding}
 

@@ -25,10 +25,8 @@ s4	ship	this is ready, get it out to production
 s5	continue-session	my context is almost full, give me something to paste into a new session
 s6	doc-to-md	turn this scanned contract pdf into something i can grep
 s7	md-to-pdf	make a pdf of this markdown report with the diagrams rendered
-s8	docx-red-edits	put our changes into my boss's word file in red so he can see them
 s9	explainer-deck	i need slides to walk the client through how the payout cycle works
 s10	understanding-guide	these 6 research reports are way too much for me to read, help me get through them
-s11	excalidraw-board	draw our open questions as a whiteboard for tomorrow's discussion
 s12	score-loop	keep improving the landing copy until a fresh judge gives it at least 18 out of 20
 s13	haiku	spin up a bunch of cheap agents to check every row in the register
 s14	taste	our portfolio site looks like every other AI-made template, make it stand out
@@ -51,12 +49,9 @@ s30	user-manual	the staff need a step by step guide with screenshots for the new
 s31	weekly-report	what do i send my lead for this week's report
 s32	pull-db	i want production data on my local machine to debug this
 s33	reclaim-disk	my mac says the disk is almost full
-s34	patch-advisory	is our server affected by this new openssl CVE
-s35	posthog-replay-frames	find out where this one customer got stuck in posthog
 s36	headless-watch	every 10 minutes check if the site is down and only tell me on telegram if it is
 s37	judgement	i found another bug while fixing this one, should i fold it in
 s38	notes-summary	log what my boss said about my promotion in our 1:1
-s39	sign-pdf	put my signature on this form and initial each page
 s40	motion-clip	make a 30 second promo video from our app screens with music
 u1	uiux	/syafiqkit:read-summary lets improve the design for the homepage gb mart
 u2	uiux	/syafiqkit:read-summary this page really not nice the design, need to improve

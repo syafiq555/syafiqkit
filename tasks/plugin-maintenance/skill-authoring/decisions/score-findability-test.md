@@ -1,7 +1,9 @@
 <!--LLM-CONTEXT
-Status: ✅ Complete
+Status: ✅ Scored (10/10 on re-check); not yet run end to end on a real menu
 Domain: plugin-maintenance / skill-authoring (findability test in score-loop); not here: judge setups → skills/score-loop/references/judge-setups.md
-Last updated: 2026-12-25
+Gotchas (critical): the 10/10 is the same judge re-checking its own fixes, not a third fresh score (see Rounds)
+Related: `../current.md` (index)
+Last updated: 2026-12-25 (status line corrected to match the open real-menu run)
 -->
 
 # Findability test: score loop {#findability-score}

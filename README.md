@@ -41,7 +41,6 @@ It draws nothing in the VS Code panel or `claude -p`. It runs with your permissi
 | Command | Description |
 |---------|-------------|
 | `/read-notes` | Read a personal session journal (typed only) |
-| `/update-notes` | Create/update a personal session journal (typed only) |
 
 ## Shell tools
 
@@ -73,7 +72,7 @@ It draws nothing in the VS Code panel or `claude -p`. It runs with your permissi
 | Shrink a task doc, or split one over 300 lines or with a decisions file over 40 KB | `/condense-task-doc` |
 | Shrink a CLAUDE.md | `/condense-claude-md` |
 | Tidy any living doc in one go (restructure, shorten, drop over-strict rules) | `/refresh-instructions` |
-| Merge overlapping task docs | `/merge-task-docs` — `/sweep-doc-overlaps` to look across every domain |
+| Merge overlapping task docs | `/merge-task-docs` (with no domain named it looks across every domain first) |
 | Write or update a task doc | `/task-summary` — `/write-summary` and `/update-summary` are the same skill under other names |
 
 Four skills can rewrite a CLAUDE.md, so pick by what you want: `/condense-claude-md` to make it shorter, `/update-claude-docs` to add a lesson or rebuild it to the house layout, `/refresh-instructions` for the full tidy, `/unhobble-instructions` when the rules read like commands and should read like judgement.
@@ -92,7 +91,6 @@ Four skills can rewrite a CLAUDE.md, so pick by what you want: `/condense-claude
 | `/task-summary` | Create/update task summary docs with path resolution, templates, cross-refs |
 | `/done` | Post-task cleanup — simplify, review, update docs |
 | `/setup-project-docs` | Establish a project's core doc set (PRD, ARCHITECTURE, ARCHITECTURE-ESSENTIALS, CLAUDE.md/AGENTS.md) — for a greenfield project or an existing codebase adopting docs for the first time |
-| `/extract-shared-package` | Extract a module shared by two or more apps into a Composer or npm package: boundary, one package with an entry per capability, hosting and auth where installs really run, exact pins, CI matrix, strangler rollout (typed only) |
 | `/update-claude-docs` | Create / rewrite-to-best-practice / condense / capture-into CLAUDE.md files — the CLAUDE.md analog of task-summary |
 | `/update-plugin` | Scan the session for plugin learnings and patch the affected skill files — the plugin equivalent of update-claude-docs |
 | `/ship` | End-to-end ship: commit → changelog → push → CI verify → release note |
@@ -101,7 +99,7 @@ Four skills can rewrite a CLAUDE.md, so pick by what you want: `/condense-claude
 | `/store-billing` | Build the server and app side of in-app subscriptions and top-ups through RevenueCat: a signed webhook that only triggers a re-read, one writer of what each user bought, an hourly re-sync, plan switches that replace the old subscription, and a paywall that says "done" only once the server agrees. Carries the mistakes a real build made before launch, so the next app skips them |
 | `/pull-db` | Transfer MySQL/MariaDB DB from remote server to local dev, refresh a staging server from production, or copy a few safe tables into a throwaway test database to check a change on real rows |
 | `/reclaim-disk` | Free disk space on a developer's Mac: measure first, show a plan, clear the caches and build output you confirm, run an app's own temp cleanup, ask item by item before anything personal |
-| `/patch-advisory` | Answer a security advisory across your servers: probe every host and container read-only, judge which are really exposed (version, the precondition, reachability), patch or mitigate the ones you own with a rollback copy, verify the running process, record it and reply where it was asked |
+| `/patch-advisory` | Answer a security advisory across your servers: probe every host and container read-only, judge which are really exposed (version, the precondition, reachability), patch or mitigate the ones you own with a rollback copy, verify the running process, record it and reply where it was asked (typed only) |
 | `/sizing` | Size work in hours before it starts, or turn commits into invoice lines |
 | `/design-handoff` | Write a brief for someone ELSE to design a screen (external designer, Claude Design, contractor) — purpose, audience, business and legal rules, measured failures; layout, components and step count stay theirs. Designing it yourself is `/uiux` |
 | `/gchat-format` | Convert Markdown to Google Chat syntax — for a document posted to a thread (release note, status update, announcement) |
@@ -109,9 +107,9 @@ Four skills can rewrite a CLAUDE.md, so pick by what you want: `/condense-claude
 | `/continue-session` | Produce the copy-paste prompt that starts a fresh session where this one stopped — doc path, next goal, uncommitted state; next session asks open decisions |
 | `/md-to-pdf` | Convert Markdown to PDF with rendered Mermaid diagrams |
 | `/doc-to-md` | Convert a Word, PDF, Excel file, scan or photo of a document to Markdown, so versions can be compared as git diffs; scanned pages are read by OCR on your own machine |
-| `/docx-red-edits` | Edit someone else's Word file with every change in red (deletions struck through in red), keeping their formatting byte for byte |
-| `/sign-pdf` | Sign, initial and date a PDF form with your own signature, found on your laptop. You confirm the signature and the boxes first, and get a signed copy checked by eye; the original stays untouched |
-| `/excalidraw-board` | Draw a task doc or worklist as a black-and-white Excalidraw discussion board (gates, waiting-on, parked-with-revive-trigger, live decisions strip), pasted into the user's excalidraw.com tab |
+| `/docx-red-edits` | Edit someone else's Word file with every change in red (deletions struck through in red), keeping their formatting byte for byte (typed only) |
+| `/sign-pdf` | Sign, initial and date a PDF form with your own signature, found on your laptop. You confirm the signature and the boxes first, and get a signed copy checked by eye; the original stays untouched (typed only) |
+| `/excalidraw-board` | Draw a task doc or worklist as a black-and-white Excalidraw discussion board (gates, waiting-on, parked-with-revive-trigger, live decisions strip), pasted into the user's excalidraw.com tab (typed only) |
 | `/motion-clip` | Make a short launch or promo video for any product (app, website, physical product or brand) from its real screens or photos, in vertical, square and widescreen (or as an App Store or Google Play preview), with an original music track, an optional free voice-over with captions that follow the spoken words, and background pictures that move in depth. For a launch film meant to win over strangers it can fly one camera through the whole film (dives into numbers and buttons, ring bursts, typed key phrases), in the look your team already approved, and a finished film is scored from frames by a fresh judge. You approve a storyboard and a quick draft before the full render, and an automatic check flags text that flashes past too fast to read, text off the centre line and a product that shows up too late. New films keep their words centred, and can add a 3D phone or laptop carrying the real screen and full-frame title cards between close-ups. For a casual feature announcement it can also draw simplified UI pieces, tilted stickers and a counter on one flat colour, with drawn stickers instead of emoji. For a car or object that must move exactly right (a driving-test manoeuvre, parking), it computes the real path, renders it from several camera angles in Blender and has AI restyle each shot into a polished 3D look, keeping the motion exact. Characters can be animated from a single still, and a narrated film can be cut so each shot starts on a spoken phrase: re-record the voice and every cut moves with it |
 | `/ai-animation` | Make a fully animated short story video (a cartoon explainer series for TikTok or Reels) drawn by an AI video model from written prompts, and price it for a client. It studies the video they like (shot length, how it was made), picks the cheapest tool that holds the look (Google Flow's free daily credits and free upscale, or Seedance by the second), tests free before any quote, writes prompts from one fixed description of the world plus a timed shot list, drafts cheap and renders the final once, adds the words, logo and voice in the edit, and turns tool cost plus your hours into a price list per video length |
 | `/product-still` | Make a designed still image from your product's real screens, like the step pictures on a "how it works" page or a feature or hero image: cropped screen cards that float, numbered steps, a connector line and an icon badge. It ships a desktop image, a separate phone image and transparent-background copies, with the source kept so a product change is a quick re-render. It also turns a data finding (a share or a size by area) into a branded bar chart image in desktop and phone sizes, puts a real screen on a 3D phone or laptop for a website hero, makes a film's cover in each shape, and builds a layout pack: a PDF of a built site's pages at phone and desktop width, labelled with which parts are pictures to supply and which the page draws from data, for another team's designers |
@@ -133,18 +131,16 @@ Four skills can rewrite a CLAUDE.md, so pick by what you want: `/condense-claude
 | `/weekly-report` | Put together your part of the weekly report your lead sends the boss: what each project did, what is stuck, what needs the boss and how many issues are open, each line checked against the chat, commits and trackers, last week's items carried forward, then sent to the lead in Chat format |
 | `/watch` | Check something again and again and get asked only when it is your turn: a shared tracker and test sheets (and the team's Chat space), or another skill on a repeat such as a customer-desk recheck. It stays quiet when nothing moved, keeps one job per thing, checks your other sessions so two don't answer the same item, and stops cleanly |
 | `/headless-watch` | Run any check on a schedule while Claude is closed, and get a Telegram (or ntfy) message only when something needs you, plus one "still watching" line a day and a warning if the watcher itself breaks |
-| `/function-parameter-limits` | Apply + enforce the 0/2/3+ function-parameter rule — advises parameter-object/DTO refactors and sets up the right linter (ESLint/PHPMD/Pylint) with DI-constructor carve-outs |
-| `/hobby-review` | Socratic debrief of a hobby item against the taste rubric in the matching task doc |
+| `/hobby-review` | Socratic debrief of a hobby item against the taste rubric in the matching task doc (typed only) |
 | `/haiku` | Run a task or a named skill on haiku agents instead of the current session, with a verification pass over what comes back. Also fires unnamed on brute-force work over many items (every row, case or commit), split across parallel agents |
-| `/merge-task-docs` | Find related task docs in a domain and merge them, reconciling all back-references |
-| `/sweep-doc-overlaps` | Fleet-wide scan across ALL `tasks/` domains for CROSS-domain merge candidates; hands confirmed groups to `merge-task-docs` |
+| `/merge-task-docs` | Find related task docs, in one domain or across all of them, and merge them, reconciling all back-references |
 | `/notes-summary` | Create, update, or read a personal session journal outside the repo |
 | `/condense-task-doc` | Aggressively condense a bloated task doc in place; a doc over 300 lines, or a decisions file over 40 KB, is split into a routing index plus smaller `decisions/` files |
 | `/condense-claude-md` | Aggressively condense a bloated CLAUDE.md file in place |
 | `/unhobble-instructions` | Audit + rewrite a SKILL.md/agent/CLAUDE.md/command for overconstraint vs. genuine fact, per Anthropic's "Unhobbling Claude" framing |
 | `/refresh-instructions` | Full three-pass refresh on any living doc — CLAUDE.md, task doc, `docs/` set file, README or runbook — restructure, condense, then unhobble, each on haiku and verified in sequence |
 | `/skill-creator` | Create a new skill — place it, draft it, register it, and verify its trigger actually fires |
-| `/posthog-replay-frames` | What one user did and saw in PostHog: their raw events, then screenshots of the shared replay at the moments that matter, checked against any AI summary |
+| `/posthog-replay-frames` | What one user did and saw in PostHog: their raw events, then screenshots of the shared replay at the moments that matter, checked against any AI summary (typed only) |
 | `/self-organize-agent-memory` | Dispatch a project agent onto its own bloated `.md` file to decide what stays inline vs. what moves to its own agent-memory (typed only) |
 | `/taste` | Build, redesign, restyle, polish or improve a landing page, marketing site or portfolio with real art direction: deals a layout, type and palette per page kind, licensed stand-in photos and real logos, then a finish gate (layout, containment, copy and phone checks in a real browser) before it reports. Vendored from tasteskill 2.5.1 (MIT); needs Node 22+ and Chrome |
 | `/emil-design-eng`, `/emil-animate`, `/emil-choreograph`, `/emil-gestures`, `/emil-mobile-native`, `/emil-remove-animations`, `/emil-review-animations` | Emil Kowalski's motion and interaction skills, vendored from emilkowalski/skills (MIT): whether something should animate and with which curve and duration, building an animation, coordinating several, drag and swipe sheets, making a web app feel native on a phone, cutting needless motion, and a strict motion review. `/uiux` calls them for the motion part of a polish or redesign, and `/done` runs the reviewer when a change adds motion |

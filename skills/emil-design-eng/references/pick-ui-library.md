@@ -1,22 +1,6 @@
----
-name: emil-pick-ui-library
-description: >
-  Pick the library for a frontend task from a curated list: primitives, toasts, drawers,
-  command menus, OTP, numbers, charts, virtualization, drag and drop, state, styling.
-disable-model-invocation: true
----
-
 # Picking The Right Library
 
-## Initial Response
-
-When this skill is first invoked without a specific question, respond only with:
-
-> I'm ready to pick the right library for your task, my picks come from Emil Kowalski's curated list.
-
-Hold everything else until the user asks a question.
-
-A lookup skill. When invoked with a task ("I need toasts", "what should I use for drag and drop?"), match the task to the curated list below and recommend the library. These are deliberate, taste-driven picks, so stay inside this list unless the user asks for an alternative or the task genuinely isn't covered.
+A lookup list. Given a task ("I need toasts", "what should I use for drag and drop?"), match it to the curated list below and recommend the library. These are deliberate, taste-driven picks, so stay inside this list unless the user asks for an alternative or the task genuinely isn't covered.
 
 ## How to use this
 

@@ -5,6 +5,7 @@ description: >
   discussion, or read back a drawn one. Use whenever a team must argue over open items or a
   marked-up board comes back, even if nobody names a tool. Phrases: "excalidraw", "whiteboard",
   "board for the meeting". Charts are dataviz.
+disable-model-invocation: true
 ---
 
 # Excalidraw discussion board

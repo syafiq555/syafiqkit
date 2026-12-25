@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.608.0
+
+**A tidier skill list: three removed, two folded into a neighbour, six now run only when typed.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+- Now type these yourself, Claude no longer starts them on its own: `/sign-pdf`, `/patch-advisory`, `/posthog-replay-frames`, `/docx-red-edits`, `/excalidraw-board`, `/hobby-review`.
+- `/sweep-doc-overlaps` is now part of `/merge-task-docs`: ask "is anything duplicated across domains" and it lists the overlaps without changing anything.
+- The library pick list (`/emil-pick-ui-library`) now lives in `/emil-design-eng`: type `/emil-design-eng which library for toasts`.
+- Removed: `/function-parameter-limits`, `/extract-shared-package`, `/update-notes`. For notes, say what to log and `/notes-summary` takes it.
+- Nothing needs regenerating.
+
 ## 1.607.0
 
 **`/score-loop` can now test whether people find things in a menu.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
