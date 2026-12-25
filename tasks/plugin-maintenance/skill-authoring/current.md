@@ -1,5 +1,5 @@
 <!--LLM-CONTEXT
-Status: ✅ Live at 1.607.0 (origin/master, 25/12/2026); 1.608.0 listing relief built in the working tree, not shipped
+Status: ✅ Live at 1.608.0 (origin/master, 25/12/2026)
 Domain: plugin-maintenance; not here: whether outside advice about skills applies → external-guidance
 Gotchas (critical, full list in ## Gotchas below):
   - A mid-session reload registers a skill's NAME but not its description, so a trigger test done then measures nothing
@@ -17,7 +17,7 @@ Last updated: 25/12/2026
 ## Quick Start (read this first in next session) {#quick-start}
 
 **Next action**: Run the two trigger tests, neither recorded as done, in a session started AFTER 2026-09-17 rather than the authoring session, since a mid-session reload registers the name but not the description (Registration gotcha table). They pass when "reply to syazwan, make it like my standard whatsapp message" reaches `casual-message` over `gchat-format`, and when `/read-summary what's unblocking for me to do ?`, typed in a real project, has `unblock` ask its decisions through `AskUserQuestion` (headless runs cannot show that). The `tackle` half is retired (deleted 26/11/2026; "let's continue" now belongs to `read-summary`).
-**Current state** (25/12/2026): `origin/master` reads 1.607.0 (`git show origin/master:.claude-plugin/plugin.json`); 1.608.0 (listing relief) is built in the working tree, not committed, not shipped. Consumers pick up a release with `claude plugin update syafiqkit@syafiqkit`.
+**Current state** (25/12/2026): 1.608.0 (listing relief) is on `origin/master` (`120323fe`); a fresh install from GitHub in a throwaway config got 1.608.0, and the release note went to the Syafiqkit WhatsApp group. Consumers pick up a release with `claude plugin update syafiqkit@syafiqkit`.
 **Success looks like**: Each of the four phrasings routes to the intended skill.
 
 ## Overview
@@ -108,7 +108,7 @@ Syafiq: motion graphics are a required part of UI in every project, phone includ
 
 ## Last Session
 
-Ended 25/12/2026 with 1.608.0 (listing relief) built in the working tree and not committed; it ships after this doc refresh.
+Ended 25/12/2026 with 1.608.0 (listing relief) shipped and announced.
 
 ## Next Steps {#next-steps}
 
@@ -125,7 +125,7 @@ Ended 25/12/2026 with 1.608.0 (listing relief) built in the working tree and not
 
 - [ ] 🟡 `sizing`: one Haiku run in the first trigger test missed "how many hours..." and "make the invoice lines"; that run was cut off by a time limit, and later runs all passed.
 - [ ] 🟡 The mod's `/task-docs` still marks a description against 1,536 (`hooks/src/core/constants.js` `SKILL_DESC_MAX_CHARS`, read by `format.js`; still 1,536 on 25/12/2026); the working limit is 350. A mod change needs its own score loop (CLAUDE.md § Testing Changes). Owner of that display: `tasks/plugin-maintenance/mod/`.
-- [ ] 🟡 The pre-commit block is new (a listed total over 22,000 fails), so watch the first commits under it. `skill-limits.py --total` measures 19,488 across 63 listed entries on 25/12/2026 (1.608.0, working tree).
+- [ ] 🟡 The pre-commit block is new (a listed total over 22,000 fails), so watch the first commits under it. `skill-limits.py --total` measures 19,488 across 63 listed entries on 25/12/2026 (1.608.0).
 - [ ] 🟠 Restore the trigger phrases the 1.510.30 rewrite dropped, after a `trigger-ab.sh` run on exactly those requests (Syafiq's call, 01/12/2026: restore after an A/B, not untested). Dropped, against `8c9e49f`: `unblock` "what's unblocking", "what's blocked", "what else left"; `uiux` "a screenshot with 'can improve this' or 'why does it look like this'"; `read-summary` "do the next steps"; `gchat-format` "send to team", "format this for Google Chat", "convert Markdown or plain text"; `casual-message` "tell Y that…"; `taste` "a marketplace storefront of rails and grids" (now "shop" sits in `taste` and "storefronts" in `uiux`, so "make our shop page premium" matches both). The `unblock` proactive row in `.claude-companions/shared/CLAUDE-skills-registry.md` still names the old phrases.
 - [ ] 🟡 `weekly-report`'s description still names "KL" and "HL", against the no-names rule for descriptions (checked 25/12/2026).
 
