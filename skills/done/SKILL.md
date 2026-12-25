@@ -46,7 +46,7 @@ Read `git status --short` and recent commits, then match a mode.
 
 Judge ownership by diff *content*, not memory: run `ListAgents`, ask any live peer about each file, and build the commit list from paths you wrote, not `git status` minus peers' folders. 📖 `${CLAUDE_SKILL_DIR}/references/owner-and-partition.md`.
 
-**A partition scopes reads, not git, so every agent prompt names these verbs as banned: `stash`, `checkout -- .`, `reset`, `clean`, `restore`, `commit`, `push`, and package installs.** **A partition does not cover shared resources** (a test database, a dev server port): name one suite runner per batch; every other agent runs no tests at all where the suite shares one test database, since a filtered run still rebuilds that schema under the runner (16/12/2026: a reviewer's `--filter` run gave the runner 4 missing-table errors), and only its own filtered files where each run gets its own database. 📖 `${CLAUDE_SKILL_DIR}/references/emission-and-agent-counts.md` § Partitioning by Write Authority.
+**A partition scopes reads, not git, so every agent prompt names these verbs as banned: `stash`, `checkout -- .`, `reset`, `clean`, `restore`, `commit`, `push`, and package installs, and asks the agent to stop every background command or wait loop it started before it reports.** **A partition does not cover shared resources** (a test database, a dev server port): name one suite runner per batch; every other agent runs no tests at all where the suite shares one test database, since a filtered run still rebuilds that schema under the runner (16/12/2026: a reviewer's `--filter` run gave the runner 4 missing-table errors), and only its own filtered files where each run gets its own database. 📖 `${CLAUDE_SKILL_DIR}/references/emission-and-agent-counts.md` § Partitioning by Write Authority.
 
 **One agent per file for writes, you included.** Simplifier and reviewer both carry `Edit`, so split their file lists or brief one report-only. Re-read a granted file before each of your own edits (📖 `${CLAUDE_SKILL_DIR}/references/owner-and-partition.md` § Edits Against a Partitioned File).
 
@@ -82,7 +82,7 @@ Count changed files using the variants in 📖 `${CLAUDE_SKILL_DIR}/references/g
 
 **While they run:** work Steps 2 to 5 below, without previewing changes in parallel (it breaks the check that makes delegation safe). Then **end the turn**; the harness re-invokes you, and a repeated call that returned nothing new with no other work queued is the cue to end it. 📖 `${CLAUDE_SKILL_DIR}/../_shared/references/explore-delegation.md` § The Waiting Game
 
-**After all agents complete:** re-read `git rev-parse HEAD` and `git status -sb` (an agent that committed or pushed shifts every later check) and the remaining steps. Save each `Memory notes` line a no-`Write` reviewer returned before Step 3 (📖 `${CLAUDE_SKILL_DIR}/references/project-agent-dispatch.md`).
+**After all agents complete:** re-read `git rev-parse HEAD` and `git status -sb` (an agent that committed or pushed shifts every later check) and the remaining steps. An agent `ListAgents` still shows as working after its report is stopped with `TaskStop` (25/12/2026: one's loop ran four hours). Save each `Memory notes` line a no-`Write` reviewer returned before Step 3 (📖 `${CLAUDE_SKILL_DIR}/references/project-agent-dispatch.md`).
 
 Reconcile agents against each other: each sees one repo, domain or layer, so a universal "clean" proves little (📖 `${CLAUDE_SKILL_DIR}/references/agent-blind-spots.md`).
 

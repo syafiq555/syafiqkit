@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.608.1
+
+**`/done`: a helper that has finished no longer stays in your agent list.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+- Every review helper is now told to stop whatever it started before it reports, and `/done` stops any that is still running afterwards. On 25/12/2026 a helper's waiting loop ran for over four hours after its work was done.
+- The same wording is in the shared rule other skills use when they start an agent.
+- Nothing needs regenerating.
+
 ## 1.608.0
 
 **A tidier skill list: three removed, two folded into a neighbour, six now run only when typed.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
