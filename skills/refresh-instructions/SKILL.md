@@ -35,7 +35,7 @@ On files without a template owner (README, runbook, design doc), "well-structure
 | Task doc theme file (`decisions/*.md`) | `task-summary` (theme-file shape per `templates.md#theme-file`) | `condense-task-doc` | `unhobble-instructions` |
 | Project doc set (`docs/PRD.md`, `ARCHITECTURE.md`, `ARCHITECTURE-ESSENTIALS.md`) | `setup-project-docs` (update) | `condense-task-doc` | `unhobble-instructions` |
 | CLAUDE.md companion (`.claude-companions/**/*.md`) | `update-claude-docs` (rewrite, symptom-router shape) | `condense-claude-md` | `unhobble-instructions` |
-| Skill or agent file (`SKILL.md`, its `references/*.md`, a module entry file, `.claude/agents/*.md`) | `update-claude-docs` (rewrite, own shape: steps walked first, rare branches in `references/`) | `condense-claude-md` | `unhobble-instructions` |
+| Skill or agent file (`SKILL.md`, its `references/*.md`, a module entry file, `.claude/agents/*.md`) | `update-claude-docs` (rewrite, own shape) | `condense-claude-md` | `unhobble-instructions` |
 | Any other living doc (README, runbook, spec sibling) | about one task or feature: `task-summary`; else `update-claude-docs` (rewrite, own shape) | `condense-task-doc` | `unhobble-instructions` |
 
 ## Process
@@ -65,7 +65,7 @@ Invoking this skill authorises the whole sequence, so go on past a clean checkpo
 
 2. **Snapshot** the files (a copy of each, the pass-0 snapshot step 8's reviewer reads), with byte and line counts, before Pass 1, into a folder named for this session, not the date alone, outside every git repo (`git check-ignore` on it, or `/tmp`) (📖 § Target-set incidents). Probe git once; where it fails, use `wc`/`cmp` and mtime (📖 `../_shared/references/verifying-a-write-landed.md`). A target holding passwords or keys would print them in a diff, so it gets a masked copy and a token-set survival check (📖 § A target that holds credentials).
 
-2a. **More than one file: join them into one and refresh that** (📖 § One file for the set), splitting at the end only where loading needs it.
+2a. **More than one file: join them into one and refresh that** (📖 § One file for the set), split only where loading needs it.
 
 3. **Load `Skill(haiku)` before each pass's prompt** (Pass 1, 2 and 3). A repeat load can answer "already loaded" and attach nothing; the fallback is in 📖 § Why load Skill(haiku) three times, not once. One skill per prompt, since several overwrite each other. Each prompt needs:
 

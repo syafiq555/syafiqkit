@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.610.4
+
+**The `/refresh-instructions` skill file is back within the size that survives compaction.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session. It behaves as in 1.610.3.
+
 ## 1.610.3
 
 **`/refresh-instructions` now restructures every instruction file with a skill.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
