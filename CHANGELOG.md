@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.610.10
+
+**`/refresh-instructions` rewords protected rules too, and one agent can run the whole refresh.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+- Facts, figures and the force of a rule stay; only the wording loosens.
+- A vendored skill with no saved original gets one before the first pass, and the final review follows one policy.
+
 ## 1.610.9
 
 **`/refresh-instructions` reads more easily and keeps more spare room.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
