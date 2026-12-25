@@ -1,9 +1,9 @@
 # Changelog
 
-## 1.610.0
+## 1.610.1
 
 **`/refresh-instructions` now reads several files together before changing any.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
-- With more than one file, one agent first maps the whole set: what is written twice and which file keeps it, what contradicts, and what loads at the wrong moment. The restructure, condense and unhobble passes then work from that map.
+- With more than one file, they are joined into one and the restructure, condense and unhobble passes run on that. It is split again only where loading needs it, so you may end with fewer files than you started with.
 - A single file is refreshed as before. Nothing needs regenerating.
 
 ## 1.609.0

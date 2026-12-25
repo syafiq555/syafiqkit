@@ -255,8 +255,8 @@ Round one on the global `CLAUDE.md` and its 16 companions (22/12/2026) turned im
 - The report counts absolutes, command marks, passive orders and bullets before and after, and lists each survivor's fate and each reason's source.
 - The final reviewer keeps a change of voice alone and restores only lost force on an irreversible act, a dropped trigger, a changed hedge or figure, or an unsourced added claim; restoring a rule because it is shorter is a defect.
 
-## One map for the set {#one-map-for-the-set}
+## One file for the set {#one-file-for-the-set}
 
-Syafiq, 25/12/2026: "we need to combine all then work from there instead of keep it separated". Three units were refreshing separately, so no agent could see that a fact lived twice or belonged in another unit's file.
+Syafiq, 25/12/2026: "combine all the files into one file, then work refresh instructions from there following the skill; if it turns up to be 3 files only then let it be as long as it's improved". A first reading gave a map of the set with the files still separate, which he rejected.
 
-One `sonnet` agent reads every target whole and writes a plan beside the snapshots: each repeated fact with the one home that keeps it, contradictions and stale lines, rules that load at the wrong moment and where they go, and what each file cuts or rewords. The passes work from that plan, and a move or merge across files is one dispatch holding both ends.
+Join the targets into one working file outside the repo, each marked with its source path, and run the three passes on it as a single document. The output files come from the merged content, by when each rule is needed, so the old file boundaries do not bind: fewer files is a fine result. What must stay apart for loading stays apart (a file every project loads takes no one project's detail; a skill keeps its entry file). Write the result to a staging folder, check it against the pristine copies, then install it and repoint every link to a path or anchor that moved.
