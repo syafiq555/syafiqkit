@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.610.8
+
+**`/refresh-instructions` can undo a failed pass when it edits several files in place.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+- A failed check restores the files from the copy of the originals, and it looks for other sessions before starting.
+
 ## 1.610.7
 
 **`/refresh-instructions` edits several files in place, as it does one.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
