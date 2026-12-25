@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.610.11
+
+**`/read-summary` and the every-session output rules are shorter and read more easily.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+- `/read-summary` carries about 30% less text across its files, and its rules now say why as well as what.
+- With "let's continue" and no topic, it starts from the newest task doc and recent commits.
+- "Install X" that you already decided on skips the rival research; a tool only a colleague uses still gets it.
+
 ## 1.610.10
 
 **`/refresh-instructions` rewords protected rules too, and one agent can run the whole refresh.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
