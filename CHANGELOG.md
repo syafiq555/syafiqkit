@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.610.5
+
+**`/refresh-instructions` no longer joins files that must stay apart.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+- Only files serving one job are joined; a file every project loads, credential, verbatim, generated and vendored files are refreshed alone.
+- A rewrite of a skill file or README keeps its own shape.
+
 ## 1.610.4
 
 **The `/refresh-instructions` skill file is back within the size that survives compaction.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session. It behaves as in 1.610.3.

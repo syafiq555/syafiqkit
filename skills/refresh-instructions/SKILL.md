@@ -40,7 +40,7 @@ On files without a template owner (README, runbook, design doc), "well-structure
 
 ## Process
 
-📖 `references/process-details.md`: the incidents and conventions behind these steps, by section.
+📖 `references/process-details.md`: the incidents and conventions behind these steps.
 
 Invoking this skill authorises the whole sequence, so go on past a clean checkpoint (📖 § When to pause between passes). A pass's result is installed only after its gates hold (frontmatter, tokens, spans, pointers, numbered steps) and a before/after scenario test.
 

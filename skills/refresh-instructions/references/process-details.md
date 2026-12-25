@@ -32,7 +32,7 @@ Splitting a gitignored file (a `CLAUDE.local.md`) into new files: run `git check
 
 ## File-type specifics: When Pass 1 has no owning skill
 
-Where no skill owns restructure (a README, runbook or design doc; a CLAUDE.md companion is not one, since `update-claude-docs` rewrite owns it and its anchor, house-style and pointer rules are the companion's contract), restructure against the document's own contract (what a reader opens it to answer) rather than a template borrowed from another file type.
+A README, runbook or design doc has no template of its own, so whichever skill restructures it works to the document's own contract (what a reader opens it to answer), and the prompt says so: `task-summary` keeps its shape and takes only the fact and status rules.
 
 A README reshaped into a task doc is a worse file than the one you started with, and the pass reports success either way. Where the target resembles a PRD or architecture doc, 📖 `../../setup-project-docs/references/standard-shapes.md` is the shape authority (arc42, C4, PR/FAQ, Shape Up); otherwise, the ordering question is the one Pass 3 asks anyway: does each rule sit where the reader is when it applies.
 
@@ -54,9 +54,9 @@ An always-loaded `CLAUDE.md` that is already a pointer router has little left to
 
 A `decisions/` file under ~40 KB that is mostly decision blocks, verbatim quotes or a meeting record reads dense by bytes per line, yet `condense-task-doc` keeps those whole. Measured 17/11/2026: condense moved under 2% across 30 such files, so run Pass 1 and 3 only and say so in the scope line.
 
-## Why condense-task-doc takes the bottom rows {#condense-task-doc-rows}
+## Why condense-task-doc takes the last row {#condense-task-doc-rows}
 
-`condense-task-doc` on the bottom two rows of the target table is deliberate: its keep-test is facts-based, not file-type-based (would losing this make a future session act incorrectly?). It covers spec siblings and docs without templated headings (📖 `../../condense-task-doc/`).
+`condense-task-doc` on the last row of the target table is deliberate: its keep-test is facts-based, not file-type-based (would losing this make a future session act incorrectly?). It covers spec siblings and docs without templated headings (📖 `../../condense-task-doc/`).
 
 ## Measuring table padding {#table-padding}
 
@@ -259,4 +259,4 @@ Round one on the global `CLAUDE.md` and its 16 companions (22/12/2026) turned im
 
 Syafiq, 25/12/2026: "combine all the files into one file, then work refresh instructions from there following the skill; if it turns up to be 3 files only then let it be as long as it's improved". A first reading gave a map with the files still separate; a second joined them but left the sections stacked, and he said it "wouldnt look like we just combine them".
 
-Join the targets into one working file outside the repo, then treat it as any single file over its limit and follow the steps unchanged, splitting included. Name the working file as the file it will be (`<skill>/SKILL.md`, `current.md`) and take that row of the type table: a name like `combined.md` reads as glued together and picks the wrong row (26/12/2026: "the file name already wrong"). Pass 1 writes it as one document: a new outline ordered by the reader's job, sections rewritten so one topic reads as one section with one opening, and no heading or sentence that only makes sense as a former file. What a split must keep apart stays apart (a file every project loads takes no one project's detail; a skill keeps its entry file). Write the result to a staging folder, check it against the pristine copies, then install it and repoint every link to a path or anchor that moved.
+Join the targets that serve one job (a skill, its references and the docs it works from) into one working file outside the repo. A file every project loads, one holding credentials, a verbatim or generated copy and a vendored file stay out and are refreshed alone, since a join would carry their content where it must not go. Snapshot the joined file too, as the `check_after.py` baseline. Then treat it as any single file and follow the steps unchanged, splitting included. Name the working file as the file it will be (`<skill>/SKILL.md`, `current.md`) and take that row of the type table: a name like `combined.md` reads as glued together and picks the wrong row (26/12/2026: "the file name already wrong"). No split happens before Pass 1, which writes it as one document: a new outline ordered by the reader's job, sections rewritten so one topic reads as one section with one opening, and no heading or sentence that only makes sense as a former file. What a split must keep apart stays apart (a file every project loads takes no one project's detail; a skill keeps its entry file). Write the result to a staging folder, check it against the pristine copies, then install it and repoint every link to a path or anchor that moved.
