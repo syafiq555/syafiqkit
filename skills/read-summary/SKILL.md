@@ -20,7 +20,7 @@ A change of scope (a new domain, a second repo, a host another repo owns, a clai
 
 **Knowing the folder skips the search, not the layers, short docs included**. The goal is the sections the question needs, reached through the outline (`grep -n '^## '`), then a ranged `Read` of the `<!--LLM-CONTEXT` block and `## Quick Start {#quick-start}`, which decide whether this is the doc. For "explain how X works", the sections needed are those whose headings describe X; for what is open, 📖 `references/branches.md#open-items`; for why, a decision record. A whole `current.md` (a `cat`, or a spanning `Read` range) earns its cost for building there or when the Quick Start contradicts what you saw, outline still first. Name a missing or overlong Quick Start as a defect.
 
-A doc that lands may cover a nearby topic, so check it addresses the user's symptom. Confirm an empty search with something you know is there before concluding no doc exists. A file a doc points at may live upstream (📖 `references/branches.md#upstream`) before you report it missing. A matched line that answers your question is a reason to open its file, since grep shows only what the query hit.
+A doc that lands may cover a nearby topic, so check it addresses the user's symptom. Confirm an empty search with something you know is there before concluding no doc exists. A file a doc points at may live upstream, so check there (📖 `references/branches.md#upstream`) before you report it missing. A matched line that answers your question is a reason to open its file, since grep shows only what the query hit.
 
 ---
 
@@ -56,9 +56,7 @@ Task docs are authoritative for **decisions and gotchas**: why the code works th
 
 **The mirror trap**: answer a settled decision from the doc, since a question, prose options or an explanation of why the system behaves so re-opens it (behaviour questions like "why did it charge me?" most of all). What is left to ask is what the user's own context decides: a preference, a priority, a fact they alone hold.
 
-Where doc and live system disagree, the live system wins once its state has settled, since a value mid-reaction can make a correct doc look stale. Where stale docs bite hardest: 📖 `references/doc-authority.md` § Measuring live state.
-
-A value mid-reaction is true and about to change. 📖 `references/doc-authority.md#mid-reaction` when something is still in flight.
+Where doc and live system disagree, the live system wins once its state has settled, since a value mid-reaction can make a correct doc look stale. Where stale docs bite hardest: 📖 `references/doc-authority.md` § Measuring live state. 📖 `references/doc-authority.md#mid-reaction` when something is still in flight.
 
 Read the code path an "OPEN" bug blames before changing anything, since the doc's diagnosis is a hypothesis (📖 `references/doc-authority.md` § A doc's diagnosis for an open bug is a hypothesis, not a fact).
 
@@ -72,7 +70,9 @@ Read the code path an "OPEN" bug blames before changing anything, since the doc'
 
 A claim that something is impossible or must go first reorders work and fails silently, so read the code it rests on before planning around it, and say where it holds and where not: a narrowed blocker beats a deleted one.
 
-**A blocker resting on a CONFIG VALUE is a guess until the value is resolved in that environment**, since adapter, client and credential code all read healthy while the value is wrong. 📖 `references/branches.md#config-value`. A superseded section gets a dead label at its heading.
+**A blocker resting on a CONFIG VALUE is a guess until the value is resolved in that environment**, since adapter, client and credential code all read healthy while the value is wrong. 📖 `references/branches.md#config-value`.
+
+### While reading
 
 Before assuming a technology, read what loads it (script-tag layout, container registration, import sites), since a declared dependency may be unwired. 📖 `references/doc-authority.md#loaded-not-declared`.
 
@@ -90,13 +90,13 @@ A doc path or domain with no action: the read is the deliverable. On a later "no
 
 ### Investigation
 
-A question about current state is finished when docs, then investigation, answer the question asked, not an adjacent one.
+A question about current state is finished once the docs, then investigation, have answered the question asked, not an adjacent one.
 
 - **A question naming a past session** ("check our yesterday session in X"): answer it from its transcript (📖 `references/branches.md#past-session`).
 - **Name what a screenshot is evidence of.** A video's soundtrack is evidence too: transcribe it before diagnosing (📖 `references/branches.md#investigation` for the transcriber).
 - **A chat message's attached image**: the listing shows only file names, so fetch each with `attachment_download` (webp to PNG before `Read`) and view it before answering or building (📖 `references/branches.md#investigation`).
 - **"Where do I get X" or "is there a way to"** gets every place the product offers it: read the menu or route definitions and open each candidate screen.
-- **Where work stands now, or any ask the user forwards, also reads the team's chat and the remote** (📖 `references/branches.md#upstream`), since decisions, handovers and asks land there before any doc; so read chat ahead of naming what is next or who a reply or file goes to. List the latest messages, since a keyword search misses other wording, of the space the project's instructions name, plus the user's DM with anyone an item turns on. A project-wide "what's blocked / left" goes to `unblock` next.
+- **Where work stands now, or any ask the user forwards, also reads the team's chat and the remote** (📖 `references/branches.md#upstream`), since decisions, handovers and asks land there before any doc; so read chat ahead of naming what is next or who a reply or file goes to. List the latest messages, since a keyword search misses other wording, of the space the project's instructions name, plus the user's DM with anyone an item turns on. A project-wide "what's blocked / left" is the opening rule's case, so hand it to `unblock` first.
 - **A chat with a person**: `grep -rli '<name>' ~/.claude/notes`; read its Quick Start.
 - **Check each item from chat or tracker text against its task doc (grep row number or subject), and live data against the system, before listing or sending, since such a line is a lead, not its state** (📖 `references/branches.md#investigation`).
 - **Before reporting something "not sent", "still to ask" or "no reply", check the direct chat with that person**, since docs miss side channels.
@@ -107,19 +107,19 @@ A question about current state is finished when docs, then investigation, answer
 
 Lead with the user's items (tagged, asked, or said they'd look), then the rest with owner or "unclear".
 
-**A chat read goes stale and skims skip things: refresh and open them before reporting.** 📖 `references/branches.md#chat-check`.
+**A chat read goes stale and skims skip things: refresh and open the chats before reporting.** 📖 `references/branches.md#chat-check`.
 
 ### Task description
 
-A bug report, feature request or work description: read the docs, then implement. "Let's continue" or "do the next steps" builds what doc and live state show unblocked, names the rest, then runs `done` (`quick-done` for a small single-domain build not heading for `/ship`). With no topic named, start from the newest task doc and recent commits.
+A bug report, feature request or work description: read the docs, then implement. An "investigate" or "why" ask stops at findings and blast radius, while a "fix" or build ask implements. "Let's continue" or "do the next steps" builds what doc and live state show unblocked, names the rest, then runs `done` (`quick-done` for a small single-domain build not heading for `/ship`). With no topic named, start from the newest task doc and recent commits, after checking `ListAgents` that no live session is holding that work.
 
 **A build plan is ready for approval once each item is researched**, by one `haiku` agent per item in parallel (📖 `../haiku/SKILL.md`), each brief starting with this skill on its item and asking for its decision records and spec rows (📖 `references/branches.md#build-plan-research`). A plan citing only task docs is not yet researched, so present it after they report. Name in it, ahead of the first edit, any pass the project sets before shipping (score loop, design review), and run the design skills a brief names ahead of the first screen edit, copy included; picking a direction leaves both still owed.
 
 ### Study or adopt a tool
 
-A "study X" ask, or wanting to try a tool someone else uses (a chat saying they will included), over Investigation and Task description. Deliver what it would change in the user's work: capability gap, gains per workflow, costs, recommendation. A plain "install X" or an already-picked tool needs no rival research.
+A "study X" ask, or wanting to try a tool someone else uses (including a chat where the user says they will), takes this section over Investigation and Task description. Deliver what it would change in the user's work: capability gap, gains per workflow, costs, recommendation.
 
-**Before any install or offer, research rivals and show finalists' real screens**, since one person's setup is one candidate. 📖 `references/branches.md#study-a-tool`.
+Rival research is for a pick still open, a tool only a colleague uses included; only an "install X" the user has already decided on, or an already-picked tool, skips it. **For an open pick, research rivals and show finalists' real screens before any install or offer**, since one person's setup is one candidate. 📖 `references/branches.md#study-a-tool`.
 
 ### Meeting record
 
@@ -143,7 +143,7 @@ Read the user's own last lines first: a job they took on there is the work; if n
 
 ### A second guess
 
-**A second guess is the signal to stop and research**: a failed fix followed by another theory, an explanation revised under pushback, a cause blamed then dropped, or a long run to "see if it helps". A mid-task symptom, a first one included, is a new domain with its own docs: grep instruction files and task docs for its words, open what they point at, then measure the one open thing directly. Hand the searching to a `haiku` agent (📖 `../haiku/SKILL.md`) and keep the measuring.
+**A second guess is the signal to stop and research**: a failed fix followed by another theory, an explanation revised under pushback, a cause blamed then dropped, or a long run to "see if it helps". A mid-task symptom, a first one included, is a new domain with its own docs: grep instruction files and task docs for its words, open what they point at, then measure the one open thing directly. Hand the searching to a `haiku` agent (📖 `../haiku/SKILL.md`) and keep the measuring. 📖 `references/branches.md#second-guess`.
 
 ---
 
@@ -163,7 +163,7 @@ Plan mode's first phase allows only `Explore` for code search; it cancels no nam
 
 A live session may be editing the same `current.md`, so before writing to a doc check `ListAgents`; presence doesn't settle which checkout (📖 `../_shared/references/cross-session-messaging.md`).
 
-**When your work depends on another session, arrange the wait yourself**: find it with `ListAgents`, say what you will touch, and subscribe with `SendMessage` `notify_when_idle: true`. Idle means its turn ended, not its work, so act on its reply.
+**When your work depends on another session, arrange the wait yourself**: find it with `ListAgents`, say what you will touch, and subscribe with `SendMessage` `notify_when_idle: true`. Idle means its turn ended, not its work, so act on its reply. 📖 `references/branches.md#peer-wait`.
 
 **A live peer makes `git stash` (`--keep-index` included) unsafe for the whole session**, since it can carry off the peer's uncommitted work, and `git stash` answers no question; an in-progress merge is the only exception. Read 📖 `references/branches.md#stash` before any stash.
 
@@ -175,7 +175,7 @@ On every later turn, **any turn ending on a question states the decision needed 
 
 ### Decision-first narration
 
-**What goes first is the QUESTION, not your planning.** An incomplete build, someone else's next step or two open paths each need that frame (📖 `references/branches.md#decision-first-narration`). Turns with no decision open with the answer, since an account of what you are about to do only delays it. 📖 `../_shared/references/decision-first-output.md` for the carve-out.
+**What goes first is the QUESTION, not your planning.** An incomplete build, someone else's next step or two open paths each need that frame (📖 `references/branches.md#decision-first-narration`). Turns with no decision open with the answer, since an account of what you are about to do only delays it. 📖 `../_shared/references/decision-first-output.md` for the wrap-up carve-out.
 
 ### A question a sibling doc already answers
 

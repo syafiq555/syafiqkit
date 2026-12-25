@@ -32,11 +32,15 @@ The index (`~/.claude/knowledge/INDEX.md`, built by `learn-feed`) holds one line
 
 Video soundtrack: reuse an installed speech-to-text model, such as `~/.local/share/motion-clip/venv/bin/mlx_whisper` (not on PATH, so `which` misses it; 29/11/2026: a second copy was built in `/tmp`). Several voice notes: `setup-tools`' `scripts/transcribe-voice-notes.sh`, one transcript per note.
 
-Chat message with an attachment: 10/12/2026: a client's "border with the word 12.12" was drawn as a frame then a pill, while teammates' screenshots in the thread showed a corner ribbon; "is it what they wanted? can u research".
+Chat message with an attachment: 10/12/2026: a client's "border with the word 12.12" was drawn as a frame then a pill, while teammates' screenshots in the thread showed a corner ribbon, and the user asked "is it what they wanted? can u research".
 
 "Where do I get X": 25/11/2026: one export was named; "are u sure this is the only way?" turned up a monthly summary screen in the same menu.
 
 Status list built from chat or tracker text: 28/11/2026: 4 of 9 stuck rows drafted from tracker cells were wrong, one listing products live 11 days; "when reading chat always verify via task docs".
+
+Reported unsent, sent by another channel: 17/12/2026: a "spec email" was reported unsent, but the spec list had gone by WhatsApp 12 days earlier.
+
+A "shared" screenshot: 26/11/2026: "u didnt check i think this got inside the tracker".
 
 ### A check of what is waiting in a chat account {#chat-check}
 
@@ -54,7 +58,7 @@ Each brief also asks for the code it would touch (file:line) and how strong prod
 
 ## Study or adopt a tool {#study-a-tool}
 
-Rival research is for picks still open, a tool only a colleague uses included; an explicit "install X" the user has already decided on skips it. A colleague's setup is one candidate: dispatch `haiku` on the rivals (📖 `../../haiku/SKILL.md`, "For research"), including what their users switched away from and where screenshots are, and wait before naming a pick. The user judges from real screens: show the pictures or send the files (opening or linking is not showing), the user's or a colleague's before vendor store shots, labelled; where none exist, say so (13/12/2026: an offer built on one colleague's setup drew "research first" twice, then "show me both ui first").
+Rival research is for a pick still open, a tool only a colleague uses included; only an "install X" the user has already decided on, or an already-picked tool, skips it. A colleague's setup is one candidate: dispatch `haiku` on the rivals (📖 `../../haiku/SKILL.md`, "For research"), including what their users switched away from and where screenshots are, and wait before naming a pick. The user judges from real screens: show the pictures or send the files (opening or linking is not showing), the user's or a colleague's before vendor store shots, labelled; where none exist, say so (13/12/2026: an offer built on one colleague's setup drew "research first" twice, then "show me both ui first").
 
 A prior decision to wait on X is input: if its blocker is gone, ask what that unlocks. Vendor docs can lag release notes, so read both (Claude Code: its CHANGELOG; 22/11/2026 the Code Mode page listed a refusal dropped two releases earlier).
 
@@ -67,7 +71,7 @@ A prior decision to wait on X is input: if its blocker is gone, ask what that un
 
 ## Skill routing {#skill-routing}
 
-Matched on what is wanted: 11/12/2026: "lets improve the design for the homepage" never reached `uiux`; a screenshot in place of the owner: 2026-10-07: "research uiux" went to a general web agent; "u didnt use the uiux skill for research?".
+11/12/2026: "lets improve the design for the homepage" never reached `uiux`, though the match is on what is wanted. On 2026-10-07 "research uiux" went to a general web agent in place of the owner, and drew "u didnt use the uiux skill for research?".
 
 For a request that carries a second job:
 
@@ -83,13 +87,15 @@ Reply drafted inline: 26/11/2026: two inline WhatsApp drafts came back "use casu
 
 ### Bare chat screenshot {#bare-screenshot}
 
-The user's own last lines name the job they took on ("bagi idea", "I'll check"), and that job is the work; if none does, ask. 06/12/2026: three screenshots of a client's video request, where the user had written "prepare lah dulu, lepas tu bagi idea", got a drafted answer and "that's not what i wanted, research what marketing we can do".
+The user's own last lines name the job they took on ("bagi idea", "I'll check"), and that job is the work. 06/12/2026: three screenshots of a client's video request, where the user had written "prepare lah dulu, lepas tu bagi idea", got a drafted answer and "that's not what i wanted, research what marketing we can do".
 
 A message asking the user to think through their arrangement, plan or view needs brainstorming first, even after they give the reason ("we want to discuss what is best" is said to this session, not the sender) (15/12/2026: a reply to the lead was drafted twice before they said they wanted to brainstorm).
 
 ## Plan mode {#plan-mode}
 
 A brief's skill re-run by hand from the rubric skips rules such as the settled list that stops a later judge reversing an earlier one (27/11/2026: fresh judges flip-flopped four rounds).
+
+Delegated plan defaults: 2026-10-07: six part-payment rules went into a plan as defaults, including a fee that could be charged twice.
 
 ## Config-value blocker {#config-value}
 
@@ -101,11 +107,19 @@ Errors hide in least-checked fields (`Quick Start`, `Status:`, `Immediate next a
 
 ## Stash {#stash}
 
-A stash can lose work repo-wide for good, a peer's too: keep it for a merge needing one path parked. `--keep-index` is no safer: it still takes every unstaged file. For a file's old content, a failure's age or a line's author, use `git show HEAD:<path>`, `git diff HEAD -- <path>`, `git log -S` or a second worktree at HEAD. Full rule: `../../_shared/references/diff-ownership.md`.
+A stash can lose work repo-wide for good, a peer's too: keep it for a merge needing one path parked. `--keep-index` still takes every unstaged file. For a file's old content, a failure's age or a line's author, use `git show HEAD:<path>`, `git diff HEAD -- <path>`, `git log -S` or a second worktree at HEAD. Full rule: `../../_shared/references/diff-ownership.md`.
+
+## A second guess {#second-guess}
+
+2026-10-29: two hours of guesses on a suite failing under parallel load, one of them a fix its diagnosis doc already recorded as not working.
+
+## A wait on a peer {#peer-wait}
+
+2026-10-27: a clip session waited on the user until told "communicate with the session"; the peer's reply carried a selector change that would have broken the capture.
 
 ## Decision-first narration {#decision-first-narration}
 
-Applied from memory: 2026-09-14: ~12 consecutive replies opened that way before the user asked what the spam was.
+2026-09-14: ~12 consecutive replies opened by narrating working state before the user asked what the spam was.
 
 ## A question a sibling doc already answers {#sibling-decision}
 

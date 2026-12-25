@@ -1,18 +1,18 @@
 <!--LLM-CONTEXT
-Status: 🔨 Ruleset shipped at 1.455.0; adherence unverified, last measured 84% (2026-09-15)
+Status: 🔨 Ruleset rewritten in 1.610.11; adherence unverified, last measured 84% on older wording (2026-09-15)
 Domain: plugin-maintenance/output-style-hook; not here: the mod's own hooks and panes → mod
 Gotchas (critical; full list in ## Critical Gotchas below):
   - The hook is one inline shell-form line with no script file: no off-switch, and the payload must stay under the 10,000-char hook-output cap
   - Adherence cannot be judged from inside the session that read the ruleset; judge from outside transcripts
 Related: ../agent-architecture/current.md (sibling feature: how agents are defined and dispatched), ../external-guidance/current.md (sibling feature: grading outside guidance against local evidence), ../../../hooks/RULESET.md (the injected payload), ../mod/current.md (sibling: the mod now shares `hooks/hooks.json` with this hook; older-client behaviour of the `modules` key is unverified)
-Last updated: 2026-12-12 (prune hook also cleans the cache from a source checkout, 1.578.79)
+Last updated: 2026-12-26 (ruleset refreshed, 1.610.11)
 -->
 
 # Plugin Maintenance: Output-Style Hook Summary
 
 ## Quick Start (read this first in next session) {#quick-start}
 
-**Where we are**: syafiqkit ships a `SessionStart` hook that prints an output-style ruleset into every session, or a restart line when the session's version folder has been pruned (1.467.13, D-stale-session-notice). A second hook prunes retired version folders: older than 7 days, or older than 24 hours once 10 newer ones exist (D-prune-hook, amended 24/11/2026). Since 1.510.7 it renames them to `.pruning-<version>` for a detached `rm` and logs each run to `~/.claude/plugins/data/syafiqkit-syafiqkit/prune.log` (amended 30/11/2026); the first live session must show a `run` line there, or `CLAUDE_PLUGIN_DATA` does not reach the hook. Since 1.488.0 both hooks are shell form so they run in Git Bash on Windows (D-cat-not-node, amended 27/11/2026; unconfirmed on Windows). The ruleset is at 1.455.0 (pushed to `master` 2026-11-18): 8,983 characters, 10 numbered rules, 8 exceptions. Hook stdout is capped at 10,000 characters (Architecture, Critical Gotchas). A `SessionStart:clear` delivered the whole file in full on 2026-08-17. The 2026-10-08 cut to 8,149 characters shipped in 1.371.0 at the user's call; the pre-cut wording is `git show bd98189:hooks/RULESET.md` (13,240 characters). Whether output actually *follows* the ruleset is still open (Adherence Measurements), and the session reading it cannot settle that.
+**Where we are**: syafiqkit ships a `SessionStart` hook that prints an output-style ruleset into every session, or a restart line when the session's version folder has been pruned (1.467.13, D-stale-session-notice). A second hook prunes retired version folders: older than 7 days, or older than 24 hours once 10 newer ones exist (D-prune-hook, amended 24/11/2026). Since 1.510.7 it renames them to `.pruning-<version>` for a detached `rm` and logs each run to `~/.claude/plugins/data/syafiqkit-syafiqkit/prune.log` (amended 30/11/2026); the first live session must show a `run` line there, or `CLAUDE_PLUGIN_DATA` does not reach the hook. Since 1.488.0 both hooks are shell form so they run in Git Bash on Windows (D-cat-not-node, amended 27/11/2026; unconfirmed on Windows). The ruleset was last rewritten in 1.610.11 (26/12/2026, `refresh-instructions` three passes: 8,838 characters, 10 numbered rules, 8 exceptions, "Tell:" lines merged into their rules); adherence to this wording is unmeasured. Hook stdout is capped at 10,000 characters (Architecture, Critical Gotchas). A `SessionStart:clear` delivered the whole file in full on 2026-08-17. The 2026-10-08 cut to 8,149 characters shipped in 1.371.0 at the user's call; the pre-cut wording is `git show bd98189:hooks/RULESET.md` (13,240 characters). Whether output actually *follows* the ruleset is still open (Adherence Measurements), and the session reading it cannot settle that.
 
 **Next actions** (detail in Next Steps):
 1. Judge adherence from outside transcripts, never from the session that read the ruleset.

@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.610.12
+
+**`/read-summary` handles installs, "let's continue" and bug reports more clearly.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+- A tool only a colleague uses is compared with rivals first; an install you already decided on is not.
+- "Let's continue" checks that no other live session is holding the work.
+- An "investigate" or "why" request stops at findings; "fix" or a build request goes on to build.
+
+**`/refresh-instructions` reports before and after side by side.**
+
 ## 1.610.11
 
 **`/read-summary` and the every-session output rules are shorter and read more easily.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

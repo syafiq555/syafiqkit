@@ -13,6 +13,7 @@ Last updated: 2026-12-07 (D-task-doc-setting, 1.541.0)
 ## Quick Start (read this first in next session) {#quick-start}
 
 **Where we are**: sessions route through `tasks/<domain>/CLAUDE.md` and read a doc as outline, context block, Quick Start, then the sections a question needs; a skill writing into a domain of 3+ folders with no index builds one (D-index-first Consequence); writers keep the shape and `task-summary/scripts/doc_contract.py` checks it, erroring when run on one doc of a domain that has no index.
+**26/12/2026**: `read-summary` was refreshed (1.610.11 and the follow-up: about 30% less text, incidents moved to `references/branches.md`); "let's continue" with no topic starts from the newest task doc and recent commits, after checking no live session holds that work.
 **Next action**: none required; the open items under Next Steps wait for a session that shows them costing real context.
 **Check a project**: `python3 -I skills/task-summary/scripts/doc_contract.py <repo>/tasks/<domain>` (0 errors expected in a migrated domain); for a CLAUDE.md and its companions, `doc_contract.py --companions <CLAUDE.md>` (D-companions).
 **Test a change**: four headless runs with the user's own `/read-summary` wording, `--plugin-dir` this checkout, `--model sonnet --permission-mode plan`; read each run's tool calls (§ Key Technical Decisions, D-headless-gate).

@@ -51,8 +51,3 @@ With a `<name>-outline.md` beside a large verbatim copy (contract, quotation, po
 ## Incidents behind the read-summary rules
 
 - **Live measurement is not corroboration** (SKILL.md top): on 2026-09-20 ledger questions answered from SQL and controllers alone were contradicted on two points by the domain's companion (direction comes from amounts, never transaction type; "running balance" is account-wide).
-- **A second guess** (📖 `../SKILL.md` § A second guess): 2026-10-29: two hours of guesses on a suite failing under parallel load, one a fix its diagnosis doc already recorded as not working.
-- **Reported unsent, sent by another channel** (📖 `../SKILL.md` § Investigation): 17/12/2026: a "spec email" reported unsent: the spec list had gone by WhatsApp 12 days earlier.
-- **A "shared" screenshot** (📖 `../SKILL.md` § Investigation): 26/11/2026: "u didnt check i think this got inside the tracker".
-- **Delegated plan defaults** (📖 `../SKILL.md` § Plan Mode): 2026-10-07: six part-payment rules went in this way, including a fee that could be charged twice.
-- **A wait on a peer** (📖 `../SKILL.md` § Shared Checkouts and Writes): 2026-10-27: a clip session waited on the user until told "communicate with the session"; the peer's reply carried a selector change that would have broken the capture.

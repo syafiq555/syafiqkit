@@ -13,3 +13,4 @@
 - [One metric split into several](single-metric-split-checks.md): check stop rule, report line, named scale and unattended path in one pass
 - [Mod pane dedup set misses sibling fields](mod-pane-covered-set-misses-sibling-fields.md) — Other docs 'covered' set lacked decisions; measure on a real repo, not a 1-file fixture
 - [Token-limit condense review checks](token-limit-condense-review-checks.md) — anchor grep, tiktoken without -I, re-count working tree for peer edits
+- [Condensed reference, inbound claims](condensed-reference-inbound-claims.md) — check what each citation says the file holds, not only the anchor
