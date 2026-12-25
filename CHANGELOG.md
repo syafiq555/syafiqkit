@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.610.9
+
+**`/refresh-instructions` reads more easily and keeps more spare room.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+- Its rules now say what each step is for and why, and detail needed at one moment moved into its own reference file.
+
 ## 1.610.8
 
 **`/refresh-instructions` can undo a failed pass when it edits several files in place.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

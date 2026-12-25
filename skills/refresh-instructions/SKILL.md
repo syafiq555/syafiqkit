@@ -6,25 +6,25 @@ description: >
 
 # Refresh Instructions
 
-Three passes on the same file, in order: **restructure** → **condense** → **unhobble**, with a reorganization of the set between condense and unhobble (step 6b).
+Three passes on the same file, in order: **restructure** → **condense** → **unhobble**, with a reorganization of the set between condense and unhobble (step 6b). Files that serve one job are first joined into one (step 2a).
 
-All mechanics live in `syafiqkit:haiku`. Every `📖 § X` in this file is a section of `references/process-details.md`.
+Mechanics live in `syafiqkit:haiku`.
 
 ## Should you run all three passes?
 
 | Condition | Action |
 |---|---|
-| File is already well-structured AND tight, and nobody asked for a full pass | Run only `unhobble-instructions`, deep form (📖 § Deep Pass 3 brief); a run that skips every pass has failed. A user or caller asking for a full pass (`full-done` does) gets all three |
-| File is bloated OR misordered | Run all three |
-| File is already a pointer router (always-loaded `CLAUDE.md`) | Byte-count its movable mass (incident stories, quotes, one-moment detail) first; when small, say in the scope line it is near its floor and the lever is loading scope (step 6b), not condensing (📖 § Router near its floor) |
-| File is structured but density unknown | Check bytes per line (`wc -c` ÷ `wc -l`): 120–150 or more is a cue to condense, not a verdict |
-| File holds a markdown table the repo's formatter pads (Prettier, oxfmt, `vp fmt`) | Measure and remove the padding first (📖 § Measuring table padding), then judge density |
-| A `decisions/` file under ~40 KB that is mostly decision blocks, verbatim quotes or a meeting record | Condense keeps those whole: run Pass 1 and 3 only, and say so in the scope line (📖 § Decision files that are mostly records) |
-| File is over its size budget | Bloated, however tidy. A figure in a prompt becomes the floor, so each condense prompt says "no byte target, cut until the next cut would remove a fact a future session acts on" and quotes no figure or range (📖 § Budget figures). A SKILL.md's budget is the 5,000-token re-attach limit, counted with a tokenizer after the last pass and kept out of pass prompts. Before Pass 1, judge whether a split suits the file (📖 § Splitting before Pass 1); if so, split inside this refresh by `condense-claude-md`'s split rule |
+| File is already well-structured AND tight, and nobody asked for a full pass | `unhobble-instructions` alone, deep form (📖 `references/process-details.md#deep-pass-3-brief`): the least a run owes, since skipping every pass is a failed run. A user or caller asking for a full pass (`full-done` does) gets all three |
+| File is bloated OR misordered | All three |
+| File is already a pointer router (always-loaded `CLAUDE.md`) | Its movable mass shows whether a pass has much to move, so measure that first (📖 `references/before-pass-1.md#router-floor`) |
+| File is structured but density unknown | Bytes per line (`wc -c` ÷ `wc -l`): 120–150 or more is a cue to condense, not a verdict |
+| File holds a markdown table the repo's formatter pads (Prettier, oxfmt, `vp fmt`) | Padding inflates bytes, so remove it before judging density (📖 `references/before-pass-1.md#table-padding`) |
+| A `decisions/` file under ~40 KB that is mostly decision blocks, verbatim quotes or a meeting record | Pass 1 and 3 only, named in the scope line: condense keeps records whole (📖 `references/before-pass-1.md#record-heavy-decisions`) |
+| File is over its size budget | Bloated, however tidy (📖 `references/process-details.md#budget-figures`). A split shows from the first read, so judge it before Pass 1, or after Pass 1 on a joined file (📖 `references/before-pass-1.md#split-before-pass-1`) |
 
-"The invocation added work", "it ran earlier" and "it is already tight" skip a needed pass. `wc -l` and `wc -c` settle tightness (📖 § A manager per unit).
+"The invocation added work", "it ran earlier" and "it is already tight" skip a needed pass; `wc -l` and `wc -c` settle tightness.
 
-On files without a template owner (README, runbook, design doc), "well-structured" means rules sit where readers need them. Decide the native shape before Pass 1's prompt, and name the shape authority for a PRD- or architecture-like target (📖 § File-type specifics).
+Splitting a gitignored file (a `CLAUDE.local.md`) can publish what was private: `git check-ignore` each new path first, adding the folder to `.gitignore` if it prints nothing.
 
 ## Pick the skills by file type
 
@@ -38,100 +38,125 @@ On files without a template owner (README, runbook, design doc), "well-structure
 | Skill or agent file (`SKILL.md`, its `references/*.md`, a module entry file, `.claude/agents/*.md`) | `update-claude-docs` (rewrite, own shape) | `condense-claude-md` | `unhobble-instructions` |
 | Any other living doc (README, runbook, spec sibling) | about one task or feature: `task-summary`; else `update-claude-docs` (rewrite, own shape) | `condense-task-doc` | `unhobble-instructions` |
 
+A Pass 1 agent with no shape takes any template it finds, so settle it first for a README, runbook, design doc or task-doc set (📖 `references/process-details.md#pass-1-shape`).
+
 ## Process
 
-📖 `references/process-details.md`: the incidents and conventions behind these steps.
+This invocation authorises every pass; only a failed verification pauses. A later pass compounds any loss, so install a result only once its gates (frontmatter, tokens, spans, pointers, numbered steps) and a before/after scenario test hold.
 
-Invoking this skill authorises the whole sequence, so go on past a clean checkpoint (📖 § When to pause between passes). A pass's result is installed only after its gates hold (frontmatter, tokens, spans, pointers, numbered steps) and a before/after scenario test.
+### 1. Resolve the target set
 
-1. **Resolve the TARGET SET and state it before Pass 1** in one line (the files, why any is excluded, whether the set is a guess).
+State one line before Pass 1 (files, why any is excluded, whether the set is a guess, where extracted text may land), since an unstated scope narrows silently and passes rewording off as restructuring (bytes fall, the line count hides that nothing moved). For a file that looks excludable: 📖 `references/before-pass-1.md#target-set`.
 
-   **Naming the set**
+- **Named set.** Resolve the words against the working directory, not the repo root.
+- **Bare invocation.** The target is first every living doc this session wrote or flagged, instruction files included, then the working directory's CLAUDE.md. With nothing touched and no CLAUDE.md there, ask rather than climb to a parent: that reading got reverted.
+- **CLAUDE.md unit.** Each CLAUDE.md and CLAUDE.local.md plus every `.claude-companions/**/*.md`, gitignored `local/` included; companions count as CLAUDE.md. `find . -iname 'claude*.md' -o -path '*/.claude-companions/*'` lists them. Condense a parent after its companions, so it can move content into them.
+- **Task doc unit.** `current.md` **plus its `decisions/*.md` siblings**, one document split across files. `ls -lc current.md decisions/*.md` shows density per file. Each file gets its run (siblings in parallel), or the scope line names the scoped file and why. Such a set, or a doc `.claude/syafiqkit.json` `taskDocs` names, has its own budgets, captures and domain index: 📖 `references/before-pass-1.md#task-doc-set`, before Pass 1.
+- **Source captures** stay in the set. Each pass skill guards its own, so hand it over rather than skip a pass.
+- **Skill unit.** `SKILL.md` plus the files it routes to, named in the scope line so none is silently left out, vendored ones included. Overwriting an existing `upstream/SKILL.upstream.md` loses the merge base, so it stays untouched (more before Pass 1: 📖 `references/before-pass-1.md#vendored-skill`).
+- **Extraction.** A condense pass may move content to named destinations by default: its prompt names them, and the anchors and pointers you will check afterwards. Over budget, leave extraction open, since a ban leaves condense a floor it reports truthfully.
 
-   - **Named set.** Resolve the words against the working directory, not the repo root.
-   - **Bare invocation.** The target is first every living doc this session wrote or flagged, instruction files included, then the working directory's CLAUDE.md. With nothing touched and no CLAUDE.md there, ask rather than climb to a parent (📖 § Target-set incidents).
+### 2. Snapshot
 
-   **Units in the set**
+Before Pass 1, keep a pass-0 copy of each file (step 8's reviewer reads it), with byte and line counts. A copy inside a git repo can be committed with the work, so keep it outside every repo (`git check-ignore` it, or `/tmp`), in a folder named for this session: a date-only one once fed an agent another session's files. If a git probe fails, use `wc`/`cmp` and mtime (📖 `../_shared/references/verifying-a-write-landed.md`).
 
-   - **CLAUDE.md unit.** Each CLAUDE.md and CLAUDE.local.md plus every `.claude-companions/**/*.md`, gitignored `local/` included. List by `find . -iname 'claude*.md' -o -path '*/.claude-companions/*'`. Credential-holding ones follow § A target that holds credentials. Condense a parent after its companions, so it can move content into them.
-   - **Task doc unit.** `current.md` plus its `decisions/*.md` siblings, one document across files; a doc the project's `.claude/syafiqkit.json` `taskDocs` names is one file in its own shape (📖 § Task doc sets, which holds the `ls -lc` density check; 📖 `../_shared/references/task-doc-setting.md`). A pass that adds, renames or removes a task folder puts the domain index (`tasks/<domain>/CLAUDE.md`) in the set for its row; a domain of three or more folders with no index gets one built before Pass 1 by `task-summary`'s recipe (`../task-summary/references/templates.md` § Building a missing index).
-   - **Source captures** stay in the set. Each pass skill guards its own, so hand it over rather than skip a pass.
-   - **Skill unit.** `SKILL.md` plus the files it routes to, named up front; a vendored skill is in scope like any other, and before Pass 1 a vendored skill with no `upstream/SKILL.upstream.md` gets one, leaving an existing copy intact (📖 § Skill unit: upstream copies, § Vendored skill numbering).
+**A target with passwords, keys or test logins** (often a `CLAUDE.local.md` or local companion): a line printed to check a pass leaves the secret in the transcript for good, so keep this file out of `git diff`, `grep` and dumps, and let every later read of it be of a freshly made masked copy. A secret in a tracked file is published, so carry none into one; snapshots and the check file stay outside git. Run `${CLAUDE_SKILL_DIR}/scripts/seccheck.py save <file> <cands.json>` before Pass 1, read the copy `mask <file> <out.md>` makes, and run `check <cands.json> <file>... --tracked <file>...` after each pass. 📖 `references/credentials.md#credential-targets`, before the first snapshot or prompt.
 
-   **Scope and extraction**
+### 2a. More than one file: join them into one and refresh that
 
-   - Name the files in scope and where extracted text may land (📖 § Target-set incidents).
-   - Over budget, leave extraction open and check anchors and pointers after the pass: a ban on moving leaves condense a floor (📖 § When to pause between passes).
+Join the targets that serve one job into one working file, named as the file it will become, then treat it as any single file; split only where it changes what loads, since a same-loading reshuffle is churn. Joining in place empties each source (or leaves its redirect), so copy the originals outside the repo first and restore from them if a gate fails. A `cp` over a peer session's files erases its changes: look with `ListAgents` before the join, and while one is using them, work on a copy and carry the peer's changes into it before copying back. Refresh alone the files every project loads, credential holders, verbatim or generated copies and vendored files, since a join would carry their content where it must not go. A joined file's Passes 1 and 2 take Sonnet, Haiku having left the former files stacked. 📖 `references/before-pass-1.md#join`, before joining.
 
-2. **Snapshot** the files (a copy of each, the pass-0 snapshot step 8's reviewer reads), with byte and line counts, before Pass 1, into a folder named for this session, not the date alone, outside every git repo (`git check-ignore` on it, or `/tmp`) (📖 § Target-set incidents). Probe git once; where it fails, use `wc`/`cmp` and mtime (📖 `../_shared/references/verifying-a-write-landed.md`). A target holding passwords or keys would print them in a diff, so it gets a masked copy and a token-set survival check (📖 § A target that holds credentials).
+### 3. Write each pass's prompt
 
-2a. **More than one file: join them into one and refresh that** (📖 § One file for the set), split only where loading needs it.
+`haiku`'s body never re-attaches and a prompt written from recall drops clauses, so load `Skill(haiku)` before each pass's prompt (Pass 1, 2 and 3). A repeat load can answer "already loaded" (07/10/2026) and attach nothing; then open `../haiku/SKILL.md` at `## Writing the prompt`. One skill per prompt, since several overwrite each other.
 
-3. **Load `Skill(haiku)` before each pass's prompt** (Pass 1, 2 and 3). A repeat load can answer "already loaded" and attach nothing; the fallback is in 📖 § Why load Skill(haiku) three times, not once. One skill per prompt, since several overwrite each other. Each prompt needs:
+Before any pass prompt, read 📖 `references/process-details.md` whole, since each is built from it.
 
-   **Every prompt**
+#### Every prompt
 
-   - Banned git verbs named in the prompt's own text, even when a shared rules file also carries them: `commit`, `push`, `stash`, `reset`, `checkout -- .`, `clean`
-   - Target file type and shape (task doc index: Full Template, keeping subject headings)
-   - Protected facts as named instances with their costs, since a form-based class cannot be tested. A rule the file records as failing from recall goes on the list by name and stays a hard rule; an exception is one the file already states, written into the rule's own sentence (📖 § Protecting facts when building the list). A sentence another file quotes goes on the list as "verbatim, with nothing added beside it". On a file over budget, an incident story is protected by its destination, not its location: name where the full story may move; condense keeps the rule plus one figure and a pointer. The list holds facts you checked this session; an unverified one goes in as a claim to check against the code, since no pass checks it later (📖 § Protected-list incidents). A task doc's copy of `CLAUDE.md` is not protected.
-   - A structural boundary for this pass: `condense-task-doc` measures row counts (deliberate deletions); `unhobble-instructions` names whether anything became a principle or left the hot path.
-   - Where a pass may move text into an existing file, read the destination first and, where it already states the rule, delete from the source and point at it instead of appending a copy (📖 § Destination reads).
-   - The current-state facts you verified, in every pass's prompt, Pass 1 included. Re-check results go on a dated record as one status section dated today. A pass that leaves an over-budget file larger has failed, rather than handing Pass 2 more to cut (📖 § Status lines in restructure prompts).
-   - From Pass 2 on, a sentence saying the target's uncommitted diff is the earlier pass's own output (📖 § Prompt-time incidents).
+Each prompt needs:
 
-   **Pass 2 (condense) prompts**
+- A pass agent's `commit`, `push`, `stash`, `reset`, `checkout -- .` or `clean` can publish or discard work, so the prompt's own text bans them (shared-file lists get skipped)
+- Target file type and shape (task doc index: Full Template, keeping subject headings)
+- Protected facts
+- A structural boundary for this pass: `condense-task-doc` measures row counts (deliberate deletions); `unhobble-instructions` names whether anything became a principle or left the hot path.
+- Moving text into an existing file by blind append duplicates it, so the agent reads the destination first and, where the rule is there, points at it and drops the source copy.
+- Your verified current-state facts, for every pass (1 included) and parallel agent, since a restructure rewrites status lines too. Re-check results land on a dated record as one status section dated today; per-row cells bloat it. An over-budget file that comes out larger is a failed pass.
+- From Pass 2 on, a sentence saying the uncommitted diff is the earlier pass's output, so an agent does not mistake it for a peer's and stop.
+- On a credential target a quoted secret stays in the transcript for good, so every pass and reviewer prompt asks the agent to keep each secret byte-identical, leave it unquoted in report and tool output even where the mask shows it, and open the file with Read alone, since a grep prints the lines.
 
-   - For Pass 2 on a file over its line limit: the split authorised up front, as many new sibling files by reader as it takes (📖 § Split briefs for over-limit files). A 📖 pointer added beside a body that stays is not a move; the line count decides.
-   - On a target that makes claims about a codebase, the condense prompt says to re-check each open-state claim against the code, not only those it cuts (step 9).
-   - Each condense prompt says whether provenance on a claim ("checked on Packagist", "proven by a probe file") is process detail or evidence. Provenance recording how a claim was verified is evidence, kept unless another line carries the same check (📖 § Target-set incidents).
+### 4. Dispatch Pass 1, then verify
 
-   **Count gates**
+Verify with `python3 ${CLAUDE_SKILL_DIR}/scripts/check_after.py <snapshot> <result>` (tokens, frontmatter, spans, pointers, headings). It cannot see meaning, so read the whole file too. Rows turned into decision blocks can carry invented fields (📖 `references/verifying.md#decision-blocks`). A split also gets 📖 `../_shared/references/verifying-a-relocation.md` before Pass 2, its reader-task walk left to step 8b.
 
-   - Folded bullets can lose items unreported, so the prompt carries counts as a gate for every list or table a condense pass may touch, refreshed after any patch between passes: `"This file should have 18 gotchas and 8 related paths; if you see fewer, stop and report rather than proceeding."` (📖 § Count gates). Where content may move out, the count spans this file plus the named destinations, so a relocated item counts as kept. Pass 3 gets facts on its gate, not rule counts, which would forbid its merging. Run Pass 3 on Sonnet: it is judgement work.
+**After every pass** (📖 `references/verifying.md#after-pass-incidents` when a pass report looks clean but odd):
 
-   **Pass 3 (unhobble) prompts**
+- A failed verification pauses the run, since the next pass would compound the loss: patch or revert, then snapshot again before continuing.
+- The next agent may silently revert a patch made between verify and dispatch, so the next prompt states the post-patch state for it to check before editing (counts for a condense prompt, facts for Pass 3).
+- An identifier survives while the claim around it flips, so re-measure boundaries rather than count survivors. A "no edits warranted" verdict is legitimate and also the cheapest fail-state, so re-take any number its reasoning rests on. A pass that made no principle and moved nothing off the hot path, or claims changes without saying whether it did either, only reworded.
+- Done: anchors and pointers resolve, and an extraction shows both sides (sources shrank, companion appeared).
+- An agent given no facts can invent an absence ("does not exist", "design-only"), so grep a reported one before the next pass builds on it (📖 `references/verifying.md#after-pass-incidents`).
 
-   - Pass 3's prompt opens with its goal, to loosen rather than repair, and carries 📖 § Deep Pass 3 brief pasted in full (a prompt that only cites it has not carried it), however tight the file is: step lists collapse into a goal and completion criteria (claude.dev, "Unhobbling agent harnesses", Lance Martin, 08/12/2026), commands become the judgement and its reason, each passive order is rewritten, and each surviving absolute gets a fate. Rules that `unhobble-instructions`' fates (1) or (3) keep, named hard rules on the protected list and any rule on an irreversible act keep full strength, stake first. Facts restored at step 6a go on its gate, which carries facts in place of rule counts.
-   - Pass 3 prompts demand a source in the report for every added reason (the target file, a quoted repo file and line, or "plain behaviour of" the named command) and say a reason explains the rule without changing what the reader does. The doc itself cites a heading or anchor, since a line number stales on the next edit. Every prompt says an `Edit` with an empty `new_string` eats the newline and fuses list items, so a removal uses a non-empty replacement. A Tell is dropped only where the rule beside it names the same concrete symptom, with both quoted (📖 § Prompt-time incidents).
+**Parallel agents** see one file each, so the cross-file citation sweep is yours (📖 `references/verifying.md#parallel-incidents`).
 
-4. **Dispatch Pass 1**, then verify: `python3 ${CLAUDE_SKILL_DIR}/scripts/check_after.py <snapshot> <result>` (tokens, frontmatter, spans, pointers, headings), then read the whole file. Where Pass 1 turned rows into decision blocks, check the new `**Rejected**` and `**Problem**` fields against the snapshot (📖 § Pass 1 that turned rows into decision blocks). A pass that split the file also gets 📖 `../_shared/references/verifying-a-relocation.md` before Pass 2, its reader-task walk left to step 8b.
+- Renumbering strands citations in siblings, so after every pass grep the whole set for citation syntax (`step [0-9]`, `rule [0-9]`, `line [0-9]`, `§ <heading>`) rather than old labels, until each hit names what it meant.
+- A sibling another agent is editing is a closed destination: the prompt names it and asks for sibling-bound text listed verbatim in the report and left in place, since an agent once listed a block and deleted its only copy too (16/12/2026).
+- A larger set goes out in waves, and one too big to verify from one context takes a manager agent per unit, whose brief copies the bullets of 📖 `references/process-details.md#manager-per-unit` word for word. A commit can capture a half-checked set, so every commit, like the cross-file citation sweep, stays with you.
 
-A failed verification pauses the run, since the next pass would compound the loss: patch or revert, then snapshot again before continuing (📖 § Verification and patching cycles).
+### 5. Snapshot again
 
-After every pass, verify structurally, not by counting survivors. A "no edits warranted" verdict is legitimate and also the cheapest fail-state, so re-take any number its reasoning rests on. A pass that made no principle and moved nothing off the hot path only reworded. Check anchors and pointers, and verify an extraction on both sides: sources shrank, and the companion appeared.
+Snapshot into a new folder per pass: writing into an earlier one erases a later check's baseline (step 6a reads the pre-condense copy).
 
-With one agent per file in parallel, none sees the others, so the cross-file citation sweep is yours. After every pass, grep the whole set for citation syntax (`step [0-9]`, `rule [0-9]`, `line [0-9]`, `§ <heading>`), not old labels, and check each hit still names what it meant. A sibling another agent is editing this pass is a closed destination: name it in the prompt, and have sibling-bound text listed verbatim in the report and left in place. A larger set goes out in waves (📖 § Waves under the agent cap). A set too big to verify from one context goes to one manager agent per unit; its brief carries the bullets of 📖 § A manager per unit word for word.
+### 6. Dispatch Pass 2, then verify
 
-5. **Snapshot again**, into a new folder per pass. An earlier snapshot is the baseline a later check diffs against, so writing into one erases the comparison. Step 6a's restore reads the pre-condense copy.
+After a split or move, grep the whole repo for stray citations of the old path and anchor. On a joined file, token and link gates pass a condense that only scattered the text, so measure too (📖 `references/before-pass-1.md#join`). A condense that stops because "the rest is protected" or at a byte figure, with narration, repetition or movable stories left, shows a defect in the prompt, not a floor: loosen the protection or split, and re-dispatch the same skill.
 
-6. **Dispatch Pass 2**, then verify. After a split or move, grep the whole repo for the old path and anchor. A condense that stops early because "the rest is protected" or at a byte figure, while narration, repetition or movable incident stories remain, has found a defect in the prompt, not a floor: loosen the protection or run the split, re-dispatch the same skill, then go on.
+Count gates and named lists check only what you thought to name, so before Pass 3 a fresh reviewer (prompt read-only, naming the banned git verbs) compares the pre-condense snapshot with the result section by section (📖 `references/verifying.md#loss-review`), and each unit's verbatim losses go to a file for step 6a.
 
-   Before Pass 3, a fresh reviewer (its prompt read-only, naming the banned git verbs) compares the pre-condense snapshot with the result section by section, since a merge moves claims while tokens survive (📖 § Losses past every count), for:
-   - rules deleted rather than moved
-   - a claim reversed or credited to another source
-   - a hedge ("likely", "not proven", "untested") that went missing
-   - each dropped Tell, judged DUPLICATE or DISTINCT
-   - a rule now only behind a pointer, where the sentence telling the reader they have the problem went with the detail
-   - each extract's source sentence, where other files extract from this one
+### 6a. Restore before loosening, as its own dispatch
 
-   Save each unit's verbatim losses to a file step 6a reads.
-6a. **Restore before loosening, as its own dispatch.** For a task-doc set, any target whose Pass 2 moved content out, or any whose reviewer listed a loss, give an agent the pre-Pass-2 file and the reviewer's loss list. It restores any rejected alternative, quoted wording, measured figure or stated reason whose loss changes what a reader would conclude, unless a 📖 pointer's destination holds it, proved by grepping a distinctive phrase there and quoting the hit or the zero (📖 § Incidents behind the restore and sweep rules). Name the facts to restore, not closed-item evidence (📖 § Pass 3 undoing the condense). One prompt asked to restore and loosen does the restoring.
-6b. **Reorganize where it changes loading**: plan moves across the whole set yourself, since one file's agent cannot see where another file's rule belongs; each move passes 📖 § Reorganization checks; dispatch, sweep citations, verify destinations. "Nothing would load differently" is valid.
+One prompt asked to restore and loosen only restores, so restoring gets its own agent, with the pre-Pass-2 file and the loss list, for a task-doc set, a target whose Pass 2 moved content out, or one with a listed loss (📖 `references/verifying.md#restore-sweep-incidents`, before briefing it). After Pass 3, diff each file against the pre-Pass-3 snapshot: growth with nothing converted gets reverted.
 
-   File organization is in scope with no limit, judged by what it does to loading (the user, 20/11/2026). Split, merge, create a companion or move a rule between levels without asking when the result loads less every session or puts a rule where its moment finds it. Always-loaded files (root `CLAUDE.md`, `CLAUDE.local.md`) keep what every session needs plus 📖 pointers; a rule for one folder goes to that folder's `CLAUDE.md`, which loads only when work touches it; one-moment detail goes to a companion behind a pointer naming the moment. A `.claude/rules/` file is not a lever (📖 § Reorganization checks). A reshuffle that changes nothing about loading is churn. Each move updates its citers, and a standalone folder's pointers still resolve from its own root.
+### 6b. Reorganize where it changes loading
 
-7. **Snapshot again.**
+Plan moves across the whole set yourself, since one file's agent cannot see where another's rule belongs. A move can drop the only copy, so it finishes with citations swept and each destination seen to hold the text. "Nothing would load differently" is valid.
 
-8. **Dispatch Pass 3**, verify (`check_after.py --loosened`; on each `CHECK` row, read that every step's content survives and no citation names a removed number or heading), and reject a result that did not loosen: count the absolutes, command marks and passive orders in the pre-Pass-3 snapshot and in the result yourself, and list the literal code spans the snapshot has that the result lacks (📖 `../unhobble-instructions/references/verifying.md`). A report missing a survivor list, a survivor's reason, enforcement or `reason unknown` label, or a lost literal goes back with those lines named. A count that did not drop goes back once with its survivors named; it stands when each survivor has a fate (📖 § Deep Pass 3 brief) or a `reason unknown` label, and the labelled go to the user. A manager brief carries this step too. Then a fresh reviewer compares the pass-0 snapshot with the final files, looking for a rule on an act that can't be undone (commit, push, post, send, delete, create in a live system) that now sits only behind a pointer, and each one goes back inline at its step. A change of voice alone stays; lost force, a dropped trigger or hedge, or an unsourced claim is restored (📖 § Deep Pass 3 brief). The reviewer reads a split-created file against its source too. This is separate from step 6a's restore, and the between-pass reviewer misses it because a moved rule reads as kept (📖 § Irreversible-act survival).
+The user, 20/11/2026: reorganise without limit or asking when loading improves. A move can leave a rule unreachable: 📖 `references/reorganize.md#reorganize` before moving any rule or splitting, merging or creating a file.
 
-   After Pass 3, read the body against the frontmatter `description`, which no pass may edit (📖 § Target-set incidents).
+### 7. Snapshot again
 
-8b. **Where the refresh split a file or moved rules between files, walk real reader tasks through the final set before step 9, enough to touch each moved rule**, drawn from symptoms, extensions and recorded incidents, not from the new headings. A fresh agent gets only a task in a reader's words and the file that loads first, and opens a pointer only when its wording names that task's moment. Fix each dead end, walk it again, and list each task's outcome in the report (📖 `../_shared/references/verifying-a-relocation.md#reader-task-walk`).
+Pass 3 is checked against the files as now (6a, 8), so copy them into a new folder.
 
-9. **Re-measure before reporting, after the last write.** Hold each file to its condense skill's limit, measured that skill's way: the command for each file type is in 📖 § Measurement by file type, not estimated. A file that can still shrink without losing facts gets its pass, snapshot and reviewers included. One over for a reason no pass may remove (a verbatim or record file, open backlog, the frontmatter `description`) is left uncut and reported with that reason. A write after the measurement restarts it, and one moving text between files walks step 8b again.
+### 8. Dispatch Pass 3, then verify
 
-   On a target that makes claims about a codebase (agent memory, task docs), no pass checks whether a surviving claim is still true. Read each relocated open-state claim against the code yourself before reporting (📖 § Incidents behind the restore and sweep rules).
+A prompt that only cites the brief has not carried it, so paste `references/process-details.md#deep-pass-3-brief` into Pass 3's prompt in full.
 
-9b. **`git fetch` before committing or reporting.** Where upstream changed a target or added a record about one, keep every line of theirs and re-read your "open" and "blocked" claims against it: 📖 § A push that lands mid-refresh.
+- Verify with `check_after.py --loosened`, and read each `CHECK` row: it passes when every step's content survives and no citation names a removed number or heading.
+- Reject a result that did not loosen, on your own counts, not the agent's: absolutes, command marks and passive orders in the pre-Pass-3 snapshot and the result, plus the lost literal code spans. A manager brief carries this too. When to send one back: 📖 `references/verifying.md#did-it-loosen`.
+- A rule on an act that can't be undone (commit, push, post, send, delete, create in a live system) is lost if only a pointer holds it, though a reviewer reads it as kept. So a fresh reviewer compares the pass-0 snapshot with the final files, and each such rule goes back inline at its step. A split-created file has no pass-0 copy, so the reviewer reads it against its source too. What else it restores is in the last bullet of `references/process-details.md#deep-pass-3-brief`; brief it from 📖 `references/verifying.md#irreversible-act-survival`.
+- Leave the frontmatter `description` as it is in every pass. No check compares it, so read the body against it after Pass 3 (📖 `references/verifying.md#body-against-description`).
 
-10. **Report pass-by-pass**, not net diff: readers need to know what each pass moved. A credential target's snapshots and check file stay until `/done`'s reviewers return, not until this report (📖 § A target that holds credentials).
+### 8b. Walk reader tasks through the final set
+
+No text check sees a reader dead-end after a move. Where the refresh split a file or moved rules, a fresh agent walks real reader tasks through the final set before step 9, enough to touch each moved rule, and the report lists each task's outcome. Brief it from 📖 `../_shared/references/verifying-a-relocation.md#reader-task-walk`.
+
+### 9. Re-measure before reporting, after the last write
+
+Done is each file within its condense skill's limit, measured that skill's way, not estimated (commands: 📖 `references/verifying.md#re-measure`). A file that can still shrink without losing facts gets its pass, snapshot and reviewers too. One over for a reason no pass may remove (a verbatim or record file, open backlog, the frontmatter `description`) stays uncut, reported with why. A later write (release or follow-up fix too) restarts the measure on files it touched, since a longer path can push a `SKILL.md` over, and text moved between files walks step 8b again.
+
+On a target that makes claims about a codebase (agent memory, task docs), no pass checks that a surviving claim is still true ("unfixed", "still missing"), so read each relocated open-state claim against the code yourself before reporting.
+
+### 9b. `git fetch` before committing or reporting {#mid-run-push}
+
+Inside git with an upstream, a teammate's push mid-run can be overwritten by your working copy and leaves your claims stale. Where upstream changed a target or added a record about one, finish with every line of theirs kept and each "open" and "blocked" claim re-read against it: 📖 `references/mid-run-push.md#mid-run-push`. This step changes working files only; committing and pushing leave the machine and belong to `commit`.
+
+### 10. Report pass-by-pass
+
+Report what each pass moved; the net diff hides rewording posing as restructuring. A credential target's snapshots, masked copy and check file stay until `/done`'s reviewers return. Secrets left in a snapshot outlive the run, so then delete every one, any backup an agent made on its own included (📖 `../haiku/references/verifying.md` § Surplus writes).
+
+## Editing this skill
+
+Edits here go through 📖 `../update-plugin`: ownership checks (edit the source checkout, not an installed copy), shared-mechanism searches, version bump, CHANGELOG. None applies to a third-party file.
+
+Sequence changes live here; `syafiqkit:haiku` behaviour, in its body.
+
