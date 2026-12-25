@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.610.6
+
+**`/refresh-instructions` handles a multi-file refresh better from start to install.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+- Joined files are restructured and condensed by a stronger model, and a condense that leaves the set no smaller is run again.
+- Changes made to the originals during the run are carried in, and the finished files are copied over directly instead of rewritten one by one.
+
 ## 1.610.5
 
 **`/refresh-instructions` no longer joins files that must stay apart.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
