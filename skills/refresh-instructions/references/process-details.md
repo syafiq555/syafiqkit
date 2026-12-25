@@ -254,3 +254,9 @@ Round one on the global `CLAUDE.md` and its 16 companions (22/12/2026) turned im
 - Untouched: anchors, 📖 pointers, dated incidents, measured figures, quoted decisions with speaker and date, hedges, people's names. Cite headings, never line numbers, in the doc. A removal via `Edit` uses a non-empty replacement.
 - The report counts absolutes, command marks, passive orders and bullets before and after, and lists each survivor's fate and each reason's source.
 - The final reviewer keeps a change of voice alone and restores only lost force on an irreversible act, a dropped trigger, a changed hedge or figure, or an unsourced added claim; restoring a rule because it is shorter is a defect.
+
+## One map for the set {#one-map-for-the-set}
+
+Syafiq, 25/12/2026: "we need to combine all then work from there instead of keep it separated". Three units were refreshing separately, so no agent could see that a fact lived twice or belonged in another unit's file.
+
+One `sonnet` agent reads every target whole and writes a plan beside the snapshots: each repeated fact with the one home that keeps it, contradictions and stale lines, rules that load at the wrong moment and where they go, and what each file cuts or rewords. The passes work from that plan, and a move or merge across files is one dispatch holding both ends.
