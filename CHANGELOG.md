@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.610.7
+
+**`/refresh-instructions` edits several files in place, as it does one.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+- A copy of the originals is kept only to compare the result against.
+- A separate copy is worked on only while another session is using the files.
+
 ## 1.610.6
 
 **`/refresh-instructions` handles a multi-file refresh better from start to install.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
