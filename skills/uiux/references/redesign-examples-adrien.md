@@ -78,7 +78,7 @@ All of Adrien Ninet's (@adrien.ninet) blocks, app screens first, then public lan
 ### Landing page: Adrien's studio phone fixes {#ex-adrien-phone-fixes}
 [DfefsrKgICQ](https://www.instagram.com/reel/DfefsrKgICQ/) · wrong: "Buttons stayed highlighted after a tap, the page zoomed in when I typed, and the carousel felt stiff." Weaker source: fixed by Emil Kowalski's mobile-native skill; the faults are named, not shown fixed.
 - Layout (desktop): wordmark, four links and a red "Book a call" pill · a small caps line, a two-line serif headline "We shape brands that hold their form.", a short paragraph, a red "View our work" pill and an outlined "Start a project".
-- `emil-mobile-native` owns the fixes for the three faults.
+- `ui-motion`'s mobile-web branch owns the fixes for the three faults.
 - Look: near-black, cream serif headline, one red italic word and red pills. Not when: desktop only. Admin reading: the input zoom hits any admin form opened on a phone.
 
 ### Landing page: Adrien's hero styles {#ex-adrien-hero-styles}

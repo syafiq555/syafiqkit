@@ -4,7 +4,7 @@ Detail behind the "Recording the run as video" section of `../SKILL.md`. The rul
 
 ## Why record {#why-record}
 
-A recorded pass is the cheapest way to see the product. A reviewer watching the flows catches spacing, truncation, clipped modals and copy problems that no assertion encodes, because a spec asserts only what someone thought to assert. The flows already exist once a suite covers real user journeys, so the marginal cost is a flag. A designed launch or promo video is a different job, handled by `motion-clip`.
+A recorded pass is the cheapest way to see the product. A reviewer watching the flows catches spacing, truncation, clipped modals and copy problems that no assertion encodes, because a spec asserts only what someone thought to assert. The flows already exist once a suite covers real user journeys, so the marginal cost is a flag. A designed launch or promo video is a different job, handled by `video`.
 
 ## Context creation {#context-creation}
 

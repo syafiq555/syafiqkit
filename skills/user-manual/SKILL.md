@@ -4,7 +4,7 @@ description: >
   Write or extend a small system's user manual: steps, E2E screenshots, Word or PDF editions. Use
   whenever people need written steps, even if they only ask for a guide. Phrases: "write a user
   manual", "buat guide", "we need a guide for the staff". In-app guides go to help-centre, marketing
-  images to product-still.
+  images to stills.
 ---
 
 # User Manual

@@ -1,6 +1,6 @@
 // One self-contained HTML review page: a numbered card per beat or slide, its picture,
 // the check results, a note box per card, and a button that copies every note as one change list.
-// Used by motion-clip (render.mjs review) and carousel-builder (carousel.mjs review).
+// Used by the video skill (render.mjs review) and the stills skill (carousel.mjs review).
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 

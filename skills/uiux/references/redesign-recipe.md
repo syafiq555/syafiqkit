@@ -2,7 +2,7 @@
 
 Every `uiux` design pass (polish, redesign, new screen, review fix) runs this recipe, on customer and admin screens alike: admin users are people doing a job too, so only the extras are trimmed. Seven designers distilled it: Mahsa Nasiri's (@uidesignmahsa) phone app redesigns, Ariakit's (@ariakitjs) desktop shell and components, Adrien Ninet's (@adrien.ninet) concept and before-and-after posts (mostly landing pages, many built by AI tools, so a weaker source), Ale's (@ale.uiux) redesigns and numbered component rules (mostly on invented screens, so a default rather than proof), Omar Farook's (@buildwithomar) moves that give a product its own identity (AI-built, so a weaker source), The Glide Studio's (@theglidestudio) phone motion and state fixes (all on invented screens), and Kia's (@ux.kia) marketplace and landing redesigns, checkout, transfer and sign-in states, and thirty named looks (mostly on invented apps).
 
-Counts, dates and the admin and NN/g sources are in redesign-sources.md. Images are not stored; each example links to its post. A block with no designer in its heading is Mahsa's. To add another designer's feed, run `learn-designer`.
+Counts, dates and the admin and NN/g sources are in redesign-sources.md. Images are not stored; each example links to its post. A block with no designer in its heading is Mahsa's. To add another designer's feed, run `learn`.
 
 ## Find your example {#find}
 
@@ -29,7 +29,7 @@ Two or three blocks agreeing on a move make a convention; one is an idea. When b
 | Paid sign-up or pricing page | see the offer and price before giving anything | Ale Netflix plans first, Ale Amazon Prime trial first |
 | Too many actions on one screen | pick without reading them all | Ale mail reply actions |
 | Capture by camera or photo | get the answer before typing | Ale plant care app |
-| Something moves and feels cheap | make it respond | Ale five motion fixes (`emil-*` own motion) |
+| Something moves and feels cheap | make it respond | Ale five motion fixes (`ui-motion` owns motion) |
 | Task or request card inside a chat | decide and accept in place | Ale GTA 6 phone (a concept) |
 | One component: button, card, toggle, slider, confirm dialog | get its sizes, states and labels right | Ale button rules, Ale card decisions, Ale video and article card, Ale toggle and slider; Omar login and main CTA for a quiet secondary beside one lifted primary |
 | Which pattern: dialog, delete, paging, list update, loader, notification, progress steps, form fields, first run, side menu, tab bar, show more | choose before building | redesign-examples-ale.md § Which component (read it to the end of the file) |
@@ -80,9 +80,9 @@ The seven steps make a screen work; they can leave it looking like every other o
 5. **One signal colour for the live thing** (canvas toolbar: orange only while the agent works). Where a screen has a primary action, see the accent-colour scenario line under the steps.
 6. **A world, placed as surprises.** Characters and scenes in one craft style, a few, tucked behind or beside content, with the content on top (Trail & Tail: "Place them like surprises, not stickers").
 
-Build the art in the cheapest medium that holds the idea: SVG, CSS or canvas first, then generated images (`../../motion-clip/scripts/image.mjs` makes them on Cloudflare's free tier when its two keys are set; an image handed to a client can't be taken back, so check the model's licence before client use (unenforced); his posts use Higgsfield, which is paid). Tune an effect in a throwaway page with sliders (density, speed, glow) before it enters the code ([DerOcHhleYW](https://www.instagram.com/reel/DerOcHhleYW/)).
+Build the art in the cheapest medium that holds the idea: SVG, CSS or canvas first, then generated images (`../../video/scripts/image.mjs` makes them on Cloudflare's free tier when its two keys are set; an image handed to a client can't be taken back, so check the model's licence before client use (unenforced); his posts use Higgsfield, which is paid). Tune an effect in a throwaway page with sliders (density, speed, glow) before it enters the code ([DerOcHhleYW](https://www.instagram.com/reel/DerOcHhleYW/)).
 
-A product or client that already has an identity keeps it: reuse their mark and invent none. Not when: staff scan the screen all day, or it is a dense table or form (take the trade's own icons and words in place of characters or loops). Every loop stops under `prefers-reduced-motion`, one that runs past 5 seconds beside content needs a pause ([WCAG 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html)), and `emil-animate` owns whether it moves at all.
+A product or client that already has an identity keeps it: reuse their mark and invent none. Not when: staff scan the screen all day, or it is a dense table or form (take the trade's own icons and words in place of characters or loops). Every loop stops under `prefers-reduced-motion`, one that runs past 5 seconds beside content needs a pause ([WCAG 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html)), and `ui-motion` owns whether it moves at all.
 
 ## Examples, one block per screen {#examples}
 
@@ -220,7 +220,7 @@ His stated order before building: "a brief, research, references and a real styl
 
 - **Fits:** getting a component or a messy screen right by number: tables, cards, buttons, charts, dark mode, and paid sign-up pages.
 - **Its marks:** an 8, 16, 24 spacing scale; four type sizes and two weights; 48 tall buttons; one accent kept for actions; radius around 12 to 36 with inner corners nested; thin lines instead of grids; ease-out under 300 ms.
-- **Not for:** choosing a product's whole look (Mahsa, Ariakit or Adrien fit that). The 2024 concept reels are decoration with no stated job, so they stay off admin screens. A product's own scale and tokens, `../app-kit/references/app-screens.md` and the `emil-*` motion rules come before these numbers.
+- **Not for:** choosing a product's whole look (Mahsa, Ariakit or Adrien fit that). The 2024 concept reels are decoration with no stated job, so they stay off admin screens. A product's own scale and tokens, `../app-kit/references/app-screens.md` and `ui-motion`'s motion rules come before these numbers.
 
 ### Omar Farook's look (@buildwithomar) {#look-omar}
 

@@ -1,6 +1,6 @@
 # Redesign examples: The Glide Studio (@theglidestudio) {#glide-examples}
 
-Phone screens where something moves wrong or says nothing, most with three numbered fixes, from The Glide Studio's reels and carousels. All 60 are invented demo screens (concepts), picked as one per problem from 299 posts listed (of 329 on the profile); 60 fetched, 0 failed. The "Not when" and "Admin" lines are inferred. A timing is what their frame shows: where it differs from `emil-animate`'s values or `emil-remove-animations`' frequency rule, those win: so does the rule of no loading graphic under 1 s over their 0.1 s bar or skeleton, and the app's own toast default over their seconds unless its toasts vanish unread. `verification-checklist.md`'s wait rule (spinner or skeleton under 10 s, a progress bar beyond) wins over their percent card and their "a spinner is not a loading state". Find a block with `grep -n -A8 '^### Glide Upload' redesign-examples-glide.md`.
+Phone screens where something moves wrong or says nothing, most with three numbered fixes, from The Glide Studio's reels and carousels. All 60 are invented demo screens (concepts), picked as one per problem from 299 posts listed (of 329 on the profile); 60 fetched, 0 failed. The "Not when" and "Admin" lines are inferred. A timing is what their frame shows: where it differs from `ui-motion`'s values or its frequency rule, those win: so does the rule of no loading graphic under 1 s over their 0.1 s bar or skeleton, and the app's own toast default over their seconds unless its toasts vanish unread. `verification-checklist.md`'s wait rule (spinner or skeleton under 10 s, a progress bar beyond) wins over their percent card and their "a spinner is not a loading state". Find a block with `grep -n -A8 '^### Glide Upload' redesign-examples-glide.md`.
 
 ## Waiting and progress {#gl-wait}
 
@@ -436,5 +436,5 @@ Phone screens where something moves wrong or says nothing, most with three numbe
 - Press: about a tenth of a second, Send to a ticked Sent.
 - Reveal: under a second, a "Shared folders" card rises above its Open button.
 - Page change: a glide that settles, as Settings slides to Alerts.
-- Where these speeds and `emil-animate` differ, `emil-animate` wins.
+- Where these speeds and `ui-motion` differ, `ui-motion` wins.
 - Not when: a keyboard-driven action, where motion adds wait. Admin: press answers on buttons only; filters used all day open with no glide, a rare modal may reveal.

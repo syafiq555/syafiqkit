@@ -20,12 +20,12 @@ A document the work rests on (contract, spec, invoice, signed form, etc.) that e
 
 ## The knowledge store {#knowledge-store}
 
-The index (`~/.claude/knowledge/INDEX.md`, built by `learn-feed`) holds one line per note: `as_of | creator/id | status | type | title | use_when | [topics]`; the note is `sources/<creator>/<id>.md`. `grep -iw` the question's nouns against it (matching lines only; a noun that is part of a creator's folder name matches all their lines), open at most 5 notes (most nouns matched, newest on ties) and read each Principle and Example.
+The index (`~/.claude/knowledge/INDEX.md`, built by `learn`) holds one line per note: `as_of | creator/id | status | type | title | use_when | [topics]`; the note is `sources/<creator>/<id>.md`. `grep -iw` the question's nouns against it (matching lines only; a noun that is part of a creator's folder name matches all their lines), open at most 5 notes (most nouns matched, newest on ties) and read each Principle and Example.
 
 - A figure is the creator's claim: quote it "per <creator>, as of <date>"; a decision (price, quote, go/no-go, adopting a tool) re-checks the primary source first.
 - The `Checked` list is an agent's snippet-level lead (3 of 5 hand-checked disagreements were wrong), so it upgrades nothing. A URL in a note is not a page you saw: cite it once opened, else leave it out and say "per <creator>".
 - A film note (`-technique` type) is what a session saw, not the creator's claim or always their work, so the wording is "seen in <creator>'s reel". It does not age like a figure.
-- Other notes over 90 days old by `as_of` are leads (over 12 months, say so). A figure found wrong at its primary source gets `status: needs-recheck`; rerun `learn-feed`'s `scripts/build-index.py` to index it. `needs-recheck` or `superseded` notes stay leads.
+- Other notes over 90 days old by `as_of` are leads (over 12 months, say so). A figure found wrong at its primary source gets `status: needs-recheck`; rerun `learn`'s `scripts/build-index.py` to index it. `needs-recheck` or `superseded` notes stay leads.
 - Subjects fits but no note answers: one line saying so, then WebSearch or memory; a miss is not a finding about the topic.
 
 ## Investigation details {#investigation}
@@ -76,9 +76,9 @@ A prior decision to wait on X is input: if its blocker is gone, ask what that un
 For a request that carries a second job:
 
 - Improve, polish, redesign, research or check (width, spacing, alignment, consistency) an app screen → `uiux`
-- Video, reel or post link as an idea or style to make ("this one is nice idea") → `motion-clip` (`product-still` or `carousel-builder` for a still or slides); its intake says back what is liked (13/12/2026: answered from task docs, no goal line)
-- Same link to study how it was made → `learn-feed` first (one link is a feed of one, filing a `motion-technique` note); `motion-clip` only when a film is then wanted (17/12/2026: a study went to `motion-clip` and was redone)
-- A press or motion that feels off → an `emil-*` skill; a public page's look → `taste`; designer brief → `design-handoff`
+- Video, reel or post link as an idea or style to make ("this one is nice idea") → `video` (`stills` for a still or slides); its intake says back what is liked (13/12/2026: answered from task docs, no goal line)
+- Same link to study how it was made → `learn` first (one link is a feed of one, filing a `motion-technique` note); `video` only when a film is then wanted (17/12/2026: a study went straight to film-making and was redone)
+- A press or motion that feels off → `ui-motion`; a public page's look → `taste`; designer brief → `design-handoff`
 - A post several people should read → `gchat-format`; recording a decision or state → `task-summary`; "I can't read all of this" → `understanding-guide`
 - A screenshot test failing with no code change → `setup-playwright`; stopping or changing alerts that arrive with Claude closed → `headless-watch`
 - A colleague asking for the user's tasks for a coming period (sprint planning) → `weekly-report`'s task-list shape, before drafting (huddle and tracker cards miss dated meetings in chat)

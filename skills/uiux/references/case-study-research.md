@@ -81,7 +81,7 @@ A familiar job that is easy to get wrong often has a known public version: the G
 
 A visit is finished when each part has a written decision rather than a feeling: a nav, its type, how many top-level items it shows and what a phone shows closed and open; a hero, the crop, the headline's length in words and where the main action sits; a call to action, where it sits (fold, page end, sticky), the verb on the button and what stands beside it; a dashboard, what the first figure is and how dense the rest runs; a brand's DESIGN.md, the three rules that make its character. Three examples that agree are a convention; one is an idea to argue for.
 
-Social post layouts (posts.design) belong to `carousel-builder` and `product-still`; a motion film's references to `motion-clip`. 60fps.design (§ Galleries and component sources) stays the source for how a phone app moves.
+Social post layouts (posts.design) belong to `stills`; a motion film's references to `video`. 60fps.design (§ Galleries and component sources) stays the source for how a phone app moves.
 
 **These galleries hold other people's work, and their pages say so** ("screenshots © their respective owners", "does not claim authorship", `Content-Signal: ai-train=no, use=reference`). A copy taken or shipped from them can't be taken back, so never bulk-download a gallery, keep its images in a repo, or rebuild a referenced site's signature artwork (unenforced: nothing blocks a fetch loop or a commit of images). What stays open is the user's own look-up: a few pages for the task in hand, cited with the item URL and the credited maker, honouring a stated crawl delay or rate limit, and taking the move (a nav type, a CTA's position on the fold, a hero's crop), as below.
 

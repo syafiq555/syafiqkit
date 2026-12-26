@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.614.0
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session. **13 design and video skills are now 4, and the old names no longer work.** Ask in plain words as before, or type the new name:
+
+| Type now | Instead of |
+|---|---|
+| `/ui-motion` | `/emil-animate`, `/emil-choreograph`, `/emil-design-eng`, `/emil-gestures`, `/emil-mobile-native`, `/emil-remove-animations`, `/emil-review-animations` |
+| `/video` | `/motion-clip`, `/ai-animation` |
+| `/learn` | `/learn-feed`, `/learn-designer` |
+| `/stills` | `/product-still`, `/carousel-builder` |
+
+- Films already made keep working: render settings and the `~/.local/share/motion-clip` folder are unchanged.
+- If a project's own notes or agents name an old skill, change the name there, or run `/agent-setup` for generated agents.
+- `/uiux`, `/taste`, `/impeccable`, `/design-handoff` and `/explainer-deck` are unchanged.
+
 ## 1.613.2
 
 Update with `claude plugin update syafiqkit@syafiqkit`. Only for people editing this plugin: `/update-plugin` now says a skill rename also needs `/agent-setup` run in other projects. The `claude-md-pruner` step under 1.613.1 still applies.

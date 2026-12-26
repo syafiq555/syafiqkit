@@ -95,7 +95,7 @@ For work a company will publish (an article, a social post, a video, a client de
 
 For code, the headroom reviewer is asked about design before lines. Google's review guide calls the overall design "the most important thing to cover in a review".
 
-Which critique fits which work: for screens and motion, `impeccable` critique and `emil-review-animations`. For a document or proposal, one agent asked what a reader who stops after the first page misses and what the clearest rewrite of the weakest section is. For code, the reviewer described above.
+Which critique fits which work: for screens and motion, `impeccable` critique and `ui-motion`'s motion review. For a document or proposal, one agent asked what a reader who stops after the first page misses and what the clearest rewrite of the weakest section is. For code, the reviewer described above.
 
 ## Where each rule came from
 

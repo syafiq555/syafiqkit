@@ -1,0 +1,77 @@
+# Slide posts (carousels)
+
+Read for a TikTok or Instagram multi-slide post: its words, build, checks, review and in-app preview. Step 0, brand, logo and capture are in `../SKILL.md`. Paths to `scripts/` and `templates/` and commands run from the skill folder are relative to that folder.
+
+A carousel is a program: one `build.mjs` per post writes HTML slides, a headless browser photographs each `.slide` at the platform's exact size, and the same page is measured. A copy change is an edit and a re-run. A slide that breaks a platform rule makes the run exit 1 and write `check-NN.png` with the bands tinted red and each offender boxed, so the folder cannot look finished.
+
+Asked only for the words? Hand those over first, written to § 2's Words and, with Node, passed through the `copy` check below on a `post.txt` (needs only `scripts/carousel.mjs` and `templates/rules.json`); then offer the build.
+
+## 1. Set up the series folder
+
+### Copy the scripts
+
+Copy `scripts/carousel.mjs`, `../_shared/scripts/review-page.mjs`, `templates/brand.css`, `templates/rules.json` and `templates/build.mjs` into a folder that holds the posts, one sub-folder per post:
+
+```
+<series>/carousel.mjs   <series>/review-page.mjs   <series>/brand.css   <series>/rules.json
+<series>/<post>/build.mjs  + its logo and screenshots
+```
+
+The script is copied, not imported from the plugin, so a series renders the same after a plugin update; a later fix means copying `carousel.mjs` over again and re-running every post. A build that stops on `unknown preset` has a stale copy: re-copy it into the folder the build imports `../carousel.mjs` from, which can differ per post. Playwright comes from any repo that has it (point `PLAYWRIGHT_DIR` there), or run `npm i playwright && npx playwright install chromium` in the series folder.
+
+### Brand sheet, rules and examples
+
+**Raw values live in the brand sheet, and everything else reads its tokens.** `brand.css` should look like the product. It holds the `@import` for the web fonts (every weight the slides use, since a missing weight is faked and fails the font check), `--font-display`, `--font-body`, the `--brand-25..900` ramp, `--ink-*` neutrals, `--solid` (badges and the CTA pill) and `--shadow-rgb`. None of the template's placeholder blue should survive.
+
+`rules.json` holds `banned` (words or phrases the project's copy rules forbid: claims the product can't make, legal words its site doesn't use; the template starts it with common AI-sounding words, which a series extends, removing one when the product uses it literally) and two switches, `dashes` and `emoji`, both on by default; a project whose style allows dashes or emoji turns that switch off.
+
+`templates/examples/autorentic/` is a worked series: a real brand sheet, its rules, and TT-W2-02 (7 slides, Malay copy, a real app screenshot on the last slide). Read its `NOTES.md` first: its copy rules belong to that product, and the post fails one contrast check, kept so it matches what was previewed. `templates/examples/phone-proof/build.mjs` is a belief, answer and proof post that reads only the brand sheet's tokens; for when it fits, the look and the film version, 📖 `../../video/references/phone-proof.md`.
+
+### Before the first post of a series
+
+Before laying out a new series, look at three or four posts of the same job on posts.design (5,000+ brand posts in plain HTML, by job: `/categories/launch`, `/categories/feature`, `/categories/hiring`, `/categories/event`; collections such as `/picks`; each credited, with "See original"), and note one move per slide you borrow (where the screenshot sits, how big the hook runs, how the offer slide is built). Its terms forbid reusing the artwork and its API costs credits, so browse the pages, cite the post, and take only the moves into a slide, leaving its images and logos on the site (unenforced: no check looks at where a picture came from).
+
+**A series shares a system; each post is its own design.** Brand, safe zone, claims and voice stay fixed; each post picks its own colour order, focal device, story structure and caption style, and neighbouring posts differ on at least two, because a batch whose every `build.mjs` imports one shared slide function and differs only in words is a template. Before a batch, run parallel `haiku` research per style family and feed its moves in: 📖 `../../_shared/references/series-variation.md`.
+
+## 2. Write the slides
+
+### Build.mjs
+
+`build.mjs` imports `build` (and optionally `slide`) from `../carousel.mjs` and passes a list of `<section class="slide">` strings. The base classes (`.bar .logo .logo-tile .count .body h1 h2 .lead .accent .num .card .row .k .v .chip .note .hint .cta .shot`) read only brand tokens and place the bar and body inside the preset's safe area, so a slide built from them starts inside the bands. Per-post size tweaks go in the `css` string; colours in inline styles use `var(--...)`, since a hex sits outside the brand sheet. On the 4:5 preset the body is shorter (about 1100 px), so cut content rather than shrink type, since type below the minimum fails the text-size check.
+
+The presets (`tiktok`, `tiktok-photo`, `instagram-reels`, `instagram-carousel`, `youtube-shorts`) and their sources are in 📖 `presets.md`; a new platform is one more entry there and in `PRESETS`, with its source.
+
+**A TikTok photo post builds with `tiktok-photo`, not `tiktok`:** TikTok shows photo posts zoomed under its tabs and adds its own n/N counter, so a slide that passes `tiktok` puts the logo under the tabs. `tiktok` stays for slides cut into a video.
+
+### Words
+
+One idea per slide, the hook on slide 1 in large type (its four checks: 📖 `../../_shared/references/short-video.md#opening`; no topic yet: `#topics`; earlier posts' log: `#after-posting`), the offer and CTA on the last, as one next step that is not "comment WORD to get it" (`#rules` there says why). An Instagram carousel takes up to 20 items, so a long series need not be cut to 10 (https://www.macrumors.com/2024/08/08/instagram-20-photos-carousel-posts/, one secondary report, 08/08/2024, older, read 26/12/2026; an Instagram help page was reported still saying 10). So that each slide has a job, pick one frame by what the post does before writing the words (AIDA, FAB, STAR, SCQA or PREP: the table in 📖 `social-frameworks.md`). Then cut the machine-written tells a word list can't catch, which a reader spots and scrolls past; the same file lists them.
+
+### Screenshots
+
+A screenshot goes in `.shot`, captured from the real product with demo data: the capture routes are in `../SKILL.md` § 2 and 📖 `../../video/references/capture-web-ui.md`. Screenshots are exempt from the text checks (they are screen, not caption); mark one `data-message` when its text is the point of the slide, and it is held to the safe zones too.
+
+### Build and copy check
+
+```
+PLAYWRIGHT_DIR=<a repo with playwright installed> node <post>/build.mjs [preset]
+node carousel.mjs copy <post>/post.txt --rules rules.json
+```
+
+To check slides built elsewhere: `node carousel.mjs check <slides.html> [preset] [--rules rules.json]` (writes `check-NN.png` beside the html); `review` in place of `check` also writes `review.html`.
+
+## 3. Read the checks, then look
+
+### The checks
+
+`checks passed` is the floor, not the review. Text over a background image or gradient is not judged by the contrast check, so look at it yourself. Open every JPEG too, since the checks can't tell a weak hook, a wrong claim, a cramped card or two slides saying one thing, and the rules a word list can't hold (a price shown with its condition, demo figures labelled as demo) belong in the series' own notes and a read-through. The thresholds encode platform rules, so when a check fails, the slide is what changes. Two lines whose ink crosses fail as `overlaps` (measured on the glyphs, not their line boxes, so tight leading and tilted cards pass). Text inside `.logo`, `.logo-tile` or `[data-logo]` is exempt from contrast, as logotypes are; `data-check-skip` exempts an element from every check, for decoration that is not meant to be read and for a word layered on purpose over another.
+
+When a result looks wrong, how the measurement works (line boxes, cap height, WCAG contrast) is in 📖 `measurement.md`.
+
+### Review page
+
+Every build also writes `review.html` beside the slides: each slide numbered with the platform's UI bands shaded, its check results under it, the `post.txt` copy check, a note box per slide and a "Copy change list" button. Send whoever approves the post that one self-contained file rather than seven JPEGs, so their pasted list comes back as numbered, actionable changes. The same message names the AI label for the poster to switch on (when a slide holds a realistic AI picture) and the figures to read after posting: 📖 `../../_shared/references/short-video.md#rules`, `#after-posting`.
+
+### Preview in the app
+
+**To show a team why the words sit where they do, or to see a slide or film still as a viewer will, put it inside the real app:** `python3 scripts/in-app.py --shot <feed.png> --frame <slide.jpg> --out <preview.png> --caption "<post caption>" --account <name> --title "<one claim>"`. It needs `numpy` and Pillow 10.1 or newer. `--shot` is your own phone screenshot of TikTok's For You feed (19.5:9 iPhone); only its interface pixels are kept. What the picture marks and each flag (`--words-bottom`, `--picture-x`, `--plain`): 📖 `in-app-preview.md`. It catches what the checks pass: text in a full-width screenshot can sit under the buttons on a tall phone. Whether TikTok darkens a light video behind its own text is unconfirmed, so the soft shade it draws is an approximation. **A photo post is shown differently**, so `in-app.py` misplaces it: check a whole photo post with `python3 scripts/photo-post-sim.py <post-folder> <out.png> --account <name>`, one contact sheet with no phone screenshot needed; open it before upload, since a logo hidden under the tabs shows there.

@@ -1,6 +1,6 @@
 # Omar Farook's examples (@buildwithomar) {#examples-omar}
 
-Weaker source throughout: every product here is invented or unnamed and built by AI tools from his spoken prompts, so a move seen only here is an idea, not a convention. His spoken prompts are kept because they are how the move gets built. Where a move disagrees with `emil-animate`, reduced motion or the recipe's label rule, it loses; on app screens `../app-kit/references/app-screens.md` also wins (no glows, glass or backdrop blur).
+Weaker source throughout: every product here is invented or unnamed and built by AI tools from his spoken prompts, so a move seen only here is an idea, not a convention. His spoken prompts are kept because they are how the move gets built. Where a move disagrees with `ui-motion`, reduced motion or the recipe's label rule, it loses; on app screens `../app-kit/references/app-screens.md` also wins (no glows, glass or backdrop blur).
 
 ## Identity: the product looks like itself {#omar-identity}
 
@@ -69,7 +69,7 @@ Weaker source throughout: every product here is invented or unnamed and built by
 - The avatar's eyes follow the pointer across the app.
 - Hover: the avatar's face turns excited; a metallic stroke glow loops around the button outline and rotates.
 - Label at end of reel: "Let's win the day" (was "Start new chat"; on-screen overlay "OPUS 5.5 FIXES CHAT BUTTON").
-- Loses here: a label that stops saying what the button does ("Let's win the day") breaks the recipe's step 4; keep "Start new chat" and let the face carry the character. The eyes and glow stop under reduced motion, and on a button pressed many times a day the hover motion goes (`emil-animate`).
+- Loses here: a label that stops saying what the button does ("Let's win the day") breaks the recipe's step 4; keep "Start new chat" and let the face carry the character. The eyes and glow stop under reduced motion, and on a button pressed many times a day the hover motion goes (`ui-motion`).
 - Spoken prompts to the AI: "There's an AI avatar in the chat which looks way more fun. Let's wire that in inside the button itself."; "let the AI agent's face look excited when you hover like it's eager to help you out."
 - Look: dark near-black, neutral grey button, small radius (about 6 to 8px, estimated), compact sans label. Not when: a button among many (avatar per row competes), or a destructive or billing action. Admin reading: none for primary admin actions (Save, Export, Invite stay plain neutral). The face-as-button move is a product-character move for a product whose main action is talking to the agent.
 - Identity move: yes. The agent's face is the product's primary action, so the avatar becomes the button.

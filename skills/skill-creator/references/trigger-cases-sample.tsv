@@ -31,10 +31,10 @@ s12	score-loop	keep improving the landing copy until a fresh judge gives it at l
 s13	haiku	spin up a bunch of cheap agents to check every row in the register
 s14	taste	our portfolio site looks like every other AI-made template, make it stand out
 s15	impeccable	run impeccable critique on the pricing page
-s16	emil-animate	the modal just pops in, give it a proper entrance
-s17	emil-remove-animations	the app feels sluggish because everything slides around, what should we cut
-s18	emil-gestures	the bottom sheet doesn't follow my finger when i drag it
-s19	emil-mobile-native	on my phone the buttons stay highlighted after i tap them and the page zooms when i type
+s16	ui-motion	the modal just pops in, give it a proper entrance
+s17	ui-motion	the app feels sluggish because everything slides around, what should we cut
+s18	ui-motion	the bottom sheet doesn't follow my finger when i drag it
+s19	ui-motion	on my phone the buttons stay highlighted after i tap them and the page zooms when i type
 s20	design-handoff	write up what the screen needs so our freelance designer can design it
 s21	brainstorming	we want a referral programme but no idea how it should work yet, lets explore
 s22	task-summary	record what we decided today in the task doc
@@ -52,16 +52,16 @@ s33	reclaim-disk	my mac says the disk is almost full
 s36	headless-watch	every 10 minutes check if the site is down and only tell me on telegram if it is
 s37	judgement	i found another bug while fixing this one, should i fold it in
 s38	notes-summary	log what my boss said about my promotion in our 1:1
-s40	motion-clip	make a 30 second promo video from our app screens with music
+s40	videomake a 30 second promo video from our app screens with music
 u1	uiux	/syafiqkit:read-summary lets improve the design for the homepage gb mart
 u2	uiux	/syafiqkit:read-summary this page really not nice the design, need to improve
 u3	uiux	the variant pill can improve the design seems like something was off
 u4	uiux	I think that card content layout can redesign to be compact, but retain context
-lf-studio	learn-feed	extract what this motion studio teaches https://www.instagram.com/set_angle
-lf-reels	learn-feed	keep the techniques in this editor's reels for our next launch video https://www.instagram.com/set_angle
-lf-biz	learn-feed	save what they teach https://www.instagram.com/coffeechat999
-ld-ui	learn-designer	I like her screen redesigns, use them on our app https://www.instagram.com/abiconnick
-mc-clip	motion-clip	make a launch clip for our new booking feature
+lf-studio	learn	extract what this motion studio teaches https://www.instagram.com/set_angle
+lf-reels	learn	keep the techniques in this editor's reels for our next launch video https://www.instagram.com/set_angle
+lf-biz	learn	save what they teach https://www.instagram.com/coffeechat999
+ld-ui	learn	I like her screen redesigns, use them on our app https://www.instagram.com/abiconnick
+mc-clip	videomake a launch clip for our new booking feature
 st1	setup-tools	set up the web page reader for me
 st2	setup-tools	set up the Google Sheets tool
 st3	setup-tools	the gchat server wont connect

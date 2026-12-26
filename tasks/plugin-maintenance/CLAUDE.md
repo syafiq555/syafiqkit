@@ -11,10 +11,10 @@ Read this first, then open the folder whose row matches your question.
 | `doc-to-md/` | Converting Word, PDF, scans and photos to Markdown, including the Apple Vision OCR path |
 | `external-guidance/` | Judging a vendor article, blog post or audit report claim by claim against this plugin's measured evidence, and the record of each evaluation |
 | `headless-watch/` | Read-only checks that run from launchd with Claude closed, the `SKILL=` convention and the installed jobs |
-| `knowledge-store/` | The private `~/.claude/knowledge/` store built by `learn-feed` from creator feeds: note schema, the index gate `read-summary` follows, and how far agent fact-checks can be trusted |
+| `knowledge-store/` | The private `~/.claude/knowledge/` store built by `learn` from creator feeds: note schema, the index gate `read-summary` follows, and how far agent fact-checks can be trusted |
 | `madr-structure/` | The MADR decision-record format itself: when to use it, what it costs, how doc skills must treat it |
 | `mod/` | The Claude Code mod under `hooks/src/` (band, `/task-docs`, `/changes`, image gallery, Enhance button) |
-| `motion-clip/` | The `motion-clip` skill: promo and explainer films from real screens |
+| `motion-clip/` | The `video` skill (formerly `motion-clip` and `ai-animation`): promo, explainer and AI-animated films |
 | `output-style-hook/` | The SessionStart ruleset (`hooks/RULESET.md`), the ADHD output-style rules and how well sessions follow them |
 | `project-docs/` | The `docs/` set (PRD, ARCHITECTURE, ARCHITECTURE-ESSENTIALS) and `setup-project-docs` |
 | `setup-tools/` | The `setup-tools` skill that lets a colleague connect gsheets, gchat, gmail and `remote` with their own Google Cloud project |

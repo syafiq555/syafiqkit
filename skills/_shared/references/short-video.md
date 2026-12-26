@@ -1,6 +1,6 @@
 # Short posts: opening, rules, topics, and what to do after posting {#short-video}
 
-For a film or carousel going to TikTok, Reels, Shorts or a Facebook feed. Read by `motion-clip`, `ai-animation` and `carousel-builder`. A film sent to one client, a deck or a store listing needs none of it.
+For a film or carousel going to TikTok, Reels, Shorts or a Facebook feed. Read by `video` (screen films and AI films) and `stills`' carousel branch. A film sent to one client, a deck or a store listing needs none of it.
 
 The craft comes from two creators' feeds (viralish, tudormorari.ai), read 24/12/2026. Their view counts are their own claims, so each rule below stands on its reason or a source.
 

@@ -2,7 +2,7 @@
 
 Read when: designing or redesigning a transactional or lifecycle email (a reminder, a receipt, an order update), or turning one into a picture for a client.
 
-Not here: a marketing newsletter's art direction (`taste`), a still of an app screen (`product-still`).
+Not here: a marketing newsletter's art direction (`taste`), a still of an app screen (`stills`).
 
 ## Directions without the deal {#directions}
 

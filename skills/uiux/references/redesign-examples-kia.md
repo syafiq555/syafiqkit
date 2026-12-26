@@ -1,6 +1,6 @@
 # Kia's examples (@ux.kia) {#examples-kia}
 
-Blocks for redesign-recipe.md, from Kia's reels read 17/12/2026. Tokopedia and Lynk.id are unofficial redesigns of real products; Seatmate (cinema tickets) and Lembar (notes) are Kia's own invented apps. Their words are Indonesian: each quote is followed by its meaning. "Not when" and "Admin reading" are inferred. Images are not stored; each block links to its post. `../app-kit/references/app-screens.md`, the `emil-*` motion rules and `verification-checklist.md` § Craft states by name (skeletons, waits) win where a block disagrees.
+Blocks for redesign-recipe.md, from Kia's reels read 17/12/2026. Tokopedia and Lynk.id are unofficial redesigns of real products; Seatmate (cinema tickets) and Lembar (notes) are Kia's own invented apps. Their words are Indonesian: each quote is followed by its meaning. "Not when" and "Admin reading" are inferred. Images are not stored; each block links to its post. `../app-kit/references/app-screens.md`, `ui-motion`'s motion rules and `verification-checklist.md` § Craft states by name (skeletons, waits) win where a block disagrees.
 
 ## Redesigns of real products {#kia-redesigns}
 

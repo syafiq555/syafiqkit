@@ -1,6 +1,6 @@
 # A series is a system, not a template {#series-variation}
 
-Read before building a batch of social posts, films or tutorials (carousels, short videos, stills, a content calendar). Read by `carousel-builder`, `motion-clip` and `product-still` when they make more than one piece, and by `score-loop` when judging a batch.
+Read before building a batch of social posts, films or tutorials (carousels, short videos, stills, a content calendar). Read by `video` and `stills` when they make more than one piece, and by `score-loop` when judging a batch.
 
 ## The rule
 

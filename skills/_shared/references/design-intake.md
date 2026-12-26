@@ -1,6 +1,6 @@
 # Design Intake: Catch What They Want Before Building
 
-Read by every design, still and motion skill (`uiux`, `taste`, `impeccable`, `motion-clip`, `product-still`, `carousel-builder`, `emil-animate`, `emil-choreograph`, `emil-design-eng`, `emil-gestures`, `emil-remove-animations`, and `design-handoff` for its goal line and example read) before the first pixel, frame or line of styling.
+Read by every design, still and motion skill (`uiux`, `taste`, `impeccable`, `video`, `stills`, `ui-motion` apart from its review and mobile-web branches, and `design-handoff` for its goal line and example read) before the first pixel, frame or line of styling.
 
 People asking for design work are often not good with words, and a few words undersell what they picture (the owner, 13/12/2026: "sometimes they are not that good with words in order to give the best result"). A client who could not describe the video style he wanted settled it in one message by sending a TikTok link. So find out what they want cheaply: show rather than ask.
 
@@ -40,7 +40,7 @@ In one `AskUserQuestion`, after the goal line (when that tool is unavailable or 
 
 The real build starts once they have picked. **"ok", "whatever you think" or "you decide" accepts your marked pick**: say so in one line ("going with B because it reads fastest on a phone; say if you want A") and build it rough first, so a wrong guess stays cheap. An answer to only some questions settles those; the rest take your stated default.
 
-A clip refresh is the same case in `motion-clip`: ask what the viewer should take away before touching its capture script (incident: `../../motion-clip/references/brief-research.md#refresh`).
+A clip refresh is the same case in `video`: ask what the viewer should take away before touching its capture script (incident: `../../video/references/brief-research.md#refresh`).
 
 ## 4. An example they send is the strongest brief {#examples}
 
@@ -60,7 +60,7 @@ A headless, scheduled or `/goal` run writes the goal line and the directions int
 |---|---|
 | `uiux`, `impeccable` | Three quick renders of the key screen, or annotated captures of three reference products |
 | `taste` | The five direction lines (product, character, world, moments, signature) per option, with one hero capture each |
-| `motion-clip` | One style frame per direction (render one beat) plus its story table as a list |
-| `product-still`, `carousel-builder` | A draft of the first still or slide 1 per direction, rendered at its real slot size |
-| `emil-animate`, `emil-choreograph`, `emil-design-eng`, `emil-gestures` | New motion: the same element at three feels as short looping clips, or a toggle in the running app, each named in plain words (the owner's call, 13/12/2026: new motion is new work, so pictures). A change to existing motion, or a run nobody can answer: words plus a reference most people know |
-| `emil-remove-animations`, `design-handoff` | None: the first only subtracts, and the second leaves directions to the designer. Both still write the goal line, and `design-handoff` puts it at the head of the brief |
+| `video` | One style frame per direction (render one beat) plus its story table as a list |
+| `stills` | A draft of the first still or slide 1 per direction, rendered at its real slot size |
+| `ui-motion` (build, choreograph, polish, gestures) | New motion: the same element at three feels as short looping clips, or a toggle in the running app, each named in plain words (the owner's call, 13/12/2026: new motion is new work, so pictures). A change to existing motion, or a run nobody can answer: words plus a reference most people know |
+| `ui-motion` (removing motion), `design-handoff` | None: the first only subtracts, and the second leaves directions to the designer. Both still write the goal line, and `design-handoff` puts it at the head of the brief |

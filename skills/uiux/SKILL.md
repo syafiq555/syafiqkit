@@ -26,7 +26,7 @@ A request for every design skill ("use all", "use the design skills", "the UI/UX
 
 A go-live check is measured, not designed: 📖 `references/go-live-check.md` before running any check of a site about to launch or just launched.
 
-Motion and touch response belong to Emil Kowalski's skills, even inside a polish or redesign nobody calls animation: transitions, drawers, toasts and more (📖 `references/motion-routing.md` § Cases nobody calls motion). The Emil skill that file names takes the task as its argument.
+Motion and touch response belong to `ui-motion` (Emil Kowalski's approach), even inside a polish or redesign nobody calls animation: transitions, drawers, toasts and more (📖 `references/motion-routing.md` § Cases nobody calls motion). `ui-motion` takes the task as its argument.
 
 **When a design already exists:** A prototype, Figma file, Claude Design project or annotated screenshots means a port: reproduce what is there, and reserve judgement for what the platform forces. 📖 `references/porting-existing-designs.md` before reading or asking about the design and before briefing any builder.
 

@@ -1,18 +1,18 @@
-# Motion work: which Emil skill takes it
+# Motion work: `ui-motion` takes it
 
-Pass the motion task as the argument (bare, most only greet): `emil-design-eng` decides what moves and how; `emil-animate` builds one; `emil-choreograph` several together; `emil-gestures` drag, swipe, sheets; `emil-mobile-native` phone feel; `emil-remove-animations` slow or over-animated; `emil-review-animations` judges built motion, before calling screens done. Their values (curves, durations, the "should this animate at all" table) replace yours; `uiux` keeps layout, hierarchy and states.
+Pass the motion task to `ui-motion` as the argument (bare, it only greets). It routes by what is wanted: what should move and how, building one animation, several together, drag, swipe and sheets, phone feel, slow or over-animated, and judging built motion, before calling screens done. Its values (curves, durations, the "should this animate at all" table) replace yours; `uiux` keeps layout, hierarchy and states.
 
-Some cases already have a ready recipe: a refused submit such as a wrong password (a shake beside the error text), an accordion opening to its natural height, a light/dark switch without a colour flash, and the rest of the list in `emil-animate`'s `RECIPES.md`. Read that file before writing the motion and build a solved case from its recipe rather than designing it twice.
+Some cases already have a ready recipe: a refused submit such as a wrong password (a shake beside the error text), an accordion opening to its natural height, a light/dark switch without a colour flash, and the rest of the list in `../../ui-motion/references/build-recipes.md`. Read that file before writing the motion and build a solved case from its recipe rather than designing it twice.
 
-For how a real app moves the same thing, look at 60fps.design (top iOS apps' interactions recorded frame by frame) before choosing, then build the idea with the Emil skills' values in place of the recording's timings; other galleries are in `case-study-research.md` § Galleries and component sources, and spring and text animation snippets (Kinetics) in § Sources by craft.
+For how a real app moves the same thing, look at 60fps.design (top iOS apps' interactions recorded frame by frame) before choosing, then build the idea with `ui-motion`'s values in place of the recording's timings; other galleries are in `case-study-research.md` § Galleries and component sources, and spring and text animation snippets (Kinetics) in § Sources by craft.
 
-Where the product has no written motion rule and the Emil values leave a purpose or timing question open, IBM Carbon's motion guidelines are a published starting point (https://carbondesignsystem.com/elements/motion/overview/, read 26/12/2026): quiet "productive" motion for task work, "expressive" motion for occasional important moments, and duration tokens that grow with the size of the change.
+Where the product has no written motion rule and `ui-motion`'s values leave a purpose or timing question open, IBM Carbon's motion guidelines are a published starting point (https://carbondesignsystem.com/elements/motion/overview/, read 26/12/2026): quiet "productive" motion for task work, "expressive" motion for occasional important moments, and duration tokens that grow with the size of the change.
 
 ## Motion every screen ships
 
 A finished screen explains itself by moving, not only by saying so.
 
-**Frequency wins over this floor.** Whatever `emil-remove-animations` or `emil-design-eng`'s should-it-move table would cut (keyboard actions, tab switches, rows and controls used many times a day, figures or charts replaying on every visit) stays still, since repeated motion there only slows the person down, and the press answer is enough.
+**Frequency wins over this floor.** Whatever `ui-motion`'s removal pass or its should-it-animate table would cut (keyboard actions, tab switches, rows and controls used many times a day, figures or charts replaying on every visit) stays still, since repeated motion there only slows the person down, and the press answer is enough.
 
 | Moment, when it is not one of those | What ships |
 |---|---|
@@ -21,7 +21,7 @@ A finished screen explains itself by moving, not only by saying so.
 | Loading longer than 1 s | The animated skeleton or progress for that wait; nothing under 1 s |
 | The screen's key figure | It moves when the value changes or is first earned, not on each visit |
 
-- **Build it once** in the shared empty-state, success or figure component, from the app's duration and easing tokens. Draw it with what the app already has (CSS or SVG, Flutter's implicit animations, React Native's `Animated` or Reanimated); each new animation library is another dependency, so reach for one when none of those can draw it. **React Native**: Reanimated builds the moment, keeping `emil-design-eng`'s frequency, duration and reduced-motion rules; `emil-animate` is web only.
+- **Build it once** in the shared empty-state, success or figure component, from the app's duration and easing tokens. Draw it with what the app already has (CSS or SVG, Flutter's implicit animations, React Native's `Animated` or Reanimated); each new animation library is another dependency, so reach for one when none of those can draw it. **React Native**: Reanimated builds the moment, keeping `ui-motion`'s frequency, duration and reduced-motion rules; its build recipes are web only.
 - **Phone**: check on a small phone (375px wide) by touch, where there is no hover, so feedback comes from press states. The graphic leaves the primary action on the first screen, moves by transform and opacity, and stops once played or off screen.
 - **Reduced motion** (`prefers-reduced-motion`, Flutter's `MediaQuery.disableAnimations`, React Native's `AccessibilityInfo`): the same information as a still or a plain fade.
 - **A screen with none of those moments** (a dense staff table), or an email, ships without a motion graphic: say why in one line.
@@ -42,4 +42,4 @@ Each is shown in `redesign-examples-glide.md`; grep its heading.
 
 ## Cases nobody calls motion
 
-Transitions, press and hover feel, popovers, drawers, toasts, drag and swipe, page-load motion, a mobile web app that feels like a website, a refused submit such as a wrong password, an accordion that snaps open, and a page that flashes when light/dark is toggled. All of them go to the Emil skills, even inside a polish or redesign that never says "animate".
+Transitions, press and hover feel, popovers, drawers, toasts, drag and swipe, page-load motion, a mobile web app that feels like a website, a refused submit such as a wrong password, an accordion that snaps open, and a page that flashes when light/dark is toggled. All of them go to `ui-motion`, even inside a polish or redesign that never says "animate".

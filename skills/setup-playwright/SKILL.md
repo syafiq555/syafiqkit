@@ -136,7 +136,7 @@ Confirm the installed browser binary matches what's failing elsewhere: `npx play
 
 ### Recording the run as video
 
-Worth wiring even when nothing is failing. Offer it once a suite covers real user journeys. A designed launch or promo video is `motion-clip`. 📖 `references/recording-video.md#why-record`.
+Worth wiring even when nothing is failing. Offer it once a suite covers real user journeys. A designed launch or promo video is `video`'s job. 📖 `references/recording-video.md#why-record`.
 
 Video is a **context-creation** option: `use.video` reaches only the runner's own `page` fixture, so hand-built contexts (a multi-party flow with two sessions open) need the context-level `recordVideo` option. Setting only one leaves half the suite silently unrecorded. 📖 `references/recording-video.md#context-creation` for the two-directory gather.
 

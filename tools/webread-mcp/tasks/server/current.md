@@ -1,6 +1,6 @@
 <!--LLM-CONTEXT
 Status: Released to colleagues in plugin 1.592.0 (17/12/2026) through `/setup-tools`, with link preview and screenshots off by default; on Syafiq's Mac both are on. 171 offline tests
-Domain: tools / webread-mcp; not here: picture-making from our own product screens → ../../../../skills/product-still
+Domain: tools / webread-mcp; not here: picture-making from our own product screens → ../../../../skills/stills
 Gotchas: the disguised routes (Facebook and Slackbot user agents) were allowed only with the per-host limit, no cookies and stop-on-429; never loosen them without asking (../../CLAUDE.md#guardrails)
 Related: ../../README.md, ../../CLAUDE.md, ../../../gchat-mcp/tasks/server/current.md, ../../../../tasks/plugin-maintenance/external-guidance/decisions/source-17-sharp-search-web-access.md (the research and the user's decisions behind this tool)
 Last updated: 2026-12-17: released, two switches added (`src/options.ts`), `bin/enable`. 2026-12-09: a non-real github.com result adds a `gh api` Next step line (CLAUDE.md#decisions); a fresh headless session that emptied the github.com bucket switched to `gh api` from it. 2026-12-05: `screenshot: true` (headless Chromium via playwright-core, every request refetched through impit with the guard per hop, rendered page judged as `screenshot_verdict`), two review rounds (CLAUDE.md#guardrails, Screenshots table)

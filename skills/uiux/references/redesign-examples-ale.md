@@ -1,6 +1,6 @@
 # Ale's examples (@ale.uiux) {#examples-ale}
 
-Blocks for redesign-recipe.md, from Ale's posts read 11/12/2026. The real-product redesigns are unofficial concepts, and the rule posts are shown on invented screens: Ale's numbers are working defaults, not measurements from a live product. Images are not stored; each block links to its post. Where `../app-kit/references/app-screens.md` or the `emil-*` motion rules disagree with a block, they win.
+Blocks for redesign-recipe.md, from Ale's posts read 11/12/2026. The real-product redesigns are unofficial concepts, and the rule posts are shown on invented screens: Ale's numbers are working defaults, not measurements from a live product. Images are not stored; each block links to its post. Where `../app-kit/references/app-screens.md` or `ui-motion`'s motion rules disagree with a block, they win.
 
 ## Redesigns of real products {#ale-redesigns}
 
@@ -91,7 +91,7 @@ Blocks for redesign-recipe.md, from Ale's posts read 11/12/2026. The real-produc
 - A pressed button scales to 0.96 and springs back.
 - A menu opens from the button tapped, not from the screen centre.
 - Look: a plain light app list; the change is in movement only.
-- Not when: keyboard-driven or very frequent actions, which want no motion (the `emil-*` skills own motion). Admin reading: press feedback and menu origin; skip the stagger on tables.
+- Not when: keyboard-driven or very frequent actions, which want no motion (`ui-motion` owns motion). Admin reading: press feedback and menu origin; skip the stagger on tables.
 
 ### Buttons: Ale button rules and hierarchy {#ex-ale-buttons}
 [Df8GpU_JRPy](https://www.instagram.com/p/Df8GpU_JRPy/), [DgMoCGnp12H](https://www.instagram.com/p/DgMoCGnp12H/), [DgZgBT9pGqw](https://www.instagram.com/p/DgZgBT9pGqw/) · "if every button shouts, nobody knows where to click" · wrong: "SUBMIT", "LOG IN", "SKIP" all filled alike.
