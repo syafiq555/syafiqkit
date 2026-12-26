@@ -154,6 +154,34 @@ class CommitOwn(unittest.TestCase):
         self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
         self.assertIn("1 insertion", self.git("show", "--stat", "HEAD"))
 
+    def test_drops_a_staged_line_you_took_out_of_your_own_file(self):
+        self.write("peer.txt", "mine\ntoken\n")
+        self.git("add", "peer.txt")
+        self.write("peer.txt", "mine\n")
+        done = self.run_script("--add", "peer.txt")
+        self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+        self.assertEqual(self.git("status", "--porcelain"), "")
+
+    def test_takes_every_repeated_add(self):
+        self.write("a.txt", "a\n")
+        self.write("b.txt", "b\n")
+        self.assertEqual(self.run_script("--add", "a.txt", "--add", "b.txt").returncode, 0)
+        self.assertEqual(self.git("status", "--porcelain"), "")
+
+    def test_a_moved_line_reaches_a_staged_shared_file(self):
+        copy = self.copy_of()
+        moved = BASE.replace("line 2\n", "").replace("line 5\n", "line 5\nline 2\n")
+        with open(copy, "w") as handle:
+            handle.write(moved)
+        self.write("shared.txt", moved.replace("line 19\n", "line 19 peer\n"))
+        self.write("staged", BASE.replace("line 19\n", "line 19 peer\n"))
+        sha = self.git("hash-object", "-w", "staged").strip()
+        os.remove(os.path.join(self.repo, "staged"))
+        self.git("update-index", "--cacheinfo", f"100644,{sha},shared.txt")
+        done = self.run_script("--content", f"shared.txt={copy}")
+        self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+        self.assertEqual(self.git("show", ":shared.txt"), moved.replace("line 19\n", "line 19 peer\n"))
+
     def test_dry_run_commits_nothing(self):
         done = self.run_script(*self.content(MINE), "--dry-run")
         self.assertIn("+line 2 mine", done.stdout)

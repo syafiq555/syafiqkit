@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.615.3
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**Three more fixes to committing only your own lines**, none of which showed an error: a line you had removed could stay staged and go out with the next commit, a moved line could be undone by it, and listing `--add` twice committed only the last file. If you used it before this version, check `git diff --cached` once.
+
 ## 1.615.2
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

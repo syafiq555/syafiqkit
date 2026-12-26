@@ -62,46 +62,52 @@ def blob(entry):
     return git("cat-file", "blob", entry[1]).stdout
 
 
-def contains(data, before, after):
+def merge(data, before, after):
+    with tempfile.TemporaryDirectory() as folder:
+        sides = []
+        for label, content in (("data", data), ("before", before), ("after", after)):
+            sides.append(os.path.join(folder, label))
+            with open(sides[-1], "wb") as handle:
+                handle.write(content)
+        done = git("merge-file", "-p", *sides, check=False)
+    return None if done.returncode else done.stdout
+
+
+def has_lines_of(data, before, after):
     have, old, new = (collections.Counter(side.splitlines()) for side in (data, before, after))
-    return all(have[line] >= new[line] for line in new - old) and all(have[line] <= new[line] for line in old - new)
+    added, removed = new - old, old - new
+    return bool(added or removed) and all(have[line] >= new[line] for line in added) and all(have[line] <= new[line] for line in removed)
 
 
 def working_file_lacks(old, new, path):
-    before, after = head_entry(old, path), head_entry(new, path)
     if not os.path.isfile(path):
         return True
     with open(path, "rb") as handle:
-        return not contains(handle.read(), blob(before), blob(after))
+        data = handle.read()
+    before, after = blob(head_entry(old, path)), blob(head_entry(new, path))
+    merged = merge(data, before, after)
+    if merged is None:
+        return not has_lines_of(data, before, after)
+    return merged != data
 
 
-def sync(old, new, path):
+def sync(old, new, path, whole):
     before, after, shared = head_entry(old, path), head_entry(new, path), shared_entry(path)
     if shared == after:
         return True
-    if shared == before:
+    if whole or shared == before:
         if after:
             store(*after, path)
         else:
             git("update-index", "--force-remove", "--", path)
         return True
-    if not (after and shared):
+    if not (before and after and shared):
         return False
-    if not before:
-        return False
-    if contains(blob(shared), blob(before), blob(after)):
-        return True
-    with tempfile.TemporaryDirectory() as folder:
-        sides = []
-        for label, sha in (("shared", shared[1]), ("before", before[1]), ("after", after[1])):
-            sides.append(os.path.join(folder, label))
-            with open(sides[-1], "wb") as handle:
-                handle.write(git("cat-file", "blob", sha).stdout)
-        merged = git("merge-file", "-p", *sides, check=False)
-    if merged.returncode:
-        return False
+    merged = merge(blob(shared), blob(before), blob(after))
+    if merged is None:
+        return shared[0] == after[0] and has_lines_of(blob(shared), blob(before), blob(after))
     mode = shared[0] if before[0] == after[0] else after[0]
-    store(mode, text("hash-object", "-w", "--stdin", data=merged.stdout), path)
+    store(mode, text("hash-object", "-w", "--stdin", data=merged), path)
     return True
 
 
@@ -149,9 +155,9 @@ class Parser(argparse.ArgumentParser):
 def main():
     parser = Parser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("-F", "--message-file")
-    parser.add_argument("--copy", nargs="+", default=[], metavar="PATH")
+    parser.add_argument("--copy", nargs="+", action="extend", default=[], metavar="PATH")
     parser.add_argument("--content", action="append", default=[], metavar="PATH=COPY")
-    parser.add_argument("--add", nargs="+", default=[], metavar="FILE")
+    parser.add_argument("--add", nargs="+", action="extend", default=[], metavar="FILE")
     parser.add_argument("--no-verify", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
@@ -224,7 +230,7 @@ def main():
     stale = []
     for path in sorted(set(files) | set(widened)):
         try:
-            if not sync(old, new, path):
+            if not sync(old, new, path, path in whole_files and path not in widened):
                 stale.append(path)
         except RuntimeError:
             stale.append(path)
