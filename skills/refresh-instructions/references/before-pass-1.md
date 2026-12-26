@@ -36,6 +36,18 @@ A vendored skill is in scope like any other file. A later release can only merge
 - A doc the project's `.claude/syafiqkit.json` `taskDocs` names is one file in its own shape, refreshed in place, measured with `wc -lc` instead of `doc_contract.py` (📖 `../../_shared/references/task-doc-setting.md`).
 - A pass that adds, renames or removes a task folder puts the domain index (`tasks/<domain>/CLAUDE.md`) in the set for its row; a domain of three or more folders with no index gets one built before Pass 1 by `task-summary`'s recipe (`../../task-summary/references/templates.md` § Building a missing index).
 
+## Agent memory notes {#agent-memory}
+
+Syafiq, 27/12/2026, during a refresh of agent files: "can we first combine the memory then only refresh", then "Yes, always" for every project. The done state is each agent file holding what its notes still teach, the notes gone, and the passes then run on the combined file.
+
+- **Which notes may move.** Only one that git tracks (`git ls-files`) and `git status --porcelain -- <note>` prints nothing for: it is folded, then removed with `git rm`, and git keeps the copy. An untracked, modified or gitignored note stays where it is, unfolded and named in the report, since its deletion cannot be undone and folding it into a tracked agent file can publish it. Outside git, every note stays.
+- **Check each claim against the code before folding.** A note is a guess from a past session, and folding it makes it an instruction. In one run several folded claims were no longer true (27/12/2026).
+- **Write it as the agent's instruction, commands with their safe flags**, since a folded line that drops one can act for real.
+- **Drop** dated history, notes about retired agents and people's identifiers, and name what was dropped in the report.
+- **Close the index.** Fold any fact written inline in `MEMORY.md`, remove the rows of folded notes (delete the index once empty), and grep the repo for each removed filename.
+- **Keep** each agent's `memory: project` and its read-back line, since new notes land there again. A table that `self-organize-agent-memory` moved into memory folds back too: say so in the report, since it can be moved out again afterwards.
+- **Snapshot twice.** The pass-0 copy includes the notes, so the reviewer can check each trap landed, and a second copy taken after folding is Pass 1's baseline, so a pass that drops folded text shows.
+
 ## Joining files (step 2a) {#join}
 
 Syafiq, 25/12/2026: "combine all the files into one file, then work refresh instructions from there following the skill; if it turns up to be 3 files only then let it be as long as it's improved". A first reading gave a map with the files still separate; a second joined them but left the sections stacked, and he said it "wouldnt look like we just combine them".

@@ -37,4 +37,6 @@ Last, confirm `MEMORY.md` gained a row for each new file: one with no index entr
 
 ## After
 
+A later `refresh-instructions` run on the agent folds these notes back into its file, so run this again afterwards if the file is bloated once more.
+
 `update-plugin` picks up if a later session finds the self-organized memory format didn't serve the agent well, or the split axis it chose turns out wrong.

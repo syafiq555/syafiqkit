@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.617.4
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**`/refresh-instructions` folds agent memory into the agent files first.** When the files being refreshed include agents with notes under `.claude/agent-memory/`, each still-true note is moved into its agent before the first pass and the note file is deleted (git keeps it). Notes are checked against the code first, and gitignored ones are left where they are. The closing report also says which version is better.
+
 ## 1.617.3
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
