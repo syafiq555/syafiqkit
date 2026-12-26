@@ -42,7 +42,7 @@ This list describes task docs. A reference companion that another file points re
 
 **The rule guarding a step that can't be undone** (a production write, a send, a delete) keeps its full wording at that step (unenforced), since a pointer left after a move loses it.
 
-**Decision blocks (`### D-…`) and sourced research** hold the only copy of why a choice was made and where a fact came from, so they sit outside the cut/keep test. Each stays whole, even with the byte target close, and moves to a sibling file byte for byte, because a paraphrase invents detail (📖 `references/section-rules.md` § MADR blocks: paraphrase invents detail).
+**Decision blocks (`### D-…`) and sourced research** hold the only copy of why a choice was made and where a fact came from, so they sit outside the cut/keep test. A decision block's sentences may be tightened while the choice, the rejected options, the reasons, quotes, figures, dates and names stay as written; a sourced research section stays whole. Either one moves to a sibling file byte for byte, because a paraphrase invents detail (📖 `references/section-rules.md` § MADR blocks: paraphrase invents detail).
 
 **A marked gap and a provenance tag are content, not staleness.** A heading whose body is only `[TBD — no target recorded]`, and an inline `[SOURCED]`/`[INFERRED]`/`[TBD]` tag, stay as written: deleting one erases the only record that the gap exists (📖 `references/section-rules.md` § Marked gaps).
 
@@ -66,7 +66,7 @@ Read `../task-summary/references/templates.md` for the canonical section heading
 
 **What holds through every step:**
 - **The pass works from what the doc already holds.** Where a fact is ambiguous, compressing keeps its meaning and rewriting risks changing it.
-- **Condensing text needs no permission; a choice between structures belongs with the user** (split vs. condense, keep vs. delete a section), so surface the options when it arises and let the caller decide.
+- **Condensing text and splitting an over-limit file need no permission**, since neither loses anything, so report the split afterwards. Deleting a section belongs with the user, so surface that choice and let the caller decide.
 - **Open actionables are content.** An open Next Steps item stays, even at the cost of lines, while one marked ✅ or written in past tense can move or merge. One superseded by a decision (blocker resolved, platform moved, dependency deleted) is retired in place as `[x]` with the evidence that ended it, so a reader who remembers the blocker can see it is gone. Resolve the value first, as `read-summary` requires before honouring a blocker.
 - **The LLM-CONTEXT block ends up matching the condensed content, with all its fields.** `Last updated` holds the date and a one-line summary of what changed; environment status lives in Quick Start alone.
 - **Content is conserved; form is free.** Columns or a whole table may become prose where that reads better, and nothing was lost if the result still carries any Cause cell's greppable specifics (exception class, exact expression, `See <Class>` pointer). Columns that survive keep their names, since renaming breaks positional checks and changes nothing a reader sees.

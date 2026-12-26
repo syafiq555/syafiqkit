@@ -188,3 +188,46 @@ Pass 3 is the deep version on every file however tight: step lists collapse to a
 - Not run: a `score-loop` pass or a headless behaviour check on the changed skill.
 
 **Status**: committed · **Reversible**: yes
+
+### D-decision-records-may-be-tightened — Condensing May Tighten a Decision Block's Sentences, and Splits an Over-Limit File Unasked — committed — 2026-12-26
+
+**Context**
+The `/done` review of the 1.611.0 refresh showed three skills disagreeing: `condense-task-doc` kept decision blocks byte for byte, its `section-rules.md` gave an order for shrinking them, and `unhobble-instructions` called their phrasing fair game. Split versus ask disagreed too (`condense-task-doc` against `task-summary`'s `decision-splits.md`).
+
+**Decision**
+Syafiq chose "Reword, same meaning" (recommendation was word for word) and "Split by itself". A block's sentences may be tightened against its own text; the choice, rejected options, reasons, quotes, figures, dates and names stay. Sourced research stays whole, and a move between files stays byte for byte.
+
+**Consequences**
+- The 2026-09-08 and 2026-10-10 failures (paraphrase invented detail) still bound this: tightening is never done from a summary, and each tightened block is read against its original.
+
+**Status**: committed · **Reversible**: yes
+
+---
+
+## Records moved from current.md Last Session (26/12/2026) {#session-records}
+
+"Next Steps" below means the section of that name in `../current.md`.
+
+### Delegated rewrite passes: haiku's failure profile, stalls, the 10/10 refresh {#haiku-refresh-profile}
+
+- **`refresh-instructions` on `uiux` (a SKILL.md plus six references): only the unhobble pass applies, since no restructure or condense skill owns a SKILL.md.** One haiku pass cut `SKILL.md` 29,070 → 14,726 B into three new references and reported every incident moved and every Tell converted. Reading the result found an invented incident, invented procedures, a reversed rule (calling a supplied prototype "a behaviour reference" is the mistake the original warns against), a misattributed license line and a false merge claim; `/done`'s code-reviewer found five more the first read missed (another reversed test, a dropped approval gate, three homeless incidents), and its product-reviewer three triggers moved behind pointers. All patched; the incidents live in `uiux/references/design-incidents.md`. Same profile as the 2026-09-25 record below: haiku's unhobble pass on a judgement-dense file fabricates and reverses while reporting success; the meaning-read against the original, not the report, is what caught it, and the first read still missed half.
+
+- **Haiku's failure profile on a full three-pass refresh of a 14-file instruction set** (global `CLAUDE.md` + 10 companions + 3 references), every pass verified against snapshots:
+  - Restructure: 4 of 13 runs on small companions added group headings over 3–6 entries and were reverted.
+  - Condense: nearly every run needed patches. Three runs were reverted outright: two claimed moves they never made, and one cut the measured figures a hot file cites by name.
+  - Unhobble: four runs failed outright. One invented a false unifying cause, one claimed a table moved when nothing was written, one deleted protected config keys, and one dropped facts restored an hour earlier.
+  - Sonnet: the three re-runs needed no correction.
+
+  The user's standing preference is haiku by default, with one tier up only for a pass that fails (memory, and `haiku` 1.321.0). This record is the evidence for that trade-off, not a reversal of it.
+- **Four agents stalled at the 600 s stream watchdog mid-pass.** Two of them had already written partial edits. `SendMessage` with the file's current byte count resumed all four to completion, so a stalled agent can be resumed rather than re-dispatched.
+- **2026-10-10: this doc set and the global `CLAUDE.md` got a full three-pass refresh on haiku, and `verification-rigor.md` (50 KB) was split by topic.** The set went 162 KB → ~146 KB with all 49 decisions and 64 index rows kept; `verification-rigor.md` became `verification-rigor.md` (10 decisions) + `unhobble-rule-writing.md` (8), text moved word for word. A second condense on `bloat-generator-fixes.md` found nothing to cut, which is the expected result once one condense and one unhobble have run.
+  - **Pass 2 cut inside ADRs and pass 3 had to put some back:** on `structural-mechanics.md` and `verification-rigor.md` the condense trimmed rejected-alternative parentheticals, quoted wording and a "reason not to split" that change what a reader concludes; the unhobble agent restored them by comparing against the pre-condense copy. Give the unhobble pass the pre-condense file and the instruction to restore, since nothing earlier checks the condense for that.
+  - **An unhobble pass softened a hard rule in the global `CLAUDE.md`** ("Use `Edit` for all file changes; shell is for reading only" → "Prefer `Edit`") because it read the rule as contradicting the later "when a script is right" paragraph. The file's own text says that rule does not fire from recall, so the softening was reverted and the exception was written into the sentence instead. A rule recorded as failing from recall belongs on the protected list by name.
+  - Review findings from this refresh still open are in Next Steps § Citations to fix.
+
+### The full unhobble pass, 22/12/2026 (1.599.0) {#unhobble-pass-1599}
+
+Syafiq asked that `refresh-instructions` leave every skill "completely unhobbled", then that a negated order ("do not X") counts as hobbled too (decision: `D-negation-same-hobble` above). All 78 non-private `SKILL.md` files, the seven agent templates with their generated agents, the plugin `CLAUDE.md`, `docs/` and `hooks/CLAUDE.md` went through it; vendored `emil-*`, `impeccable` and `taste` kept line order for a three-way merge, with a dated line in each `SOURCE.md`.
+- Gate checker before every install, Sonnet for the rewrites, Haiku for the before/after tests and the 290-line negation classifier; a Haiku condense stage was skipped for files already under about 8 KB.
+- Kept open on purpose: the `decisions/` records, plus the per-skill behaviour test (Next Steps).
+- 1.599.1 follow-up: the `references/` trees and `hooks/RULESET.md` were unhobbled the same day: 223 files by in-place Edit of a copy per batch, gated by `check_after.py`, then six report-only Sonnet reviewers and six fixers restored lost conditions, hard stops and invented reasons. `unhobble-instructions/references` was left alone (its before/after examples are the method), as were 40 files with no instruction lines.

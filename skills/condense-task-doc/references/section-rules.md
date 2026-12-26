@@ -71,7 +71,7 @@ Measured 2026-09-16: a condense pass on `CLAUDE.local.md` cut 291→282 lines, 8
 
 ### MADR blocks: paraphrase invents detail
 
-A pass that "condenses" a decision paraphrases it, and a paraphrase written from a summary invents the details the summary lacked: measured 2026-09-08, ten blocks came back at half length carrying a field the code never had and "deployed" on decisions two waves out, under a report saying no facts were lost. A sourced research section (statute citations, graded `[PRIMARY]`/`[CORROB]`/`[UNVERIFIED]` findings) is equally verbatim. A condense pass trimmed inside decision records anyway (2026-10-10).
+A block may be tightened sentence by sentence against its own text (the user's call, 26/12/2026), never rewritten from a summary, and each tightened block is read against the original. A pass that "condenses" a decision paraphrases it, and a paraphrase written from a summary invents the details the summary lacked: measured 2026-09-08, ten blocks came back at half length carrying a field the code never had and "deployed" on decisions two waves out, under a report saying no facts were lost. A sourced research section (statute citations, graded `[PRIMARY]`/`[CORROB]`/`[UNVERIFIED]` findings) is equally verbatim. A condense pass trimmed inside decision records anyway (2026-10-10).
 
 ### Source captures
 

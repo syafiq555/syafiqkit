@@ -6,7 +6,7 @@ An always-loaded `CLAUDE.md` that is already a pointer router has little left to
 
 ## Decision files that are mostly records {#record-heavy-decisions}
 
-A `decisions/` file under ~40 KB that is mostly decision blocks, verbatim quotes or a meeting record reads dense by bytes per line, yet `condense-task-doc` keeps those whole, so run Pass 1 and 3 only and say so in the scope line. Measured 17/11/2026: condense moved under 2% across 30 such files.
+A `decisions/` file under ~40 KB that is mostly decision blocks, verbatim quotes or a meeting record reads dense by bytes per line, yet `condense-task-doc` only tightens decision sentences and keeps quotes and records whole, so run Pass 1 and 3 only and say so in the scope line. Measured 17/11/2026: condense moved under 2% across 30 such files.
 
 ## Measuring table padding {#table-padding}
 

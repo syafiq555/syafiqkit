@@ -19,7 +19,7 @@ Mechanics live in `syafiqkit:haiku`.
 | File is already a pointer router (always-loaded `CLAUDE.md`) | Its movable mass shows whether a pass has much to move, so measure that first (📖 `references/before-pass-1.md#router-floor`) |
 | File is structured but density unknown | Bytes per line (`wc -c` ÷ `wc -l`): 120–150 or more is a cue to condense, not a verdict |
 | File holds a markdown table the repo's formatter pads (Prettier, oxfmt, `vp fmt`) | Padding inflates bytes, so remove it before judging density (📖 `references/before-pass-1.md#table-padding`) |
-| A `decisions/` file under ~40 KB that is mostly decision blocks, verbatim quotes or a meeting record | Pass 1 and 3 only, named in the scope line: condense keeps records whole (📖 `references/before-pass-1.md#record-heavy-decisions`) |
+| A `decisions/` file under ~40 KB that is mostly decision blocks, verbatim quotes or a meeting record | Pass 1 and 3 only, named in the scope line: condense moves little in records (📖 `references/before-pass-1.md#record-heavy-decisions`) |
 | File is over its size budget | Bloated, however tidy (📖 `references/process-details.md#budget-figures`). A split shows from the first read, so judge it before Pass 1, or after Pass 1 on a joined file (📖 `references/before-pass-1.md#split-before-pass-1`) |
 
 "The invocation added work", "it ran earlier" and "it is already tight" skip a needed pass; `wc -l` and `wc -c` settle tightness.

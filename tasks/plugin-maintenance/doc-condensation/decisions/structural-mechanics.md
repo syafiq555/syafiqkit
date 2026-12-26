@@ -301,3 +301,9 @@ Before splitting any capture, grep the repo for its file name outside markdown a
 - Keep the 32 KB landing figure as a floor. Why not: the user overruled it; a figure caps the cut, it never protects a fact.
 
 **Status**: committed · **Reversible**: yes
+
+---
+
+## Record: the root CLAUDE.md split (16/10/2026) {#root-claude-md-refresh}
+
+- **`refresh-instructions` on the root `CLAUDE.md` (2026-10-16): 69,891 → 40,585 B, with the mod's rules moved out to a new `hooks/CLAUDE.md` (16.4 KB).** Pass 1 (`update-claude-docs` rewrite) moved the 16 KB "The Mod" section verbatim into `hooks/CLAUDE.md` (a nested CLAUDE.md, precedent `tools/remote-cli/CLAUDE.md`) and regrouped the 19.5 KB Authoring Checklist into six moment-named subsections (54,645 B). Pass 2 (`condense-claude-md`, one agent per file) cut incident narrative to rule, figure and date (40,487 B; hooks 15,830 B). Pass 3 (`unhobble-instructions`) changed little on root and gave `hooks/CLAUDE.md` five moment-ordered subsections. Two pass-3 defects were caught by reading against the pre-pass copy, not by the reports: the hooks agent dropped the Desktop picture facts (`Svg` Desktop-only, `Image`/`Raster` terminal-only, the 131,072-character `source` cap, the `sips` copy) and the root agent loosened the "3+ skills → `_shared/references/`" threshold in one file while `docs/ARCHITECTURE.md` and the `code-simplifier` agent still carry it (reverted). A backtick-term check bounded to one line, run as a locator rather than a verdict, found the dropped facts. **Unverified: whether `hooks/CLAUDE.md` actually loads when a session reads a `hooks/` file**; both files now say so and tell a reader to open it by hand before mod work until a `Loaded hooks/CLAUDE.md` or `/context` line confirms it.

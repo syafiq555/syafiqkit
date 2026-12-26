@@ -6,6 +6,8 @@
 - `/merge-task-docs` copies every folder before deleting it, gitignored ones included, and does not write over a doc another session is editing.
 - `/task-summary` leaves another session's lines in a shared doc alone.
 - `/done` reaches its rules on test sets, reviewer questions and agent reports again, and waits for the reviews before writing docs.
+- `/condense-task-doc` may tighten a decision record's wording (choice, rejected options, reasons, quotes and figures stay), and splits an oversized file without asking.
+- `/refresh-instructions` on many files now ends with a before-and-after behaviour check.
 
 ## 1.611.0
 

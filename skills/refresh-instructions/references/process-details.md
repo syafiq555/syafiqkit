@@ -77,7 +77,7 @@ A manager reads its own judgement as an exit: in that run, 3 of the first 6 hand
 
 Copy those bullets into the brief word for word, since a brief written from SKILL.md's step 4 summary alone omits the fresh-reviewer and no-hand-pass rules. SKILL.md step 8's test for a result that did not loosen goes in too (📖 `verifying.md#did-it-loosen`).
 
-The cross-file citation sweep stays with the caller, and so does every commit, which could capture a half-checked set. A manager's reader-task walk covers its own unit only, so after the wave the caller runs one more walk from the root `CLAUDE.md` over every unit that moved rules into or out of a shared file, and fixes any dead end that lands in another unit's files.
+The cross-file citation sweep stays with the caller, and so does every commit, which could capture a half-checked set. So does the before-and-after scenario test on skill files: once the last unit is in, one fresh agent answers decision scenarios from the originals and then from the new files and reports where they differ, since a manager's reviewers see one unit and compare text (26/12/2026: ten units passed their reviews, and the test run afterwards found `/done` no longer re-checking tests after a late fix). A manager's reader-task walk covers its own unit only, so after the wave the caller runs one more walk from the root `CLAUDE.md` over every unit that moved rules into or out of a shared file, and fixes any dead end that lands in another unit's files.
 
 ## Deep Pass 3 brief {#deep-pass-3-brief}
 

@@ -225,3 +225,18 @@ A shared vocabulary is the cheapest evidence of duplication to gather and the we
 The row also shows a backlog-specific decay. It asserted a count ("4+ files") that no mechanism re-checked across roughly a month and five deferrals, and each deferral read as postponing real work rather than as a decision resting on an unverified number.
 
 **Status**: committed · **Reversible**: yes
+
+---
+
+## Records moved from current.md Last Session (26/12/2026) {#session-records}
+
+### Reader-task walk after a split {#reader-task-walk-record}
+
+- **Reader-task walk after a split (08/12/2026, 1.571.0 and 1.571.1; Syafiq chose it the same day).** Why: the `hooks/CLAUDE.md` refresh (`3ed85ec2`) passed every pass check, then `/done`'s product reviewer walking "pane blank in Desktop" found five pointers that would not fire (fixed in `4b6a5d07`). Built as `refresh-instructions` step 8b, with the procedure in one home, `_shared/references/verifying-a-relocation.md#reader-task-walk` (tasks taken from the pre-split file, a fresh `sonnet` walker that is read-only and starts from the file that loads first, seven dead-end shapes, fix and re-walk with a two-fix stop), named by `condense-claude-md`, `condense-task-doc`, `unhobble-instructions` and `haiku`. 1.571.1 added that a refresh walks once at 8b, that the caller runs one cross-unit walk after a manager wave, and that standalone condense runs re-measure after a fix.
+  - **Score loop**, rubric frozen before the first edit (ten criteria, 0/1/2; stop at 18/20 with retained and fresh within 3, cap 4 rounds, plus a headless run): round 1 fresh 18 and 18 (ceilings 7, 9); round 2 retained 20, fresh 19 (ceilings 9, 8), stop rule met.
+  - **Headless replay** (worktree at `3ed85ec2`, `--plugin-dir` this checkout, sonnet, told to resume after step 8, about US$3.70, 40 turns): five walkers found four of the five known dead ends (blank Desktop pane, new upload flag, a citation resolving from one folder only, the missing task-index link) plus new ones, and missed the press-timeout test and the allow-pattern leak. Replaying a skill change at a commit whose defects are already known, then counting how many it finds, measured the change better than either judge.
+  - `refresh-instructions/SKILL.md` ended at 4,984 tokens, so three incident passages moved to `references/process-details.md` (§ Budget figures, § Losses past every count, new § Checking a CLAUDE.local.md; since 26/12/2026 the last two are in `references/verifying.md`, as § Losses the between-pass reviewer exists for and § Re-measuring); the next rule there needs something moved out first.
+
+### Prior sessions (2026-08-11 → 2026-09-03) {#prior-sessions}
+
+Facts with no other home; the rest is in the ADRs and the CHANGELOG. Retiring a rule's *prescription* does not retire what it already produced: the `**Tell:**` convention left 17 residual instances across four files after the last instruction producing them was removed. Version drift reached its 10th recurrence, both from concurrency and from a single session drifting four versions at once. `ship` Step 4's extraction once violated D-deferral-is-not-delivery (moved triggers with their procedure); restored inline. Doc set peaked at 1,207 lines / 163KB (3.5× budget) before splitting.
