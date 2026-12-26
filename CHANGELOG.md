@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.617.2
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**`/reclaim-disk` finds more, and loses less.** On the run behind this change it took a Mac from 12 GB free to about 90 GB.
+- It now looks for AI model files left behind after a model is deleted (16.6 GB on that Mac), extra iOS simulator systems (about 8 GB each, stored where a normal size check never looks), and old temp folders.
+- The plan also totals things that are small one by one but big together, such as `node_modules` across all your projects.
+- Before clearing a project's build folder it looks for release files (an app store bundle, an installer, crash-report files) and sets them aside. It also checks that npm's `npx` folder isn't in use by a running MCP server.
+- A document found only in a temp folder is checked against its project before anything is deleted.
+
 ## 1.617.1
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
