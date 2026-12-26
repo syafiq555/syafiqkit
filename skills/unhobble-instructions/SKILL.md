@@ -19,7 +19,7 @@ This pass judges whether a file trains readers to reason or to reach for instrum
 
 ## What This Is Not
 
-- Not a condensing pass (`condense` own byte reduction and splits). A file you touched stays a condense target, since "already looked at these" is the reasoning that skips them. A target with companions is condensed as a set, the named file and its companions alike.
+- Not a condensing pass (`condense` owns byte reduction and splits). A file you touched stays a condense target, since "already looked at these" is the reasoning that skips them. A target with companions is condensed as a set, the named file and its companions alike.
 - Not a correctness review: a correct rule can have the wrong shape, and `code-reviewer` catches what this doesn't.
 - Not the default when a rewrite feels large, nor a one-time fix: it is for a file that has accumulated, one patched worst case at a time, enforcement machinery judgement would have covered.
 

@@ -1,6 +1,6 @@
 # Section-by-Section Condensation Rules
 
-Per-section lookup for `condense`, not a start-to-finish read; the cut/keep policy and Process live in task-doc.md.
+Per-section lookup for task docs, not a start-to-finish read; the cut/keep policy and Process live in task-doc.md.
 
 | Section | Rule |
 |---------|------|
@@ -25,7 +25,7 @@ Judge each file alone: condense what is superseded or repeated, split the rest b
 
 ## Non-task-doc living docs
 
-For a CLAUDE.local.md, a runbook or any target with no MADR structure and no `decisions/*.md` sibling, still large after condensing relative to "loads every session": the MADR split doesn't apply, but the file can still split along a companion axis, by `condense`'s Lever #2 test (📖 `../../condense/references/split-decision-tree.md`, which generalizes beyond CLAUDE.md). A **routine choice** stays inline. A **symptom-indexed** section (a gotcha table, a debug recipe, infra internals consulted only during an incident) that a companion directory the file already cites could hold is a split candidate. The burden is on not splitting, so a symptom-indexed section that stays resident comes with the reason.
+For a runbook, a README or any target with no MADR structure and no `decisions/*.md` sibling, still large after condensing relative to "loads every session": the MADR split doesn't apply, but the file can still split along a companion axis, by `condense`'s Lever #2 test (📖 `../../condense/references/split-decision-tree.md`, which generalizes beyond CLAUDE.md). A **routine choice** stays inline. A **symptom-indexed** section (a gotcha table, a debug recipe, infra internals consulted only during an incident) that a companion directory the file already cites could hold is a split candidate. The burden is on not splitting, so a symptom-indexed section that stays resident comes with the reason.
 
 ## MADR split
 

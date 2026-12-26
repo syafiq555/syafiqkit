@@ -16,7 +16,7 @@ Last updated: 2026-08-23
 **Where we are**: Decisions about the MADR (decision-record) format itself — when to use it, how it's priced, and how the doc-editing skills must handle it as a structure distinct from a plain table. 5 committed decisions, no open work.
 
 **Immediate next actions (in order)**:
-1. None currently open — this feature is stable reference material, consulted by `task-summary`/`condense-task-doc` when they touch MADR blocks.
+1. None currently open — this feature is stable reference material, consulted by `task-summary`/`condense` when they touch MADR blocks.
 
 **Gotchas that will trip you**:
 - MADR is now the DEFAULT `Key Technical Decisions` structure for every task doc — not gated behind decision count or an explicit ask; escape hatch only when Rejected would be empty — see D16 (decisions/core.md)

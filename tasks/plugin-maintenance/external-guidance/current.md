@@ -214,7 +214,7 @@ The other gotchas here live in the Grading a claim table above, in Bugs Fixed (`
 ## Next Steps {#next-steps}
 
 ### Reply owed
-- [ ] Their sequencing call (build companion dirs first, as the prerequisite unblocking 5 of 6 routing verdicts) is sound and unanswered. Reply to them (grading of their findings: `decisions/applying-verdicts.md#D-consumer-22-graded`). Draft: "Your pick was right: create `.claude-companions/` first, then run `condense-claude-md` on each of your three CLAUDE.md files, which moves sections into companions. Of your 14 findings on the plugin itself, 10 were already handled by later releases, two we kept on purpose, and two were real and are now fixed (`hobby-review`'s gate count, `brainstorming`'s over-broad trigger). Update the plugin to 1.437.1 or later to pick those up." 1.437.1 has shipped, so it can go now.
+- [ ] Their sequencing call (build companion dirs first, as the prerequisite unblocking 5 of 6 routing verdicts) is sound and unanswered. Reply to them (grading of their findings: `decisions/applying-verdicts.md#D-consumer-22-graded`). Draft: "Your pick was right: create `.claude-companions/` first, then run `/condense` on each of your three CLAUDE.md files, which moves sections into companions. Of your 14 findings on the plugin itself, 10 were already handled by later releases, two we kept on purpose, and two were real and are now fixed (`hobby-review`'s gate count, `brainstorming`'s over-broad trigger). Update the plugin to 1.613.1 or later to pick those up." 1.437.1 has shipped, so it can go now.
 
 ### Checks to run
 - [ ] Re-run `learn-designer` on @ux.kia in a few weeks: the usability series is at episode 1 of 10. Syafiq chose to skip the 5 older posts that need an Instagram sign-in (17/12/2026).

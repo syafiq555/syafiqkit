@@ -19,7 +19,7 @@ Last updated: 2026-12-26: done and doc-writing skills refreshed (1.611.x); older
 
 ## Quick Start (read this first in next session) {#quick-start}
 
-**Where we are**: The plugin's "one fact, one home" doctrine implemented across task docs, CLAUDE.md, and skills. Two levers: **density** (byte-count bloat, `condense-claude-md`/`condense-task-doc`) and **overconstraint** (rigid rules, `unhobble-instructions`). Both shipped; each real run found verifier defects.
+**Where we are**: The plugin's "one fact, one home" doctrine implemented across task docs, CLAUDE.md, and skills. Two levers: **density** (byte-count bloat, `condense`) and **overconstraint** (rigid rules, `unhobble-instructions`). Both shipped; each real run found verifier defects.
 
 **Blockers (open)**:
 1. ~~Automated version-file drift gate~~ — **closed 2026-09-12** by `.githooks/pre-commit`; opt-in per checkout is the residual gap (Task Status row 4)
@@ -128,12 +128,13 @@ Defensive traps organized by mechanism. Full context: open the cited decision fi
 ## Last Session (2026-12-26)
 
 - **26/12/2026 (1.611.0, 1.611.1):** the `done` family, the doc-writing skills and their `_shared` references got a three-pass refresh, one `sonnet` manager per unit, then `/done`; then a Haiku before/after. `/merge-task-docs`: old deleted a gitignored folder with no copy in 2 of its 4 deletions, new always copied first. `/done`: new skipped the product reviewer in 6 of 8 full runs (old 1 of 5), sent it in 5 of 5 dispatching runs once 1.611.3 named no-screen changes ([D-decision-records-may-be-tightened](decisions/unhobble-rule-writing.md)).
+- **26/12/2026 (1.613.0, 1.613.1):** `condense-claude-md` and `condense-task-doc` became one `condense` skill (the user picked this merge of four offered). `claude-md-pruner` agents generated in other projects before 1.613.0 still name the old skills.
 
 Earlier session records: [reader-task walk and prior sessions](decisions/verification-rigor.md#session-records), [root CLAUDE.md split](decisions/structural-mechanics.md#root-claude-md-refresh), [haiku passes and the 1.599.0 unhobble](decisions/unhobble-rule-writing.md#session-records), [4,000-token sweep](decisions/skill-size-record.md#sweep-4000).
 
 ## Next Steps {#next-steps}
 
-- [ ] Run `/refresh-instructions` on `skills/condense/` (the user, 26/12/2026: "later need to refresh agian"). The 26/12/2026 merge of `condense-claude-md` and `condense-task-doc` moved both procedures into `references/claude-md.md` and `references/task-doc.md` with their wording unchanged.
+- [ ] Run `/refresh-instructions` on `skills/condense/` (the user, 26/12/2026: "later need to refresh agian"). The 26/12/2026 merge of `condense-claude-md` and `condense-task-doc` moved both procedures into `references/claude-md.md` and `references/task-doc.md` with their rules unchanged. In the same pass: give `SKILL.md` files their own trigger (5,000 tokens) and say that a skill splits into `references/` while an agent file stays one file, since both now fall under the CLAUDE.md marks of 200 lines or 40 KB.
 - [ ] "condense this task doc" and "this current.md is massive, trim it down" reached no skill in 5 of 5 Haiku runs each, before and after the merge (26/12/2026, `trigger-ab.sh`).
 
 **Re-measure a row before planning against it, and put the date of the measurement in the row** (why: the "deferred backlog row" trap in Critical Gotchas).
@@ -143,7 +144,7 @@ Earlier session records: [reader-task walk and prior sessions](decisions/verific
 - [ ] `task-summary/references/merge-rename.md` greps `^## D`, which misses `### D-` headings.
 - [ ] `merge-task-docs` deletes a leftover redirect stub without asking.
 - [ ] `update-plugin` sends an architecture decision to `current.md` in Steps 1-2 and to `decisions/` in Step 5.
-- [ ] `condense-claude-md` keeps `⚠️` out of every CLAUDE.md; `update-claude-docs/references/structure.md` §4 allows it.
+- [ ] `condense`'s `references/claude-md.md` keeps `⚠️` out of every CLAUDE.md; `update-claude-docs/references/structure.md` §4 allows it.
 - [ ] `done` puts a missing-journey question after the Summary while every reviewer question is asked before Step 4.
 
 **Automated gates**

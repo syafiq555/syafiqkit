@@ -120,7 +120,7 @@ Agents read CLAUDE.md at runtime via Bootstrap, so a new fact usually needs no a
 
 ## 7. Measure what you wrote (every mode) {#measure}
 
-The reply reports `wc -l -c` counts for every `CLAUDE.md`, `CLAUDE.local.md` and companion this run wrote, taken after what was added, since a small follow-up fix or release adding rules is how a freshly refreshed file goes back over. For one past `condense`'s trigger (that skill holds the figures per file kind), it says the file is over, with both figures and `/condense <file>` as the next step; a capture leaves the cutting to that skill.
+The reply reports `wc -l -c` counts for every `CLAUDE.md`, `CLAUDE.local.md` and companion this run wrote, taken after what was added, since a small follow-up fix or release adding rules is how a freshly refreshed file goes back over. For one past `condense`'s trigger (📖 `../condense/references/claude-md.md#trigger` holds the figures per file kind), it says the file is over, with both figures and `/condense <file>` as the next step; a capture leaves the cutting to that skill.
 
 A run that wrote a `📖` pointer, a companion heading or a companion file also runs `python3 -I ${CLAUDE_SKILL_DIR}/../task-summary/scripts/doc_contract.py --companions <root CLAUDE.md>` and fixes its errors (a missing file or `{#anchor}`, a companion nothing points to, a duplicate or malformed anchor), plus its warnings on lines this run wrote: a heading without an anchor, or a relative companion path in the personal `~/.claude/CLAUDE.md` (a session in another project resolves it against its own folder). Older warnings are legacy, listed, not owed.
 

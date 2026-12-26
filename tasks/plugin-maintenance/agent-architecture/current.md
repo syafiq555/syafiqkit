@@ -100,7 +100,7 @@ Grouped by decision file.
 | 6 | Backfill `task-builder`/`browser-verifier` agents in this repo | ✅ Settled: `task-builder` generated 2026-09-11 by user decision; `browser-verifier` retired 2026-09-30 (1.337.0), with no template left, and a consumer's generated copy is left alone by `agent-setup` as an agent with no template |
 | 7 | Shared-checkout ownership: how a skill writes a doc a peer session owns (D53, D-commit-staleness-same-session-carveout, D-cross-session-messaging, D-mtime-cannot-see-concurrent-writers, D-guard-the-act-not-the-dispatcher) | ✅ (ownership-gate sweep open, see Next Steps) |
 
-Verified 03/12/2026 against the repo: the open items are each under Next Steps; `condense-claude-md` has an ownership gate (`## Before You Start {#ownership-gate}`); `unhobble-instructions` and `self-organize-agent-memory` have no general one (grep; `unhobble-instructions` covers only syafiqkit targets, through `update-plugin`). The set's doc-size budgets are in the `condense-task-doc` skill.
+Verified 03/12/2026 against the repo: the open items are each under Next Steps; `condense`'s `references/claude-md.md` has an ownership gate (`## Before You Start {#ownership-gate}`); `unhobble-instructions` and `self-organize-agent-memory` have no general one (grep; `unhobble-instructions` covers only syafiqkit targets, through `update-plugin`). The set's doc-size budgets are in `condense`'s `references/task-doc.md`.
 
 ---
 
@@ -161,11 +161,11 @@ Judged whether to implement cross-session messaging as a general feature. Two of
 ## Next Steps {#next-steps}
 
 ### Missing ownership gates on rewrite skills
-- [ ] 🟠 Add a peer or uncommitted-work gate before the rewrite step in `unhobble-instructions` and `self-organize-agent-memory`, following the ownership gate `condense-claude-md` already has (see Verified above). Grep the action (the in-place rewrite), not the dispatcher (D-guard-the-act-not-the-dispatcher).
+- [ ] 🟠 Add a peer or uncommitted-work gate before the rewrite step in `unhobble-instructions` and `self-organize-agent-memory`, following the ownership gate `condense`'s `references/claude-md.md` already has (see Verified above). Grep the action (the in-place rewrite), not the dispatcher (D-guard-the-act-not-the-dispatcher).
 
 ### Agent-definition coverage
-- [ ] 🟡 `.claude/agents/claude-md-pruner.md` cites a `## What to keep` heading in `condense-task-doc` and a demotion rule in `templates.md` that a review did not find; `~/.claude/agents/Plan.md` reads a memory folder it may not write to.
-- [ ] 🟡 Add a 📖 pointer to `agent-may-not-redelegate.md` in `condense-claude-md` and `condense-task-doc`, where they mention `claude-md-pruner`. They do not dispatch it; the pruner delegates sizing policy to them. `unhobble-instructions` no longer mentions `claude-md-pruner` (grep finds none), so it is not on this list.
+- [ ] 🟡 `.claude/agents/claude-md-pruner.md` cites a `## What to keep` heading in `condense` and a demotion rule in `templates.md` that a review did not find; `~/.claude/agents/Plan.md` reads a memory folder it may not write to.
+- [ ] 🟡 Add a 📖 pointer to `agent-may-not-redelegate.md` in `condense`'s two procedure files, where they mention `claude-md-pruner`. They do not dispatch it; the pruner delegates sizing policy to them. `unhobble-instructions` no longer mentions `claude-md-pruner` (grep finds none), so it is not on this list.
 - [ ] 🟡 Add one properly scoped `Explore` dispatch example under "Writing the constraint" in `agent-may-not-redelegate.md`. It may already be inferable from the gathering-vs-judgment framing; check before adding.
 
 ### Missing worked example

@@ -16,10 +16,10 @@ The two file kinds keep different things and have different size rules, so **rea
 
 | File | Procedure |
 |---|---|
-| `CLAUDE.md`, `CLAUDE.local.md`, `.claude-companions/**`, `SKILL.md`, a skill's `references/`, an agent file | 📖 `references/claude-md.md` |
+| `CLAUDE.md`, `CLAUDE.local.md`, `.claude-companions/**`, `SKILL.md`, a skill's `references/`, a module entry file, `commands/*.md`, `.claude/agents/*.md`, `.claude/rules/*.md`, `AGENTS.md` | 📖 `references/claude-md.md` |
 | `current.md`, `decisions/*.md`, anything a `.claude/syafiqkit.json` `taskDocs` pattern names, a README, runbook, PRD or other living doc | 📖 `references/task-doc.md` |
 
-A request naming several files of both kinds reads both, and applies each to its own files. With no file named, take the oversized or repetitive doc this session wrote or discussed, and say which.
+A request naming several files of both kinds reads both, and applies each to its own files. With no file named, take the oversized or repetitive doc this session wrote or discussed. If the session touched none, measure every `CLAUDE*.md`, `.claude-companions/**/*.md` and `tasks/**/*.md` and take what is over its procedure's limit. Say which.
 
 ## Commands {#commands}
 

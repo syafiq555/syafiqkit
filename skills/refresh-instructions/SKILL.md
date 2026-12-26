@@ -142,7 +142,7 @@ No text check sees a reader dead-end after a move. Where the refresh split a fil
 
 ### 9. Re-measure before reporting, after the last write
 
-Done is each file within its condense skill's limit, measured that skill's way, not estimated (commands: 📖 `references/verifying.md#re-measure`). A file that can still shrink without losing facts gets its pass, snapshot and reviewers too. One over for a reason no pass may remove (a verbatim or record file, open backlog, the frontmatter `description`) stays uncut, reported with why. A later write (release or follow-up fix too) restarts the measure on files it touched, since a longer path can push a `SKILL.md` over, and text moved between files walks step 8b again.
+Done is each file within `condense`'s limit for its kind, measured that procedure's way, not estimated (commands: 📖 `references/verifying.md#re-measure`). A file that can still shrink without losing facts gets its pass, snapshot and reviewers too. One over for a reason no pass may remove (a verbatim or record file, open backlog, the frontmatter `description`) stays uncut, reported with why. A later write (release or follow-up fix too) restarts the measure on files it touched, since a longer path can push a `SKILL.md` over, and text moved between files walks step 8b again.
 
 On a target that makes claims about a codebase (agent memory, task docs), no pass checks that a surviving claim is still true ("unfixed", "still missing"), so read each relocated open-state claim against the code yourself before reporting.
 

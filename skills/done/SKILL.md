@@ -50,7 +50,7 @@ Project agents take priority, so a glob of `.claude/agents/` for the three types
 |-------|------------------|
 | Simplifier | `"code-simplifier"` or fallback `"code-simplifier:code-simplifier"` |
 | Reviewer | `"code-reviewer"` or fallback `"feature-dev:code-reviewer"` |
-| Product reviewer (scope per Step 1) | `"product-reviewer"` or skip if absent (project or user-level) |
+| Product reviewer (scope per Step 1) | `"product-reviewer"`; if absent (project or user-level), the Product row says it was skipped and names `/agent-setup` |
 
 **Project agents written this session won't register in time** (📖 `${CLAUDE_SKILL_DIR}/references/dispatch.md` § Project Agents and Fallbacks: workaround and Output note).
 
@@ -126,7 +126,7 @@ Gate B is answered by the commands in § Gate B of the same file, run from the p
 
 The exit is earned when the work matches the approved plan, not merely this skill's steps, and part-done work gets finished.
 
-**Files changed since dispatch have had no review**, so code written after the Step 1 fan-out goes to a reviewer (and a product reviewer where a user sees the change), and a Review row listing fixes with no agent dispatched after them is the slip. A few one-line patches may skip it, with the Review row saying so (design fixes excepted: `design-review-merge.md` § Fixes Wait for the Code Agents).
+**Files changed since dispatch have had no review**, so code written after the Step 1 fan-out goes to a reviewer (and a product reviewer on the Step 1 rule), and a Review row listing fixes with no agent dispatched after them is the slip. A few one-line patches may skip it, with the Review row saying so (design fixes excepted: `design-review-merge.md` § Fixes Wait for the Code Agents).
 
 Each Output row stands on something you invoked (📖 `${CLAUDE_SKILL_DIR}/references/exit-and-output.md` § When Each Row Is Fillable).
 

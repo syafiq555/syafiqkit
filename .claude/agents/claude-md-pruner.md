@@ -32,13 +32,13 @@ Read by artifact — Process step 0.5 decides which branch you are on. Always re
 
 ## Scope
 
-Living docs are **constraint documents, not changelogs**. Every line must earn its place. This agent's lane is **staleness/duplication verified against the live repo** — which files, classes, routes still exist, which sections repeat elsewhere. **Size and density verdicts belong to the `condense` skill** (one procedure for CLAUDE.md, one for task docs); it owns all thresholds, budgets, and structural splits. If a doc still reads oversized after staleness cleanup, invoke `condense` rather than inventing a size rule here.
+Living docs are **constraint documents, not changelogs**. Every line must earn its place. This agent's lane is **staleness/duplication verified against the live repo** — which files, classes, routes still exist, which sections repeat elsewhere. **Size and density verdicts belong to the `condense` skill** , which owns all thresholds, budgets, and structural splits. If a doc still reads oversized after staleness cleanup, invoke `condense` rather than inventing a size rule here.
 
 ## Process
 
 ### 0. Size policy is NOT this agent's — delegate it
 
-⚠️ **This agent owns no target length, no budget, and no split decision, for either artifact.** The artifact's condense skill is the single source of truth: default thresholds, deferring to a budget the file declares for itself (`skills/_shared/references/declared-budget.md`), and every structural-split decision. Point to the skill for any number and for the split decision, because a second copy here is what drifts.
+⚠️ **This agent owns no target length, no budget, and no split decision, for either artifact.** `condense`'s procedure for that artifact is the single source of truth: default thresholds, deferring to a budget the file declares for itself (`skills/_shared/references/declared-budget.md`), and every structural-split decision. Point to the skill for any number and for the split decision, because a second copy here is what drifts.
 
 1. **First** — run the normal prune (steps 1-5 below): staleness and duplication, verified against the live repo. That is this agent's whole lane.
 2. **Then**, if the doc still reads as oversized after the prune, invoke **`Skill(condense)`** and let it judge, since it picks the procedure by file. Content that is live, verified and non-duplicate stays, even when a number you inferred says it is too long.
@@ -77,7 +77,7 @@ Walk through every section and classify each entry, using the table for your bra
 - **The two tool-field namespaces** — a skill's `allowed-tools:` only pre-approves, an agent's `tools:` genuinely restricts, and `disallowed-tools`/`disallowedTools` differ in spelling by surface
 - **Version Bumping table** — both file paths, exact field names
 
-**Task-doc branch — never remove** (structural invariants owned by `condense`; read them there as well):
+**Task-doc branch — never remove** (structural invariants owned by `condense`'s `references/task-doc.md`; read them there as well):
 - **A required section's heading**, even when you empty it — `Task Status`, `Bugs Fixed`, `Critical Gotchas`, `Next Steps` keep their heading and take a pointer row instead of being deleted. ⚠️ **Highest-risk difference between branches**: CLAUDE.md deletes sections freely, so a deleted heading is invisible afterward — on a task doc it silently stops the index showing open work.
 - **A MADR block's structure, and `Rejected` above all** — never flatten a Problem/Decision/Rejected/Consequences block to a table row, never touch `Rejected`. Demotion happens only via `templates.md`'s demotion rule, never as a pruning step.
 - **The `<!--LLM-CONTEXT-->` header block** — routing metadata, not content.
@@ -118,7 +118,7 @@ Walk through every section and classify each entry, using the table for your bra
 
 ### 3. Verify before deleting
 
-This liveness check is the agent's distinctive value, and neither condense skill does it. Items 1–3 run per entry, before removing it; item 4 runs once per file, before the first edit:
+This liveness check is the agent's distinctive value, and `condense` does not do it. Items 1–3 run per entry, before removing it; item 4 runs once per file, before the first edit:
 
 1. **Grep the repo for the entry's key terms** — confirm the referenced thing still exists or has been resolved. Branch the targets: **CLAUDE.md** → `skills/`, `commands/`. **Task doc** → the files, classes, routes, columns and config keys its rows name; a row is stale once its referent is *demonstrably* gone, and an old-reading row whose referent exists stays.
 2. **Ask the litmus question** — CLAUDE.md: "Would removing this cause Claude to write an incorrect skill/command OR spend extra time looking up multiple files?" Task doc: "Would removing this cause a future session to act incorrectly or redo settled work?" If yes → **keep it**

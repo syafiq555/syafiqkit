@@ -11,7 +11,7 @@ Sentence-level condensation ("is this restatement or a distinct rule?") is a jud
 ## Draft
 
 Rewrite the file (inline, or via a delegated `haiku` agent):
-- Delegating → `Skill(skill: "syafiqkit:haiku")`, naming the target file and which skill's checklist governs the cut (`condense`) in the prompt.
+- Delegating → `Skill(skill: "syafiqkit:haiku")`, naming the target file and which checklist governs the cut (`condense`'s `references/claude-md.md` or `references/task-doc.md`, or the calling skill's own) in the prompt.
 - What to remove or compress comes from the skill's own cut/keep checklist
 - Hard constraint: what the doc/skill does (a policy, a default, a table's meaning) stays fixed and only how densely it's stated changes, so the draft's moves are reword/collapse/relocate/delete-per-checklist only
 - Every number, count, version, and named quantity goes across verbatim, as written, because a recomputed, rounded or "helpfully" continued sequence still looks right while being wrong.

@@ -113,7 +113,7 @@ A closed gotcha with nothing worth promoting goes outright rather than surviving
 
 #### 4b. Task-doc branch
 
-**Staleness is the whole job on this branch.** Cutting a section, collapsing a narrative or demoting an entry is `condense`'s call, and in its `references/task-doc.md` `## What Gets Cut vs. What Stays` and `## Section-by-Section Rules` cover those cases. This agent's share is the rows whose referent has demonstrably ceased to exist.
+**Staleness is the whole job on this branch.** Cutting a section, collapsing a narrative or demoting an entry is `condense`'s call, and `## What Gets Cut vs. What Stays` and `## Section-by-Section Rules` in its `references/task-doc.md` cover those cases. This agent's share is the rows whose referent has demonstrably ceased to exist.
 
 | Type | Action |
 |------|--------|
@@ -124,7 +124,7 @@ A closed gotcha with nothing worth promoting goes outright rather than surviving
 
 ### 5. Verify before deleting
 
-An entry comes out only after these checks, run per entry (the liveness check is this agent's distinct value, and neither condense skill does it):
+An entry comes out only after these checks, run per entry (the liveness check is this agent's distinct value, and `condense` does not do it):
 
 - **Whether what it describes is still there.** Grep its key terms to learn whether the pattern, file or behaviour exists or has been resolved. Targets: **CLAUDE.md** → the source tree; **task doc** → the files, classes, routes, columns and config keys its rows name. Staleness means the referent is *demonstrably* gone, so an old-reading row whose referent exists stays.
 - **The answer to the litmus question.** CLAUDE.md: "Would removing this cause Claude to write incorrect code OR spend extra time looking up multiple files?" Task doc: "Would removing this cause a future session to act incorrectly or redo settled work?" If yes → **keep it**

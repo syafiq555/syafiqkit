@@ -6,7 +6,7 @@ Read this first, then open the folder whose row matches your question.
 |---|---|
 | `agent-architecture/` | How generated project agents (`.claude/agents/*.md`) inherit conventions, delegate to sibling skills and get invoked, and how the plugin hands work to cheaper or parallel agents |
 | `design-intake/` | How design, still and motion skills work out what the user wants before building (say the goal back, picture options, few questions); open-ended "what should we build" is the `brainstorming` skill |
-| `doc-condensation/` | Why and how docs get shorter: density against overconstraint, `condense-claude-md`, `condense-task-doc`, `unhobble-instructions`, and their verifier defects |
+| `doc-condensation/` | Why and how docs get shorter: density against overconstraint, `condense`, `unhobble-instructions`, and their verifier defects |
 | `doc-routing/` | How a session finds and reads task docs and CLAUDE.md companions (domain index, layered reading, `doc_contract.py`, the `--companions` check) |
 | `doc-to-md/` | Converting Word, PDF, scans and photos to Markdown, including the Apple Vision OCR path |
 | `external-guidance/` | Judging a vendor article, blog post or audit report claim by claim against this plugin's measured evidence, and the record of each evaluation |
@@ -25,7 +25,7 @@ Read this first, then open the folder whose row matches your question.
 - **Shrinking docs against reading docs:** cutting, splitting or pruning a doc is `doc-condensation/`; how a session finds and opens it is `doc-routing/`.
 - **MADR format against condensing a doc into MADR:** what the format is and how skills treat it is `madr-structure/`; running a condense pass that produces it is `doc-condensation/`.
 - **Where a rule lives against how it is worded:** which loading moment (hook, ruleset, reference) owns a rule is `doc-routing/`; whether the rule is too rigid is `doc-condensation/`. What `hooks/RULESET.md` itself says and how sessions follow it is `output-style-hook/`, even when the rule is about doc routing.
-- **Splitting a companion against checking it:** how `condense-claude-md` splits a CLAUDE.md and when it writes `Not here:` lines is `doc-condensation/`; the `--companions` check and the pointer contract it enforces are `doc-routing/`.
+- **Splitting a companion against checking it:** how `condense` splits a CLAUDE.md and when it writes `Not here:` lines is `doc-condensation/`; the `--companions` check and the pointer contract it enforces are `doc-routing/`.
 - **The mod's doc pane against finding docs:** the `/task-docs` pane and what it shows is `mod/`; how a session picks and reads a task doc (`read-summary`, `unblock`, the domain index) is `doc-routing/`.
 - **Hooks:** the SessionStart ruleset is `output-style-hook/`; the mod's own hooks and panes are `mod/`; unattended launchd checks are `headless-watch/`.
 - **Agents:** the shape of generated project agents is `agent-architecture/`; spawning haiku or other cheap agents from a skill is also `agent-architecture/`; reviewing a skill's workflow is `skill-authoring/`.

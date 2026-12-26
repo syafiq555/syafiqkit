@@ -28,7 +28,7 @@ The plugin's core doc set: `docs/PRD.md` (Shape Up pitch plus standard PRD secti
 | ARCHITECTURE uses arc42 | Serves several audiences; the plugin's real subject is when an instruction reaches a reader, which sections 4 and 6 carry |
 | PRD keeps metrics and roadmap as `[TBD]` headings | Repo records no targets or dates; silent omission would hide the gap |
 | Essentials cites rules by heading name, never number or count | Insertions would silently stale numeric citations |
-| Tags `[SOURCED]`/`[INFERRED]`/`[TBD]` are protected from pruners | They are the only record of what is derived; `condense-*` and `claude-md-pruner` read them as unverified markers |
+| Tags `[SOURCED]`/`[INFERRED]`/`[TBD]` are protected from pruners | They are the only record of what is derived; `condense` and `claude-md-pruner` read them as unverified markers |
 | Exact skill counts omitted | Decay on the next commit; `ls skills` re-derives |
 | Essentials is a set of extracts of `CLAUDE.md` rules; `CLAUDE.md` wins | Two homes for a rule will drift. Accepted because essentials must be readable whole by an agent about to edit; mitigated by a header line in essentials and a clause in the `CLAUDE.md` index saying a changed rule changes its extract |
 | Placing a rule is a §8 judgement; renumbering and reload-trigger-test stay in essentials | They pass essentials' own admission test (one line, silent) and §8 is not read before an edit; restored after product review, reversible |

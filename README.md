@@ -70,7 +70,7 @@ It draws nothing in the VS Code panel or `claude -p`. It runs with your permissi
 | Read a task doc before answering or building | `/read-summary <path>` |
 | See what you can do now, what's blocked and on whom, checked against git, tracker and chat | `/unblock` |
 | Hand work off to a new or parallel session | `/continue-session` |
-| Shrink a CLAUDE.md or task doc, or split one over 300 lines or with a decisions file over 40 KB | `/condense` |
+| Shrink a CLAUDE.md or task doc, or split a task doc over 300 lines or with a decisions file over 40 KB | `/condense` |
 | Tidy any living doc in one go (restructure, shorten, drop over-strict rules) | `/refresh-instructions` |
 | Merge overlapping task docs | `/merge-task-docs` (with no domain named it looks across every domain first) |
 | Write or update a task doc | `/task-summary` — `/write-summary` and `/update-summary` are the same skill under other names |

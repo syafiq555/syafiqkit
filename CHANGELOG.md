@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.613.1
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**If a project of yours has a `claude-md-pruner` agent, run `/agent-setup` there and commit the result.** Agents made before 1.613.0 still call `condense-claude-md` and `condense-task-doc`, which no longer exist. `/condense` replaced both.
+
+**`/condense` with nothing named now finds the oversized files itself**, and treats rules files, command files and `AGENTS.md` as instruction files.
+
 ## 1.613.0
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

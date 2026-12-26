@@ -1,6 +1,6 @@
 # Condense CLAUDE.md files
 
-The procedure for a `CLAUDE.md`, a `CLAUDE.local.md`, a companion or a skill file. Reached from 📖 `../SKILL.md`.
+The procedure for a `CLAUDE.md`, a `CLAUDE.local.md`, a companion, a skill or its references, or an agent or rules file. Reached from 📖 `../SKILL.md`.
 
 Fewest tokens that keep the same or better meaning (📖 `../../_shared/references/writing-style.md`). Aim for a two-minute read, judged once nothing load-bearing left with the bytes.
 
@@ -89,7 +89,7 @@ A pass is finished when no line still holds narration, repetition or a movable i
 
 ⚠️ **"Moved to a companion" is the claim most worth disbelieving.** Deleted and relocated rows leave the same shrunken source; only the destination, which nobody re-opens, shows the difference. Measured 2026-09-01: a 46KB condense claimed thirteen rules moved; the companion held zero and they existed nowhere in the tree. What settles it is a distinctive token per row, taken *before* dispatching (a symbol, constant or measured figure, e.g. `CATEGORY_ORDER`, `landed_house`), and a sweep of the whole tree for that list afterward, since a rule can land in a *different* companion than claimed.
 
-⚠️ **After a split, `grep -c` each moved row against both files.** Copy-without-delete leaves orphans that survive invisibly: the pointer looks right and only the byte count disagrees. A split (not an in-place restructure) also owes every check in 📖 `../../_shared/references/verifying-a-relocation.md`: a `../../` link whose depth stopped resolving, a documented glob that no longer covers, a destination file nothing points at, and the walk of 3 to 5 real reader tasks by a fresh agent, since resolving pointers can still miss a reader's moment (§ Every pointer resolves and no reader's question reaches the rule).
+⚠️ **After a split, `grep -c` each moved row against both files.** Copy-without-delete leaves orphans that survive invisibly: the pointer looks right and only the byte count disagrees. A split (not an in-place restructure) also owes every check in 📖 `../../_shared/references/verifying-a-relocation.md`: a `../` link whose depth stopped resolving, a documented glob that no longer covers, a destination file nothing points at, and the walk of 3 to 5 real reader tasks by a fresh agent, since resolving pointers can still miss a reader's moment (§ Every pointer resolves and no reader's question reaches the rule).
 
 ⚠️ **A pointer's CONDITION is content.** Merging a list of `📖`s onto one line looks like good shrinking: it deletes every condition and keeps every path, so validity checks pass. A pointer is opened only when its condition says so. Measured 2026-09-11: eleven companions collapsed to one bullet-separated line, four dropped outright, and agents would never read any of them. So each pointer keeps its trigger. Several sharing a section fit a table keyed on the MOMENT (`before you change a <title> or any JSON-LD → read the SEO companion`), whose lead line states the deferral fact (the companion waits for its condition), so the next pass reads the shape as deliberate rather than as verbosity to squeeze.
 
