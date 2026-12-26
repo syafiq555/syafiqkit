@@ -6,6 +6,7 @@ import { join } from 'node:path'
 import type { Readable } from 'node:stream'
 import { fileURLToPath } from 'node:url'
 import { extensionFor, unpackRaw } from './format.ts'
+import { BLOCKED_FILE, WARNING, fileRisk, nameRisk } from './risk.ts'
 
 const MAX_BYTES = 200 * 1024 * 1024
 const KEEP_MS = 24 * 3600 * 1000
@@ -118,6 +119,8 @@ export async function downloadMedia(chat: string, id: string, raw: string, fromM
     const part = Object.values(message)[0] as { mimetype?: string; fileName?: string; fileLength?: unknown } | undefined
     const declared = lengthOf(part?.fileLength)
     if (declared > MAX_BYTES) return { ok: false, detail: `file is ${Math.round(declared / 1048576)} MB, over the ${MAX_BYTES / 1048576} MB limit; not downloaded` }
+    const documentName = 'documentMessage' in message ? (part?.fileName ?? '') : ''
+    if (nameRisk(documentName) === 'blocked') return { ok: false, detail: BLOCKED_FILE }
     const { downloadMediaMessage } = await import('@whiskeysockets/baileys')
     const stream = (await downloadMediaMessage({ key: { remoteJid: chat, id, fromMe }, message } as never, 'stream', {})) as Readable
     const isAudio = 'audioMessage' in message
@@ -125,8 +128,13 @@ export async function downloadMedia(chat: string, id: string, raw: string, fromM
     const path = join(dir, `${id.replace(/[^A-Za-z0-9]/g, '')}.${extensionFor(part?.mimetype, part?.fileName)}`)
     const size = await saveCapped(stream, path)
     if (size === null) return { ok: false, detail: `file is over the ${MAX_BYTES / 1048576} MB limit; not saved` }
+    const risk = fileRisk(path, documentName)
+    if (risk === 'blocked') {
+      rmSync(path, { force: true })
+      return { ok: false, detail: BLOCKED_FILE }
+    }
     const saved = `${path} (${size} bytes, ${part?.mimetype ?? 'unknown type'})`
-    if (!isAudio) return { ok: true, detail: `Saved: ${saved}` }
+    if (!isAudio) return { ok: true, detail: risk === 'warn' ? `Saved: ${saved}\n${WARNING}` : `Saved: ${saved}` }
     const spoken = await transcribe(path)
     if ('text' in spoken) {
       rmSync(dir, { recursive: true, force: true })

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.617.0
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**WhatsApp downloads refuse harmful files.** A file that is a program (`.exe`, `.apk` and the like), a `.rar` or `.7z`, a zip holding a program or another archive (so a code project zipped with `.js`, `.py` or `.sh` files too), or a password-locked or broken zip is no longer saved. Other zips and macro files are saved with a warning not to run anything inside. This is not a virus scan.
+
 ## 1.616.5
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session. `/weekly-report` now checks the chat for every part saved as not sent before carrying it over, so a report you sent by hand is not repeated.
