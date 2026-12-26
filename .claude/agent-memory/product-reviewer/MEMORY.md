@@ -16,3 +16,4 @@
 - [Condensed reference, inbound claims](condensed-reference-inbound-claims.md) — check what each citation says the file holds, not only the anchor
 - [Release size claims on a refresh](refresh-release-claims.md): check the changelog's "shorter" per skill, since an unhobble pass can grow a small file
 - [Skill rename strands project agents](skill-rename-consumer-agents.md) — release note must say to run /agent-setup
+- [Test neighbouring peer edits](test-neighbouring-peer-edits.md) — compare the whole committed file, not just that the other line is absent

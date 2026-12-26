@@ -50,12 +50,10 @@ Two habits close it. **Read a baseline without moving anything**, since `git sho
 
 ## When a peer's hunk sits inside a file you are committing {#peer-hunk-in-your-file}
 
-**A pathspec scopes FILES, not hunks.** `git commit -- <file>` takes the whole worktree copy, so a peer's in-flight key in a shared locale file, CHANGELOG or doc paragraph ships under your message. `git show --name-only` cannot reveal it either — the file list is exactly what you intended. Build the commit from a private index, which leaves the shared one alone. The script does it: `../../commit/scripts/commit-own.py`.
+**A pathspec scopes FILES, not hunks.** `git commit -- <file>` takes the whole worktree copy, so a peer's in-flight key in a shared locale file, CHANGELOG or doc paragraph ships under your message. `git show --name-only` cannot reveal it either — the file list is exactly what you intended. `../../commit/scripts/commit-own.py` (needs `python3`, else `python` or `py -3`) builds the commit from a private index, which leaves the shared one alone. Run it inside the repo that holds the files.
 
-1. Put the patch and the message file in a folder of your own (`mktemp -d`), since another session using the same `/tmp` name overwrites them. `git diff HEAD -- <shared files> > <folder>/own.patch`, then delete the hunks that are not yours from the patch. Hunk line counts are recounted, so deleting whole lines of a `+` block is safe too.
-2. `python3 <commit skill>/scripts/commit-own.py -F <message file> --patch <folder>/own.patch --add <files that are wholly yours> --dry-run` prints the commit: every hunk in it should be yours.
-3. The same command without `--dry-run` commits, then brings the shared index up to date for those paths, keeping what a peer had staged. Exit 2 names a path it could not update: a peer's next bare commit would revert your change there, so tell them.
+1. `python3 <commit skill>/scripts/commit-own.py --copy <shared paths>` writes the last committed version of each into a new folder and prints `<path>=<copy>`. Apply your changes, and only yours, to each copy with the Edit tool, and put the commit message in that folder too.
+2. `python3 <commit skill>/scripts/commit-own.py -F <message file> --content <path>=<copy> --add <files that are wholly yours> --dry-run` prints the commit: every line in it should be yours.
+3. The same command without `--dry-run` commits. Exit 2 means the commit landed and something needs a look, named in the output: a hook added to the commit, your lines missing from the working file, or a path whose shared-index entry it left alone. Never reset such a path, since that drops what the other session staged. Exit 1 means nothing was committed; a copy refused as older than the last commit is made again with `--copy`.
 
 `--no-verify` is needed when a pre-commit hook stashes the tree (lint-staged does), since that restores the peer's files into your commit; the flag skips the hook's checks too, so run them on your paths by hand first and say so in the body.
-
-⚠️ **`git commit-tree` writes an empty commit without complaint**, where `git commit` would refuse one. When building a batch with it, hold the paths in an array (`P=(a b); git add -- "${P[@]}"`, since zsh does not word-split `$PATHS`) and move the branch only when `git write-tree` differs from `git rev-parse HEAD^{tree}`.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.615.2
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**Fixes committing only your own lines, released in 1.615.0.** When your line sat next to another session's line, `/commit` could commit the wrong content without saying so. It now builds the commit from the last committed file plus your lines only, and tells you if a commit hook added anything. If you used it on 1.615.0 or 1.615.1, read that commit's diff once.
+
 ## 1.615.1
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
