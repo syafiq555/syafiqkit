@@ -25,7 +25,7 @@ These skills accept explicit user command:
 | `posthog-replay-frames` | "What did this user see", "check the replay": one person's PostHog events, then screenshots of the shared replay at the moments they point to (typed only) |
 | `done` | Post-task cleanup orchestrator |
 | `quick-done` | Fast cleanup for sessions known to be small and low-risk |
-| `full-done` | Special cases: design skills with research, `done`, then `refresh-instructions` on the docs it touched; `ship` in the arguments also deploys (typed only) |
+| `full-done` | Special cases: design skills with research, then `done`; `ship` in the arguments also deploys (typed only) |
 | `scope-doc` | A client's requirements become a detailed Word scope for a quotation, with a client copy and an internal hours version (typed only) |
 | `read-summary` | Read task docs or project CLAUDE.md before answering, investigating or implementing |
 | `unblock` | "What can I do now / what's blocked / what's left" across a project: items sorted into can-do, waiting and decisions, checked against git, tracker and chat, with unchecked sources named; stale doc lines reported, not edited. Builds the can-do list on a go |

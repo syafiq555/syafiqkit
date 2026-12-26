@@ -14,7 +14,7 @@ Mechanics live in `syafiqkit:haiku`.
 
 | Condition | Action |
 |---|---|
-| File is already well-structured AND tight, and nobody asked for a full pass | `unhobble-instructions` alone, deep form (📖 `references/process-details.md#deep-pass-3-brief`): the least a run owes, since skipping every pass is a failed run. A user or caller asking for a full pass (`full-done` does) gets all three |
+| File is already well-structured AND tight, and nobody asked for a full pass | `unhobble-instructions` alone, deep form (📖 `references/process-details.md#deep-pass-3-brief`): the least a run owes, since skipping every pass is a failed run. A user or caller asking for a full pass gets all three |
 | File is bloated OR misordered | All three |
 | File is already a pointer router (always-loaded `CLAUDE.md`) | Its movable mass shows whether a pass has much to move, so measure that first (📖 `references/before-pass-1.md#router-floor`) |
 | File is structured but density unknown | Bytes per line (`wc -c` ÷ `wc -l`): 120–150 or more is a cue to condense, not a verdict |

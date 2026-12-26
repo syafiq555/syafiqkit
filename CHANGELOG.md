@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.616.0
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**`/full-done` no longer runs a refresh of your docs.** It is now the design pass, then `/done`, plus `/ship` when you type `ship`. To tidy docs, type `/refresh-instructions` yourself.
+
 ## 1.615.5
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
