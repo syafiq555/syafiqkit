@@ -133,6 +133,9 @@ Earlier session records: [reader-task walk and prior sessions](decisions/verific
 
 ## Next Steps {#next-steps}
 
+- [ ] Run `/refresh-instructions` on `skills/condense/` (the user, 26/12/2026: "later need to refresh agian"). The 26/12/2026 merge of `condense-claude-md` and `condense-task-doc` moved both procedures into `references/claude-md.md` and `references/task-doc.md` with their wording unchanged.
+- [ ] "condense this task doc" and "this current.md is massive, trim it down" reached no skill in 5 of 5 Haiku runs each, before and after the merge (26/12/2026, `trigger-ab.sh`).
+
 **Re-measure a row before planning against it, and put the date of the measurement in the row** (why: the "deferred backlog row" trap in Critical Gotchas).
 
 **Older contradictions found by the 26/12/2026 reviews, unfixed**

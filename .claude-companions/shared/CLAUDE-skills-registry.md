@@ -70,8 +70,7 @@ These skills accept explicit user command:
 | `setup-project-docs` | Core doc set (PRD, ARCHITECTURE, ARCHITECTURE-ESSENTIALS, CLAUDE/AGENTS), greenfield or by archaeology |
 | `ci-ssh-deploy-timeout` | A CI deploy failing at SSH connect but passing on re-run → rule out the allowlist, add connect-only retry (typed only) |
 | `update-claude-docs` | Capture a lesson into a CLAUDE.md (the bare call), or create, rewrite or condense one |
-| `condense-task-doc` | Condense a bloated task doc; splits over 300 lines or a decisions file over 40 KB |
-| `condense-claude-md` | Condense a bloated CLAUDE.md; removes excess |
+| `condense` | Condense a bloated CLAUDE.md or task doc; splits a task doc over 300 lines or a decisions file over 40 KB |
 | `agent-setup` | Create or refresh a project's agents (`code-reviewer`, `product-reviewer`, others) from templates, or when one misfires |
 | `haiku` | Run a task or skill on haiku agents, then verify the result |
 | `unhobble-instructions` | Audit and rewrite a SKILL.md, agent or CLAUDE.md for overconstraint. The lens is judgement vs constraint, not length |

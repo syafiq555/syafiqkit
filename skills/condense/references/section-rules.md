@@ -1,6 +1,6 @@
 # Section-by-Section Condensation Rules
 
-Per-section lookup for `condense-task-doc`, not a start-to-finish read; the cut/keep policy and Process live in SKILL.md.
+Per-section lookup for `condense`, not a start-to-finish read; the cut/keep policy and Process live in task-doc.md.
 
 | Section | Rule |
 |---------|------|
@@ -10,7 +10,7 @@ Per-section lookup for `condense-task-doc`, not a start-to-finish read; the cut/
 | `## Critical Gotchas` | A row that passes the keep-test stays, its cells sized by task-summary's row rule: about three sentences for a Gotcha, past that its own subsection (`../../task-summary/references/templates.md` § Sentence Style). |
 | `## Key Technical Decisions` | A simple table-row decision stays one row, WHY in ≤1 sentence. MADR-style blocks (Problem/Decision/Rejected/Consequences/Status) stay blocks during condensation, since a table row loses the "why we rejected X" record. A block shrinks in this order: Consequences (the one fact not already elsewhere, or nothing if it is a cross-reference) → Problem (1 sentence) → Decision's implementation bullets (file/symbol names only) → Rejected stays as written (shortest field, structurally irreplaceable). Every step keeps the reasons, rejected options, quotes, figures, dates and names. Demotion to a table row comes from `templates.md`'s demotion rule (settled + unrevisited), outside generic condensing. |
 | `## Last Session` | One line of current state for one session, overwritten in place (`doc_contract.py` warns past two). In a contested doc the section stays as it is, since it may be a peer's (`../../_shared/references/contested-doc-sections.md`). A cut bullet's still-load-bearing fact goes into its typed section first (a Decision, Gotcha or Next Steps row). **Count the dated blocks under the heading as well as the newest one's bullets**: sessions append a block above the last, silently making a changelog. With more than one, each block's load-bearing facts move to their typed sections and the rest goes, subject to the contested rule. "Covered elsewhere" holds once each fact's distinctive phrase greps in the section said to hold it. Measured 2026-10-01: five blocks were deleted on that claim, and four non-derivable gotchas they held were in no other doc. |
-| `## Next Steps` | Completed items go and each remaining one is just the action. A flat or date-grouped list is regrouped by KIND of work on sight (`../../task-summary/references/templates.md` "Next Steps"). Removing done items is the whole shrink: open items stay listed in the index, outside the line budget (SKILL.md step 8, which also covers a backlog past the 40 KB mark). |
+| `## Next Steps` | Completed items go and each remaining one is just the action. A flat or date-grouped list is regrouped by KIND of work on sight (`../../task-summary/references/templates.md` "Next Steps"). Removing done items is the whole shrink: open items stay listed in the index, outside the line budget (task-doc.md step 8, which also covers a backlog past the 40 KB mark). |
 | `## Investigation <date>` sections | A finished condense has none: fold the content into Bugs Fixed rows and delete the section. |
 | `## Files` | A living map: ~10-15 key files, **bare filenames in one list per repo/layer**. Grouping by feature, ADR or bug number, or annotating what each file does, turns it into a changelog wearing a Files header, and the file→decision mapping already lives in the ADR file and Bugs Fixed. |
 | `## Task Status` | A table whose every status duplicates a Bugs Fixed row or an ADR routing-table entry ("see Bugs Fixed", "see ADR-19") has failed the keep-test, so it becomes a short paragraph: what's merged-live vs branch-pending, plus any deploy blockers. A row keeps its own line only when it states a fact found NOWHERE else (a specific verification gap, a blocking dependency). |
@@ -21,19 +21,19 @@ A sweep for `§ <moved heading>` pointers misses links citing moved content as "
 
 ## Decisions file over 40 KB
 
-Judge each file alone: condense what is superseded or repeated, split the rest by topic into sibling `decisions/*.md` files routed from `current.md`, or both. A source capture follows SKILL.md step 8 instead. Moved text goes word for word, so count headings and table rows before and after to see that it all arrived. Pointers still aim at the old file until re-aimed, so grep every mention of its path (`grep -rn "<file>.md" tasks/ docs/`; see Inbound links after a split above).
+Judge each file alone: condense what is superseded or repeated, split the rest by topic into sibling `decisions/*.md` files routed from `current.md`, or both. A source capture follows task-doc.md step 8 instead. Moved text goes word for word, so count headings and table rows before and after to see that it all arrived. Pointers still aim at the old file until re-aimed, so grep every mention of its path (`grep -rn "<file>.md" tasks/ docs/`; see Inbound links after a split above).
 
 ## Non-task-doc living docs
 
-For a CLAUDE.local.md, a runbook or any target with no MADR structure and no `decisions/*.md` sibling, still large after condensing relative to "loads every session": the MADR split doesn't apply, but the file can still split along a companion axis, by `condense-claude-md`'s Lever #2 test (📖 `../../condense-claude-md/references/split-decision-tree.md`, which generalizes beyond CLAUDE.md). A **routine choice** stays inline. A **symptom-indexed** section (a gotcha table, a debug recipe, infra internals consulted only during an incident) that a companion directory the file already cites could hold is a split candidate. The burden is on not splitting, so a symptom-indexed section that stays resident comes with the reason.
+For a CLAUDE.local.md, a runbook or any target with no MADR structure and no `decisions/*.md` sibling, still large after condensing relative to "loads every session": the MADR split doesn't apply, but the file can still split along a companion axis, by `condense`'s Lever #2 test (📖 `../../condense/references/split-decision-tree.md`, which generalizes beyond CLAUDE.md). A **routine choice** stays inline. A **symptom-indexed** section (a gotcha table, a debug recipe, infra internals consulted only during an incident) that a companion directory the file already cites could hold is a split candidate. The burden is on not splitting, so a symptom-indexed section that stays resident comes with the reason.
 
 ## MADR split
 
-For SKILL.md step 8's split of Key Technical Decisions into `decisions/<theme>.md` (📖 `../../task-summary/references/templates.md#theme-file` for each theme file's shape): a split MOVES a `### D-` block, its text byte-for-byte, because retyping it is a rewrite (a script keyed on the `### D-<slug>` heading through the next `###`/`##` heading is the safe instrument). A sourced research section moves the same way. The move is proven when every `### D-` heading greps once in the set and distinctive phrases from the new files grep in the source. A split also breaks routes into the moved content, so finish with 📖 `../../_shared/references/verifying-a-relocation.md`, its reader-task walk included (§ Every pointer resolves and no reader's question reaches the rule).
+For task-doc.md step 8's split of Key Technical Decisions into `decisions/<theme>.md` (📖 `../../task-summary/references/templates.md#theme-file` for each theme file's shape): a split MOVES a `### D-` block, its text byte-for-byte, because retyping it is a rewrite (a script keyed on the `### D-<slug>` heading through the next `###`/`##` heading is the safe instrument). A sourced research section moves the same way. The move is proven when every `### D-` heading greps once in the set and distinctive phrases from the new files grep in the source. A split also breaks routes into the moved content, so finish with 📖 `../../_shared/references/verifying-a-relocation.md`, its reader-task walk included (§ Every pointer resolves and no reader's question reaches the rule).
 
-## Worked incidents (moved from SKILL.md)
+## Worked incidents (moved from task-doc.md)
 
-The incidents and reasoning behind SKILL.md's rules; read when a rule is in doubt.
+The incidents and reasoning behind task-doc.md's rules; read when a rule is in doubt.
 
 ### Derivable facts: companions and the 2026-09-25 flake rate
 
@@ -75,7 +75,7 @@ A block may be tightened sentence by sentence against its own text (the user's c
 
 ### Source captures
 
-The capture rules are in SKILL.md step 8; this is the reasoning and the outline wiring.
+The capture rules are in task-doc.md step 8; this is the reasoning and the outline wiring.
 
 A verbatim copy's wording is the deliverable, and it stays whole at any size because the next revision is regenerated over the one file and diffed (`doc-to-md`). Measured 2026-10-02: a condense pass told that every client figure must survive still cut a 265-line client-sources capture by 43 lines, dropping supplier names, line-level workbook errors and verbatim WhatsApp wording, and had to be reverted whole.
 

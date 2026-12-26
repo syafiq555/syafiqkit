@@ -1,6 +1,6 @@
 # Prose-vs-Value Split: Within-Row Content-Type Lever
 
-A split (`SKILL.md` `#split-decision`) moves whole rows out by frequency. This lever instead splits a single high-frequency row or paragraph by content type, when it has a low-reasoning tail.
+A split (`claude-md.md` `#split-decision`) moves whole rows out by frequency. This lever instead splits a single high-frequency row or paragraph by content type, when it has a low-reasoning tail.
 
 ## When this applies
 

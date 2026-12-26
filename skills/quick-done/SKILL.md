@@ -27,7 +27,7 @@ Once Step 1 has finished (the two doc skills are sequential), hand the task doc 
 Each domain it wrote to should then pass `python3 -I ${CLAUDE_SKILL_DIR}/../task-summary/scripts/doc_contract.py tasks/<domain>`, which checks Quick Start size, both anchors, the `not here:` line, the 40 KB budget and one index row per folder (a folder created, renamed or removed this session included). An error or warning in a doc this session wrote is yours to clear before the Output, by its kind:
 
 - Anchors, `not here:`, links and index rows go through `task-summary`.
-- A size one (Quick Start or 40 KB) needs `condense-task-doc`, which sits outside quick-done, so either tell the user `/done` fits better or run that skill on the one doc.
+- A size one (Quick Start or 40 KB) needs `condense`, which sits outside quick-done, so either tell the user `/done` fits better or run that skill on the one doc.
 - A "no CLAUDE.md index" warning on a domain this session wrote into is your debt too, paid by building the index from `task-summary`'s recipe.
 
 An error or warning in a doc nobody touched this session goes in the Output as legacy. A task doc named by the project's `.claude/syafiqkit.json` `taskDocs` (one file outside `tasks/`) has no checker, so `wc -lc` is how you see its size (📖 `../_shared/references/task-doc-setting.md`).

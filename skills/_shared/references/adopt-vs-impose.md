@@ -1,6 +1,6 @@
 # Enforcing House Style on a CLAUDE.md
 
-Referenced by the skills that rewrite an existing CLAUDE.md — `update-claude-docs` (Create, Rewrite, Capture) and `condense-claude-md`. Apply before the first structural edit.
+Referenced by the skills that rewrite an existing CLAUDE.md — `update-claude-docs` (Create, Rewrite, Capture) and `condense`. Apply before the first structural edit.
 
 ## The rule
 

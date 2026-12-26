@@ -1,16 +1,10 @@
----
-name: condense-claude-md
-description: >
-  Shrink a bloated CLAUDE.md: strip verbose WHY columns, discoverable content and redundant tables. Use
-  whenever a CLAUDE file has grown past about 200 lines or 40KB, even if they never say "condense".
-  Phrases: "condense", "shrink", "trim", "make CLAUDE.md shorter". Removes excess only; it does not add content.
----
+# Condense CLAUDE.md files
 
-# Condense CLAUDE.md
+The procedure for a `CLAUDE.md`, a `CLAUDE.local.md`, a companion or a skill file. Reached from 📖 `../SKILL.md`.
 
-Fewest tokens that keep the same or better meaning (📖 `../_shared/references/writing-style.md`). Aim for a two-minute read, judged once nothing load-bearing left with the bytes.
+Fewest tokens that keep the same or better meaning (📖 `../../_shared/references/writing-style.md`). Aim for a two-minute read, judged once nothing load-bearing left with the bytes.
 
-**This skill owns CLAUDE.md size policy, thresholds and split decisions alike,** so no other skill or agent carries its own number. `claude-md-pruner` delegates staleness and duplication here; `condense-task-doc` owns task docs on the same principle.
+**This file owns CLAUDE.md size policy, thresholds and split decisions alike,** so no other skill or agent carries its own number. `claude-md-pruner` delegates staleness and duplication here; `task-doc.md` owns task docs on the same principle.
 
 ## First output: the section table {#section-table}
 
@@ -24,11 +18,11 @@ Fewest tokens that keep the same or better meaning (📖 `../_shared/references/
 
 **Trigger: over 200 lines or 40KB** (40,960 bytes) for root CLAUDE.md and every `CLAUDE.local.md`. The local file is appended to CLAUDE.md and loads every session, so "overage expected" is no reason to skip it: on 2026-10-19 a pass declined a 418-line / 55 KB local file, the user rejected that, and the fix was a router of about 230 lines, still over and due another trim toward 200, with verbatim moves into the gitignored `.claude-companions/local/` (credentials can follow). Subdirectory CLAUDE.md layers have more slack, same logic. A pre-existing `.claude-companions/<shared|local>/CLAUDE-*.md` is a condense target too, so a bare invocation runs `Glob .claude-companions/**/*.md` alongside `**/CLAUDE.md`. A skill's `references/*.md` that a run reads first is a target like any CLAUDE.md.
 
-**40 KB is a trigger and no more. A condense has no landing figure: it cuts until the next cut would remove a fact a future session acts on, then stops wherever that is** (the user, 20/11/2026: "Should always go with no budget"). What keeps the file small afterwards is an intake rule written into it (new incidents go to the companion owning the topic; the file takes one principle line and a pointer): a target number reads as a floor, and a file condensed to just under it is back over within days (a global CLAUDE.md at ~39.5 KB was over 40 KB again on 23/10, 27/10 and 06/11/2026). The same holds for a budget the file declares itself (📖 `../_shared/references/declared-budget.md`).
+**40 KB is a trigger and no more. A condense has no landing figure: it cuts until the next cut would remove a fact a future session acts on, then stops wherever that is** (the user, 20/11/2026: "Should always go with no budget"). What keeps the file small afterwards is an intake rule written into it (new incidents go to the companion owning the topic; the file takes one principle line and a pointer): a target number reads as a floor, and a file condensed to just under it is back over within days (a global CLAUDE.md at ~39.5 KB was over 40 KB again on 23/10, 27/10 and 06/11/2026). The same holds for a budget the file declares itself (📖 `../../_shared/references/declared-budget.md`).
 
 ## Before You Start {#ownership-gate}
 
-**This rewrites whole files, and a pass destroys a peer's uncommitted work unrecoverably, so check ownership before bytes reach disk** (unenforced). Identify any live peer first (📖 `../_shared/references/cross-session-messaging.md`), then judge by diff content (📖 `../_shared/references/diff-ownership.md`): a dirty file is a baseline, not a blocker, and a live peer's uncommitted work is what stops the rewrite. Check here: this skill is reached directly, via `haiku` and via `claude-md-pruner`'s handoff, so no caller's check covers it.
+**This rewrites whole files, and a pass destroys a peer's uncommitted work unrecoverably, so check ownership before bytes reach disk** (unenforced). Identify any live peer first (📖 `../../_shared/references/cross-session-messaging.md`), then judge by diff content (📖 `../../_shared/references/diff-ownership.md`): a dirty file is a baseline, not a blocker, and a live peer's uncommitted work is what stops the rewrite. Check here: this skill is reached directly, via `haiku` and via `claude-md-pruner`'s handoff, so no caller's check covers it.
 
 ## Judgment Framework {#judgment}
 
@@ -54,7 +48,7 @@ Size is the first test, not the only one: a file can be under budget yet wrong. 
 
 A dense file under budget restructures in place, with `{#anchor}` subsections grouped by reader-search axis (where they are when the symptom hits), not subsystem. A section whose entries share no reader (headings would make sensible separate filenames) splits. The section table above settles this ahead of compressing (a `refresh-instructions` run settles it before its Pass 1).
 
-A split producing multiple companions is index-based by default: a thin router names which sibling answers which symptom. A split or new companion whose topic overlaps an existing one gives both a `Not here: <topic> → <file>` line under their opening line: the split is the moment both topics are known. 📖 `references/split-decision-tree.md` (lever selection, index-file shape, pointer requirements).
+A split producing multiple companions is index-based by default: a thin router names which sibling answers which symptom. A split or new companion whose topic overlaps an existing one gives both a `Not here: <topic> → <file>` line under their opening line: the split is the moment both topics are known. 📖 `split-decision-tree.md` (lever selection, index-file shape, pointer requirements).
 
 ### Compression: In-Place {#compress-in-place}
 
@@ -69,7 +63,7 @@ These conversions are house style and apply everywhere:
 
 Collapsing `Symptom | Cause | Fix` to prose is legitimate when clearer, provided the greppable specifics in Cause cells survive (exception class, exact expression, `See <Class>` pointer). Kept columns hold their names, since a rename breaks positional `awk` checks.
 
-The house-style opinion is what this plugin holds correct (📖 `../_shared/references/adopt-vs-impose.md`). Prose rules read better as bullet lists than as tables, with the rule leading and context after: "Use `&&` not `||` for idempotency", not "When checking conditions, prefer…".
+The house-style opinion is what this plugin holds correct (📖 `../../_shared/references/adopt-vs-impose.md`). Prose rules read better as bullet lists than as tables, with the rule leading and context after: "Use `&&` not `||` for idempotency", not "When checking conditions, prefer…".
 
 ## Hard Rules
 
@@ -81,21 +75,21 @@ The house-style opinion is what this plugin holds correct (📖 `../_shared/refe
 
 ## Verification {#verify}
 
-**The report rests on 📖 `../_shared/references/two-tier-condense.md` § Verify, read and run first:** a separate pass of old against new, reading for a rule whose scope or force changed, because one dropped word can widen a rule while every heading, anchor and pointer still matches. A count is not proof that nothing was lost.
+**The report rests on 📖 `../../_shared/references/two-tier-condense.md` § Verify, read and run first:** a separate pass of old against new, reading for a rule whose scope or force changed, because one dropped word can widen a rule while every heading, anchor and pointer still matches. A count is not proof that nothing was lost.
 
 Every run reports both `wc -l` and `wc -c`, before and after. A line drop with bytes flat means content moved, not deleted. The figures say how much to account for, the content when to stop: a byte drop past ~10% means content left (name where it went), and past ~33%, name the rules judged non-essential and why. A cut that crosses either figure carries on while narration or movable stories remain (20/11/2026: two condense runs stopped at 9.6% and 8.4%, citing the ~10% line, on files still at 240 and 342 of 200 lines). If an extraction went to a companion or subdir, that destination should have grown by roughly what the source lost: shrink on both sides means content went nowhere.
 
 For table rows, `comm -23` the first columns of old and new (`awk -F'|' '{print $2}'`) and account for each hit in the diff. A verbatim split is verified on whole lines too (OLD is the pre-split file, NEW_FILES every file the text moved into): run `comm -23 <(grep -v '^[[:space:]]*$' OLD | sort -u) <(cat NEW_FILES | grep -v '^[[:space:]]*$' | sort -u)` until every line it lists is one you edited on purpose, since any other is content that did not arrive.
 
-A split, cut or move touching a pointer, anchor or companion can cost a pointer its file or `{#anchor}`, or a companion its last pointer, so `python3 -I ${CLAUDE_SKILL_DIR}/../task-summary/scripts/doc_contract.py --companions <root CLAUDE.md>` runs clean ahead of the report.
+A split, cut or move touching a pointer, anchor or companion can cost a pointer its file or `{#anchor}`, or a companion its last pointer, so the companion check in `../SKILL.md` § Commands runs clean ahead of the report.
 
-A pass is finished when no line still holds narration, repetition or a movable incident story, and the report names the stop by its reason ("every remaining line carries a fact"). A file still over 200 lines or 40KB after compressing splits, with no question to the user about what to cut (file organization needs no permission when it improves what loads when, 📖 `../refresh-instructions/references/reorganize.md#reorganize`; the split judgement is in `#split-decision`); look at both budgets, since a file can clear one and miss the other. When growth is the diagnosis, give headroom in days rather than bytes, since days say how soon the file is over again: "6KB left, ~4 days at observed rate" (history: `git log --format='%h %ad %s' --date=short -N -- <file>`).
+A pass is finished when no line still holds narration, repetition or a movable incident story, and the report names the stop by its reason ("every remaining line carries a fact"). A file still over 200 lines or 40KB after compressing splits, with no question to the user about what to cut (file organization needs no permission when it improves what loads when, 📖 `../../refresh-instructions/references/reorganize.md#reorganize`; the split judgement is in `#split-decision`); look at both budgets, since a file can clear one and miss the other. When growth is the diagnosis, give headroom in days rather than bytes, since days say how soon the file is over again: "6KB left, ~4 days at observed rate" (history: `git log --format='%h %ad %s' --date=short -N -- <file>`).
 
 ## Traps {#traps}
 
 ⚠️ **"Moved to a companion" is the claim most worth disbelieving.** Deleted and relocated rows leave the same shrunken source; only the destination, which nobody re-opens, shows the difference. Measured 2026-09-01: a 46KB condense claimed thirteen rules moved; the companion held zero and they existed nowhere in the tree. What settles it is a distinctive token per row, taken *before* dispatching (a symbol, constant or measured figure, e.g. `CATEGORY_ORDER`, `landed_house`), and a sweep of the whole tree for that list afterward, since a rule can land in a *different* companion than claimed.
 
-⚠️ **After a split, `grep -c` each moved row against both files.** Copy-without-delete leaves orphans that survive invisibly: the pointer looks right and only the byte count disagrees. A split (not an in-place restructure) also owes every check in 📖 `../_shared/references/verifying-a-relocation.md`: a `../` link whose depth stopped resolving, a documented glob that no longer covers, a destination file nothing points at, and the walk of 3 to 5 real reader tasks by a fresh agent, since resolving pointers can still miss a reader's moment (§ Every pointer resolves and no reader's question reaches the rule).
+⚠️ **After a split, `grep -c` each moved row against both files.** Copy-without-delete leaves orphans that survive invisibly: the pointer looks right and only the byte count disagrees. A split (not an in-place restructure) also owes every check in 📖 `../../_shared/references/verifying-a-relocation.md`: a `../../` link whose depth stopped resolving, a documented glob that no longer covers, a destination file nothing points at, and the walk of 3 to 5 real reader tasks by a fresh agent, since resolving pointers can still miss a reader's moment (§ Every pointer resolves and no reader's question reaches the rule).
 
 ⚠️ **A pointer's CONDITION is content.** Merging a list of `📖`s onto one line looks like good shrinking: it deletes every condition and keeps every path, so validity checks pass. A pointer is opened only when its condition says so. Measured 2026-09-11: eleven companions collapsed to one bullet-separated line, four dropped outright, and agents would never read any of them. So each pointer keeps its trigger. Several sharing a section fit a table keyed on the MOMENT (`before you change a <title> or any JSON-LD → read the SEO companion`), whose lead line states the deferral fact (the companion waits for its condition), so the next pass reads the shape as deliberate rather than as verbosity to squeeze.
 

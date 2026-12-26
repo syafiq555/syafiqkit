@@ -6,7 +6,7 @@ An always-loaded `CLAUDE.md` that is already a pointer router has little left to
 
 ## Decision files that are mostly records {#record-heavy-decisions}
 
-A `decisions/` file under ~40 KB that is mostly decision blocks, verbatim quotes or a meeting record reads dense by bytes per line, yet `condense-task-doc` only tightens decision sentences and keeps quotes and records whole, so run Pass 1 and 3 only and say so in the scope line. Measured 17/11/2026: condense moved under 2% across 30 such files.
+A `decisions/` file under ~40 KB that is mostly decision blocks, verbatim quotes or a meeting record reads dense by bytes per line, yet `condense` only tightens decision sentences and keeps quotes and records whole, so run Pass 1 and 3 only and say so in the scope line. Measured 17/11/2026: condense moved under 2% across 30 such files.
 
 ## Measuring table padding {#table-padding}
 
@@ -14,7 +14,7 @@ The padding in a padded table is spaces set by the widest cell, and no rewording
 
 ## Splitting before Pass 1 {#split-before-pass-1}
 
-A split is visible from the first read, in the readers each section serves. Where it suits the file, split inside this refresh by `condense-claude-md`'s split rule. A joined file is the exception: its split waits until after Pass 1 (§ Joining files). A 46 KB companion ran three passes down to 41 KB (14/11/2026); the split was knowable from the start, and condense alone could not bring it under the trigger. For a gitignored file, an ignore line naming only the source leaves `.claude-companions/local/` publishable (13/12/2026), credentials or not.
+A split is visible from the first read, in the readers each section serves. Where it suits the file, split inside this refresh by `condense`'s split rule. A joined file is the exception: its split waits until after Pass 1 (§ Joining files). A 46 KB companion ran three passes down to 41 KB (14/11/2026); the split was knowable from the start, and condense alone could not bring it under the trigger. For a gitignored file, an ignore line naming only the source leaves `.claude-companions/local/` publishable (13/12/2026), credentials or not.
 
 ## Naming the target set {#target-set}
 
@@ -32,7 +32,7 @@ A vendored skill is in scope like any other file. A later release can only merge
 ## A task-doc set {#task-doc-set}
 
 - Sequential passes across siblings are safe, since each dispatch re-reads its own file.
-- The set's total is not a condense budget: `condense-task-doc`'s thresholds apply to the index's line count and each decisions file's ~40 KB. Source captures are exempt from condensing for size; a verbatim copy, or one a script or version diff reads at its path, is exempt from splitting too and gets a generated outline, which no pass edits (regenerate it). A ≤300-line index can sit beside a 408-line, 14-ADR set, so the Pass 2 prompt names the threshold (≤300 lines, bytes grown from new ADRs) as a number to check, and the split can then fire inside the dispatch.
+- The set's total is not a condense budget: `condense`'s thresholds apply to the index's line count and each decisions file's ~40 KB. Source captures are exempt from condensing for size; a verbatim copy, or one a script or version diff reads at its path, is exempt from splitting too and gets a generated outline, which no pass edits (regenerate it). A ≤300-line index can sit beside a 408-line, 14-ADR set, so the Pass 2 prompt names the threshold (≤300 lines, bytes grown from new ADRs) as a number to check, and the split can then fire inside the dispatch.
 - A doc the project's `.claude/syafiqkit.json` `taskDocs` names is one file in its own shape, refreshed in place, measured with `wc -lc` instead of `doc_contract.py` (📖 `../../_shared/references/task-doc-setting.md`).
 - A pass that adds, renames or removes a task folder puts the domain index (`tasks/<domain>/CLAUDE.md`) in the set for its row; a domain of three or more folders with no index gets one built before Pass 1 by `task-summary`'s recipe (`../../task-summary/references/templates.md` § Building a missing index).
 

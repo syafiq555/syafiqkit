@@ -1,6 +1,6 @@
 # Deferring to a File's Own Declared Size Budget
 
-Referenced by skills and agents that judge whether a CLAUDE.md is too big (update-claude-docs, condense-claude-md, claude-md-pruner). Apply before spawning a pruner, proposing a split, or flagging an overage.
+Referenced by skills and agents that judge whether a CLAUDE.md is too big (update-claude-docs, condense, claude-md-pruner). Apply before spawning a pruner, proposing a split, or flagging an overage.
 
 **Rule:** a file's own stated budget/decision outranks the skill's default. The owner may have already closed the question you are about to re-open, so read the target before asserting a threshold.
 
@@ -25,13 +25,13 @@ These are prose signals, not a formal field — match on meaning, not an exact s
 | A declared budget | That number is the threshold. Report size against **it**; the default no longer applies |
 | Pruning/splitting recorded as decided | Report current size against the file's own budget and stop; skip the pruner spawn and the split proposal, since the question is settled |
 | Under half the **hard ceiling** (declared figure, else 350 → under 175), **and** this session added ≤5 net lines to it | Same as above — too small for a spawn to find anything. Report the size and skip the spawn |
-| Anything else, including under-ceiling-but-grown-by->5-lines | Defaults govern unchanged — ~200 soft target, 350 hard ceiling; `condense-claude-md`'s trigger is over 200 lines or 40KB |
+| Anything else, including under-ceiling-but-grown-by->5-lines | Defaults govern unchanged — ~200 soft target, 350 hard ceiling; `condense`'s trigger is over 200 lines or 40KB |
 
 ⚠️ **The floor measures against the HARD ceiling, not the soft target** (half of a soft/hard pair is 100 or 175). Skipping takes both conditions, so a file that passes the size test but grew this session still gets a real pass.
 
 ⚠️ **A declared budget suppresses the DECISION, not the MEASUREMENT.** The size is still a finding: run `wc -lc`, report the number, and flag any overage against the declared figure. A file 200 lines past its own stated 460 is over budget and gets told so, since deferring to the owner's threshold is not deferring on whether it was met.
 
-⚠️ **A declared budget decides when a condense runs and nothing about where it stops** (📖 `../../condense-claude-md/SKILL.md` Trigger paragraph).
+⚠️ **A declared budget decides when a condense runs and nothing about where it stops** (📖 `../../condense/references/claude-md.md` Trigger paragraph).
 
 ⚠️ **A budget declared *below* the default is still authoritative.** The signal is "the owner decided", not "the owner wants more room" — a file declaring ~150 is held to 150, not to 200.
 

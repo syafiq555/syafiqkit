@@ -1,13 +1,13 @@
 ---
 name: claude-md-pruner
-description: 'Prunes stale or duplicated content from this plugin''s CLAUDE.md files, task docs (current.md and decisions/) and docs/ set, checked against the repo. Use when a doc grows over sessions or reads stale, on "prune the task doc" or "is this doc stale". Not for adding content (update-claude-docs, task-summary) or reshaping (condense skills).'
+description: 'Prunes stale or duplicated content from this plugin''s CLAUDE.md files, task docs (current.md and decisions/) and docs/ set, checked against the repo. Use when a doc grows over sessions or reads stale, on "prune the task doc" or "is this doc stale". Not for adding content (update-claude-docs, task-summary) or reshaping (condense).'
 tools:
   - Glob
   - Grep
   - Read
   - Edit
   - Bash
-  - Skill  # for /read-summary task-doc discovery, and condense-claude-md when the file is genuinely bloated (not just stale)
+  - Skill  # for /read-summary task-doc discovery, and condense when the file is genuinely bloated (not just stale)
   - Agent  # lets this agent spawn Explore agents for multi-target/multi-angle sweeps (depth-3 cap applies)
 model: sonnet
 color: yellow
@@ -32,7 +32,7 @@ Read by artifact — Process step 0.5 decides which branch you are on. Always re
 
 ## Scope
 
-Living docs are **constraint documents, not changelogs**. Every line must earn its place. This agent's lane is **staleness/duplication verified against the live repo** — which files, classes, routes still exist, which sections repeat elsewhere. **Size and density verdicts belong to the condense skills** (`condense-claude-md` for CLAUDE.md, `condense-task-doc` for task docs); those skills own all thresholds, budgets, and structural splits. If a doc still reads oversized after staleness cleanup, invoke the skill for its artifact rather than inventing a size rule here.
+Living docs are **constraint documents, not changelogs**. Every line must earn its place. This agent's lane is **staleness/duplication verified against the live repo** — which files, classes, routes still exist, which sections repeat elsewhere. **Size and density verdicts belong to the `condense` skill** (one procedure for CLAUDE.md, one for task docs); it owns all thresholds, budgets, and structural splits. If a doc still reads oversized after staleness cleanup, invoke `condense` rather than inventing a size rule here.
 
 ## Process
 
@@ -41,7 +41,7 @@ Living docs are **constraint documents, not changelogs**. Every line must earn i
 ⚠️ **This agent owns no target length, no budget, and no split decision, for either artifact.** The artifact's condense skill is the single source of truth: default thresholds, deferring to a budget the file declares for itself (`skills/_shared/references/declared-budget.md`), and every structural-split decision. Point to the skill for any number and for the split decision, because a second copy here is what drifts.
 
 1. **First** — run the normal prune (steps 1-5 below): staleness and duplication, verified against the live repo. That is this agent's whole lane.
-2. **Then**, if the doc still reads as oversized after the prune, invoke the skill for its artifact and let it judge — **CLAUDE.md → `Skill(condense-claude-md)`; task doc → `Skill(condense-task-doc)`**. Content that is live, verified and non-duplicate stays, even when a number you inferred says it is too long.
+2. **Then**, if the doc still reads as oversized after the prune, invoke **`Skill(condense)`** and let it judge, since it picks the procedure by file. Content that is live, verified and non-duplicate stays, even when a number you inferred says it is too long.
 3. **Report honestly** — state before/after sizes and hand the size verdict to the skill.
 
 ### 0.5 Detect the artifact — before classifying anything
@@ -77,7 +77,7 @@ Walk through every section and classify each entry, using the table for your bra
 - **The two tool-field namespaces** — a skill's `allowed-tools:` only pre-approves, an agent's `tools:` genuinely restricts, and `disallowed-tools`/`disallowedTools` differ in spelling by surface
 - **Version Bumping table** — both file paths, exact field names
 
-**Task-doc branch — never remove** (structural invariants owned by `condense-task-doc`; read them there as well):
+**Task-doc branch — never remove** (structural invariants owned by `condense`; read them there as well):
 - **A required section's heading**, even when you empty it — `Task Status`, `Bugs Fixed`, `Critical Gotchas`, `Next Steps` keep their heading and take a pointer row instead of being deleted. ⚠️ **Highest-risk difference between branches**: CLAUDE.md deletes sections freely, so a deleted heading is invisible afterward — on a task doc it silently stops the index showing open work.
 - **A MADR block's structure, and `Rejected` above all** — never flatten a Problem/Decision/Rejected/Consequences block to a table row, never touch `Rejected`. Demotion happens only via `templates.md`'s demotion rule, never as a pruning step.
 - **The `<!--LLM-CONTEXT-->` header block** — routing metadata, not content.
@@ -104,17 +104,17 @@ Walk through every section and classify each entry, using the table for your bra
 
 #### 2b. Task-doc branch
 
-⚠️ **`condense-task-doc` owns the cut/keep policy — read it, don't restate it.** Its `## What Gets Cut vs. What Stays` and `## Section-by-Section Rules` are canonical. Your job is the *staleness* subset: rows whose referenced thing no longer exists. Classify against these, then verify every candidate under step 3 before deleting.
+⚠️ **`condense`'s `references/task-doc.md` owns the cut/keep policy — read it, don't restate it.** Its `## What Gets Cut vs. What Stays` and `## Section-by-Section Rules` are canonical. Your job is the *staleness* subset: rows whose referenced thing no longer exists. Classify against these, then verify every candidate under step 3 before deleting.
 
 | Classification | Action |
 |----------------|--------|
 | **Row referencing a file/class/route/config that no longer exists** | The core staleness case. Verify per step 3, delete if gone |
 | **Completed `## Next Steps` item** | Delete the item; the heading stays (see NEVER-remove) |
-| **Investigation narrative / incident-log section / process history** | `condense-task-doc`'s cut rules apply — collapse per that skill's rule |
+| **Investigation narrative / incident-log section / process history** | `condense`'s cut rules apply — collapse per that skill's rule |
 | **Historical metric or a stale list of row/order IDs** | Same — that skill's rules govern |
-| **`Bugs Fixed` row duplicating a `Critical Gotchas` entry** | Collapse per `condense-task-doc`'s Section-by-section rule for `## Bugs Fixed`, since a second copy of the collapse form drifts |
+| **`Bugs Fixed` row duplicating a `Critical Gotchas` entry** | Collapse per `condense`'s Section-by-section rule for `## Bugs Fixed`, since a second copy of the collapse form drifts |
 | **Fact duplicated across the index and a `decisions/*.md` sibling** | Keep one canonical statement, leave a pointer at the others. Sweeping the SET is what finds these |
-| **Active constraint / counter-intuitive gotcha / current-state fact** | Keep — the keep-test lives in `condense-task-doc` § The Underlying Principle |
+| **Active constraint / counter-intuitive gotcha / current-state fact** | Keep — the keep-test lives in `condense`'s `references/task-doc.md` § The Underlying Principle |
 
 ### 3. Verify before deleting
 
@@ -143,7 +143,7 @@ For each removal, state what was removed and why. For anything borderline that w
 
 ## Gotcha condensation — CLAUDE.md branch only
 
-⚠️ Task-doc branch: gotcha handling is `condense-task-doc`'s `## Critical Gotchas` rule, not this section. Apply the ❌/✅ promotion below to CLAUDE.md files, since that shape is a CLAUDE.md convention.
+⚠️ Task-doc branch: gotcha handling is `condense`'s `## Critical Gotchas` rule, not this section. Apply the ❌/✅ promotion below to CLAUDE.md files, since that shape is a CLAUDE.md convention.
 
 When a gotcha row is mature and well-understood, it can be **promoted** (not deleted):
 - Symptom/Cause/Fix → ❌/✅ Critical Rule (drop symptom/cause, keep only the ✅ action)

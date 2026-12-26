@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.613.0
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**`/condense-claude-md` and `/condense-task-doc` are now one command, `/condense`.** It reads which kind of file you gave it and follows that file's rules, which are unchanged. The two old names no longer exist, so type `/condense` and update any note or script of yours that names them.
+
 ## 1.612.0
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

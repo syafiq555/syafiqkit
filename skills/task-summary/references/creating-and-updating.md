@@ -18,7 +18,7 @@ On a normal (uncontested) update the overwrite can take live facts with it, so *
 
 ### Last Session
 
-Each dated block stacked above the last stays accurate, so nothing looks wrong as the section becomes a changelog. If dated blocks already exist, facts from older ones belong in a typed section or nowhere. Renaming the old block `## Previous Session` is the same failure, since it duplicates a heading the moment a prior session did the same. In an inherited stack, blocks a peer wrote are their record (📖 `../../_shared/references/contested-doc-sections.md` governs), so what collapses is your own block and theirs stay. A long stack that is entirely yours goes to `condense-task-doc`'s row-existence pass rather than a hand-rolled cut.
+Each dated block stacked above the last stays accurate, so nothing looks wrong as the section becomes a changelog. If dated blocks already exist, facts from older ones belong in a typed section or nowhere. Renaming the old block `## Previous Session` is the same failure, since it duplicates a heading the moment a prior session did the same. In an inherited stack, blocks a peer wrote are their record (📖 `../../_shared/references/contested-doc-sections.md` governs), so what collapses is your own block and theirs stay. A long stack that is entirely yours goes to `condense`'s row-existence pass rather than a hand-rolled cut.
 
 ### Gap-Check and Structure-Check
 

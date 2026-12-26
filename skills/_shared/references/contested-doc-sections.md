@@ -1,6 +1,6 @@
 # Writing a Task Doc Another Session Owns
 
-Referenced by skills that overwrite `current.md` sections (task-summary, condense-task-doc, merge-task-docs). It matters before any Quick Start rewrite or Last Session overwrite, since either can write over another session's lines.
+Referenced by skills that overwrite `current.md` sections (task-summary, condense, merge-task-docs). It matters before any Quick Start rewrite or Last Session overwrite, since either can write over another session's lines.
 
 **Detection is `diff-ownership.md`'s job** — settle ownership by diff CONTENT rather than status plane. This file covers only what to do once a doc comes back contested.
 

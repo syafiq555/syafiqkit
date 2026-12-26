@@ -41,7 +41,7 @@ Seven agents with distinct responsibilities:
 | **code-reviewer** | Hunts bugs, security issues, convention violations. Reads task doc and gathers all changes before reviewing. | None (read-only) | Make changes; assume task intent without reading the doc | sonnet |
 | **code-simplifier** | DRY, clarity, consistency, dead code cleanup. Applies Rule of Three. | Application files only | Venture beyond three instances; edit if only one use exists | sonnet |
 | **product-reviewer** | Product lead doing business analysis and design review: catches missing journeys and dead ends, the rules a *working* journey gets wrong (an action live against a state that forbids it, rows a user can't tell apart before a merge, a request a stranger can spam, a capability one party has and its counterpart doesn't), and what the screen leads with. Reads task doc (intent) + built code; recommends, never implements. | None (read-only) | Make changes; assume intent without reading the task doc; report clean because the journeys traced | sonnet |
-| **claude-md-pruner** | Prunes CLAUDE.md + `tasks/**` task docs for staleness. Preserves reference tables, mappings, required headings, MADR blocks. | CLAUDE.md + task docs only | Size-policy decisions (`condense-claude-md`/`condense-task-doc`); deletion of documented rows; removal of NEVER-remove content | sonnet |
+| **claude-md-pruner** | Prunes CLAUDE.md + `tasks/**` task docs for staleness. Preserves reference tables, mappings, required headings, MADR blocks. | CLAUDE.md + task docs only | Size-policy decisions (`condense`); deletion of documented rows; removal of NEVER-remove content | sonnet |
 
 **Why seven**: 📖 `references/agent-setup-rationale.md` § Why seven, when a seventh is proposed or one is removed.
 

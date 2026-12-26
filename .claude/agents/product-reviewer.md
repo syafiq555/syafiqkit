@@ -105,7 +105,7 @@ Run this on every workflow that *passed* the trace above. These are the misses a
 
 **Who can trigger this, when, and what must precede it?** Name the precondition the workflow assumes and check something enforces it rather than merely expecting it. A destructive skill reachable by direct `Skill()` call as well as by dispatch has two entry points and usually one guard — and the guard sits on the path somebody happened to be looking at.
 
-**Does the counterpart need this too?** A rule given to one skill is a question about its siblings. Where `condense-claude-md` gains a check that `condense-task-doc` also needs, the absence is invisible in the diff, and a sweep shaped like the change that prompted it will not find the sibling.
+**Does the counterpart need this too?** A rule given to one skill is a question about its siblings. Where `condense`'s CLAUDE.md procedure gains a check that its task-doc procedure also needs, the absence is invisible in the diff, and a sweep shaped like the change that prompted it will not find the sibling.
 
 **Is the target of this step unambiguous?** A step naming "the doc" against a set of an index plus `decisions/*.md` siblings does not say which, or whether it means all of them. Any instruction whose object isn't determined by what the session is looking at is a finding.
 

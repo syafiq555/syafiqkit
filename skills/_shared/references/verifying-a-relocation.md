@@ -1,6 +1,6 @@
 # Verifying a Relocation
 
-Referenced by skills whose passes MOVE content out of a file rather than only rewriting it in place (`unhobble-instructions`, `condense-claude-md`, `condense-task-doc`, and `haiku` when it dispatches any of them). Read it once the split has landed, so the pass is not reported clean while its routes are still untested.
+Referenced by skills whose passes MOVE content out of a file rather than only rewriting it in place (`unhobble-instructions`, `condense`, and `haiku` when it dispatches any of them). Read it once the split has landed, so the pass is not reported clean while its routes are still untested.
 
 **A relocation's correctness is a property of its pointers, not its prose.** A file can read perfectly, preserve every fact, and still have severed every route into itself: each shape below survives a full read of the resulting file.
 

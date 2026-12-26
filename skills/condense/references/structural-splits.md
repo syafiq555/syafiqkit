@@ -1,6 +1,6 @@
 # Structural Splits: Subdir, Task Doc, Companion
 
-`condense-claude-md`'s structural splits, reached only when a file is **over** its budget (`../../_shared/references/declared-budget.md`) and compression alone has not closed the gap. An under-budget file splits *in place*: `### ` subsections with `{#anchor}`s, every row inline, no new file (layer-named files and sections with no shared reader split anyway: `SKILL.md` `#split-decision`).
+`condense`'s structural splits, reached only when a file is **over** its budget (`../../_shared/references/declared-budget.md`) and compression alone has not closed the gap. An under-budget file splits *in place*: `### ` subsections with `{#anchor}`s, every row inline, no new file (layer-named files and sections with no shared reader split anyway: `claude-md.md` `#split-decision`).
 
 > **Size budget: ~10KB, not the ~6KB prose-reference default (owner decision).** A reader reaching this file already holds an over-budget file, and a reader who must open a second file to find the lever they need is worse off than one reading a long table, so the whole decision tree stays in one file. Splitting this file was evaluated and **declined**; both questions stay settled. The measurement still runs against 10KB, with any real overage reported: a declared budget suppresses the decision, not the measurement.
 

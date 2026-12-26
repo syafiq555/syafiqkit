@@ -104,4 +104,4 @@ When the user asked to fix a client tracker row or a tester's Fail, only that ro
 
 `skill-limits.py --changed` (from the repo root, with this skill's base directory) prints the Commit row's skill lines: each skill it reports OVER (past the 5,000 tokens kept after compaction, or a description past 1,536 characters), "may be over" or "long" (a listed description past 350), plus its closing skill-listing total when that says OVER. Its fix: move rare branches into `references/`, or install tiktoken for an exact count.
 
-CLAUDE.md check: `wc -l -c` on each `CLAUDE.md` and `CLAUDE.local.md` in the commits this ship pushes, in every repo, skills folder or not. A file past 200 lines or 40 KB is `condense-claude-md`'s trigger; the fix is `/condense-claude-md <file>`.
+CLAUDE.md check: `wc -l -c` on each `CLAUDE.md` and `CLAUDE.local.md` in the commits this ship pushes, in every repo, skills folder or not. A file past 200 lines or 40 KB is `condense`'s trigger; the fix is `/condense <file>`.

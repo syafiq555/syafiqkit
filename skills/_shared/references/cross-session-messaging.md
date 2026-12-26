@@ -1,6 +1,6 @@
 # Knowing a Peer Session Exists Before You Write
 
-Referenced by skills that write files another session might be writing too (read-summary, task-summary, update-claude-docs, condense-task-doc, merge-task-docs, update-plugin, done, quick-done). It belongs at the start of a session, since by the time a collision surfaces the overwrite has happened.
+Referenced by skills that write files another session might be writing too (read-summary, task-summary, update-claude-docs, condense, merge-task-docs, update-plugin, done, quick-done). It belongs at the start of a session, since by the time a collision surfaces the overwrite has happened.
 
 Two Claude sessions on one project overwrite each other silently. `diff-ownership.md` and `contested-doc-sections.md` handle this after the fact, reading the peer's bytes out of `git status`, so a peer who is mid-edit or holding changes in memory is invisible to them.
 

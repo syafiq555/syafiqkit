@@ -4,7 +4,7 @@ description: >
   Rewrite an instruction file (SKILL.md, agent, CLAUDE.md, reference): rules moved to where they
   apply, rigid steps made judgement. Use whenever a file grows rigid, even if it reads like a
   manual. Phrases: "unhobble X", "is this skill overconstrained", "this file has too many rules".
-  Plain trimming is condense-claude-md.
+  Plain trimming is condense.
 ---
 
 # Unhobble Instructions
@@ -19,7 +19,7 @@ This pass judges whether a file trains readers to reason or to reach for instrum
 
 ## What This Is Not
 
-- Not a condensing pass (`condense-claude-md`/`condense-task-doc` own byte reduction and splits). A file you touched stays a condense target, since "already looked at these" is the reasoning that skips them. A target with companions is condensed as a set, the named file and its companions alike.
+- Not a condensing pass (`condense` own byte reduction and splits). A file you touched stays a condense target, since "already looked at these" is the reasoning that skips them. A target with companions is condensed as a set, the named file and its companions alike.
 - Not a correctness review: a correct rule can have the wrong shape, and `code-reviewer` catches what this doesn't.
 - Not the default when a rewrite feels large, nor a one-time fix: it is for a file that has accumulated, one patched worst case at a time, enforcement machinery judgement would have covered.
 
@@ -88,7 +88,7 @@ Verification later checks against two things from before the first edit, so make
 
 A revert to the last commit also discards whatever uncommitted passes or other sessions left in the file, and `Edit` refuses a stale anchor where a whole-file `Write` silently overwrites, so the rewrite goes in as a series of `Edit`s, even when it touches many rules. A full `Write` suits a file whose uncommitted diff is entirely your own, once copied aside, and a brief that says `Edit` only rules it out (story in verifying.md).
 
-Settle a companion's clustering before writing it, since retrofitting moves every body twice; headings recognisable as the source's section names mean it was not decided. `${CLAUDE_SKILL_DIR}/references/routing-content.md` has the symptom-index shape; `../condense-claude-md/references/structural-splits.md` (§Location) has the clustering method and the global-`~/.claude` path exception.
+Settle a companion's clustering before writing it, since retrofitting moves every body twice; headings recognisable as the source's section names mean it was not decided. `${CLAUDE_SKILL_DIR}/references/routing-content.md` has the symptom-index shape; `../condense/references/structural-splits.md` (§Location) has the clustering method and the global-`~/.claude` path exception.
 
 A named companion that doesn't exist means the content is deleted, whatever the summary claims, and reads as thorough routing because grep "finds" the pointer. So when moving content to a companion, write the destination first and cut from the source after, since cutting now against a companion "ready to split" later is a deletion.
 

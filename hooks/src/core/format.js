@@ -403,7 +403,7 @@ export function decisionLabel(file) {
 
 export function decisionFileRequest(doc, file, verb, ask) {
   return haikuRequest(
-    'condense-task-doc',
+    'condense',
     file.path,
     ' to ' +
       verb +
@@ -421,7 +421,7 @@ export function splitRequest(doc, file) {
     doc,
     file,
     'split',
-    ' by topic into smaller decisions files. First grep the repo for the file name in scripts, builds and CI, and read the index for "one file" or "one commit per version": if anything reads it at that path, do not split it, and generate a section outline beside it instead: with the generator the index names if it names one, otherwise condense-task-doc\'s scripts/doc_outline.py (its source-capture rule). Otherwise move the text word for word and count its headings and table rows before and after, make current.md the router that says which file holds what, and repoint every link to the old file.',
+    ' by topic into smaller decisions files. First grep the repo for the file name in scripts, builds and CI, and read the index for "one file" or "one commit per version": if anything reads it at that path, do not split it, and generate a section outline beside it instead: with the generator the index names if it names one, otherwise condense\'s scripts/doc_outline.py (its source-capture rule). Otherwise move the text word for word and count its headings and table rows before and after, make current.md the router that says which file holds what, and repoint every link to the old file.',
   )
 }
 
@@ -430,13 +430,13 @@ export function condenseFileRequest(doc, file) {
     doc,
     file,
     'condense',
-    ' in place. Remove superseded and repeated text, and keep every decision, figure, name and quoted line. If the file is the only copy of an outside source (a spec, a transcript, client notes), do not cut it: only remove repeats, and split it if it is over 40 KB, unless a script or version diff reads it as one file (grep the repo for the file name in scripts, builds and CI first; if anything reads it, keep it whole with a generated outline, condense-task-doc\'s scripts/doc_outline.py). If it is still over 40 KB afterwards, say so.',
+    ' in place. Remove superseded and repeated text, and keep every decision, figure, name and quoted line. If the file is the only copy of an outside source (a spec, a transcript, client notes), do not cut it: only remove repeats, and split it if it is over 40 KB, unless a script or version diff reads it as one file (grep the repo for the file name in scripts, builds and CI first; if anything reads it, keep it whole with a generated outline, condense\'s scripts/doc_outline.py). If it is still over 40 KB afterwards, say so.',
   )
 }
 
 export function flatTaskDocShrinkRequest(doc) {
   return (
-    'Use the condense-task-doc skill on ' +
+    'Use the condense skill on ' +
     doc.path +
     '. ' +
     (typeof doc.lines === 'number' && doc.lines > TASK_DOC_MAX_LINES
@@ -464,7 +464,7 @@ export function taskDocShrinkRequest(doc) {
       (stale.length
         ? 'The outline of ' +
           stale.map(decisionLabel).join(', ') +
-          ' looks older than the file: regenerate it with the generator the index names, otherwise condense-task-doc\'s scripts/doc_outline.py, and run its --check. '
+          ' looks older than the file: regenerate it with the generator the index names, otherwise condense\'s scripts/doc_outline.py, and run its --check. '
         : '')
     : ''
   return (
@@ -474,7 +474,7 @@ export function taskDocShrinkRequest(doc) {
     (sizes.length ? 'Over the limit: ' + sizes.join('; ') + '. ' : '') +
     keptNote +
     (sizes.length
-      ? 'For each oversized file, judge what fits: condense it, split it by topic with current.md as the router, condense then split, or a better structure. Before splitting, grep the repo for each file name in scripts, builds and CI: a file that a script or version diff reads at its path stays whole with a generated outline beside it (condense-task-doc\'s scripts/doc_outline.py). If you see a better way than these, propose it before changing anything. Keep every decision, figure, name and quote, and move text between files word for word. '
+      ? 'For each oversized file, judge what fits: condense it, split it by topic with current.md as the router, condense then split, or a better structure. Before splitting, grep the repo for each file name in scripts, builds and CI: a file that a script or version diff reads at its path stays whole with a generated outline beside it (condense\'s scripts/doc_outline.py). If you see a better way than these, propose it before changing anything. Keep every decision, figure, name and quote, and move text between files word for word. '
       : stale.length
         ? ''
         : 'Nothing else is over the limit, so change nothing and say so. ') +
@@ -483,5 +483,5 @@ export function taskDocShrinkRequest(doc) {
 }
 
 export function shrinkRequest(doc) {
-  return isInstructionFile(doc) ? haikuRequest('condense-claude-md', doc.path, '.') : taskDocShrinkRequest(doc)
+  return isInstructionFile(doc) ? haikuRequest('condense', doc.path, '.') : taskDocShrinkRequest(doc)
 }

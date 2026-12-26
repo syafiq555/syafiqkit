@@ -34,11 +34,11 @@ On a task-doc set, settle each file's shape before its Pass 1 prompt: index, the
 - New folder per pass: split files copied into the pre-condense folder overwrote the one baseline Pass 3 needed (17/11/2026).
 - Session-named snapshot folder: a shared `/tmp/refresh-<date>/` once fed an agent another session's files as its baseline (28/11/2026).
 - Verified facts to every pass: a Pass 1 agent called a live feature "switched off" (04/11/2026).
-- Saying the uncommitted diff is the earlier pass's: a `condense-claude-md` agent stopped on Pass 1's restructure and wrote nothing (04/11/2026).
+- Saying the uncommitted diff is the earlier pass's: a `condense` agent stopped on Pass 1's restructure and wrote nothing (04/11/2026).
 
 ## Pass 2 (condense) prompts {#pass-2}
 
-`condense-task-doc` on the type table's last row ("any other living doc") is deliberate: its keep-test is facts-based, not file-type-based (would losing this make a future session act incorrectly?), so it covers spec siblings and docs without templated headings (📖 `../../condense-task-doc/`).
+`condense` on the type table's last row ("any other living doc") is deliberate: its keep-test is facts-based, not file-type-based (would losing this make a future session act incorrectly?), so it covers spec siblings and docs without templated headings (📖 `../../condense/`).
 
 - A byte target or size figure becomes the floor, so the prompt carries none (§ Budget figures).
 - Over its line limit, a file gets its split authorised up front, as many new sibling files by reader as it takes, since a brief that allows one sibling or in-file cuts gets back "a split needs your approval" at the limit (28/11/2026: four of five over-limit files did). A 📖 pointer added beside a body that stays is not a move; the line count decides.

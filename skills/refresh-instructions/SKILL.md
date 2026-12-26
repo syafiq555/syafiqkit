@@ -30,13 +30,13 @@ Splitting a gitignored file (a `CLAUDE.local.md`) can publish what was private: 
 
 | Target | Pass 1 (restructure) | Pass 2 (condense) | Pass 3 (unhobble) |
 |---|---|---|---|
-| `CLAUDE.md` | `update-claude-docs` (rewrite) | `condense-claude-md` | `unhobble-instructions` |
-| Task doc index (`current.md`) | `task-summary` (Full Template) | `condense-task-doc` | `unhobble-instructions` |
-| Task doc theme file (`decisions/*.md`) | `task-summary` (theme-file shape per `templates.md#theme-file`) | `condense-task-doc` | `unhobble-instructions` |
-| Project doc set (`docs/PRD.md`, `ARCHITECTURE.md`, `ARCHITECTURE-ESSENTIALS.md`) | `setup-project-docs` (update) | `condense-task-doc` | `unhobble-instructions` |
-| CLAUDE.md companion (`.claude-companions/**/*.md`) | `update-claude-docs` (rewrite, symptom-router shape) | `condense-claude-md` | `unhobble-instructions` |
-| Skill or agent file (`SKILL.md`, its `references/*.md`, a module entry file, `.claude/agents/*.md`) | `update-claude-docs` (rewrite, own shape) | `condense-claude-md` | `unhobble-instructions` |
-| Any other living doc (README, runbook, spec sibling) | about one task or feature: `task-summary`; else `update-claude-docs` (rewrite, own shape) | `condense-task-doc` | `unhobble-instructions` |
+| `CLAUDE.md` | `update-claude-docs` (rewrite) | `condense` | `unhobble-instructions` |
+| Task doc index (`current.md`) | `task-summary` (Full Template) | `condense` | `unhobble-instructions` |
+| Task doc theme file (`decisions/*.md`) | `task-summary` (theme-file shape per `templates.md#theme-file`) | `condense` | `unhobble-instructions` |
+| Project doc set (`docs/PRD.md`, `ARCHITECTURE.md`, `ARCHITECTURE-ESSENTIALS.md`) | `setup-project-docs` (update) | `condense` | `unhobble-instructions` |
+| CLAUDE.md companion (`.claude-companions/**/*.md`) | `update-claude-docs` (rewrite, symptom-router shape) | `condense` | `unhobble-instructions` |
+| Skill or agent file (`SKILL.md`, its `references/*.md`, a module entry file, `.claude/agents/*.md`) | `update-claude-docs` (rewrite, own shape) | `condense` | `unhobble-instructions` |
+| Any other living doc (README, runbook, spec sibling) | about one task or feature: `task-summary`; else `update-claude-docs` (rewrite, own shape) | `condense` | `unhobble-instructions` |
 
 A Pass 1 agent with no shape takes any template it finds, so settle it first for a README, runbook, design doc or task-doc set (📖 `references/process-details.md#pass-1-shape`).
 
@@ -79,7 +79,7 @@ Each prompt needs:
 - A pass agent's `commit`, `push`, `stash`, `reset`, `checkout -- .` or `clean` can publish or discard work, so the prompt's own text bans them (shared-file lists get skipped)
 - Target file type and shape (task doc index: Full Template, keeping subject headings)
 - Protected facts
-- A structural boundary for this pass: `condense-task-doc` measures row counts (deliberate deletions); `unhobble-instructions` names whether anything became a principle or left the hot path.
+- A structural boundary for this pass: `condense` measures row counts (deliberate deletions); `unhobble-instructions` names whether anything became a principle or left the hot path.
 - Moving text into an existing file by blind append duplicates it, so the agent reads the destination first and, where the rule is there, points at it and drops the source copy.
 - Your verified current-state facts, for every pass (1 included) and parallel agent, since a restructure rewrites status lines too. Re-check results land on a dated record as one status section dated today; per-row cells bloat it. An over-budget file that comes out larger is a failed pass.
 - From Pass 2 on, a sentence saying the uncommitted diff is the earlier pass's output, so an agent does not mistake it for a peer's and stop.

@@ -70,13 +70,12 @@ It draws nothing in the VS Code panel or `claude -p`. It runs with your permissi
 | Read a task doc before answering or building | `/read-summary <path>` |
 | See what you can do now, what's blocked and on whom, checked against git, tracker and chat | `/unblock` |
 | Hand work off to a new or parallel session | `/continue-session` |
-| Shrink a task doc, or split one over 300 lines or with a decisions file over 40 KB | `/condense-task-doc` |
-| Shrink a CLAUDE.md | `/condense-claude-md` |
+| Shrink a CLAUDE.md or task doc, or split one over 300 lines or with a decisions file over 40 KB | `/condense` |
 | Tidy any living doc in one go (restructure, shorten, drop over-strict rules) | `/refresh-instructions` |
 | Merge overlapping task docs | `/merge-task-docs` (with no domain named it looks across every domain first) |
 | Write or update a task doc | `/task-summary` — `/write-summary` and `/update-summary` are the same skill under other names |
 
-Four skills can rewrite a CLAUDE.md, so pick by what you want: `/condense-claude-md` to make it shorter, `/update-claude-docs` to add a lesson or rebuild it to the house layout, `/refresh-instructions` for the full tidy, `/unhobble-instructions` when the rules read like commands and should read like judgement.
+Four skills can rewrite a CLAUDE.md, so pick by what you want: `/condense` to make it shorter, `/update-claude-docs` to add a lesson or rebuild it to the house layout, `/refresh-instructions` for the full tidy, `/unhobble-instructions` when the rules read like commands and should read like judgement.
 
 ## Skills
 
@@ -137,8 +136,7 @@ Four skills can rewrite a CLAUDE.md, so pick by what you want: `/condense-claude
 | `/haiku` | Run a task or a named skill on haiku agents instead of the current session, with a verification pass over what comes back. Also fires unnamed on brute-force work over many items (every row, case or commit), split across parallel agents |
 | `/merge-task-docs` | Find related task docs, in one domain or across all of them, and merge them, reconciling all back-references |
 | `/notes-summary` | Create, update, or read a personal session journal outside the repo |
-| `/condense-task-doc` | Aggressively condense a bloated task doc in place; a doc over 300 lines, or a decisions file over 40 KB, is split into a routing index plus smaller `decisions/` files |
-| `/condense-claude-md` | Aggressively condense a bloated CLAUDE.md file in place |
+| `/condense` | Aggressively condense a bloated CLAUDE.md or task doc in place; a task doc over 300 lines, or a decisions file over 40 KB, is split into a routing index plus smaller `decisions/` files |
 | `/unhobble-instructions` | Audit + rewrite a SKILL.md/agent/CLAUDE.md/command for overconstraint vs. genuine fact, per Anthropic's "Unhobbling Claude" framing |
 | `/refresh-instructions` | Full three-pass refresh on any living doc — CLAUDE.md, task doc, `docs/` set file, README or runbook — restructure, condense, then unhobble, each on haiku and verified in sequence |
 | `/skill-creator` | Create a new skill — place it, draft it, register it, and verify its trigger actually fires |

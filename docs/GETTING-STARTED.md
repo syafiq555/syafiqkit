@@ -79,7 +79,7 @@ Running out of context mid-task? `/continue-session` gives you a prompt to paste
 | Make a screen look or work better | `/uiux` |
 | Write a message in your own voice | `/casual-message` |
 | Post a release note or update to Google Chat | `/gchat-format` |
-| A doc got too long | `/condense-task-doc` or `/condense-claude-md` |
+| A doc got too long | `/condense` |
 
 You don't always need to type the name: most skills fire on their own when you describe the job ("wrap up", "ship it", "this page looks off").
 

@@ -103,7 +103,7 @@ Inserting a step into a numbered list with markers like `6b.` is invalid GFM and
 
 ### Writing a Shell Snippet Into a Skill Body
 
-Invoking a skill with an argument (`/syafiqkit:foo some/path`) makes the harness replace every bare dollar-zero token in that skill's body with the argument text, before the agent reads it. Fenced blocks and inline code spans get no protection, and it reaches a sentence *describing* the token as readily as a command using it. Only dollar-zero is affected; `$1`, `$2`, `$9` and friends pass through intact (verified 2026-08-14 against issue #22, which hit it in `condense-task-doc`).
+Invoking a skill with an argument (`/syafiqkit:foo some/path`) makes the harness replace every bare dollar-zero token in that skill's body with the argument text, before the agent reads it. Fenced blocks and inline code spans get no protection, and it reaches a sentence *describing* the token as readily as a command using it. Only dollar-zero is affected; `$1`, `$2`, `$9` and friends pass through intact (verified 2026-08-14 against issue #22, which hit it in `condense`).
 
 It fails silently: an `awk` whole-line capture becomes `awk '{s=some/path}'`, which awk accepts as a bare regex, so a size or line-count verdict comes back plausible and wrong rather than erroring. A shell variable captures a whole line safely — `grep -n` for line numbers, then `sed -n "${var}p"` to read the text back.
 

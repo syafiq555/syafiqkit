@@ -20,7 +20,7 @@ Density comes from what a file admits and whether a rule is inline (hot-path) or
 | Bare (no args), or after a coding session, or from `/done` Step 3 | **Capture** (default) | Scan the session → route learnings to the right CLAUDE.md layer. The rest of this file. |
 | `create <dir>` / "write a CLAUDE.md for X" / target file is missing | **Create** | Scaffold a new CLAUDE.md in house style from codebase analysis. |
 | `rewrite <file>` / "restructure to best practice" | **Rewrite** | Restructure an existing file to the canonical section layout + formatting. |
-| `condense <file>` / "shrink this CLAUDE.md" | **Condense** | Delegate to `condense-claude-md`, which already owns that procedure. |
+| `condense <file>` / "shrink this CLAUDE.md" | **Condense** | Delegate to `condense`, which already owns that procedure. |
 
 An unclear invocation reads as Capture, since `/done` depends on it. The three cold-path modes are described after Capture.
 
@@ -120,7 +120,7 @@ Agents read CLAUDE.md at runtime via Bootstrap, so a new fact usually needs no a
 
 ## 7. Measure what you wrote (every mode) {#measure}
 
-The reply reports `wc -l -c` counts for every `CLAUDE.md`, `CLAUDE.local.md` and companion this run wrote, taken after what was added, since a small follow-up fix or release adding rules is how a freshly refreshed file goes back over. For one past `condense-claude-md`'s trigger (that skill holds the figures per file kind), it says the file is over, with both figures and `/condense-claude-md <file>` as the next step; a capture leaves the cutting to that skill.
+The reply reports `wc -l -c` counts for every `CLAUDE.md`, `CLAUDE.local.md` and companion this run wrote, taken after what was added, since a small follow-up fix or release adding rules is how a freshly refreshed file goes back over. For one past `condense`'s trigger (that skill holds the figures per file kind), it says the file is over, with both figures and `/condense <file>` as the next step; a capture leaves the cutting to that skill.
 
 A run that wrote a `📖` pointer, a companion heading or a companion file also runs `python3 -I ${CLAUDE_SKILL_DIR}/../task-summary/scripts/doc_contract.py --companions <root CLAUDE.md>` and fixes its errors (a missing file or `{#anchor}`, a companion nothing points to, a duplicate or malformed anchor), plus its warnings on lines this run wrote: a heading without an anchor, or a relative companion path in the personal `~/.claude/CLAUDE.md` (a session in another project resolves it against its own folder). Older warnings are legacy, listed, not owed.
 
@@ -132,7 +132,7 @@ Cold-path modes. All three read `references/structure.md` (hierarchy, taxonomy, 
 
 - **Create**: scaffold from codebase, <200 lines.
 - **Rewrite**: restructure to canonical order, inventory-then-diff for zero rules dropped.
-- **Condense**: delegate to `syafiqkit:condense-claude-md`.
+- **Condense**: delegate to `syafiqkit:condense`.
 
 House style in `references/structure.md` applies to any CLAUDE.md this skill touches, someone else's repo included, however uniform its existing shape (uniformity shows one pass, not intent). 📖 `../_shared/references/adopt-vs-impose.md`
 

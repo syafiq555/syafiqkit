@@ -55,8 +55,8 @@ Each entry names the source section it extracts: a `CLAUDE.md` section unless a 
 ## `claude-md-pruner` keeps its name {#pruner-name}
 *Extracts: Plugin Mechanics, Design Constraints.* It prunes task docs too, and renaming it breaks silent gates in `update-claude-docs` and `agent-setup`. Its `description:` carries the real trigger surface.
 
-## Size policy lives in the condense skills only {#size-policy-home}
-*Extracts: Plugin Mechanics, Design Constraints.* `condense-claude-md` and `condense-task-doc` own thresholds. A caller may name a number as a trigger and leaves enforcement to those skills.
+## Size policy lives in the condense skill only {#size-policy-home}
+*Extracts: Plugin Mechanics, Design Constraints.* `condense`'s two procedures own thresholds. A caller may name a number as a trigger and leaves enforcement to those skills.
 
 ## `description` plus `when_to_use` share a 1,536-character cap {#description-cap}
 *Extracts: Skill and Command Structure; Mechanics, Skill and Command Structure.* The two share one cap, so a long `when_to_use` eats the description's budget. The binding limit is the shared listing budget (1% of the context window): keep each description at 350 characters or fewer and the plugin's total under 22,000 (the pre-commit hook blocks past it), or the least-used skills lose their descriptions and stop auto-firing.

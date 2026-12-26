@@ -41,7 +41,7 @@ s22	task-summary	record what we decided today in the task doc
 s23	update-claude-docs	remember this gotcha about the docker mysql host for future sessions
 s24	update-plugin	the skill fired at the wrong time, fix it in the plugin
 s25	skill-creator	i keep doing this deploy checklist by hand, make it reusable as a skill
-s26	condense-task-doc	this current.md is massive, trim it down
+s26	condense	this current.md is massive, trim it down
 s27	setup-tracker	the client keeps losing track of what they owe us, build a shared sheet for it
 s28	watch	ping me when the client writes something new on the tracker
 s29	uat-script	prepare test scenarios for the client to sign off the new module

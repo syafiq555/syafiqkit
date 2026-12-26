@@ -46,7 +46,7 @@ The literal-span check is 📖 `../../unhobble-instructions/references/verifying
 
 ## Body against description (step 8) {#body-against-description}
 
-27/10/2026: a pass made `condense-task-doc`'s body ask before a split its description calls automatic, and no byte, pointer or anchor check saw it.
+27/10/2026: a pass made `condense`'s body ask before a split its description calls automatic, and no byte, pointer or anchor check saw it.
 
 ## Re-measuring (step 9) {#re-measure}
 

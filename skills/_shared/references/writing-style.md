@@ -1,6 +1,6 @@
 # Writing Style — Shared Density Rules
 
-Referenced by multiple skills that write living docs (task-summary, notes-summary, update-claude-docs, condense-task-doc, condense-claude-md). They hold for every row/sentence you write in those docs.
+Referenced by multiple skills that write living docs (task-summary, notes-summary, update-claude-docs, condense). They hold for every row/sentence you write in those docs.
 
 | Rule | Detail |
 |------|--------|

@@ -1,6 +1,6 @@
 ---
 name: claude-md-pruner
-description: 'Prunes stale or duplicated content from CLAUDE.md files, task docs (current.md and decisions/) and a docs/ set, checked against the code. Use when a doc grows over sessions or reads stale, on "prune the task doc" or "is this doc stale". Not for adding content (update-claude-docs, task-summary) or reshaping (condense skills).'
+description: 'Prunes stale or duplicated content from CLAUDE.md files, task docs (current.md and decisions/) and a docs/ set, checked against the code. Use when a doc grows over sessions or reads stale, on "prune the task doc" or "is this doc stale". Not for adding content (update-claude-docs, task-summary) or reshaping (condense).'
 tools:
   - Glob
   - Grep
@@ -8,7 +8,7 @@ tools:
   - Edit
   - Bash
   - Agent  # lets this agent spawn Explore agents for multi-target/multi-angle sweeps (depth-3 cap applies)
-  - Skill  # for /read-summary task-doc discovery, and condense-claude-md when the file is genuinely bloated (not just stale)
+  - Skill  # for /read-summary task-doc discovery, and condense when the file is genuinely bloated (not just stale)
 model: sonnet
 color: yellow
 memory: project
@@ -78,7 +78,7 @@ These entries stay whether or not a fact appears elsewhere, so have them in mind
 - **[project-specific]**: description
 -->
 
-**Task-doc branch, what stays:** structural invariants the index needs to function. Their rationale lives in `condense-task-doc`, so honour them here rather than revisiting them.
+**Task-doc branch, what stays:** structural invariants the index needs to function. Their rationale lives in `condense`, so honour them here rather than revisiting them.
 
 - **A required section's heading**, even when emptied: `Task Status`, `Bugs Fixed`, `Critical Gotchas`, `Next Steps` keep their heading and take a pointer row. A deleted heading silently stops a split doc's index showing open work. ⚠️ **The highest-risk difference from CLAUDE.md**, which deletes sections freely: a row that would vanish a heading in step 4b goes to **Delete** → **STOP** instead.
 - **A MADR block's structure, and `Rejected` above all:** a Problem/Decision/Rejected/Consequences block keeps that shape rather than becoming a table row, and `Rejected` stays word for word, because losing it sends a later session back to options already turned down. Demoting a block belongs to `templates.md`'s demotion rule, so pruning leaves its level alone.
@@ -103,7 +103,7 @@ Classify each entry in every section with your branch's table. Task docs add the
 | Stale reference (broken file path, resolved incident) | Verify with Glob/Grep, delete if gone |
 | Duplicate (same constraint elsewhere in CLAUDE.md) | Delete the less-specific copy |
 
-A file still bloated once the stale content is gone goes to `condense-claude-md`, which owns the size decision.
+A file still bloated once the stale content is gone goes to `condense`, which owns the size decision.
 
 **Gotcha promotion (mature gotchas only):** a well-understood, clearly closed gotcha (struck through, or pointing to the commit that fixed its root cause) may collapse from Symptom/Cause/Fix to a ❌/✅ Critical Rule when the ✅ action reads self-explanatory without symptom context.
 
@@ -113,14 +113,14 @@ A closed gotcha with nothing worth promoting goes outright rather than surviving
 
 #### 4b. Task-doc branch
 
-**Staleness is the whole job on this branch.** Cutting a section, collapsing a narrative or demoting an entry is `condense-task-doc`'s call, and its `## What Gets Cut vs. What Stays` and `## Section-by-Section Rules` cover those cases. This agent's share is the rows whose referent has demonstrably ceased to exist.
+**Staleness is the whole job on this branch.** Cutting a section, collapsing a narrative or demoting an entry is `condense`'s call, and in its `references/task-doc.md` `## What Gets Cut vs. What Stays` and `## Section-by-Section Rules` cover those cases. This agent's share is the rows whose referent has demonstrably ceased to exist.
 
 | Type | Action |
 |------|--------|
 | Row referencing a file/class/route/config that no longer exists | Verify per step 5, delete if gone |
 | Completed `## Next Steps` item | Delete the item; the heading stays |
 | Fact duplicated across the index and a `decisions/*.md` sibling | Keep one canonical statement, leave a pointer elsewhere. Sweeping the SET finds these |
-| Anything else (narrative, metrics, structure) | Refer to `condense-task-doc`'s rules; leave it unpruned here |
+| Anything else (narrative, metrics, structure) | Refer to `condense`'s rules; leave it unpruned here |
 
 ### 5. Verify before deleting
 

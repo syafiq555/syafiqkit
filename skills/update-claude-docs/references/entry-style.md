@@ -12,7 +12,7 @@ The points below build on the three judgment-shaped rules in 📖 `../../_shared
 
 ## New signals → Add entry
 
-An answer of "it depends, reason about it" reads best as that reasoning in prose: 2-4 sentences stating the mechanism so the reader recognises their own situation. An answer that is a specific string the reader could not otherwise produce (an IP, an id, a credential key, an invocation meeting the non-guessable bar) takes a table row, where the exact characters can be copied. A signal mixing both (judgement plus one value) gets prose ending in a `📖 <companion> {#anchor}` pointer, with the value at that anchor (see `../../condense-claude-md/references/prose-vs-value-split.md`).
+An answer of "it depends, reason about it" reads best as that reasoning in prose: 2-4 sentences stating the mechanism so the reader recognises their own situation. An answer that is a specific string the reader could not otherwise produce (an IP, an id, a credential key, an invocation meeting the non-guessable bar) takes a table row, where the exact characters can be copied. A signal mixing both (judgement plus one value) gets prose ending in a `📖 <companion> {#anchor}` pointer, with the value at that anchor (see `../../condense/references/prose-vs-value-split.md`).
 
 ### Shape by signal type
 

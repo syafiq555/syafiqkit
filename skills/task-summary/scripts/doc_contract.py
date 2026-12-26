@@ -187,7 +187,7 @@ def check_doc(path, errors, warnings):
     inside = fenced_lines(lines)
     size = len(raw.encode('utf-8'))
     if size > DOC_BYTES:
-        errors.append(f'{path}: {size:,} bytes, over the 40 KB ({DOC_BYTES:,}-byte) budget; run condense-task-doc')
+        errors.append(f'{path}: {size:,} bytes, over the 40 KB ({DOC_BYTES:,}-byte) budget; run condense')
     body = sections(lines, inside)
     heading = find_heading(body, '## Quick Start')
     if heading is None:
@@ -224,7 +224,7 @@ def check_density(path, raw, warnings):
     size = len(raw.encode('utf-8'))
     lines = raw.count('\n') + 1
     if size >= DENSE_MIN_BYTES and size / lines > DENSE_BYTES_PER_LINE:
-        warnings.append(f'{path}: dense, {size // lines} bytes a line ({size:,} bytes in {lines} lines, over ~{DENSE_BYTES_PER_LINE}); run condense-task-doc unless it is a verbatim copy')
+        warnings.append(f'{path}: dense, {size // lines} bytes a line ({size:,} bytes in {lines} lines, over ~{DENSE_BYTES_PER_LINE}); run condense unless it is a verbatim copy')
 
 
 def check_last_session(path, body, warnings):

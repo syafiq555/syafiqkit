@@ -28,7 +28,7 @@ Enumerations: twenty rows each naming a way to have erred usually encode two or 
 
 ## Sampling bias
 
-A verdict on a sample is a claim about that sample: "well-shaped" after skimming several tables says nothing about the sections never opened. A large target invites this, and a file announcing its own recent restructure reads as already done. The question then drifts from *are these rules judgement dressed as mandate* (this pass) to *is this file big* (`condense-claude-md`).
+A verdict on a sample is a claim about that sample: "well-shaped" after skimming several tables says nothing about the sections never opened. A large target invites this, and a file announcing its own recent restructure reads as already done. The question then drifts from *are these rules judgement dressed as mandate* (this pass) to *is this file big* (`condense`).
 
 The densest file by marker count is often the healthiest and one with no markers can be badly shaped; only reading settles it. On a large file, "there are no clusters" is a guess until a conversion has been attempted on at least one table; a failed attempt is evidence.
 
