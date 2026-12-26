@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.611.3
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session. `/done` now sends the product reviewer for a change with no screen too.
+
 ## 1.611.2
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session. Fixes to 1.611.1: `/merge-task-docs` can restore gitignored docs and asks other sessions before writing over one; `/condense-task-doc` states one rule for decision records.

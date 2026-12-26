@@ -127,7 +127,7 @@ Defensive traps organized by mechanism. Full context: open the cited decision fi
 
 ## Last Session (2026-12-26)
 
-- **26/12/2026 (1.611.0, 1.611.1):** the `done` family, the doc-writing skills and their `_shared` references got a three-pass refresh, one `sonnet` manager per unit, then `/done`; not run: a headless before/after on a small model ([D-decision-records-may-be-tightened](decisions/unhobble-rule-writing.md)).
+- **26/12/2026 (1.611.0, 1.611.1):** the `done` family, the doc-writing skills and their `_shared` references got a three-pass refresh, one `sonnet` manager per unit, then `/done`; then a Haiku before/after. `/merge-task-docs`: old deleted a gitignored folder with no copy in 2 of its 4 deletions, new always copied first. `/done`: new skipped the product reviewer in 6 of 8 full runs (old 1 of 5), sent it in 5 of 5 dispatching runs once 1.611.3 named no-screen changes ([D-decision-records-may-be-tightened](decisions/unhobble-rule-writing.md)).
 
 Earlier session records: [reader-task walk and prior sessions](decisions/verification-rigor.md#session-records), [root CLAUDE.md split](decisions/structural-mechanics.md#root-claude-md-refresh), [haiku passes and the 1.599.0 unhobble](decisions/unhobble-rule-writing.md#session-records), [4,000-token sweep](decisions/skill-size-record.md#sweep-4000).
 
@@ -136,7 +136,7 @@ Earlier session records: [reader-task walk and prior sessions](decisions/verific
 **Re-measure a row before planning against it, and put the date of the measurement in the row** (why: the "deferred backlog row" trap in Critical Gotchas).
 
 **Older contradictions found by the 26/12/2026 reviews, unfixed**
-- [ ] Headless Haiku before/after of `/done`, `/task-summary` and `/merge-task-docs`: 1.610.12 against 1.611.x.
+- [ ] Headless Haiku before/after of `/task-summary` (`/done` and `/merge-task-docs` ran 26/12/2026, Last Session).
 - [ ] `task-summary/references/merge-rename.md` greps `^## D`, which misses `### D-` headings.
 - [ ] `merge-task-docs` deletes a leftover redirect stub without asking.
 - [ ] `update-plugin` sends an architecture decision to `current.md` in Steps 1-2 and to `decisions/` in Step 5.
