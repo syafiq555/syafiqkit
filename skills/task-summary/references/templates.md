@@ -2,7 +2,7 @@
 
 ## LLM-CONTEXT Block
 
-Place at the very top of `current.md`:
+It goes at the very top of `current.md`:
 
 ```markdown
 <!--LLM-CONTEXT
@@ -16,7 +16,7 @@ Last updated: [YYYY-MM-DD]
 -->
 ```
 
-> **Note**: Omit `Key files:` from LLM-CONTEXT when the doc has a `## Files` section in the body — it's redundant. Only add `Key files:` for short docs without a Files section.
+> **Note**: `Key files:` in LLM-CONTEXT repeats a `## Files` section in the body, so it belongs in short docs that have none.
 
 ### Field Guidelines
 
@@ -48,7 +48,7 @@ Related: tasks/shared/patterns.md (for shared utilities)
 
 ## Gotcha Table Format
 
-Ground gotchas in concrete symptoms: a reader holding an error string or a failing test should find the matching row. Include the error message or symptom:
+A reader holding an error string or a failing test should find the matching row, so each gotcha carries its concrete symptom or error message:
 
 ```markdown
 ## Gotchas
@@ -64,7 +64,7 @@ An `ID | Symptom | Cause | Fix` variant (`G1`, `G2`, ...) is the same table with
 
 ### Concrete vs Abstract Gotchas
 
-A gotcha earns a table row only when it grounds in something a reader can check: an error message, a test, a reachable state. An abstract row ("watch out for X") trains no judgment and won't match the problem when it shows up in a different form.
+A gotcha earns a table row by grounding in something a reader can check: an error message, a test, a reachable state. An abstract row ("watch out for X") trains no judgment and won't match the problem when it shows up in a different form.
 
 | Vague | Concrete |
 |-------|----------|
@@ -111,11 +111,11 @@ Last updated: [today]
 - [ ] [Pending work item]
 ```
 
-Emit only sections that have content. A heading over an empty table is worse than its absence: it reads as "nothing here to know" rather than "nobody has hit this yet", and a reader trusts it.
+A section appears when it has content, since a heading over an empty table is worse than its absence: it reads as "nothing here to know" rather than "nobody has hit this yet", and a reader trusts it.
 
 The split axis is whatever genuinely separates this doc's gotchas: Backend/Frontend suits most application docs, an infra doc separates better on Hosting/Build-Pipeline, and a doc with one stack needs no split at all. Columns follow what the reader is holding: `| Issue | Rule |` when the fix is a rule to apply, `| Symptom | Cause | Fix |` when a reader arrives holding an error string.
 
-Next Steps is grouped by kind of work, not by when items were found — fix an ungrouped or date-grouped list the moment you touch the doc, regardless of length. Canonical headings (use only the ones that have items, so every emitted group is filled):
+Next Steps is grouped by kind of work, not by when items were found, and touching the doc is the moment to regroup an ungrouped or date-grouped list, whatever its length. Canonical headings (a group appears when it has items):
 
 ```markdown
 ## Next Steps {#next-steps}
@@ -142,13 +142,13 @@ Next Steps is grouped by kind of work, not by when items were found — fix an u
 - [ ] 🟡 [Decided not-now, with the reason — never silently dropped]
 ```
 
-Rename a heading to fit the domain (`Blocking the deploy`, `Blocking go-live`, `Blocked on the vendor API`) — the principle is fixed (group by kind of work), the wording isn't. Order groups most-urgent-first, and order items within a group by severity marker. A good test for any heading you invent: will it still be true in three sessions? "This session's findings" fails; "Missing failure signals" passes.
+A heading can be renamed to fit the domain (`Blocking the deploy`, `Blocking go-live`, `Blocked on the vendor API`): the principle is fixed (group by kind of work), the wording isn't. Groups run most-urgent-first, and items within a group by severity marker. An invented heading works if it will still be true in three sessions: "This session's findings" fails; "Missing failure signals" passes.
 
 ## Full Template
 
 For significant features (use the subscription doc as the gold standard). Any section with a shape (branches, stages, data between systems, handoffs between roles) gets a Mermaid diagram beside its text, not only Architecture; SKILL.md § 3 says when.
 
-**Emit only sections that have content** (same rule as Minimal). The headings below are the set to work from, not a checklist: `Architecture` and `Files` on a proposal that tracks no code, or `Bugs Fixed` before anything broke, are omitted rather than padded or borrowed from another doc. What separates omitting from losing is whether the subject had anything to say, and the gap-check on the next update re-asks that.
+**Sections follow content** (as in Minimal): `Architecture` and `Files` on a proposal that tracks no code, or `Bugs Fixed` before anything broke, are omitted rather than padded or borrowed from another doc. Omission is right where the subject had nothing to say, and the gap-check on the next update re-asks that.
 
 ```markdown
 <!--LLM-CONTEXT
@@ -222,8 +222,6 @@ Last updated: [today]
 
 ### D-[slug]: [Decision title] [committed | planned | debating] · [YYYY-MM-DD]
 
-A well-formed decision record captures what problem prompted a choice, what was chosen, what alternatives were considered and rejected, what follows from the choice, and its current status. This structure isn't ornament: it is how decisions stay replicable and how tradeoffs survive being revisited.
-
 **Problem**
 [What was broken/suboptimal that prompted this?]
 
@@ -251,13 +249,13 @@ Chosen: [the option picked, one line]
 
 Upgrade to a full ADR block when you are unsure whether Rejected would come up empty; the block forces the alternatives. A decision with genuinely one sane option (the established pattern, a stdlib call) needs no Rejected.
 
-Only the author of a decision being written now upgrades it. **Conforming a decision someone else recorded** into a block takes Problem, Rejected and reasons only from what the source states; a row with none stays a `Decision | Rationale` row. A restructure pass that fills them in invents plausible alternatives in the same register as real ones, so check by diffing added `**Rejected**` lines against the snapshot (17/11/2026: three invented "Option B, why not" entries were found only that way).
+The upgrade belongs to the author of a decision being written now, and to nobody restructuring it later. **Conforming a decision someone else recorded** into a block takes Problem, Rejected and reasons from what the source states and nowhere else; a row with none stays a `Decision | Rationale` row. A restructure pass that fills them in invents plausible alternatives in the same register as real ones, which a diff of added `**Rejected**` lines against the snapshot exposes (17/11/2026: three invented "Option B, why not" entries were found only that way).
 
 **ADR IDs use slug form**: `D-<kebab-slug>` (e.g. `D-gateway-fee-cap`), derived from the topic, so the ID says what it covers at citation. Existing `D-N` blocks stay as-is; both forms are valid.
 
-Check the whole `decisions/` directory for a slug collision before writing a new one — namespace is per-domain, so a collision means two decisions independently named `D-refund-window` in sibling files. If the exact topic is taken, sharpen the slug with a distinguishing detail (`D-gateway-fee-cap-fpx` vs `D-gateway-fee-cap-ewallet`) rather than appending a counter.
+The namespace is per-domain, so two sibling files can each independently name a `D-refund-window`; so check a new slug against the whole `decisions/` directory before writing it. A taken topic gets a slug sharpened by a distinguishing detail (`D-gateway-fee-cap-fpx` vs `D-gateway-fee-cap-ewallet`), since a counter says nothing at the citation.
 
-**When a doc has several decisions** it becomes a decision log, one ADR per major choice. Move gotchas and bugs into each ADR's Consequences, which removes the cross-section duplication, and keep `## Key Technical Decisions` as the header. At several hundred lines with many decisions, read 📖 `decision-splits.md` before splitting.
+**When a doc has several decisions** it becomes a decision log, one ADR per major choice, with gotchas and bugs folded into each ADR's Consequences. Converting or splitting a doc can strand facts and pointers, so read 📖 `decision-splits.md` before doing either.
 
 ---
 
@@ -302,7 +300,7 @@ Grouped by KIND of work. Emit only groups that have items. (See Next Steps vocab
 
 ## Decision Theme File (`decisions/<theme>.md`) {#theme-file}
 
-A theme file is not a smaller `current.md`, so the Full Template above is the wrong shape for it. Its job is the record of why: the index answers "where are we and what's next", and the theme file answers "why is it built this way". Shape:
+A theme file is not a smaller `current.md`: the index answers "where are we and what's next", the theme file "why is it built this way". Shape:
 
 ```markdown
 <!--LLM-CONTEXT
@@ -327,9 +325,9 @@ Last updated: [today] ([what changed])
 
 Template headings and fields carry no em dash (use a colon or hyphen), since a template that prescribes one puts it in every doc written from it. Existing `D-` headings with dashes stay as written: the `### D-<slug>` prefix is what tools key on.
 
-The sections that belong only to the index (Quick Start, Task Status, Last Session and Next Steps) live in the index.
+Quick Start, Task Status, Last Session and Next Steps live in the index and nowhere else.
 
-**A theme file that needs those sections, or its own Overview, Files, API and Bugs Fixed, has become a feature.** Conforming it to the Full Template in place would produce a second `current.md` hidden under `decisions/`, which no reader opens first, so propose graduating it to `tasks/<domain>/<feature>/current.md` instead, with its ADRs in that feature's own `decisions/`. Graduating changes paths other docs cite, so it is the user's call. Once agreed, follow `merge-rename.md`.
+**A theme file that needs those sections, or its own Overview, Files, API and Bugs Fixed, has become a feature.** Conforming it to the Full Template in place would produce a second `current.md` hidden under `decisions/`, which no reader opens first, so propose graduating it to `tasks/<domain>/<feature>/current.md` instead, with its ADRs in that feature's own `decisions/`. Graduating changes paths other docs cite, so it is the user's call; once agreed, `merge-rename.md` covers the move.
 
 ## Domain Index (`tasks/<domain>/CLAUDE.md`) {#domain-index}
 
@@ -347,24 +345,25 @@ One row per folder that holds a `current.md`, in this exact shape (`scripts/doc_
 
 Each row's wording and the folder's `Domain: ...; not here:` line describe the same boundary from two ends. A domain is a folder under `tasks/` whose child folders each hold a `current.md`; `tasks/` itself is not one.
 
-**Building a missing index** (a domain of three or more folders with none): older docs lack the anchors and the `not here:` line, so `doc_contract.py` errors on each of them; those are legacy, owed only when a doc skill next writes that doc.
-Say one line before starting ("No index for N folders in `tasks/<domain>/`; building it"), since a one-doc update can turn into a read of every folder.
-1. **Draft per folder.** For each folder, one line on what it owns and the one thing a reader would wrongly look for there, with the folder that owns it. Read the docs yourself when they are few and short; give one `haiku` agent per folder its `current.md` when they are many or long.
-2. **Cross-read before writing.** List every topic phrase that appears in two or more folders' drafts or docs (a shared noun such as "clawback" or "refund") with each folder that mentions it, and give each phrase exactly one owner, taken from the docs, not from this template's wording. A row and a mix-up line that name different owners for one phrase is the defect this step exists to catch: each draft saw one folder, and the mix-up column is what routes (05/12/2026: the first marketplace index sent Finance's refund queue to the wrong folder until a judge compared payouts with orders and claims).
-3. **Write** the rows and mix-up lines from that list, with a mix-up line for every shared phrase so a reader who lands in the wrong folder is sent on, align the `not here:` of the docs this pass is already writing (the rest stay legacy until a skill next writes them), and run the checker on the domain. The output names the new index and gives the phrase list with each owner, so the user can correct a call without opening the file.
+**Building a missing index** (a domain of three or more folders with none): older docs lack the anchors and the `not here:` line, so `doc_contract.py` errors on each of them; those are legacy, owed only when a doc skill next writes that doc, so they do not stop the build.
+A one-doc update can turn into a read of every folder, so say one line before starting ("No index for N folders in `tasks/<domain>/`; building it").
+
+Each folder first gets a draft line: what it owns, and the one thing a reader would wrongly look for there, with the folder that owns that. Read the docs yourself when they are few and short; when they are many or long, give one `haiku` agent per folder its `current.md`.
+
+Each draft saw a single folder, so the cross-read is where the index gets its value. Every topic phrase appearing in two or more folders' drafts or docs (a shared noun such as "clawback" or "refund") is listed with each folder that mentions it and given exactly one owner, taken from the docs, not from this template's wording. A row and a mix-up line naming different owners for one phrase is the defect to catch, since the mix-up column is what routes (05/12/2026: the first marketplace index sent Finance's refund queue to the wrong folder until a judge compared payouts with orders and claims).
+
+The finished index has its rows and mix-up lines drawn from that list, a mix-up line for every shared phrase so a reader who lands in the wrong folder is sent on, `not here:` aligned in the docs this pass is already writing (the rest stay legacy until a skill next writes them), and a checker run on the domain. The output names the new index and gives the phrase list with each owner, so the user can correct a call without opening the file.
 
 ## One Fact, One Home
 
-The same ID in LLM-CONTEXT Status, LLM-CONTEXT Gotchas, Quick Start's "Where we are", a Task Status row and a Bugs Fixed row restates one fact 5+ times with drifting wording; an edit that touches one copy and misses the rest creates silent disagreement.
-
-Pick one section that owns a fact, cross-reference from the rest:
+One ID can end up restated in LLM-CONTEXT, Quick Start, Task Status and Bugs Fixed, and an edit that misses a copy leaves silent disagreement. One section owns a fact; the rest cross-reference it:
 - A bug's full story lives in **Bugs Fixed** — other sections reference it by ID (`see Bugs B13`).
 - Current overall state lives in **Quick Start "Where we are"** — LLM-CONTEXT `Status` is a one-line pointer to it.
 - A decision's rationale lives in **Key Technical Decisions** — Quick Start notes that a decision was made and points there for why.
 
 ## Sentence Style (Bad vs Good)
 
-Rows hold the rule + the single strongest reason. A Key Technical Decisions row stays at two sentences at most (a third means it wants its own `decisions/` entry); a Gotcha row may run to about three, and past that it gets its own subsection (above). Commit hashes live in git log; a doc names at most the one Last Session ends on, plus the deploy SHA a Bugs Fixed fix cell keeps. Cut metrics, verification narratives, and filler words ("basically", "essentially", "in order to", "please note that", "this means that", "it is important to", "as mentioned").
+Rows hold the rule + the single strongest reason. A Key Technical Decisions row stays at two sentences at most (a third means it wants its own `decisions/` entry); a Gotcha row may run to about three, and past that it gets its own subsection (above). Commit hashes live in git log; a doc names at most the one Last Session ends on, plus the deploy SHA a Bugs Fixed fix cell keeps. Metrics, verification narratives and filler words add length and no action, so they come out ("basically", "essentially", "in order to", "please note that", "this means that", "it is important to", "as mentioned").
 
 | Bad (bloated) | Good (condensed) |
 |---------------|------------------|

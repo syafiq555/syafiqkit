@@ -23,18 +23,18 @@ No output means no setting: everything below does not apply. With a folder print
 - `*` matches inside one folder, `**` across folders; a leading `./` is dropped and `\` reads as `/`.
 - A pattern with a `..` or `.` segment is refused: it may not leave that folder.
 - `**` skips hidden folders and dependency folders (`node_modules`, `vendor`, `.venv` and the like).
-- A matched `CLAUDE.md` or `CLAUDE.local.md` is never a task doc. An obvious index of the others (a `README.md` listing them) is read as that index and left out of condensing and merging; suggest narrowing the pattern if one matches.
+- A matched `CLAUDE.md` or `CLAUDE.local.md` is never a task doc. An obvious index of the others (a `README.md` listing them) serves as that index and stays out of condensing and merging; suggest narrowing the pattern if one matches.
 
 List the matches from that folder (`cd "<folder>" && ls Knowledge/projects/*.md`; for `**`, `find <part before the first wildcard> -name '*.md' -not -path '*/.*' -not -path '*/node_modules/*'`). A pattern that matches nothing is a mistake to report, not a sign the project has no task docs.
 
 ## What changes when it names files {#what-changes}
 
-- **They are task docs.** A question about a project, a feature or "what's open" searches them alongside any `tasks/` tree, and a matched file is read in layers like any task doc: outline first, then the parts that answer the question.
-- **Each stays one file.** Keep each whole, with no split into `current.md` plus `decisions/` and no `tasks/` tree created beside them because a template expects one. Detail that outgrows the file is condensed in place.
+- **They are task docs.** A question about a project, a feature or "what's open" searches them alongside any `tasks/` tree, taking a matched file in layers like any task doc: outline first, then the parts that answer the question.
+- **Each stays one file.** The project chose this layout, so keep each whole even where a template expects otherwise: no split into `current.md` plus `decisions/`, no `tasks/` tree beside them, and detail that outgrows the file is condensed in place.
 - **The file keeps its own shape.** Update the sections the doc already has, in its own shape, whatever the `current.md` template (`<!--LLM-CONTEXT`, `{#quick-start}`, `{#next-steps}`) would call for. A `Status:` line, where the doc has one, is what the pane shows as its status, so keep it current.
 - **A new task doc goes where a pattern says, shaped like its neighbours.** Use the first pattern whose folder part has no wildcard: `Knowledge/projects/*.md` means `Knowledge/projects/<slug>.md`, the slug in kebab case from the project's own name. Copy the headings and the `Status:` line of a sibling file there; with no sibling, start with a `# Title`, a `Status:` line, `## Open` and `## Decisions`. When no pattern fits the new doc's kind, ask where it goes rather than guess.
 - **Checks built for `tasks/` do not apply to them.** `doc_contract.py` expects the `current.md` contract and errors on a doc that never followed it; for a named doc, measure size only (`wc -lc`, the same ~300-line and 40 KB marks) and condense in place when over.
-- **A code repo inside the workspace keeps its own `tasks/`, and each fact has one home.** Project-level status, decisions and open items go to the named doc whose name or content matches the project; what only that repo's code needs (a gotcha, a build step) goes to the repo's `tasks/`. When a named doc matches, it is the default without asking.
+- **A code repo inside the workspace keeps its own `tasks/`, and each fact has one home.** Project-level status, decisions and open items go, without asking, to the named doc whose name or content matches the project; what only that repo's code needs (a gotcha, a build step) goes to the repo's `tasks/`.
 
 ## Before creating a first `tasks/` tree {#before-creating}
 

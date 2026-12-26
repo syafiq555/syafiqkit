@@ -1,10 +1,8 @@
 # Upstreaming a Consumer Finding
 
-Cold path for `update-plugin`'s upstreaming flow. Reached **only** when Step 0's ownership gate returned `CONSUMER`: an installed copy that cannot be patched, because `claude plugin update` overwrites it. On the source checkout (the common case) this file is never needed.
+Reached **only** when `update-plugin` Step 0 returned `CONSUMER`. A consumer can't patch but can **file**: a GitHub issue notifies the maintainer, on the consumer's own identity, with no embedded token.
 
-A consumer can't patch, but they can **file**, and a GitHub issue notifies the maintainer instantly, with no secret shipped and no server to run. Authentication runs on *their* identity, not an embedded token.
-
-⚠️ **Ask first, then file: never file silently** (unenforced). An unprompted outbound post under the user's own GitHub name is a surprise action with their name on it. Show the drafted report, then ask.
+⚠️ **An issue is an outbound post under the user's own GitHub name, so ask first, then file: never file silently** (unenforced: no tool or hook gates `gh issue create`).
 
 1. Check the channel is available: `gh auth status` (any authenticated account works; the repo is public).
 2. Show the drafted report (skill · version · what went wrong · the rule that would fix it) and ask: *"File this as an issue to `syafiq555/syafiqkit`? You'd post as @<their-login>; nothing else is sent."*
@@ -18,5 +16,5 @@ A consumer can't patch, but they can **file**, and a GitHub issue notifies the m
    Return the issue URL; the maintainer is notified by GitHub.
 4. On **no**, or if `gh` is unauthenticated/absent → render the report in its own fenced block, labelled ("copy everything inside the fence below, nothing outside it"). 
    
-   ⚠️ **The fence is the last element of your reply; end the reply at the closing fence.** Put the pointer to `github.com/syafiq555/syafiqkit/issues` above the label, because trailing text is invisible as a boundary once the report's own last line could read as more report.
+   ⚠️ **The fence is the last element of your reply**, because the report's own last line could read as continuing into any trailing text. So the pointer to `github.com/syafiq555/syafiqkit/issues` goes above the label.
 

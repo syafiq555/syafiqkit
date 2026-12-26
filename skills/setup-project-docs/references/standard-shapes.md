@@ -1,10 +1,10 @@
 # Standard shapes for a PRD and an architecture doc
 
-What a reader expects when they open `PRD.md` or `ARCHITECTURE.md`. Consult when writing or restructuring either. The skill body owns what may be claimed; this file owns the shape the claims go in.
+What a reader expects when they open `PRD.md` or `ARCHITECTURE.md`, for writing or restructuring either. The skill body owns what may be claimed; this file owns the shape the claims go in.
 
-**`ARCHITECTURE-ESSENTIALS.md` is deliberately not here.** No external convention applies: its shape is decided by its admission test (*can this be violated in a single line, silently?*), which the skill body owns. Judge it by whether it is still short enough to read whole, since no external template applies.
+**`ARCHITECTURE-ESSENTIALS.md` is deliberately not here.** No external convention applies: its shape is decided by its admission test (*can this be violated in a single line, silently?*), which the skill body owns, together with whether it is still short enough to read whole.
 
-The two files with external conventions are where a sourcing-first pass goes wrong. These filenames are a promise: a reader opening `PRD.md` looks for personas, metrics and acceptance criteria; one opening `ARCHITECTURE.md` looks for a diagram and a runtime trace. A well-sourced document answering different questions than its title advertises reads as incomplete, and the reader goes looking for the real one.
+A well-sourced document answering different questions than its title advertises reads as incomplete, and the reader goes looking for the real one.
 
 ## Architecture
 
@@ -54,14 +54,14 @@ What a reader expects in a file named `PRD.md`:
 | Roadmap | What comes next, and what is explicitly undated |
 | Open questions | What is unresolved, who decides, what it blocks |
 
-**Non-goals earn their own named section.** Shape Up, Google and the ADR tradition converge on this independently. It prevents a whole feature being invented, and it is the section most often dropped, because absence feels like it needs no documenting.
+**Non-goals earn their own named section.** Shape Up, Google and the ADR tradition converge on this independently.
 
 ## The gap that is not an omission
 
-A repo often records constraints richly and product intent not at all: code and task docs carry escrow rules and column semantics, while personas, metrics and acceptance criteria live in someone's head. That asymmetry is normal, not a failed search, and it is the trap this file names.
+A repo often records constraints richly (escrow rules, column semantics) while personas, metrics and acceptance criteria live in someone's head. That is normal, not a failed search.
 
-**Keep the standard section and mark the gap, even when the repo is silent about it.** A heading marked `[TBD — no target recorded]` tells a reader that nobody has decided, a real and actionable finding. Silently omitting it produces a document that looks finished, and the missing metric is invisible to everyone who reads it afterwards, including the person who could have supplied it in a sentence.
+A heading marked `[TBD — no target recorded]` tells a reader that nobody has decided, a real and actionable finding, so the standard section stays even when the repo is silent about it. Omitting it makes the document look finished, hiding the missing metric even from the person who could have supplied it in a sentence.
 
-This is the one place the general instinct (delete an empty section rather than fill it with plausible prose) needs qualifying. Delete a section this project has no analogue for. Mark a section the document's name promises and the project has not decided yet. The test: would a reader come looking for it?
+Plausible prose under an empty heading invents content, but the usual cure, deleting the empty section, needs qualifying here. The test is whether a reader would come looking for it. A section this project has no analogue for goes; one the document's name promises and the project has not decided yet stays, marked.
 
-Tag a derived fact inline (`[SOURCED]` / `[INFERRED]` / `[TBD]`) so a reader can tell it from a transcribed one. A persona inferred from the code's flows is a reasonable start and a bad thing to plan against unnoticed. Tags are content, not scaffolding: tidying them away destroys the only record that the gap exists.
+An inline tag on a derived fact (`[SOURCED]` / `[INFERRED]` / `[TBD]`) lets a reader tell it from a transcribed one: a persona inferred from the code's flows is a reasonable start and a bad thing to plan against unnoticed. Tags are content, not scaffolding, and tidying them away destroys the only record that the gap exists.

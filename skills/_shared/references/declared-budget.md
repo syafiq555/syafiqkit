@@ -2,13 +2,13 @@
 
 Referenced by skills and agents that judge whether a CLAUDE.md is too big (update-claude-docs, condense-claude-md, claude-md-pruner). Apply before spawning a pruner, proposing a split, or flagging an overage.
 
-**Rule:** a file's own stated budget/decision outranks the skill's default. Read the target before asserting a threshold — the owner may have already closed the question you are about to re-open.
+**Rule:** a file's own stated budget/decision outranks the skill's default. The owner may have already closed the question you are about to re-open, so read the target before asserting a threshold.
 
-**Scope: a `.claude-companions/<shared|local>/CLAUDE-*.md` file is a CLAUDE.md for every rule on this page**, not just a destination content gets moved to. It carries its own budget, its own atomic-file gate, its own Restructuring-#4 redundancy check — the same as a root, layer, or subdir file. The companion-specific pages (`structural-splits.md`, `update-claude-docs/references/structure.md` §"companion file") describe how content arrives at a companion; they don't limit what a companion is once it exists. On a bare invocation naming "the CLAUDE.md files," `Glob` `.claude-companions/**/*.md` alongside the usual `**/CLAUDE.md` — a companion excluded from scope reads as reviewed when it was never opened.
+**Scope: a `.claude-companions/<shared|local>/CLAUDE-*.md` file is a CLAUDE.md for every rule on this page**, not just a destination content gets moved to. It carries its own budget, its own atomic-file gate, its own redundancy check — the same as a root, layer, or subdir file. The companion-specific pages (`structural-splits.md`, `update-claude-docs/references/structure.md` §"companion file") describe how content arrives at a companion; they don't limit what a companion is once it exists. So a bare invocation naming "the CLAUDE.md files" takes in companions too: `Glob` `.claude-companions/**/*.md` alongside the usual `**/CLAUDE.md`, since a companion excluded from scope reads as reviewed when it was never opened.
 
 ## Detect
 
-Grep the target file (header region first — the skill already reads it in full) for the owner's own words:
+What you are looking for is the owner's own words, so grep the target file (header region first — the skill already reads it in full) for signals like these:
 
 | Signal | Example |
 |--------|---------|
@@ -25,13 +25,11 @@ These are prose signals, not a formal field — match on meaning, not an exact s
 | A declared budget | That number is the threshold. Report size against **it**; the default no longer applies |
 | Pruning/splitting recorded as decided | Report current size against the file's own budget and stop; skip the pruner spawn and the split proposal, since the question is settled |
 | Under half the **hard ceiling** (declared figure, else 350 → under 175), **and** this session added ≤5 net lines to it | Same as above — too small for a spawn to find anything. Report the size and skip the spawn |
-| Anything else, including under-ceiling-but-grown-by->5-lines | Defaults govern unchanged — ~200 soft target, 350 hard ceiling; `condense-claude-md`'s ≤200 / >250 split-offer trigger |
+| Anything else, including under-ceiling-but-grown-by->5-lines | Defaults govern unchanged — ~200 soft target, 350 hard ceiling; `condense-claude-md`'s trigger is over 200 lines or 40KB |
 
-A no-op result is not a success worth paying an agent for — it burns a run, and on the decided case re-litigates a settled question.
+⚠️ **The floor measures against the HARD ceiling, not the soft target** (half of a soft/hard pair is 100 or 175). Skipping takes both conditions, so a file that passes the size test but grew this session still gets a real pass.
 
-⚠️ **The floor measures against the HARD ceiling, not the soft target** — a soft/hard pair makes "half the budget" two different numbers (100 vs 175), and the last row is a catch-all precisely so a file that clears the size test but grew this session still gets a real pass. Both conditions must hold to skip; either one failing spawns.
-
-⚠️ **A declared budget suppresses the DECISION, not the MEASUREMENT.** Still run `wc -lc`, still report the number, and still flag an overage — against the declared figure. A file 200 lines past its own stated 460 is over budget and must be told so; deferring to the owner's threshold is not deferring on whether it was met. Skipping the size report because the file declared a budget is the failure.
+⚠️ **A declared budget suppresses the DECISION, not the MEASUREMENT.** The size is still a finding: run `wc -lc`, report the number, and flag any overage against the declared figure. A file 200 lines past its own stated 460 is over budget and gets told so, since deferring to the owner's threshold is not deferring on whether it was met.
 
 ⚠️ **A declared budget decides when a condense runs and nothing about where it stops** (📖 `../../condense-claude-md/SKILL.md` Trigger paragraph).
 

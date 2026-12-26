@@ -1,9 +1,13 @@
 # Surveying a codebase too large to read
 
-Past a few thousand lines the survey must be delegated. Scale the fan-out to the repo: one `Explore` for a handful of directories, several when the system splits into areas searched independently.
+Past a few thousand lines the survey is more than one reader can hold, so delegate it, with a fan-out sized to the repo: one `Explore` for a handful of directories, several when the system splits into areas searched independently.
 
-**Partition by subsystem, not by file count.** "Survey `app/`" returns a directory listing; "where does money get calculated, and what guards surround it" returns the constraint. Give each agent a question the essentials file needs answered: how tenancy is enforced, where money is represented, the auth boundary, which external systems are called and what happens when they fail. A partition that mirrors those questions also keeps two agents off the same files.
+"Survey `app/`" returns a directory listing; "where does money get calculated, and what guards surround it" returns the constraint. So split by subsystem rather than file count, and hand each agent a question the essentials file needs answered: how tenancy is enforced, where money is represented, the auth boundary, which external systems are called and what happens when they fail. A partition that mirrors those questions also keeps two agents off the same files.
 
-**An `Explore` report is orientation, not evidence.** A summary drops the line a constraint turns on. Treat it as a map of which files to open.
+What comes back is orientation, not evidence: a map of which files to open, since a summary drops the line a constraint turns on. Documented constraints get trusted, so test each one before it reaches a doc:
 
-**Verify before a constraint reaches a doc**, since documented constraints get trusted. Three checks: (1) open the file at the line; a report that cannot say where a constraint lives has not found one. (2) Grep every identifier (symbol, path, key, name): a fabricated one wears credibility from its neighbours. (3) Ask what would have to be true: a guard implies callers that could violate it; "we always do X" implies no counter-examples. A uniformly confident report across a large survey deserves more checks, not fewer. 📖 `../../_shared/references/explore-delegation.md` for batching, waiting and count verification.
+- Open the file at the line; a report that cannot say where a constraint lives has not found one.
+- Grep every identifier (symbol, path, key, name), since a fabricated one wears credibility from its neighbours.
+- Ask what would have to be true: a guard implies callers that could violate it; "we always do X" implies no counter-examples.
+
+A uniformly confident report across a large survey deserves more checks, not fewer. 📖 `../../_shared/references/explore-delegation.md` covers batching, waiting and count verification.

@@ -114,7 +114,7 @@ Walk through every section and classify each entry, using the table for your bra
 | **Historical metric or a stale list of row/order IDs** | Same — that skill's rules govern |
 | **`Bugs Fixed` row duplicating a `Critical Gotchas` entry** | Collapse per `condense-task-doc`'s Section-by-section rule for `## Bugs Fixed`, since a second copy of the collapse form drifts |
 | **Fact duplicated across the index and a `decisions/*.md` sibling** | Keep one canonical statement, leave a pointer at the others. Sweeping the SET is what finds these |
-| **Active constraint / counter-intuitive gotcha / current-state fact** | Keep — the keep-test lives in `condense-task-doc` `## What to keep` |
+| **Active constraint / counter-intuitive gotcha / current-state fact** | Keep — the keep-test lives in `condense-task-doc` § The Underlying Principle |
 
 ### 3. Verify before deleting
 

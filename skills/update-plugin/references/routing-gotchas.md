@@ -4,7 +4,7 @@ Read when the obvious file for a patch may be wrong: another session has edits i
 
 ## Contested file detection
 
-A file may hold another session's in-flight edits, and patching through it risks silent conflicts or duplicated work. Detect this via diff CONTENT in place of git status, and check `git diff HEAD -- <file>`, since auto-staging makes unrelated edits look identical to your own diff.
+A file may hold another session's in-flight edits, and patching through it risks silent conflicts or duplicated work. Auto-staging makes unrelated edits look identical to your own diff in git status, so judge by the diff's CONTENT, from `git diff HEAD -- <file>`.
 
 📖 **`../../_shared/references/contested-doc-sections.md`**: detection method and the routing rules once a doc is contested (rewrite only your own Quick Start lines, keep Last Session intact, scoped edits elsewhere).
 
@@ -18,6 +18,6 @@ Check whether the agent file has a corresponding template by searching `agent-se
 
 ## Roles built from the fix's words (14/11/2026)
 
-The roles come from the artifact's life (`SKILL.md` Step 2), in place of grepping the fix's words. A "don't split a verbatim copy read by scripts" fix built its roles from grepping "split", "verbatim" and "40 KB", patched five prescribing files and missed `doc-to-md`, which creates such copies, and `read-summary`, the reader an outline exists for, until the user asked "are u sure there are no skills needed left?"
+Why `SKILL.md` Step 2 takes roles from the artifact's life: a producer and a consumer of one artifact describe it in their own terms ("convert a Word file", "read the task doc first"). A "don't split a verbatim copy read by scripts" fix built its roles from grepping "split", "verbatim" and "40 KB", patched five prescribing files and missed `doc-to-md`, which creates such copies, and `read-summary`, the reader an outline exists for, until the user asked "are u sure there are no skills needed left?"
 
 A second instance (07/12/2026): a sources table shipped with no step leading to it. `SKILL.md` Step 2 holds the rule that a new `references/` section needs a skill step that names it.

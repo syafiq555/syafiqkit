@@ -1,6 +1,6 @@
 # Retracting a Rule
 
-Read when a patch WITHDRAWS a practice (a step, a command or a rule is removed) rather than adding one. Adding is bounded by where you put it; withdrawing is not.
+Read when a patch WITHDRAWS a practice (a step, a command or a rule is removed): unlike an addition, its reach is not bounded by where you edit.
 
 ## Why the scope is wider than the files you edit
 
@@ -12,7 +12,7 @@ Measured 2026-09-03: release 1.225.0 removed the token-diff verification step an
 
 ## What to do instead
 
-Grep the corpus for the **practice in its own vocabulary**: what the step told people to *do*, in place of the files the entry lists. A retracted step is usually worded several ways, so search the action rather than the label: the command it said to run, the artifact it said to produce, the check it said to perform.
+The retraction is finished when no file still prescribes the practice, so grep the corpus for the **practice in its own vocabulary**: what the step told people to *do*, in place of the files the entry lists. A retracted step is usually worded several ways, so search the action rather than the label: the command it said to run, the artifact it said to produce, the check it said to perform.
 
 Treat a surviving prescription as in scope even where it predates the retraction. Age is not evidence that a site is exempt; it usually means the site is where the practice originally came from.
 

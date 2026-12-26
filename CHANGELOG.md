@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.611.0
+
+**The wrap-up and doc-writing skills are shorter and read more easily.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session. Docs you already have stay valid.
+- `/done`, `/quick-done` and `/full-done` say what each step is for, and `/done` opens fewer files.
+- `/task-summary`, `/update-claude-docs`, `/condense-claude-md`, `/condense-task-doc`, `/unhobble-instructions`, `/setup-project-docs`, `/merge-task-docs` and `/update-plugin` got the same pass.
+- `/full-done` leaves a file another session is editing alone, and its Ship row says why nothing shipped.
+
 ## 1.610.12
 
 **`/read-summary` handles installs, "let's continue" and bug reports more clearly.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

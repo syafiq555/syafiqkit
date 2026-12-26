@@ -1,20 +1,20 @@
 # Consumer Portability — What a Skill May Assume About Where It Runs
 
-Cold path. Read before writing a skill step that names a path, probes the plugin's identity, or embeds a shell command a consumer will run.
+Cold path, for the moment before you write a skill step that names a path, probes the plugin's identity, or embeds a shell command a consumer will run.
 
-The plugin's author works in a git checkout on macOS. Most people running these skills do neither. Every assumption below has already produced a defect.
+The plugin's author works in a git checkout on macOS. Most people running these skills do neither. Every assumption below has already produced a defect, so read them before writing that step.
 
 ## Paths: what an install holds, and what a step may depend on
 
 | Assumption | Reality |
 |---|---|
-| "It ships, so a step can rely on it" | **`tasks/` ships with a GitHub install (measured 29/11/2026 from a clean config), but nothing keeps it current for a consumer's project**, so steps rely on nothing there. Check what ships by listing a **git-sourced** install, never by reading `marketplace.json`'s `source` field. On the author's machine the marketplace is a `directory` source (`known_marketplaces.json`), so its cache is a copy of the working tree: it holds even uncommitted files and proves nothing about what a colleague receives |
+| "It ships, so a step can rely on it" | **`tasks/` ships with a GitHub install (measured 29/11/2026 from a clean config), but nothing keeps it current for a consumer's project**, so steps rely on nothing there. To see what ships, list a **git-sourced** install, since `marketplace.json`'s `source` field can't tell you. On the author's machine the marketplace is a `directory` source (`known_marketplaces.json`), so its cache is a copy of the working tree: it holds even uncommitted files and proves nothing about what a colleague receives |
 | `~/.claude/plugins/<name>/` | Installs are **version-scoped**: `plugins/cache/<marketplace>/<plugin>/<version>/`. Any literal path is stale on the user's next update |
 | `~` resolves | Not on native Windows (`%USERPROFILE%`). A `~/.claude` shared with WSL stores paths broken on the other side ([#36575](https://github.com/anthropics/claude-code/issues/36575), closed as not-planned) |
 
 **`${CLAUDE_PLUGIN_ROOT}` and `${CLAUDE_SKILL_DIR}` now DO expand in skill markdown**, which reverses what this file said until 2026-08-20. [#9354](https://github.com/anthropics/claude-code/issues/9354) was closed as completed on 2026-08-17, and a probe skill confirmed it directly: both resolved to real absolute paths in a rendered SKILL.md body. They also expand in `allowed-tools` Bash rules, so a skill can invoke a bundled script without a permission prompt. **They do not expand in a `references/*.md` file**: the session opens it with Read, which returns the raw text, so a command copied from it passes `${CLAUDE_SKILL_DIR}` to the shell, where it is empty and the path becomes `/../...`. In a reference, keep a runnable command in the owning SKILL.md body, or name the path in words relative to the skill's base directory (the "Base directory for this skill" line the harness prints on invoke).
 
-That gives a skill a portable, unambiguous way to name **its own bundled files** — `${CLAUDE_SKILL_DIR}/references/foo.md` is correct on any machine, at any install version, and needs no guess about the working directory. Prefer it over a relative path for any pointer a reader must actually open, since a relative path silently depends on where the session happens to be.
+So name a skill's **own bundled files** as `${CLAUDE_SKILL_DIR}/references/foo.md`, correct on any machine and install version. Prefer it over a relative path, which depends on where the session happens to be, for any pointer a reader must open.
 
 It does not make a file useful to a consumer. A variable in front of a `tasks/` path resolves to this plugin's own history, not the consumer's project, and a file only the author's checkout holds is not there at all. For such content, state the step as source-checkout-only, or route the write through the skill owning the ownership gate (`update-plugin`). A read-target degrades quietly; a **write**-target has no safe default, so the session stops and asks the user mid-skill.
 
@@ -22,7 +22,7 @@ It does not make a file useful to a consumer. A variable in front of a `tasks/` 
 
 ## Identity: ask the plugin dir, anchored against walk-up
 
-⚠️ **`git -C <dir>` walks UP to an enclosing repo.** Pointed at a plugin dir under a dotfiles-managed `~/.claude`, it answers about *that* repo and reports a confident, wrong remote — succeeding rather than erroring. Fix: require the resolved toplevel to EQUAL the probed dir. Probe the plugin dir itself, since the CWD is the calling project and answers CONSUMER for the owner.
+⚠️ **`git -C <dir>` walks UP to an enclosing repo.** Pointed at a plugin dir under a dotfiles-managed `~/.claude`, it answers about *that* repo and reports a confident, wrong remote — succeeding rather than erroring. The fix is to require the resolved toplevel to EQUAL the probed dir, and to probe the plugin dir itself, since the CWD is the calling project and answers CONSUMER for the owner.
 
 ```bash
 D=<plugin-dir>
@@ -30,7 +30,7 @@ D=<plugin-dir>
   && git -C "$D" remote get-url origin 2>/dev/null | grep -q '<owner>/<repo>' && echo OWNER || echo CONSUMER
 ```
 
-Negative control before trusting it: a subdir of an enclosing repo whose remote matches must still print `CONSUMER`.
+The probe earns trust from a negative control, run first: a subdir of an enclosing repo whose remote matches must still print `CONSUMER`.
 
 ## Shell: POSIX is an assumption, not a guarantee
 
@@ -40,11 +40,11 @@ Published skills across the ecosystem simply assume bash; there is no official A
 
 - **A command whose output the model interprets** — state the INTENT alongside it ("count the skills"), so a non-POSIX session can reach the same answer differently.
 - **A command that must run verbatim** (a measurement whose exact form matters) — fine to embed, but it belongs to a maintainer workflow, not a consumer path. Say which.
-- Make a consumer-facing step's success depend only on tools you verified are present.
+- Let a consumer-facing step succeed on tools you verified are present and no others, since a consumer's shell may lack the rest.
 
 ## Examples: a rule illustrated with a tool only the author has
 
-A session measures a trap in whatever environment it happens to be standing in, so the example that reaches the draft is the one from that environment — a personal wrapper CLI, a company-internal command, a project-specific alias. When the underlying mechanism is general, an example nobody else can run is worse than no example: a consumer reads an unfamiliar command, finds nothing matching it on their machine, and concludes the rule is about that tool rather than about them. The rule ships, is read, and is correctly reasoned past.
+The example that reaches a draft comes from the session's own environment (a personal wrapper CLI, a company-internal command, a project alias). For a general mechanism, an example nobody else can run is worse than none: a consumer concludes the rule is about that tool, not about them, and reasons past it.
 
 Generalise the example to the layer the mechanism actually lives at, not the layer you met it at — an SSH-wrapper trap is a property of `ssh`, not of whatever wraps it, so `ssh host "..."` reaches every reader while the wrapper reaches one. When the personal tool genuinely is the point of the step, name it beside its generic equivalent the way `pull-db` does (`remote` CLI *or* a plain SSH alias from `~/.ssh/config`), so a reader without it still has a path. The author's own environment-specific wording keeps its home in their private CLAUDE.md companions, which never ship.
 
