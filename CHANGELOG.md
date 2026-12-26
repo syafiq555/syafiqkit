@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.616.3
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session. A tidy-up of the instructions behind `/unblock` and `/weekly-report`: both are meant to work as before.
+
 ## 1.616.2
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
