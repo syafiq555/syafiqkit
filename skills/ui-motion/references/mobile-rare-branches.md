@@ -17,10 +17,6 @@ The Xcode Simulator is a step up from emulation but still misses touch feel.
 
 For an installed PWA, set the manifest's `theme_color`/`background_color` to the same colors; `apple-mobile-web-app-status-bar-style` picks `default`, `black`, or `black-translucent`.
 
-## Native-scroll carousel
-
-If the carousel is native scroll rather than a JS gesture, prefer `scroll-snap-type: x mandatory` on the track and `scroll-snap-align: start` on slides — the browser's own physics beat a hand-rolled spring, and `touch-action` becomes unnecessary.
-
 ## Scrolling document overscroll
 
 Drop `overscroll-behavior: none` from `html` if the app is a scrolling document where pull-to-refresh is welcome.

@@ -9,4 +9,6 @@ When a skill is renamed or removed, the agent files that `/agent-setup` generate
 
 **Why:** the 1.613.0 condense merge shipped a note that mentioned only notes and scripts.
 
-**How to apply:** on any rename, check `skills/agent-setup/templates/` for the old name and read the new CHANGELOG entry for `/agent-setup`. Related: [[refresh-release-claims]]
+A rename also breaks scripts in users' projects that call `skills/<old name>/scripts|templates` by path (1.614.0: four scripts, under a note saying existing work keeps working).
+
+**How to apply:** on any rename, search project folders for the old folder path as well as the slash name, check `skills/agent-setup/templates/` for the old name and read the new CHANGELOG entry for `/agent-setup`. Related: [[refresh-release-claims]]

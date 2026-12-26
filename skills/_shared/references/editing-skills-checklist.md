@@ -161,7 +161,7 @@ A rewritten skill or command is verified when each of these holds:
 
 6. **Re-read your own new prose** with the same test you ran on the target (see Writing Prose Under a Style Rule above).
 
-7. **Test a routing change in a fresh headless session, and read its tool calls**: the reply text describes intent, so the evidence is the `Skill` calls and plugin `Read`s listed from the stream of `claude -p "<the user's own words>" --model sonnet --output-format stream-json --verbose`, run in a throwaway worktree.
+7. **Test a routing change in a fresh headless session, and read its tool calls**: the reply text describes intent, so the evidence is the `Skill` calls and plugin `Read`s listed from the stream of `claude -p "<the user's own words>" --model sonnet --output-format stream-json --verbose`, run in a throwaway worktree. A skill that did not load counts as a miss once the run could have loaded it and the old version does: give it turns to spare and the file or account the words mention, and run the same prompt against a worktree of the old version (26/12/2026: a four-turn cap, a placeholder account and a missing file read as four broken triggers, and the old skills behaved the same).
 
    *Contain the run.* **`--allowedTools` restricts nothing**: a run inherits the user's permission mode, so under `bypassPermissions` it can write sheets, post messages and message peer sessions. For a skill that reaches an outside system, or a store on this machine it may correct (`read-summary` marked a real knowledge note and another run opened a server, 11/12/2026), add `--permission-mode dontAsk` and name the write tools in `--disallowedTools` (10/12/2026: a watch test given a read-only allow list still ran `Bash` and `SendMessage`).
 

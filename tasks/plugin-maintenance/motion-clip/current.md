@@ -30,6 +30,8 @@ Came from a third-party PDF playbook ("the prompt is 10%, the harness is 90%": a
 
 ## Files
 
+Since 1.614.0 (26/12/2026) the skill is `skills/video/`: every `skills/motion-clip/` path below now sits there, and `skills/product-still/` is `skills/stills/`. `~/.local/share/motion-clip` keeps its name.
+
 - `skills/motion-clip/SKILL.md`: steps 0 to 6 (tools check, brief, gather pictures, write the story, self-review, music, deliver) and what it does not cover. Step 1 greps the knowledge store for film techniques (`knowledge-store/current.md`, 13/12/2026). It sits at its token budget (LLM-CONTEXT), so an addition fits by cutting something or moving it to references/ (13/12/2026 refresh record: decisions/engine-and-voice.md).
 - `skills/motion-clip/templates/film.html`: the engine every film shares; each film is its own `story.js` (or `?story=`). A film with no `screens` runs on hook, stat and lockup alone. `window.cues` feeds the music. `backdrops` and `subtitles` are opt-in story fields, and `?draft=1` stamps the frame as a draft.
 - Starters and examples: `templates/story.js` (15 s browser starter, placeholder words, system fonts), `templates/examples/autorentic.story.js` (the finished 20 s phone film), `templates/launch.story.js` on `templates/placeholder/` (`screen-1.png`, `screen-2.png`, `logo.png`), and the moves and modes in `templates/examples/` (`three-demo`, `announcement`, `launch-moves`, `showcase`, `einvoice-explainer`) and `templates/cards/`, `phone-proof/`, `whiteboard/`, `website-scroll/`, `examples/world/`. The starter's "Item one", "Item two" and "Product name" are deliberate placeholders, not owed work (`announce` pieces: `references/illustrated-announcement.md`).

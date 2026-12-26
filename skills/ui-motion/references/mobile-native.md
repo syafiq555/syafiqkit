@@ -203,7 +203,7 @@ A horizontal swipe on a carousel is ambiguous to the browser — it doesn't know
 
 The values name what the *browser* may still do. `pan-y` on a horizontal carousel means "browser, you keep vertical panning; I'm handling horizontal". `none` means the element handles everything — it suits elements that really do, since anywhere else the user can't scroll past them.
 
-If the carousel is native scroll rather than a JS gesture, prefer `scroll-snap-type: x mandatory` on the track and `scroll-snap-align: start` on slides, which makes `touch-action` unnecessary ([mobile-rare-branches.md](mobile-rare-branches.md) § Native-scroll carousel has the reason).
+If the carousel is native scroll rather than a JS gesture, prefer `scroll-snap-type: x mandatory` on the track and `scroll-snap-align: start` on slides, which makes `touch-action` unnecessary, and the browser's own physics beat a hand-rolled spring.
 
 ### 10. Status bar color doesn't match
 

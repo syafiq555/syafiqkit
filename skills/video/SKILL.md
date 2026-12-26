@@ -99,7 +99,7 @@ Each change after capturing costs a full re-render, so get the user's yes to the
 
 Pictures go in `assets/screens/<name>.png` (or any path, as a screen's `file`). A sent film cannot be recalled, so they show demo data, not a real customer's account.
 
-An unbuilt app is filmed from the team's design exports, labelled a preview in the brief with the missing part named, since UI Claude draws is not the product (exception: a casual announcement from drawn pieces, step 1).
+An unbuilt app is filmed from the team's design exports, since UI Claude draws is not the product (exception: a casual announcement from drawn pieces, step 1).
 
 - **Flutter app**: a throwaway widget test with goldens (📖 `references/capture-real-ui.md`: fonts, icon fonts and the DEBUG ribbon all pass silently). Simulator screenshots signed in as a team demo account also work.
 - **Web app or website**: Playwright screenshots at the frame's viewport and `deviceScaleFactor` (table above), signed in via the suite's storageState and seeded demo user (`setup-playwright`). An old build, dev overlays or fake-reading fixture names would show in the film, so fix them first: 📖 `references/capture-web-ui.md` (checks, tap points from real buttons).
@@ -123,7 +123,7 @@ ffmpeg -i score_raw.wav -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -y score.wav
 node render.mjs check 1080 1920
 ```
 
-This `check` measures `score.wav`'s loudness, and a leftover one passes as current, so regenerate it each time, with plain `python3` (why not `-I`: 📖 `references/real-track.md#generated-bed`). `music.mood` matches the brief's feeling (the three moods: 📖 `references/real-track.md#generated-bed`).
+This `check` measures `score.wav`'s loudness, and a leftover one passes as current, so regenerate it each time, with plain `python3`. `music.mood` matches the brief's feeling (why not `-I`, and the three moods: 📖 `references/real-track.md#generated-bed`).
 
 **A real track** sounds genuinely different, and can bring a copyright claim, so check licence and Content ID before the user downloads it (📖 `references/real-track.md`, which also covers the drop cut and the README entry).
 

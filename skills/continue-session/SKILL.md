@@ -53,4 +53,4 @@ State: <N files uncommitted / all committed at <sha>>
 Running: <only when this session is still live: what it has in flight and this session's ListAgents name, e.g. "session checkout-app-9e's PHPUnit run: message it and wait for its idle notice before your own">
 ```
 
-Keep it to what a fresh session cannot recover on its own: a decision for the user is a clause of `Next:` telling the next session to ask through `AskUserQuestion`.
+Keep it to what a fresh session cannot recover on its own: a decision for the user stays in the doc, where the next session finds and asks it.

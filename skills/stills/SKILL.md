@@ -38,7 +38,7 @@ For a series (six step images on one page), plan them together first: list each 
 
 ## 2. Capture the real screens
 
-Shoot at `deviceScaleFactor: 2`, with demo data, since a real customer's account puts private data into an image that goes to clients. Pick the route by what the product has:
+Shoot at `deviceScaleFactor: 2`, with demo data. Pick the route by what the product has:
 
 - **A Playwright suite with a demo seed or signed-in storage state**: a throwaway spec that reuses them, deleted afterwards so the product repo is as it was (`git status` before and after). The web traps (an old build served, dev overlays, fixture names that look fake) are in 📖 `../video/references/capture-web-ui.md`.
 - **A web app with no suite**: a short Playwright script in the work folder (`npm i playwright && npx playwright install chromium`), signed in with a demo account the team provides. Borrowing another project's install works for `render.cjs` through `PLAYWRIGHT_DIR`, but an `.mjs` script resolves `import 'playwright'` from its own folder only (ES modules ignore `NODE_PATH`), so symlink both `playwright` and `playwright-core` into the work folder's `node_modules`.

@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.615.1
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**If you skipped 1.614.0, the design and video skills have new names:** `/ui-motion` (the seven `/emil-*`), `/video` (`/motion-clip`, `/ai-animation`), `/learn` (`/learn-feed`, `/learn-designer`), `/stills` (`/product-still`, `/carousel-builder`).
+
+- **Your own scripts that call a file inside the plugin need the new folder.** A path through `skills/motion-clip/` is now `skills/video/`, and `skills/product-still/` is now `skills/stills/`.
+- `/read-summary` now researches only new builds, designs and public posts, not fixes or small changes, and loads the three design skills only for a screen that looks bad or confuses, not for a bug.
+
 ## 1.615.0
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
