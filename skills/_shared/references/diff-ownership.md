@@ -50,17 +50,12 @@ Two habits close it. **Read a baseline without moving anything**, since `git sho
 
 ## When a peer's hunk sits inside a file you are committing {#peer-hunk-in-your-file}
 
-**A pathspec scopes FILES, not hunks.** `git commit -- <file>` takes the whole worktree copy, so a peer's in-flight key in a shared locale file, CHANGELOG or doc paragraph ships under your message. `git show --name-only` cannot reveal it either — the file list is exactly what you intended. Build the commit from a temporary index, which leaves the shared one alone:
+**A pathspec scopes FILES, not hunks.** `git commit -- <file>` takes the whole worktree copy, so a peer's in-flight key in a shared locale file, CHANGELOG or doc paragraph ships under your message. `git show --name-only` cannot reveal it either — the file list is exactly what you intended. Build the commit from a private index, which leaves the shared one alone. The script does it: `../../commit/scripts/commit-own.py`.
 
-```bash
-export GIT_INDEX_FILE=/tmp/my-commit-index && git read-tree HEAD
-git update-index --add <files that are wholly yours>
-# shared file: write HEAD's copy plus only your lines to a scratch file, then
-git update-index --cacheinfo 100644,$(git hash-object -w <scratch>),<shared path>
-git diff --cached HEAD            # read every hunk: yours only
-git commit --no-verify -F <msg> && unset GIT_INDEX_FILE
-```
+1. Put the patch and the message file in a folder of your own (`mktemp -d`), since another session using the same `/tmp` name overwrites them. `git diff HEAD -- <shared files> > <folder>/own.patch`, then delete the hunks that are not yours from the patch. Hunk line counts are recounted, so deleting whole lines of a `+` block is safe too.
+2. `python3 <commit skill>/scripts/commit-own.py -F <message file> --patch <folder>/own.patch --add <files that are wholly yours> --dry-run` prints the commit: every hunk in it should be yours.
+3. The same command without `--dry-run` commits, then brings the shared index up to date for those paths, keeping what a peer had staged. Exit 2 names a path it could not update: a peer's next bare commit would revert your change there, so tell them.
 
-⚠️ **`git commit-tree` writes an empty commit without complaint**, where `git commit` would refuse one. If the `update-index`/`add` step failed, the scripted chain still moves the branch to a commit carrying no files. zsh makes that failure likely: it does not word-split `$PATHS`, so a space-separated list held in a scalar reaches git as one path that doesn't exist. Hold the paths in an array (`P=(a b); git add -- "${P[@]}"`), and move the branch only when `git write-tree` differs from `git rev-parse HEAD^{tree}`.
+`--no-verify` is needed when a pre-commit hook stashes the tree (lint-staged does), since that restores the peer's files into your commit; the flag skips the hook's checks too, so run them on your paths by hand first and say so in the body.
 
-`--no-verify` is needed when a pre-commit hook stashes the tree (lint-staged does), since that restores the peer's files into your commit; the flag skips the hook's checks too, so run them on your paths by hand first and say so in the body. ⚠️ **Afterwards the shared index still holds your PRE-commit copies** (`MM` in `git status`): a peer's next bare commit would silently revert your change. `git add` each of your paths so index matches worktree, then confirm `git diff --cached HEAD -- <shared path>` shows only the peer's hunks. A path you committed from a worktree copy the shared index never held has no index entry to match: `git add` it or `git reset -q -- <path>` (both leave the index at HEAD for that path), and `git diff --cached --name-only` must then come back empty for your paths.
+⚠️ **`git commit-tree` writes an empty commit without complaint**, where `git commit` would refuse one. When building a batch with it, hold the paths in an array (`P=(a b); git add -- "${P[@]}"`, since zsh does not word-split `$PATHS`) and move the branch only when `git write-tree` differs from `git rev-parse HEAD^{tree}`.

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.615.0
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**`/commit` can now commit only your own lines** when another session has unfinished work in the same file. Say which changes are yours and it builds the commit from those alone, leaving the rest as it was.
+
+The new skill names under 1.614.0 still apply. If you have not yet: in each project with a `claude-md-pruner` agent, run `/agent-setup`.
+
 ## 1.614.0
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session. **13 design and video skills are now 4, and the old names no longer work.** Ask in plain words as before, or type the new name:
