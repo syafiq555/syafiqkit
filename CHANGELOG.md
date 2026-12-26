@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.613.2
+
+Update with `claude plugin update syafiqkit@syafiqkit`. Only for people editing this plugin: `/update-plugin` now says a skill rename also needs `/agent-setup` run in other projects. The `claude-md-pruner` step under 1.613.1 still applies.
+
 ## 1.613.1
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
