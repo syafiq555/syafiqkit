@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.617.3
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**`/refresh-instructions` says which files it combines, and keeps internal notes out of client documents.**
+- Before the first pass it now names which files it will join into one, so a skipped join shows up at the start.
+- When a document a client reads is joined with internal ones, it compares that document with its original afterwards and moves back anything internal that slipped in.
+
 ## 1.617.2
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
