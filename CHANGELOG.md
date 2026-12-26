@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.616.4
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**`/weekly-report`**
+- A report over 4,000 characters now sends one part at a time. Before, the second part was refused because the first one had changed the chat. If you decline a later part, you are told what the reader already has.
+- Lines the checker marks wrong or unverified are fixed, dropped or labelled before sending, and you are told which.
+- Whatever did not go out is carried into next week's report. A first run, or a gap of over two weeks, now has a clear date range.
+
+**`/unblock`**
+- Cards with no owner on the project's own list are now picked up.
+- Items it could not check, or that another session is working on, now appear in the answer.
+- Smaller fixes to the order of steps and to how large task-doc sets are read.
+
 ## 1.616.3
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session. A tidy-up of the instructions behind `/unblock` and `/weekly-report`: both are meant to work as before.

@@ -75,3 +75,5 @@ w2	watch	recheck the customer desk every 20 min and stop when i say
 w3	watch	stop watching
 w4	watch	can you keep an eye on that sheet and only tell me when its my turn
 w5	watch	watch the chat space, alert me if someone asks me something
+wr-huddle	weekly-report	update my huddle for this week and plan next week
+wr-tasks	weekly-report	give me your tasks for these two weeks, KL is collecting sprint items

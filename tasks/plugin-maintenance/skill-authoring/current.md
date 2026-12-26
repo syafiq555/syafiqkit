@@ -1,5 +1,5 @@
 <!--LLM-CONTEXT
-Status: ✅ Live at 1.608.0 (origin/master, 25/12/2026)
+Status: ✅ Live at 1.616.4 (origin/master, 26/12/2026)
 Domain: plugin-maintenance; not here: whether outside advice about skills applies → external-guidance
 Gotchas (critical, full list in ## Gotchas below):
   - A mid-session reload registers a skill's NAME but not its description, so a trigger test done then measures nothing
@@ -9,7 +9,7 @@ Related:
   - ../doc-condensation/current.md (sibling feature: the pointer-defers-a-rule finding behind the deferred `skill-creator` item)
   - ../motion-clip/current.md (a skill created 2026-10-15 from one real run, then generalised after review)
   - decisions/skill-listing-budget.md (descriptions sized to the 1% listing budget, 1.510.0; intent-style descriptions after an A/B test, 1.510.28 to 1.510.30)
-Last updated: 25/12/2026
+Last updated: 26/12/2026
 -->
 
 # Plugin Maintenance: Skill Authoring
@@ -85,6 +85,8 @@ How skills in this plugin get created, scoped against their siblings, and verifi
 
 **`/full-done` no longer refreshes docs (Syafiq, 26/12/2026, 1.616.0: "can we remove refresh instructions from full done ?").** It is the design pass, then `done`, then `ship` when typed; a doc refresh is typed on its own as `/refresh-instructions`. No `score-loop` pass, since a step was only removed; the wrap-up reviewers found no leftover reference.
 
+**`unblock` and `weekly-report`: refreshed, then nine older gaps closed (26/12/2026, 1.616.3 and 1.616.4).** Syafiq chose "All nine", stop rule 18/20 in at most 3 rounds; fresh judges scored 17 then 19, and the last round's small wrinkles were fixed without another round. The one that bit: in a DM the gchat send tool refuses a preview older than the newest message, so a report split in parts is shown whole first and then previewed and sent one part at a time. A huddle and task-list trigger edit was dropped because the old description already routed them (`trigger-ab.sh`, 14/14 both arms). No headless run of either skill; a real split send is unproven.
+
 ### Motion is mandatory in uiux (13/12/2026, 1.578.96) {#motion-floor}
 
 Syafiq: motion graphics are a required part of UI in every project, phone included; colleagues get it too. Frequency rules (`emil-remove-animations`) win over the floor. Judged 12, 17, 16 /20 over three fresh rounds (bar 18, not met); the last round's gaps were then fixed, including the missing `check-pass` motion gate, and not re-scored.
@@ -110,7 +112,7 @@ Syafiq: motion graphics are a required part of UI in every project, phone includ
 
 ## Last Session
 
-Ended 26/12/2026 with 1.616.x pushed (`/full-done` without the refresh step); no team note posted for 1.615.5 onwards.
+Ended 26/12/2026 with 1.616.4 (`unblock` and `weekly-report` refreshed and nine gaps closed); no team note posted for 1.615.5 onwards.
 
 ## Next Steps {#next-steps}
 
@@ -142,6 +144,12 @@ Ended 26/12/2026 with 1.616.x pushed (`/full-done` without the refresh step); no
 ### `unblock` follow-ups
 
 - [ ] 🟡 Round 3 scored 17/20 before its fixes (siblings incl. out-of-git folders, agents or you never both, no tables anywhere); a fourth round would confirm 18. The session-local rubric at `/tmp/unblock-score/rubric.md` is gone (checked 25/12/2026). Its ten criteria came from the six measured failures (summary-only "done", sibling repo ignored, answered from doc not live state, wrong scope, truncated big docs, tracker not updated) plus answer shape and proportionality.
+
+### `unblock` and `weekly-report` follow-ups (26/12/2026)
+
+- [ ] 🟡 `tools/gchat-mcp/README.md` still says Claude asks a question before the permission prompt, while `main.ts` says to add no such step.
+- [ ] 🟡 `~/.claude/references/weekly-report/sources.md` has no commit command for ICE-U, Loupe or CRP45 Wellness (Wellness is its own git repo, so the CRP45 command misses it).
+- [ ] 🟡 `weekly-report`: private spaces are read by you rather than an agent, yet the upcoming-task run has project agents read the lead's DMs.
 
 ### Score-loop judges
 

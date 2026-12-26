@@ -29,7 +29,7 @@ Material handed in to hold, such as sprint notes marked "no need report, just be
 
 ### Last week's baseline
 
-The baseline is last week's file (the newest file whose whole name is `<yyyy-mm-dd>.md`, beside `sources.md`; a `notes-` file is not it) plus every `notes-<yyyy-mm-dd>.md` dated after it. The baseline is covered once every pending item they list stands as closed (with the source that closed it), still open, or dropped by the user, so none vanishes unnoticed (Sentra's weekly business review guide: "actions get raised in the room, recorded in someone's notes, and never come back"). On the first run there is no baseline, so say so.
+The baseline is last week's file (the newest file whose whole name is `<yyyy-mm-dd>.md`, beside `sources.md`; a `notes-` file is not it) plus every `notes-<yyyy-mm-dd>.md` dated after it. The baseline is covered once every pending item they list stands as closed (with the source that closed it), still open, or dropped by the user, so none vanishes unnoticed (Sentra's weekly business review guide: "actions get raised in the room, recorded in someone's notes, and never come back"). On the first run there is no baseline, so say so and gather the last 7 days. Otherwise the gathering covers the time since the baseline's date; when that file is more than two weeks old, say its date and ask whether reports went out in between and how far back to gather, suggesting the last 7 days. Its pending items are still accounted for either way. The window settled here is what "since the last run" means below. A part saved as a draft or UNSURE may have gone out since, so search the recipient's chat for it first and mark it sent if it is there. Where the baseline still shows anything not sent, Done, status and idea lines included, carry it into this report and gather from the date of the last report that did go out.
 
 Items the boss owns close mostly in the spaces `sources.md` names as where his answers land. Those spaces hold private remarks and the report goes to someone else, so read them yourself rather than through an agent, covering the time since the last run, to mark items answered, and quote nothing from them (unenforced: no hook checks a draft for quoted lines).
 
@@ -65,19 +65,21 @@ The report goes to the lead, so leave out what `sources.md` lists.
 
 You draft the lines from the gathered facts and the baseline. Then one more `haiku` agent per project, handed that project's draft lines and their sources but not your reasoning, marks each line CONFIRMED, WRONG or UNVERIFIED with a source (file:line, commit, chat time and author, sheet row). Verifying a stated claim catches what an open question misses.
 
+A marked line reaches the lead under the user's name, so settle every mark before sending: correct a WRONG line from its source or drop it, and open an UNVERIFIED line's source yourself, then keep it, drop it, or label it "not yet confirmed". A figure that changes a count or a "needs the boss" line gets its source opened again, as § Cited sources says. Tell the user which lines changed or went.
+
 ## Sending
 
 Draft through `gchat-format`'s send-tool route in its document shape (the user chose it over `casual-message` on 26/11/2026), opening with the user's line.
 
 The report leaves this machine and some things slip past the leave-out list, so before the preview, scan the draft for RM figures, quotation or invoice words, an IC or phone number, and a dated client deadline.
 
-It goes to the recipient `sources.md` names, as one message when it fits the send tool's 4,000 characters. A longer one splits at headings, with every part previewed and shown in one reply before the first is sent, so the thread isn't left half-posted; a denied part stops the parts after it.
+It goes to the recipient `sources.md` names, as one message when it fits the send tool's 4,000 characters. A longer one splits at headings. Show the full text of every part in one reply first, so the user can object while nothing is posted. Then preview and send one part at a time: the send tool refuses a DM or thread send once a newer message has arrived, and the part before is one. A "chat moved on" refusal stops nothing: show the newer message and preview that part again. An UNSURE part is re-read in the chat before the next one goes. A denied part, or any other refusal, stops the parts after it; if some are already posted, the report is half-posted, so say which the lead has and offer to send the rest or delete those (`message_delete`).
 
-Next week's baseline is this run's record, so then save `~/.claude/references/weekly-report/<yyyy-mm-dd>.md` (the run's date): each pending item as `item | owner | source | first seen` with per-project totals, the status line, the ideas, and the text as sent. Save a denied part as not sent, so next week carries it. The file is an internal baseline and may keep exact client dates in the source column. Client dates move week to week and one carried into the next report would be stale, so keep them in the baseline.
+Next week's baseline is this run's record, so whatever happened (sent, denied, refused NOT SENT, UNSURE WHETHER SENT, stopped after a denial, or a draft the user sends themselves), save `~/.claude/references/weekly-report/<yyyy-mm-dd>.md` (the run's date): each pending item as `item | owner | source | first seen` with per-project totals, the status line, the ideas, and each part's text with its state. Anything not confirmed sent is saved as not sent, so next week carries it. The file is an internal baseline and may keep exact client dates in the source column. Client dates move week to week and one carried into the next report would be stale, so keep them in the baseline.
 
 ## Huddle or timesheet run
 
-**Invoked for the user's own huddle or timesheet instead** (this week's summary rows, a tidy, next week's plan), the sheet is the whole job, so the opening question, the project agents, the baseline file, the sending and the pending-item steps stay out, and the rows follow the user's own huddle instructions.
+**Invoked for the user's own huddle or timesheet instead** (this week's summary rows, a tidy, next week's plan), the sheet is the whole job, so the opening question, the project agents, the baseline file, the sending and the pending-item steps stay out, and the rows follow the user's own huddle instructions (their global `CLAUDE.md` and whatever file it points to for the sheet). With none to be found, ask for the sheet and how its rows are laid out before writing to it.
 
 ### What carries over
 

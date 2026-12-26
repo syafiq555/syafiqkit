@@ -4,7 +4,7 @@
 
 Past about a hundred candidates, this cut replaces the per-doc `haiku` batch in `../SKILL.md` § Read each candidate doc in full; its rows, agent return shape and checks still apply.
 
-No run reads them all well, and a cut you name beats a sample you don't. The cut is the docs changed most recently, read whole, batched by domain folder a few docs to an agent (a doc over about 30 KB keeps its own).
+No run reads them all well, and a cut you name beats a sample you don't. The cut is the docs changed most recently, each read as `../SKILL.md` § Read each candidate doc in full says (by section where it carries the anchors, else whole), batched by domain folder a few docs to an agent (a doc over about 30 KB keeps its own).
 
 - **Size.** Aim for about a hundred docs, so widen the week when it lands far under. When it lands far over, rank by how likely each doc's open items are to be acted on now (a Quick Start "Blocked" or 🔴 line, the number of open markers, the date) and read down the ranking until the batch is about that size.
 - **Dates.** One pass of `git log --no-merges --name-only --format='@@%cs' -- tasks` dates every doc, in place of the per-doc `git log -1` in `../SKILL.md` § Find every open item. Each path takes its newest date from commits listing no more than about twenty task docs, since a refresh pass or release record marks every doc it touches without changing what they say (one on 21/11/2026 touched 62). A doc whose every commit is bulk is undated, so treat it as old; uncommitted edits count as today.

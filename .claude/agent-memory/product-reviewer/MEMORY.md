@@ -17,3 +17,4 @@
 - [Release size claims on a refresh](refresh-release-claims.md): check the changelog's "shorter" per skill, since an unhobble pass can grow a small file
 - [Skill rename strands project agents](skill-rename-consumer-agents.md) — release note must say to run /agent-setup
 - [Test neighbouring peer edits](test-neighbouring-peer-edits.md) — compare the whole committed file, not just that the other line is absent
+- [Moved headings and unread state](moved-headings-and-unread-state.md) — walk every run mode; saved state needs a reader
