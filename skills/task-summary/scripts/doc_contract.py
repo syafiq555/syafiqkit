@@ -37,8 +37,8 @@ cannot rescue an orphan. Errors are reported for the root and companions only.
 Errors: a ~/, absolute or companion-folder pointer whose file is missing; an anchor with no {#anchor} in its
 target; a companion no chain of pointers from any of the repo's CLAUDE.md files reaches (a self-pointer or two
 companions citing only each other do not count); an anchor id used twice in one companion; a malformed anchor
-such as {#a b}.
-Warnings: a companion heading (## to ####) without {#anchor}, since nothing can point at it; a file that is not
+such as {#a b}; a [text](#id) link whose id is not in its own file.
+Warnings: a `#id` naming no file, whose id lives only in another file of the set; a companion heading (## to ####) without {#anchor}, since nothing can point at it; a file that is not
 valid UTF-8; two companions whose headings share three or more topic words found in no other companion while
 neither names the other (they want `Not here:` lines); and, only for the personal ~/.claude/CLAUDE.md, a relative companion path, which a session in
 another project resolves against its own folder (a project's shared CLAUDE.md keeps relative paths, since a ~/
@@ -77,6 +77,12 @@ TICK_ANCHOR = re.compile(r'(?:\s*,\s*|\s+)`#\{?([A-Za-z0-9_-][A-Za-z0-9_.-]*)\}?
 ANY_HEADING = re.compile(r'^#{2,4} ')
 ANCHOR_ID = re.compile(r'\{#([A-Za-z0-9_-][A-Za-z0-9_.-]*)\}')
 MALFORMED_ANCHOR = re.compile(r'\{#(?![A-Za-z0-9_-][A-Za-z0-9_.-]*\})[^}]*\}')
+HTML_ID = re.compile(r'<a\s+(?:id|name)="([^"]+)"')
+HEADING_TEXT = re.compile(r'^#{1,6}\s+(.+?)\s*$')
+CODE_SPAN = re.compile(r'(`+).*?\1')
+SAME_LINK = re.compile(r'\]\(#([\w.-]+)\)')
+BRACKETED = re.compile(r'\.md(?:#[\w.-]+)?`\s*\(([^)]*)\)')
+BARE_ANCHOR = re.compile(r'(?<![\w/{\]&.#-])#\{?([A-Za-z][\w.-]*)')
 COMPANION_DIRS = ('.claude-companions/shared', 'references')
 SKIP_DIRS = {'.git', 'node_modules', 'vendor', 'worktrees', '.next', 'dist', 'build'}
 HEADING_WORD = re.compile(r'[a-z][a-z-]{4,}')
@@ -377,16 +383,48 @@ def check_overlaps(companions, warnings):
                 warnings.append(f'{first.name} and {second.name} share heading topics ({", ".join(shared[:5])}) and neither names the other; if they overlap, give each a `Not here: <topic> → <file>` line')
 
 
+def own_anchors(path):
+    """Every target a same-file link can land on: {#id}, an HTML id or name, and heading slugs."""
+    names = set()
+    for _, line in unfenced_lines(path):
+        names.update(ANCHOR_ID.findall(CODE_SPAN.sub('', line)))
+        names.update(HTML_ID.findall(line))
+        heading = HEADING_TEXT.match(line)
+        if heading:
+            names.add(re.sub(r'[^\w\- ]', '', heading.group(1).lower()).strip().replace(' ', '-'))
+    return names
+
+
+def check_same_file(source, number, line, own, anchored, errors, warnings):
+    plain = CODE_SPAN.sub('', line)
+    for name in SAME_LINK.findall(plain):
+        if name not in own:
+            errors.append(f'{source}:{number}: link (#{name}) has no {{#{name}}} in this file; point it at the file that holds it')
+    covered = set(SAME_LINK.findall(plain))
+    for found in POINTER.finditer(line):
+        covered.update([found.group(2)] + pointer_anchors(line, found.end()))
+    for group in BRACKETED.findall(line):
+        covered.update(BARE_ANCHOR.findall(group))
+    prose = CODE_SPAN.sub(lambda span: span.group(0) if span.group(0).lstrip('`').startswith('#') else '', SAME_LINK.sub('', line))
+    for name in sorted({n.rstrip('.') for n in BARE_ANCHOR.findall(prose)}):
+        if name in anchored and name not in own and name not in covered:
+            warnings.append(f'{source}:{number}: #{name} names no file and this one has no {{#{name}}}')
+
+
 def check_companions(root, dirs, errors, warnings):
     companions = sorted(p.resolve() for d in dirs for p in d.glob('*.md') if p.is_file())
     personal = root.parent == (Path.home() / '.claude').resolve()
     roots = instruction_roots(root)
     edges = {}
+    anchored = {name for p in [root, *companions] for _, line in unfenced_lines(p) for name in ANCHOR_ID.findall(CODE_SPAN.sub('', line))}
     for source in roots + [p for p in companions if p not in roots]:
         checked = source == root or source in companions
         if checked and not is_utf8(source):
             warnings.append(f'{source}: not valid UTF-8; undecodable bytes were read as �')
+        own = own_anchors(source) if checked else set()
         for number, line in unfenced_lines(source):
+            if checked:
+                check_same_file(source, number, line, own, anchored, errors, warnings)
             for found in POINTER.finditer(line):
                 raw, anchor = found.group(1), found.group(2)
                 if '*' in raw or is_possessive(owner_word(line, found.start())):

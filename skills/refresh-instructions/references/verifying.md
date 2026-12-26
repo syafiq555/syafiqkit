@@ -50,7 +50,7 @@ The literal-span check is 📖 `../../unhobble-instructions/references/verifying
 
 ## Re-measuring (step 9) {#re-measure}
 
-- A `CLAUDE.md`: lines and bytes, plus `doc_contract.py --companions <that CLAUDE.md>` at 0 errors where it has companions (pointers, anchors, orphans), with no heading-anchor warning in a file the passes wrote. `doc_contract.py --companions` flags a shared companion's citations of root anchors when run on a `CLAUDE.local.md`, so that file takes a hand check: its pointers by `ls`, its anchors by grep.
+- A `CLAUDE.md`: lines and bytes, plus `doc_contract.py --companions <that CLAUDE.md>` at 0 errors where it has companions (pointers, anchors, orphans), with no heading-anchor or "names no file" warning in a file the passes wrote. `doc_contract.py --companions` flags a shared companion's citations of root anchors when run on a `CLAUDE.local.md`, so that file takes a hand check: its pointers by `ls`, its anchors by grep.
 - A task doc index: lines without Next Steps (over only by open Next Steps passes, reported with the backlog size, since `/task-docs` still flags the whole file) plus `python3 -I ${CLAUDE_SKILL_DIR}/../task-summary/scripts/doc_contract.py tasks/<domain>` at 0 errors (Quick Start size, both anchors, `not here:` targets, index rows), since readers stop there. A `taskDocs`-named doc takes `wc -lc` instead.
 - A skill: `python3 ${CLAUDE_SKILL_DIR}/../ship/scripts/skill-limits.py <SKILL.md>`.
 

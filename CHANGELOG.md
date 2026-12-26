@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.616.2
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+- `/refresh-instructions`: when you name a whole set ("the claude.md set", "all"), it now combines the files into one, your always-loaded `CLAUDE.md` included, refreshes that, then splits it back with a small `CLAUDE.md`. Before, it refreshed each file on its own.
+- The pointer check (`doc_contract.py --companions`) now reports links that broke when a heading moved to another file. You may see new errors or warnings on files that passed before.
+- Private files (gitignored ones, or any holding passwords or keys) are left out of the combined file.
+
 ## 1.616.1
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session. A wording fix in `/full-done`'s closing summary rule; nothing works differently.
