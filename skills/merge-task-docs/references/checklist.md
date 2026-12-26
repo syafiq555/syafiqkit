@@ -25,4 +25,4 @@ This is the shape for a structural split from Step 4 item 7, following `task-sum
 
 ## Absence Gate Procedure
 
-Step 7's absence gate compares section types: the headings of the merged doc against the headings of each source doc. Step 5 has taken the sources out of the tree, so their headings come from the committed version (`git show HEAD:<source path>`), or from the Step 3 copy for a source that had uncommitted edits.
+Step 7's absence gate compares section types: the headings of the merged doc against the headings of each source doc. Step 5 has taken the sources out of the tree, so their headings come from the Step 3 copy, which holds every source whether or not git does.

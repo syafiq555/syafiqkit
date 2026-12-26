@@ -36,7 +36,7 @@ The steps run in file order, 1, 2, 3, 4, 6, 5, 7, so that referrers are reconcil
 
 A domain or keyword (e.g. "all payment docs") reaches every `tasks/<domain>/*/current.md`, flat and archive docs, and the files a `.claude/syafiqkit.json` `taskDocs` pattern names. Those last merge into one such file, outside any `tasks/` tree or `decisions/` split (📖 `../_shared/references/task-doc-setting.md`). Titles mislead, so the verdict on each candidate comes from your own reading of it; listing a wide set through the `Explore` agent keeps that output out of your context, while one domain folder is quick to list yourself.
 
-A dead redirect stub left by a prior merge (a body reading "# Merged into: <path>", or a one-line `content now lives at X` table) is cleanup rather than a merge candidate, and worth clearing even outside this session's scope. Its delete is as final as any other, so it passes the same gates: referrers reconciled (Step 6), then ownership checked and every sibling file accounted for (Step 5). 📖 `references/checklist.md` § Rare Cleanup: Dead Redirect Stubs has the procedure.
+A dead redirect stub left by a prior merge (a body reading "# Merged into: <path>", or a one-line `content now lives at X` table) is cleanup rather than a merge candidate, and worth clearing even outside this session's scope. Its delete is as final as any other, so it passes the same gates: a temp copy taken (Step 3), referrers reconciled (Step 6), then ownership checked and every sibling file accounted for (Step 5). 📖 `references/checklist.md` § Rare Cleanup: Dead Redirect Stubs has the procedure.
 
 ### Step 2 — Build a merge plan and confirm decisions
 
@@ -59,11 +59,11 @@ The table comes with what stays standalone and why. Up to three decisions hide i
 
 Every source path is still intact now, so this is the moment to learn who points at them: one sweep for each source doc's path gives the "needs updating" set as raw `file path + line + matched line` (repo-wide, that is a job for the `Explore` agent).
 
-Step 5's `rm -rf` takes the whole folder unreviewed, and sibling files (`stories.md`, `script.sql`, screenshots) escape a plain scan. So list every file in each source folder, read each one, and either fold it into the merged doc or a theme file or satisfy yourself it is safe to delete. Git restores only what was committed, and a gitignored folder reads clean in `git status` while git holds none of it, so copy every source folder whole to a temp folder now, as the way back if Step 5 has to restore it.
+Step 5's `rm -rf` takes the whole folder unreviewed, and sibling files (`stories.md`, `script.sql`, screenshots) escape a plain scan. So list every file in each source folder, read each one, and either fold it into the merged doc or a theme file or satisfy yourself it is safe to delete. Git restores only what was committed, and a gitignored folder reads clean in `git status` while git holds none of it, so copy every source folder or file a delete will take, whole, to a temp folder now, as the way back if Step 5 has to restore it.
 
 ### Step 4 — Write the merged docs
 
-Writing over a doc another session is editing loses its lines, so run the diff-ownership check on the target and each source before the first write (📖 `../_shared/references/diff-ownership.md`), and leave a contested target unwritten until its owner answers.
+Writing over a doc another session is editing loses its lines, so run the diff-ownership check on the target and each source before the first write (📖 `../_shared/references/diff-ownership.md`), and leave a contested target unwritten until its owner answers. A gitignored doc shows no diff, so there ask the live peers (`ListAgents`) instead.
 
 Each merge group ends as one doc that loses nothing its sources knew:
 
