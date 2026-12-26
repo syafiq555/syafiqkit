@@ -29,4 +29,4 @@
   - Leantime: client management in its open-source edition.
   - All of them need a server to run and patch, plus a new login for clients. Huly needs 8 GB RAM, Zammad 6 GB or more, and Focalboard is unmaintained.
 
-**Choice:** a Sheets tracker whose status is whose turn, because the reader needs no new tool. It moves to a board tool (with its client portal) only when the team is ready to make that board the one place the work lives.
+**Choice:** a Sheets tracker whose status is whose turn: the reader needs no new tool. It moves to a board tool (with its client portal) only when the team is ready to make that board the one place the work lives.

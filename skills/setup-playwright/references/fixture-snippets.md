@@ -2,17 +2,16 @@
 
 Not here: why partition rather than lock, and the measured incidents behind each hardening rule → `hardening-incidents.md`.
 
-Each snippet comes from a suite where it was proven by making it fail on purpose (iceu-warranty, 17/12/2026). Adapt names to the project; keep the behaviours.
+Each snippet was proven by making it fail on purpose in a suite (iceu-warranty, 17/12/2026). Adapt names to the project and keep the behaviours, since those are what was proven.
 
 ## A fixture that fails on server errors {#server-errors}
 
 What it does: fails a test naming each same-origin request that answered 500 or above, dropped, never answered, or printed a server error inside a 200. It attaches them as `server-errors.json`, and closes the page with a reason on a 5xx main-frame navigation, so the pending wait fails at once instead of timing out as "element not found".
 
-Three details decide whether it works:
+Two details decide whether it works:
 
-- **Throw even when the test already failed.** Skipping the throw on a failed test feels tidy, but the failed test is exactly where the cause matters: the crash page leaves an assertion reading `Received: undefined` and the cause sits only in an attachment nobody opens. Playwright lists every error a test raises, so the extra one costs nothing.
+- **A test that already failed still needs the throw.** Skipping it hides the cause: the crash page leaves an assertion reading `Received: undefined` and the reason sits in an attachment nobody opens. Playwright lists every error a test raises, so the extra one costs nothing.
 - **Contexts the runner did not make are not covered.** An `auto` fixture hooks the runner's own `context`; a context a helper builds with `browser.newContext()` (a guest login, a second party) needs the helper to register it. Make the register function default to `test.info()` so helpers need no extra argument.
-- **A guest variant.** Specs that must start signed out cannot use the fixture that sets `storageState`; export the same auto fixture without it.
 
 ```ts
 import { test as base, type BrowserContext, type Request, type Response, type TestInfo } from '@playwright/test'
@@ -76,9 +75,11 @@ export const guestTest = base.extend<{ serverErrors: void }>({
 // export const test = guestTest.extend({ storageState: ... })  // the signed-in variant
 ```
 
-`PRINTED_ERROR` is PHP's (printed into a 200 when `display_errors` is on); swap it for what the stack prints. An event stream is left alone by the content-type check, but a long poll still open at the end reports "never answered", so give it an opt-out. A body is lost when the page moves on before it is read, so a printed error on a screen the spec leaves at once can pass: assert something on a screen before navigating away.
+A spec that starts signed out cannot use the fixture that sets `storageState`, so export the same auto fixture without it as the guest variant.
 
-Prove it before trusting it, with throwaway specs on `context.route` that are deleted afterwards: a 500 document fails in well under a second naming the URL; a 500 XHR, a 500 in a popup and a printed error in a 200 each fail; a clean page passes. A spec that legitimately expects a 5xx needs an opt-out; 4xx (a 403 guard test, a 419) is below the threshold on purpose.
+`PRINTED_ERROR` is PHP's (printed into a 200 when `display_errors` is on); swap it for what the stack prints. An event stream is left alone by the content-type check, but a long poll still open at the end reports "never answered", so give it an opt-out. A body is lost when the page moves on before the fixture reads it, so a printed error on a screen the spec leaves at once can pass: assert something on a screen before navigating away.
+
+A fixture that has never failed may be catching nothing, and a fault-injecting spec left behind joins the suite. So prove it before trusting it, on throwaway specs using `context.route`, and delete them afterwards: a 500 document fails in well under a second naming the URL; a 500 XHR, a 500 in a popup and a printed error in a 200 each fail; a clean page passes. A spec that legitimately expects a 5xx needs an opt-out; 4xx (a 403 guard test, a 419) is below the threshold on purpose.
 
 ## Testing a report that totals the whole table {#aggregate-report}
 
@@ -86,9 +87,9 @@ Partitioning by rows fails for an export or dashboard figure that sums every row
 
 Partition by a key the report can filter on instead: seed one per worker (a car model, a branch, a tag) and point that worker's fixture record at it. Then read the report filtered to that key before and after the action and assert the difference (`{ cases: 1, FWS: 1, R1: 0, Total: 1 }`), not an absolute total. Deltas also survive reruns without reseeding.
 
-Make the spec able to fail on the bug it guards: put the old query back by hand and confirm the delta assertion goes red with the old wrong numbers, then restore it.
+The spec is worth trusting once it has failed on the bug it guards, so put the old query back by hand, confirm the delta assertion goes red with the old wrong numbers, then restore the new query, or the known-wrong one ships.
 
-Two traps seen on the way: a date range whose bounds the app parses with the current time of day excludes a record created seconds earlier on the same day, so use a range starting the day before; and an export with no data rows can hold only its header row (the zero totals row written as blank cells), so treat a header-only sheet as all zeros rather than reading the headings as numbers.
+A trap seen on the way: a date range whose bounds the app parses with the current time of day excludes a record created seconds earlier on the same day, so use a range starting the day before.
 
 ## Reading a downloaded .xlsx without a dependency {#xlsx-reader}
 
@@ -139,4 +140,6 @@ export function readFirstSheet(file: Buffer): string[][] {
 }
 ```
 
-Get the file through the UI the way a user does (`page.waitForEvent('download')` before clicking Export, then `readFile(await download.path())`), and check the reader once against an export generated outside the browser before trusting a spec built on it.
+An export with no data rows can hold only its header row (the zero totals row written as blank cells), so treat a header-only sheet as all zeros rather than reading the headings as numbers.
+
+Get the file through the UI the way a user does (`page.waitForEvent('download')` before clicking Export, then `readFile(await download.path())`), and, so that a reader bug does not pass for an app bug, check the reader once against an export generated outside the browser before trusting a spec built on it.

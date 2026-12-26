@@ -10,7 +10,7 @@ Related:
   - ../madr-structure/current.md (sibling feature: the MADR format itself)
   - ../output-style-hook/current.md (sibling feature: the SessionStart hook; shares the verify-the-agent's-report problem)
   - ../skill-authoring/current.md (sibling feature: creating and scoping skills; where issue #27 was finally closed)
-Last updated: 2026-12-07 (D-wrapup-questions-last routed) · 2026-12-03 condensed: the 03/12 re-check folded into Quick Start and Next Steps; decisions router lists six files
+Last updated: 2026-12-26 (agent and setup-skill refresh) · 2026-12-07 (D-wrapup-questions-last routed) · 2026-12-03 condensed: the 03/12 re-check folded into Quick Start and Next Steps; decisions router lists six files
 -->
 
 # Plugin Maintenance: Agent Architecture Summary
@@ -121,11 +121,7 @@ Full ADR content lives in `decisions/*.md`. Find your question below and open on
 
 ## Last Session
 
-- **14/12/2026** (1.580.14 and its follow-up): all seven project agents brought up to their templates, including the pruner's untracked-file clause, and their descriptions now cover mod and tool code. `.claude/agent-memory/` stays tracked and published on this public repo, the owner's choice.
-- **2026-10-12**: `verification-rigor.md` (54 KB) split by topic into `verification-checklists.md` (D21, D24, D25, D47, D49, D52), `drift-gates-and-modes.md` (D28, D38, D39, D48, D58, D-parity-drift-is-bidirectional) and `reader-behaviour-and-method.md` (D-emission-shape-reanchor, D-decision-first-output, D-non-git-projects-error-they-dont-return-empty, D-verify-by-definition-not-by-string).
-- Text moved word for word on a haiku pass and checked line by line against a pre-split copy. The old router row listed 12 of 16 ADRs; all 16 are now routed.
-- **03/12/2026**: D47's unheaded body under D58 in `drift-gates-and-modes.md` deleted as a verified word-for-word duplicate of the headed copy in `verification-checklists.md`. The duplicate was already in the pre-split source, so the 2026-10-12 split did not introduce it.
-- **03/12/2026**: `concurrency-and-delegation.md` (42.2 KB, the only decision file over its ~40 KB budget; the set was 1160 lines / 139.6 KB before the refresh) split; its ownership records are in `decisions/shared-checkout-ownership.md`.
+- **26/12/2026** (1.617.1): the seven agents, their templates and six setup and reclaim skills went through the three-pass refresh, one manager agent per unit; `agent-setup` now keeps private facts out of agent files, and ordered steps stay numbered in future refreshes (Syafiq's call); the open point is under Next Steps.
 
 ---
 
@@ -163,6 +159,8 @@ Judged whether to implement cross-session messaging as a general feature. Two of
 ### Missing ownership gates on rewrite skills
 - [ ] 🟠 Add a peer or uncommitted-work gate before the rewrite step in `unhobble-instructions` and `self-organize-agent-memory`, following the ownership gate `condense`'s `references/claude-md.md` already has (see Verified above). Grep the action (the in-place rewrite), not the dispatcher (D-guard-the-act-not-the-dispatcher).
 
+### Gaps in `agent-setup` and the refresh (found 26/12/2026)
+- [ ] 🟡 The `general-purpose` stand-in for a not-yet-loaded agent applies none of its frontmatter, so a stand-in `product-reviewer` can write and runs on the caller's model. Fix both copies: `agent-setup-rationale.md` § Registration fallback and `done/references/dispatch.md`.
 ### Agent-definition coverage
 - [ ] 🟡 `.claude/agents/claude-md-pruner.md` cites a `## What to keep` heading in `condense` and a demotion rule in `templates.md` that a review did not find; `~/.claude/agents/Plan.md` reads a memory folder it may not write to.
 - [ ] 🟡 Add a 📖 pointer to `agent-may-not-redelegate.md` in `condense`'s two procedure files, where they mention `claude-md-pruner`. They do not dispatch it; the pruner delegates sizing policy to them. `unhobble-instructions` no longer mentions `claude-md-pruner` (grep finds none), so it is not on this list.

@@ -83,7 +83,7 @@ A `📖` pointer defers a rule and never delivers one, so the sentence telling a
 
 **`allowed-tools:` pre-approves; it never restricts.** It waives the prompt only for what it names, until the user's next message. Remove a tool with `disallowed-tools:` (skills) or `disallowedTools:` (agents, camelCase): each spelling is inert in the other's file, and a misspelling fails silently. *(Verified against `code.claude.com/docs/en/skills.md`, 2026-08-20.)*
 
-**Agent templates** (`skills/agent-setup/templates/*.template.md`) read CLAUDE.md at runtime. `tools:` is an allowlist (omit it to inherit every tool) and `disallowedTools:` resolves before it. Verify a read-only agent by whether its enforcing line exists, since a file can read read-only yet grant `Write`.
+**Agent templates** (`skills/agent-setup/templates/*.template.md`) read CLAUDE.md at runtime. `tools:` is an allowlist (omit it to inherit every tool) and `disallowedTools:` resolves before it, but `memory:` adds `Read`, `Write` and `Edit` whatever the list says (code.claude.com/docs/en/sub-agents.md, 26/12/2026). Verify a read-only agent by whether its enforcing line exists, since a file can read read-only yet grant `Write`.
 
 A subagent inherits the CLAUDE.md hierarchy, never the parent's conversation (a `fork` inherits everything); built-in `Explore` and `Plan` skip CLAUDE.md. Subagents can spawn subagents three layers deep; the only mechanical stop is omitting `Agent` from `tools:` (verified 2026-08-20).
 
@@ -124,7 +124,7 @@ Skills and commands follow these principles:
 - **Explicit criteria**: "2+ files OR business logic" not "significant changes."
 - **Graceful degradation**: PRIMARY missing → auto-create; SECONDARY missing → skip + suggest.
 - **Bootstrap pattern**: agents read CLAUDE.md at runtime; only essential rules inline.
-- **Prompting style (unhobbled, 22/12/2026)**: a skill gives the goal, its reason and the finish line; a routing decision names the outcome for each case with why, and a numbered validation loop stays for file writes, where order matters. A prohibition stays only for an act that cannot be undone or leaves the machine, stake first, marked "unenforced" when nothing enforces it, so `❌ Never / ✅ Always` tables are not the house pattern. A skill writing formatted output re-reads its own output against its style rule.
+- **Prompting style (unhobbled, 22/12/2026)**: a skill gives the goal, its reason and the finish line; a routing decision names the outcome for each case with why, and a numbered list stays wherever steps must happen in order, such as a validation loop for file writes (the owner, 26/12/2026). A prohibition stays only for an act that cannot be undone or leaves the machine, stake first, marked "unenforced" when nothing enforces it, so `❌ Never / ✅ Always` tables are not the house pattern. A skill writing formatted output re-reads its own output against its style rule.
 - **Command or skill**: a command whose body becomes "run skill X" migrates to a skill.
 - **Self-contained plugin**: reference only what a colleague has, since other users lack `~/.claude/CLAUDE.md`.
 - **User preferences in skills, not shared memory**: plugin `memory/` is version-controlled; personal prefs go in project-local memory or skill defaults.
@@ -176,7 +176,7 @@ Re-read both before editing: working copies may disagree from an uncommitted bum
 
 ### Release Notes {#release-notes}
 
-Release notes state the reader's action, since consumers install without repo access: (1) the CLI command to update, (2) which prior output becomes invalid, (3) edge cases a reader would wonder about. Mention regeneration only when agents or templates changed. A release that continues a feature from an earlier one repeats how to use it (the switch, its values, what still fails), since a colleague reads only the newest entry (25/11/2026: two fresh judges docked a fix-only entry that pointed back to an older one).
+Release notes state the reader's action, since consumers install without repo access: (1) the CLI command to update, (2) which prior output becomes invalid, (3) edge cases a reader would wonder about. Mention regeneration only when agents or templates changed. A release that continues a feature from an earlier one repeats how to use it (the switch, its values, what still fails), since a colleague reads only the newest entry (25/11/2026: two fresh judges docked a fix-only entry that pointed back to an older one). After a mass rewrite, check each claim against the diff and name every behaviour change, because `/agent-setup` leaves an existing agent alone when a difference reads as rewording (26/12/2026: an entry written from memory made three false claims).
 
 ### Testing Changes {#testing-changes}
 

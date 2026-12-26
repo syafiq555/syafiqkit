@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.617.1
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**`/agent-setup` templates rewritten.** All seven agent templates are reworded to give the reason behind each instruction. New projects get them automatically. Agents already in your projects keep their wording; to pick up the two behaviour changes, run `/agent-setup` there and ask it to apply them: `code-simplifier` now leaves code it can't explain and reports it instead of asking, and `claude-md-pruner` keeps a protected heading or `[TBD]` tag and carries on instead of stopping.
+
+**Setup skills and `/reclaim-disk` rewritten.** `/agent-setup`, `/setup-playwright`, `/setup-project-docs`, `/setup-tools`, `/setup-tracker` and `/reclaim-disk` are reworded to give each instruction with its reason. You run them the same way.
+
+**Private facts stay out of agent files.** `/agent-setup` is now told not to copy names, secrets, server details or other private facts from gitignored or private files (such as `CLAUDE.local.md`) into the committed agents; agents still read those files while they run. On a public repo or with a private source it asks you to read `.claude/agents/` before committing, and reports private facts it finds in existing agents. If your repo is public, run `/agent-setup` there to check earlier ones. `/update-claude-docs` and the task-doc skills follow the same rule when they correct a row in an agent file.
+
+**`/refresh-instructions` keeps numbered lists** where steps must happen in order.
+
 ## 1.617.0
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

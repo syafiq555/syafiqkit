@@ -2,9 +2,9 @@
 
 What a reader expects when they open `PRD.md` or `ARCHITECTURE.md`, for writing or restructuring either. The skill body owns what may be claimed; this file owns the shape the claims go in.
 
-**`ARCHITECTURE-ESSENTIALS.md` is deliberately not here.** No external convention applies: its shape is decided by its admission test (*can this be violated in a single line, silently?*), which the skill body owns, together with whether it is still short enough to read whole.
-
 A well-sourced document answering different questions than its title advertises reads as incomplete, and the reader goes looking for the real one.
+
+`ARCHITECTURE-ESSENTIALS.md` is deliberately absent, because no external convention applies to it: its shape follows from its admission test (*can this be violated in a single line, silently?*), which the skill body owns, together with whether it is still short enough to read whole.
 
 ## Architecture
 
@@ -30,7 +30,7 @@ Two published conventions, solving different problems. A team that adopted one w
 Whichever frame, three things carry most of the value and are most often missing:
 
 - **A diagram.** Even ASCII. Prose describing a topology is read three times and understood once; a picture inverts that.
-- **A runtime view.** Structure says what exists; a traced request says how it behaves, and shows which flows a change will perturb. Trace the two or three that carry the most risk.
+- **A runtime view.** Structure says what exists; a traced request says how it behaves, and shows which flows a change will perturb, so spend the tracing on the two or three that carry the most risk.
 - **A glossary.** Every project has words a newcomer will mis-grep. Cheapest section to write, and the one that saves the most time.
 
 ## PRD
@@ -62,6 +62,6 @@ A repo often records constraints richly (escrow rules, column semantics) while p
 
 A heading marked `[TBD — no target recorded]` tells a reader that nobody has decided, a real and actionable finding, so the standard section stays even when the repo is silent about it. Omitting it makes the document look finished, hiding the missing metric even from the person who could have supplied it in a sentence.
 
-Plausible prose under an empty heading invents content, but the usual cure, deleting the empty section, needs qualifying here. The test is whether a reader would come looking for it. A section this project has no analogue for goes; one the document's name promises and the project has not decided yet stays, marked.
+Plausible prose under an empty heading invents content, but the usual cure, deleting the empty section, needs qualifying here: judge it by whether a reader would come looking. A section this project has no analogue for goes, while one the document's name promises and the project has not decided yet stays, marked.
 
 An inline tag on a derived fact (`[SOURCED]` / `[INFERRED]` / `[TBD]`) lets a reader tell it from a transcribed one: a persona inferred from the code's flows is a reasonable start and a bad thing to plan against unnoticed. Tags are content, not scaffolding, and tidying them away destroys the only record that the gap exists.
