@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.617.5
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**Safer memory folding in `/refresh-instructions`.** Only notes git already holds unchanged are folded, `MEMORY.md` included, and only into a tracked agent file; everything else stays and is named in the report. Folded notes are deleted after the run's checks pass, not before the first pass.
+
 ## 1.617.4
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

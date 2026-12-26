@@ -58,7 +58,7 @@ State one line before Pass 1 (files, which of them step 2a joins and why the res
 
 ### 2. Snapshot
 
-Before Pass 1, keep a pass-0 copy of each file and of a target agent's memory notes (step 8's reviewer reads it), with byte and line counts. A copy inside a git repo can be committed with the work, so keep it outside every repo (`git check-ignore` it, or `/tmp`), in a folder named for this session: a date-only one once fed an agent another session's files. If a git probe fails, use `wc`/`cmp` and mtime (📖 `../_shared/references/verifying-a-write-landed.md`).
+Before Pass 1, keep a pass-0 copy of each file and any movable agent memory note (step 8's reviewer reads it), with byte and line counts. A copy inside a git repo can be committed with the work, so keep it outside every repo (`git check-ignore` it, or `/tmp`), in a folder named for this session: a date-only one once fed an agent another session's files. If a git probe fails, use `wc`/`cmp` and mtime (📖 `../_shared/references/verifying-a-write-landed.md`).
 
 **A target with passwords, keys or test logins** (often a `CLAUDE.local.md` or local companion): a line printed to check a pass leaves the secret in the transcript for good, so keep this file out of `git diff`, `grep` and dumps, and let every later read of it be of a freshly made masked copy. A secret in a tracked file is published, so carry none into one; snapshots and the check file stay outside git. Run `${CLAUDE_SKILL_DIR}/scripts/seccheck.py save <file> <cands.json>` before Pass 1, read the copy `mask <file> <out.md>` makes, and run `check <cands.json> <file>... --tracked <file>...` after each pass. 📖 `references/credentials.md#credential-targets`, before the first snapshot or prompt.
 
@@ -66,7 +66,7 @@ Before Pass 1, keep a pass-0 copy of each file and of a target agent's memory no
 
 Join the targets that serve one job into one working file, named as the file it will become, then treat it as any single file; split only where it changes what loads, since a same-loading reshuffle is churn. Joining in place empties each source (or leaves its redirect), so copy the originals outside the repo first and restore from them if a gate fails. A `cp` over a peer session's files erases its changes: look with `ListAgents` before the join, and while one is using them, work on a copy and carry the peer's changes into it before copying back. A set the user names as a whole ("the claude.md set", "all") is one job, joined before Pass 1 because files refreshed one by one only grow; its every-project file joins too and is split back out afterwards as a small router. Left alone: credential holders, gitignored files (joined into a tracked one, private content gets published), verbatim or generated copies, vendored files, and in any other set the every-project file, since a join would carry their content where it must not go. A file a client or other outsider reads joins only with a check: after the split, diff it against its original and move back any internal note, path or figure that arrived. A joined file's Passes 1 and 2 take Sonnet, Haiku having left the former files stacked. 📖 `references/before-pass-1.md#join`, before joining.
 
-**A target agent's memory notes (`.claude/agent-memory/<agent>/`) are folded into its file before Pass 1, always** (Syafiq, 27/12/2026). A deleted note that git does not hold is gone, and a private one folded into a tracked file is published, so read 📖 `references/before-pass-1.md#agent-memory` before touching one.
+**Always fold a target agent's git-tracked, unchanged memory notes (`.claude/agent-memory/<agent>/`) into its file before choosing passes** (Syafiq, 27/12/2026). Read 📖 `references/before-pass-1.md#agent-memory` first: a deleted note git does not hold is gone, and a private one folded into a tracked file is published.
 
 ### 3. Write each pass's prompt
 
@@ -154,7 +154,7 @@ Inside git with an upstream, a teammate's push mid-run can be overwritten by you
 
 ### 10. Report pass-by-pass
 
-The report opens on before and after side by side: size per file, and a few old and new lines quoted from the files, with any line that now reads worse named as such and one line saying which version is better. The user has had to ask for this comparison twice, so a report without quoted pairs is unfinished (26/12/2026). Then what each pass moved, since the net diff hides rewording posing as restructuring. A credential target's snapshots, masked copy and check file stay until `/done`'s reviewers return. Secrets left in a snapshot outlive the run, so then delete every one, any backup an agent made on its own included (📖 `../haiku/references/verifying.md` § Surplus writes).
+The report opens on before and after side by side: size per file, and a few old and new lines quoted from the files, naming any line that reads worse and, in one line, the better version. A report without quoted pairs is unfinished (asked for twice, 26/12/2026). Then what each pass moved, since the net diff hides rewording posing as restructuring. A credential target's snapshots, masked copy and check file stay until `/done`'s reviewers return. Then delete every snapshot and agent-made backup, since their secrets outlive the run (📖 `../haiku/references/verifying.md` § Surplus writes).
 
 ## Editing this skill
 

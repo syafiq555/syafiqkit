@@ -38,15 +38,16 @@ A vendored skill is in scope like any other file. A later release can only merge
 
 ## Agent memory notes {#agent-memory}
 
-Syafiq, 27/12/2026, during a refresh of agent files: "can we first combine the memory then only refresh", then "Yes, always" for every project. The done state is each agent file holding what its notes still teach, the notes gone, and the passes then run on the combined file.
+Syafiq, 27/12/2026, during a refresh of agent files: "can we first combine the memory then only refresh", then "Yes, always" for every project. The done state is each agent file holding what its notes still teach, the passes run on the combined file, and the folded notes gone. Fold before choosing which passes to run, since the folded text changes what the file measures.
 
-- **Which notes may move.** Only one that git tracks (`git ls-files`) and `git status --porcelain -- <note>` prints nothing for: it is folded, then removed with `git rm`, and git keeps the copy. An untracked, modified or gitignored note stays where it is, unfolded and named in the report, since its deletion cannot be undone and folding it into a tracked agent file can publish it. Outside git, every note stays.
+- **Which files may move.** A note or `MEMORY.md` moves only when git tracks it (`git ls-files`) and `git status --porcelain -- <file>` prints nothing, and the agent file it folds into is tracked too: otherwise teammates lose what was shared. An untracked, modified or gitignored one stays as it is, unfolded and named in the report, since its deletion cannot be undone and folding it into a tracked agent file can publish it. Outside git, all of them stay.
+- **Delete last.** Remove folded notes with `git rm` once step 9's checks pass, so a stopped run leaves them in place and a peer's commit cannot take the deletion without the folded text.
 - **Check each claim against the code before folding.** A note is a guess from a past session, and folding it makes it an instruction. In one run several folded claims were no longer true (27/12/2026).
 - **Write it as the agent's instruction, commands with their safe flags**, since a folded line that drops one can act for real.
 - **Drop** dated history, notes about retired agents and people's identifiers, and name what was dropped in the report.
-- **Close the index.** Fold any fact written inline in `MEMORY.md`, remove the rows of folded notes (delete the index once empty), and grep the repo for each removed filename.
+- **Close the index.** Where `MEMORY.md` may move, fold its inline facts, remove the rows of folded notes and delete it once empty. One that may not stays untouched. Grep the repo for each removed filename.
 - **Keep** each agent's `memory: project` and its read-back line, since new notes land there again. A table that `self-organize-agent-memory` moved into memory folds back too: say so in the report, since it can be moved out again afterwards.
-- **Snapshot twice.** The pass-0 copy includes the notes, so the reviewer can check each trap landed, and a second copy taken after folding is Pass 1's baseline, so a pass that drops folded text shows.
+- **Snapshot twice.** The pass-0 copy includes the notes that may move and no others (a reviewer would restore a left-behind note as a lost rule), so the reviewer can check each trap landed, and a second copy taken after folding is Pass 1's baseline, so a pass that drops folded text shows.
 
 ## Joining files (step 2a) {#join}
 
