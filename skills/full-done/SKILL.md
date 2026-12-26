@@ -28,4 +28,4 @@ Each step works on what the one before it left, so run them in order, each throu
 
 ## Output
 
-The last skill's own Output closes the reply (`ship`'s when it ran, else `done`'s), with, when nothing was shipped, a **Ship** row saying why: "not asked for", or what stopped it.
+The last skill's own Output closes the reply (`ship`'s when it ran, else `done`'s). When nothing was shipped, it also carries a **Ship** row saying why: "not asked for", or what stopped it.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.616.1
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session. A wording fix in `/full-done`'s closing summary rule; nothing works differently.
+
 ## 1.616.0
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

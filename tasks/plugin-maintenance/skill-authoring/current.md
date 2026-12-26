@@ -83,6 +83,8 @@ How skills in this plugin get created, scoped against their siblings, and verifi
 
 **A full listing is relieved by removing, folding and hiding, chosen by measured use (25/12/2026, 1.608.0).** The listed total had reached 21,996 of 22,000. Syafiq's goals: "no toom left, upkeep, messy". Skill runs were counted from this Mac's session logs since 11/10/2026 (typed commands plus `Skill` calls), which cannot see colleagues' use. Never used and unreferenced were removed (`function-parameter-limits`, `extract-shared-package`, `update-notes`); two were folded into a neighbour (`sweep-doc-overlaps` → `merge-task-docs/references/sweep.md`, `emil-pick-ui-library` → `emil-design-eng/references/`); six rare jobs a person asks for by name became typed-only. `side-domain` stays listed because `ship` invokes it. The total is now 19,488. A haiku headless run on two planted duplicate docs reached `merge-task-docs` from plain words and wrote nothing.
 
+**`/full-done` no longer refreshes docs (Syafiq, 26/12/2026, 1.616.0: "can we remove refresh instructions from full done ?").** It is the design pass, then `done`, then `ship` when typed; a doc refresh is typed on its own as `/refresh-instructions`. No `score-loop` pass, since a step was only removed; the wrap-up reviewers found no leftover reference.
+
 ### Motion is mandatory in uiux (13/12/2026, 1.578.96) {#motion-floor}
 
 Syafiq: motion graphics are a required part of UI in every project, phone included; colleagues get it too. Frequency rules (`emil-remove-animations`) win over the floor. Judged 12, 17, 16 /20 over three fresh rounds (bar 18, not met); the last round's gaps were then fixed, including the missing `check-pass` motion gate, and not re-scored.
@@ -108,7 +110,7 @@ Syafiq: motion graphics are a required part of UI in every project, phone includ
 
 ## Last Session
 
-Ended 25/12/2026 with 1.608.0 (listing relief) shipped and announced.
+Ended 26/12/2026 with 1.616.x pushed (`/full-done` without the refresh step); no team note posted for 1.615.5 onwards.
 
 ## Next Steps {#next-steps}
 
