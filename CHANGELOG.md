@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.616.5
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session. `/weekly-report` now checks the chat for every part saved as not sent before carrying it over, so a report you sent by hand is not repeated.
+
 ## 1.616.4
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

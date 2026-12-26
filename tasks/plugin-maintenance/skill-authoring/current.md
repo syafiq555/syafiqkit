@@ -1,5 +1,5 @@
 <!--LLM-CONTEXT
-Status: ✅ Live at 1.616.4 (origin/master, 26/12/2026)
+Status: ✅ Live at 1.616.5 (origin/master, 26/12/2026)
 Domain: plugin-maintenance; not here: whether outside advice about skills applies → external-guidance
 Gotchas (critical, full list in ## Gotchas below):
   - A mid-session reload registers a skill's NAME but not its description, so a trigger test done then measures nothing
