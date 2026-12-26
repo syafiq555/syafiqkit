@@ -33,7 +33,7 @@ On `:root`, used everywhere (desktop / under 640px):
 | `--gut` | 80 / 24 (place 120 from 1024) | the `.wrap`'s side margin: 1280 wide, 1200 on a place |
 | `--hgap` | 48 / 40 (place 40 / 24) | the header to the hero's words, under `--photo` on a place |
 | `--hpadb` | 64 / 24 | the hero's bottom padding (plus `--bar`) |
-| `--bar` | 0, or `calc(64px + env(safe-area-inset-bottom))` with `nav.actionbar` under 640 | added to every bottom padding (the hero's only without script: the bar is never on the first screen); content is never cut to hide behind the bar |
+| `--bar` | 0, or `calc(64px + env(safe-area-inset-bottom))` with `nav.actionbar` under 640 | added to every bottom padding (the hero's only without script: the bar is never on the first screen); the padding makes room, so content is kept whole rather than cut to hide behind the bar |
 
 Grid: `.grid` is 12 columns with a 24px gap (12 under 640); the column numbers are in
 `layout-v4.md` section 4. A picture wall is its own grid with a gap of 0 or 2px (page CSS
@@ -50,7 +50,7 @@ under the h2). A place sets `--t-h2: clamp(24px, .762vw + 21px, 32px)`.
   1.8, in `--ink` at 7:1 or more. `--muted` (4.5:1 or more) only for labels, dates, meta and a
   heading's grey run-on: `<h2>Send invoices in minutes. <span class="muted">Clients pay by
   card.</span></h2>`. Large text (24px+) in a muted half or an inactive row 3:1 at least. On a place
-  every text is 4.5:1 or more, and every word on the brand band 7:1. Never 14px paragraphs or 15px grey card text.
+  every text is 4.5:1 or more, and every word on the brand band 7:1. That rules out 14px paragraphs and 15px grey card text.
 - The hero has one quieter level of small text at most (a grey fact line, or a pill above the h1).
 - Highlight by contrast rather than colour, with plain words, no marker or bars; colour
   inside a word once a page at most, and on a place not at all.
@@ -91,8 +91,7 @@ under the h2). A place sets `--t-h2: clamp(24px, .762vw + 21px, 32px)`.
   (12 to 20) with a 1px line. A place: `--r-lg: 0; --r-md: 0; --r-sm: 2px; --r-btn: 2px` (square
   photographs and cards, 2px buttons).
 - `.btn.btn--primary` and `.btn.btn--secondary`, 44px high (48 on a place, with
-  `data-buttons="block"` and in the phone bar; the nav's button is the same `--btn-h`, never
-  smaller), label 16px, 24px side padding, at most two in a `.btn-row`, full width on a phone.
+  `data-buttons="block"` and in the phone bar; the nav's button is the same `--btn-h`), label 16px, 24px side padding, at most two in a `.btn-row`, full width on a phone.
   The look is dealt once on `<html data-buttons="solid|pill|tonal|arrow|block">`; the markup never
   changes. Exactly one filled button marks the main action in any view; every secondary takes one
   style; text links use `.link`. `.btn--xl` once, in the type close. Buttons stay upright, flat,
@@ -171,8 +170,8 @@ One recipe for every form (booking, enquiry, call request, newsletter); `starter
 - **Size:** fields 48px with labels at 14px and 16px text (on the phone too, so the browser never
   enlarges the page), tap targets 44px, six fields at most, one column under 640.
 - **Labels you can see:** every field has a `<label for>` above it, in words that say what goes in
-  ("Arrival", "Guests"). A placeholder is never the label, and an `aria-label` alone is not one
-  [field-label].
+  ("Arrival", "Guests"). The label has to be seen, so neither a placeholder nor an `aria-label`
+  alone counts as one [field-label].
 - **The right field:** `type="email"` with `autocomplete="email"`, `type="tel"` only for a phone
   the brief asks to collect, `autocomplete="name"`, `inputmode="numeric"` for a count, text fields
   for dates on a page not in English. A visitor may paste into any field, and the button stays live

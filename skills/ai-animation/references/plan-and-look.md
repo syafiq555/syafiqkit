@@ -7,12 +7,12 @@ Craft from an AI animator's feed (tudormorari.ai, read 24/12/2026), kept where a
 A change here costs a sketch, and whatever stays vague the model fills with something average. The plan is ready for video when it has:
 
 - **The story in one sentence and three to five beats**, each with its feeling.
-- **A rough storyboard, up to nine panels for a short scene**, pencil quality: shot size, where the camera stands, what changes. Drop a panel that changes nothing in the story: it is a clip not paid for. Show it to the client.
+- **A rough storyboard, up to nine panels for a short scene**, pencil quality: shot size, where the camera stands, what changes. Drop a panel that changes nothing in the story: it is a clip not paid for. Show the client the storyboard, since a change is cheapest here.
 - **Every character, place and prop by name, with its panels.** A thing in two shots with no picture of its own looks different in each, so before any video each place and prop has one approved picture, and each character the set its tool wants (📖 `prompt-recipe.md#bible`).
 - **The look as rules a checker could apply** ("two tones, hard shadows, no gradients"), beside three to six reference frames. Adjectives ("cinematic", "stunning") fall back to the generic polish.
 - **Each panel marked** simple (straight to video) or hard (rehearsed first, below).
 
-A plan held in chat is lost to the next session, so put it in files in the film's folder, where a changed shot also changes in one place:
+A plan held in chat is lost to the next session, so keep it in files in the film's folder, where a changed shot also changes in one place:
 
 | File | Holds |
 |---|---|
@@ -32,6 +32,7 @@ Then the prompts: `prompt-recipe.md`.
 - **Transformation**: give the start and end pictures and let the model invent the middle.
 - **Loop** (a walking character for a page or sticker): the same picture as first and last frame, side view, plain background.
 - **Cut hidden in the action**: something in the scene covers the lens and the next shot is behind it, such as a lorry passing.
+- **Join by one element** (seen in one creator's film, not tried on a video model): one thing in the scene, such as a status icon, grows or morphs into the next scene, so no hard cut is needed.
 - **Drawn character in real footage**: make the real shot first with the character's place left empty and the actor looking there, then a second pass that adds the character and keeps everything else the same.
 - **No video model at all**: generate only still pieces and move them in code to the voice. Every move is exact and a change costs no credits. That is `motion-clip`'s engine, and a good fit for a diagram or collage explainer.
 
@@ -40,11 +41,11 @@ Then the prompts: `prompt-recipe.md`.
 A plain grey 3D version of the shot, with the camera already moving, can steer the final clip. fal documents it for Seedance 2.5: a coarse blockout fixes paths, entrances, camera and cut points, and each shape is mapped in the prompt to what it stands for; a fine one is re-rendered with new materials (https://fal.ai/seedance-2.5).
 **Which one:** on a Seedance job, a camera path or a fixed order of actions takes the blockout (documented, untested here). On Flow, try one named camera move, with the plain render and restyle (📖 `../../motion-clip/references/exact-motion-restyle.md`) as the fallback. An object whose own path must be exact (a car through a test manoeuvre) takes the plain render and restyle on either job, which is proven here. Other shots go straight to video: in the animator's own 20-minute walkthrough the take without the blockout came out better, "simple enough to not need" one. A blockout with several cuts in it also made the model morph at the cuts, so rehearse one shot at a time.
 
-Claude can build the scene with Blender's Python directly. The usual connector (https://github.com/ahujasid/mcp-for-blender) is a third party's, and runs whatever code it is sent, so save the Blender file first.
+Claude can build the scene with Blender's Python directly. The usual connector (https://github.com/ahujasid/mcp-for-blender) is a third party's, and runs whatever code it is sent, so save the Blender file first: unsaved work cannot be recovered (unenforced).
 
 ## When it looks like AI {#ai-look}
 
-Rerolling the same prompt teaches nothing, so name the fault and change the one thing that answers it.
+Rerolling the same prompt teaches nothing; a named fault points to the one change that answers it.
 
 | What you see | Change |
 |---|---|

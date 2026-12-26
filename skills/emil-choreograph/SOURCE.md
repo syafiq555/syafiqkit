@@ -11,6 +11,7 @@ Vendored from emilkowalski/skills by Emil Kowalski: https://github.com/emilkowal
 - Nothing else is changed: `diff -r` against the commit above shows only these lines, the 22/12/2026 rewording below and the added `LICENSE` and `SOURCE.md`.
 - 13/12/2026, local addition, not upstream: `SKILL.md` gains one bold "Step 0" paragraph right under the title, above § Initial Response: given a task, the reply to the skill loading is one `Goal: for [who], so they [notice what, in what order]: [the sequence]` line before the next tool call, and a vague ask gets three feels shown as short clips, pointing at syafiqkit's `../_shared/references/design-intake.md`. Re-apply on a re-copy.
 - 22/12/2026 (refresh-instructions): the body prose was reworded reason-first, with narration condensed and negated commands rewritten as the outcome wanted plus its reason; headings, line order, tables, values and links are unchanged, so a three-way merge against `upstream/SKILL.upstream.md` still aligns. Re-apply the rewording on a re-copy.
+- 26/12/2026 (refresh-instructions): in `SKILL.md`, a duplicated scope paragraph under § Initial Response and the closing handoff sentence of "Sequence: when to wait" removed; Step 0, Initial Response, Operating Posture, Hard Rule 6, Steps 1, 2 and 4, Interruption, Implementation, Workflow 1 to 6 and Part 3 reworded. In `RECIPES.md`, CSS stagger and Imperative orchestration reworded. Re-apply on a re-copy.
 
 ## Updating
 

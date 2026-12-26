@@ -13,6 +13,7 @@ Vendored from emilkowalski/skills by Emil Kowalski: https://github.com/emilkowal
 - Moved the overscroll-on-a-scrolling-document note (Baseline) to `references/rare-branches.md` § Scrolling document overscroll, with a pointer in SKILL.md.
 - Apart from these lines, the moves above, and the added `LICENSE`, `SOURCE.md` and `references/rare-branches.md`, `diff -r` against the commit above shows nothing else changed apart from the 22/12/2026 rewording below.
 - 22/12/2026 (refresh-instructions): the body prose was reworded reason-first, with narration condensed and negated commands rewritten as the outcome wanted plus its reason; headings, line order, tables, values and links are unchanged, so a three-way merge against `upstream/SKILL.upstream.md` still aligns. Re-apply the rewording on a re-copy.
+- 26/12/2026 (refresh-instructions): small cuts in Operating Posture, Fix 5 and Output; Initial Response, Hard Rules (numbering kept), Symptom Table intro, Fixes 1 to 7, 10 and 11, Baseline, Never Ship intro, Tone and `rare-branches.md` § Device test procedure reworded. Fix 3 now says the `100vh` fallback line is one to add (upstream refers to a line its code block does not hold). Re-apply on a re-copy.
 
 ## Updating
 

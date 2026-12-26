@@ -28,8 +28,6 @@ Understand what needs adaptation and why:
    - What won't work? (Hover states on touch, tiny touch targets)
    - What's inappropriate? (Desktop patterns on mobile, mobile patterns on desktop)
 
-Adaptation is rethinking the experience for the new context, not scaling pixels.
-
 ## Plan Adaptation Strategy
 
 Create context-appropriate strategy:
@@ -50,7 +48,7 @@ Create context-appropriate strategy:
 - Larger tap areas with more spacing
 
 **Content Strategy**:
-- Progressive disclosure (don't show everything at once)
+- Progressive disclosure (reveal in stages)
 - Prioritize primary content (secondary content in tabs/accordions)
 - Shorter text (more concise)
 - Larger text (16px minimum)
@@ -165,8 +163,6 @@ Choose appropriate breakpoints:
 - Persistent side navigation on desktop
 - Breadcrumbs on smaller screens for context
 
-Test on real devices. DevTools emulation is a useful first pass but misses real touch, performance, and browser chrome.
-
 **Avoid**:
 - Hide core functionality on mobile (if it matters, make it work)
 - Assume desktop = powerful device (consider accessibility, older machines)
@@ -200,8 +196,6 @@ When the adaptation feels native to each context, hand off to `/impeccable polis
 
 ## Reference Material
 
-The sections below were previously `responsive-design.md` and live inline now so the adapt flow has its deep responsive reference in one place.
-
 ### Responsive Design
 
 #### Mobile-First: Write It Right
@@ -210,7 +204,7 @@ Start with base styles for mobile, use `min-width` queries to layer complexity. 
 
 #### Breakpoints: Content-Driven
 
-Don't chase device sizes; let content tell you where to break. Start narrow, stretch until design breaks, add breakpoint there. Three breakpoints usually suffice (640, 768, 1024px). Use `clamp()` for fluid values without breakpoints.
+Let content, not device sizes, tell you where to break. Start narrow, stretch until design breaks, add breakpoint there. Three breakpoints usually suffice (640, 768, 1024px). Use `clamp()` for fluid values without breakpoints.
 
 #### Detect Input Method, Not Just Screen Size
 
@@ -238,7 +232,7 @@ Don't chase device sizes; let content tell you where to break. Start narrow, str
 }
 ```
 
-**Critical**: Don't rely on hover for functionality. Touch users can't hover.
+Touch users can't hover, so give every function a way in that doesn't need it.
 
 #### Safe Areas: Handle the Notch
 

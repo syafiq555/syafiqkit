@@ -10,9 +10,9 @@ takes one small step on a click (the lamp switches on, the cards fan out).
 - **A product page without photographs**: the object of the product's own kind is the product's
   picture: the hero (`hero` preset, or `tile` in a hero split) and the statement's picture, as a
   render. A desk lamp for a lamp maker, a cup for a tableware maker, a wheel for a maker of wheels.
-  Never an object of another kind: a wheel does not show a whole bicycle, a cup does not show a
+  The object matches the product's kind, since a wheel does not show a whole bicycle, nor a cup a
   coffee machine. No object of its kind: compose the product itself from a spec of its parts
-  with `../product-render` (its README), never `hero-product` without the product's picture.
+  with `../product-render` (its README); `hero-product` stays unused until the product has its picture.
 - **A software, tech or games page**: the one moment on a feature card or a wide frame, about the
   thing the card says (a globe for regions, cards for a games feature). Here a print fits.
 - **Not on a place page** (a cafe, a shop, a hotel, a studio people visit) and not beside the
@@ -61,7 +61,7 @@ it full screen with switches for the picture and the paper.
   - `card` in a `.panel`: large, cut by the bottom-left edge, as on x.ai's and Figma's feature
     cards; the bottom-right corner stays clear for the pause button. In a panel about as tall as wide
     (a card on a phone) it is cut less, so the thing still reads. The card's text sits above the
-    panel, never over the object.
+    panel, leaving the object clear.
   - `tile` in a `.panel--top` or a square frame: whole, standing low.
   - `hero` in a wide `.frame`: large, right of centre, the text in the clear left half. In a frame
     about as tall as wide (a phone) it sits smaller and low, under the text.
@@ -87,19 +87,20 @@ it full screen with switches for the picture and the paper.
 
 ## Do and don't
 
-- One object per card group, at most two in view, and never over a moving ground: the ground holds
-  still (`"speed":0,"grainMotion":0`). On a product page a plain lit ground or the page's surface.
+- One object per card group, at most two in view, over a ground that holds still
+  (`"speed":0,"grainMotion":0`). On a product page a plain lit ground or the page's surface.
 - The object is the picture. No UI fragment over it, no second effect beside it.
-- Never centred dead in a card panel with even ground all round: use the presets.
-- Never animated by scroll. It moves only by its own slow turn, the pointer and a click.
-- The client's own photographs and screenshots come first; an object never takes their place.
+- Place it with the presets, which keep it from sitting dead centre in a card panel with even ground
+  all round.
+- It moves by its own slow turn, the pointer and a click; scroll leaves it alone.
+- The client's own photographs and screenshots come first, and an object does not replace them.
 
 ## It always shows a picture
 
 - A **poster** shows at once: the object drawn ahead of time (`fallback-render.png`, or
   `fallback.png` for a print), in the page's palette, where the live picture will be. The live
   picture fades in over it.
-- Every shader source is checked for words a laptop's GPU rejects before it is compiled
+- Before compiling, `print3d.js` checks every shader source for words a laptop's GPU rejects
   (`glslProblems` in `print3d.js`: GLSL ES reserved words, a qualifier such as `flat` used as a
   name, names of built-in functions, double underscores). CPU-rendered Chrome compiles some of
   these, so a screenshot never proves a shader builds on a real GPU. Run

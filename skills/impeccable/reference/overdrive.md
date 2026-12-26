@@ -11,13 +11,11 @@ Context decides what "extraordinary" means. A particle system on a creative port
 
 ### Propose Before Building
 
-This command has the highest potential to misfire. Do NOT jump straight into implementation. You MUST:
+This command has the highest potential to misfire, and a wrong guess gets thrown away, so settle the direction with the user before implementing:
 
 1. **Think through 2-3 different directions**: consider different techniques, levels of ambition, and aesthetic approaches. For each direction, briefly describe what the result would look and feel like.
 2. **Get the user's pick before writing any code.** Ask the user directly to clarify what you cannot infer. Carry each direction's description and its trade-offs (browser support, performance cost, complexity) inside the option itself, so the user is choosing between things they can read. A structured question blocks the message it rides in until the user answers, so directions written alongside the question stay invisible while the user is being asked to choose between them.
-3. Only proceed with the direction the user confirms.
-
-Skipping this step risks building something embarrassing that needs to be thrown away.
+3. Build the direction the user confirms.
 
 ### Verify in the Browser
 
@@ -53,11 +51,11 @@ Organized by what you're trying to achieve, not by technology name.
 - **Spring physics**: natural motion with mass, tension, and damping instead of cubic-bezier. Libraries: motion (formerly Framer Motion), GSAP, or roll your own spring solver.
 
 ### Tie animation to scroll position
-- **Scroll-driven animations** (`animation-timeline: scroll()`): CSS-only, no JS. Parallax, progress bars, reveal sequences all driven by scroll position. (Chrome/Edge/Safari; Firefox: flag only; always provide a static fallback)
+- **Scroll-driven animations** (`animation-timeline: scroll()`): CSS-only, no JS. Parallax, progress bars, reveal sequences all driven by scroll position. (Chrome/Edge 115+, Safari 26+, Firefox 159+; older versions remain, so give them a static fallback)
 
 ### Render beyond CSS
 - **WebGL** (all browsers): shader effects, post-processing, particle systems. Libraries: Three.js, OGL (lightweight), regl. Use for effects CSS can't express.
-- **WebGPU** (Chrome/Edge; Safari 26+; Firefox on Windows/macOS; flag only on Firefox Linux/Android): next-gen GPU compute, more powerful than WebGL. Always fall back to WebGL2; gate it behind API detection plus a `navigator.gpu.requestAdapter()` null check, so a blocklisted or headless GPU still reaches the fallback.
+- **WebGPU** (Chrome/Edge; Safari 26+; Firefox on Windows/macOS; flag only on Firefox Linux/Android): next-gen GPU compute, more powerful than WebGL. Fall back to WebGL2, and gate WebGPU behind API detection plus a `navigator.gpu.requestAdapter()` null check, so a blocklisted or headless GPU still reaches the fallback.
 - **Canvas 2D / OffscreenCanvas**: custom rendering, pixel manipulation, or moving heavy rendering off the main thread entirely via Web Workers + OffscreenCanvas.
 - **SVG filter chains**: displacement maps, turbulence, morphology for organic distortion effects. CSS-animatable.
 
@@ -77,7 +75,7 @@ Organized by what you're trying to achieve, not by technology name.
 
 ### Interact with the device
 - **Web Audio API**: spatial audio, audio-reactive visualizations, sonic feedback. Requires user gesture to start.
-- **Device APIs**: orientation, ambient light, geolocation. Use sparingly and always with user permission.
+- **Device APIs**: orientation, ambient light, geolocation. Use sparingly, with the user's permission.
 
 **NOTE**: This command is about enhancing how an interface FEELS, not changing what a product DOES. Adding real-time collaboration, offline support, or new backend capabilities are product decisions, not UI enhancements. Focus on making existing features feel extraordinary.
 
@@ -85,7 +83,7 @@ Organized by what you're trying to achieve, not by technology name.
 
 ### Progressive enhancement is non-negotiable
 
-Every technique must degrade gracefully. The experience without the enhancement must still be good.
+Make every technique degrade gracefully, so the experience without the enhancement is still good.
 
 ```css
 @supports (animation-timeline: scroll()) {
@@ -108,14 +106,14 @@ else if (canvas.getContext('webgl2')) { /* WebGL2 fallback */ }
 
 ### Polish is the difference
 
-The gap between "cool" and "extraordinary" is in the last 20% of refinement: the easing curve on a spring animation, the timing offset in a staggered reveal, the subtle secondary motion that makes a transition feel physical. Don't ship the first version that works; ship the version that feels inevitable.
+The gap between "cool" and "extraordinary" is the last 20% of refinement: the easing curve on a spring, the timing offset in a staggered reveal, the subtle secondary motion that makes a transition feel physical. Refine past the first version that works, and ship the one that feels inevitable.
 
-**NEVER**:
-- Ship effects that cause jank on mid-range devices
-- Use bleeding-edge APIs without a functional fallback
-- Add sound without explicit user opt-in
-- Use technical ambition to mask weak design fundamentals; fix those first with other commands
-- Layer multiple competing extraordinary moments. Focus creates impact, excess creates noise
+Hold these lines:
+- Keep effects free of jank on mid-range devices
+- Give every bleeding-edge API a functional fallback
+- Leave sound off until the user explicitly opts in
+- Fix weak design fundamentals first, with other commands, since technical ambition only masks them
+- Pick one extraordinary moment over competing ones: focus creates impact, excess creates noise
 
 ## Verify the Result
 
@@ -123,5 +121,3 @@ The gap between "cool" and "extraordinary" is in the last 20% of refinement: the
 - **The removal test**: Take it away. Does the experience feel diminished, or does nobody notice?
 - **The device test**: Run it on a phone, a tablet, a Chromebook. Still smooth?
 - **The context test**: Does this make sense for THIS brand and audience?
-
-"Technically extraordinary" isn't about using the newest API. It's about making an interface do something users didn't think a website could do.

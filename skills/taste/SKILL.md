@@ -21,7 +21,7 @@ App screens and a shop's storefront home belong to `uiux`, which may borrow `pho
 
 **Asked only to review (another skill's design pass, `done`'s Design row): the output is a report; the page stays as found.** A public page gets `scripts/consistency.mjs <url>` and `scripts/copy-lint.mjs <file> --kind <kind>`, findings reported; a screen inside an app or a shop's storefront gets `../uiux/app-kit/scripts/inspect.mjs --app <page>` and `lint.mjs --app <changed files>` instead, since this skill's checks score a shop on marketing-page rules.
 
-A page that draws a complaint about how it looks (boring, plain, flat, busy, "no focal point") is diagnosed before it is rebuilt: read `../uiux/references/composition-moves.md` (relative to this skill's folder), name the symptom and the move its table maps it to, and carry that move into the plan at run step 3. The marker, what a marked section lets through, what still FAILs and which moves need no marker are in `references/data-move.md`; open it when the plan uses a `data-move` section.
+When a page draws a complaint about how it looks (boring, plain, flat, busy, "no focal point"), diagnose before rebuilding (run step 1), so the rebuild answers it. The marker, what a marked section lets through, what still FAILs and which moves need no marker are in `references/data-move.md`; open it when the plan uses a `data-move` section.
 
 Build the website a good company would ship: it says plainly what is sold, shows the real thing on
 every screen, and looks made for this client, not from a template and not like an art piece.
@@ -78,7 +78,7 @@ A maker that also opens its door or teaches (a ceramics studio, a bakery with a 
 **place**; its web shop becomes the goods section. It is a product only when nothing happens at the door.
 
 "Tech" below means site-kind software, gaming or tech; "other" is everything else. Effects,
-scenes, loops, counts, CSS grounds, dark pages and dark heroes are tech only. An other page is
+scenes, loops, counts, CSS grounds, dark pages and dark heroes are tech only, so an other page is
 photographs, flat colour, type, real icons, the hero's entrance, its dealt moment (photo- or
 type-led, `moments.md`) and the hover layer.
 
@@ -86,15 +86,15 @@ type-led, `moments.md`) and the hover layer.
 
 The full plans, deal lists and section order: `references/sections.md`.
 
-The six per-kind bullets (place, product and service, every product page, tech, one object never carries the page, the client's own assets get slots): `references/page-plans-by-kind.md`, opened at run step 3 before the plan's section lines.
+At run step 3, before the plan's section lines, open `references/page-plans-by-kind.md` for the six per-kind bullets (place, product and service, every product page, tech, one object never carries the page, the client's own assets get slots).
 
 ## 3. What serves which page
 
 Each asset family the page uses starts from its reference. A dash means never.
 
-The needs, assets, use per page kind and references: `references/asset-routing.md`, opened before the first page.
+Before the first page, open `references/asset-routing.md` (needs, assets, use per page kind, references).
 
-`copy.md`, `copy-voice.md`, `system.md`, `layout-v4.md` and `sections.md` are read in full before the first page.
+Also read `copy.md`, `copy-voice.md`, `system.md`, `layout-v4.md` and `sections.md` in full first.
 
 ## 4. The run
 
@@ -103,7 +103,7 @@ The needs, assets, use per page kind and references: `references/asset-routing.m
    markup and classes, the kit copied to `public/assets` and loaded there as plain files. A Next.js
    brief builds a static export (`output: 'export'`), checked on its built page (`--root out`).
 
-1. **Read the brief.** When the brief is a complaint (the paragraph on complaints above), run `cat <skill>/../uiux/references/composition-moves.md` first and write down the symptom, its mapped move and the section that carries it (with its `data-move` when the move staggers, crops or overlaps). A complaint about an existing page (AI-looking, boring, "not nice") also gets three sets of five direction lines, each different (product, character, world, moments, signature; `<skill>/../uiux/references/ai-look-tells.md` § Naming a direction; pick the signature from `sed -n '/{#identity}$/,/{#examples}$/p' <skill>/../uiux/references/redesign-recipe.md`, within the nine rules and the kind's limits): show them and stop for the user's pick before anything is dealt. A fresh build whose look is unstated offers three such direction sets, one with a pinned look runs straight through, and a run nobody can answer (headless, `/goal`, scheduled) states them in its report and proceeds. Write down the kind (section 1), what is sold, who buys it, the one main
+1. **Read the brief.** When the brief is a complaint (the paragraph on complaints above), run `cat <skill>/../uiux/references/composition-moves.md` first and write down the symptom, its mapped move and the section that carries it (with its `data-move` when the move staggers, crops or overlaps), and carry that move into the plan at step 3. A complaint about an existing page (AI-looking, boring, "not nice") also gets three sets of five direction lines, each different (product, character, world, moments, signature; `<skill>/../uiux/references/ai-look-tells.md` § Naming a direction; pick the signature from `sed -n '/{#identity}$/,/{#examples}$/p' <skill>/../uiux/references/redesign-recipe.md`, within the nine rules and the kind's limits): show them and stop for the user's pick before anything is dealt. A fresh build whose look is unstated offers three such direction sets, one with a pinned look runs straight through, and a run nobody can answer (headless, `/goal`, scheduled) states them in its report and proceeds. Write down the kind (section 1), what is sold, who buys it, the one main
    action (the transaction: Book a room, Order a cake, Start a free trial; a place with neither:
    Get directions) and the real material: logo, screens, photographs, prices, address, hours.
    For a layout idea from outside the template, open one or two galleries in
@@ -125,7 +125,7 @@ The needs, assets, use per page kind and references: `references/asset-routing.m
    card on the plan, the page's shape, the device budget; a register from `copy-registers.md`, the
    moves of `copy-moves.md`) within the rules of `copy.md`: the h1 names the category and the buyer or the place (a game: its name and genre),
    one hard fact on the first screen, a noun in every heading, buttons as a verb and an object.
-   The only inventions are a coined brand name (searched first, the result kept in `names.json`
+   Facts come from the brief; the inventions allowed are a coined brand name (searched first, the result kept in `names.json`
    beside the page) and, on a place, plausible hours and prices, each marked `data-assumed`
    (`copy.md`, What may be assumed). A draft kept in a `.md` file lints the same way as the page
    (the voice card and part labels are skipped).
@@ -152,7 +152,7 @@ The needs, assets, use per page kind and references: `references/asset-routing.m
    Commands run from the project folder, where `start.mjs deal` arms the gate or joins the build
    one or two folders up (`references/gate.md`).
 
-   Take the first palette and the first pairing printed (the next only when the first clashes with the client's logo or photographs, or fails `hero-lines`, said on plan line 2). A violet result is dealt again (section 6). The `:root` block stays as printed. Radius: `sharp` for fintech and developer tools, `soft` by default, `round` for consumer apps, square on a place. The per-kind deal lists, and the tech-only lit ground, CSS grounds and effect: `references/deal-lists.md`, opened after the commands above and before step 5.
+   Take the first palette and the first pairing printed (moving to the next only when the first clashes with the client's logo or photographs, or fails `hero-lines`, said on plan line 2). A violet result is dealt again (section 6). The `:root` block stays as printed. Radius: `sharp` for fintech and developer tools, `soft` by default, `round` for consumer apps, square on a place. The per-kind deal lists, and the tech-only lit ground, CSS grounds and effect: `references/deal-lists.md`, opened after the commands above and before step 5.
 
 5. **Build.** In `starter.html`: set `<html lang data-type data-radius data-buttons data-motion>`
    (lang: the brief's language), the three metas, the head block (title, description, og, icon,
@@ -177,7 +177,7 @@ The needs, assets, use per page kind and references: `references/asset-routing.m
    ```
 
    Shoot 1024, 820x1180, 768x1024 and 390 as well. Every `check.mjs` finding fails the page (`--no-stress` stays off); inside a `data-move` section it skips the edge rules for that section's heading and subject only.
-   FAILs block the gate, so each is fixed (a copy-lint WARN too, or the report says why); read the copy aloud (`copy-voice.md` section 6); shoot again and read every
+   FAILs block the gate, so fix each (a copy-lint WARN too, or say why in the report); read the copy aloud (`copy-voice.md` section 6); shoot again and read every
    screenshot against the checklist. In the fix rounds run `consistency.mjs --quick --widths
    1440,390`. Then the gate: the checker at 1440 and 390, a walk at 320 for overflow, collide and
    tap-size, and copy-lint:
@@ -201,7 +201,7 @@ The needs, assets, use per page kind and references: `references/asset-routing.m
    moment, a sticky index) passes every check here even when it never pins: prove it with a scroll-and-measure
    spec (`../uiux/references/verification-checklist.md` § Captures a static shot misses).
 
-7. **Report:** the `GATE:` line first, then every waiver with its reason and every open FAIL; the
+7. **Report** what passed, what was waived and what is still owed: the `GATE:` line first, then every waiver with its reason and every open FAIL; the
    kind, the deal (palette and why it fits, pairing, hero, grounds, effect, moments, scene); the
    voice card in one line and every copy-lint WARN kept, with why; the checker, layout and perf
    results; what you could not check; every assumed fact (the checker's `assumed` list) and the
@@ -210,7 +210,7 @@ The needs, assets, use per page kind and references: `references/asset-routing.m
 
 ## 5. Checklist
 
-The fourteen checklist lines, with their `consistency.mjs` ids, `check.mjs` findings and `perf.mjs` rows: `references/checklist.md`, opened at step 6's fix rounds and again before step 7.
+At step 6's fix rounds, and again before step 7, open `references/checklist.md`: the fourteen checklist lines with their `consistency.mjs` ids, `check.mjs` findings and `perf.mjs` rows.
 
 ## 6. Never
 
@@ -219,11 +219,11 @@ The fourteen checklist lines, with their `consistency.mjs` ids, `check.mjs` find
 - Stock photographs are listed in the report as stand-ins and carry no other maker's name or
   logo; a product page shows the product.
 - A real logo is the real mark, not a look-alike; reviews, quotes, customers and figures come
-  from the brief (step 2 lists the only inventions).
+  from the brief (step 2 lists what may be invented).
 - Violet or lavender in the page's own design (accent, ground, gradient, effect, tint) sends the
   deal back to step 4; a third-party logo keeps its colours (`icons.md`).
 - A reference site informs the move; its code, copy, pictures and signature effect stay its own.
-- A check flagging a kit file (`assets/`, `scripts/`) is reported, and the page is checked again after any change.
+- The kit stays as shipped, so report a check that flags a kit file (`assets/`, `scripts/`), and check the page again after any change.
 
 ## References
 

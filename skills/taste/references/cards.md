@@ -10,8 +10,8 @@ Motion: `assets/ui/ui.js`. Objects instead of photographs: `assets/ui/_lab/objec
 ## Why theirs look expensive
 
 1. The card is barely there: one step off the page, a hairline, generous padding. The colour is
-   inside the panel. One thing moves per card group, inside a panel (tech pages). The card never moves by itself; a
-   card with a link lifts 2px on hover (`motion.md`).
+   inside the panel. One thing moves per card group, inside a panel (tech pages); the card itself
+   stays still, and a card with a link lifts 2px on hover (`motion.md`).
 2. The panel holds a real, lit picture (a painted landscape, a grain field, a mesh, satin), in place of a
    flat two-stop gradient or a pattern of lines or dots. On a dark page it is the brightest
    thing in the card: x.ai puts a daylight painting behind its dark UI.
@@ -23,7 +23,7 @@ Motion: `assets/ui/ui.js`. Objects instead of photographs: `assets/ui/_lab/objec
 
 - Fill `--card`, one clear step off the page (light: white on `#f3f3f1`; dark: `#151517` on
   `#070708`, or no border at all when the photograph
-  or flat fill is the card.
+  or flat fill is the card).
 - Border 1px, ink at 8 to 14%; inner top highlight 1px (white 5-7%, dark only). A card at
   rest has a hard zero-blur offset or no shadow; a card with a link may show a soft
   shadow on hover only (`motion.md`). A card with a link lifts 2px on hover; a card without one
@@ -90,7 +90,7 @@ A card holds a picture, and the picture holds the product. That is all:
   A phone mock or UI card runs past its panel
   only where the panel clips it, and stays inside `.wrap`.
 - Surface white on light, `#1c1d20` on dark (one step lighter than the `#151517` card; `--frag`
-  sets it); 1px border at 12%; radius 12; the layered shadow lives only inside the panel.
+  sets it); 1px border at 12%; radius 12; the layered shadow stays inside the panel, so the card itself stays barely there.
 - The primary button is the ink; switches that are on are ink; the product's own mark
   (`.ui-agent`) is ink. **The accent appears once per fragment**: the row being worked on, the
   marked date, the marked line's bar, the last bar, the slider being dragged. A range, keywords,
@@ -100,18 +100,19 @@ A card holds a picture, and the picture holds the product. That is all:
   its brand colours: a colour file from `assets/icons` (`icons.mjs fetch` or `scan`,
   `references/icons.md`) as `<img>`. The kit's sample marks are local files in `assets/ui/icons`
   (`<img src="assets/ui/icons/x.svg">`): after pasting, write each as the client's tool,
-  `<img data-icon="<id>" src="assets/icons/<id>.svg" alt="">`, and `icons.mjs scan --colour` fetches it; no page calls a CDN for an icon. One treatment per set: all colour marks or all ink marks. A small mark inline beside text (a breadcrumb, a source chip) stays in the ink.
-  Glyph marks only; a wordmark (Zoom's) is illegible at tile size.
+  `<img data-icon="<id>" src="assets/icons/<id>.svg" alt="">`, and `icons.mjs scan --colour` fetches it into a local file, so no page calls a CDN for an icon. One treatment per set: all colour marks or all ink marks. A small mark inline beside text (a breadcrumb, a source chip) stays in the ink.
+  Use glyph marks, since a wordmark (Zoom's) is illegible at tile size.
 - Placement (`.stage` holds them, absolute in the panel; each `meta.json` has its own `place`):
   - `.at-corner`: 28-40px from the top-left, cut by the right and bottom (19 of 41 sites).
   - `.at-rise`: starts 24-56px down and leaves through the bottom (chat, voice, a calendar).
   - `.at-right`: anchored top-right; it narrows on a small panel rather than cut its text.
   - A short stack (notify) sits low: `--ay` and `--ay-sm` `calc(100% - 180px)`, its last row cut.
-  - `.at-over`: a second fragment over the first one's lower-right edge. The `cursor` dialog only
-    ever sits here, over a window: never alone on a ground, never centred.
-  - `.at-center`: only a small control (at most about 250 x 130) on a focal tile: the compact
-    slider driving its ground (Figma's Texture tile). Never a window or a dialog. It never runs
-    past the panel (cards.css caps it at the panel less 24px a side, 16px on a phone).
+  - `.at-over`: a second fragment over the first one's lower-right edge. The `cursor` dialog's one
+    place is here, over a window, since alone on a ground or centred it reads as a toy floating in
+    the middle rather than a glimpse of something bigger.
+  - `.at-center`: for a small control (at most about 250 x 130) on a focal tile: the compact
+    slider driving its ground (Figma's Texture tile). A window or a dialog takes another placement.
+    The control stays inside the panel (cards.css caps it at the panel less 24px a side, 16px on a phone).
   - `.fit` + `--fit-max: <true width>`: keeps its width on a wide panel, centred between the
     insets (even ground at both sides), and narrows on a small one, so 1024 never shows a 1-23px
     sliver or cut. `window` lays itself out for the width it gets
@@ -151,14 +152,14 @@ A card holds a picture, and the picture holds the product. That is all:
 ## Edges and fades
 
 - Every edge keeps 24px of ground or is cut by 24px or more (16px a side on a phone, by design).
-  A cut never slices text: `.stage--fade-b`, `--fade-r`, `--fade-br` dissolve the last
+  Text stays unsliced at a cut: `.stage--fade-b`, `--fade-r`, `--fade-br` dissolve the last
   `--fade-h` (64px; 40px on a short panel such as the tall cards) into the ground.
-- **A fade never crops the point.** It only covers context: the row below the one that changes,
+- **A fade leaves the point whole.** It covers context: the row below the one that changes,
   a chat's input, a page's later paragraphs, a list's last rows. The thing the card is about (the
   row being worked on, the connecting app, the number, the button, the orb and its transcript line) sits
   above `100% - --fade-h`. Put the moving row near the top (the integrations target third, not
   last), or lower the fragment's start, or shorten the fade.
-- A fade only where an edge cuts: a fragment that keeps 24px of ground on a side has no fade on
+- A fade belongs where an edge cuts: a fragment that keeps 24px of ground on a side has no fade on
   that side (`--fade-br` on a window that ends inside the panel fades it for nothing).
 - Measure at 1440, 1024, 768 and 390; on a phone cards.css places the fragment 16px in on both
   sides, cut only at the bottom.
@@ -175,17 +176,17 @@ Other tech card groups take a flat panel, the lit ground plain, a photograph or 
 - One ground id for the card group, a new `data-fx-seed` per panel, never the id of the hero's
   effect (one effect in hero, cards and close reads as a stock motif).
 - **Behind a fragment, a soft field**: `painterly-landscape`, `grain-gradient`, `gradient-mesh`,
-  `silk-folds` (and other mesh, grain and material families). Never a pattern that fights the UI:
-  no `grid-pulse`, `ruled-grounds`, `contour-lines`, `dot-terrain`, `ridgeline`, `halftone-screen`
-  or `bayer-dither` behind a window, list or card. Those are pictures on their own: a panel with
+  `silk-folds` (and other mesh, grain and material families). A pattern fights the UI, so keep
+  `grid-pulse`, `ruled-grounds`, `contour-lines`, `dot-terrain`, `ridgeline`, `halftone-screen`
+  and `bayer-dither` out from behind a window, list or card. Those are pictures on their own: a panel with
   no fragment, an object's print, or the data cut out of the UI (below).
 - Lit behind UI, on both themes: give each panel that holds UI a light `data-fx-palette` of its
   own, the same in light and dark. On the dark page it is clearly lighter than the card (3:1 or
-  more), so page, card, panel and UI are never four near-black layers; on the light page it is a
+  more), so page, card, panel and UI don't merge into four near-black layers; on the light page it is a
   clear step darker than the white UI. The palettes in the showcase:
   - painting: `{"bg":"#a3b0b6","accent":"#c49a6c"}` with params `"blur":1,"brush":0.35,"slope":0,
-    "hillY":0.3,"horizon":0.62` (a level mist over warm sand, fully soft). Never a blue sky over a
-    green hill with a diagonal crest: it reads as a stock desktop wallpaper, not a crafted ground.
+    "hillY":0.3,"horizon":0.62` (a level mist over warm sand, fully soft). A blue sky over a
+    green hill with a diagonal crest is out, since it reads as a stock desktop wallpaper, not a crafted ground.
     At most one painted panel in a card group (one per page is better); the others take the sand, sky
     or sage palette on grain, mesh or silk.
   - sand: `{"bg":"#d9ccb7","surface":"#e9e0d2","ink":"#2a2622","accent":"#a8794a"}`
@@ -211,7 +212,7 @@ Every page must run on an integrated laptop GPU (2 GB shared), so:
   like the rest.
 - Live contexts: the page's one effect is the moving hero ground (system.js keeps it live) or one
   of these: the driven ground, the voice orb (dark surfaces only; on light it is CSS), a hover
-  light (the featured plan's lap), an object (`effects-usage.md`). Never two of them on a page.
+  light (the featured plan's lap), an object (`effects-usage.md`). A page takes one of them, since it has to run on an integrated laptop GPU.
   `ui.grounds` bakes the card grounds one at a time (one context while baking, none after:
   `effects-creative.md`, Cost) and caps the `fx` library at 3 live contexts; the page's cap of 4
   (`perf.md`) counts everything live at once, the effect, a scene and a moment's canvas included.
@@ -235,7 +236,7 @@ every other fragment holds its finished picture.**
   the chat answering). `voice` always runs (held, it loses its orb), so it is its group's loop.
   `data-ui-still` holds a fragment by hand; `data-ui-cycles="2"` plays two cycles when first
   seen, then rests on the finished picture, with no button.
-- Below the hero, two loops are never on one screen: a group next to a looping one holds still.
+- Below the hero, a screen holds one loop at most: a group next to a looping one holds still.
 - ui.js puts a pause button on every loop when it starts to move: a solid 32px disc in the page
   colours. In a `.card` it sits beside the card's title, at the right of the text column (the
   title keeps 44px clear for it), so it never covers a cropped panel's UI, which runs into every
@@ -260,7 +261,7 @@ every other fragment holds its finished picture.**
 - **From the page**: `ui.restart(el)` restarts every fragment in `el` (a tab or panel shown
   again); a held one plays once. Every fragment root fires a bubbling `ui-cycle` event as each
   cycle starts, for a page that keeps a second piece in step.
-- **The page's words, never the kit's**: a fragment's script shows only text from the markup. Its
+- **The page's words, not the kit's**: a fragment's script shows text from the markup alone. Its
   finished picture is the markup as written (the doc's note, the slider's value, the stat's number,
   the voice transcript and timer); its other states are written beside the text they change
   (`data-done`, `data-busy`, `data-note`, `data-msg`, `data-work`) or passed as opts. A count
@@ -282,11 +283,11 @@ every other fragment holds its finished picture.**
   a plain white disc. The accent is only the thin ring round it. Never a dark glass ball on a light card.
 - **A real object, no photograph** (tech only): an object from `assets/objects` is the whole
   picture of a `.panel--top` on one of the lit palettes above, centred because it is the subject;
-  how to mount, print and pause it is in `effects-objects.md`. It turns, never tilts the card.
+  how to mount, print and pause it is in `effects-objects.md`. It turns while the card stays level.
 - **A lit border** on the one featured object: `data-glow="edge-glow"` and
   `data-glow-params='{"fill":1,"wash":0,"speed":400,...}'` on the featured plan (never `data-fx`).
   It rests on a quiet accent hairline; on hover or keyboard focus one light runs round the edge
-  (about 4.6 s, mounted for that lap only), then fades. Never on scroll or on view. The hairline is
+  (about 4.6 s, mounted for that lap only), then fades. Scroll and view leave it at rest, since nothing moves because the page scrolled. The hairline is
   the plan's one accent, so its badge is quiet ink.
 
 ## Never

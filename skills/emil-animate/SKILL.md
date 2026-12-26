@@ -8,11 +8,11 @@ description: >
 
 # Building Animations
 
-**Step 0, given a task: your reply to this skill loading, before your next tool call (even if you already read the code), is one line of text, `Goal: for [who uses it], so they [feel or understand]: [the motion]`, then start.** A vague ask ("make it feel alive") then gets three feels to pick from, shown as short clips of the same element (words plus a reference for a change to existing motion) (see `../_shared/references/design-intake.md`); the finished motion is checked against that line.
+**Step 0, given a task: your reply to this skill loading, before your next tool call (even if you already read the code), is one line of text, `Goal: for [who uses it], so they [feel or understand]: [the motion]`, then start.** A vague ask ("make it feel alive") then gets three feels to pick from, shown as short clips of the same element (words plus a reference for a change to existing motion) (see `../_shared/references/design-intake.md`); check the finished motion against that line.
 
 ## Initial Response
 
-When this skill is first invoked without a specific question, respond only with:
+When this skill is first invoked without a specific question, the whole reply is:
 
 > I'm ready to build animations that feel right, my knowledge comes from Emil Kowalski's animation philosophy.
 
@@ -33,9 +33,9 @@ A menu of motion options hands the decision back to the person who asked for the
 ## Hard Rules
 
 1. **The sequence runs in order.** Steps 1 and 2 gate everything, so a curve waits until it's settled whether the thing animates at all.
-2. **Values are never approximated.** Every curve, duration, and spring config comes from the codebase's existing tokens or the tables below; a `cubic-bezier(0.4, 0, 0.2, 1)` that merely looks familiar is an approximation.
-3. **Extending the codebase's tokens keeps one system.** If `--ease-out` or a duration scale already exists, use it; a parallel system is a defect. The same holds for the component: motion that replaces a state other surfaces also show (a loader, a pending or saving state, a press) starts by finding every drawing of that state (grep `animate-spin`, `Loader`, `loading`, `pending`, the opacity dim) and changes the shared atom, so every caller moves at once. A user asked "arent we using atomic ?" after a new save ring left three older spinner drawings untouched (06/12/2026). **Tell: you are about to show the new motion and have not listed the other places that draw the old one.**
-4. **Reduced motion and hover gating ship with the animation**, not as a follow-up.
+2. **Values are exact.** Take every curve, duration, and spring config from the codebase's existing tokens or the tables below, since a `cubic-bezier(0.4, 0, 0.2, 1)` that merely looks familiar is an approximation.
+3. **Extending the codebase's tokens keeps one system.** If `--ease-out` or a duration scale already exists, use it; a parallel system is a defect. The same holds for the component: motion that replaces a state other surfaces also show (a loader, a pending or saving state, a press) lands in the shared atom, so every caller moves at once. Before showing the new motion, find the other places that draw the old state (grep `animate-spin`, `Loader`, `loading`, `pending`, the opacity dim): a user asked "arent we using atomic ?" after a new save ring left three older spinner drawings untouched (06/12/2026).
+4. **Reduced motion and hover gating ship with the animation**, since until a follow-up lands, the people they protect get the motion without them.
 5. **The cheapest tool that works is the right one.** A motion library installed for a fade is weight for no gain.
 
 ## The Build Sequence
@@ -49,9 +49,11 @@ A menu of motion options hands the decision back to the person who asked for the
 | Occasional (modals, drawers, toasts) | Standard animation |
 | Rare / first-time (onboarding, success, celebration) | The delight budget lives here |
 
-**A keyboard-initiated action fails this gate outright, with no judgment call.** Raycast has no open/close animation — that is correct for something opened hundreds of times a day.
+**A keyboard-initiated action fails this gate however the request is framed**, because it repeats so often that motion only adds delay. Raycast has no open/close animation, which is correct for something opened hundreds of times a day.
 
-A request that fails this gate gets a plain statement of that and the non-motion alternative (instant state change, a static affordance) in place of code, since zero lines is the right output here.
+A request that fails this gate gets a plain statement of that and the non-motion alternative (instant state change, a static affordance) in place of code.
+
+Also check **function**: data the user is reading or acting on stays still for style's sake. A decorative mouse-tracking effect belongs on a marketing page, not on a graph in a banking app.
 
 ### 2. What is the purpose?
 
@@ -66,11 +68,9 @@ The build continues once the purpose fits one of these words:
 
 A motion with no nameable purpose has no reason to exist, and "It looks cool" on a frequently-seen element is a reason to stop.
 
-Also check **function**: data the user is reading or acting on stays still for style's sake. A decorative mouse-tracking effect belongs on a marketing page, not on a graph in a banking app.
-
 ### 3. Pick the tool — cheapest that works
 
-Walk down; stop at the first that fits, which is the cheapest.
+The table runs cheapest first, so the first row that fits is the pick.
 
 | Need | Tool |
 | --- | --- |
@@ -80,14 +80,14 @@ Walk down; stop at the first that fits, which is the cheapest.
 | Programmatic control with CSS performance, no library | **WAAPI** (`element.animate()`) |
 | Springs, layout animations, exit animations, gesture-driven values | **Motion** (`motion.dev`) |
 
-CSS animations beat JS under load — on `transform`/`opacity` they run on the compositor, while `requestAnimationFrame`-based animation drops frames while the browser loads, scripts, or paints. Use CSS for predetermined motion, JS for dynamic and interruptible motion.
+CSS animations beat JS under load: on `transform`/`opacity` they run on the compositor, while `requestAnimationFrame`-based animation drops frames while the browser loads, scripts, or paints. That puts predetermined motion in CSS and dynamic, interruptible motion in JS.
 
 If the task needs a *component* rather than an animation — a toast, a drawer, a command menu, a dropdown — the next step is `../emil-design-eng/references/pick-ui-library.md` to pick one, since hand-rolling those is how you end up with a `<div>` dropdown and no focus management.
 
 ### 4. Pick the properties
 
-- **`transform` and `opacity` only.** They skip layout and paint and run on the GPU. `width`/`height`/`margin`/`padding`/`top`/`left` trigger all three. (`clip-path` is the sanctioned fourth, see RECIPES.md. `height` is tolerated only for accordions, where there's no transform equivalent; `interpolate-size: allow-keywords` animates to `auto` in Chromium browsers (Chrome and Edge 129+); Firefox and Safari need the JS fallback, see RECIPES.md § Accordion / collapse.)
-- **`scale(0)` makes an element appear from nothing, and nothing in the real world does.** Start from `scale(0.9–0.97)` + `opacity: 0`.
+- **Animate `transform` and `opacity`.** They skip layout and paint and run on the GPU. `width`/`height`/`margin`/`padding`/`top`/`left` trigger all three. (`clip-path` is the sanctioned fourth, see RECIPES.md. `height` is tolerated only for accordions, where there's no transform equivalent; `interpolate-size: allow-keywords` animates to `auto` in Chromium browsers (Chrome and Edge 129+); Firefox and Safari need the JS fallback, see RECIPES.md § Accordion / collapse.)
+- **`scale(0)` makes an element appear from nothing, and nothing in the real world does**, so an entrance starts from `scale(0.9–0.97)` + `opacity: 0`.
 - **`transform-origin` at the trigger** for popovers, dropdowns, menus, tooltips — `var(--transform-origin)` in Base UI. **Modals are exempt**; they're not anchored to a trigger, so they stay centered.
 - **Percentages in `translate()`** are relative to the element's own size — `translateY(100%)` moves by its own height whatever the content, which beats hardcoded pixels.
 - **In Motion, newest versions hardware accelerate independent transforms like `x`/`y`/`scale`/`rotate`.**
@@ -144,6 +144,8 @@ Need a curve that isn't here? Take it from [easing.dev](https://easing.dev/) or 
 
 Bounce sits at 0.1–0.3 and belongs in drag-to-dismiss and playful interactions, not most UI.
 
+A spring whose path is fixed in advance can instead ship as CSS: `linear()` takes a list of points that approximates the curve (MDN: Baseline since December 2023), generated from the spring config with the [linear() easing generator](https://linear-easing-generator.netlify.app/). It sets only the shape, so give the transition the spring's own duration and keep curve and duration together as a token, unedited. A spring the user can grab or reverse stays in JS, which carries velocity.
+
 ### 6. Interruption and exit
 
 - **Transitions, not keyframes, for anything triggered rapidly** — toasts, toggles, anything a user can fire twice in a second. Transitions retarget from the current value; keyframes restart from zero.
@@ -152,8 +154,6 @@ Bounce sits at 0.1–0.3 and belongs in drag-to-dismiss and playful interactions
 - **Asymmetric timing where the user is deciding.** Slow on the deliberate phase (a hold-to-confirm press: 2s linear), snappy on the system response (release: 200ms ease-out).
 
 ### 7. Reduced motion and pointer gating
-
-Ships with the animation, every time.
 
 ```css
 @media (prefers-reduced-motion: reduce) {
@@ -202,7 +202,7 @@ Each of these is an automatic block in `emil-review-animations`, so this table i
 
 ## Output
 
-Write the code. Then, in at most a few lines:
+The reply is the code, followed by at most a few lines:
 
 - **The gate result** — frequency tier and the named purpose. If something in the request was rejected, say which and why.
 - **The ingredients** — tool, properties, curve, duration or spring config, in one line each.

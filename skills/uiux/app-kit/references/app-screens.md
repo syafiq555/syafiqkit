@@ -1,7 +1,7 @@
 # App screens
 
 Dashboards, admin, analytics, settings, inboxes, wallets and builders: the screens people work in.
-Read this file whole before you start one. The page run in `SKILL.md` does not apply to them.
+The page run in `SKILL.md` does not apply to them, so read this file whole before you start one.
 
 A generated dashboard is the average of every dashboard template: a dark or tinted sidebar with a
 coloured pill on the active item, "Welcome back" and a waving hand, four KPI cards each with an icon
@@ -81,7 +81,7 @@ A product site that shows its interface is a page; the interface fragments on it
 for their insides (mark each fragment's root with `data-ui`). When a request holds both, build each
 with its own run and share one palette and one typeface.
 
-This chapter is distilled from 23 real product screens chosen by the owner (17 products; 17 light, 6 dark; 1440 or 1512px wide). Each screen was measured from its pixels and noted for what works and what fails; the figures are medians of those measurements; the products are not named. What separates these screens from the generated kind, most visible first:
+This chapter is distilled from 23 real product screens chosen by the owner (17 products; 17 light, 6 dark; 1440 or 1512px wide). Each screen was measured from its pixels and noted for what works and what fails; the figures are medians; the products are not named. What separates these screens from the generated kind, most visible first:
 
 1. **Colour goes on data, not chrome.** The median screen has about 3% coloured pixels; 17 of 23 stay
    at 5% or less. 12 have no filled primary button at all.
@@ -99,8 +99,6 @@ This chapter is distilled from 23 real product screens chosen by the owner (17 p
 8. **Data states are honest.** Zeros print as zeros, missing values as a grey dash, and an empty
    section keeps its frame.
 
-Removing the template's devices is half the job; the other half is substance: the product's real data, a screen that answers its one question first, and a grid whose arithmetic closes.
-
 **A warning learned in testing.** Screens built with this chapter were clean and correct, and lost to richer screens built without it in the first blind round. Judges gave the same reasons each time; each is a rule below:
 
 - **The first screen was thin.** One large flat-line chart filled it, and half the brief's blocks started below the fold. At 1440×900, every block the brief names shows its header and first rows (§2.2).
@@ -115,11 +113,11 @@ The study has no phone screens, no loading or error states, one settings page, n
 
 ## 2. The run for an app screen
 
-Do these in order. The first three steps decide whether the screen is any good.
+The steps run in order, each building on the last, and the first three decide whether the screen is any good.
 
 ### 2.1 Inventory the data and the jobs
 
-An app screen inventories its data. In your notes, in 8 to 12 lines:
+An app screen starts from an inventory of its data: 8 to 12 lines in your notes that cover
 
 - **the objects** the screen shows (deployments, invoices, members, events, conversations) and their fields, with units;
 - **realistic magnitudes**: object counts, a typical amount, a rate's range, how values move over a day, a month and a year, and how small they are on a new account;
@@ -136,9 +134,9 @@ Then write the data: a small JSON or JS dataset the screen renders from, with be
   the data file, and the copy and the chart annotation are both built from it. Two cards that
   disagree by half an hour cost more trust than a missing card.
 - **Totals and deltas come from the parts as shown.** Sum the rounded pennies the screen displays,
-  never round the unrounded total separately: £21.68 + £8.34 − £3.81 is £26.21, and a screen that
-  says £26.22 is caught. A change is the difference of the two values on screen (£5.28 against
-  £5.22 is +£0.06, not +£0.07).
+  because a total rounded separately from the unrounded figures no longer adds up on screen:
+  £21.68 + £8.34 − £3.81 is £26.21, and a screen that says £26.22 is caught. A change is the
+  difference of the two values on screen (£5.28 against £5.22 is +£0.06, not +£0.07).
 - **Every relative figure names its baseline** in the same phrase: "3 h 40 m before close", "45 m
   earlier than last Sunday", "+5 on the usual Monday". "Early", "up" or a bare "+5" next to another
   time or figure reads as measured against that one.
@@ -151,21 +149,21 @@ Then write the data: a small JSON or JS dataset the screen renders from, with be
 
 Every screen answers one question first: "Did today's sales come in?", "Which deploy broke?", "Who is waiting for a reply?", "How much of this month's plan is left?". Write it in one line. It decides three things:
 
-- **what is biggest.** The largest block always carries the screen's question, whatever form it takes (chart, plan, ring, list). The largest figure answers the question the title row's sentence answers (in testing, an 88% ratio at 32px out-shouted the 24px charging window the title led with);
+- **what is biggest.** The largest block carries the screen's question, whatever form it takes (chart, plan, ring, list). The largest figure answers the question the title row's sentence answers (in testing, an 88% ratio at 32px out-shouted the 24px charging window the title led with);
 - **what comes first** in the reading order;
 - **what is left out.** The studied settings page shows three usage numbers and links to analytics instead of drawing a chart; four screens draw no chart because a few numbers say it.
 
-Then name the screen's **one finding**: the fact in today's data most needing attention ("9 no-shows while 8 people waited for a place", "the 23:28 deploy doubled the error rate", "eating out is £36 over"). Put it where it is read first: the line under the title, or the subline of the headline figure, beside the action it drives. In testing, a finding in a 14px caption at the bottom of a card left the screen reading flat.
+Then name the screen's **one finding**: the fact in today's data most needing attention ("9 no-shows while 8 people waited for a place", "the 23:28 deploy doubled the error rate", "eating out is £36 over"). Put it where the eye lands first: the line under the title, or the subline of the headline figure, beside the action it drives. In testing, a finding in a 14px caption at the bottom of a card left the screen reading flat.
 
-**Do not rebuild a studied screen.** When the product is the same kind as a studied screen (a finance home, a deploy overview), copying its arrangement is the trap: judges recognised the copies at once. Take the structure from the product's own things: for a couple's budget, Mia, Joint and Tom as three columns running through accounts, plan and bills; for a running club, the pace groups.
+**Give a familiar kind of product its own arrangement.** When the product is the same kind as a studied screen (a finance home, a deploy overview), copying that screen's arrangement is the trap: judges recognised the copies at once. Take the structure from the product's own things: for a couple's budget, Mia, Joint and Tom as three columns running through accounts, plan and bills; for a running club, the pace groups.
 
-Then list the screen's blocks as answers to its next questions, one line each, as the page run lists claims. A block with no question is deleted. This avoids the stock order of KPI row, big chart, two small charts, table.
+Then list the screen's blocks as answers to its next questions, one line each, as the page run lists claims. A block that answers no question goes, which keeps the screen out of the stock order of KPI row, big chart, two small charts, table.
 
 Three more lines, each tested:
 
-- **Everything the brief names is on the first screen.** At 1440×900, every block the brief asks for shows its header and first rows or its figure. Size the headline block to the question (about 200-360px tall), cap long lists at 4-6 rows with "View all", and put time-sensitive blocks (bills due, SLAs running out, a failed deploy) before long tables. A chart whose line is flat for most of the window gets two-thirds of the width, with the next answer beside it.
+- **Everything the brief names is on the first screen.** At 1440×900, every block the brief asks for shows its header and first rows or its figure. A series the brief asks to see over time is drawn there too. Size the headline block to the question (about 200-360px tall), cap long lists at 4-6 rows with "View all", and put time-sensitive blocks (bills due, SLAs running out, a failed deploy) before long tables. A chart whose line is flat for most of the window gets two-thirds of the width, with the next answer beside it.
 - **The most frequent job is one click away.** Name it ("pack the orders due today", "reply to the oldest breach", "redeploy the failed build") and put its control where the answer shows: a primary button in the title row, an action on the row that needs it, "View logs" on the failed item. A screen with no control for its main job reads as a report, not a tool.
-- **Show the evidence beside the answer.** "Error rate 0.28%" is trusted more with its spike annotated ("peaked at 3.9% after the 23:28 deploy, reverted") than with the number alone. One line on the event that matters is worth more than a second chart.
+- **Show the evidence beside the answer.** "Error rate 0.28%" is trusted more with its spike annotated ("peaked at 3.9% after the 23:28 deploy, reverted") than with the number alone. One line on the event that matters is worth more than a second chart; §6.4 says how to mark it.
 
 ### 2.3 Choose a style
 
@@ -199,9 +197,9 @@ node <skill>/scripts/draw.mjs --app <the same arguments, without --options> --st
 ```
 
 The sheet gives the style's tokens and type, its shell and one pattern for each screen you named.
-Keep the style's one move intact and take every other value from the defaults in this file. Redraw
-(`--redraw style | shell | screen:<name>`) only for a reason you can state: it contradicts the brand,
-or the product is used in a way the style does not suit. With an existing brand, pass
+Keep the style's one move intact, since it is what sets the style apart, and take every other value
+from the defaults in this file. A redraw (`--redraw style | shell | screen:<name>`) answers a reason
+you can state: the style contradicts the brand, or the product is used in a way it does not suit. With an existing brand, pass
 `--keep palette,type`, map its colours onto the roles in §9 and keep the style's colour budget.
 
 **Then choose its face, before any markup.** After four rounds the judges' top complaint was "a well-applied kit, not a product with its own identity" (stock Geist or Inter, a #f8f8f8 ground, white 12px cards, lime on black). The style's tokens make a screen correct; these make it this product's:
@@ -212,16 +210,17 @@ or the product is used in a way the style does not suit. With an existing brand,
 - **One element only this product has**, built from its own things: an energy home's power flow, a bakery's sell-out strip, a leave planner's cover against the minimum, a running club's pace groups as a unit chart, the couple as three lanes, a deploy's commit as the overview's hero. The sheet's "Signature elements" list names library elements whose words appear in the brief (a cover matrix and a kind-encoded timeline for a leave planner among them); otherwise invent one.
 - **The one chart hue on the main data element** (§6.4). A screen whose only hue is a delta reads as a kit; the inspector warns when a screen with charts has no hue on its data (`no-data-hue`).
 - **Its people and objects as themselves**: each person gets a stable initial and a pale tint of their own hue, with people listed at least 60 degrees apart in hue. Tints are identity, not data: they stay pale and out of chart legends. Products show their thumbnails; cover art shows the cover.
-- **Words of the trade** in labels and empty states ("Waiting on the customer", "Off sick", "Due on the 28th"), never a template's generic noun ("Items", "Records", "Status").
 
-Write the face in your notes, next to the screen's question: the face, the signature element (from the sheet or built from the product's things), and where each appears on the first screen. A style dealt to two products must not give them the same face.
+When the typeface is yours to pick (no brand face, and you are replacing the dealt one), pick by the screen's job and set the same real words and figures ("RM 1,250.00") in each candidate beside Inter. One creator's picks, untested here: Manrope for dashboards, DM Sans for forms (clear when small), Bricolage Grotesque for promos (@ux.kia, 08/12/2026). Their Plus Jakarta Sans and Space Grotesk picks are left out because `lint.mjs` counts both as default faces on pages (its app mode does not check faces).
+
+Write the face in your notes, next to the screen's question: the face, the signature element (from the sheet or built from the product's things), and where each appears on the first screen. Two products dealt the same style still need different faces, or they read as one kit.
 
 ### 2.4 Build the shell
 
-Build the frame first, empty: the sidebar or rail, the top bar if the shell has one, the canvas with
+The frame comes first, empty: the sidebar or rail, the top bar if the shell has one, the canvas with
 its gutters, the title row (§3 and §4). `<skill>/assets/app.css` is a neutral start for all of it:
-copy it into the project and put the sheet's tokens in its `:root`. Look at it at 1440 and at 390
-before any data goes in. Do the grid arithmetic now and write it in a comment: the column count, the
+copy it into the project and put the sheet's tokens in its `:root`. The frame is ready for data when
+it holds up at 1440 and at 390 and a comment carries the grid arithmetic: the column count, the
 gutter, and the sum that proves the cards land on the canvas edges.
 
 ### 2.5 Put in the data
@@ -229,17 +228,17 @@ gutter, and the sum that proves the cards land on the canvas edges.
 Render every block from the dataset; draw the charts from it too, with `<skill>/assets/charts.js`
 (`Charts.line`, `Charts.bars`, `Charts.diverging`, `Charts.ring`, `Charts.barList`, `Charts.plan`,
 `Charts.bullet`, `Charts.timeline`, `Charts.matrix`, `Charts.timeStrip`; the file's header lists their
-options) or your own SVG to the rules of §6, never a chart library's defaults and never a picture of a
-chart. The newer helpers return `{ svg, legend }`: put that legend in the card's header rather than
-drawing your own, so each swatch is the mark it explains. Format every figure by §7.4 (separators, fixed decimals, a sign on every change, units as smaller grey suffixes, tabular figures, right alignment). Use the product's own words for labels. No placeholder data (the inspector fails lorem ipsum, Acme, John Doe); no invented proof: no vanity totals, no "+12%" on an account a week old.
+options) or your own SVG to the rules of §6. A chart library's defaults bring back the template look,
+and a picture of a chart cannot follow the dataset, so both stay out. The newer helpers return `{ svg, legend }`: put that legend in the card's header rather than
+drawing your own, so each swatch is the mark it explains. Format every figure by §7.4 (separators, fixed decimals, a sign on every change, units as smaller grey suffixes, tabular figures, right alignment). Use the product's own words for labels, and the trade's words in labels and empty states ("Waiting on the customer", "Off sick", "Due on the 28th") rather than a template's generic noun ("Items", "Records", "Status"), which would read as anyone's product. The inspector fails placeholder data (lorem ipsum, Acme, John Doe), and invented proof (vanity totals, "+12%" on an account a week old) is as false, so both stay out.
 
 **Use the helper, then extend it.** Draw charts with `assets/charts.js` and add what a chart needs to it, rather than writing new axis code: in testing, every chart written from scratch on a phone put its y labels on top of its line.
 
 ### 2.6 Build the states
 
-For every block, build its empty, zero, loading and error state (§11); for every row and control, its hover, selected, focus and disabled state. Look at each in the browser. A screen that only works with full data is half built.
+A screen that only works with full data is half built, so this step is done when every block has its empty, zero, loading and error state (§11), every row and control has its hover, selected, focus and disabled state, and you have looked at each in the browser.
 
-App motion explains, it never performs: press, hover, focus, a menu or a sheet opening, a row arriving, and an animated graphic at empty, success or first use (`uiux`'s `references/motion-routing.md` § Motion every screen ships). A working screen's content does not stage an entrance on each visit (house rule).
+App motion explains rather than performs: press, hover, focus, a menu or a sheet opening, a row arriving, and an animated graphic at empty, success or first use (`uiux`'s `references/motion-routing.md` § Motion every screen ships). A working screen's content does not stage an entrance on each visit (house rule).
 
 ### 2.7 The check
 
@@ -253,23 +252,23 @@ An app with a dark theme runs the inspector a second time with `--scheme dark` (
 Then look at the screenshots at every width and answer these in writing. This is the critique for an app screen: the caps in `critique.md` for pictures, motion and the live element are page rules and do not apply here.
 
 1. Is the screen's question answered by the biggest thing on it, and is that read first? Is the
-   largest figure the one that answers the title row's sentence?
+   largest figure the one that answers the title row's sentence? (§2.2)
 2. Does every block share the screen's edges? Is there a dead strip on one side, a card stopping
    short, an orphan cell, a stretched card with a blank band (a legend pinned to its foot, four rows
-   in a card kept at its neighbour's height)?
+   in a card kept at its neighbour's height)? (§4.2)
 3. Is colour only on data, on status and on the one primary action, and does the main data element
-   carry the one hue? Does the face you chose show on the first screen?
+   carry the one hue? Does the face you chose show on the first screen? (§2.3, §6.4)
 4. Do the numbers add up, and do they line up digit for digit? List every fact that appears twice
    and check that the copies agree; recompute each total and change from the values as displayed;
-   check that every relative figure names what it is against.
+   check that every relative figure names what it is against. (§2.1)
 5. Does every zero look like a zero and every missing value like a dash? Does every count badge sit
-   on a queue that needs action, with its noun clear from the label?
+   on a queue that needs action, with its noun clear from the label? (§11, §3.2)
 6. Does every legend swatch match the mark it explains, and does any caption have to say which bars
-   are which (then encode it in the chart)? Does any label collide with a line or another label?
-7. On the phone, is the navigation folded away, and does each block still answer its question?
+   are which (then encode it in the chart)? (§2.1, §6.4) Does any label collide with a line or another label?
+7. On the phone, is the navigation folded away, and does each block still answer its question? (§12)
 
-Fix the worst three, inspect again and look again. Stop at three rounds, or sooner once a round changes nothing a judge would name. Judge the pictures: if a problem
-shows in a screenshot, it is real, whatever the code says.
+Each round fixes the worst three, then inspects and looks again. The loop is done at three rounds, or sooner once a round changes nothing a judge would name. Judge by the pictures, since they are what a person sees: a problem that
+shows in a screenshot is real, whatever the code says.
 
 ### 2.8 Report
 
@@ -299,27 +298,27 @@ No screen in the study puts a dark or saturated sidebar against a light canvas (
   the label goes from #bbb to #fff (3 screens). Colour alone on the icon or label (3, all of them
   rails or a floating card). A tinted accent fill (3). A left accent bar once in 23. The weight
   changes on 2. Default: the grey pill on light, brightness on dark.
-- **Groups.** Sentence-case grey labels at 12-13px, never uppercase (9 screens), with 22-56px of air
+- **Groups.** Grey labels at 12-13px in sentence case rather than uppercase (9 screens), with 22-56px of air
   above and 13-33px to the first item; or hairlines instead (4). Utilities such as settings and help
   pushed to the bottom (5).
 - **Top and bottom.** The workspace or account switcher at the top of the sidebar (7 screens), at its
   bottom (2), or in the top bar. The bottom holds a user row (8) or one upsell (8); one of those
   upsells is a filled accent button.
-- **The product is named** (house rule, from testing). The mark and name sit at the top of the sidebar or rail; the scope (workspace, team, project, account) shows as a switcher or breadcrumb. A screen whose product cannot be named from the screenshot reads as a template. Draw the mark for this product (a monogram or symbol in the accent, from its name or object), never a black square with a letter.
-- **Counts on nav items** (house rule, from testing). A count appears only on a queue that needs action, with its noun in the label: "Requests 5", "Price changes 3". A bare "Range and prices 9" left a judge asking nine of what.
-- **Labels by default.** A labelled sidebar, unless the product has five destinations or fewer and the screen needs the width (a research or monitoring view). An icon rail always carries the mark at the top, and a tooltip and accessible name on every icon. Nav items are other screens, never anchors into the current page (a scroll-spying sidebar on one long page was marked down twice).
+- **The product is named** (house rule, from testing). The mark and name sit at the top of the sidebar or rail; the scope (workspace, team, project, account) shows as a switcher or breadcrumb. A screen whose product cannot be named from the screenshot reads as a template. Draw the mark for this product (a monogram or symbol in the accent, from its name or object), rather than a black square with a letter.
+- **Counts on nav items** (house rule, from testing). A count earns its place on a queue that needs action, with its noun in the label: "Requests 5", "Price changes 3". A bare "Range and prices 9" left a judge asking nine of what.
+- **Labels by default.** A labelled sidebar, unless the product has five destinations or fewer and the screen needs the width (a research or monitoring view). An icon rail has no words, so it carries the mark at the top, and a tooltip and accessible name on every icon. Point nav items at other screens: a scroll-spying sidebar of anchors into one long page was marked down twice.
 
 ### 3.3 Top bar
 
-14 of 23 screens have one; the default is none. Heights: 44-51px (median about 48) on light chrome, or 64px, usually with a 1px rule. A top bar must hold something real: search, the workspace switcher, or the page or object name. Search sits centred at 548x32 with a shortcut hint (2 screens), or at 457-537x36 in a no-sidebar bar. The right cluster is inset 24-46px. Two screens left about 1070px of top bar blank, both flagged.
+14 of 23 screens have one; the default is none. Heights: 44-51px (median about 48) on light chrome, or 64px, usually with a 1px rule. A top bar earns its height by holding something real: search, the workspace switcher, or the page or object name. Search sits centred at 548x32 with a shortcut hint (2 screens), or at 457-537x36 in a no-sidebar bar. The right cluster is inset 24-46px. Two screens left about 1070px of top bar blank, both flagged.
 
 ### 3.4 Right rail and pinned columns
 
-One screen has a right rail: a fixed 384px column in a `1fr 384px` grid with a 24px gap, starting level with the first card (not the title), its section headings outside the cards, 8px above each. Use one only for a stable secondary stream (recent items, the selected object's details, share links). A pinned left column appears once: a 306px accounts card at the viewport height minus 72px, so net worth stays in view while the rest scrolls.
+One screen has a right rail: a fixed 384px column in a `1fr 384px` grid with a 24px gap, starting level with the first card (not the title), its section headings outside the cards, 8px above each. It is only for a stable secondary stream (recent items, the selected object's details, share links). A pinned left column appears once: a 306px accounts card at the viewport height minus 72px, so net worth stays in view while the rest scrolls.
 
 Five screens float a button (24-56px), and one of those buttons covers the content it sits on and is
-flagged. House rule: no floating button unless it is the screen's one primary action and covers
-nothing at any width.
+flagged. House rule: a floating button is for the screen's one primary action, and covers nothing at
+any width.
 
 ## 4. The canvas and the page title
 
@@ -334,29 +333,29 @@ nothing at any width.
 
 The strongest screens run one left edge from the header to the last row. One indents its page header by the cards' 24px padding, so the title, card titles, numbers and chart start on one line. Row rules may bleed 7-8px past the text column while the text stays on it.
 
-The grid's arithmetic closes: 3 x 372 + 2 x 17 = 2 x 568 + 16 = 1152; 12 x 77 + 11 x 16 = 1100; 4 x 144 + 3 x 16 = 624; a second-row card exactly as wide as the two above it (251 + 24 + 515). Write your sum down.
+The grid's arithmetic closes: 3 x 372 + 2 x 17 = 2 x 568 + 16 = 1152; 12 x 77 + 11 x 16 = 1100; 4 x 144 + 3 x 16 = 624; a second-row card exactly as wide as the two above it (251 + 24 + 515). Write the sum as §2.4 asks.
 
 Failures from the study to avoid: cards stopping 120px short of the sheet's right edge; a 0px right gutter against a 40px left one; a column centred on the window instead of on the area beside the sidebar (204px left, 444px right); a medallion 108px off the column's axis. The inspector warns when the content stops well short of the right edge.
 
-**Dead space from a grid that does not fit the data** is the commonest failure in the study (10 screens): four KPI tiles in a three-column grid, orphaning the fourth; one card alone in a three-column row beside 810px of nothing; a card stretched to its neighbour's height with 250px blank under its legend. Choose the column count from the number of items, let a lone card span, and do not stretch a card's frame over empty space.
+**Dead space from a grid that does not fit the data** is the commonest failure in the study (10 screens): four KPI tiles in a three-column grid, orphaning the fourth; one card alone in a three-column row beside 810px of nothing; a card stretched to its neighbour's height with 250px blank under its legend. Choose the column count from the number of items, let a lone card span, and keep a card's frame off empty space, since leftover space reads as unfinished (§10).
 
-**Cards that share a row share a bottom edge.** In testing, rows whose cards stopped 26-190px apart were marked down every time, by judges and by the inspector (`ragged-row`). Balance the row by content first: move a list's rows so both columns hold the same number, cap both lists at the same count, or pair blocks of similar height. Two cards stacked in one column beside a tall card count as one block and balance when the column ends level. Only when contents cannot balance, stack the two blocks, or let the shorter card fill the row height with its content top-aligned and its footer action (a "View all", a total) pinned to the bottom.
+**Cards that share a row share a bottom edge.** In testing, rows whose cards stopped 26-190px apart were marked down every time, by judges and by the inspector (`ragged-row`). Balance the row by content first: move a list's rows so both columns hold the same number, cap both lists at the same count, or pair blocks of similar height. Two cards stacked in one column beside a tall card count as one block and balance when the column ends level. When contents cannot balance, the fallback is to stack the two blocks, or let the shorter card fill the row height with its content top-aligned and its footer action (a "View all", a total) pinned to the bottom.
 
-**A stretched card stretches only when it has content to fill.** Only an action or a total may pin to a stretched card's foot; a legend or note stays directly under its chart. A cover card stretched with its legend pinned left 60px of blank under the last row, and a sell-out card left 45px above its links (in testing). When content is short, let the card keep its own height (`align-items: start` on the row), move its footer link into its header, or give the row a block of similar height. A filtered block shrinks to its rows, or keeps a fixed number of rows with one sentence in the empty ones; four rows over 270px of empty card is a hole. The inspector warns on a blank band over 40px inside a card (`panel-void`).
+**Stretch a card only when it has content to fill.** Only an action or a total pins to a stretched card's foot; a legend or note stays directly under its chart, because pinned at the foot it leaves a blank above it. A cover card stretched with its legend pinned left 60px of blank under the last row, and a sell-out card left 45px above its links (in testing). When content is short, let the card keep its own height (`align-items: start` on the row), move its footer link into its header, or give the row a block of similar height. A filtered block follows §11; four rows over 270px of empty card is a hole. The inspector warns on a blank band over 40px inside a card (`panel-void`).
 
-**Narrow blocks do not span the canvas.** A table of five columns or fewer, or a list of six rows or fewer, runs to about 760px at 1440 and pairs with the next block; stretched to 1300px it leaves 400-600px voids between a name and its first figure.
+**A narrow block takes a narrow width.** A table of five columns or fewer, or a list of six rows or fewer, runs to about 760px at 1440 and pairs with the next block; stretched to 1300px it leaves 400-600px voids between a name and its first figure.
 
 ### 4.3 The title
 
 - **Every screen has one h1**; the inspector fails a screen without one. 14 screens set it in the canvas at 18-48px, median and mode 24, at 600-700 (700 on 8). The rest have nothing over 16px and let a breadcrumb or the top bar name the page; then the breadcrumb's last item is the h1, at 16px.
 - **A noun, not a greeting**: "Analytics", "Overview", the project's or object's name. 3 of 23 greet (one with an emoji, which goes). A greeting suits a personal or team home only.
-- **An optional second line**: one 14-16px grey sentence about the data or object (the finding, the period, the scope), never about the interface ("the filters narrow every block…" reads as instructions), or a 12px line naming the data's source.
-- **Right of the title**: actions only when real (10 screens); otherwise nothing. A freshness stamp ("Updated Jul 27, 4:09 PM", with a refresh button) on 6.
+- **An optional second line**: one 14-16px grey sentence about the data or object (the finding, the period, the scope), because a line about the interface ("the filters narrow every block…") reads as instructions, or a 12px line naming the data's source.
+- **Right of the title**: actions where they are real (10 screens), otherwise nothing. A freshness stamp ("Updated Jul 27, 4:09 PM", with a refresh button) on 6.
 - **The primary action.** 12 of 23 have no filled primary button; 5 make it near-black (#1d1f20, #1f2937) or inverted white on dark; 4 fill it with the brand hue. One primary per screen.
 
 ### 4.4 Tabs, filters and the date range
 
-- **The date range** at page level (7 screens) or on each card (7), never both. A card that states its
+- **The date range** lives in one place, at page level (7 screens) or on each card (7). A card that states its
   own period puts it in its header, right-aligned, in grey.
 - **Underline tabs** (8 screens) always sit on a full-width 1px rule; the indicator is 1-4px (median
   2), as wide as the label or running 8-11px past it.
@@ -377,10 +376,10 @@ Failures from the study to avoid: cards stopping 120px short of the sheet's righ
   in a shared strip (median 24). Nothing at 48px or over. Labels 12-16px, median 14; the value is
   about 1.7 times the label.
 - **Weight.** An even split: 400 on 8 screens, 600 on 6, 700-800 on 6. A large number at regular
-  weight under a semibold label is the common pattern. Bold for money only.
+  weight under a semibold label is the common pattern. Keep bold for money.
 - **Order.** Label above the value on 14 screens; labels grey (#6b6b6b-#aaa) on 13; sentence case.
-- **Nothing else.** No icon in a coloured circle (0 of 23), no sparkline (0 of 23), no tinted tile.
-  An info icon beside the label is fine (5 screens). Units are a smaller grey suffix: "5 mins" at 24
+- **Label and value are the whole KPI.** The study has no icon in a coloured circle (0 of 23) and no
+  sparkline (0 of 23), and no tinted tile goes behind a figure either. An info icon beside the label is fine (5 screens). Units are a smaller grey suffix: "5 mins" at 24
   over 14, "2 m 24 s", "5 /10".
 - **The answer figure leads.** When one figure is the screen's answer (a balance, net worth, the
   portfolio's value), it is 30-36px and at least 1.3 times its sibling figures (those at 18-24px). In
@@ -390,16 +389,16 @@ Failures from the study to avoid: cards stopping 120px short of the sheet's righ
 - **One figure, one place.** A figure shown in the strip is not repeated in a legend beside it, and a
   KPI strip whose every cell names a panel below (RSVPs, then an RSVPs panel) is dropped: lead each
   panel with its own number instead.
-- **A second job.** KPIs may be the chart's series tabs or the list's type filter (the selected card takes a 1.5px border). As tabs, the selected one carries a 2px rule or the active fill and an ink label; the others keep a grey label and their value in ink, at 400 against the selected one's 500. A grey value reads as disabled: three shops' takings set in grey as tabs read as secondary, though they were the brief's first ask (in testing). When the tabs are the per-entity breakdown the brief asks for, grey nothing; let the rule alone mark the selection. On a phone, tabs become a 2-up grid with the selected cell filled, or a row that scrolls sideways; never an underline floating inside the grid (`app.css` does both).
+- **A second job.** KPIs may be the chart's series tabs or the list's type filter (the selected card takes a 1.5px border). As tabs, the selected one carries a 2px rule or the active fill and an ink label; the others keep a grey label and their value in ink, at 400 against the selected one's 500. A grey value reads as disabled: three shops' takings set in grey as tabs read as secondary, though they were the brief's first ask (in testing). When the tabs are the per-entity breakdown the brief asks for, keep every one in ink and let the rule alone mark the selection, since grey reads as disabled. On a phone, tabs become a 2-up grid with the selected cell filled, or a row that scrolls sideways (`app.css` does both), so no underline floats inside the grid.
 
 ### Deltas
 
 - Optional: 9 of the 20 KPI screens show one; 11 do not.
-- 10-15px (median 14), never larger than the label. Text or a small glyph on 6 screens; a pale pill
+- 10-15px (median 14), no larger than the label. Text or a small glyph on 6 screens; a pale pill
   on 3.
 - **The window in words**: "vs prior 30 days", "in the last 90 days", "from 0 (last 4 weeks)" (7 of
   the 9).
-- **Colour only the number**, or set the whole delta in grey.
+- **Colour the number alone**, or set the whole delta in grey.
 - **Colour says good or bad, not up or down** (house rule, from testing). Latency, error rate, cost, churn and time-to-reply are better when they fall. A change in the bad direction puts `--negative` on the number (or a down-pointing glyph in that colour); the good direction is `--positive` or grey. A 2.5× rise in errors set in the same grey as a rise in visits hid the screen's only bad news (a judge's read).
 - **Zero or undefined change is grey.** The study's commonest KPI failure is a zero or undefined change
   shown as a signal: three identical green "up 100%" pills grown from zero, a ">999%", a bold red
@@ -419,7 +418,7 @@ Failures from the study to avoid: cards stopping 120px short of the sheet's righ
 | What share? | A thin ring, or a 100% stacked bar with 2px seams; five parts at most | 5 |
 | How far to the target? | A progress bar, both ends labelled, the fill the true ratio | 4 |
 | How much of the plan is used? | A track as long as the plan, the spent part filled, what is already committed as a lighter segment, an overrun past the track's end in the negative colour (`Charts.plan`) | house rule |
-| Has it drifted from its target? | One row per part: the current share as a bar with a 1px tick at the target (`Charts.bullet`); never two stacked bars to compare | house rule |
+| Has it drifted from its target? | One row per part: the current share as a bar with a 1px tick at the target (`Charts.bullet`), rather than two stacked bars to compare | house rule |
 | Where? | A map with a list beside it; the list carries the magnitudes | 1 |
 | Per period, and the running total? | The two side by side at equal width, with the same dates | 1 |
 | Which way did it flow, and how much? | Columns above and below one zero line on one scale, the axis signed and captioned on each side ("Sold" above, "Bought" below), a marked period in a second tone with its own legend entry (`Charts.diverging`) | house rule |
@@ -429,10 +428,10 @@ Failures from the study to avoid: cards stopping 120px short of the sheet's righ
 
 Three more, from testing:
 
-- **The per-period bars with a running total appear once per screen**, and only when the total crosses a line that matters (capacity, a target). Three such pairs in six charts read as one pattern stamped out.
+- **The per-period bars with a running total appear once per screen**, and only for a total that crosses a line that matters (capacity, a target). Three such pairs in six charts read as one pattern stamped out.
 - **A series flat except for one event** gets at most two-thirds of the width and about 140px of height, or a range capped at about twice its reference line with the off-scale peak labelled (`Charts.line({ max })`). A plot 85% empty was the first screen's biggest block and was marked down.
 - **A forecast is not a fact**: after today the line is dashed and the end value labelled (`Charts.line({ today, endLabel })`), with the gap to target bracketed when there is one.
-- **What the brief asks to see over time is drawn on the first screen.** KPI cells may switch the chart only between metrics the brief did not name.
+- **The brief's time series sits on the first screen (§2.2).** So a metric the brief named stays drawn there, and KPI cells may switch the chart only between the other metrics.
 
 With only a few numbers, draw no chart: four screens skip it, and the settings page links to analytics with "View more".
 
@@ -442,12 +441,12 @@ One series per chart is the norm; three is the most any screen draws. To show an
 
 ### 6.3 Axes and gridlines
 
-- **Gridlines** run horizontally only on 7 of the 12 cartesian charts, both ways on 3, none on 2. Use 3-5 (the study runs 3-7, median 4-5): 1px, solid, about #e5e5e5 on light (range #cfcfd2-#f2f2f2), #2b2b2b on #111. Dashed lines are allowed in chart grids only (4 screens: 3/3, 4/4, 3/2.5).
+- **Gridlines** run horizontally only on 7 of the 12 cartesian charts, both ways on 3, none on 2. Use 3-5 (the study runs 3-7, median 4-5): 1px, solid, about #e5e5e5 on light (range #cfcfd2-#f2f2f2), #2b2b2b on #111. A chart grid may be dashed (4 screens: 3/3, 4/4, 3/2.5).
 - **No y-axis line.** The baseline is the one heavier line (2px on two screens, 1px on one); full axes on one.
 - **Y ticks**: 4-7, median 5, at 11-16px (median 12) in grey (#5f5f5f-#6c6c6c), on the left (8 screens) or right (2). Round, even steps (0/5/10/15%; 0-600 by 150), the top tick above the maximum, integers for counts, zero as the baseline for bars and counts.
-- **Never without a scale.** Two screens showed magnitude only on hover; both flagged. So are uneven ticks (0/3/6/10), a 0.8 tick on a count, a top tick equal to the maximum (the line hits the plot's edge), and a cumulative axis starting at 1.
+- **Every chart shows its scale.** Two screens showed magnitude only on hover; both flagged. So are uneven ticks (0/3/6/10), a 0.8 tick on a count, a top tick equal to the maximum (the line hits the plot's edge), and a cumulative axis starting at 1.
 - **Axis text no larger than the data.** 15-16px ticks beside 14px values read as louder than the numbers.
-- **X labels**: 4-8 per chart, flat, never rotated (40 degrees is flagged), first and last pulled inside the plot, on one step all the way: a forced closing label after 14:00 on a 90-minute step left a short last gap a judge measured. Choose a step that lands on the end (hourly 08:00-15:00) or leave the end unlabelled. Labelling only the two ends hides when things happened. Irregular dates on a categorical axis are flagged: time goes on a time scale.
+- **X labels**: 4-8 per chart, flat (a 40 degree rotation is flagged), first and last pulled inside the plot, on one step all the way: a forced closing label after 14:00 on a 90-minute step left a short last gap a judge measured. Choose a step that lands on the end (hourly 08:00-15:00) or leave the end unlabelled. Labelling only the two ends hides when things happened. Irregular dates on a categorical axis are flagged: time goes on a time scale.
 
 ### 6.4 Marks
 
@@ -455,16 +454,16 @@ One series per chart is the norm; three is the most any screen draws. To show an
 - **Fill**: none on 7 of 10 time charts. At most a flat tint of about 14%, or a fade from the line to transparent over 150-200px.
 - **Bars** have square corners (4 screens), or at most a 4px top radius with a square bottom on the baseline. Stacked segments are split by a 1-2px seam.
 - **Colour.** One hue per chart. The accent touches only data on 8 screens, and data ink is under 3% of pixels on most. Neutral series are fine and often better: a near-black line that fades to grey after the cursor; a white line against a red one; signs instead of colour ("+$24,000,000"). But the one hue, when the style has one, goes on the screen's main data element (today's series, the booked bars, the current period, the margin that breaks), not on a secondary chart or a delta; an all-ink screen with no hue on its data read as a kit (in testing). One subject keeps one hue across the screen (the same subscribers pink in one chart and indigo in the next is flagged). Unrelated hues on one screen (three, five) are flagged every time. Status colours are for status. The inspector warns over four hues and fails over six.
-- **Legends.** None for a single series (9 charts): the title or dropdown names it. Otherwise five items at most, as a 5-8px dot with a 12-14px grey label in the card's header, or a small table (dot, name, value, change) that makes the legend carry data. Never list a series with no data (flagged). Every swatch is the mark it explains, scaled down: the dot is the line's colour, a hatched bar's swatch is hatched. A swatch drawn apart from its mark drifted (a black outline with a red edge explaining a red outline, in testing); the helpers build the legend from the same style object as the marks.
-- **Rings** only for three to five parts of a whole not already listed beside them (a ring redrawing the spent, due and left figures of the tile beside it was marked redundant). Never labelled on the slices; the total sits in the centre or beside the ring. Studied rings use thin strokes: 3-5px on a 90-154px ring, 8px on 182px; two others use 28 and 37px.
+- **Legends.** None for a single series (9 charts): the title or dropdown names it. Otherwise five items at most, as a 5-8px dot with a 12-14px grey label in the card's header, or a small table (dot, name, value, change) that makes the legend carry data. Leave out a series with no data, since listing one was flagged. Every swatch is the mark it explains, scaled down: the dot is the line's colour, a hatched bar's swatch is hatched. A swatch drawn apart from its mark drifted (a black outline with a red edge explaining a red outline, in testing); the helpers build the legend from the same style object as the marks.
+- **Rings** are only for three to five parts of a whole that are not already listed beside them (a ring redrawing the spent, due and left figures of the tile beside it was marked redundant). The slices carry no labels; the total sits in the centre or beside the ring. Studied rings use thin strokes: 3-5px on a 90-154px ring, 8px on 182px; two others use 28 and 37px.
 - **Progress bars** are 4-24px tall (median 8), fully rounded, both ends labelled ("Skilled 200" and "Expert 2,000"); the fill is the true ratio, so 303 on that scale fills 22px of 392. A zero has no stub (a 6px stub at zero is flagged). A limit or usage bar reads the same way ("12.7k of 20.0k").
 - **Tooltips** are bare text or a plain box without an arrow: label and value on one line.
 - **Annotate the event that matters.** A step or spike more than about three times the usual change gets a 1px marker and a 12px label naming its cause ("Deploy a3f09c1", "Newsletter featured"); reference lines (a budget, an SLO, a start time) are 1px dashed with their label at the end. An unexplained jump was the first thing a judge asked about (in testing). `Charts.line`, `Charts.bars` and `Charts.diverging` take `annotations` and `reference`.
-- **Labels never collide.** Annotation labels sit in rows above the plot, each beside the top of its own leader line, and no leader line runs through another label. Rows are reserved only when a label exists, so a chart without one has no dead band above it. A forecast's "Now" label goes on whichever side of its line the series does not cross. Lay labels out after fonts load, or the label set changes between loads (in testing). The helpers do all of this; give a label that may not fit a `short` form.
+- **Labels stay clear of each other.** Annotation labels sit in rows above the plot, each beside the top of its own leader line, and no leader line runs through another label. Rows are reserved only when a label exists, so a chart without one has no dead band above it. A forecast's "Now" label goes on whichever side of its line the series does not cross. Lay labels out after fonts load, or the label set changes between loads (in testing). The helpers do all of this; give a label that may not fit a `short` form.
 
 ### 6.5 Calendars and timelines
 
-House rule, from testing; the study has none. People down the left on a fixed 160-220px column, grouped under a team subheader rather than repeating the team on each row; days across with faint 1px day lines, weekends one tone step darker, and today a 1px line in the one data hue with its date in ink. Bars 20-24px tall at radius 4. One-line names sit on a 32px pitch; a name with a subline (team, office) needs 40-44px, or the subline touches the next name. **Every kind of booking has its own mark**: holiday a pale fill, off sick a 1px diagonal hatch, long leave a darker grey step, working away an outline, a pending request a dashed outline. A style with a hue budget may add a 3px left edge in the hue for the kind the screen is about. Full colour only for what needs a decision (a request that breaks cover). A label sits inside its bar; a bar too short for it shows the kind's code inside and the full label in its tooltip, or the label after the bar's end, never over earlier days. Holiday markers name their office in a multi-office product. Legend swatches are the marks scaled down, listing only kinds on screen: `Charts.timeline(el, rows, kinds)` draws the bars and returns that legend from the same kinds map.
+House rule, from testing; the study has none. People down the left on a fixed 160-220px column, grouped under a team subheader rather than repeating the team on each row; days across with faint 1px day lines, weekends one tone step darker, and today a 1px line in the one data hue with its date in ink. Bars 20-24px tall at radius 4. One-line names sit on a 32px pitch; a name with a subline (team, office) needs 40-44px, or the subline touches the next name. **Every kind of booking has its own mark**: holiday a pale fill, off sick a 1px diagonal hatch, long leave a darker grey step, working away an outline, a pending request a dashed outline. A style with a hue budget may add a 3px left edge in the hue for the kind the screen is about. Keep full colour for what needs a decision (a request that breaks cover), so it stands out. A label sits inside its bar; a bar too short for it shows the kind's code inside and the full label in its tooltip, or puts the label after the bar's end, clear of earlier days. Holiday markers name their office in a multi-office product. `Charts.timeline(el, rows, kinds)` draws the bars and returns a legend listing only the kinds on screen, from the same kinds map.
 
 ## 7. Tables and lists
 
@@ -478,6 +477,10 @@ House rule, from testing; the study has none. People down the left on a fixed 16
   grey. Two-line labels need a 40-44px pitch at least: on a 32px pitch a subline nearly touched the
   next row's name and the list ran together (house rule, from testing).
 - Overview lists show 2-5 rows.
+- Hover and selected: a 1px outline at 6px radius overhanging the panel by 1px, or a darker border
+  with a 1px ring. No hover that changes the fill was seen. In a list that drives a detail pane (an
+  inbox, a queue), the selected row takes the `--active` fill of the nav pill instead, so it cannot be
+  mistaken for a focus ring or a hover (house rule, from testing).
 
 ### 7.2 Header
 
@@ -511,20 +514,20 @@ House rule, from testing; the study has none. People down the left on a fixed 16
   everywhere ("$16,531.54"); abbreviate only in a capacity line ("12.7k of 20.0k"). A sign on every
   change ("-$0.09", "+10,100 (+0.20%)"). No space after the currency sign (one screen's "$ 89.00"
   beside "$15.00" is flagged).
-- **The identity column gets the most width**, about a third to a half of the table, and is never the one cut off at desktop width: shorten names editorially first (drop the issuer every row shares, the share class, "Ltd"), the same short name at every width.
+- **The identity column gets the most width**, about a third to a half of the table, and stays whole at desktop width: shorten names editorially first (drop the issuer every row shares, the share class, "Ltd"), the same short name at every width.
 - **One right edge per row or card**: every right-aligned figure in a card or row ends on the same padding line (a figure 18px short reads as a second edge).
 - **Two measures stack in one cell** rather than taking two columns: a count over its 12px grey percentage, a date over its time, a money value over its units, both lines on one right edge.
-- **Dates** in ISO form and right-aligned where rows are compared ("2024-02-15"); in words for recency ("Today", "Yesterday", "6 days").
+- **Dates** in ISO form and right-aligned where rows get compared ("2024-02-15"); in words for recency ("Today", "Yesterday", "6 days").
 - **IDs** in a monospace at body size, truncated to about 8 characters with an ellipsis and a copy icon 12px after.
-- Truncate to one line with an ellipsis; never break inside a word.
+- Truncate to one line with an ellipsis rather than wrapping inside a word.
 - **A breakdown in a narrow card** ("Headingley 6 · Chapel Allerton 5 · Meanwood 3") goes in fixed mini-columns, or each item is `nowrap` with its separator attached to the next item, so no line ends on a dangling "·".
 - **An edited cell shows that it changed** (house rule, from testing). A changed value in an editable grid carries a mark (a dot, a tinted border), and the header or a caption names the baseline ("vs the usual Monday"); a bare grey "+5" beside a stepper read as noise.
 
 ### 7.5 Ink inside rows
 
-- Only the identity and the key number get the primary ink; everything else is grey ("5" in ink,
+- Primary ink goes to the identity and the key number; everything else is grey ("5" in ink,
   " /10" in grey).
-- A missing value is a grey dash; a real zero is printed ("$0", "0.00%", "0% (0)").
+- A missing value is a grey dash and a real zero is printed, as §11 sets out.
 - The sign lives in the text, not in the colour: income green with a "+", expenses in ink, no red on
   every negative.
 - Link colour on the name cell only, with no underline.
@@ -537,12 +540,12 @@ House rule, from testing; the study has none. People down the left on a fixed 16
   #04250e, #ffedea with #831c1e.
 - Neutral states are monochrome chips with a glyph ("Public" with a globe).
 - A state machine uses one hue at three intensities: grey for off, the full hue for the call to
-  action, a dark tint for running. A saturated fill with white text only for that one call to action,
-  and only while it is rare: when more than about a fifth of the visible rows carry it, it becomes a
+  action, a dark tint for running. A saturated fill with white text is only for that one call to action,
+  and only while it stays rare: when more than about a fifth of the visible rows carry it, it becomes a
   stripe of black blobs louder than the data (marked down in testing); use the pale pair or a 6px dot
   with an ink label instead.
 - **One status mark per row.** A tag and a badge that say the same thing are flagged.
-- **A chip is never squeezed.** Tags and pills are `flex: none; white-space: nowrap`: in testing a
+- **A chip keeps its shape.** Tags and pills are `flex: none; white-space: nowrap`: in testing a
   table column collapsed an environment chip to a 12px box with its word spilling out.
 
 ### 7.7 Media
@@ -556,12 +559,8 @@ list so the text starts on one edge (a 50px slot with the text 16px after it). M
 
 - **No pagination on an overview** (0 of 23). Cap the rows and link out: "View all" in the section
   header, a 30px outlined button under the list, a full-width 32px bar. State the total ("3 tracks").
-- Row actions: none on 9 screens; otherwise one kebab at the far right. Reserve a trailing action column only when most rows carry the action; otherwise the action is an ink text action on the row's second line, and figures stay flush to the card edge. When a row needs doing (a bill to pay, an order to pack, a failed deploy), its action is a visible ghost button or ink text action in one fixed trailing column at the same pitch for every row; never muted grey text, and never stacked under the amount so rows change height.
-- Checkboxes only where bulk actions exist (one screen: 18px, 2px stroke, 3px radius).
-- Hover and selected: a 1px outline at 6px radius overhanging the panel by 1px, or a darker border
-  with a 1px ring. No hover that changes the fill was seen. In a list that drives a detail pane (an
-  inbox, a queue), the selected row takes the `--active` fill of the nav pill instead, so it cannot be
-  mistaken for a focus ring or a hover (house rule, from testing).
+- Row actions: none on 9 screens; otherwise one kebab at the far right. A trailing action column earns its width when most rows carry the action; otherwise the action is an ink text action on the row's second line, and figures stay flush to the card edge. When a row needs doing (a bill to pay, an order to pack, a failed deploy), its action is a visible ghost button or ink text action in one fixed trailing column at the same pitch for every row. Set it in ink rather than muted grey, and beside the amount rather than under it, so the action shows and rows keep one height.
+- Checkboxes appear only where bulk actions exist (one screen: 18px, 2px stroke, 3px radius).
 - Toolbar: one search, 30-36px tall (256x30, 252x36, 316x32).
 - **A full list screen** (house rule; the study has none): state the total above the table, keep the
   header row in view while scrolling, and page or load more at the end with the range shown
@@ -569,7 +568,7 @@ list so the text starts on one edge (a 50px slot with the text 16px after it). M
 
 ### 7.9 Lists that carry data
 
-- **The row fill is the bar**: the row's rounded background (radius 8) as wide as its share of the largest share; 44px rows, 2px gaps. Only in a one-figure ranking list (a label and one value): in a row with several columns or two lines, the fill's edge cut through the words (failed in testing). Planned against spent is a separate 6-8px track under the label (`Charts.plan`).
+- **The row fill is the bar**: the row's rounded background (radius 8) as wide as its share of the largest share; 44px rows, 2px gaps. It works in a one-figure ranking list (a label and one value): in a row with several columns or two lines, the fill's edge cut through the words (failed in testing). Planned against spent is a separate 6-8px track under the label (`Charts.plan`).
 - **Bar list**: a 64px pitch, a label line, then a 10px pill bar with the value 5px after its end; the longest bar about 88% of the width; one colour, no track.
 - **Inline bars in a list are thin and grey** unless they are the screen's main series: 2-3px at most. A ranked money list in a narrow card carries a 2px proportional bar under each label, grey with the top item in ink (`Charts.barList(el, rows, { thin: true })`), so "most costly first" is seen, not only read. Six 4px black bars were the loudest marks on one screen (in testing).
 - **A timeline draws its comparison.** When the brief asks "against last Sunday", the comparison is a mark on the same axis (`Charts.timeStrip`: an ink dot for today, a hollow tick for the comparison day), not only a line of text.
@@ -619,7 +618,7 @@ The study holds forms on three screens and one settings page, so this section re
 - **One view per area** (house rule, from testing). When settings span several areas (general, members, billing, notifications), each sidebar item opens its own view (a hash route suffices in a static build) with the area's name as the h1. One long page of every area, scrolled by anchors, put the brief's first area four screens down and was marked down.
 - **One save model per view**: every control saves itself with a quiet "Saved" stamp, or one Save per panel at its bottom right. One model runs through the whole view.
 - **Show what the setting produces.** Beside the control, a small preview of the result (the invite email, the notification as it will arrive, the next invoice) supplies the product-specific substance a settings screen otherwise lacks.
-- A settings view opens with a usage strip only when usage is its question (a plan or quota view), with figures smaller than its h1.
+- A settings view starts with a usage strip only when usage is its question (a plan or quota view), with figures smaller than its h1.
 
 ### 8.3 Buttons
 
@@ -631,7 +630,7 @@ white with a 1px border; a tertiary is text. The controls in one row share one h
 
 ### 9.1 Type
 
-- **One grotesk.** All 23 screens use a neo-grotesk; 14 use that family alone. A second face has one job: a monospace for figures or IDs, a serif for one greeting, a brand face kept to the wordmark or switcher. Never three. Axis ticks, chart notes and labels stay in the text face even when IDs are monospace.
+- **One grotesk.** All 23 screens use a neo-grotesk; 14 use that family alone. A second face has one job: a monospace for figures or IDs, a serif for one greeting, a brand face kept to the wordmark or switcher. Two faces is the limit. Axis ticks, chart notes and labels stay in the text face even when IDs are monospace.
 - **App type is not display type.** The h1 stays at 18-32px and no figure reaches 48px: a 50px serif title and a 76px balance made a budgeting screen read as a landing page (in testing; the inspector warns at 34px and 48px).
 - **Sizes**:
 
@@ -650,8 +649,8 @@ white with a 1px border; a tertiary is text. The controls in one row share one h
 - **Weights**: a median of 3 per screen; 10 of 23 never go above 600; 700 does one job per screen
   (money, the greeting or the title).
 - **Figures**: tabular on every number in a table, in a KPI, or anywhere it updates. Check that the
-  face really has tabular figures: `font-variant-numeric: tabular-nums` must change its digit widths;
-  if it does not, take another face.
+  face really has tabular figures: in a face that has them, `font-variant-numeric: tabular-nums` changes its digit widths;
+  if nothing changes, take another face.
 - **Case**: sentence case on about 19 of 23; uppercase content labels on 4 only. Tracking 0, and
   negative only on large type (-0.02em at 32px). Line height 20px for 14px text, 24px for 16px.
 - **Dark** screens set body at 13px on three, and titles at 18-20/600 or 26-28/700.
@@ -671,7 +670,7 @@ white with a 1px border; a tertiary is text. The controls in one row share one h
 - **Surfaces**, three ways: a lighter step with no border (#111 on #000; nested panels #222-#2a2a2a); the ground's fill with a 1px line (#2e2e2e on #111); darker than the ground with a soft shadow (once: #131217 on #171719, 0 12px 28px rgba(0,0,0,.2)).
 - **Lines**: structural lines 22-31 levels above the ground (#1a1a1a on #000, #2e2e2e on #111, #222224 on #171719); interactive outlines brighter, #373737-#4c4c4c, so an outlined button reads as clickable without a fill.
 - **Text**: #fff; secondary about #aaa (#82848a-#bbb); tertiary about #888. #4c4c4f (about 2:1) is flagged. The 4.5:1 floor holds here too. Two greys at most, far enough apart to read as two: about #b4b4b4 for secondary text and #949494 for meta (in testing, #aaaaaa, #969696 and #bbbbbb on one screen read as one grey used three ways).
-- **Accent** on data only, or on one selected state. Active nav by brightness. Emphasis without
+- **Accent** goes to data, or to one selected state, and nowhere else. Active nav by brightness. Emphasis without
   colour: an inverted white pill, a grey-filled button (#212121), an outline.
 - **Status** as a hue on a dark tint of itself: #3fc07a on #172a1d; #44a282 on #1b2828. **When the
   accent is green or yellow-green, `--positive` is the accent** (a lime accent: lime on a dark lime
@@ -682,20 +681,20 @@ white with a 1px border; a tertiary is text. The controls in one row share one h
 ### 9.4 Surfaces, radius, icons, spacing
 
 - **Edges.** A 1px border separates surfaces on 12 of the 17 light screens; three use a fill step
-  alone and one a shadow alone. A border or a shadow, never both. The shadows that exist are faint
+  alone and one a shadow alone. A surface never takes both a border and a shadow. The shadows that exist are faint
   (alpha .06 or less at 0 2px 8px; once 0 1px 4px at .12). Real shadows are for what floats: a menu,
   a popover, a tooltip, a composer.
 - **Radius is bimodal**: tight, 4-8px (9 screens, plus square cards on one), or soft, 16-24px (10);
   11-12px on only 3. Controls follow the cards: 6px with tight cards, full pills with soft ones.
   Nested radii step down (20, 10, 8, 5, 4). The inspector warns over three panel radii.
-- **Group, don't box.** A set of KPIs is one card split by 1px dividers, or a bare strip with 48-52px
+- **Group rather than box.** A set of KPIs is one card split by 1px dividers, or a bare strip with 48-52px
   vertical dividers.
 - **Icons**: outline on 22 of 23; nav icons 14-20px (median 16) at about 1.5px; inline icons 12-14px;
-  about 10px to the label; grey (#454545-#73737f in a light nav, white or #81858a-#999 on dark). Never
-  in a saturated circle (0 of 23). A container, if any, is neutral (a #f0f0f0 disc) or codes a node
+  about 10px to the label; grey (#454545-#73737f in a light nav, white or #81858a-#999 on dark). None
+  sits in a saturated circle (0 of 23). A container, if any, is neutral (a #f0f0f0 disc) or codes a node
   type in a builder.
 - **Spacing** on a 4px base: card gap 6-24px (median 16); card padding 12-34px (median 20); section
-  gap 24-64px; control height 27-40px (median 34).
+  gap 24-64px; control height as in §8.3.
 
 ### 9.5 Default tokens
 
@@ -753,11 +752,10 @@ td.num, th.num { text-align: right; }
 - **A real zero** is printed in the normal style: "$0", "0", "0%", "0.00%", "0% (0)" (10 screens). A
   zero may be dimmed to grey when the caption beside it becomes the next step ("$0.00", then
   "Automate your savings with up to 3.50% APY").
-- **Missing or not applicable** is a grey dash: an em dash, a "-", a 6x2px mark. Never a dash at full
-  value size: "--" at 24px reads as loading (flagged).
+- **Missing or not applicable** is a grey dash: an em dash, a "-", a 6x2px mark. Keep the dash smaller
+  than a value: "--" at 24px reads as loading (flagged).
 - **Counts follow the view, and so does the frame.** Counts shown in scope (tabs, KPI tiles, "12 open") are computed from the rows in the current view or filter and recomputed on every switch. A filtered block shrinks to its rows with its row-mate aligned to the top, or keeps a fixed number of rows with one empty-state sentence; each view's subline is computed for that view.
 - **An empty side card fills with reference data**, not one dashed box in 400px of white: before anything has sold out, last Sunday's sell-out times as a quiet list under "Nothing has sold out yet today".
-- **Red is a signal, not a texture**: one red mark per object at most, on the overdue or failing fact. Thirteen red strings on one board read as noise, and a deals list needing attention does not repeat the flags of the board beside it.
 - **An empty section keeps its frame and header** and adds one sentence spanning the block (in a row grid, `grid-column: 1 / -1`; a message squeezed into one 34px column broke word by word in testing): a 1px dashed box, radius 8, about 38px tall ("No channel usage in this range."), or a bordered box with an add link ("+ Liability account"). In a builder, an empty slot is a dashed 1px box on the canvas colour.
 - **An empty chart is drawn**: the zero line, missing bars for empty periods, no padded range, no picture. A short history is drawn the same way: a flat zero line with one spike, no "No data" picture. Size the plot of a single point to the point, not to the screen's largest block: a lone dot in a full-size grid reads as barren (flagged once).
 - **First run** (whole screen empty): keep the frame and title, and put the first action where the data will appear, with setup progress at its true percentage if there are steps (one screen showed "Complete your setup" at 67%; another a four-cell getting-started strip above its tables).
@@ -765,13 +763,14 @@ td.num, th.num { text-align: right; }
   bar at its real size (a 24px value gets a 24px-tall bar; rows keep their pitch), labels and headers
   shown at once, no shimmer gradient, and no shift of the layout when the data lands. A refresh of
   data already on screen keeps the old values and updates the freshness stamp.
-- **Error** (house rule; not in the study): inside the block that failed, never as a full-screen
-  banner. One sentence saying what failed and when the data was last good ("Couldn't load
-  deployments. Last updated 09:14."), and a Retry text button. The negative colour only on a small
+- **Error** (house rule; not in the study): inside the block that failed rather than as a
+  full-screen banner. One sentence saying what failed and when the data was last good ("Couldn't load
+  deployments. Last updated 09:14."), and a Retry text button. The negative colour stays on a small
   icon or in the pill pair.
 - **Stale or static data**: a freshness stamp with a refresh button (6 screens). A snapshot that
   cannot refresh says so in one quiet notice (once: #fffbeb, a 1px #fde68a border, 12px #92400e
-  text). A notice tint is never a ground; the inspector reads a pale amber ground as cream.
+  text). Keep a notice tint off grounds: the inspector reads a pale amber ground as cream.
+- **Red is a signal, not a texture**: one red mark per object at most, on the overdue or failing fact. Thirteen red strings on one board read as noise, and a deals list needing attention does not repeat the flags of the board beside it.
 
 ## 12. The phone
 
@@ -783,13 +782,13 @@ The study has no phone screens; this section is house rule, built from the skill
 - **Margins** 16-20px; touch targets at least 44px tall; data and labels at 14px, sublines no smaller
   than 12px.
 - **The title stays**, at 20-24px. Header actions move into a kebab, except the one primary.
-- **Filters** collapse into one row of chips or a Filters sheet; tabs scroll sideways inside their own row, never the page. The first list row starts in the top 60% of the screen (three rows of filter controls pushed the list off the first screen in testing).
-- **KPIs**: a divided container becomes a 2-column grid, or a list with label left and value right. Never four squeezed columns. In a 2-column grid the count after any full-width lead is even; otherwise use three narrow columns, a divided list, or let the last cell span (`app.css` does that for an odd count). A lone "Sold 3.18 kWh" beside an empty half-row was flagged.
+- **Filters** collapse into one row of chips or a Filters sheet; tabs scroll sideways inside their own row, so the page holds still. The first list row starts in the top 60% of the screen (three rows of filter controls pushed the list off the first screen in testing).
+- **KPIs**: a divided container becomes a 2-column grid, or a list with label left and value right, because four columns get squeezed. In a 2-column grid the count after any full-width lead is even; otherwise use three narrow columns, a divided list, or let the last cell span (`app.css` does that for an odd count). A lone "Sold 3.18 kWh" beside an empty half-row was flagged.
 - **At most one row of controls above a chart**: an office select and a week switch share one row.
   Two stacked full-width segmented controls pushed the data down in testing.
 - **Charts** go full width, 160-200px tall, with 3-4 x labels and a legend of dots above, set in a
   2-column grid (or behind a "Key" disclosure) when it would wrap to three lines. The y ticks keep
-  their own lane at the left (or move to the right edge); a tick label never sits on the line.
+  their own lane at the left (or move to the right edge), so no tick label sits on the line.
 - **Row actions on a phone** are text actions or one compact trailing button, with one filled bulk
   action for the list ("Approve 3 that fit"); five 44px grey Approve blocks turned a list into a stack
   of buttons.
@@ -797,14 +796,14 @@ The study has no phone screens; this section is house rule, built from the skill
   in source order: the live price stays on an energy screen whose plan depends on it.
 - **Tables become lists of two-line rows below about 640px**: the identity and the key number on line
   1, the other fields the brief names in 13px grey on line 2 ("fra1 · 1m 38s"), the one action at the
-  right. Fields move to line 2; they are never dropped. A table that must stay a table scrolls inside
-  its own frame with its first column fixed; the page never scrolls sideways.
+  right. Fields move to line 2, so every one the brief names survives. A table that must stay a table scrolls
+  inside its own frame with its first column fixed, which keeps the page from scrolling sideways.
 - **The tablet (641-1100px) is its own band**: the sidebar folds to the top bar, but tables keep four
   or five columns with secondary fields as sublines, two narrow panels stack once either would be
-  under about 340px, and the identity column is never the one truncated while another has room.
+  under about 340px, and the identity column keeps its full text while another has room to give.
 - **Blocks that carry an action move up, not down**: a right rail with an action (low stock and its
   Reorder, bills due and Pay) becomes a one-line summary row above the list ("5 items low · Review"),
-  never a block under twenty orders.
+  since a block under twenty orders would bury it.
 - **Several panes** (a list and its detail, an inbox): one region at a time. Choosing a row pushes the
   detail; back returns to the list at its scroll position.
 - **Settings**: the label column stacks above its panel.
@@ -814,7 +813,7 @@ The study has no phone screens; this section is house rule, built from the skill
 
 ## 13. House rules for app screens
 
-The house rules in `SKILL.md` were written for pages read once; an app screen is read every day, and some banned structure is what a working screen needs. These relax, with limits:
+The house rules in `SKILL.md` were written for pages read once; people read an app screen every day, and some banned structure is what a working screen needs. These relax, with limits:
 
 | Allowed on app screens | Limit |
 | --- | --- |

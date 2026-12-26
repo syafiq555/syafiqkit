@@ -12,7 +12,7 @@ Each preset is a canvas size, the bands the platform's own UI covers, and the sm
 
 Limits worth knowing:
 - All three platforms publish their figures for ads, whose call-to-action bar is taller than an organic post's caption. They are the only first-party numbers, and an organic post that passes them is safe. TikTok's page ties the safe zone's size to the ad caption's length, so a long caption covers more than the template shows.
-- Before 27/11/2026 the `tiktok` preset was top 150, bottom 350, right 120 from y 700 to 1570, taken from a score-loop rubric. Third-party repos disagree too (ghost-editor 160/480/150, iart motion-skills 120/320/120). Slides laid out for those bands fail the TikTok template: move text in from the left edge and up out of the bottom 660 px rather than loosening the preset.
-- `motion-clip`'s `check` uses the same bands under `PRESET=tiktok`, `instagram-reels` or `youtube-shorts`; a change here changes both files.
+- Before 27/11/2026 the `tiktok` preset was top 150, bottom 350, right 120 from y 700 to 1570, taken from a score-loop rubric. Third-party repos disagree too (ghost-editor 160/480/150, iart motion-skills 120/320/120). Slides laid out for those bands fail the TikTok template: move text in from the left edge and up out of the bottom 660 px; a loosened preset would pass text TikTok covers.
+- `motion-clip`'s `check` uses the same bands under `PRESET=tiktok`, `instagram-reels` or `youtube-shorts`, so carry a change here into both files.
 - No platform publishes a minimum text size. 28 px cap height comes from TikTok viewing on a phone at 1080 wide, and Instagram's canvases are the same width, so it carries over as judgement, not a cited rule.
 - Instagram's grid crop matters for the cover slide only; later slides show whole in the post.

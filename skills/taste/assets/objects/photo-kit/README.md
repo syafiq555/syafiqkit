@@ -2,7 +2,7 @@
 
 A photograph printed whole by a shader in the page's ink on its own sheet: a halftone, an engraving
 or a dither. Hover (a tap on a phone) shows the photograph itself under the print. A print is one
-crafted moment on a page, never the way a page shows its photographs.
+crafted moment on a page; the page otherwise shows its photographs plain.
 
 | Object | Looks like | Hover |
 |---|---|---|
@@ -18,10 +18,10 @@ Each folder's `demo.html` (served over http) shows it in the light, dark and col
 - **Yes:** one moment on a software, AI, design-tool or gaming page: the page's one photograph band,
   or a feature tile whose subject is the photograph (an imaging or design tool printing a picture,
   `tint: 1` for the brand's ink). One print per page; a row of three only on a page about prints.
-- **Never** over the hero photograph or a section's main photograph (`references/photos.md`): a
-  print there reads as broken or low-resolution. Never on a café, guesthouse, shop or other local
-  business page: those show their photographs plain.
-- **Never** a caption under it that explains the effect, and no note that it is a print.
+- **Off** the hero photograph and a section's main photograph (`references/photos.md`): a print
+  there reads as broken or low-resolution. Café, guesthouse, shop and other local business pages
+  take no print: those show their photographs plain.
+- **No caption** under it that explains the effect, and no note that it is a print.
 
 ## The photograph
 
@@ -60,12 +60,12 @@ largest `srcset` size), keeps its `alt`, and takes its `object-position` as the 
   palette (`ctrl.setPalette(fx.readPalette(el))` after a palette switch).
 - `focusX`/`focusY` (0..1) override the `<img>`'s `object-position`.
 - The print is there from its first frame: no entry, no dissolve, nothing moves at rest.
-- A small UI card may sit on a corner of the frame (`cards.md`), never over the subject; never text
-  over the print.
+- A small UI card may sit on a corner of the frame (`cards.md`), clear of the subject; text stays
+  off the print.
 
 ## Credit
 
-Credits go in the footer's one credits line, never under the print. A printed photograph counts as
+Credits go in the footer's one credits line, not under the print. A printed photograph counts as
 adapted:
 
 ```bash

@@ -22,28 +22,29 @@ tool and games pages**, as their one moment: a hero frame or one feature card. H
 fit tech or gaming sites, a local coffee shop never.
 
 - **Place, service and local-business pages** (a cafe, a bar, a shop, a hotel, a clinic, a studio
-  people visit): no scene. Their photographs show plain, never printed as a halftone, a dither or
+  people visit): no scene. Their photographs show plain, with no halftone, dither or
   dots (`references/photos.md`).
 - **Product pages** (a maker of bikes, furniture, lamps, devices): no scene. The product's own
   photographs show plain; without photographs its object render (`assets/objects/print-*`,
-  `_print-core/README.md`), never a scene and never stock of something else.
+  `_print-core/README.md`), with no scene and no stock of something else.
 - **On a software page**, a scene shows a real thing the product works on or with:
   - `split-reveal`, `exploded-layers`: a photograph a photo, design or print tool works on, the
     device a tech company makes, a game's key art. `exploded-layers` labels only with `names` in the
-    client's words (the layers its software works on); without names it opens without labels, and
-    never names the sheets after the techniques (halftone, dither).
+    client's words (the layers its software works on); without names it opens without labels. Keep
+    the technique names (halftone, dither) off the sheets.
   - `dither-sequence`: two to six photographs that belong together (a device from several sides,
-    the stages of what the software makes, a game's scenes), never a random or mood set.
+    the stages of what the software makes, a game's scenes), so a random or mood set does not qualify.
   - `dot-object`: only an object shot on a seamless plain ground (lighter or darker than the object,
     or another colour), or a cut-out PNG with a clear ground. A busy or sunlit background does not
     cut out: use `split-reveal` instead.
-  - `product-turntable` draws a generic thing, never the client's product: a card about a kind of
+  - `product-turntable` draws a generic thing, so it stands for a kind of thing and not the client's
+    product: a card about a kind of
     thing the software handles (cameras in a rental platform's inventory, a chair in a furniture
     marketplace, a speaker an audio app controls).
 - One scene per screen, at most two on a page, and the page's other WebGL counted with them.
 - No caption under a scene that explains it or apologises for it ("made in code", "a print of",
   "a stand-in"); the card's heading and text say what the thing is.
-- The demo photographs are test pictures. Never ship them as the client's.
+- The demo photographs are test pictures, so none of them ships as the client's.
 
 ## Put one on a page
 
@@ -80,19 +81,18 @@ One per object, copy and change the `src` and the words:
   muted, accent }`. `aria-label`: what the picture shows (else the photograph's alt).
 - **Colours**: without a palette the scene prints in the page tokens (`--bg`, `--surface`, `--ink`,
   `--muted`, `--accent`) on the ground of the box it sits in (a `.panel` on `--surface` prints on
-  `--surface`; a dark band prints in a light ink). It paints its own ground: put it in a plain
-  panel, never over a dealt effect ground.
+  `--surface`; a dark band prints in a light ink). It paints its own ground, so put it in a plain
+  panel and keep it off a dealt effect ground.
 - **One moving scene per group**: in a section (or a `[data-scene-group]`) only the first
   `product-turntable` or `dither-sequence` moves by itself, or the one with `data-scene-loop`; the
   others hold still until the pointer reaches them. A moving scene puts the shared 32 px pause disc
   (`.loop-pause`) in the box's bottom-right corner: keep that corner clear.
-- Text goes above or beside the panel, never over the scene. No caption that explains the effect,
-  no chips; the photograph's credit goes in the page's one credit line.
+- Text goes above or beside the panel, leaving the scene uncovered. No chips.
 - **Credits**: `import { credits } from 'assets/objects/_scenes/kit.js'`; `credits([entry, ...])`
   returns the footer's one line of small print for every photograph the scenes print, each named
   once ("Photographs: A on Unsplash, adapted; B, CC BY-SA 4.0, via Wikimedia Commons, adapted.").
-  Never a credit under the picture, never a line per photograph. The client's own photographs need
-  none.
+  That line is the whole credit: none sits under a picture, and no photograph gets its own line. The
+  client's own photographs need none.
 - **Script**: `import obj from 'assets/objects/split-reveal/object.js'; const ctrl = obj.mount(el,
   { src, params, palette })`. The controller has `pause()`, `resume()`, `setPalette(p | null)`,
   `destroy()` and `ready` (a promise, once the photographs are in). `auto.js` exports `scenes`, a Map

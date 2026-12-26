@@ -19,12 +19,12 @@ Adapt an existing **native** design (`ios` / `android` / `adaptive`) to a differ
 
 ### Orientation & foldables
 
-- Landscape restructures (side-by-side panes, repositioned controls); never clip or letterbox. Lock orientation only when the task truly demands it.
+- Landscape restructures (side-by-side panes, repositioned controls) rather than clipping or letterboxing. Lock orientation only when the task truly demands it.
 - Foldables (Android): react to posture and hinge via window size classes; test folded, unfolded, and tabletop.
 
 ### Platform → platform (iOS ↔ Android)
 
-Translate idioms; never transplant them:
+Translate idioms rather than transplanting them:
 
 | iOS | Android |
 |---|---|
@@ -44,15 +44,11 @@ Reconform, don't reflow. Replace web navigation with the platform's model, HTML-
 
 ## Implement & Verify
 
-- Drive structure from **size classes / window size classes**, never from device-model checks.
+- Drive structure from **size classes / window size classes** rather than device-model checks.
 - Respect safe areas and window insets in every new configuration (notch, hinge, status bar, keyboard).
 - Test on simulators for breadth, then real hardware for truth: at least one phone and one tablet per shipped platform, both orientations, split-screen where supported.
 
 When the adaptation feels native to each context, hand off to `/impeccable polish` for the final pass.
 
 **Avoid**:
-- Ship a stretched phone layout on a tablet
-- Port one platform's controls or navigation onto the other
 - Hide core functionality on smaller devices (if it matters, make it work)
-- Lock orientation to dodge a layout bug
-- Trust simulators alone (posture, gestures, and performance need hardware)

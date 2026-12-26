@@ -1,6 +1,6 @@
 # Deal lists
 
-The per-kind deal lists and the rules for a dealt part's photographs, brand colours and tech-only grounds, from run step 4 of `SKILL.md`; `SKILL.md` points here. Open it after running the step 4 commands, for the kind's list and what a tech page takes.
+The per-kind deal lists and the rules for a dealt part's photographs, brand colours and tech-only grounds, from run step 4 of `SKILL.md`. Open it after running the step 4 commands, for the kind's list and what a tech page takes.
 
 The lists, in order nav, footer, close, rhythm, buttons, mark (`sections.md` sections 2 and 3):
 - software: `"nav-mega|nav-cards|nav-centre" "footer-dark|footer-statement|footer-columns" "close-type|close-word" "dark-band|surface-pairs|space" "solid|pill|tonal|arrow" "wordmark|initial|arc|ring|stack|dots"`

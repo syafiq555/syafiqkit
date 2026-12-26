@@ -4,11 +4,13 @@ Sources, read 21/12/2026 unless marked: fal's Seedance 2.5 guide (https://fal.ai
 
 ## Story for a short explainer {#story}
 
-The opening's checks, where the answer goes and the close: 📖 `../../_shared/references/short-video.md#opening`. TikTok's own guidance is older than a year but still the only primary source (Creative Codes, May 2023, https://ads.tiktok.com/business/library/Creative_Codes_May_2023.pdf; ad studies, not organic explainers):
+The opening's checks, where the answer goes and the close: 📖 `../../_shared/references/short-video.md#opening`. The one primary source found on story craft is TikTok's own, older than a year (Creative Codes, May 2023, https://ads.tiktok.com/business/library/Creative_Codes_May_2023.pdf; ad studies, not organic explainers):
 
 - A suspense or question opener ("Kenapa ramai gagal kat bukit?") is the shape its studies favour.
 - Fast scene changes early.
-- Ranking counts finish rate as well as watch time (TikTok newsroom, 18/03/2024, https://newsroom.tiktok.com/introducing-the-new-creator-rewards-program), so cut anything the ending does not need.
+- Ranking counts finish rate as well as watch time (TikTok newsroom, 18/03/2024, https://newsroom.tiktok.com/introducing-the-new-creator-rewards-program), so cut what the ending does not need: it costs finishes.
+
+TikTok's Community Guidelines, released 25/08/2026 (https://www.tiktok.com/safety/en/policies-and-engagement/integrity-authenticity, read 26/12/2026), are newer but cover AI labels and reused content, not how to hold a viewer (📖 `../../_shared/references/short-video.md#rules`).
 
 Figures like "65% drop in 3 seconds" or a fixed ideal length have no primary source.
 
@@ -16,13 +18,13 @@ Figures like "65% drop in 3 seconds" or a fixed ideal length have no primary sou
 
 Vendors agree on one order, so a prompt survives a switch of model: **look, subject, action, setting, camera, sound, constraints.** Name the medium in the first words ("Pixar-like 3D animation", "cel-shaded animation", "claymation": Google's documented style terms); "animated" alone is too broad (Luma). Luma puts the key details in the first 20 to 30 words.
 
-Leave these from Google's own lists out of a stylised block, since they pull toward photoreal: "cinematic film look", "shot on 35mm", "8K", "ultra-realistic", "anamorphic", "bokeh", "lens flare". Magnific's guide adds that a hint of handmade imperfection ("subtle stop-motion-inspired imperfections") keeps a stylised look from reading as glossy CGI.
+Some terms on Google's own lists pull a stylised block toward photoreal, so keep them out of it: "cinematic film look", "shot on 35mm", "8K", "ultra-realistic", "anamorphic", "bokeh", "lens flare". Magnific's guide adds that a hint of handmade imperfection ("subtle stop-motion-inspired imperfections") keeps a stylised look from reading as glossy CGI.
 
 ## The bible: one style paragraph, one set of character pictures {#bible}
 
-Write one paragraph that fixes the world and paste it word for word into every prompt: the medium, palette, lighting ("warm night street, glowing shop signs, volumetric light"), each character's named features, and the place. With character pictures attached, describe the character with only 2 or 3 fixed features (hair, outfit colours, vehicle), tied to the picture's tag and under the same label in every prompt, since a long face description beside a reference gives the model two answers (Seedance's guide asks for 2 or 3; Google wants words that complement the picture). A text-only run spells out the face too.
+One paragraph fixes the world, and it goes word for word into every prompt so no clip drifts on wording: the medium, palette, lighting ("warm night street, glowing shop signs, volumetric light"), each character's named features, and the place. With character pictures attached, describe the character with only 2 or 3 fixed features (hair, outfit colours, vehicle), tied to the picture's tag and under the same label in every prompt, since a long face description beside a reference gives the model two answers (Seedance's guide asks for 2 or 3; Google wants words that complement the picture). A text-only run spells out the face too.
 
-**Text alone does not hold a face.** A 13-clip benchmark gave Kling a 70-word description of a woman and got "a consistent, well-lit, believable woman. She just wasn't the same woman", while every clip made from her reference photos kept her (https://dev.to/ref_vid/we-checked-13-ai-video-clips-from-7-models-frame-by-frame-words-alone-gave-us-a-different-woman-11h4, 17/12/2026; one judge). invideo calls consistency re-rolls the biggest credit drain and locked a character in about 5 image generations, about US$9.78 (https://invideo.io/faq/what-percentage-of-ai-generated-video-clips-are-actually/, 27/07/2026). So for a recurring character, make the **character pictures** first: for any tool a face close-up and a full body on a plain grey background, plus one still of the main location. Angles depend on the tool (table below): Kling wants them, Seedance is confused by them. Feed them as references (Seedance `@Image1`, one job per image: "@Image1 controls only the pakcik's face, @Image2 only his outfit"; Flow a saved character, or "ingredients", up to 3, where extra angles go on one combined image). Whether a Flow start frame and ingredients work together is untested: if they clash, re-anchor each clip from the character pictures rather than chaining last frames. A text-only series is the fallback when references are refused or unavailable; trust it once its 30 s test shows the character holding across clips.
+**Text alone does not hold a face.** A 13-clip benchmark gave Kling a 70-word description of a woman and got "a consistent, well-lit, believable woman. She just wasn't the same woman", while every clip made from her reference photos kept her (https://dev.to/ref_vid/we-checked-13-ai-video-clips-from-7-models-frame-by-frame-words-alone-gave-us-a-different-woman-11h4, 17/12/2026; one judge). invideo calls consistency re-rolls the biggest credit drain and locked a character in about 5 image generations, about US$9.78 (https://invideo.io/faq/what-percentage-of-ai-generated-video-clips-are-actually/, 27/07/2026). So a recurring character starts from **character pictures**: for any tool a face close-up and a full body on a plain grey background, plus one still of the main location. Angles depend on the tool (table below): Kling wants them, Seedance is confused by them. They go in as references (Seedance `@Image1`, one job per image: "@Image1 controls only the pakcik's face, @Image2 only his outfit"; Flow a saved character, or "ingredients", up to 3, where extra angles go on one combined image). Whether a Flow start frame and ingredients work together is untested: if they clash, each clip re-anchors from the character pictures rather than chaining last frames. A text-only series is the fallback when references are refused or unavailable, to be trusted once its 30 s test shows the character holding across clips.
 
 **Which form the reference takes depends on the tool** (vendor pages read 24/12/2026):
 
@@ -38,34 +40,34 @@ Seedance 2.5 refuses photoreal people as references (`content_policy_violation`,
 
 ## The shot list {#shot-list}
 
-Under the bible, a timed list in 1-second units (`0-3s: ...`), each range carrying one event and starting from the previous range's result. On Seedance the times share out the running time rather than cut on the frame (fal on 2.5; BytePlus calls precise timing "unstable" on 2.0), so an exact cut belongs in the edit. Keep to the events the story needs, since padding backfires: "give it one small movement and the extra time usually turns into waiting, repetition, or slow motion" (fal). Write visible motion, not feelings ("jaw tightens, he looks away", not "he is nervous": Pika, Runway), cause and reaction as separate beats ("the cup tips only after contact": fal), and close on the exact final frame: where the character, objects and camera are.
+Under the bible, a timed list in 1-second units (`0-3s: ...`), each range carrying one event and starting from the previous range's result. On Seedance the times share out the running time rather than cut on the frame (fal on 2.5; BytePlus calls precise timing "unstable" on 2.0), so an exact cut belongs in the edit. The list holds the events the story needs, since padding backfires: "give it one small movement and the extra time usually turns into waiting, repetition, or slow motion" (fal). Each range reads best as what a camera would see ("jaw tightens, he looks away", not "he is nervous": Pika, Runway), with cause and reaction as separate beats ("the cup tips only after contact": fal). Close the list on the exact final frame, so the clip knows where to end: where the character, objects and camera are.
 
 For Seedance, fal's production-note skeleton keeps a long prompt in order, with only the sections a shot needs: FORMAT (length, 9:16, single take or cuts), REFERENCE ROLES, STARTING STATE, TIMELINE, CAMERA, CONTINUITY, AUDIO, ENDING STATE, CONSTRAINTS.
 
-**With a start frame, everything the subject looks at or touches is already in that picture.** A model asked to look at a side mirror the frame lacked invented one at the back of the window, which vanished before the end (22/12/2026, Omni Flash). Add the object to the still first and check where it sits. A range silent on the head and hands lets the pose drift back, so place them in each one along with the face.
+**With a start frame, everything the subject looks at or touches is already in that picture.** A model asked to look at a side mirror the frame lacked invented one at the back of the window, which vanished before the end (22/12/2026, Omni Flash). So add the object to the still first and check where it sits. A range silent on the head and hands lets the pose drift back, so place them in each one along with the face.
 
 ## Camera {#camera}
 
 Give a clip **one move** (Kling, Luma, Pika), with its start and end ("start on a wide of the junction, slow dolly in to a close-up of the black box"), speed and stability ("slow, stable", "locked camera, the camera remains still"; Runway marks "No camera movement" as the wrong way to say it). Contradictory moves ("static with fast push-in and orbit") give mixed results.
 
-**Dolly moves the camera, zoom changes the lens** (Google). A push-in on a still subject holds better than on a fast one (Kling). Some advanced angles (Dutch, dolly zoom) are "not officially supported" (Google), so test them before relying on them. Shot sizes in the guides' words: extreme close-up, close-up, medium, full, wide or establishing, over-the-shoulder, point-of-view.
+**Dolly moves the camera, zoom changes the lens** (Google). A push-in on a still subject holds better than on a fast one (Kling). Some advanced angles (Dutch, dolly zoom) are "not officially supported" (Google), so they need a test before a film relies on them. Shot sizes in the guides' words: extreme close-up, close-up, medium, full, wide or establishing, over-the-shoulder, point-of-view.
 
 ## Sound {#sound}
 
-Put sound in its own sentence (Google) and ask the model for ambience and effects only; narration is a separate track (ElevenLabs Multilingual v2 lists Malay, https://elevenlabs.io/docs/overview/capabilities/text-to-speech). Native speech in non-English languages is unproven and vendors report lips and audio drifting apart, so test before using it.
+Give sound its own sentence (Google) and ask the model for ambience and effects only, since narration is a separate track (ElevenLabs Multilingual v2 lists Malay, https://elevenlabs.io/docs/overview/capabilities/text-to-speech). Native speech in non-English languages is unproven and vendors report lips and audio drifting apart, so test it before a film depends on it.
 
 ## Leave out of the prompt {#leave-out}
 
 - **Text meant to be read.** Subtitles, labels, signs and the logo go on in the edit, where they are exact.
-- **Negatives: test per model.** Runway and Google say "no X" is unsupported or backfires and want unwanted things listed as nouns in a negative field ("subtitles, captions, background music, watermark"); Seedance, Kling and Pika accept a closing constraint line ("No cuts, no slow motion, no music, no text."). Write it the target model's way.
-- **A crowded take.** Keep to about five subjects and no exact prop counts: models "are not sensitive to numbers" (Kling).
+- **Negatives: test per model.** Runway and Google say "no X" is unsupported or backfires and want unwanted things listed as nouns in a negative field ("subtitles, captions, background music, watermark"); Seedance, Kling and Pika accept a closing constraint line ("No cuts, no slow motion, no music, no text."). The target model decides which way it is written.
+- **A crowded take.** About five subjects is the ceiling, and exact prop counts are wasted: models "are not sensitive to numbers" (Kling).
 
 ## Chaining clips {#chaining}
 
-Start each clip on the last frame of the one before: keep it (Seedance `return_last_frame: true`; Flow: pause, Save frame) and feed it in (Seedance `first_frame`, or as `@Image1`; Flow start frame or Extend, which then blocks further edits on that clip). Prompt what happens next and say what already finished: "Do not replay ... that happened before this frame" (fal).
+A clip that starts on the last frame of the one before joins it: keep that frame (Seedance `return_last_frame: true`; Flow: pause, Save frame) and feed it in (Seedance `first_frame`, or as `@Image1`; Flow start frame or Extend, which then blocks further edits on that clip). The prompt tells what happens next and what already finished, so nothing replays: "Do not replay ... that happened before this frame" (fal).
 
-Drift builds along a chain; the character pictures are what stop it. Compare each clip with them before chaining from it: a drifted last frame carries the drift into every later clip, so regenerate that clip from the pictures instead. Fewer, longer takes (Seedance's 30 s) leave fewer joins.
+Drift builds along a chain; the character pictures are what stop it. A drifted last frame carries the drift into every later clip, so compare each clip with them before chaining from it, and a drifted one is regenerated from the pictures. Fewer, longer takes (Seedance's 30 s) leave fewer joins.
 
 ## Fixing a miss {#fixing}
 
-Change one thing, the failing moment's start and end state, and keep the rest of the prompt as it was (fal). Omni can also fix a finished clip by a one-change edit prompt ("Change the butterfly to a bee", DeepMind) and keeps the rest.
+A retry teaches something when one thing changes, so rewrite the failing moment's start and end state and keep the rest of the prompt as it was (fal). Omni can also fix a finished clip by a one-change edit prompt ("Change the butterfly to a bee", DeepMind) and keeps the rest.

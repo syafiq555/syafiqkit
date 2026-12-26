@@ -259,6 +259,8 @@ prints the same line and list as plain text for a report. Every word on a page i
 
 ## Never
 
+Each of these puts a false or stock picture in front of a visitor, so it stays off the page and out of the run:
+
 - Another business's identifiable room, counter, sign, cup, bag or product shown as the client's (a whole meeting room, lounge or breakfast room counts: it would pass for the client's own); a machine with its
   maker's name; a named bar's whole room. A face as staff, guest or customer: the library holds hands, backs and faces
   out of frame only. Another place's coast, street or landmark as the client's; a lone house on a hotel page.
@@ -267,6 +269,6 @@ prints the same line and list as plain text for a report. Every word on a page i
 - Mood stock (a curtain, plant shadows, a sky, grass, a forest, fog, an aurora, a waterfall), an animal or a vehicle in
   the frame, a recognisable viewpoint, AI images, composites, Street View, a sight far from the place, a gradient,
   grain, pattern or shader standing in for a photograph.
-- The library's frames repeated across builds: pass `--history` every time, and when one session builds in several folders set `TASTE_SKILL_RECENT` to one file, so a frame another build used lately goes behind the fresh ones.
+- The library's frames repeated across builds: pass `--history` to every `pick`, and across folders set `TASTE_SKILL_RECENT` to one shared file (**Variety** above), so a recently used frame goes behind the fresh ones.
 - A live search result used without looking at it full size, with another business's name or logo readable, or left
   out of the report's stand-ins.

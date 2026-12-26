@@ -8,7 +8,7 @@ The craft sensibility behind the rules in `SKILL.md`. Open it when the user asks
 
 Good taste is not personal preference. It is a trained instinct for seeing beyond the obvious and recognizing what elevates. Build it by studying great work and asking why it feels good.
 
-When building UI, go beyond making it work. Study why the best interfaces feel the way they do: reverse engineer animations, inspect interactions.
+Working UI is where the craft starts: reverse engineer animations and inspect interactions in the best interfaces, to learn why they feel the way they do.
 
 ### Unseen details compound
 
@@ -24,7 +24,7 @@ People pick tools on the overall experience, so good defaults and good animation
 
 ## Sonner principles, longer notes
 
-Principles 3 and 6 of the Sonner list, and the next-day review note.
+Two principles that `SKILL.md`'s Sonner list leaves out (numbered 3 and 6 in the original upstream list), and the next-day review note.
 
 3. **Naming creates identity.** "Sonner" (French for "to ring") feels more elegant than "react-toast". Sacrifice discoverability for memorability when appropriate.
 

@@ -2,7 +2,7 @@
 
 ### Momentum-based dismissal
 
-Don't rely on distance alone. Velocity is `Math.abs(dragDistance) / elapsedTime`; above ~0.11, dismiss regardless of distance. A quick flick should be enough.
+A quick flick should be enough to dismiss, and distance alone misses it. Velocity is `Math.abs(dragDistance) / elapsedTime`; above ~0.11, dismiss regardless of distance.
 
 ```js
 const timeTaken = new Date().getTime() - dragStartTime.current.getTime();

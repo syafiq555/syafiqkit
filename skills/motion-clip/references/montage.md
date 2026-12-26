@@ -39,7 +39,7 @@ Only `title`, `chapters` (with `key`, `label`, `color`, `soft`, `files`) are nee
 
 ## Commands {#commands}
 
-Run from the clip folder; `PLAYWRIGHT_DIR` resolves exactly as for `render.mjs` (a folder with `playwright` installed, else the working directory). The script serves the clip folder and answers `/montage.html` from the skill, so nothing is copied into the clip. `CLIP=<dir>` points at another folder.
+These run from the clip folder; `PLAYWRIGHT_DIR` resolves exactly as for `render.mjs` (a folder with `playwright` installed, else the working directory). The script serves the clip folder and answers `/montage.html` from the skill, so nothing is copied into the clip. `CLIP=<dir>` points at another folder.
 
 ```
 node <skill>/scripts/montage/montage-render.mjs timing 1920 1080
@@ -48,19 +48,19 @@ SEG=0 node <skill>/scripts/montage/montage-render.mjs video 1920 1080 out/seg_0.
 SHAPES="16x9 9x16" AUDIO=score.wav NAME=film bash <skill>/scripts/montage/compose.sh   # "join" as the argument reuses out/seg_* and out/story_*
 ```
 
-`?seg=A|0..n` isolates one segment in the page itself. The page sets `window.MONTAGE_DURATION`, `WALL_DURATION`, `CHAPTER_STARTS`, `CHAPTER_LENS` and `CHAPTER_KEYS`, and draws any frame with `window.renderAt(t)`. Look at stills at 0, mid-wall, and a time inside each chapter at both shapes before rendering video.
+`?seg=A|0..n` isolates one segment in the page itself. The page sets `window.MONTAGE_DURATION`, `WALL_DURATION`, `CHAPTER_STARTS`, `CHAPTER_LENS` and `CHAPTER_KEYS`, and draws any frame with `window.renderAt(t)`. Stills at 0, mid-wall and a time inside each chapter, at both shapes, catch layout faults before the slow video render.
 
 ## Rules from review (05/12/2026) {#rules}
 
 - **A camera that never stops over screens is unwatchable.** Every screen gets a near-flat hold of about 0.45 s at about 6 degrees, with moves of about 0.3 s (`wall.hold`, `holdTilt`, `move`).
 - **A steep tilt reads badly.** Keep the overview at about 30 degrees and the holds near flat.
 - **For per-chapter montages, cover flow beat a stepped tilted row**: centre flat and large, neighbours turned about 48 degrees (`flow.turn`).
-- **Put each chapter's montage directly before that chapter's story**, rather than all at the start. The wall opens the film; the flows sit in the gaps.
+- **Each chapter's montage sits directly before that chapter's story**, rather than all at the start. The wall opens the film; the flows sit in the gaps.
 - **The label clears before the flow grows**, or they overlap in 16:9 (`flow.labelClear`, default 1.0 s, is when the label is gone; the flow starts growing at `flow.label` minus 0.3 s, default 1.2 s). Long labels shrink to fit.
 
 ## Gotchas {#gotchas}
 
-- **Brace every shell variable beside a colon**: `${a}:${b}`, `[${n}:v]`. zsh reads `$a:end` and `$n:a` as modifiers and silently builds a wrong filter or path. This bit twice; `compose.sh` is bash and braces all of them.
-- **`check` reports the blank gaps as flat frames.** Run it on the story with `STATIC_MAX=0` (📖 `review-lenses.md`), then judge the spliced film by its stills.
+- **A shell variable beside a colon needs braces**: `${a}:${b}`, `[${n}:v]`. zsh reads `$a:end` and `$n:a` as modifiers and silently builds a wrong filter or path. This bit twice; `compose.sh` is bash and braces all of them.
+- **`check` reports the blank gaps as flat frames.** With `STATIC_MAX=0` on the story (📖 `review-lenses.md`) it passes them, and the spliced film is judged by its stills.
 - The story's own frame size, `shot` and fonts are untouched; only the montage page uses `theme` and `font`, so set them to the story's brand.
 - Screens must share one aspect ratio (`wall.ratio`); the flow and wall crop to it from the top-left.

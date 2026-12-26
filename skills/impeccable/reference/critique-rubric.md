@@ -4,7 +4,7 @@ Assessment A's rubric in [critique.md](critique.md): cognitive load, the heurist
 
 ### Cognitive Load Assessment
 
-Cognitive load is the total mental effort required to use an interface. Overloaded users make mistakes, get frustrated, and leave. This reference helps identify and fix cognitive overload.
+Cognitive load is the total mental effort required to use an interface. Overloaded users make mistakes, get frustrated, and leave.
 
 ---
 
@@ -87,7 +87,7 @@ At any decision point, count the number of distinct options, actions, or pieces 
 
 ##### 3. The Hidden Navigation
 **Problem**: User must build a mental map of where things are.
-**Fix**: Always show current location (breadcrumbs, active states, progress indicators).
+**Fix**: Keep current location on show (breadcrumbs, active states, progress indicators).
 
 ##### 4. The Jargon Barrier
 **Problem**: Technical or domain language forces translation effort.
@@ -196,8 +196,6 @@ Users shouldn't wonder whether different words, situations, or actions mean the 
 | 4 | Fully consistent; cohesive system, predictable behavior |
 
 ##### 5. Error Prevention
-
-Better than good error messages is a design that prevents problems in the first place.
 
 **Check for**:
 - Confirmation before destructive actions (delete, overwrite)
@@ -317,14 +315,13 @@ Even if the system is usable without docs, help should be easy to find, task-foc
 
 ### Persona-Based Design Testing
 
-Test the interface through the eyes of 5 distinct user archetypes. Each persona exposes different failure modes that a single "design director" perspective would miss.
+Test the interface through the eyes of 5 distinct user archetypes, since each exposes failure modes a single design-director view misses.
 
 **How to use**: Select 2–3 personas most relevant to the interface being critiqued. Walk through the primary user action as each persona. Report specific red flags, not generic concerns.
 
 ---
 
 #### 1. Impatient Power User: "Alex"
-
 
 **Profile**: Expert with similar products. Expects efficiency, hates hand-holding. Will find shortcuts or leave.
 
@@ -342,7 +339,7 @@ Test the interface through the eyes of 5 distinct user archetypes. Each persona 
 - Do modals have keyboard dismiss (Esc)?
 - Is there a "power user" path (shortcuts, bulk actions)?
 
-**Red Flags** (report these specifically):
+**Red Flags**:
 - Forced tutorials or unskippable onboarding
 - No keyboard navigation for primary actions
 - Slow animations that can't be skipped
@@ -369,7 +366,7 @@ Test the interface through the eyes of 5 distinct user archetypes. Each persona 
 - Does terminology assume prior knowledge?
 - Is there a clear "back" or "undo" at every step?
 
-**Red Flags** (report these specifically):
+**Red Flags**:
 - Icon-only navigation with no labels
 - Technical jargon without explanation
 - No visible help option or guidance
@@ -396,7 +393,7 @@ Test the interface through the eyes of 5 distinct user archetypes. Each persona 
 - Is color contrast WCAG AA compliant (4.5:1 for text)?
 - Does the screen reader announce state changes (loading, success, errors)?
 
-**Red Flags** (report these specifically):
+**Red Flags**:
 - Click-only interactions with no keyboard alternative
 - Missing or invisible focus indicators
 - Meaning conveyed by color alone (red = error, green = success)
@@ -424,7 +421,7 @@ Test the interface through the eyes of 5 distinct user archetypes. Each persona 
 - Are there features that appear to work but produce broken results?
 - How does the UI handle unexpected input (emoji, special chars, paste from Excel)?
 
-**Red Flags** (report these specifically):
+**Red Flags**:
 - Features that appear to work but silently fail or produce wrong results
 - Error handling that exposes technical details or leaves UI in a broken state
 - Empty states that show nothing useful ("No results" with no guidance)
@@ -451,7 +448,7 @@ Test the interface through the eyes of 5 distinct user archetypes. Each persona 
 - Can forms use autocomplete and smart defaults?
 - Are touch targets at least 44×44pt?
 
-**Red Flags** (report these specifically):
+**Red Flags**:
 - Important actions positioned at the top of the screen (unreachable by thumb)
 - No state persistence; progress lost on tab switch or interruption
 - Large text inputs required where selection would work
@@ -493,4 +490,4 @@ If PRODUCT.md has a `## Users` section (written by `impeccable init`), derive 1�
 **Red Flags**: [3-4 things that would alienate this specific user type]
 ```
 
-Only generate project-specific personas when PRODUCT.md describes real users. Don't invent audience details; use the 5 predefined personas when no context exists.
+Project-specific personas come from a PRODUCT.md that describes real users. Without that context the 5 predefined personas serve, since invented audience details would skew the findings.

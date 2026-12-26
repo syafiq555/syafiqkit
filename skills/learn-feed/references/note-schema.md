@@ -25,15 +25,15 @@ status: active | superseded | needs-recheck
 ## Checked by agent   added at filing: the one verdict line for the Check later claim (verdict, claim, note, URL); absent when Check later is `- none`, and never kept for a claim the note no longer states
 ```
 
-File a post when a principle stands behind its figure; one whose point is only a news figure (a price, a count) is left out.
+A post earns filing by the principle behind its figure, so a bare news figure (a price, a count) stays out.
 
-A note on a film's technique takes `type: motion-technique` (`motion-clip` searches for it). It is the reader's own observation, not something the creator said: its `Example` ends "(seen in frames, as of <as_of>)" and `as_of` is the post's date.
+A film technique note takes `type: motion-technique` (`motion-clip` searches for it). It records what you saw, not what the creator said, so its `Example` ends "(seen in frames, as of <as_of>)" and `as_of` is the post's date.
 
 The types fit a business-explainer feed. Another kind of feed (recipes, fitness, code tips) keeps the same fields and takes its own `type` list; `use_when` is the field that matters, since it is what a later reader matches a question against.
 
 ## Index {#index}
 
-`INDEX.md` is a header, then `## Notes` and one line per note, newest `as_of` first: `as_of | creator/id | status | type | title | use_when | [topics]`. Rebuild the lines with `python3 -I <skill base directory>/scripts/build-index.py` (it keeps the header and rewrites everything under `## Notes`), never by hand.
+`INDEX.md` is a header, then `## Notes` and one line per note, newest `as_of` first (the format is the header's `Line format` line). `python3 -I <skill base directory>/scripts/build-index.py` keeps the header and rewrites everything under `## Notes`, so a hand edit there is lost: change the note and run it.
 
 The `Subjects:` line decides what the store covers and is what a session reads to decide whether to open it (`read-summary` § Reading Order greps it for any how-to, choose, price or design question), so a feed on a new subject needs only its entry here and no skill edit. On a first run create `~/.claude/knowledge/INDEX.md` with this header:
 
@@ -55,4 +55,4 @@ Line format: `as_of | creator/id | status | type | title | use_when | [topics]`;
 ## Notes
 ```
 
-`status` flips by hand today (`needs-recheck` when a figure fails its primary-source check, `superseded` when a newer note replaces it); nothing else changes it, and the build script must be rerun after each flip because the index line is what retrieval reads. A script that finds files without `use_when` or `as_of` reports them on stderr; fix those notes and rerun.
+`status` flips by hand today (`needs-recheck` when a figure fails its primary-source check, `superseded` when a newer note replaces it); nothing else changes it. Retrieval reads the index line, so rerun the build script after each flip. It reports files without `use_when` or `as_of` on stderr; fix those notes and rerun.

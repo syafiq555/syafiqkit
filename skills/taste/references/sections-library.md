@@ -22,18 +22,18 @@ or reviewer catches. A place page follows `sections.md` section 4 wherever it di
   with its own seed per panel; "the effect" means the page's one effect, only in the hero or the one
   `[data-visual]` frame. Every other frame takes the lit ground plain (`.frame--lit`), a flat
   `--g-alt` panel, a photograph or a diagram. Product, service and place frames hold photographs on
-  flat colour: never a code ground.
+  flat colour, not a code ground.
 - **Fragments** are pasted from `assets/ui/<name>/fragment.html` into their slot and rewritten:
   every name, number, subject, app and logo becomes the client's (`data-ui-load` shows the kit's
   sample text: drafts only). They sit in a `.stage` at their true size (`meta.json` `size`,
-  `fluid`), never scaled, at the place the recipe names (else `meta.json`'s `place`). A `.fit` slot
+  `fluid`), unscaled, at the place the recipe names (else `meta.json`'s `place`). A `.fit` slot
   takes only a fragment whose minimum width fits it (`cards.md`): 324 in a 2x2 card at 1024, 256 in
   a span-4 card. The edge rule (every edge 24px clear, or cut by 24px or more with a fade) holds at
   1440, 1280, 1024 and 768; move `--ax`/`--ay` until it does. On the phone cards.css places each
   fragment 16px in, its top at `--ay-sm` (24px unless set).
 - **Motion.** Fragments hold their finished picture; the one loop of a card group, split or wide
-  frame carries `data-ui-loop` and its pause button; below the hero two loops are never on one
-  screen; nothing moves because the page scrolled. Every timing: `motion.md`. Other kinds: no loops.
+  frame carries `data-ui-loop` and its pause button; below the hero a screen holds at most one
+  loop; scrolling the page sets nothing moving. Every timing: `motion.md`. Other kinds: no loops.
 - **Classes.** Only the system's, cards.css's and the kit's. Where a recipe needs one more rule it
   says "page CSS"; that only ever sits inside a visual, plus a place's visit panel (`sections.md` section 4).
 - **Photographs** lead every main section of a product, place or service page: the client's own,
@@ -41,7 +41,7 @@ or reviewer catches. A place page follows `sections.md` section 4 wherever it di
   line. No caption, name, price or link line under a bare picture: a sold item's name and price sit
   inside its card's padding.
 - **Names** in the examples (Ferrow, Rotaro, Kestrow, Ledgewick, Clausewise, Fenn, Halden...) are
-  invented to show the form. Copy how they are written, never the words. Proof, quotes, customers
+  invented to show the form, so copy how they are written and leave the words. Proof, quotes, customers
   and figures come only from the brief (`copy.md`).
 - **Logo, buttons, links.** `.nav__logo` holds the client's SVG, else the dealt mark and the name
   (the same in the footer). Buttons take the dealt look from `<html data-buttons>`; the nav's main
@@ -52,7 +52,7 @@ or reviewer catches. A place page follows `sections.md` section 4 wherever it di
 
 All four share the bar in `system.md`: fixed, opaque, 72px (56 on a phone), a 1px hairline, the
 same at every depth; a panel opens after 150ms of hover with a fade and a 6px drop, a click on the
-word goes to its section, never `preventDefault`. system.js adds the phone sheet, Esc and
+word goes to its section, so leave that click's default in place (no `preventDefault`). system.js adds the phone sheet, Esc and
 `aria-expanded`; extend that handler in place of writing a second one.
 
 ## nav-mega
@@ -896,7 +896,7 @@ not billed again."
 
 # Closes
 
-The close is row 1 of `footer.closing` (`layout-v4.md`), on the footer's own ground, never a band of
+The close is row 1 of `footer.closing` (`layout-v4.md`), on the footer's own ground, not a band of
 its own. It asks for the main action once more, word for word.
 
 ## close-type
@@ -1015,8 +1015,8 @@ and bottom with `--r-lg` corners. The close as close-type's, 96px to the columns
 # Page plans
 
 Five worked deals, one per kind (a game apart from software). Yours comes from the dealers, so the same kind looks different
-every time. Neighbours never share a layout, splits keep one side, a calm section follows at most
-two visual ones, a card layout shows at most twice.
+every time. The repeat and split rules are the ones above and in `sections.md` section 1 (Repeats);
+splits keep one side.
 
 ## Software
 

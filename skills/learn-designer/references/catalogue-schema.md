@@ -1,6 +1,6 @@
 # Catalogue schema and rubric {#schema}
 
-The schema is the shape of an example block in `../../uiux/references/redesign-examples.md`, so a catalogue row can be pasted into the recipe with light editing. Give each haiku agent this file whole.
+The schema is the shape of an example block in `../../uiux/references/redesign-examples.md`, so a catalogue row can be pasted into the recipe with light editing. Give each haiku agent this file whole, since it has nothing else to shape its rows by.
 
 ## Every post: one type line {#types}
 
@@ -14,7 +14,7 @@ The schema is the shape of an example block in `../../uiux/references/redesign-e
 
 A post showing the designer's own screen before and after is a **concept** (a **redesign** if the product is real), rather than a tip, even when framed as numbered rules on a generic example ("5 table rules"): each rule becomes a bullet in its block, with any sizes or values shown.
 
-Only redesigns and concepts get a block. A tip that states a principle the designer applies in their redesigns goes in a separate "principles" list with its post link and their exact words.
+Blocks are for redesigns and concepts. A tip that states a principle the designer applies in their redesigns goes in a separate "principles" list with its post link and their exact words.
 
 ## A block (redesigns and concepts) {#block}
 
@@ -27,15 +27,15 @@ Only redesigns and concepts get a block. A tip that states a principle the desig
 - Look: <light or dark, radius, type, density>. Not when: <the screen this move would harm>. Admin reading: <the same idea on an admin screen, or "none" with why>.
 ```
 
-The link is copied from the post list, not built from the code (an Instagram carousel is `/p/`, a reel `/reel/`), and a number counted off the screen (dots, rows, steps) is counted on a full-size frame or left out.
+Copy the link from the post list, since one built from the code can miss (an Instagram carousel is `/p/`, a reel `/reel/`). A number counted off the screen (dots, rows, steps) is trustworthy from a full-size frame, so leave out one you couldn't count there.
 
 What makes a block good, in the order judges dock it:
 
-1. **Rebuildable.** "A cleaner header" cannot be rebuilt; "search shrunk to an icon in a top-right pill" can. Replace every adjective with the move it stands for.
-2. **Their words.** The job line and the "wrong" line are quoted from the caption, the transcript, or for a slideshow the text on its slides, copied verbatim. Whisper mishears: check a quote against the frames before using it. If they never say the job, write one and mark it `(inferred)`.
-3. **Faithful to who made it.** A post that shows another tool's draft (an AI generator's first pass, a client's version) says so, and is marked a weaker source.
+1. **Rebuildable.** "A cleaner header" cannot be rebuilt; "search shrunk to an icon in a top-right pill" can, so each adjective gives way to the move it stands for.
+2. **Their words.** Readers take the job line and the "wrong" line as the designer's own, so both are verbatim from the caption, the transcript, or for a slideshow the text on its slides. Whisper mishears, so check a quote against the frames before using it. If they never say the job, write one and mark it `(inferred)`.
+3. **Faithful to who made it.** Where a post shows another tool's draft (an AI generator's first pass, a client's version), the block says so and marks it a weaker source.
 4. **Not when, admin reading.** Each move earns the line saying when not to use it; inferred is fine when the case is plain.
-5. **The final screen, and their last word.** A video builds in steps, so Layout and Look describe the last frame (pull it at full size), not a middle draft or a style sheet shown on the way. A caption that takes a move back ("Regret the accordions now") is quoted in the block and the move is not recommended.
+5. **The final screen, and their last word.** A video builds in steps, so Layout and Look describe the last frame (pull it at full size), not a middle draft or a style sheet shown on the way. When a caption takes a move back ("Regret the accordions now"), quote it in the block and leave the move unrecommended.
 
 ## Per-agent output {#output}
 
@@ -43,11 +43,11 @@ One markdown file per agent: the type line for every post in its batch, then the
 
 ## Phrase counts {#counts}
 
-The designer's recurring phrases ("so you can", "at a glance", "under your thumb") are counted by a script over the captions, transcripts and the agents' verbatim slide text, lowercased and whitespace collapsed, as the number of design posts containing each phrase, with the post codes listed. Counting is the script's job.
+A count of the designer's recurring phrases ("so you can", "at a glance", "under your thumb") comes from a script, so it can be re-run: it reads the captions, transcripts and the agents' verbatim slide text, lowercased and whitespace collapsed, and gives the number of design posts containing each phrase, with the post codes listed.
 
 ## Rubric for the merged recipe {#rubric}
 
-Ten criteria, 0, 1 or 2 each (2 fully, 1 a visible gap, 0 missing or broken). Freeze it before round 1; a fresh judge scores, and the stop is 18/20 plus one fresh headless run that uses a new designer's example on a real screen.
+Ten criteria, 0, 1 or 2 each (2 fully, 1 a visible gap, 0 missing or broken). Freeze it before round 1 so rounds compare like with like; a fresh judge scores, and the stop is 18/20 plus one fresh headless run that uses a new designer's example on a real screen.
 
 1. **Coverage**: every redesign and concept post reached is a block with link, layout, moves, job and not-when; what was out of reach (posts past the grid, unreadable slides) is stated with a count.
 2. **Rebuildable**: each block can be rebuilt without opening the post.

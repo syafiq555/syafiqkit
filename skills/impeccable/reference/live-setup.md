@@ -38,11 +38,11 @@ Pick an anchor that exists in every file (`</body>` almost always works); `inser
 
 ## Config drift
 
-On every boot the project is scanned for HTML files under common page roots (`public/`, `src/`, `app/`, `pages/`) that the resolved `files` list does not cover; they surface as `configDrift.orphans` with a hint. Tell the user once per session which files are uncovered and offer to add them or switch `files` to a glob. Never auto-update the config; the user decides. `configDrift` is `null` when there is no drift.
+On every boot the project is scanned for HTML files under common page roots (`public/`, `src/`, `app/`, `pages/`) that the resolved `files` list does not cover; they surface as `configDrift.orphans` with a hint. Tell the user once per session which files are uncovered and offer to add them or switch `files` to a glob. Change the config on their say, not automatically. `configDrift` is `null` when there is no drift.
 
 ## CSP detection (first-time only)
 
-Keep all allowances below development-only, including manual middleware and meta-tag edits. Do not change a deployed production site's CSP to load the localhost helper; see [live.md](live.md) for production inspection alternatives.
+A localhost allowance must never reach a deployed production site's CSP: keep all allowances below development-only, manual middleware and meta-tags included. [live.md](live.md) has production-inspection alternatives.
 
 If `config.cspChecked === true`, skip this whole section; the user was already asked once.
 

@@ -1,11 +1,11 @@
 # Page plans by kind
 
-The six per-kind page plan bullets from `SKILL.md` section 2; `SKILL.md` points here. The full plans and section order are in `sections.md`.
+The six per-kind page plan bullets from `SKILL.md` section 2. The full plans and section order are in `sections.md`.
 
 - **Place** (a cafe, bakery, guesthouse, shop). Photographs lead: 12 to 20 on the full page, 8 to
   12 compact, under 8 frames the 3-screen short page, whatever the trade; no client photographs:
   the draft path and a live search (`photos.md`), then count; the palette dealt by trade. The hero
-  a photograph whenever a frame fits (a remote place: its region's landscape), the visit block on
+  is a photograph whenever a frame fits (a remote place: its region's landscape), the visit block on
   screen two, the offer, the place, orders or booking.
   **Variety without effects** (`sections.md` section 4): the offer and the place deal different
   compositions, each section on a picture of its own; one type moment (the address or name set large); one main action a screen; list text 16px. Flat grounds, square
@@ -15,9 +15,8 @@ The six per-kind page plan bullets from `SKILL.md` section 2; `SKILL.md` points 
   the work, two or more a screen on a product page. Real icons for the tools a studio uses; one
   still diagram at most; flat grounds and one brand band. The dealt moments are the only motion; shader effect, print, grain, gradient,
   scene and loop stay out; WebGL only for a product render the brief asks for. **A
-  physical product with no photographs is shown in photographs:** stand-ins of the same kind of
-  thing from `photos.mjs search` (clothing: a studio shot from Pexels or Unsplash when Commons has none,
-  `photos.md`, Live search), each listed in the report, on the full product page; a render
+  physical product with no photographs is shown in photographs** (stand-ins from `photos.mjs search`, for clothing a studio shot from Pexels or Unsplash when Commons has none (`photos.md`, Live search), each
+  listed in the report, on the full product page: `photos.md`, A product without photographs); a render
   (`assets/objects/product-render`, stills) only when the brief asks for 3D or a render; photographs in place of a
   drawing, mood stock or a set of props (`sections.md`, Product).
 - **Every product page** (photographed, in stand-ins or rendered on a 3D ask, hardware too; the bar is Figure and 1X;

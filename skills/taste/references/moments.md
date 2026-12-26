@@ -1,7 +1,7 @@
 # Moments
 
 A moment is the award-site part of a page (house rule 8): the one place, or two, where a page does
-something a visitor remembers, in a section of its own; besides it the page has only the hero's
+something a visitor remembers, in a section of its own; the rest of the page's motion is the hero's
 entrance and the hover layer (`motion.md`, The rule). Each is a folder in `assets/moments/<id>/`
 (`moment.js`, `moment.css`, `meta.json`, a full `demo.html`); `index.json` lists them,
 `gallery.html` links the demos and `moments.js` runs them. Eighteen folders: five retired
@@ -22,8 +22,8 @@ section of its own, so the page is four screens.
 | service (firm, clinic, agency, trade) | `photo-chapters`, `pinned-chapters`, `picture-develops` (film), `word-highlight` | photographs and type |
 | software, gaming, tech | the eleven that list them: every dealt moment but `photo-chapters` and `picture-develops` | as before 2.5.1 |
 
-Why these for the other kinds: each is led by the client's own photographs or words, moves only in
-its own section, costs no WebGL and reads as calm (a hotel, a law firm, a wedding photographer). Not
+Why these for the other kinds: each is led by the client's own photographs or words, moves inside
+its own section, costs no WebGL and reads as calm. Not
 on them: anything with a shader, WebGL or a liquid or pointer effect (`liquid-hover`,
 `liquid-type`, `cursor-spotlight`), anything that reads as a graphic trick (`iris-opens`,
 `line-carries-colour`, `letters-assemble`, the halftone of `picture-develops`, and
@@ -31,8 +31,8 @@ on them: anything with a shader, WebGL or a liquid or pointer effect (`liquid-ho
 and is a parallax), a loop (`marquee-row`) and a count (`counter-rolls`). On those
 pages the two of a long page are the statement moment (`word-highlight`) and one section moment
 (the photographs), or the photograph that develops beside one of the chapters moments (two kinds:
-one runs once as it enters, the other follows the scroll). `photo-chapters` and `pinned-chapters` never share a page and do different
-jobs: photo-chapters tells a story in full-width photographs with one chapter at a time on a panel;
+one runs once as it enters, the other follows the scroll). `photo-chapters` and `pinned-chapters` do different
+jobs, so a page takes one of them: photo-chapters tells a story in full-width photographs with one chapter at a time on a panel;
 pinned-chapters walks through steps listed beside one frame (how a booking or an order goes).
 A moment counts against a tech page's big scene (`effects-usage.md`) as one of its beats.
 
@@ -50,7 +50,7 @@ node <skill>/scripts/moments.mjs pick --page <kind> --count 1|2 --fits section,s
 
 - **`--page`** is the page's kind (`SKILL.md` section 1: `software`, `gaming`, `tech`, `place`,
   `product` or `service`; `ai`, `saas`, `technical-product`, `cafe`, `bakery`, `guesthouse`,
-  `hotel`, `shop`, `studio`, `agency`, `firm`, `clinic` and a few more are read too). A word that
+  `hotel`, `shop`, `studio`, `agency`, `firm`, `clinic` and a few more work too). A word that
   names no kind (`other` is three kinds) stops the deal with exit 1: say which.
 - **`--photo`** on every place, product or service page (they all have photographs): without it
   the photo moments drop out and a long page cannot be dealt two.
@@ -58,28 +58,28 @@ node <skill>/scripts/moments.mjs pick --page <kind> --count 1|2 --fits section,s
   word-highlight and the counter come only with it; `section` alone deals none of them.
 - **No kind needs `--exclude`:** each pool is what lists the kind in `meta.json` (the short page's
   `photo-chapters`, above, is the one case).
-  `picture-develops` is dealt only in its film look, on place, product and service; its halftone
-  look stays in the kit as `data-moment-opts='{"look": "print"}'` with its print-shop demo, never
-  dealt. A dealt scene's twins and avoidMoments are left out by `--scene <id>` itself.
-- **The hero moment** (0 or 1, never on a big-scene hero) is kept only when the dealt hero lists it
+  `picture-develops` is dealt in its film look, on place, product and service; its halftone
+  look stays in the kit as `data-moment-opts='{"look": "print"}'` with its print-shop demo, outside
+  the deal. A dealt scene's twins and avoidMoments are left out by `--scene <id>` itself.
+- **The hero moment** (0 or 1, none on a big-scene hero) is kept only when the dealt hero lists it
   in `heroes.json` (`moments[].id`): that is `liquid-hover` on `split` and
   `photo`, `cursor-spotlight` on `product`, `collage`, `film` and `centred`, `liquid-type` on
-  `statement` (tech, a headline of six words or fewer), and none on the others. Off touch only;
-  reduced motion rests. Two moments in all at most.
+  `statement` (tech, a headline of six words or fewer), and none on the others. Touch screens and
+  reduced motion see it at rest. Two moments in all at most.
 - **The WebGL budget.** A page holds at most 4 live contexts (`perf.md`). The deal adds up what the
   page already spends and never deals a moment whose own `webgl` (in its `meta.json`: only
-  `liquid-hover` has 1) would push the total over 4: pass the big scene as `--scene <id>` (its `webgl`
-  is read from `assets/scenes/index.json`), each dealt effect in `--effects a,b` (counted as one
+  `liquid-hover` has 1) would push the total over 4: pass the big scene as `--scene <id>` (the deal reads
+  its `webgl` from `assets/scenes/index.json`), each dealt effect in `--effects a,b` (counted as one
   each, the worst case) and anything else in `--contexts <n>` (an object, a component with a canvas).
   The deal prints the total it reached.
-- **The rest of the deal.** Placed in different sections. The history's `moments` list is read as
+- **The rest of the deal.** Placed in different sections. The deal reads the history's `moments` list as
   cycles: once every moment that fits has been dealt, the next cycle starts empty, so an id comes
   back only after all the others and never straight after itself (the three dealt last stay out
   even across a cycle's end). One of each kind (hover and liquid count as one: one pointer
   effect a page), one of each slot, moments that avoid each other kept apart, a moment that needs a
   photograph dealt only with `--photo`; on a place, product or service page one statement and one
-  section, or two kinds (`picture-develops` with a chapters moment). Write each id, its section and its purpose in the plan (`motion.md`, Why it moves). A dealt moment with
-  nothing to carry is dealt again with it added to `--exclude`.
+  section, or two kinds (`picture-develops` with a chapters moment). Write each id, its section and its purpose in the plan (`motion.md`, Why it moves). When a dealt moment
+  has nothing to carry, deal again with it added to `--exclude`.
 - **Retired** (`meta.retired`, weight 0, never dealt): `headline-arrives` (every hero now enters
   through the motion layer, `motion.md`, The hero's entrance; a moment that also moves the headline
   would be a second entrance) and `closing-lift` (it needs a closing band of its own and its words stand on a
@@ -125,7 +125,7 @@ applies it on the next load; `pinned-chapters` and `photo-chapters` ask again on
 still shows (`reduced`, `phone`). Hover moments do nothing on touch screens either.
 
 **Nothing on a card moves on scroll** (house rule). A moment sits on a hero, a statement, one
-section, a transition or the close, never in a card, a plan, a result or a bento cell: the loader
+section, a transition or the close, so cards, plans, results and bento cells hold none: the loader
 leaves one that does still (`data-moment-still="card"`, `data-moments-card` on `<html>`) and
 `moments.mjs check` calls it a fault.
 
@@ -158,16 +158,16 @@ module gets `data-moment-failed` and the class `mo-safe` on its own element, whi
 reads as "show the finished state now". A demo's copy and photographs are placeholders. Every moment
 takes the page's tokens (`--bg`, `--ink`, `--muted`, `--accent`, `--line`, the display face).
 
-A moment's section in a page is copied from one of the two page models, which mount moments inside
+Copy a moment's section into a page from one of the two page models, which mount moments inside
 a starter page and pass the checker: `assets/moments/_demo/in-page.html` (a place:
 `photo-chapters`, `word-highlight`) and `in-page-service.html` (a service: `pinned-chapters`,
-`picture-develops` in its film look). A moment's own `demo.html` shows it alone and is not a page
+`picture-develops` in its film look). A moment's own `demo.html` shows it alone, so it is not a page
 model.
 
 ## Rules
 
 - **The kind's count, an id once.** `data-moments-over` and `data-moments-repeat` on `<html>` are faults.
-- **Scroll effects are purposeful, never random.** A scroll moment is scrubbed to the scrollbar inside its own
+- **Every scroll effect serves a purpose; random ones are out.** A scroll moment is scrubbed to the scrollbar inside its own
   section, which stays one or two screens tall (`photo-chapters` three or four), and does one purposeful thing; at the section's top
   and bottom it shows a finished state (every transition and `letters-assemble` finish before the
   section's top is a fifth of the screen down). Every card,
@@ -178,14 +178,14 @@ model.
 - **Photo-led on the other kinds:** a place, product or service page's moment carries the client's
   own photographs (or library ones that pass `photos.md`), each used once on the page, and its
   words are the page's real copy; a moment moves a real photograph, in place of a stand-in picture put there to give it something to move.
-- **One count a page:** `counter-rolls` or `data-m-count` (`motion.md`), never both.
+- **One count a page:** `counter-rolls` or `data-m-count` (`motion.md`), one or the other.
 - **Moments ease out and settle, in place of a blink, bounce or overshoot.** Ease-outs (cubic-bezier(.22,1,.36,1) for a settle),
   600-1,000 ms for a reveal, 1.6-1.8 s for a photograph developing; a scrubbed wipe or change takes
   about half of its chapter's share of the scroll and holds for the rest; a loop runs its rounds and
   rests, or carries a pause button.
 - **The page's edges.** A moment's text sits in a `.container` or `.wrap` like every other section: its
   words end on the page's left and right edges. A transition's cover is an inset panel inside the host
-  section with an even gutter on every side (card corners, never touching the section's edges), its
+  section with an even gutter on every side (card corners, clear of the section's edges), its
   line or ring inside the panel; every heading, paragraph, button and picture appears whole, uncut
   by the line or the disc (each moment's `meta.json`, `look`, says how).
 - **Cost:** WebGL belongs to `liquid-hover` alone (tech only) (one context, only near the screen; a plain photograph without
@@ -195,8 +195,9 @@ model.
 - **One pointer effect a page:** a hover or liquid moment rules out `fx-button`, `fx-spotlight` and an
   object that turns to the pointer, and the reverse; `pick` never deals two of them.
 - **Photographs:** `giant-type-pass` and `liquid-hover` (tech) want mid to dark tones with edges and detail; a
-  pale dusk sky reads lavender in a letter and a flat sea shows no ripple. Choose hues other than violet or lavender.
-- **Captions are left off;** the photograph's credit goes in the footer line.
+  pale dusk sky reads lavender in a letter and a flat sea shows no ripple. Choose hues other than violet or lavender,
+  since violet in the page's own design sends the deal back (`SKILL.md` section 6).
+- **Leave captions off** (house rule 1); the photograph's credit goes in the footer line.
 
 ## Check it
 

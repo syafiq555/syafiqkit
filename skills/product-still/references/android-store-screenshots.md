@@ -4,15 +4,15 @@ Not here: store sizes and content rules → `../../motion-clip/references/store-
 
 Real screens from the app running on an emulator, signed in as a demo account, framed into 1080x1920 store images.
 
-## Data {#data}
-
-Seed a demo account on the local server with fictional people and meetings (a demo account only), with fake provider keys so nothing paid can run. Any real action in the app (stopping a recording, an upload) still reaches the server and may queue jobs: delete the row and its jobs right after the capture.
-
 ## Build and reach the local server {#build}
 
 - The emulator reaches the Mac at `10.0.2.2`. Android blocks plain `http` from API 28, so a debug build against an `http` server needs `<application android:usesCleartextTraffic="true"/>` in `android/app/src/debug/AndroidManifest.xml`; revert it after.
-- An installed build signed with another key (a Play or release build) blocks installing a debug build: `adb uninstall <package>` first, and tell the user it is gone.
-- Grant permissions before capture (`adb shell pm grant <package> android.permission.RECORD_AUDIO`) so no system dialog lands in a shot.
+- An installed build signed with another key (a Play or release build) blocks installing a debug build, so it has to go with `adb uninstall <package>`, which takes its app data too: tell the user it is gone (unenforced).
+- A permission granted before capture (`adb shell pm grant <package> android.permission.RECORD_AUDIO`) keeps the system dialog out of the shot.
+
+## Data {#data}
+
+Shoot from a demo account only, seeded on the local server with fictional people and meetings, with fake provider keys so nothing paid can run. A real action in the app (stopping a recording, an upload) still reaches the server and may queue jobs, so delete that row and its jobs right after the capture.
 
 ## A clean status bar {#status-bar}
 
@@ -31,7 +31,7 @@ adb -s emulator-5554 exec-out screencap -p > shot.png
 
 ## Framing {#framing}
 
-A 1080x1920 canvas in the app's own colours: a headline and one short line on top, under 20% of the height (Play's tagline limit), and the real screen cropped to the part the headline names, in a rounded card that bleeds off the bottom edge. Crop away the status bar and anything the claim doesn't need; a long headline shrinks to fit rather than touching the edges. PIL is enough when no HTML template is wanted. Open every output.
+A 1080x1920 canvas in the app's own colours: a headline and one short line on top, under 20% of the height (Play's tagline limit), and the real screen cropped to the part the headline names, in a rounded card that bleeds off the bottom edge. Crop away the status bar and anything the claim doesn't need, and shrink a long headline to fit rather than letting it touch the edges. PIL is enough when no HTML template is wanted. No output is done until it has been opened and looked at.
 
 ## Uploading {#upload}
 

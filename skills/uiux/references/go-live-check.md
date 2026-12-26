@@ -1,6 +1,6 @@
 # Website Go-Live Check
 
-Run when a site is about to go live or has just gone live ("check the site before launch", "is it ready", "go-live check", a team's launch SOP to compare against). Most of it is measured from outside with `curl` and a browser, so run it. Report each item as done, fixed, not done (with its cost), or not checked (with why), so the reader gets results in place of a bare checklist.
+Run when a site is about to go live or has just gone live ("check the site before launch", "is it ready", "go-live check", a team's launch SOP to compare against). The check is finished when each item reads done, fixed, not done (with its cost) or not checked (with why), so the reader gets results in place of a bare checklist. Most of it can be measured from outside with `curl` and a browser, so run those measurements yourself.
 
 The item most often missed is the first: a site built behind "discourage search engines" or a `noindex` header goes live still hidden, and every title and description written for it reaches no search result. Check it before anything else.
 
@@ -19,7 +19,7 @@ The item most often missed is the first: a site built behind "discourage search 
 | Tracking | Search the home page for `gtag(`, `googletagmanager`, `fbq(` | Analytics, Search Console, Tag Manager and Pixel all need the client's own Google or Meta account; ask for it before launch, not after |
 | Email | Send one real transactional email (order, password reset) | No SMTP means mail lands in spam or never leaves |
 | Backups | Where the database and uploaded files are copied, how often, how long kept | A database dump alone loses every uploaded image |
-| Handover | Client briefed on the backend, a user guide, a sheet of master access, warranty start date | These are usually the business side's items; list them, don't do them |
+| Handover | Client briefed on the backend, a user guide, a sheet of master access, warranty start date | These are usually the business side's items, so list them for whoever owns them rather than doing them |
 
 After indexing is switched on, submit the sitemap in Search Console; it needs whoever owns the client's Google account. The click path (URL-prefix property, the tag live before Verify, indexing requests, Bing's import): 📖 `../../side-domain/references/search-engines.md`.
 

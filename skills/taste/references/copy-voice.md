@@ -2,10 +2,7 @@
 
 The copy layer. `copy.md` holds the rules every page keeps: the five rules, the contacts, nothing
 invented. This file decides what the words say and how they sound. Read it at step 2, before the first sentence; `copy-tells.md` and
-`scripts/copy-lint.mjs` check the result at step 6. The other three files: `copy-moves.md` (the move for
-each part of the page), `copy-registers.md` (the voices to choose from), `copy-tells.md` (what gives
-model copy away).
-
+`scripts/copy-lint.mjs` check the result at step 6.
 ## Why model copy reads as model copy
 
 The new slop looks like good copy, used the same way on every page:
@@ -28,8 +25,9 @@ swapped for its synonym is the next tell.
 
 ## 1. The fact sheet, from the brief
 
-Before a sentence, write down what the brief, the client's files or an existing site give, word for
-word where you can. Each field feeds a part of the page:
+With no facts, a model fills a template with plausible inventions, so before the first sentence write
+down what the brief, the client's files or an existing site give, word for word where you can. Each
+field feeds a part of the page:
 
 | Field | What it holds | Where it goes |
 | --- | --- | --- |
@@ -83,9 +81,8 @@ Never: virtue words about ourselves, a pun on the name, a strip of claims
   them, push it further toward this client.
 - **Voice holds, tone moves.** The hero and the story carry the most voice. Prices, the FAQ, booking and
   forms go plain: readers there are anxious. Errors and confirmations are short and kind.
-- **The register works inside copy.md's rules:** the h1 still names the category, every heading still has
-  its noun, every button is still a verb and an object (`copy.md`). Voice lives in which facts you pick,
-  the sentence shapes, the admission and the microcopy.
+- **The register works inside `copy.md`'s rules.** Voice lives in which facts you pick, the sentence
+  shapes, the admission and the microcopy.
 
 ## 3. Shape from the reader's questions
 
@@ -109,7 +106,7 @@ what does it cost, what if it goes wrong, what do I do now. How much they alread
 
 ## 4. Draft
 
-Read `copy-moves.md` before drafting a whole page.
+`copy-moves.md` holds the move for each part of the page, so read it before drafting a whole page.
 
 - **Facts where adjectives want to go.** "Fast" is followed within the sentence by the figure or the
   mechanism; adjectives that stay are physical or measurable (wood-fired, 58 mm, ground-floor).
@@ -156,8 +153,8 @@ counts them: over the budget is a WARN, twice the budget plus one or more is a F
 
 At step 6, before the gate (which runs the lint again):
 
-1. **Lint:** `node <skill>/scripts/copy-lint.mjs index.html --kind <kind>`. Fix every FAIL. Fix each
-   WARN, or keep it on purpose and say why in the report.
+1. **Lint:** `node <skill>/scripts/copy-lint.mjs index.html --kind <kind>`. Fix every FAIL, since the
+   gate blocks on it. Fix each WARN, or keep it on purpose and say why in the report.
 2. **A rival's name:** put a rival's name, or the same trade in another town, into the h1, the sub-line
    and each heading. A line that still reads true says nothing about this client: rewrite it from the
    fact sheet.

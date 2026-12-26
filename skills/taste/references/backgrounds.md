@@ -12,8 +12,8 @@ same order at 390. Photograph layers and the tech grounds below do not count amo
 
 - **`--g-main`:** white, or a tint of lightness 0.80 to 0.97 with low saturation (channel spread
   0.12 or less), taken from the client: a place's walls, paper or shopfront (the palette
-  `start.mjs deal --page place --trade <trade>` deals for its trade, never one fixed off-white for
-  every place; white for a shop that sells mostly online), a product's photo backdrop, warm
+  `start.mjs deal --page place --trade <trade>` deals for its trade, so each place keeps its own in
+  place of one fixed off-white for all; white for a shop that sells mostly online), a product's photo backdrop, warm
   greys for a service, blue-leaning or cool grey for software. It covers 55% of the page's height or
   more (60% on software and product). On a cream page, panels take the cream family, not pure white.
 - **`--g-alt`:** the same hue (within 20 degrees), 0.06 to 0.15 darker, at 0.70 or above
@@ -81,7 +81,7 @@ ground's mood, roles, pairs, avoids and sections.
   subject); only in the hero and one closing band (`system.md`).
 - **Tune:** `--g-hue` tint, `--g-k` strength, `--tone` second tone, `--halo-x`/`--halo-y`,
   `--stage-w`. Tints lean to the accent, away from violet.
-- A ground never changes a section's height (`layout-v4.md`); a soft one fades over 120px, a hard
+- A ground leaves a section's height unchanged (`layout-v4.md`); a soft one fades over 120px, a hard
   one keeps its colour on the whole box; a panel takes `bg-inset` on the `.wrap` lines.
 
 ## Tech: code-drawn grounds, how they look

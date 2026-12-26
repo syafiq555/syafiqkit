@@ -23,11 +23,7 @@ Understand what users need to learn and why:
    - What's the key action we want them to take? (First project? First invite?)
    - How do we know onboarding worked? (Completion rate? Time to value?)
 
-Onboarding should get users to value as quickly as possible, not teach everything possible.
-
 ## Onboarding Principles
-
-Follow these core principles:
 
 ### Show, Don't Tell
 - Demonstrate with working examples, not just descriptions
@@ -36,7 +32,7 @@ Follow these core principles:
 
 ### Make It Optional (When Possible)
 - Let experienced users skip onboarding
-- Don't block access to product
+- Keep the product reachable throughout
 - Provide "Skip" or "I'll explore on my own" options
 
 ### Time to Value
@@ -51,7 +47,7 @@ Follow these core principles:
 - Tooltips and hints at point of use
 
 ### Respect User Intelligence
-- Don't patronize or over-explain
+- Skip the patronizing and the over-explaining
 - Be concise and clear
 - Assume users can figure out standard patterns
 
@@ -82,7 +78,7 @@ Create appropriate onboarding for the context:
 **First Success**:
 - Guide users to accomplish something real
 - Pre-populated examples or templates
-- Celebrate completion (but don't overdo it)
+- Celebrate completion, modestly
 - Clear next steps
 
 ### Feature Discovery & Adoption
@@ -117,7 +113,7 @@ Projects help you organize your work and collaborate with your team.
 **Progressive Onboarding**:
 - Teach features when users encounter them
 - Badges or indicators on new/unused features
-- Unlock complexity gradually (don't show all options immediately)
+- Unlock complexity gradually (reveal options in stages)
 
 ### Guided Tours & Walkthroughs
 
@@ -209,14 +205,11 @@ localStorage.setItem('onboarding-completed:v1:' + userId, 'true');
 localStorage.setItem('feature-tooltip-seen-reports:v1:' + userId, 'true');
 ```
 
-Show onboarding once: track completion and respect dismissals.
-
 **Avoid**:
 - Force users through long onboarding before they can use product
 - Patronize users with obvious explanations
 - Show same tooltip repeatedly (respect dismissals)
 - Block all UI during tour (let users explore)
-- Create separate tutorial mode disconnected from real product
 - Overwhelm with information upfront (progressive disclosure!)
 - Hide "Skip" or make it hard to find
 - Forget about returning users (don't show initial onboarding again)

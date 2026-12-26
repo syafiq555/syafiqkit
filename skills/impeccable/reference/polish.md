@@ -44,7 +44,7 @@ Separate functional defects from cosmetic ones and fix in this order:
 4. visual and motion inconsistencies;
 5. code and asset cleanup.
 
-Do not perfect one corner while leaving the rest below the same quality bar.
+Raise the whole path to one quality bar rather than perfecting a corner.
 
 ## 4. Polish the whole path
 
@@ -72,7 +72,7 @@ Do not perfect one corner while leaving the rest below the same quality bar.
 
 - Every control needs appropriate default, hover, focus, active, disabled, loading, error, and success behavior.
 - Preserve visible keyboard focus, logical tab order, labels, and platform-appropriate touch targets.
-- Keep motion coherent, interruptible, and performant. Do not add animation merely to make polish visible.
+- Keep motion coherent, interruptible, and performant. Any animation you add earns its place by what it does, not by making polish visible.
 - Validate long, missing, localized, offline, slow, and permission-limited content where the product can encounter it.
 
 ### Content and code
@@ -80,7 +80,7 @@ Do not perfect one corner while leaving the rest below the same quality bar.
 - Keep terminology, capitalization, punctuation, and factual copy consistent. Ask before changing claims.
 - Remove debug output, dead code, unused imports, obsolete styles, and polish-created duplication.
 - Replace custom implementations with shared components where the system owns the pattern.
-- Promote genuinely reusable values to tokens; do not create a system abstraction for one local exception.
+- Promote genuinely reusable values to tokens; leave a single local exception local.
 
 ## 5. Verify and finish
 
@@ -92,7 +92,7 @@ Walk the complete path again with mouse, keyboard, and touch where applicable. C
 - console errors, layout shift, interaction latency, and image loading everywhere; supported browsers on the web; supported OS versions, runtime warnings, and dropped frames on native;
 - agreement with DESIGN.md, neighboring features, and the user's scope.
 
-Follow the quality guidance supplied by `impeccable context` and hooks, then run any other relevant QA commands. Context requests a manual scan only when no automatic detector is active; never add another detector pass. Fix real defects and document only narrow intentional exceptions. A clean scan does not replace visual judgment.
+Follow the quality guidance supplied by `impeccable context` and hooks, then run any other relevant QA commands. Context requests a manual scan only when no automatic detector is active, so run no detector pass beyond what it asks. Fix real defects and document only narrow intentional exceptions. A clean scan does not replace visual judgment.
 
 Finish with a source diff: remove accidental churn, orphaned code, redundant values, and temporary artifacts. Ship only when the feature is functionally complete and consistently finished across the path.
 
@@ -102,4 +102,4 @@ When this pass clears every Priority Issue it took from a snapshot, close that s
 .agent/skills/impeccable/scripts/impeccable critique-storage close "<resolved target>" "<snapshot_file returned by latest>"
 ```
 
-This closes only the snapshot this pass actually processed; if a newer critique landed meanwhile, its backlog stays live. Do not close when no snapshot was read, when `snapshot_file` was not retained, or when Priority Issues remain.
+This closes only the snapshot this pass actually processed; if a newer critique landed meanwhile, its backlog stays live. Leave it open when no snapshot was read, when `snapshot_file` was not retained, or when Priority Issues remain.

@@ -12,8 +12,8 @@ Measured 22/11/2026 and 25/11/2026, both times the user had to ask for products 
 
 ## A report mostly "not stated" {#not-stated}
 
-Re-brief once at a different source kind before relaying. The sourcing checks are in `case-study-research.md` § What comes back, and what to check; the reporting format is in § Reporting.
+A report mostly "not stated" points at a bad brief rather than at a finding, so re-brief once at a different source kind before relaying it. The sourcing checks are in `case-study-research.md` § What comes back, and what to check; the reporting format is in § Reporting.
 
 ## Research is the first half {#build-later}
 
-Research is the first half of this skill's job; the build is the other half. The build comes many turns later, when the research rules are only recalled, and it still needs a design decision and a graded render. That is why the skill is re-invoked before briefing UI builders and again when they return. The incident: `design-incidents.md` § Research-only invocations are followed by builders.
+Research is the first half of this skill's job; the build is the other half. The build comes many turns later, when the research rules are only recalled, and it still needs a design decision and a graded render. So invoke the skill again before briefing UI builders and again when they return, which puts those rules back in front of you. The incident: `design-incidents.md` § Research-only invocations are followed by builders.

@@ -11,7 +11,7 @@ The precise values, curves, and rules behind the review. Cite these in findings 
 | Occasional (modals, drawers, toasts) | Standard animation |
 | Rare / first-time (onboarding, feedback, celebrations) | Can add delight |
 
-**Never animate keyboard-initiated actions** — they repeat hundreds of times daily; animation makes them feel slow and disconnected. (Raycast has no open/close animation — correct for something used hundreds of times a day.)
+Keyboard-initiated actions sit in the top row because they repeat hundreds of times daily, and animation makes them feel slow and disconnected. (Raycast has no open/close animation, which is correct for something used hundreds of times a day.)
 
 Valid purposes for motion: spatial consistency, state indication, explanation, feedback, preventing jarring change. "It looks cool" on a frequently-seen element is not valid.
 
@@ -24,7 +24,7 @@ Decision order:
 - Constant motion (marquee, progress) → **`linear`**
 - Default → **`ease-out`**
 
-**Never `ease-in` on UI.** It starts slow, delaying the exact moment the user is watching. `ease-out` at 200ms *feels* faster than `ease-in` at 200ms.
+**`ease-in` on UI is a block.** It starts slow, delaying the exact moment the user is watching. `ease-out` at 200ms *feels* faster than `ease-in` at 200ms.
 
 Built-in CSS easings are too weak. Use strong custom curves:
 
@@ -34,7 +34,7 @@ Built-in CSS easings are too weak. Use strong custom curves:
 --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);     /* iOS-like drawer curve (Ionic) */
 ```
 
-Find curves at [easing.dev](https://easing.dev/) or [easings.co](https://easings.co/) — don't hand-roll from scratch.
+Find tuned curves at [easing.dev](https://easing.dev/) or [easings.co](https://easings.co/) rather than hand-rolling them from scratch.
 
 ## Duration
 
@@ -48,9 +48,11 @@ Find curves at [easing.dev](https://easing.dev/) or [easings.co](https://easings
 
 **Rule: UI animations stay under 300ms. Modals, drawers, sheets, and toasts are the documented exceptions** (modals and drawers up to 500ms; toasts use Sonner's 400ms `ease`, see Cohesion). A 180ms dropdown feels more responsive than a 400ms one. Faster spinners make load feel faster (same actual time). Instant tooltips after the first (skip delay + animation) make a toolbar feel faster.
 
+**A timing class added to a component can lose to the primitive's own.** shadcn's `Button` base carries `duration-fast`, and a `duration-*` handed in through `className` lost (measured 100 ms, so a tint snapped back instead of fading). Read the computed `transition-duration` in the browser, and put a state's timing in a selector that outranks a single class (`.x[data-state]`, `.x:not([data-state])`).
+
 ## Physicality
 
-- **Never `scale(0)`.** Start from `scale(0.9–0.97)` + `opacity: 0`. Nothing in the real world appears from nothing.
+- **`scale(0)` makes an element appear from nothing**, which nothing in the real world does, so start from `scale(0.9–0.97)` + `opacity: 0`.
 - **Origin-aware popovers.** Scale from the trigger, not center:
   ```css
   .popover { transform-origin: var(--transform-origin); } /* Base UI */
@@ -60,7 +62,7 @@ Find curves at [easing.dev](https://easing.dev/) or [easings.co](https://easings
 
 ## Springs
 
-Feel natural because they simulate physics; no fixed duration — they settle on parameters. Use for: drag with momentum, "alive" elements (Dynamic Island), interruptible gestures, decorative mouse-tracking.
+Feel natural because they simulate physics and have no fixed duration. Use for: drag with momentum, "alive" elements (Dynamic Island), interruptible gestures, decorative mouse-tracking.
 
 ```js
 // Apple-style (easier to reason about) — recommended
@@ -72,7 +74,7 @@ Feel natural because they simulate physics; no fixed duration — they settle on
 
 Keep bounce subtle (0.1–0.3); avoid bounce in most UI — reserve for drag-to-dismiss and playful interactions. Springs maintain velocity when interrupted (keyframes restart from zero), so they're ideal for gestures users may reverse mid-motion.
 
-Mouse interactions: interpolate with `useSpring` rather than tying value directly to mouse position (direct = artificial, no momentum). Only do this when the motion is decorative.
+Decorative mouse-driven motion: interpolate with `useSpring` rather than tying value directly to mouse position (direct = artificial, no momentum). The spring stays with decoration, since it trails the real value and would mislead where that value means something.
 
 ## Interruptibility
 
@@ -110,7 +112,7 @@ Slow where the user is deciding, fast where the system responds.
 ## Performance
 
 - **Prefer `transform` and `opacity`** — they skip layout/paint and run on the GPU; `clip-path` and measured height (accordions) are the documented exceptions. `padding`/`margin`/`height`/`width`/`top`/`left` trigger all three rendering steps.
-- **Don't drive child transforms via a CSS variable on the parent** — it recalcs styles for all children. Set `transform` directly on the element.
+- **A CSS variable on the parent that drives child transforms recalcs styles for all children**, so set `transform` directly on the element.
   ```js
   element.style.setProperty('--swipe-amount', `${d}px`); // bad: recalc on all children
   element.style.transform = `translateY(${d}px)`;        // good: only this element
@@ -120,8 +122,7 @@ Slow where the user is deciding, fast where the system responds.
   <motion.div animate={{ x: 100 }} />                          // motion 14.2+: hardware accelerated
   <motion.div animate={{ transform: "translateX(100px)" }} />  // hardware accelerated in every version
   ```
-- **A spinning SVG turns its own `<svg>` box with `transform`/`rotate`, never an inner shape's transform or an animated `stroke-dasharray`/`stroke-dashoffset`.** Those repaint on the main thread, so the spinner stutters exactly when the page re-renders on the answer it is waiting for; a fixed arc on a rotating `<svg>` stays on the compositor.
-- **A timing class added to a component can lose to the primitive's own.** shadcn's `Button` base carries `duration-fast`, and a `duration-*` handed in through `className` lost (measured 100 ms, so a tint snapped back instead of fading). Read the computed `transition-duration` in the browser, and put a state's timing in a selector that outranks a single class (`.x[data-state]`, `.x:not([data-state])`).
+- **Spin an SVG by turning its own `<svg>` box with `transform`/`rotate`.** An inner shape's transform or an animated `stroke-dasharray`/`stroke-dashoffset` repaints on the main thread, so the spinner stutters exactly when the page re-renders on the answer it is waiting for; a fixed arc on a rotating `<svg>` stays on the compositor.
 - **CSS animations beat JS under load** — they run off the main thread; rAF-based animations stutter while the browser loads/scripts/paints. Use CSS for predetermined motion, JS for dynamic/interruptible.
 - **WAAPI** gives JS control with CSS performance (hardware-accelerated, interruptible, no library):
   ```js
@@ -138,7 +139,7 @@ Slow where the user is deciding, fast where the system responds.
 
 ## Gestures & drag
 
-- **Momentum dismissal**: don't require crossing a distance threshold — compute velocity (`Math.abs(distance)/elapsedMs`); dismiss if `> ~0.11`. A flick should be enough.
+- **Momentum dismissal**: a flick should be enough, so rather than requiring a distance threshold, compute velocity (`Math.abs(distance)/elapsedMs`) and dismiss if `> ~0.11`.
 - **Damping at boundaries**: dragging past a natural edge moves less the further you go (real things slow before stopping).
 - **Pointer capture** once dragging starts, so it continues when the pointer leaves bounds.
 - **Multi-touch protection**: ignore extra touch points after the drag begins (`if (isDragging) return`) — prevents jumps.
@@ -150,7 +151,7 @@ When a crossfade shows two overlapping states despite tuning easing/duration, ad
 
 ## Stagger
 
-Stagger group entrances; 30–80ms between items. Longer delays feel slow. Stagger is decorative — never block interaction while it plays. For group entrances, follow `../emil-choreograph/SKILL.md` (one entrance per container, non-uniform delays).
+Stagger group entrances; 30–80ms between items. Longer delays feel slow. Stagger is decorative, so it must not block interaction while it plays. For group entrances, follow `../emil-choreograph/SKILL.md` (one entrance per container, non-uniform delays).
 
 ```css
 .item { opacity: 0; transform: translateY(8px); animation: fadeIn 300ms var(--ease-out) forwards; }
@@ -180,7 +181,7 @@ Reduced motion means fewer and gentler animations, not zero — keep transitions
 
 ## Refusal shake and theme switch
 
-- **Refusal shake**: one short `translateX`-only shake when the server refuses a submit, beside a text error and error colour, never alone (NN/g: never use exclusively color or animation to indicate errors) and never on each invalid keystroke. Under `prefers-reduced-motion` it is dropped and the message still shows. Amplitude and duration are craft judgement (about 6px decaying, 300ms); see `../emil-animate/RECIPES.md` § Shake on a refused submit.
+- **Refusal shake**: one short `translateX`-only shake when the server refuses a submit, beside a text error and error colour, since a shake by itself is lost on anyone who misses motion (NN/g: never use exclusively color or animation to indicate errors). A value still being typed has not been refused, so invalid keystrokes get no shake. Under `prefers-reduced-motion` it is dropped and the message still shows. Amplitude and duration are craft judgement (about 6px decaying, 300ms); see `../emil-animate/RECIPES.md` § Shake on a refused submit.
 - **Theme switch**: a light/dark toggle on a page whose elements carry colour transitions turns transitions off for the switch (next-themes `disableTransitionOnChange`, or a `*, *::before, *::after { transition: none !important }` style flushed with `getComputedStyle` then removed). Its absence is a finding: every colour transition fires at once.
 - **Height to `auto`**: an accordion that uses `interpolate-size: allow-keywords` keeps a measured-height fallback for Firefox and Safari (MDN, checked 27/11/2026); see `../emil-animate/RECIPES.md` § Accordion / collapse.
 

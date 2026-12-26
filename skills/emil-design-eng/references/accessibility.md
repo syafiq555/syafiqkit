@@ -2,7 +2,7 @@
 
 ### prefers-reduced-motion
 
-Animations can cause motion sickness. Reduced motion means fewer and gentler animations, not zero. Keep opacity and color transitions that aid comprehension. Remove movement and position animations.
+Animations can cause motion sickness. Reduced motion means fewer and gentler animations, not zero. So keep the opacity and color transitions that aid comprehension, and take out movement and position animations.
 
 ```css
 @media (prefers-reduced-motion: reduce) {

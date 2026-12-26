@@ -10,8 +10,9 @@ still; a lamp switches on and off on a click; a robot's joints move.
 Use it when the **brief asks for 3D or a render** (a configurator, a product that exists only as a
 model): the render is the product's picture, in the hero and the statement. A product without
 photographs and without that ask is shown in photographs, its own or stand-ins
-(`references/photos.md`). Never for a product that has photographs, never on a place page, never
-captioned, never a product of another kind. One product render a page.
+(`references/photos.md`). Photographs lead, so a product that has them gets no render. The render
+also stays off place pages, goes uncaptioned and shows no product of another kind. One product
+render a page.
 
 ## Mount: the product at anchor scale
 
@@ -37,8 +38,8 @@ fills it.
 | `data-product-params` | `{"turn":1}` asks for the live turn; `{"x":0.1,"y":-0.05}` moves it; `{"step":0}` a lamp off |
 | `data-product-palette` | `{ bg, surface, ink, accent }`; else the page's tokens `--bg`, `--ink`, `--accent` |
 
-**Each section a different view.** A product page shows the product big, whole in three sections at most, and never the
-same view twice: the widest view in the hero (a bike's `side`; a lamp's or an arm's `three-quarter`), another angle by the specs, a close-up on the part a section
+**Each section a different view.** A product page shows the product big, whole in three sections at most, with no view
+repeated: the widest view in the hero (a bike's `side`; a lamp's or an arm's `three-quarter`), another angle by the specs, a close-up on the part a section
 talks about, the loaded scene where the copy promises what it carries. Every promise in a headline is
 shown in a picture (a child seat with its belts, the crates, a lamp's light on the desk).
 
@@ -225,7 +226,7 @@ converts: 1000 for a spec in millimetres); each takes `at`, `yaw`, `scale`, `siz
 | `mug` | a mug of coffee | `r`, `h`, `color` |
 | `sheet` | a sheet of paper | `size` |
 
-Keep a scene under about 110 parts. Its props must read at the size the page shows them (belts,
+Keep a scene under about 110 parts, with props that read at the size the page shows them (belts,
 buckles, a crate's slats, a bag's flap), and a scene goes where the copy promises it.
 
 ## Behaviour and limits
@@ -242,8 +243,7 @@ buckles, a crate's slats, a bag's flap), and a scene goes where the copy promise
   spokes) is fine on a laptop GPU and slow on a CPU renderer (posters: about 90 s). Keep under 90.
 - **What it cannot do**: text or logos on the product, transparent glass, cloth that drapes, a
   freeform organic shell (a shoe, a face, a car body), anything thinner than about a texel (it is
-  thickened). For those: the client's photographs or renders, never this.
-- **Never** a product of another kind, never on a place page, never a caption under it.
+  thickened). For those, use the client's photographs or renders, not this.
 
 The three specs in `specs/` (a city bicycle, a desk lamp, a robot arm) are worked examples, each with
 its views, a scene and colourways (run `make-posters.mjs` on a spec to make its stills; until then each frame renders itself once): `views.html` shows them at anchor scale with colour switches

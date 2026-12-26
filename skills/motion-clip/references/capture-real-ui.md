@@ -4,7 +4,7 @@ A widget test with goldens renders the real widgets, with the project's own netw
 
 Three things make the output wrong without any error:
 
-- **Fonts.** `flutter test` does not load the fonts declared in `pubspec.yaml`; every glyph draws as a solid box. Load each family with `FontLoader` from the `.ttf` files before the first pump.
+- **Fonts.** `flutter test` does not load the fonts declared in `pubspec.yaml`; every glyph draws as a solid box, until each family is loaded with `FontLoader` from the `.ttf` files before the first pump.
 - **Icon fonts from packages.** The family name a package's `IconData` asks for is `packages/<package>/<family>`, and the file sits in the pub cache (`~/.pub-cache/hosted/pub.dev/<package>-<version>/...`), not in the project.
 - **The DEBUG ribbon** sits in the top corner of every capture until `WidgetsApp.debugAllowBannerOverride = false` is set.
 
@@ -46,19 +46,19 @@ void main() {
 }
 ```
 
-Run it with `flutter test test/launch_capture_test.dart --update-goldens`; the PNGs land beside the test in `launch_shots/`. Copy them to the clip folder.
+`flutter test test/launch_capture_test.dart --update-goldens` puts the PNGs beside the test in `launch_shots/`, from where they go to the clip folder.
 
 Two driving mistakes produce goldens that look like captures landing one step late:
 
-- **A keyboard "done" can submit the form.** `testTextInput.receiveAction(TextInputAction.done)` after typing fires the field's submit, which may open the next step (a confirm sheet). The golden meant for the filled-in field then shows the sheet, and the next tap closes it, so the sequence reads shifted. Dismiss the keyboard with `FocusManager.instance.primaryFocus?.unfocus()` instead.
-- **`pumpAndSettle` doesn't wait for real async work.** After a tap that calls the network (even a stub), poll until the expected text appears (`runAsync` a short delay, `pump`, repeat) before the golden, or it captures the screen before the result.
+- **A keyboard "done" can submit the form.** `testTextInput.receiveAction(TextInputAction.done)` after typing fires the field's submit, which may open the next step (a confirm sheet). The golden meant for the filled-in field then shows the sheet, and the next tap closes it, so the sequence reads shifted. `FocusManager.instance.primaryFocus?.unfocus()` dismisses the keyboard without submitting.
+- **`pumpAndSettle` doesn't wait for real async work.** After a tap that calls the network (even a stub), the golden waits on a poll for the expected text (`runAsync` a short delay, `pump`, repeat), or it captures the screen before the result.
 
-Look at each golden next to its name before going on; identical checksums for two different steps mean one of them caught the wrong moment.
+A golden can catch the wrong moment, so look at each next to its name before going on; identical checksums for two different steps mean one of them caught the wrong moment.
 
 The screens carry no status bar. The film template draws one (time, signal, battery) in the colour of each screen's top edge, so give it that colour per screen.
 
 ## Frames from a screen recording {#screen-recording}
 
-For a phone or desktop capture of the real flow, pull one frame a second (`ffmpeg -i rec.mp4 -vf fps=1 assets/raw/f_%03d.png`), tile them into numbered contact sheets of about 32, and pick the frame where each answer or screen has finished drawing. The motion between frames is lost; the camera and pushes replace it.
+A phone or desktop recording of the real flow gives one frame a second (`ffmpeg -i rec.mp4 -vf fps=1 assets/raw/f_%03d.png`); tile them into numbered contact sheets of about 32 and pick the frame where each answer or screen has finished drawing. The motion between frames is lost; the camera and pushes replace it.
 
-Crop the device's own status bar off before the frames are used: it carries the capture's red recording pill and the real clock. Set `shot` to the cropped size and `statusTime: ''` so the engine's bar draws no clock.
+The device's own status bar carries the capture's red recording pill and the real clock, so it is cropped off before the frames are used, with `shot` set to the cropped size and `statusTime: ''` so the engine's bar draws no clock.

@@ -1,8 +1,8 @@
 # Build
 
-The build detail of run step 5 in `SKILL.md`, after the head block and nav class are set in `starter.html`; `SKILL.md` points here. Open it before writing the first section.
+The build detail of run step 5 in `SKILL.md`, after the head block and nav class are set in `starter.html`. Open it before writing the first section.
 
-- Copy only the `<section class="hero …" data-enter>` of `assets/layout/hero-<id>.html` (never its nav, other sections, footer or credit line; every word and picture becomes the client's). Move the dealt close and footer out of their `<template>`s and delete the rest.
+- From `assets/layout/hero-<id>.html` copy just the `<section class="hero …" data-enter>`: the page's close and footer are the dealt ones, so that file's nav, other sections, footer and credit line stay behind, and every word and picture becomes the client's. Move the dealt close and footer out of their `<template>`s and delete the rest.
 - Every section is `main > section` with one `.wrap`, its h2 first, `--h: 1` or `2`. Build each to its recipe with the system's classes and tokens; page CSS only where a reference says so (inside a visual, `--p-h`, `.wall`, `.rail`, `.device`).
 - Paste UI from `assets/ui/<name>/fragment.html`, rewriting every name, number and logo to the client's (kit icons become `data-icon`, `cards.md`). A diagram card is `data-diagram="<preset>"` with the client's labels.
 - Run `icons.mjs scan index.html --out assets/icons --colour` last, so every icon the page names is a local file.

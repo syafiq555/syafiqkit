@@ -20,7 +20,7 @@ Prefer percentages to hardcoded pixels: less error-prone, and they adapt to cont
 
 ### scale() scales children too
 
-Unlike `width`/`height`, `scale()` also scales children: on a button press, font size, icons and content scale proportionally. This is a feature, not a bug.
+Unlike `width`/`height`, `scale()` also scales children: on a button press, font size, icons and content scale proportionally.
 
 ### 3D transforms for depth
 

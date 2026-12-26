@@ -18,7 +18,7 @@ Worked numbers for a 1448 px canvas shown in a 700 px column (factor 0.48):
 
 On a 390 px phone a 1448 px canvas has a factor of 0.27, which is why the phone image is its own composition: phone-width captures (430 px) placed at about 720 of 780 canvas px give 15 px text at about 12.6 px.
 
-Aim for about 10 px. Text that is context (a faded list behind the subject) may fall well below; text the caption is about may not fall well below it.
+The target is about 10 px for the text the caption is about, which may not fall well below it; context text (a faded list behind the subject) can, since nobody has to read it.
 
 ## Sources {#sources}
 

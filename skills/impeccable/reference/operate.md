@@ -4,7 +4,7 @@ When design SERVES the product: app UIs, admin dashboards, settings panels, data
 
 ## The product slop test
 
-Familiarity is often a feature here. The test is whether a category-fluent user can trust the interface immediately or must pause at every subtly-off component.
+The test is whether a category-fluent user can trust the interface immediately or must pause at every subtly-off component.
 
 Product UI's failure mode isn't flatness, it's strangeness without purpose: over-decorated buttons, mismatched form controls, gratuitous motion, display fonts where labels should be, invented affordances for standard tasks. The bar is earned familiarity. The tool should disappear into the task.
 
@@ -29,31 +29,27 @@ Product defaults to Restrained. A single surface can earn Committed (a dashboard
 
 ## Components
 
-Every interactive component has: default, hover, focus, active, disabled, loading, error. Don't ship with half of these.
+Every interactive component has: default, hover, focus, active, disabled, loading, error. Ship all of them, not half.
 
 - Skeleton states for loading, not spinners in the middle of content.
 - Empty states that teach the interface, not "nothing here."
-- Consistent affordances across the surface. Same button shape. Same form-control vocabulary. Same icon style.
+- Consistent affordances across the surface and from screen to screen; a "save" button that looks different in two places means one is wrong. Same button shape. Same form-control vocabulary. Same icon style.
 - Overlays escape their container. An absolutely positioned dropdown inside an `overflow: hidden` or `overflow: auto` ancestor gets clipped; reach for `<dialog>`, the popover API, `position: fixed`, or a portal.
 
 ## Motion
 
-- 150–250 ms on most transitions. Users are in flow; don't make them wait for choreography.
+- 150–250 ms on most transitions. Users are in flow, so keep choreography from making them wait.
 - Motion conveys state, not decoration. State change, feedback, loading, reveal: nothing else.
 - No orchestrated page-load sequences. Product loads into a task; users don't want to watch it load.
 
 ## Product constraints
 
-- Decorative motion that doesn't convey state.
-- Inconsistent component vocabulary across screens. If the "save" button looks different in two places, one is wrong.
 - Display fonts in UI labels, buttons, data.
 - Reinventing standard affordances for flavor (custom scrollbars, weird form controls, non-standard modals).
 - Heavy color or full-saturation accents on inactive states.
 - Modal as first thought. Modals are usually laziness. Exhaust inline / progressive alternatives first.
 
 ## Product permissions
-
-Product can afford things brand surfaces can't.
 
 - System fonts and familiar sans defaults.
 - Standard navigation patterns: top bar + side nav, breadcrumbs, tabs, command palettes.

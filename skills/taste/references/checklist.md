@@ -1,6 +1,6 @@
 # Checklist
 
-The fourteen checklist lines from `SKILL.md` section 5; `SKILL.md` points here. Open it at step 6's fix rounds and again before reporting at step 7.
+The fourteen checklist lines from `SKILL.md` section 5. Open it at step 6's fix rounds and again before reporting at step 7.
 
 Each line names its checks: `consistency.mjs` ids in brackets, `check.mjs` findings in braces,
 `perf.mjs` rows. The last line is for your eyes.

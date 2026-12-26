@@ -28,7 +28,7 @@ const springRotation = useSpring(rotation, {
 });
 ```
 
-This works because the animation is **decorative**, serving no function. In a functional graph in a banking app, no animation would be better. Know when decoration helps and when it hinders.
+This works because the animation is **decorative**, serving no function. In a functional graph in a banking app, no animation would be better: the same motion helps in one place and hinders in another.
 
 ### Spring configuration
 
@@ -44,7 +44,7 @@ This works because the animation is **decorative**, serving no function. In a fu
 { type: "spring", mass: 1, stiffness: 100, damping: 10 }
 ```
 
-Keep bounce subtle (0.1-0.3) when used. Avoid bounce in most UI contexts. Use it for drag-to-dismiss and playful interactions.
+Save bounce for drag-to-dismiss and playful interactions, leaving most UI without it, and keep it subtle (0.1-0.3) there.
 
 ### Interruptibility advantage
 

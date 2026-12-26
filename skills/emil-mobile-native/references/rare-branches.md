@@ -6,9 +6,9 @@ Open the section whose heading matches the moment. The rules these sections supp
 
 Use this when a fix has to be verified on a phone and you need the connection steps.
 
-- Connect the phone over USB, run the dev server on `0.0.0.0`, open it by the machine's LAN IP.
+- Connect the phone over USB, run the dev server on `0.0.0.0`, and open it at the machine's LAN IP.
 - iOS: Safari → Develop → the device. Android: `chrome://inspect`.
-- Test on a phone that's a few years old, not the newest one on your desk. Test with the keyboard open. Test in landscape once.
+- Pick a phone that's a few years old, not the newest one on your desk, and try it with the keyboard open, and in landscape once.
 - Test as an installed PWA if that's a target; standalone mode changes viewport, safe areas, and status bar behavior.
 
 The Xcode Simulator is a step up from emulation but still misses touch feel.

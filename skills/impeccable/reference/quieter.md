@@ -1,4 +1,4 @@
-Quiet design is harder than bold design. Subtlety needs precision. Reduce visual intensity in designs that are too loud, aggressive, or overstimulating without losing personality or making the result generic.
+Reduce visual intensity in designs that are too loud, aggressive, or overstimulating without losing personality or making the result generic.
 
 ---
 
@@ -25,10 +25,10 @@ Analyze what makes the design feel too intense:
 2. **Understand the context**:
    - What's the purpose? (Marketing vs tool vs reading experience)
    - Who's the audience? (Some contexts need energy)
-   - What's working? (Don't throw away good ideas)
+   - What's working? (Keep the good ideas)
    - What's the core message? (Preserve what matters)
 
-If any of these are unclear from the codebase, do not guess. Ask the user directly to clarify what you cannot infer.
+If any of these are unclear from the codebase, ask the user directly about what you cannot infer rather than guessing.
 
 "Quieter" means refined and easier on the eyes, not generic. Generic quiet looks like gray text on white, one sans at a uniform weight, and a grid of identical cards; restraint still needs a point of view.
 
@@ -54,7 +54,7 @@ Systematically reduce intensity across these dimensions:
 - **Neutral dominance**: Let neutrals do more work, use color as accent (10% rule)
 - **Gentler contrasts**: High contrast only where it matters most
 - **Tinted grays**: Use warm or cool tinted grays instead of pure gray. Adds depth without loudness
-- **Never gray on color**: If you have gray text on a colored background, use a darker shade of that color instead; transparency ties contrast to whatever sits behind the text
+- **Gray on color**: Swap gray text on a colored background for a darker shade of that color, not transparency, which ties contrast to whatever sits behind the text
 
 ### Visual Weight Reduction
 - **Typography**: Reduce font weights (900 → 600, 700 → 500), decrease sizes where appropriate
@@ -72,7 +72,7 @@ Systematically reduce intensity across these dimensions:
 - **Reduce animation intensity**: Shorter distances (10-20px instead of 40px), gentler easing
 - **Remove decorative animations**: Keep functional motion, remove flourishes
 - **Subtle micro-interactions**: Replace dramatic effects with gentle feedback
-- **Refined easing**: Use ease-out-quart for smooth, understated motion. Never bounce or elastic
+- **Refined easing**: Use ease-out-quart for smooth, understated motion; bounce and elastic work against it, so drop them
 - **Remove animations entirely** if they're not serving a clear purpose
 
 ### Composition Refinement

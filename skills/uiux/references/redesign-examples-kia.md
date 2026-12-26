@@ -83,7 +83,7 @@ Blocks for redesign-recipe.md, from Kia's reels read 17/12/2026. Tokopedia and L
 
 Three reels put one unchanged phone screen in ten styles each: [Df313LGgbeE](https://www.instagram.com/reel/Df313LGgbeE/) and [DgBWpzxgXuC](https://www.instagram.com/reel/DgBWpzxgXuC/) on a wallet home, [DgWlzrfgJ25](https://www.instagram.com/reel/DgWlzrfgJ25/) on the Seatmate home. Content, order and layout stay; type, line, colour, shadow and shape change. Thirty names in 28 rows: the two glass styles share one, as do the two rainbow washes.
 
-**Use it to understand a style a person names, or to find words for one they point at.** It never replaces the deal, and ten skins of one layout are not directions: options offered to a user differ in layout too (`uiux` § Scope and Blast Radius). Marks are read from the frames; "Suits" is inferred.
+Use it to understand a style a person names, or to find words for one they point at, and still run the deal for directions, since ten skins of one layout are not directions: options offered to a user differ in layout too (`uiux` § Scope and Blast Radius). Marks are read from the frames; "Suits" is inferred.
 
 | Style | Its marks on the screen | Suits · watch |
 |---|---|---|

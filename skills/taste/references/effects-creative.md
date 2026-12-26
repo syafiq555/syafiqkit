@@ -9,8 +9,8 @@ while it is near the screen.
 **Tech pages only** (site-kind software, gaming or tech: hardware), except `fx-photo` (every kind, as
 a plain photograph) and `fx-map` (every kind with a door, a place included, baked still, and only
 for a street the brief gives). What each kind may carry: `effects-usage.md`. `fx-band` is out: a
-drawn band between sections is not a section. `fx-logos` is out: real logos show in their full
-colours and never move (rule 7, MO-57; `sections-library.md` logo-row).
+drawn band between sections is not a section. `fx-logos` is out: real logos show still, in their
+full colours (rule 7, MO-57; `sections-library.md` logo-row).
 
 ## Under the one-effect rule
 
@@ -21,14 +21,15 @@ colours and never move (rule 7, MO-57; `sections-library.md` logo-row).
   `[data-visual]` frame, or serves a dealt moment in its own section, away from a live hero
   ground. Painted panels in a 2x2 are card grounds drawn still, not the effect.
 - **One pointer effect a page:** `fx-button`, `fx-spotlight`, a turning object, or a hover or liquid
-  moment (`moments.md`), never two. The street map and a photograph are content, not effects.
+  moment (`moments.md`), not two. The street map and a photograph are content, not effects.
 - Everything else stays **quiet**: a search glow only while focused, one ring on the recommended
   plan, chips with a still grain. **One lit border a page** (`fx-prompt` or `fx-pricing`).
 - A glow only on a dark ground, once, behind the key object in the hero or `[data-visual]`, still,
   kept off text and clear of any button. One-shot transitions (a tile flip, a melt, a crack)
   only once, on a click or as a hero reveal, inside the `[data-visual]`; scroll-driven only as a
   dealt section moment. Ray marching only in a dark hero, at half resolution; halftone and dither
-  only as a still ground, never on a photograph.
+  only as a still ground; they stay off photographs, where they read as broken (Objects in dither,
+  below).
 - Scroll moves nothing, and a card holds still on its own. Motion lives inside a visual: a pointer
   clicking in a UI window, rotors that spin up under the pointer, a seat that swivels after it.
 
@@ -45,7 +46,7 @@ A laptop's graphics chip shares about 2 GB with everything else; too many live c
   and leave a still off the pause button (Play would start its loop).
 - **Screenshots wait for the stills.** On a CPU renderer each still takes about a second (a new
   context, its shader compiled, one frame), so a screen captured a fixed time after a scroll catches some blank and a panel cut by two screens comes out half lit. While stills near the screen have no
-  picture yet, `<html data-cx-baking="n">` says how many. A screenshot must wait until it is gone;
+  picture yet, `<html data-cx-baking="n">` says how many, and a screenshot is complete once it is gone.
   `shoot.mjs` and `consistency.mjs` do not wait on it yet, so shoot a page with stills (filled stats,
   type in an effect, painted panels) with `--wait 1500` and look for unfilled digits before judging.
 - **Per-pixel and raymarched work at 1 sample per CSS pixel at most** (0.75 when the canvas is large)
@@ -104,9 +105,9 @@ picture or the visual of one split section.
   turns, the rotors spin up into discs and the drone lifts off its legs and tips toward the pointer.
 - The accent paints one part: the ear cups, the seat and back, the camera's body band and shutter,
   the drone's shell; their shaded side is a deep accent, never grey.
-- Only an object the product really is or sells, on a tech page (a drone, a camera, headphones as
-  hardware). One per page, with no caption under the stage: the section
-  heading or copy says what it is and gives one real fact from the client.
+- The object stands for the product, so it qualifies just when the product really is or sells it, on a
+  tech page (a drone, a camera, headphones as hardware). One per page, with no caption under the
+  stage: the section heading or copy says what it is and gives one real fact from the client.
 - A product none of the four fits gets its own photographs or a render from `assets/objects`, in place of
   the nearest of these four or mood stock.
 - The print is the render to use. `data-cx-render="studio"` (the same form as a smooth shaded render)
@@ -158,7 +159,7 @@ colours: the judges marked a contour pattern standing in for a map as a fake dra
   (`motion.md`). Words on a photograph only in the hero and one band a page, never on a place.
 - It stays unfiltered: halftone, dither, dissolve, print, duotone and blur are all off (`data-cx-grade` stays
   off).
-- The photographer's credit goes only in the page's one footer credit line.
+- The photographer's credit goes in the page's one footer credit line, off the picture.
 - It takes no dealt effect: its `effects` list is empty on purpose and `data-cx-effect` is ignored.
   No WebGL and nothing at rest; under reduced motion the zoom is off.
 
@@ -201,18 +202,18 @@ colours: the judges marked a contour pattern standing in for a map as a fake dra
 ## Picking the effect
 
 - **Panels in feature cards:** `painterly-landscape` (with a scene), `grain-gradient`;
-  `ruled-grounds` for a technical product's panel that holds no UI (never behind a window or fragment, `cards.md`).
+  `ruled-grounds` for a technical product's panel that holds no UI (keep it out from behind a window or fragment, `cards.md`).
 - **Inside letters and digits:** `silk-folds`, `aurora-curtains` (dark and colour pages), still. On a
   light page, stat digits get a plain ink fade instead (an effect in digits on white reads as scratched
-  metal). Never `fluted-glass` in type: on a colour ground it paints thick accent bars through the
-  letters. Never `caustics`, `halftone-screen` or `line-engraving` in type.
+  metal). Keep `fluted-glass` out of type, since on a colour ground it paints thick accent bars
+  through the letters; `caustics`, `halftone-screen` and `line-engraving` stay out of type too.
 - **Inside small shapes** (chips, pills, bars): `grain-gradient` with still grain, low contrast. No
   silk, glass or metal sheen in a pill or a bar.
 - **Inside data:** a plain accent fade under a line (the chart default) or a still `ruled-grounds`;
   bars take a still, low-contrast `grain-gradient`. A chart takes effects that add no grid or moving
   traces of their own, and a chart area takes `ruled-grounds` in place of `halftone-screen` (its tone runs across the frame,
   so half the area goes empty).
-- **A map** (`fx-map`) is the baked streets, never an effect, and has no fallback ground.
+- **A map** (`fx-map`) is the baked streets, not an effect, and has no fallback ground.
 - Each part keeps a table of params per effect it takes and passes only that effect's own: one
   effect's numbers mean something else to another (contour-lines' opacity 0.32 and calm 0.55 left
   dot-terrain almost blank).
@@ -220,7 +221,7 @@ colours: the judges marked a contour pattern standing in for a map as a fake dra
   settle at one end of the button.
 - When the page's deal gives an effect listed in a part's `meta.json` `effects`, use it there
   (`data-cx-effect`, `data-cx-fill` for type); otherwise its `default`. A part with an empty list
-  (`fx-photo`, `fx-dither-object`) takes no dealt effect: a photograph is never filtered.
+  (`fx-photo`, `fx-dither-object`) takes no dealt effect: a photograph shows unfiltered.
 - Retired effects (`marble-warp`, `truchet-arcs`, `pixel-mosaic` and the others listed in
   `assets/effects/README.md`) are in no part's list. `grid-pulse` stays out of charts: its traces
   blink at random.
@@ -232,12 +233,12 @@ light ones); `accentPalette` keeps it near the accent with the label at 4.5:1; `
 the CSS card steps. No fixed hues, with three exceptions, all natural colour as a photograph or a map
 app would show it: the `meadow` landscape (a blue sky over grass), the gold horizon of `dusk` (the
 other landscapes are built from the page's own hues and greys), and the map's water and parks (a blue
-and a green mixed into the land). Never violet or lavender.
+and a green mixed into the land). Violet and lavender stay out.
 
 ## Use
 
 Link `system.css`, `components/base.css` and the part's `component.css`, paste its markup, then
 `const part = init(root)` from its `component.js` (`part.destroy()` to remove). Text, controls and
 data stay real HTML; the effect is the picture or the light on them. Replace every number, name and
-the stand-in photograph with the client's own; a figure the brief does not give is left out, and every figure shown is the
-client's own, with no "sample" tag (`copy.md`).
+the stand-in photograph with the client's own; a figure the brief does not give is left out, with no "sample" tag
+(`copy.md`).

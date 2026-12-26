@@ -65,7 +65,7 @@ recoloured, but a block of violet breaks the palette. By the share of coloured f
 
 - Half or more (Stripe, Twitch, Google Forms, Terraform, Datadog, ClickUp, Loom, Kotlin, C#, .NET, Bootstrap, ESLint ...): flagged
   `[violet]`. A tool the product really works with keeps its own colours: `fetch` or `scan` it with `--colour` (without it the mark
-  prints in the text colour, and a grey stand-in of a known logo is a fault). The violet ban covers the page's palette and leaves a third-party logo as its owner drew it; `--mono` only for a row of customer logos.
+  prints in the text colour, and a grey stand-in of a known logo is a fault). `--mono` only for a row of customer logos.
 - Under half (Figma 20%, Google Drive 14%): printed as drawn; the real logo is what makes the page look official. `--mono` prints it in one colour.
 
 ## How they sit

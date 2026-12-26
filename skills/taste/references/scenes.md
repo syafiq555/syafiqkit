@@ -9,11 +9,11 @@ object render for the two object scenes.
 
 - **Tech pages only:** software (apps, AI, developer tools, fintech), tech (a technical product,
   hardware, a network) and gaming. A place, a service or a plain product (site-kind other: a cafe,
-  a guesthouse, a shop, a studio) never gets a scene: it gets photographs. The `types` in `index.json` are exactly
+  a guesthouse, a shop, a studio) gets photographs, not a scene. The `types` in `index.json` are exactly
   `software`, `tech` and `gaming`.
 - **At most one a page,** and only when the brief has what the scene `needs` (its own photographs,
   its own screen, its own words; a game's key art and in-engine shots are its photographs). No need
-  met, no scene, and a scene never uses a stand-in for the client's pictures. A game without art files sets its name
+  met, no scene: a scene runs on the client's own pictures, with no stand-in for them. A game without art files sets its name
   large over stand-in photographs of its setting (the `photo` hero and its world section; a render
   only when the brief asks for 3D), in place of an effect (`sections.md`, Gaming).
 - **Deal at random** among the scenes whose `fits` has the section, whose `types` has the page's

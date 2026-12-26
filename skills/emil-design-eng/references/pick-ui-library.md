@@ -4,10 +4,12 @@ A lookup list. Given a task ("I need toasts", "what should I use for drag and dr
 
 ## How to use this
 
-1. **Identify the task**, not the library the user named. "I need to show a dropdown" is a UI-primitives task (base-ui), even if they asked about something else.
-2. **Check what's already installed.** Look at `package.json` first. If the project already uses a listed library, use it. If it uses a competitor (e.g. react-window instead of Virtuoso), flag the recommendation but leave the dependency alone unless asked, since a swap nobody requested is churn.
-3. **Recommend one library**, state what it's for in one sentence, and install/wire it up if that's part of the request. Give the one answer when the list has a clear one; a menu only delays the user.
-4. If the task isn't covered by the list, say so explicitly and recommend from your own knowledge — but be clear you've left the curated list.
+The aim is one library that fits both the task and what the project already runs.
+
+1. **Start from the task**, since the library the user named may not be what it calls for. "I need to show a dropdown" is a UI-primitives task (base-ui), even if they asked about something else.
+2. **Removing a dependency breaks whatever imports it**, and a swap nobody requested is churn, so look at `package.json` first: with a competitor installed (e.g. react-window instead of Virtuoso), flag the recommendation and leave the dependency in place unless the user asks for the swap (unenforced). A listed library the project already uses is the answer.
+3. **Recommend one library** with a sentence on what it's for, and install and wire it up if that's part of the request. When the list has a clear answer, a menu only delays the user.
+4. A task the list doesn't cover still gets a recommendation from your own knowledge, labelled as outside the curated list so it isn't taken for one of these picks.
 
 ## The list
 
@@ -64,7 +66,7 @@ The styling split: clsx for ad-hoc conditional classes; cva when a component has
 
 ## Common mismatches to catch
 
-- **Toasts built by hand or with a modal library** → Sonner exists for exactly this.
+- **Toasts built by hand or with a modal library** → Sonner.
 - **A `<div>`-based dropdown/dialog with manual focus handling** → base-ui, which handles accessibility, focus trapping, and dismissal.
 - **Animating a number by re-rendering text** → NumberFlow handles digit transitions properly.
 - **Rendering a 1,000+ row list directly** → Virtuoso before reaching for pagination hacks.

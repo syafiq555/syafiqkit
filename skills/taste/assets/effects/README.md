@@ -41,7 +41,7 @@ Give an element a size and a `data-fx` id, then mount every one on the page:
 
 ## Random pick
 
-A page gets its effects dealt, never chosen by taste. One effect per slot: `hero` is the hero or a
+A page gets its effects dealt rather than chosen by taste. One effect per slot: `hero` is the hero or a
 large split frame, `card` is a card group, `band` is a wide band or the closing call to action, and
 `footer` is the footer. Only effects made for the page's palette kind (`palettes` in meta.json) and
 that slot are dealt, never the same id twice on one page (when every effect for a slot is on the
@@ -51,7 +51,7 @@ recent pages and second picks from a family already dealt are less likely. Two e
 each other in `avoidWith` never share a page.
 
 A **focal** ground (`"focal": true`) has its own subject: a sphere, a beam, peaks, a pool of light.
-It takes one compact UI piece, never a big window, a screenshot or text. `--quiet` (`quiet: true` in
+Its subject leaves room for one compact UI piece, not for a big window, a screenshot or text. `--quiet` (`quiet: true` in
 the browser) deals only the even, **quiet** grounds, for a slot that carries a big window.
 
 Four effects are never dealt (`"random": false` in meta.json): `dotted-globe` (a literal subject, only
@@ -146,8 +146,8 @@ A folder `<id>/` with two files:
   - An effect that makes its own WebGL context calls `fx.glBudget(holder)` just before, so the
     context counts in the page's budget (see `dotted-globe`).
 
-Every colour comes from the palette, mixed in OKLab (`fx.color`). Never use a fixed hue, and never
-default to violet or lavender. Text on an effect must read at 4.5:1. Keep shader code small enough to
+Take every colour from the palette, mixed in OKLab (`fx.color`), so the effect follows the page: no
+fixed hue, and no violet or lavender default. Keep text on an effect readable at 4.5:1. Keep shader code small enough to
 compile fast: the D3D compiler behind Chrome on Windows inlines every function call. A helper called
 16 times took 40 s to compile. Loops counted by a uniform avoid that (see `halftone-screen`). Run
 `index`, then check the effect in the gallery in light, dark and colour.

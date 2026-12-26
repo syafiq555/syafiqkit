@@ -25,7 +25,7 @@ The button press and the content crossfade, with blur masking the swap.
 
 ## Legacy mount flag for enter states
 
-Use only when `@starting-style` is unavailable. The mount flag is set after the first render, so the enter transition has a starting state to run from.
+This is the fallback for where `@starting-style` is unavailable. The mount flag is set after the first render, so the enter transition has a starting state to run from.
 
 ```jsx
 // Legacy pattern (still works everywhere)

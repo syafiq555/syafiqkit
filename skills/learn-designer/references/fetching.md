@@ -16,7 +16,7 @@ Measured on this plugin's author's Mac: Instagram on 08/12/2026 (one designer, 9
 - A "Log In" button on the page means this Chrome is signed out, and the grid stops at 12. Read `https://www.instagram.com/<handle>/reels/` as well for a few more: it lists the 12 newest reels without the pinned ones, which gave 2 more on 17/12/2026 (14 of 19). Signing in is the user's act on their own account, so never sign in for them (unenforced): report the rest as out of reach and tell them a sign-in would reach them.
 - The grid is virtualised: after a long scroll the page holds only a window of rows, so a final read returns older posts and the newest are gone (12/12/2026, a 1,670-post profile). Collect as you go instead, adding each step's hrefs to an array kept on `window`; for the newest N, scroll back to the top first and collect while moving down (6 steps of 700 px, 1.5 s apart, per call: one call looping past about 40 rows timed out at 45 s).
 - The script tool cuts a returned string at about 1,000 characters, so return the codes as an array of short chunks (60 codes each worked).
-- A call to `/api/v1/...` from that page routes traffic through the user's account, so do not call it to get the rest (unenforced); an auto-mode safety check refused it once (08/12/2026).
+- The user's account is at stake here: calling `/api/v1/...` from that page to get the rest routes traffic through it, and an auto-mode safety check refused that once (08/12/2026). Never call it (unenforced).
 - A profile page reading "Sorry, this page isn't available" is gone or renamed, and "This account is private" shows no grid: either ends the run with that line, since a private feed is not ours to learn from.
 
 **TikTok.** No login needed:
@@ -41,7 +41,9 @@ yt-dlp --flat-playlist --print "%(url)s" "https://www.tiktok.com/@<handle>" > po
 Captions are the cheap pass and what sorting runs on, so get them all in one go before any media:
 
 - **TikTok:** `yt-dlp --flat-playlist --print "%(url)s	%(duration)s	%(description)s" "https://www.tiktok.com/@<handle>" > captions.tsv` (tab-separated; use `description`, since `title` cuts the caption at about 70 characters). A caption with line breaks spills onto extra lines: a line not starting with `https://` belongs to the post above it.
-- **Instagram:** write the post links, one per line, to `<scratch>/posts.txt`, then run `bash <learn-designer's folder>/scripts/captions.sh <scratch>`. It writes `captions.tsv` (code, url, date, duration, caption; duration reads `None` for reels, so measure a downloaded file with `ffprobe`) and `posts/<code>/` holding each post's `.info.json` and thumbnails, a carousel's slides in order; `NA` in a file name is a single post. It skips posts already fetched, pauses ten minutes after five failures in a row, and leaves each failure's error in `errors/`, so run it again to retry. It is a long run (502 posts took under an hour on 10/12/2026), so start it in the background. This pass is cheap (about 120 KB a post) and already holds the slides.
+- **Instagram:** write the post links, one per line, to `<scratch>/posts.txt`, then run `bash <learn-designer's folder>/scripts/captions.sh <scratch>`. It writes `captions.tsv` (code, url, date, duration, caption; duration reads `None` for reels, so measure a downloaded file with `ffprobe`) and `posts/<code>/` holding each post's `.info.json` and thumbnails, a carousel's slides in order; `NA` in a file name is a single post. This pass is cheap (about 120 KB a post) and already holds the slides.
+  - It is a long run (502 posts took under an hour on 10/12/2026), so start it in the background.
+  - It skips posts already fetched, pauses ten minutes after five failures in a row, and leaves each failure's error in `errors/`, so run it again to retry.
 
 ## Size and time {#cost}
 

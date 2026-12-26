@@ -1,10 +1,10 @@
 # A mock-up of an unbuilt change, shown on the real card {#live-card-mockup}
 
-Read when a team thread needs to picture a change that is not built yet (a background behind a product photo, a campaign ribbon, a badge) and a drawn tile would look fake. The card, its fonts, prices and buttons are the product's own; only the proposed change is added by script, and the image is captioned "example for discussion". An internal thread only: a client-facing image shows built screens.
+Read when a team thread needs to picture a change that is not built yet (a background behind a product photo, a campaign ribbon, a badge) and a drawn tile would look fake. The card, its fonts, prices and buttons are the product's own; only the proposed change is added by script, and the image is captioned "example for discussion". A client would read it as the product, so it goes to an internal thread only (unenforced; SKILL.md step 2).
 
 ## Open the reference first {#open-the-reference}
 
-When the ask copies something the client or a teammate showed (a competitor's tile, a screenshot in the thread), download and view their attachments before drawing a line: the text describes the picture loosely. 10/12/2026: "border with the word 12.12" was drawn as a full frame, then as a rounded pill that read as a button beside the card's own + button; the Shopee screenshots in the thread showed a flush corner ribbon at the photo's bottom-left.
+An ask's words describe a picture loosely. When it copies something the client or a teammate showed (a competitor's tile, a screenshot in the thread), the real reference is their attachment, so download and view it before drawing a line. 10/12/2026: "border with the word 12.12" was drawn as a full frame, then as a rounded pill that read as a button beside the card's own + button; the Shopee screenshots in the thread showed a flush corner ribbon at the photo's bottom-left.
 
 ## Capture the card {#capture-the-card}
 

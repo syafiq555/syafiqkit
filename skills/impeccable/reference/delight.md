@@ -20,7 +20,7 @@ Inspect the target, DESIGN.md, product voice, repeated-use frequency, and emotio
 - an interaction whose physical or verbal response could express the brand;
 - a useful capability people might enjoy discovering.
 
-Do not manufacture a celebration for an ordinary click. Ask only when the brand's emotional range or the stakes cannot be inferred.
+An ordinary click earns no celebration. Ask only when the brand's emotional range or the stakes cannot be inferred.
 
 ## Define one delight thesis
 
@@ -56,7 +56,7 @@ Delight must not:
 - become mandatory, unskippable, or exhausting on repeat;
 - add a dependency or asset cost disproportionate to the moment.
 
-For authored motion, load [animate.md](animate.md). Respect screen readers, keyboard use, touch, localization, and cultural context. Nonessential loops stop when hidden. Make celebration intensity proportional to frequency and consequence.
+For authored motion, load [animate.md](animate.md). Respect screen readers, keyboard use, touch, localization, and cultural context. Nonessential loops stop when hidden.
 
 ## Verify
 

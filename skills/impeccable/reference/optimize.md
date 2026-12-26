@@ -1,4 +1,4 @@
-Performance is a feature. Identify the actual bottleneck for THIS interface, fix it, then measure. Don't optimize what isn't slow.
+Identify the actual bottleneck for THIS interface, fix it, then measure; work on what isn't slow is wasted.
 
 ## Assess Performance Issues
 
@@ -27,7 +27,7 @@ Create systematic improvement plan:
 
 **Optimize Images**:
 - Use modern formats (WebP, AVIF)
-- Proper sizing (don't load 3000px image for 300px display)
+- Proper sizing (a 3000px image for a 300px display wastes bytes)
 - Lazy loading for below-fold images
 - Responsive images (`srcset`, `picture` element)
 - Compress images (80-85% quality is usually imperceptible)
@@ -174,7 +174,7 @@ const observer = new IntersectionObserver((entries) => {
 - Remove unused third-party scripts
 
 **Optimize APIs**:
-- Use pagination (don't load everything)
+- Use pagination (load a page at a time)
 - GraphQL to request only needed fields
 - Response compression (gzip, brotli)
 - HTTP caching headers
@@ -192,7 +192,6 @@ const observer = new IntersectionObserver((entries) => {
 - Optimize hero images
 - Inline critical CSS
 - Preload key resources
-- Use CDN
 - Server-side rendering
 
 ### Interaction to Next Paint (INP < 200ms)
@@ -203,7 +202,7 @@ const observer = new IntersectionObserver((entries) => {
 
 ### Cumulative Layout Shift (CLS < 0.1)
 - Set dimensions on images and videos
-- Don't inject content above existing content
+- Keep new content from landing above existing content
 - Use `aspect-ratio` CSS property
 - Reserve space for ads/embeds
 - Avoid animations that cause layout shifts
@@ -229,15 +228,11 @@ const observer = new IntersectionObserver((entries) => {
 - Time to Interactive (TTI)
 - First Contentful Paint (FCP)
 - Total Blocking Time (TBT)
-- Bundle size
-- Request count
 
 Measure on real devices with real network conditions. Desktop Chrome on a fast connection isn't representative.
 
 **Avoid**:
-- Optimize without measuring (premature optimization)
 - Sacrifice accessibility for performance
-- Break functionality while optimizing
 - Use `will-change` everywhere (creates new layers, uses memory)
 - Lazy load above-fold content
 - Optimize micro-optimizations while ignoring major issues (optimize the biggest bottleneck first)

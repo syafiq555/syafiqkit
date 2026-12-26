@@ -22,9 +22,9 @@ captions, the h1 names the category, buttons are a verb and an object.
 
 **copy-lint.** `node <skill>/scripts/copy-lint.mjs index.html --kind <kind>` counts the countable
 tells in well under a second a page (no browser). FAIL: residue (a `[NEED]`, a template token,
-markdown, chatbot lines), the old slop words and stock lines, and a device used more than twice its
-budget plus one (three two-fragment headings, five contrast frames, five virtue words): fix every
-one. WARN: a device over its budget, a strip of figures, a default-cast name, a footer sign-off, a
+markdown, chatbot lines), the old slop words and stock lines, and a device used twice its
+budget plus one times or more (three two-fragment headings, five contrast frames, five virtue words): every
+one needs fixing, since the gate blocks on it. WARN: a device over its budget, a strip of figures, a default-cast name, a footer sign-off, a
 response-time promise worded twice, proof figures, exclamation marks, puffery, a stale year: fix it or
 keep it and say why in the report. Several pages at once also print their first headings side by side
 and the heading phrases they share. `--json` for scripts; exit 1 on a FAIL. The gate runs it on the
@@ -91,9 +91,10 @@ figure of speech.
   outside UI mocks, diagrams and code (headings, lines, card titles and bodies, buttons, labels);
   over 80 the checker WARNs (in testing: a fintech page at 117 words a screen read as wordy). Cut in
   this order: a second sentence under a heading, card bodies to one sentence of 12 to 18 words, a
-  fourth card, a list a fragment already shows. The UI says the rest. A budget cut never removes a
-  fact that changes what the visitor does (price, fee, deadline, who sees their data, what cannot be
-  undone) or legal and consent wording: move it beside its button instead. The cut test is in
+  fourth card, a list a fragment already shows. The UI says the rest. Every fact that changes what
+  the visitor does (price, fee, deadline, who sees their data, what cannot be undone) and all legal
+  and consent wording survive a budget cut, since the visitor acts on them: such a line moves beside
+  its button instead. The cut test is in
   `../../uiux/references/designing-for-scanners.md` § Words.
 - **Numbers** sit in sentences with their unit ("4.5 hours a week"), uneven where real (212, 38%).
   A real claim from the brief that needs a source gets a numbered footnote near the footer (13px
@@ -103,8 +104,9 @@ figure of speech.
   placeholder; an error names the field and what to type ("Write the day you want to
   come"); the sent line names what was sent in the button's own words ("Your table request is in. We
   reply within a day."). The rest of the recipe: `system.md`, Forms.
-- **Self-check:** read each line aloud to a customer. Is it clear what the product does? If not,
-  rewrite it. Then the copy layer's checks (`copy-voice.md` section 6), copy-lint first.
+- **Self-check:** the finish line is that each line, read aloud to a customer, makes clear what the
+  product does; rewrite one that doesn't. The copy layer's checks (`copy-voice.md` section 6) follow,
+  copy-lint first.
 
 ## What may be assumed
 
@@ -154,13 +156,13 @@ phone number still gets the address, email and imprint rules.
 - **A brief with no street:** print the district only ("Eimsbüttel, Hamburg"), the town when no district is named,
   and the street or number stays empty rather than invented; the type moment `address` sets that district. List the missing street in the report
   as the client's to supply.
-- **Maps:** no map loads with the page. Get directions opens
+- **Maps:** no map loads with the page, and no map is ever an iframe. Get directions opens
   `https://www.openstreetmap.org/search?query=<street>+<district>`, with no coordinates and no
   route; on the phone the address opens the same search. No street given: the link says "See the
   area" and opens `?query=<district>+<town>`; only a town: no map link and no directions button at
   all, since a search for a whole city shows nobody the door [map-link]. A map is drawn only for a street the brief gives (`fx-map` baked still, the pin on the
   street line, never a building); a builder's real street never gets a real map, since it pins a
-  stranger's door. Never an iframe.
+  stranger's door.
 - **Phone: none, unless the brief gives one.** No number, no `tel:` link, no Call button. A
   "Request a call" form may stand in.
 - **No imprint page and no company details:** no register number (HRB), VAT or tax id, company
@@ -171,7 +173,7 @@ phone number still gets the address, email and imprint rules.
   ("Email us") whose `mailto:` is on `.example` (`hello@brand.example`). Email address, domain
   and social handle stay unprinted, `.example` ones included. `.socials` stays empty unless the brief gives the accounts.
 - **Names are coined,** not dictionary words and not a business that exists, unless the brief gives
-  the name, and never one that models keep coining (Kestrel, Halcyon, Lumen, Nimbus, Fieldnote:
+  the name, and never one that models keep coining, since it reads as model-written (Kestrel, Halcyon, Lumen, Nimbus, Fieldnote:
   `copy-tells.md`; copy-lint FAILs one as the page's own name, in its title or h1, and WARNs one
   anywhere else, a logo wall or a mock); person names come only from the brief. Search a coined name with its trade ("name
   coffee") and as a domain; if a business of that trade or a famous person has that exact name in

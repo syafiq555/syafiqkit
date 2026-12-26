@@ -23,7 +23,7 @@ dealt photo- or type-led moments (`photo-chapters`, `pinned-chapters`, `picture-
 film look, `word-highlight`: `moments.md`), `fx-map` baked still, `fx-photo` as a
 plain photograph, real icons, a still diagram (not on a place), and on a physical product whose
 brief asks for 3D its own product render (`[data-product]`, `effects-objects.md`): the product's
-picture, not an effect: stills by default, live only when asked (`data-product-mode="live"`), at
+picture, not an effect: stills until asked for live (`data-product-mode="live"`), at
 most one live context, on the flat ground, its poster beneath. Without that ask a product with no
 photographs is shown in stand-in photographs (`photos.md`).
 
@@ -77,7 +77,7 @@ real UI capture or a real photograph. A photograph stays unfiltered, unprinted, 
   section between them; the back third of the page calm before the close. CSS grounds, card
   grounds, diagrams, card loops and hovers are not beats.
 - **One pointer effect** a page: a hover or liquid moment, `fx-button`, `fx-spotlight` or an object
-  that turns to the pointer, and only one of them. The cursor stays the system's, and buttons stay still.
+  that turns to the pointer. The cursor stays the system's, and buttons stay still.
 - **At most four live WebGL contexts** at once (house rule): the effect plus the moments' own canvases;
   `perf.mjs` fails above four.
 
@@ -103,7 +103,7 @@ fragment, a card group), add the patterns and prints to `--exclude`; `<NOUI>` is
   `caustics`): alone in the hero, nothing over them.
 - Two ids a page at most outside the moments; each panel its own `data-fx-seed`. No echo of the
   effect in the close, no pattern panel, no focal tile. `dotted-globe` only by name, for global
-  reach, as the effect; `duotone-grade` never on a client's photograph. If `pick` says nothing fits
+  reach, as the effect; `duotone-grade` stays off a client's photograph, which is left ungraded. If `pick` says nothing fits
   a slot, drop the slot.
 - A visual on `.ground-inverse` takes an id made for that kind (`--palette dark`).
 - Retired or renamed ids stay out of the page: `mesh-gradient` is `gradient-mesh`, `iridescent-foil` is
@@ -144,7 +144,7 @@ height) says; no page CSS; the scene's section stays one or two screens like eve
   cut by the right and bottom; a second piece (`cursor`, `notify`) only over a window's lower-right
   edge (`.at-over`), hidden from 1024 to 1279 and on a phone. Text and UI each take their own half.
 - **Card panels:** `cards.md` (the panel, the fragment on it, fades, the lit palettes, the loop).
-- **Text over an effect** only on its quiet part at 4.5:1 or more; a noise or fog ground holds
+- **Text over an effect** sits on its quiet part, so it reads at 4.5:1 or more; a noise or fog ground holds
   no content.
 - **Video** (tech, hero or `[data-visual]` only, as the effect or loop): muted, inline, poster
   first, a 6 to 12 s loop or a story that plays once and holds its last frame, a pause button,
@@ -163,11 +163,10 @@ height) says; no page CSS; the scene's section stays one or two screens like eve
   when large), about 1.5 megapixels, pixel ratio 1.5 at most; noise, particles and ray marching at
   half resolution and 30fps or less. A noise ground is one baked texture drifting on time; a caustic
   net is its flat floor net only.
-- Blend modes only for a job inside the effect (a glint), off text. Every kind skips the glass or frosted look:
-  a menu curtain is a flat 40% dim.
-- system.js mounts grounds (`ui.grounds`), and a page script leaves `fx.mountAll` alone. After any shader
-  change run `lint-glsl.mjs` in `assets/objects/_print-core` and `_scenes`: names avoid GLSL ES reserved
-  words (`flat`, `smooth`, `sample`, `filter`, `input`, `output`...) as a name; every WebGL piece
+- Blend modes serve a job inside the effect (a glint) and stay off text.
+- Leave `fx.mountAll` alone in page scripts, since system.js mounts the grounds (`ui.grounds`). After any shader
+  change run `lint-glsl.mjs` in `assets/objects/_print-core` and `_scenes`: keep GLSL ES reserved
+  words (`flat`, `smooth`, `sample`, `filter`, `input`, `output`...) out of names; every WebGL piece
   shows its still fallback when its shader fails. Speed: `perf.md`.
 
 ## Never
@@ -175,6 +174,7 @@ height) says; no page CSS; the scene's section stays one or two screens like eve
 - An effect, print, grain, gradient or WebGL on a page of kind other; an effect where a photograph
   belongs.
 - A print, dither, grade or filter over a photograph, on any kind.
+- The glass or frosted look, on every kind: a menu curtain is a flat 40% dim.
 - A live effect or a moving canvas inside a card; a card that animates on scroll.
 - A caption explaining a visual (credits go in the one footer line); blinking or random effects;
   violet or lavender.

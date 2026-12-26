@@ -22,7 +22,7 @@ section box, the grid and the hero frame; `assets/layout/` holds the heroes (`la
 ## 2. One section per screen
 
 **The judge tile.** The "shot" is the screen at scrollY = k x H (k x 900 at 1440x900, k x 844
-at 390x844). Every tile shows exactly one section, the hero included. Plan the page as a list of
+at 390x844). Every tile shows exactly one section, the hero included, so plan the page as a list of
 screens before building. `html { scroll-padding-top: 0; scroll-behavior: auto }`, so an anchor jump
 lands on a tile (the fixed header covers the top of the section's padding).
 
@@ -33,8 +33,8 @@ pills, back-to-top squares, badges, award strips or asks in a modal; nothing els
 **The section box.** `main > section` and `footer.closing` are `height: calc(var(--h,1) * 100svh)`,
 padded `--padt` above and `--padb + --bar` below; `--h` is 1 or 2. Under 640px non-hero sections use
 `100lvh` and `--hm` (set it when stacking makes the content taller). `.wrap` is a section's only
-in-flow child (`z-index: 1`); a layer sits beside it. Use that formula in CSS, at one or
-two screens: no `min-height` alone, no `dvh`, no third screen, no height set by script.
+in-flow child (`z-index: 1`); a layer sits beside it. Use that formula in CSS, so each section is
+exactly one or two screens: no `min-height` alone, no `dvh`, no third screen, no height set by script.
 
 ```html
 <section class="section" id="features" style="--h: 2"><div class="wrap"> the h2 first, then the content </div></section>
@@ -53,8 +53,8 @@ two screens: no `min-height` alone, no `dvh`, no third screen, no height set by 
 | over 1,608 | split |
 
 At 390 (`--padt` 96, `--padb` 48 plus the bar): one screen holds 464 to 700 - bar, two hold 1,268
-to 1,544 - bar; between, use `.g2m` or cut the phone copy. Split or cut a long feature grid; never
-shrink it.
+to 1,544 - bar; between, use `.g2m` or cut the phone copy. Split or cut a long feature grid and leave
+its size alone, since text keeps its size instead of shrinking to fit.
 
 **The tablet (640 to 1023; the judges hold it upright at 768x1024 and 820x1180).** There the box
 grows past its screens rather than overlap, so a section a little too tall pushes every later
@@ -75,7 +75,7 @@ fails a section that is not one or two screens at the tablet too (the default ru
   no second h2, starting `--padt` under the second screen's top, so the second tile looks like any
   other section. A total of 708 to 780 has no legal height: add or cut up to 72px.
 - **Top-aligned:** the one h2 is the first content, `--padt` (120, 96 on a phone) under the section
-  top, 48 under the header in the tile, like the hero's h1. Content sits at the top, never centred vertically, under that one h2 with no second h2.
+  top, 48 under the header in the tile, like the hero's h1. Content sits at the top (vertical centring is out), under that one h2 with no second h2.
 - **Fill** 0.55 or more; the gap to the next content is then 2 x padding at least (192px; 144 + bar
   on a phone). A short block is merged or given its picture, so the screen is filled.
   A quote, logo row, stat row or FAQ that alone holds under 495px (464 at 390) merges into the
@@ -104,8 +104,8 @@ fails a section that is not one or two screens at the tablet too (the default ru
   sub-line (`p.hero__lead`, layout.css), at most two buttons (a place one), and the picture. One plain claim, never a slogan;
   no caption under the picture, no second float card, no three button styles. The buttons sit above
   the fold at every width.
-- **The h1** first, top at y 120 (96 on a phone), at most three lines at every width, never
-  smaller than an h2 (28 to 60px on a phone). A notice line (one 14px line in the body face with a
+- **The h1** first, top at y 120 (96 on a phone), at most three lines at every width, at
+  least as large as an h2, as the type scale steps down by level (28 to 60px on a phone). A notice line (one 14px line in the body face with a
   number, 4.5:1: changed hours, a delivery cut-off) sits 16px above it; never a bar above the header.
 - **The picture ends inside the hero:** a layer behind the words, beside them in a split, or above
   or below them only if the whole hero ends by H - 24. A frame under the words ends by y 836 (about
@@ -117,10 +117,11 @@ fails a section that is not one or two screens at the tablet too (the default ru
   - a bleed: a photograph or ground filling its frame (`.frame--photo`, `object-fit: cover`), or a
     fragment in `.frame > .stage` cut by the frame's bottom through 96px or more of its rows under
     `.stage--fade-b`, the point (the comment, the button, the row worked on) above the fade.
-  Never a card, window or diff in a wrapper of your own whose lower edge the fold slices (in testing:
+  A card, window or diff in a wrapper of your own whose lower edge the fold slices fails (in testing:
   a 480x688 diff in `div.hero__art` lost its lower edge at 820, `fold-card` FAIL); never 1 to 95px
   of a box under the fold. Below 1024 `.at-over` pieces hide; give the main piece a `.fit` width
-  (it narrows), never a fixed one. Shoot 820x1180 and 768x1024 and read the first screen's foot.
+  (it narrows, where a fixed one would not). The judges hold the tablet at these sizes, so shoot 820x1180 and
+  768x1024 and read the first screen's foot.
 - **Docked strip:** software and product may dock one row under the hero's content (real customer
   logos with permission, a rating line the brief gives, or three facts), at most 96px, still, hidden
   on a phone unless it ends by H - 24 - bar. Service and place dock nothing.
@@ -131,7 +132,7 @@ fails a section that is not one or two screens at the tablet too (the default ru
   poster first, a pause button: the page's effect or loop) or a 3D hero (poster first, the canvas
   swapped in when ready). On other a film is a still that plays on a click. Never a slider or
   crossfade between screens or products, an entry gate, a loader or an entrance that hides words.
-- **Pictures in the hero are the work:** the client's product, place or work, never a colour field
+- **Pictures in the hero are the work:** the client's product, place or work, not a colour field
   or a mood.
 
 ### The eleven heroes
@@ -160,7 +161,7 @@ It prints the hero (its demo, numbers, and the moment, ground and effect ids tha
 other only the hero itself counts). Copy only its `<section class="hero …">` from
 `assets/layout/hero-<id>.html`: each file is a whole demo page, and its nav, other sections, footer
 and credit line (which names photographers, against `copy.md` Credits) never come with it;
-`hero-place.html`'s latte close-up is a demo, never the place hero. `word` and `statement` are
+`hero-place.html`'s latte close-up is a demo; the place hero is a photograph of the client's own place. `word` and `statement` are
 dealt only without a strong photograph.
 
 | id | composition at 1440 | at 390 | its motion |
@@ -192,19 +193,19 @@ once on load like every hero (`motion.md`, The hero's entrance); no moment in th
   to 552, its subject in the middle 640px), `--hgap: 40px`. Under it: the h1 at 48/53 on columns 1
   to 6 (x 120 to 708, y 592, at most three lines); from the split line (x 732) the sub-line at 20/30
   (the kind of place and where, with today's hours; at most two lines, 80 characters) and one filled
-  48px main-action button 24px under it. The row ends by about y 760, never past 836.
+  48px main-action button 24px under it. The row ends by about y 760, and by 836 at the latest.
 - A shop or bookshop may take a letterbox inside the column instead: 1200 x 504, 24px under the
   header (`--photo: 528px`).
 - 640 to 1023: the photograph at most 56vw tall, the words stacked under it, the hero ending by
   H - 24. 390: the photograph at least 390 x 292 (a phone crop, subject centred); with
   `data-phone-fill` on it (photos.mjs prints it with the 4:5 phone crop) it grows by whatever the
   words leave of the screen, to 390 x 488 at most (about 390 x 480 at 390x844), so the screen ends
-  on the button and never on an empty band; `--hgap` 24, the h1 at 32/37 (three lines at most), the
+  on the button rather than on an empty band; `--hgap` 24, the h1 at 32/37 (three lines at most), the
   sub-line at 18/28, one 342 x 48 button; the stack ends at H - 24 (the phone bar waits until the
   button has scrolled away; without script, H - 24 - bar).
 - The photograph is real and of this place in daylight: the room from the door, the counter with
   the machine, bread on shelves, the shopfront with customers, the workshop stand, an arrangement in
-  a real room, the best room or the house. Never a mood shot, scenery, a cut-out or a hazy file. The visit block is screen two, never inside the first.
+  a real room, the best room or the house. A mood shot, scenery, a cut-out or a hazy file fails that test. The visit block is screen two, never inside the first.
 
 ## 4. Equal edges and the grid
 
@@ -220,20 +221,20 @@ once on load like every hero (`motion.md`, The hero's entrance); no moment in th
   full `.wrap`. Card rows (6+6, 4+4+4, 3+3+3+3): the first card on the left line, the last on the
   right, all one height, every row full. Text inside a card or visual is not a page line.
 - **Two text lines:** the left line and the page's split line (the right column's start: k = 5, 6
-  or 7, x 623, 732 or 841; a place always 6/6 at 732). Pick the split pair before building and use
-  it on every split, the hero split, FAQ and visit included. Centred text moves left: the h1,
+  or 7, x 623, 732 or 841; a place always 6/6 at 732). So that text starts on these two lines, pick
+  the split pair before building and use it on every split, the hero split, FAQ and visit included. Centred text moves left: the h1,
   section heads, the close and pricing heads all start on the left line (the `centred` hero is the
   one exception, on the page axis). No centred or right-aligned block wider than half the `.wrap`.
-- **Splits:** text left, the visual right, top-aligned, on every split of the page: never mirrored,
-  never alternating. The h2 and its intro sit on the left line above the grid. A filled column is a
-  card and may pad its text 48px; text never sits inset in a bare column. Phone: text, then the
+- **Splits:** text left, the visual right, top-aligned, on every split of the page, so none is mirrored
+  or alternates. The h2 and its intro sit on the left line above the grid. A filled column is a
+  card and may pad its text 48px; text in a bare column stays flush on its line, not inset. Phone: text, then the
   visual, both 342.
 - **Pictures:** a photograph spans 0 to the viewport as a layer, or starts and ends on the column
   lines (628, 410, 302 wide; place 588, 384, 282), one ratio per row (4:5, 4:3, 3:2 or 1:1; a place
   4:5, 4:3, 1:1). No photograph taller than 708px outside the hero.
 - **Bleed:** full width only for layers: a section's photograph or ground behind its words
   (`img.layer`, `aria-hidden`, covering 90% or more of the section; the hero holds one layer).
-  Never out to one side only (except the heading or subject of a `data-move` section, below): a cut window is cut by its frame inside the `.wrap`. A picture wall
+  A bleed out to one side only fails `bleed-one-side` (except the heading or subject of a `data-move` section, below): a cut window is cut by its frame inside the `.wrap`. A picture wall
   is `.wall` (gap 0 or 2px), from line to line.
 - **Nothing** crosses a section edge, is cut off (no sliced heading, no ellipsis), staggered or
   peeking out behind another, and there is no dead space beside a short text. The one exception is
@@ -251,16 +252,16 @@ once on load like every hero (`motion.md`, The hero's entrance); no moment in th
   photographs, or the hero's stress test fails `hero-lines`), then `start.mjs css --page <kind>`. A `word` or
   `editorial` hero needs a face with a weight or width axis: deal with `--axis`. Every pairing a
   kind can be dealt, with its exact Google Fonts link: `start.mjs types --page <kind>`.
-  `library/type.json` is the one source of every face, weight, tracking and `--ly-scale`: keep the
+  `library/type.json` is the one source of every face, weight, tracking and `--ly-scale`, so keep the
   `:root` block as start.mjs prints it. (`assets/layout/fonts.html` reads type.json and shows every
   pairing; a hero demo's face is a specimen, not a source.) Load from Google
   Fonts with `display=swap`; a fallback face never shows (`font-load` warns a family that
   never loaded).
-- One family, or a display face plus a text face with fixed jobs; never three; at most four font
+- One family, or a display face plus a text face with fixed jobs, so no third; at most four font
   files. Never Inter, Roboto, Open Sans, Lato, Montserrat, Poppins, Space Grotesk, Plus Jakarta Sans
   or the system look.
 - **Weights:** headlines at `--display-weight`, as start.mjs prints it: 400 on product, service and
-  place, 500 on tech; size and tight tracking (-0.5% to -4.5% at 40px and up) carry them, never
+  place, 500 on tech; size and tight tracking (-0.5% to -4.5% at 40px and up) carry them in place of
   bold-and-big. Text 400 and 500 only (labels, buttons, today's row, strong). 600 is loaded for
   one thing, the nav mark's initial tile (`.mark--initial`); a static face (Instrument Serif) sets
   that tile in `var(--display-weight)`. Never 700 or 800 (the letters moment's own 700 aside). No

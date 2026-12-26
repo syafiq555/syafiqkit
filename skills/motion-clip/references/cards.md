@@ -1,6 +1,6 @@
 # Cards, no phone {#cards}
 
-A light product film built from floating UI cards on a gradient field: a headline that swaps, a card that holds the proof, one element that lifts out of one card and lands in the next, and a closer line with a pill. No device, no speech bubble. Built for two TikTok films (a payment-method answer and an FAQ answer), then generalised. The engine is `templates/cards/` (plain DOM and CSS, one pure `draw(t)`), and it runs on the same `render.mjs` as the phone proof (the two copies are byte-identical; keep them so).
+A light product film built from floating UI cards on a gradient field: a headline that swaps, a card that holds the proof, one element that lifts out of one card and lands in the next, and a closer line with a pill. No device, no speech bubble. Built for two TikTok films (a payment-method answer and an FAQ answer), then generalised. The engine is `templates/cards/` (plain DOM and CSS, one pure `draw(t)`), and it runs on the same `render.mjs` as the phone proof (the two copies are byte-identical, so an edit to one belongs in both).
 
 ## When to use it {#cards-when}
 
@@ -11,7 +11,7 @@ A light product film built from floating UI cards on a gradient field: a headlin
 | One idea in 3 to 5 numbered steps, drawn live on a board | whiteboard (📖 `whiteboard.md`) |
 | A launch or ad with real screens in a device frame, captions and a number scene | the main `film.html` story (SKILL.md §2) |
 
-Pick cards when the screen is not the point and a single element is: the proof is a row, a value, a button. Pick the phone proof when seeing the whole screen is part of the claim.
+Cards suit a claim whose point is one element rather than the screen: a row, a value, a button. When seeing the whole screen is part of the claim, that is the phone proof.
 
 ## The look {#cards-look}
 
@@ -32,15 +32,17 @@ Pick cards when the screen is not the point and a single element is: the proof i
 | Text under voice | A line enters no earlier than 0.15 s before its voice phrase and covers it. The check warns on a voice line with no text under it. |
 | First motion | By 1.5 s: a ring drawing on the hook card, a slide, a tap. |
 | Tap | A ring grows from the target's centre while the target presses to 0.97 and darkens for 0.15 s. |
-| Travelling element | Lifts out of its card at once, crosses over about 1.1 s while the headline fades through, and lands in the next card's slot, which pops once (8 percent). The two looks cross-fade inside it. It lands after the receiving card has finished entering. |
-| Scroll | A list scrolls so the row that matters sits above y 1260 before it is chosen. Rows below the fold are visible for at most a beat. |
+| Travelling element | Lifts out of its card at once, crosses over about 1.1 s while the headline fades through, and lands in the next card's slot, which pops once (8 percent). The two looks cross-fade inside it. It lands after the receiving card has finished entering. The headline fades through while it travels, so the viewer reads one continuous move, and the card holds about 1.5 s after the landing. |
+| Scroll | A list scrolls so the row that matters sits above y 1260 before it is chosen, and the less important rows run off the bottom edge as `tex`. Rows below the fold are visible for at most a beat; rows visible only for the first 0.3 s are acceptable, rows visible all film are not. |
 | Ending | The closer settles the last card 90 px lower; the pill enters 0.15 s after the closer line. |
 
 ## Wire it into a film {#cards-wire}
 
-1. Copy `templates/cards/` into the clip folder: `engine.js`, `film.css`, `film.html`, `render.mjs`, and `cards.story.js` saved as `story.js`. For sound, also copy `scripts/score.py` from this skill, and with a voice-over `scripts/voice.mjs` (plus `kokoro_tts.py` and `words.py` as the brief needs, after the voice setup SKILL.md § 2 points to: 📖 `voice-captions-backgrounds.md#local-tools`). A voice-over reaches the film as `voice: [{ file: 'assets/v/01.wav', at, text }]` in `story.js`: write one entry per line with a first guess for `at`, run `node render.mjs cues cues.json` then `node voice.mjs cues.json` (one wav per line, and it prints each line's spoken span), then move each `at` to the measured speech start and re-time the items to it. Put the logo and brand font files beside them too.
-2. Edit `story.js`: the `brand` block, the `css` string for what your cards hold, then the `items` and the events (`rings`, `taps`, `scrolls`, `travel`, `pulses`).
-3. Time it from the voice-over, then: `node render.mjs check` (0 warnings), `node render.mjs measure <settled times>` (exit 0), `node render.mjs stills ...` and look at them, then render. Sound follows the phone proof's order (📖 `phone-proof.md#wire`): `cues`, `score.py`, `loudnorm`, `AUDIO=score.wav node render.mjs video`, then `node render.mjs loudness <mp4>`.
+1. The clip folder holds its own copy of `templates/cards/`: `engine.js`, `film.css`, `film.html`, `render.mjs`, and `cards.story.js` saved as `story.js`, with the logo and brand font files beside them.
+   - Sound also needs `scripts/score.py` from this skill, and a voice-over `scripts/voice.mjs` (plus `kokoro_tts.py` and `words.py` as the brief needs, after the voice setup SKILL.md § 2 points to: 📖 `voice-captions-backgrounds.md#local-tools`).
+   - A voice-over reaches the film as `voice: [{ file: 'assets/v/01.wav', at, text }]` in `story.js`: one entry per line with a first guess for `at`, then `node render.mjs cues cues.json` and `node voice.mjs cues.json` (one wav per line, and it prints each line's spoken span), after which each `at` moves to the measured speech start and the items are re-timed to it.
+2. The film's own content is all in `story.js`: the `brand` block, the `css` string for what your cards hold, the `items` and the events (`rings`, `taps`, `scrolls`, `travel`, `pulses`).
+3. Timed from the voice-over, it is ready to render when `node render.mjs check` gives 0 warnings, `node render.mjs measure <settled times>` exits 0 and the pictures from `node render.mjs stills ...` look right. Sound follows the phone proof's order (📖 `phone-proof.md#wire`): `cues`, `score.py`, `loudnorm`, `AUDIO=score.wav node render.mjs video`, then `node render.mjs loudness <mp4>`.
 
 ## The data {#cards-data}
 
@@ -80,13 +82,11 @@ The check warns on: an exit that overlaps an entry by more than 0.05 s, an exit 
 
 ## Gotchas {#cards-gotchas}
 
-- **Redraw the proof rather than cropping it.** A crop of a real row at 28 px cap needed the row at about 1.05 times the capture's scale, wider than the 840 px card, which sliced the row's border and chevron. Redraw it in HTML with the real labels in the real order, demo values only, and say so in the notes. A real still is fine as a held picture (a card holding an `img`), with redrawn text carrying the words on screen.
-- **A real still cut to a redrawn card:** make the redrawn card's boxes the same size as the still's fields and cut in one frame, so no label shows twice. Fade the real block you leave out below the button so the button stays above y 1260.
-- **Keep the proof above y 1260.** Scroll a list so the chosen row sits above it, and let the less important rows run off the bottom edge as `tex`. Rows visible only for the first 0.3 s are acceptable; rows visible all film are not.
+- **The proof is redrawn rather than cropped.** A crop of a real row at a 28 px cap needed about 1.05 times the capture's scale, wider than the 840 px card, and sliced its border and chevron. The redraw is HTML with the real labels in the real order, demo values only; say so in the notes. A real still is fine as a held picture (a card holding an `img`), with redrawn text carrying the words on screen.
+- **A real still cut to a redrawn card:** with the redrawn boxes the same size as the still's fields and the cut made in one frame, no label shows twice. A real block you leave out below the button fades away, so the button stays above y 1260.
 - **Muted is a contrast, not a fade.** `texInk` about 5.5:1 against white keeps a quiet row readable on a phone in sunlight; a 50 percent opacity block is picture and carries no measured text.
-- **The landing needs room.** The traveller lands after the receiving card has finished entering, and the headline's fade-through runs while it travels, so the viewer reads one continuous move. Hold the card for about 1.5 s after the landing.
 - **A drawn device is not a product screen.** A toggle or switch drawn only to show "turned on" is a device: say so in the notes and present it as a drawn device, since it is not the settings page.
-- **Entry timings differ from the phone proof** (0.3 s and 12 to 14 px against 0.22 s and 8 px; exits 0.15 s against 0.10 s). The heaviest entry may settle from a 0.92 scale (`from: 0.92`). Keep one set per film, since the two differ.
+- **Entry timings differ from the phone proof** (0.3 s and 12 to 14 px against 0.22 s and 8 px; exits 0.15 s against 0.10 s). The heaviest entry may settle from a 0.92 scale (`from: 0.92`). A film holds one set, since the two differ.
 - **The engine measures on its first frame**, so edits to `story.js` show on a fresh page load.
 - **No phone, no sway, no loops.** Only a card and the ground sit in y 1260 to 1920. Text a viewer must read stays above 1260, cards included.
 - **Names.** The engine global is `CARDFILM`, the story global `CARDS`: two files that share one global overwrite each other and the page fails with "start is not a function".

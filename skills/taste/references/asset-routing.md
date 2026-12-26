@@ -1,6 +1,6 @@
 # Asset routing
 
-The "What serves which page" table from `SKILL.md` section 3; `SKILL.md` points here. Open the reference of every asset family the page uses before building it.
+The "What serves which page" table from `SKILL.md` section 3. Open the reference of every asset family the page uses before building it.
 
 | Need | Asset | Software, gaming | Hardware | Product, service | Place | Reference |
 |---|---|---|---|---|---|---|

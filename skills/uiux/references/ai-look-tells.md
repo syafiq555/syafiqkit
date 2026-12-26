@@ -2,7 +2,7 @@
 
 Read this when a design feels competent and forgettable, or when reviewing a screen for "does this look defaulted". Examples, not an exhaustive ban list; the real test is the `## Five questions` section below. A tell that survives it because the audience and job asked for it is not a defect.
 
-Each tell is common because it is the statistically safest answer to "make this look designed". That is also why a reader recognises it at a glance and stops trusting the page.
+Each tell is the statistically safest answer to "make this look designed", which is why a reader spots it at a glance and stops trusting the page.
 
 | Tell | Why it reads as default | Ask instead |
 |---|---|---|
@@ -32,15 +32,15 @@ Five questions test whether something was shaped or defaulted: **Swap** the type
 
 ## Using the list
 
-In a critique (`critique-mode.md`) a hit is a prompt to ask the right-hand question, not a finding by itself. In a build, check your own diff for the tells before showing it, the way you check it for raw colour values; the mechanical ones grep: `git diff HEAD -- <frontend paths> | grep -niE '^\+.*(font-(weight: ?)?(800|900|extrabold|black)|uppercase|tracking-(wide|wider|widest)|letter-spacing|transition-all|hover:scale|#(000000|ffffff|000|fff)([0-9a-f]{2})?\b|indigo-500|bg-clip-text|rounded-full)'`, and each hit is fixed or kept per the two weights below. Two or three together on one screen is the signal that nothing on it was shaped by the audience.
+In a critique (`critique-mode.md`) a hit is a prompt to ask the right-hand question, not a finding by itself. In a build, check your own diff for the tells before showing it, as for raw colour values, so the reader isn't the first to spot one; the mechanical ones grep: `git diff HEAD -- <frontend paths> | grep -niE '^\+.*(font-(weight: ?)?(800|900|extrabold|black)|uppercase|tracking-(wide|wider|widest)|letter-spacing|transition-all|hover:scale|#(000000|ffffff|000|fff)([0-9a-f]{2})?\b|indigo-500|bg-clip-text|rounded-full)'`, and the two weights below say whether to fix each hit or keep it. Two or three together on one screen is the signal that nothing on it was shaped by the audience.
 
-**Two weights of tell.** Some are never right on a shipped screen: purple-to-blue or cyan-on-dark gradients, gradient text, cards inside cards, raw `#000`/`#fff` outside the tokens. Fix those. The rest are model defaults; one may stay with a one-line reason the audience or job asked for it. Three or more kept on one product is a house style: put it in the design doc, not in waivers.
+**Two weights of tell.** Some have no good case on a shipped screen, so fix them: purple-to-blue or cyan-on-dark gradients, gradient text, cards inside cards, raw `#000`/`#fff` outside the tokens. The rest are model defaults; one may stay with a one-line reason the audience or job asked for it. Three or more kept on one product is a house style, which belongs in the design doc, where the next session reads it, rather than in waivers.
 
 Adapted from the anti-pattern lists in impeccable (Apache-2.0, `github.com/pbakaus/impeccable`), taste-skill (MIT, `github.com/Leonxlnx/taste-skill`), Hallmark's gates (MIT, `github.com/Nutlope/hallmark`) and unslop's signs of slop (by Damir Sokolovsky, CC BY 4.0, `github.com/heydamir/unslop`), restated in our own terms and reframed as questions.
 
 ## Naming a direction before the fix {#direction}
 
-Cleaning tells off a screen leaves the template look underneath: grey page, Inter, white text, the brand colour on one button. A redesign names its direction first, in five short lines, before any pass:
+Cleaning tells off a screen leaves the template look underneath: grey page, Inter, white text, the brand colour on one button. So in a redesign, name the direction in five short lines ahead of any pass:
 
 - **Product**: what it does and for whom, in its own nouns.
 - **Character**: two or three words for how it should feel. Pick words that fit this product alone, since clean, modern, sleek, minimal and premium describe every template.
@@ -67,6 +67,6 @@ When you recognise one, ask what your audience, subject and job would choose ins
 
 Matching the app fights being distinctive: unchecked, it inherits templated defaults, and "be distinctive" alone produces a page that matches nothing. Core workflow pages can stand out; sidebars, modals and settings inherit. A brief that pins a direction (brand refresh, new component system) makes consistency win.
 
-Without neighbours to anchor against, ask whether the screen was shaped by its audience, subject and job or defaulted (`#stock-looks` above). A screen called boring, plain, flat, busy or default, or one with "no focal point", gets the move for that complaint (`composition-moves.md`, read before choosing; a vague "meh" is diagnosed from the blur captures first).
+Without neighbours to anchor against, check the screen with the stock-look question (`#stock-looks` above), whether it was shaped by its audience, subject and job or defaulted. A screen called boring, plain, flat, busy or default, or one with "no focal point", gets the move for that complaint (read `composition-moves.md` before choosing, and for a vague "meh" diagnose from the blur captures first).
 
 Adapted from `frontend-design` skill (Apache-2.0) and `superdesign` skill (MIT).

@@ -1,4 +1,4 @@
-Typography carries information, hierarchy, and voice. Improve it inside the established visual world; do not replace the identity unless the user asked to.
+Typography carries information, hierarchy, and voice. Improve it inside the established visual world, keeping the identity unless the user asked for a new one.
 
 ---
 
@@ -12,7 +12,7 @@ If typography replacement would create a new identity, route through [new-work.m
 
 ## Two isolated assessments
 
-When a sub-agent tool is available and permitted, run these independently; otherwise run them yourself in this order. Do not let detector findings anchor the design assessment.
+When a sub-agent tool is available and permitted, run these independently; otherwise run them yourself in this order. Keep detector findings from anchoring the design assessment.
 
 1. **Typographic assessment:** inspect representative pages and styles. Answer every question below with a file, selector, or computed value:
    - **Authority and fit:** Which faces, weights, and roles are established? Do they fit the product and selected world, or are they unexamined defaults? Is every family necessary?
@@ -54,7 +54,7 @@ Use the fewest roles and families that make the hierarchy unmistakable. Combine 
 - Preserve browser zoom, user font settings, Dynamic Type, and platform text scaling.
 - Use paragraph spacing or first-line indentation as the primary paragraph rhythm; combining both usually double-marks the boundary.
 
-Do not make type decorative at the expense of comprehension, or introduce a second family without a clear role it alone can perform.
+Put comprehension ahead of decorative type, and let a second family in for a clear role only it can perform.
 
 ## Line breaks
 
@@ -81,7 +81,7 @@ After Matthew Butterick's *Practical Typography*, paraphrased; where his numbers
 - Zoom, text scaling, focus, contrast, and reduced viewport paths remain usable.
 - The final mechanical scan has no unexplained findings.
 
-Answer each item with rendered or source evidence, then rerun the scan. Do not substitute a bare “yes” for verification.
+Answer each item with rendered or source evidence (a bare “yes” is not verification), then rerun the scan.
 
 When the hierarchy holds, hand off to `/impeccable polish`.
 

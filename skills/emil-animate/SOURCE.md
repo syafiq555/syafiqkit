@@ -15,6 +15,8 @@ Vendored from emilkowalski/skills by Emil Kowalski: https://github.com/emilkowal
 - Beyond the lines above, none were edited by hand; no `diff -r` against the upstream commit was run for these 27/11/2026 changes.
 - 13/12/2026, local addition, not upstream: `SKILL.md` gains one bold "Step 0" paragraph right under the title, above § Initial Response: given a task, the reply to the skill loading is one `Goal: for [who], so they [feel or understand]: [the motion]` line before the next tool call, and a vague ask gets three feels shown as short clips, pointing at syafiqkit's `../_shared/references/design-intake.md`. Re-apply on a re-copy.
 - 22/12/2026 (refresh-instructions): the body prose was reworded reason-first, with narration condensed and negated commands rewritten as the outcome wanted plus its reason; headings, line order, tables, values and links are unchanged, so a three-way merge against `upstream/SKILL.upstream.md` still aligns. Re-apply the rewording on a re-copy.
+- 26/12/2026, local addition, not upstream: `SKILL.md` § 5. Easing and duration gains one paragraph on shipping a fixed-path spring as CSS `linear()` (MDN, Baseline December 2023; linear() easing generator).
+- 26/12/2026 (refresh-instructions): the "Also check **function**" paragraph moved from § 2 to the end of § 1. Reworded in `SKILL.md`: Step 0, § Initial Response, Hard Rules 2 to 4 (rule 3's Tell merged into the rule), Steps 1, 3, 4 and Output (the "Ships with the animation, every time" line in Step 7 removed, Hard Rule 4 holds it). Reworded in `RECIPES.md`: intro, Button press, Dropdown, Toast, Tab indicator, Stagger, Scroll reveal, Shake, Theme switch, Masking a crossfade. Re-apply on a re-copy.
 
 ## Updating
 

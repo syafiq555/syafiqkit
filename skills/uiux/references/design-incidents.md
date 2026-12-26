@@ -1,6 +1,6 @@
 # Measured design incidents
 
-The evidence behind rules in `SKILL.md`. Read the one matching the rule you are applying.
+The evidence behind rules in `SKILL.md`. Each entry backs its own rule, so the one matching the rule you are applying is the one to read.
 
 ## A one-word theme is a direction, not a costume
 
@@ -20,7 +20,7 @@ Placeholders that ship silently: initials in a circle, an emoji, a generic icon-
 
 ## A reused component carries its audience
 
-A form written for the account holder ("your bank", a decorative preview, reassurance banners, its own lone button) is wrong in a staff modal, even though it compiles, renders and has the right fields. Judge reuse by who reads it and what contains it, not by shared fields.
+A form written for the account holder ("your bank", a decorative preview, reassurance banners, its own lone button) is wrong in a staff modal, even though it compiles, renders and has the right fields. So judge reuse by who reads it and what contains it, since shared fields say nothing about either.
 
 ## Research that never reached a case study
 
@@ -40,7 +40,7 @@ Measured 2026-10-22: a category-picker proposal cited only the app's own compone
 
 ## The stale slider reads as a bug
 
-An image slider kept the previous photo until the next one loaded, and users reported it as broken. Show a pending state in its place, at the final size.
+An image slider kept the previous photo until the next one loaded, and users reported it as broken, so show a pending state in its place, at the final size.
 
 ## Same-domain research only
 

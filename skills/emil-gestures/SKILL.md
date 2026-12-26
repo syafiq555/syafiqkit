@@ -8,21 +8,19 @@ description: >
 
 # Gesture-Driven UI
 
-**Step 0, given a task: your reply to this skill loading, before your next tool call (even if you already read the code), is one line of text, `Goal: for [who uses it], so they [feel or do]: [the gesture]`, then start.** A vague ask ("make the drawer feel nicer") then gets three feels to pick from, shown as short clips of the same gesture (see `../_shared/references/design-intake.md`); the finished gesture answers to that line.
+**Step 0, given a task: your reply to this skill loading, before your next tool call (even if you already read the code), is one line of text, `Goal: for [who uses it], so they [feel or do]: [the gesture]`, then start.** A few words often undersell what the person wants, and the line shows what you took them to mean. A vague ask ("make the drawer feel nicer") then gets three feels to pick from, shown as short clips of the same gesture (see `../_shared/references/design-intake.md`); the finished gesture answers to that line.
 
 A gesture is direct manipulation: while the finger is down, the UI is the finger; the moment it lifts, physics takes over.
 
 ## First decision: build it, or use a solution that exists?
 
-Doing a drawer gesture *right* means momentum-based dragging, overlay opacity matched to drag progress, velocity-aware dismissal, focus trapping, and Escape-to-close. That is weeks of edge cases, not an afternoon. **For a bottom sheet / drawer, default to [Vaul](https://vaul.emilkowal.ski/)** — it exists precisely because this is hard to hand-roll. Hand-build the gesture only when no library covers the interaction (custom swipe cards, bespoke drag interactions). When unsure, read `../emil-design-eng/references/pick-ui-library.md`. **The headless library the project already uses may cover the drawer, so look there before adding Vaul**: Base UI (1.9+) ships its own swipeable `Drawer`, so a project on it needs no second library.
+Doing a drawer gesture *right* means momentum-based dragging, overlay opacity matched to drag progress, velocity-aware dismissal, focus trapping, and Escape-to-close. That is weeks of edge cases, not an afternoon, so a bottom sheet or drawer is best taken from a library. The headless library the project already uses may cover it, so look there first: Base UI (1.9+) ships its own swipeable `Drawer`, so a project on it needs no second library. Where that library has no drawer, or the project has no such library, default to [Vaul](https://vaul.emilkowal.ski/), which exists precisely because this is hard to hand-roll. Hand-building pays off where no library covers the interaction (custom swipe cards, bespoke drag interactions). When unsure, read `../emil-design-eng/references/pick-ui-library.md`.
 
-**A drawer library moves the panel itself while it is dragged.** Base UI's `Drawer.Popup` writes the drag offset as an inline transform. It also publishes `--drawer-swipe-movement-*` and `--drawer-swipe-progress`, and those are for *linked* values (the overlay's opacity), not for moving the panel. CSS that also translates the popup by `--drawer-swipe-movement-y` moves it twice as far as the finger. The doubled distance reads as "not smooth", while frame times look perfect. Your CSS owns the enter and exit offset and the settle transition (with `[data-swiping]` at 0ms), and leaves the track to the library. **Eyeballing misses a doubled track, so measure the track phase**: send a scripted touch swipe (CDP `Input.dispatchTouchEvent`) and compare each finger step with the panel's `getBoundingClientRect().top`. 1:1 after the library's start threshold is the pass. **Tell: your drawer CSS reads a `--*-swipe-movement` variable on the element the library drags.**
-
-A sheet that shows a drag handle promises the gesture. Users try to drag a visible handle, so a sheet with one gets the swipe, or loses the handle.
+**A drawer library moves the panel itself while it is dragged.** Base UI's `Drawer.Popup` writes the drag offset as an inline transform. It also publishes `--drawer-swipe-movement-*` and `--drawer-swipe-progress`, and those are for *linked* values (the overlay's opacity), not for moving the panel. CSS that also translates the popup by `--drawer-swipe-movement-y` moves it twice as far as the finger. The doubled distance reads as "not smooth", while frame times look perfect. Leave the track to the library and let your CSS own the enter and exit offset and the settle transition (with `[data-swiping]` at 0ms). Eyeballing misses a doubled track, so measure it with a scripted touch swipe (CDP `Input.dispatchTouchEvent`): it passes when each finger step matches the panel's `getBoundingClientRect().top` 1:1 after the library's start threshold. **Tell: your drawer CSS reads a `--*-swipe-movement` variable on the element the library drags.**
 
 ## The two phases of every gesture
 
-Mixing the phases up is the #1 cause of gestures that feel wrong, so each gesture you build gets walked through this split.
+Mixing the phases up is the #1 cause of gestures that feel wrong, so split each gesture you build this way.
 
 ```
 Is the pointer currently down?
@@ -35,17 +33,17 @@ Is the pointer currently down?
 
 ### Track phase rules
 
-- **1:1 means 1:1.** Drive position from a `useMotionValue` (or direct `transform` writes): a spring or transition during tracking makes the element trail the finger and feel disconnected, like dragging something through syrup.
-- **Write `transform` directly on the dragged element.** A CSS variable updated on a parent to move children is inherited, so every change recalculates styles for all descendants. This bug made Vaul's drag laggy past ~20 list items; setting `transform` on the element fixed it.
-- **Keep React state out of the move event.** A re-render every pointermove drops frames, while motion values and direct style writes bypass the render cycle.
-- **Rubber-band at the edges.** Dragging past a boundary should move the element a fraction of the distance (Motion: `dragElastic` ≈ 0.2), not stop dead — hard stops feel like hitting a wall; resistance communicates "there's nothing further" physically.
+- A spring or transition during tracking makes the element trail the finger and feel disconnected, so drive position from a `useMotionValue` (or direct `transform` writes).
+- Put the `transform` on the dragged element itself. A CSS variable updated on a parent to move children is inherited, so every change recalculates styles for all descendants. This bug made Vaul's drag laggy past ~20 list items; setting `transform` on the element fixed it.
+- A re-render every pointermove drops frames, so move through motion values or direct style writes, which bypass the render cycle, rather than React state.
+- Past a boundary, rubber-band: the element moves a fraction of the distance (Motion: `dragElastic` ≈ 0.2). A hard stop feels like hitting a wall, while resistance communicates "there's nothing further" physically.
 
 ### Release phase rules
 
-- **Custom drags finish with a spring, seeded with the gesture's velocity.** The element should leave the finger at the speed it was moving. A fixed-duration ease here makes every fling land identically, which reads as fake.
-- **Dismiss on distance OR velocity.** Passing a distance threshold (~40–50% of travel) dismisses, but so does a fast flick over a short distance. In Motion, read both from `onDragEnd`'s `info.offset` and `info.velocity`. Distance-only thresholds make flicks feel ignored.
-- **Bounce belongs at the end of a drag.** A drag applies force — like throwing a ball at a wall — so a slight bounce on release feels physical. The same element closed by a button press gets **zero** bounce: no force was applied. Keep bounce at 0.1–0.3, and remember bounce scales inversely with element size (smaller elements need more bounce to read the same).
-- **Snap-back is fast.** If the gesture doesn't pass the threshold, return quickly with the spring — a slow snap-back feels like the UI is disagreeing with the user in slow motion.
+- The element leaves the finger at the speed it was moving, so finish a custom drag with a spring seeded with the gesture's velocity. A fixed-duration ease here makes every fling land identically, which reads as fake.
+- Distance or velocity can each dismiss: passing a distance threshold (~40–50% of travel) does, and so does a fast flick over a short distance, since distance-only thresholds make flicks feel ignored. In Motion, both come from `onDragEnd`'s `info.offset` and `info.velocity`.
+- Bounce belongs at the end of a drag. A drag applies force, like throwing a ball at a wall, so a slight bounce on release feels physical. The same element closed by a button press gets zero bounce, since no force was applied. Bounce sits at 0.1–0.3 and scales inversely with element size (smaller elements need more bounce to read the same).
+- A gesture that doesn't pass the threshold springs back quickly, since a slow snap-back feels like the UI is disagreeing with the user in slow motion.
 
 ## Interruptibility is non-negotiable
 
@@ -97,7 +95,9 @@ Mark interactive children with `data-vaul-no-drag` so pressing a button inside t
 
 ## Spatial consistency
 
-**An element dismisses in the direction it entered.** Sonner's toast slides up from the bottom, so swipe-down dismisses it — enter and exit share one axis, which is what makes the gesture feel discoverable and intuitive without instruction. A gesture that dismisses along an axis the element never moved on has to be learned; one that reverses the entrance is *felt*.
+An element dismisses in the direction it entered. Sonner's toast slides up from the bottom, so swipe-down dismisses it: enter and exit share one axis, which is what makes the gesture feel discoverable and intuitive without instruction. A gesture that dismisses along an axis the element never moved on has to be learned; one that reverses the entrance is *felt*.
+
+A sheet that shows a drag handle promises the gesture. Users try to drag a visible handle, so give such a sheet the swipe, or drop the handle.
 
 ## Hold gestures are asymmetric
 
@@ -105,12 +105,12 @@ Hold-to-delete and similar press-and-hold interactions use **`linear`** during t
 
 ## Touch checklist
 
-Run through this for every gesture you ship:
+A gesture is ready to ship when it holds up on these:
 
-- **Test on a real phone** — hit the dev server by local IP. Trackpad simulation lies about touch, and a 60Hz desktop monitor hides opacity-transition roughness that a 120Hz phone shows.
-- **Hit targets ≥ 44×44px.** Enlarge small visual targets with an invisible `::before` hitbox instead of growing the layout.
-- **`touch-action`** on the drag axis (`touch-action: pan-x` for a vertical drag, etc.) so the browser doesn't fight the gesture with native scrolling.
-- **Gate hover effects** behind `@media (hover: hover) and (pointer: fine)` — touch fires phantom hovers on tap.
+- A real phone, reaching the dev server by local IP. Trackpad simulation lies about touch, and a 60Hz desktop monitor hides opacity-transition roughness that a 120Hz phone shows.
+- Hit targets ≥ 44×44px; an invisible `::before` hitbox enlarges a small visual target without growing the layout.
+- `touch-action` set for the drag axis (`touch-action: pan-x` for a vertical drag, etc.), so the browser doesn't fight the gesture with native scrolling.
+- Hover effects behind `@media (hover: hover) and (pointer: fine)`, since touch fires phantom hovers on tap.
 
 ## Reduced motion
 

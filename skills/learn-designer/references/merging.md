@@ -4,22 +4,22 @@ The recipe (`../../uiux/references/redesign-recipe.md`) is one playbook that `ui
 
 ## Where the merge lands {#where}
 
-Make the merge only in the recipe set (§ Adding a designer):
+The merge belongs in the recipe set (§ Adding a designer):
 
 - a designer who already has a `redesign-examples-<name>.md` stays in it;
 - others go in `redesign-examples.md`, or in a new file of their own when they would take it past 40 KB.
 
-`uiux/SKILL.md` already sends every pass to the recipe set and has almost no room left: a designer's name or a new rule there is unneeded and breaches its size ceiling. The headless test of 09/12/2026 added "name Mahsa's or Johnathan's block" there, which this line exists to stop.
+`uiux/SKILL.md` already sends every pass to the recipe set and has almost no room left, so a designer's name or a new rule there adds nothing and breaches its size ceiling (the headless test of 09/12/2026 added "name Mahsa's or Johnathan's block" there, which is why this is written down).
 
-Check whose copy you are editing first:
+Which copy you are editing decides whether the merge survives:
 
 - A **source checkout** is a git repository whose root holds `.claude-plugin/plugin.json` naming `syafiqkit`. When the current folder is one, edit its recipe, even if the skill itself loaded from the cache (the plugin owner's machine installs from a copy of its own checkout).
 - An **installed copy** is the other case: its path contains `plugins/cache/`. The next `claude plugin update` replaces the recipe there, losing an in-place merge without a word. Instead:
   - write the drafted recipe edits and the catalogue to `learn-designer-<handle>.md` in the current folder (SKILL.md step 8);
-  - offer to open an issue or pull request on `syafiq555/syafiqkit` carrying those written blocks as edits to the `skills/uiux/references/redesign-*.md` files, never the images;
+  - offer to open an issue or pull request on `syafiq555/syafiqkit` carrying those written blocks as edits to the `skills/uiux/references/redesign-*.md` files, never the images, which the public repo would publish;
   - the version bump and CHANGELOG are the maintainer's.
 
-A new recipe section about public pages is invisible to `taste`, which takes those requests from `uiux`: `taste/SKILL.md` step 1 must name it, as it does § Give it its own identity (11/12/2026: a fresh headless run missed the section until it did).
+`taste` takes public-page requests from `uiux`, so a new recipe section about public pages stays invisible to it until `taste/SKILL.md` step 1 names it, as it does § Give it its own identity (11/12/2026: a fresh headless run missed the section until it did).
 
 ## Sorting each recurring move {#sorting}
 
@@ -32,16 +32,11 @@ A move is recurring when it shows in two or more of the designer's redesigns; on
 | New, and no step owns it | Add a step only if it applies to most screens; otherwise it stays an example-level move inside its blocks |
 | A clash with an existing move | Keep both as a scenario choice (below) |
 
-**Put what a reader needs early.** A headless `uiux` run on 09/12/2026 read only the recipe's first 70 lines (the lookup table and the steps) and never reached the blocks or the look sections, yet acted on what those lines said. So:
-
-- a new designer's move that must change behaviour goes into a step row or a scenario line;
-- a check that must run goes into the sentence above the steps table.
-
-The blocks and look sections hold the detail a reader opens on purpose.
+**Put what a reader needs early,** because a headless `uiux` run on 09/12/2026 read only the recipe's first 70 lines (the lookup table and the steps) and never reached the blocks or the look sections, yet acted on what those lines said. A move meant to change behaviour therefore belongs in a step row or a scenario line, and a check meant to run in the sentence above the steps table. The blocks and look sections hold the detail a reader opens on purpose.
 
 ## Scenario choices {#clashes}
 
-Check a new move against more than the recipe: `../../uiux/app-kit/references/app-screens.md` (tables, cards, dark colours) and `../../emil-animate/SKILL.md` (durations) also bind a screen. Where a new move disagrees with them, it loses: say so in the block.
+Check a new move against more than the recipe: `../../uiux/app-kit/references/app-screens.md` (tables, cards, dark colours) and `../../emil-animate/SKILL.md` (durations) bind a screen too, so a new move that disagrees with them loses, and its block says so.
 
 A clash is two moves that cannot both apply to one screen, for example:
 
@@ -55,7 +50,7 @@ Write it where the existing move lives, as a line under the step it concerns:
 <designer B>'s <move> for <screen type> where <job> (<example>).
 ```
 
-Name the screen and job from the posts themselves, not from taste. If the posts don't separate them (both designers used their move on the same kind of screen), say so and offer both as options to the user on that screen, the way § Find your example already handles two disagreeing blocks.
+Take the screen and job from the posts themselves, so the choice rests on what the designers did rather than on your taste. If the posts don't separate them (both designers used their move on the same kind of screen), say so and offer both as options to the user on that screen, the way § Find your example already handles two disagreeing blocks.
 
 ## Adding a designer to a shared recipe {#first-merge}
 
@@ -78,9 +73,9 @@ A new designer adds:
 - a showing paragraph and a sources bullet in the sources file;
 - their name in every block heading.
 
-Then check that `grep -c '{#' redesign-*.md` is no lower afterwards.
+The merge has kept every block anchor when `grep -c '{#' redesign-*.md` is no lower afterwards.
 
-Places that name the designers by hand and must be updated too:
+These places name the designers by hand, so each stays stale until it names the new one:
 
 - the recipe's opening line;
 - § Find your example's opening paragraph (which designer phone and desktop screens start from, and which examples file an "<Designer>" name opens);
@@ -92,7 +87,7 @@ Places that name the designers by hand and must be updated too:
 
 ## Lookup rows {#lookup}
 
-Each new block joins § Find your example's table: add it to an existing row whose screen and job match, or add a row. Admin rows get a new block only when its admin reading is real. Name it in the table as `<Designer> <words from its heading>` ("Ariakit sidebar gaps" for "Side menu fix: Ariakit's sidebar gaps"), so a grep for those words opens the block.
+Each new block joins § Find your example's table: add it to an existing row whose screen and job match, or add a row. An admin row is for blocks whose admin reading is real. Name it in the table as `<Designer> <words from its heading>` ("Ariakit sidebar gaps" for "Side menu fix: Ariakit's sidebar gaps"), so a grep for those words opens the block.
 
 ## Look and tokens {#look}
 

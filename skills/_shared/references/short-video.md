@@ -9,8 +9,8 @@ The craft comes from two creators' feeds (viralish, tudormorari.ai), read 24/12/
 Write three openings and keep the one that passes all four checks:
 
 1. **The duh test.** If the viewer could answer "duh", the line states what they already believe. "Successful people protect their investments" fails; "this $20 piece of silk could save you $20,000" passes, because it has a specific stake and leaves the product unnamed.
-2. **A feeling and one question.** Worry, surprise, hope or recognition, plus one thing the viewer now wants answered. The line, the picture or the first frame can carry either. Aim for the middle: name the concrete thing and hold back one piece. Across 8,977 headline tests a more concrete line won when the others were vague and lost when they were already very concrete (https://pmc.ncbi.nlm.nih.gov/articles/PMC11704130/, 2024; headlines, not video).
-3. **The first three seconds, described as a picture.** "How to pass the slope test" describes the ending. "The car rolls back and the pole is right behind it" describes the opening. Then ask what is seen in the next three seconds, and the next, and cut any stretch nobody would care about.
+2. **A feeling and one question.** Worry, surprise, hope or recognition, plus one thing the viewer now wants answered. The line, the picture or the first frame can carry either. Aim for the middle: name the concrete thing and hold back one piece. Across 8,977 headline tests a more concrete line won when the others were vague and lost when they were already very concrete (https://pmc.ncbi.nlm.nih.gov/articles/PMC11704130/, 2024, older; headlines, not video).
+3. **The first three seconds, described as a picture.** "How to pass the slope test" describes the ending. "The car rolls back and the pole is right behind it" describes the opening. Keep asking what is seen in each next three seconds, and cut any stretch nobody would care about.
 4. **Clear with the sound off.** The on-screen line and the first spoken line say the same thing, and the on-screen line can give the viewer a job ("watch the left mirror").
 
 A fact people cannot see (weight, price, how hard it is) goes on screen as a label or prop, so the film starts inside the action instead of with an introduction.
@@ -19,25 +19,35 @@ A fact people cannot see (weight, price, how hard it is) goes on screen as a lab
 
 **What holds the middle** is a visible risk: show early what could go wrong and to whom, then make the viewer wait to see. In a lesson the honest version is the learner's own risk (the line, the pole, the clock).
 
-**The close** is one next step. A single step is clearer to show and to count; that more choices always drive people away is not proven (50 experiments, average effect near zero: https://econpapers.repec.org/RePEc:oup:jconrs:v:37:y:2010:i:3:p:409-425).
+**The close** is one next step. A single step is clearer to show and to count; that more choices always drive people away is not proven (50 experiments, average effect near zero: https://econpapers.repec.org/RePEc:oup:jconrs:v:37:y:2010:i:3:p:409-425, 2010, older).
+
+## Shapes to try {#shapes}
+
+Options seen in one creator's Malay explainers (@himpunanceritalawak.com, 13/11 to 12/12/2026), untested by anyone else; the view counts are the creator's claim.
+
+- **Open:** voice the viewer's wrong guess, then flip it with one physical fact after a short beat. Or ask a question comparing two like things and answer with a different subject ("not the train, the road"). Or, within five seconds of an unfamiliar object, put the viewer in a specific, slightly embarrassing moment with it.
+- **Middle:** name the clever workarounds the viewer would try and knock each down with its mechanism. Show the easy form of a task, then the hard step that picture left out. Show both wrong extremes with their visible results, then one steady rule. Number the mistakes, each with a bright tag, and hold "why this exists" until after the list. After explaining a hidden cause, replay the failure with the quick fix in it. Reveal a cutaway one labelled part at a time and end on a cost the viewer can count.
+- **Close:** return to the opening image with a new meaning, or end a comparison on one before-and-after pair naming who now does the work. Either can sit with the one next step.
 
 ## Rules to check before posting {#rules}
 
-Read 24/12/2026. Platforms change these, so reopen the page when a post depends on one.
+Read 24/12/2026, the later additions 26/12/2026. Platforms change these, so reopen the page when a post depends on one.
 
 | Check | Rule |
 |---|---|
-| "Comment WORD and I'll send it" | Meta bans "requiring or claiming that users are required to engage with content (e.g., liking, sharing) before they are able to view or interact with promised content" (https://transparency.meta.com/policies/community-standards/spam/). The same page's like-gating line covers "likes, shares, follows, or any other public-facing form of engagement", and a comment is public. Many creators do it anyway; a client's account does not take that risk. Instead put the thing in the post, or say where to get it ("WhatsApp us, the number is in the profile"). Inviting a real answer ("A, B or C?") gates nothing |
-| AI label on Facebook, Instagram, Threads | Meta "may require" it, with possible penalties, for photorealistic AI pictures or video **and for realistic-sounding AI audio, an AI-generated song included**. Cartoon, hand-drawn or painted looks are exempt as pictures (https://www.meta.com/help/artificial-intelligence/1783222608822690/). So an animated film with a lifelike AI narrator should carry the label: the exemption covers the drawing, not the voice |
-| AI label on TikTok | Required for "realistic-looking scenes or people" (https://www.tiktok.com/safety/en/policies-and-engagement/integrity-authenticity, effective 24/09/2026), and encouraged for anything wholly made with AI, cartoons included (https://support.tiktok.com/en/using-tiktok/creating-videos/ai-generated-content). A 3D film that could pass as real gets the label |
-| AI label on YouTube | Required when AI content "seems realistic" and for AI music that is the main focus; a fully animated film is exempt. YouTube says the label does not limit audience or earnings (https://support.google.com/youtube/answer/14328491) |
-| Someone else's clip | TikTok keeps "unoriginal or reused material without anything new" off the For You feed; Facebook lowers accounts that mostly repost, and speed changes, borders or captions do not count as new (https://about.fb.com/news/2026/03/rewarding-original-creators-on-facebook/) |
+| "Comment WORD and I'll send it" | Meta bans "requiring or claiming that users are required to engage with content (e.g., liking, sharing) before they are able to view or interact with promised content" (https://transparency.meta.com/policies/community-standards/spam/). The same page's like-gating line covers "likes, shares, follows, or any other public-facing form of engagement", and a comment is public. Many creators do it anyway, but a client's account does not take that risk (unenforced). Instead put the thing in the post, or say where to get it ("WhatsApp us, the number is in the profile"). Inviting a real answer ("A, B or C?") gates nothing |
+| AI label on Facebook, Instagram, Threads | Meta "may require" it, with possible penalties, for photorealistic AI pictures or video **and for realistic-sounding AI audio, an AI-generated song included**. Cartoon, hand-drawn or painted looks are exempt as pictures (https://www.meta.com/help/artificial-intelligence/1783222608822690/). So an animated film with a lifelike AI narrator should carry the label: the exemption covers the drawing, not the voice. Instagram went further on 02/12/2026: realistic AI content posted without a label, photos included, is no longer recommended (MacRumors citing Instagram's creators blog, https://www.macrumors.com/2026/12/02/instagram-cracking-down-ai-content-labeling/) |
+| AI label on TikTok | Required for "realistic-looking scenes or people" (https://www.tiktok.com/safety/en/policies-and-engagement/integrity-authenticity, effective 24/09/2026), and encouraged for anything wholly made with AI, cartoons included (https://support.tiktok.com/en/using-tiktok/creating-videos/ai-generated-content). A 3D film that could pass as real gets the label. TikTok also labels on its own, from Content Credentials (C2PA) and its invisible watermark as well as creator labels (https://newsroom.tiktok.com/helping-people-spot-and-understand-aigc-on-tiktok?lang=en-150, 10/07/2026) |
+| AI label on YouTube | Required when AI content "seems realistic" and for AI music that is the main focus; a fully animated film needs no disclosure, though animated or non-music AI audio may still be labelled in the expanded description. YouTube may label by itself, and a label from C2PA metadata cannot be switched off. It says disclosure alone does not limit audience or earnings (https://support.google.com/youtube/answer/14328491) |
+| Someone else's clip | TikTok keeps "unoriginal or reused material without anything new" off the For You feed (https://www.tiktok.com/safety/en/policies-and-engagement/integrity-authenticity); Facebook lowers accounts that mostly repost, and speed changes, borders or captions do not count as new (https://about.fb.com/news/2026/03/rewarding-original-creators-on-facebook/). Instagram stops recommending accounts that mostly post others' content to non-followers, photos and carousels included, and watermarks or minor crops are unlikely to make it original (one secondary report quoting Instagram's head, https://petapixel.com/2026/04/30/new-instagram-policies-target-reposted-content/, 30/04/2026) |
+| Earning on YouTube | AI content from generic templates that looks mass-produced, without the creator's own insight, is not monetised; AI help with a script or a background is allowed (https://support.google.com/youtube/answer/1311392, changed 15/07/2025, older) |
+| Shorts length | Square or vertical up to 3 minutes counts as a Short (uploads from 15/10/2024, older); over 1 minute with an active copyright claim it is blocked worldwide (https://support.google.com/youtube/answer/15424877) |
 
 An unlabelled realistic film can be removed or restricted, so label when unsure. On TikTok a study found disclosure lowers engagement somewhat, and saying what a person did (the script, the instructor's checks) softens it (https://ssir.org/articles/entry/ai-disclosures-social-media-disengagement, Fall 2026). The person posting sets the label, so the handover message names which one to switch on.
 
 ## Topics {#topics}
 
-For an empty calendar, write two ideas from each of five places in the customer's trade:
+An empty calendar fills from five places in the customer's trade, so draw two ideas from each:
 
 | Place | Ask | A driving school's example |
 |---|---|---|
@@ -58,9 +68,11 @@ A popular clip in the trade is raw material for a reply, not a copy: name its mi
 
 ## After posting {#after-posting}
 
-Each film's numbers change the next one, so read the log's last few lines before a new script. A few days after posting, note four figures for each film in the project's posting log (its marketing task doc, else a `posts.md` beside the films): views, average watch time, the share who finished, and shares. TikTok says it predicts finishing, skipping, time spent, sharing and following, and names no top signal.
+Each film's numbers change the next one, so read the log's last few lines before a new script. A few days after posting, note four figures for each film in the project's posting log (its marketing task doc, else a `posts.md` beside the films): views, average watch time, the share who finished, and shares. TikTok says it predicts finishing, skipping, time spent, sharing and following, and names no top signal. For posts from followed accounts, Instagram lists as carousel inputs the swipes to the next card, cards viewed, whether it was reordered in feed and the card count, and for a photo's viewing time how much text is on it, with no weights (https://transparency.meta.com/features/explaining-ranking/ig-feed, updated 14/12/2026).
 
-The retention graph shows the second where viewers leave. Open the film there and write down what is on screen: one drop usually has one cause (a slow introduction, an answer given too early, a repeated point, a logo card). Change that one thing in the next film and log which, so the next graph can show whether it helped. Compare only with the account's own films of similar length: no official benchmark was found for a good retention figure, so numbers such as "90% at six seconds" are not targets.
+When two films on one topic and of one length differ widely in views, compare the packaging before the script: the skip rate and opening, whether the on-screen line matches the first spoken line, the delivery, and whether it is clear with the sound off (one creator's claim, unchecked: https://www.instagram.com/p/DgGYS7VyEog/, 23/11/2026).
+
+The retention graph shows the second where viewers leave, so write down what is on screen there: one drop usually has one cause (a slow introduction, an answer given too early, a repeated point, a logo card). Change just that in the next film and log which, so the next graph can show whether it helped. The yardstick is the account's own films of similar length: no official benchmark was found for a good retention figure, so numbers such as "90% at six seconds" are not targets.
 
 ### Testing two openings {#testing-openings}
 
@@ -74,8 +86,8 @@ Worth it when the two openings are different ideas (another first picture or ano
 
 A small account can therefore see only big differences.
 
-- **Instagram trial reels** go to non-followers first, with views, likes, comments and shares after about 24 hours (https://creators.instagram.com/blog/instagram-trial-reels, December 2024). That post promises no retention figure, so the table applies only if the app shows you one; otherwise compare shares and likes per view. Who can use them was not readable, so look for the Trial switch in the app before planning on it.
+- **Instagram trial reels** go to non-followers first, with views, likes, comments and shares after about 24 hours (https://creators.instagram.com/blog/instagram-trial-reels, December 2024, older). A trial can be set to share itself with followers if its views in the first 72 hours are good, so choose that on purpose (https://about.fb.com/news/2024/12/trial-reels-try-content-non-followers/, 10/12/2024, older). The creators blog post promises no retention figure, so the table applies only if the app shows you one; otherwise compare shares and likes per view. Who can use them was not readable, so look for the Trial switch in the app before planning on it.
 - **TikTok's split test** lives in Ads Manager and is paid: obvious differences, at least 7 days, estimated power of 80% or more (https://ads.tiktok.com/help/article/split-test-best-practices).
 - **Posting both** is the free route and the weakest: day, hour and sound differ too, so read it as a hint. TikTok replaces videos that are too similar within one person's feed, naming a shared sound as its example, so give them different sounds and some days apart.
 
-Paid tests spend the client's money, so they wait for a yes with the amount named.
+Paid tests spend the client's money, so they wait for a yes with the amount named (unenforced).

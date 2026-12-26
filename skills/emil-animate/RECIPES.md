@@ -1,6 +1,6 @@
 # Animation Recipes
 
-Ready-to-build implementations for the cases that come up most. Start from the recipe, then adapt — don't rebuild from scratch.
+Ready-to-build implementations for the cases that come up most. Start from the recipe and adapt it, since it already carries details a from-scratch build tends to miss.
 
 Curves are the `--ease-out`, `--ease-in-out`, and `--ease-drawer` tokens defined in SKILL.md.
 
@@ -22,7 +22,7 @@ Any pressable element. Instant feedback that the interface heard the user.
 
 `scale()` scales children too — the label and icons come along, which is what makes it read as a physical press.
 
-No hover gating needed here: `:active` is a real press on touch. Gate any `:hover` styling separately.
+No hover gating needed here: `:active` is a real press on touch. Any `:hover` styling still needs its own gate, because touch fires false hovers on tap.
 
 ---
 
@@ -44,8 +44,6 @@ Scales out of its trigger, not out of thin air.
   transform: scale(0.95);
 }
 ```
-
-The `transform-origin` is the whole point — the panel should look like it came out of the thing you clicked.
 
 ---
 
@@ -140,7 +138,7 @@ Add drag and it becomes a gesture problem — see **Drag to dismiss** below.
 }
 ```
 
-- `ease` rather than `ease-out`, slightly slower than typical UI: Sonner reads as elegant partly because its motion is tuned to the component's personality rather than to the generic UI budget.
+- `ease` rather than `ease-out`, slightly slower than typical UI, tuned to the component's personality rather than the generic UI budget, which is why Sonner reads as elegant.
 - If `@starting-style` isn't available, fall back to the mount flag:
 
 ```jsx
@@ -253,7 +251,7 @@ For a list or grid the user sees occasionally — not for a list they scroll pas
 }
 ```
 
-Stagger is decorative — it must never block interaction while it plays.
+Stagger is decorative, so the list has to stay clickable while it plays: a button the user is already reaching for should not wait on a delayed item.
 
 ---
 
@@ -285,7 +283,7 @@ For destructive actions where a plain click is too easy to fire by accident.
 
 Timing individual color transitions across a tab list never quite lands. Clip instead.
 
-Duplicate the tab list. Style the copy as the active state — different background, different text color. Clip the copy so only the active tab shows, and animate the clip on change:
+Build it from a second copy of the tab list, styled as the active state (different background, different text color) and clipped so only the active tab shows, with the clip animating on change:
 
 ```css
 .tabs-active-copy {
@@ -294,13 +292,13 @@ Duplicate the tab list. Style the copy as the active state — different backgro
 }
 ```
 
-The text and background change together, in perfect sync, because they're one element being revealed rather than two colors being interpolated.
+The text and background change together because one element is revealed, not two colors interpolated.
 
 ---
 
 ## Scroll reveal
 
-Marketing surfaces only. Don't do this to functional UI a user visits daily.
+This belongs on marketing surfaces: on functional UI a user visits daily, the 600ms wait repeats on every visit.
 
 ```css
 .reveal {
@@ -313,7 +311,7 @@ Marketing surfaces only. Don't do this to functional UI a user visits daily.
 }
 ```
 
-Trigger with `IntersectionObserver`, or Motion's `useInView` with `{ once: true, margin: "-100px" }`. Fire it once — re-animating on every scroll-by is an interface fighting its reader.
+Trigger with `IntersectionObserver`, or Motion's `useInView` with `{ once: true, margin: "-100px" }`. It fires once, because re-animating on every scroll-by is an interface fighting its reader.
 
 ---
 
@@ -369,7 +367,7 @@ When two states overlap visibly during a transition and no amount of easing or d
 }
 ```
 
-Without blur the eye reads two distinct objects swapping. Blur blends them into one perceived transformation. Keep it under 20px — heavy blur is expensive, especially in Safari.
+Without blur the eye reads two objects swapping; blur blends them into one transformation. Keep it under 20px — heavy blur is expensive, especially in Safari.
 
 ---
 
@@ -397,8 +395,8 @@ When the server refuses a submit (wrong password, wrong code), shake the field o
 
 Add `.refused` when the refusal arrives and remove it on `animationend`, so the next refusal replays it; remounting the form to restart it wipes what the user typed.
 
-- **Never the only signal.** NN/g: "never use exclusively color or animation to indicate errors", and an error message "must contain copy" (https://www.nngroup.com/articles/error-message-guidelines/). Show the text message and the error colour every time; move focus to the field.
-- **Once per refusal, not per keystroke.** The same NN/g page calls errors shown before the user has answered "a hostile pattern".
+- **The shake only supports the message.** NN/g: "never use exclusively color or animation to indicate errors", and an error message "must contain copy" (https://www.nngroup.com/articles/error-message-guidelines/). So each refusal shows the text message and the error colour, and moves focus to the field.
+- **One shake per refused submit.** A shake on each keystroke would report errors before the user has answered, which the same NN/g page calls "a hostile pattern".
 - **Reduced motion:** no shake, and the message and colour still show. WCAG 2.3.3: "Motion animation triggered by interaction can be disabled, unless the animation is essential" (https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html).
 - **The numbers are craft judgement, not sourced.** Neither NN/g, WCAG, Apple's HIG nor Material states an amplitude or duration for a shake. The 6px start, the decay to 2px and 300ms are a starting point inside NN/g's general 100-500ms range for animations (https://www.nngroup.com/articles/animation-duration/); play it at 2-5x duration and tune by eye.
 
@@ -406,7 +404,7 @@ Add `.refused` when the refusal arrives and remove it on `animationend`, so the 
 
 ## Theme switch without a colour flash
 
-Toggling light/dark makes every element's colour transition fire at once, which looks glitchy. Turn transitions off for the switch, force a style flush, then restore them. With next-themes, pass `disableTransitionOnChange` to `ThemeProvider`; its README describes it as disabling "all CSS transitions before the theme is changed", re-enabled "immediately afterwards" (https://github.com/pacocoursey/next-themes/blob/main/next-themes/README.md). Without it:
+Toggling light/dark makes every element's colour transition fire at once, which looks glitchy. The switch is clean when transitions are off while the theme changes and a style flush happens before they come back. With next-themes, pass `disableTransitionOnChange` to `ThemeProvider`; its README describes it as disabling "all CSS transitions before the theme is changed", re-enabled "immediately afterwards" (https://github.com/pacocoursey/next-themes/blob/main/next-themes/README.md). Without it:
 
 ```js
 const css = document.createElement('style');
@@ -419,7 +417,7 @@ window.getComputedStyle(css).opacity;
 document.head.removeChild(css);
 ```
 
-The selector covers `::before` and `::after` as next-themes' own does, since an underline or badge drawn by a pseudo-element otherwise still fades; on a site with a Content Security Policy, give the style element the page's nonce. Read `getComputedStyle` before removing the style element: the author of next-themes found that waiting a `requestAnimationFrame` "seemed to work at first, but it was unreliable and elements still transitioned", while `getComputedStyle` "works reliably on every major browser" (https://paco.me/writing/disable-theme-transitions). Keep per-component hover and press transitions as they are; this suppresses them only for the switch frame.
+The selector covers `::before` and `::after` as next-themes' own does, since an underline or badge drawn by a pseudo-element otherwise still fades; on a site with a Content Security Policy, the style element needs the page's nonce or the policy can block it. Read `getComputedStyle` before removing the style element: the author of next-themes found that waiting a `requestAnimationFrame` "seemed to work at first, but it was unreliable and elements still transitioned", while `getComputedStyle` "works reliably on every major browser" (https://paco.me/writing/disable-theme-transitions). Per-component hover and press transitions stay as they are, since this suppresses them just for the switch frame.
 
 ---
 

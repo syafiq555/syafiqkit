@@ -10,6 +10,7 @@ Vendored from emilkowalski/skills by Emil Kowalski: https://github.com/emilkowal
 - Nothing else is changed: `diff -r` against the commit above shows only these lines, the 22/12/2026 rewording below and the added `LICENSE` and `SOURCE.md`.
 - 13/12/2026, local addition, not upstream: `SKILL.md` gains one bold "Step 0" paragraph right under the title: given a task, the reply to the skill loading is one `Goal: for [who], so they [feel or do]: [the gesture]` line before the next tool call, and a vague ask gets three feels as short clips, pointing at syafiqkit's `../_shared/references/design-intake.md`. Re-apply on a re-copy.
 - 22/12/2026 (refresh-instructions): the body prose was reworded reason-first, with narration condensed and negated commands rewritten as the outcome wanted plus its reason; headings, line order, tables, values and links are unchanged, so a three-way merge against `upstream/SKILL.upstream.md` still aligns. Re-apply the rewording on a re-copy.
+- 26/12/2026 (refresh-instructions): the drag-handle paragraph moved from "First decision" to the end of § Spatial consistency; one analogy cut from the track-phase rules; Step 0, First decision, the drawer-library paragraph, The two phases, Track and Release rules, Spatial consistency and Touch checklist reworded. Re-apply on a re-copy.
 
 ## Updating
 

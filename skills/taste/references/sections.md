@@ -11,13 +11,13 @@ id, its one idea, its picture, its screens (1 or 2, from the content height: `la
 section 2) and, on tech, the section that holds the effect, the scene or a moment.
 
 - **Every section shows the real thing:** a photograph, a portrait, real icons, the client's UI, a
-  diagram card or (tech only) the effect. A section without a picture is allowed only for a price
-  list, an FAQ, a specs table, a booking form or a dealt statement moment's own section, once each,
-  and two picture-less sections are never neighbours (the short page with no photograph, its
+  diagram card or (tech only) the effect. A price list, an FAQ, a specs table, a booking form and a
+  dealt statement moment's own section may each go without a picture, once each; any other section
+  has one, and two picture-less sections are never neighbours (the short page with no photograph, its
   statement hero, its statement moment and its one section, is the one exception, section 4). A quote needs a face or merges into the section above. The picture takes a real share:
   half a tile or more, 50/50 in a split, a whole screen as a layer. The close is its own picture (a
   photograph, the big button or the name set wide).
-- **One object never carries the page** (in testing: a robot arm in six sections and a game's
+- **One object cannot carry the page** (in testing: a robot arm in six sections and a game's
   salvage rig in six, each "one object six times", both capped at 4 to 4.5). The object shown whole
   (the product's photograph, a game's key art) leads the hero and **at most two
   more sections**; every other picture section is carried by another kind of visual the brief
@@ -45,7 +45,7 @@ section 2) and, on tech, the section that holds the effect, the scene or a momen
   frame**; key art fills the hero's stage. The report lists every slot, its file and its stand-in.
 - **One idea per section,** one h2, one action at most besides the main one (a pair only in the
   hero, or where a product needs "compare" beside "buy"). A two-screen section holds one list, table
-  or form, or one idea in two groups, never two ideas.
+  or form, or one idea in two groups.
 - **The main action** reads the same, word for word, in the nav, the hero, the close (or the
   booking) and the phone bar, and nowhere else as a filled button (a place whose action is Get
   directions keeps it out of the nav, section 4).
@@ -53,7 +53,7 @@ section 2) and, on tech, the section that holds the effect, the scene or a momen
   at 390) goes into the section above as its last element, 64 to 96px under its content, with no
   heading or ground of its own. An FAQ that reaches 495px with its answers open is its own section.
 - **Repeats:** a card layout (2x2, bento, three cards, split card, open tiles) at most twice a page;
-  neighbours never share a layout; on software, product and service a calmer section (quote, prices,
+  neighbours take different layouts; on software, product and service a calmer section (quote, prices,
   FAQ) after at most two visual ones, and the back third of the page calm before the close. Repeat
   the section scaffold (head, padding, ground logic) so it is learned once.
 - **Proof as small exact objects,** only from the brief: a named quote with a face, a footnoted
@@ -64,10 +64,11 @@ section 2) and, on tech, the section that holds the effect, the scene or a momen
 - **One page, real links:** every nav word, button and footer link goes to an `#id` on the page, the
   logo to `#top`. The main action goes where it is done: the booking form's or the order section's
   id, `#visit` (the visit block) for Get directions, or, when the page has no form or booking system,
-  a `mailto:` on `.example` (`copy.md`). Never `#contact` from outside the footer: `footer.closing`
-  carries that id, and the checker WARNs a link that lands in the footer. Privacy, Terms and
+  a `mailto:` on `.example` (`copy.md`). Keep `#contact` for links inside the footer:
+  `footer.closing` carries that id, and the checker WARNs a link that lands in the footer. Privacy, Terms and
   Imprint go to small pages you write (Imprint only when the brief gives the company's own details),
-  or are left out. Every link is an `#id` on the page, never `/contact`, `/[page]` or a bare `#`.
+  or are left out. Every link is an `#id` on the page, so `/contact`, `/[page]` and a bare `#` stay
+  off it.
 - **At 390** the page keeps the desktop's grounds, photographs and order, each photograph after
   its text.
 - **At 768 and 820** (the judges' tablet, held upright) plan the screens again: each section's
@@ -77,16 +78,17 @@ section 2) and, on tech, the section that holds the effect, the scene or a momen
 
 ## 2. The deal
 
-Deal the parts a template fixes from your kind's lists, never by taste:
+Deal the parts a template fixes from your kind's lists with the dice rather than by taste, so the
+deal changes what a template would fix:
 
 ```bash
 node -e "for(const l of process.argv.slice(1)){const o=l.split('|');console.log(o[Math.floor(Math.random()*o.length)])}" "<nav>" "<footer>" "<close>" "<rhythm>" "<buttons>" "wordmark|initial|arc|ring|stack|dots"
 ```
 
 The hero comes from `assets/layout/deal.mjs` and the pairing from `start.mjs` (`layout-v4.md`),
-never from this line; a place takes the place hero. Write the results on plan line 2 and in the
-comment at the top of `<body>`, and build exactly those. Deal one part again only when its recipe's
-"use" does not fit. With no photograph to show, these dealt parts do not fit, and each is dealt
+not from this line; a place takes the place hero. Write the results on plan line 2 and in the
+comment at the top of `<body>`, and build exactly those. Keep each dealt part unless its recipe's
+"use" does not fit, and then deal that one again. With no photograph to show, these dealt parts do not fit, and each is dealt
 again from its own list without them, never drawn: `nav-cards` (and any nav panel of photograph
 cards) to `nav-split` with no panel, or `nav-centre`; `close-photo` to the head row of `close-word`
 without the name (the h2 and one line on the left, the main button on the right, both on the
@@ -129,8 +131,8 @@ and green diff with its Accept action); diagram cards for how things connect; re
 tools it works with. The effect, moments and scene as `effects-usage.md` deals them.
 Nav `nav-mega|nav-cards|nav-centre` · footer `footer-dark|footer-statement|footer-columns` · close
 `close-type|close-word` · rhythm `dark-band|surface-pairs|space` · buttons `solid|pill|tonal|arrow`.
-Never: stock people at screens; an object render in place of the product; a page whose product
-shows only as small fragments centred on coloured panels (in testing: about 3.5 points under Linear).
+The product shows big, so keep off: stock people at screens; an object render in place of the
+product; a page whose product shows only as small fragments centred on coloured panels (in testing: about 3.5 points under Linear).
 
 **Gaming** (a game, a studio launching its game; page type software, site-kind gaming). nav, hero
 (the game, named), [the trailer frame], the world (one or two sections, full bleed), what you do
@@ -145,15 +147,15 @@ game's world, feature cards and real platform icons. So:
   40 characters at most on the `product` stage, 32 on the `photo` hero), or its wordmark (the client's logo file) over an
   h1 naming the genre. The lead or a line under it carries the launch date or status the brief
   gives ("Out 12 March on Steam", "Early access now"); with no date, the status ("Coming to PC"),
-  never an invented date.
+  since a date on the page is only ever the brief's.
 - **Key art in the hero and the world sections, full bleed:** the client's trailer (a film hero),
   key art and in-engine shots, one grade, as layers or on the column lines. Deal the hero with
   `deal.mjs --type software --kind gaming --has film,photo` when the art is supplied.
 - **The world and the crew carry the page, not the hero object** (section 1, One object): the
   hero object whole in the hero and two more sections at most; the world, the crew at their jobs,
-  the trailer frame and the screenshot strip carry the rest. Art the brief names gets its slot either way (section 1, client slots): a trailer frame, the screenshot strip, key art on the stage.
+  the trailer frame and the screenshot strip carry the rest. Art the brief names gets its slot either way (section 1, client slots).
 - **No art files** (the brief names art it does not supply, or none): the hero is **type-led over
-  a photograph of the game's setting**, never an effect or a random object in its place. Search the
+  a photograph of the game's setting**, not an effect or a random object in its place. Search the
   place its world is set in, in plain words (`photos.mjs search "flooded coastal town at dusk"`, a
   harbour at night, a desert mining town, a city in rain), keep three to five frames of one light
   and grade with nothing readable on them, and deal `deal.mjs --type software --kind gaming --has
@@ -162,15 +164,15 @@ game's world, feature cards and real platform icons. So:
   section takes the widest of the frames full bleed in a `media-band` or `dark-band`, the h2 above
   it; the trailer frame's poster and the screenshot strip are client slots holding the other
   frames (section 1, client slots), each named in a comment for the client's file. One shader
-  effect may sit behind the words in a section of its own, never on the photographs. Every frame
+  effect may sit behind the words in a section of its own, off the photographs. Every frame
   is a stand-in: the report lists each one and the art to replace it. A rendered hero object or
   world (`effects-objects.md`, Product renders) only when the brief asks for 3D or a render.
 - **Platforms:** the real Steam, PlayStation and Epic Games marks (`icons.mjs apps --tag gaming`);
   Xbox and Nintendo named in type, never a drawn mark.
 Nav `nav-mega|nav-centre|nav-cards` · footer `footer-dark|footer-statement` · close
 `close-word|close-type` · rhythm `dark-band|media-band|space` · buttons `solid|pill|block`.
-Never: a hero that never names the game; an abstract effect, pattern or `statement` hero in place
-of key art; UI fragments from `assets/ui` (no UI kit on gaming), a dashboard, SaaS widgets on
+The hero names the game and the world carries the page, so keep off: a hero that does not name the
+game; an abstract effect, pattern or `statement` hero in place of key art; UI fragments from `assets/ui` (no UI kit on gaming), a dashboard, SaaS widgets on
 panels; a toy object of another kind, a drawn SVG or an empty panel in place of the world; stock
 players at screens.
 
@@ -180,7 +182,7 @@ comparison-table), proof (a review or press line the brief gives), [visit-map fo
 [faq, five questions at most], footer.closing with the newsletter. Every main section shows the
 product's world, two or three photographs a screen (one per feature section of the part it names;
 a grid of 4 to 8 cut-outs on one backdrop): the product whole in three at most (section 1, One
-object), its use, its parts and the people with it in the rest. Prices are "from" prices on cards or in a table, never a plan
+object), its use, its parts and the people with it in the rest. Prices are "from" prices on cards or in a table, not a plan
 table or a monthly switch; only prices the brief gives (none given: "Price on request" or no price, `copy.md`, What may
 be assumed). Photographs first: the client's, else stand-ins (below). A technical
 product (site-kind tech) may take the effect; any other product takes no effect; a render on
@@ -214,15 +216,15 @@ either only when the brief asks for 3D or a render (below).
      the promise.
   4. **Dealt compositions, one contrasting ground.** Each picture section deals its composition
      from section 4's five (`bleed`, `pair`, `trio`, `strip`, `tall-small`), plus `split` (text
-     beside one big picture, once a page, never right after a `bleed`) and the order
-     section (the order card beside the product, last, a form, never counted as the split);
-     neighbours never the same, no structure (heading,
+     beside one big picture, once a page, not right after a `bleed`) and the order
+     section (the order card beside the product, last, a form, not counted as the split);
+     neighbours differ, no structure (heading,
      panel, picture) twice. For the product: `bleed` the product at anchor scale across the
      viewport; `pair` two views at one ratio; `trio` the whole, a part, a detail; `strip` four
      close-ups of the parts the rows name; `tall-small` the product in use tall, a detail small.
      One section stands on a contrasting ground (the rhythm below, `dark-band` or `brand-band`)
      and holds the strongest view; the rest share one flat ground. Frames take the page radius,
-     never a panel inside a panel.
+     with no panel inside a panel.
   5. **The colour choice changes the picture.** The order card's swatches swap the product's
      picture beside it (a render: each swatch, a button or radio, carries `data-product-swatch="#<frame
      id>"` and `value="<colour id>"` (an id of the spec's `colors`), and `auto.js` swaps the frame's
@@ -236,17 +238,17 @@ either only when the brief asks for 3D or a render (below).
   7. **Buttons step on hover and press on click.** The motion layer does it (`motion.md`,
      Button); page CSS leaves a `.btn`'s `transform` and `transition` to it. A feature card that leads
      somewhere is a linked card (it lifts 2px, its picture zooms 1.03).
-- **No photographs: the product is shown, never hidden, in photographs** (in testing: a cargo
+- **No photographs: the product is shown, not hidden, in photographs** (in testing: a cargo
   bike's page that never showed the bike scored 3 of 10, and pages carried by renders and their
   props read as random 3D objects). A picture the brief gives (a cut-out, a CAD view, its own
   render) goes on the hero's stage. Else **stand-ins**: `photos.mjs pick --product-without-photos`
   prints the search, and `photos.mjs search "<the thing in plain words>"` (a cargo bicycle, a desk
   lamp, a robot arm), then its parts and the places it is used, finds licensed photographs. Keep a
   frame only when it shows the same kind of thing whole or in use (a cargo bike for a cargo bike,
-  never a wheel for a bicycle), with no maker's name, logo or badge readable (crop it out or drop
+  not a wheel for a bicycle), with no maker's name, logo or badge readable (crop it out or drop
   the frame), no face passed off as a customer, and one light and grade across the set. Deal the
   hero with `deal.mjs --type product --has photo` (hardware adds `--kind tech`). The page is the
-  **full product page**, never the short page: the plan gives each section one picture of its own
+  **full product page**, not the short page: the plan gives each section one picture of its own
   kind (the product whole, its use, parts close up, people with it, where it lives), the product
   whole in three sections at most (rule 2), the hero first and the order card last, no other fixed
   order. A colour the stand-ins cannot show stays a named swatch in the order card and goes on the
@@ -265,14 +267,14 @@ either only when the brief asks for 3D or a render (below).
   (`deal.mjs --type product --has object`), each section a different view (`effects-objects.md`,
   Views). Stills by default, live only when asked, at most one live context, on the page's flat
   ground; props only where a headline's promise needs them (the four crates of "takes four
-  crates"), never a set added for mood. The heading and the text say what the thing is; no line
-  calls it a render, model or illustration (house rule 1). Never a drawn SVG, a model of loose
+  crates"), with no set added for mood. The heading and the text say what the thing is; no line
+  calls it a render, model or illustration (house rule 1). Keep off: a drawn SVG, a model of loose
   primitives the helper did not compose, mood stock, a photograph of another maker's product
   passed off as the client's, or an object of another kind.
 Nav `nav-cards|nav-split|nav-mega` · footer `footer-columns|footer-dark` · close
 `close-photo|close-type|close-word` · rhythm `dark-band|brand-band` (one contrasting ground,
 rule 4) · buttons `arrow|solid|block|pill`.
-Never: a photograph of something else; screens of an app the product does not have; logo rows;
+Keep off: a photograph of something else; screens of an app the product does not have; logo rows;
 tabs; anything that apologises for what is missing; the product mid-size in a grey panel; the
 product whole in more than three sections; one
 view twice; a promise not shown; a colour offered and never shown; a fact twice.
@@ -285,7 +287,7 @@ Pictures: photographs of the work, the team at work and the rooms, one or two a 
 for tools a studio really uses.
 Nav `nav-mega|nav-split|nav-centre` · footer `footer-visit|footer-dark|footer-columns` · close
 `close-type|close-photo` · rhythm `surface-pairs|dark-band|space` · buttons `solid|tonal|block|arrow`.
-Never: product UI the firm does not run; stock handshakes; logos of invented clients; tabs.
+Keep off: product UI the firm does not run; stock handshakes; logos of invented clients; tabs.
 
 ## 4. Place
 
@@ -296,10 +298,10 @@ also teaches or sells online stays a place: the door decides, the web shop is it
 `<meta name="page-kind" content="place">`, place CSS under `html[data-type="place"]`. Real still
 photographs, type and flat colour carry the page; the interface around them is one ground, one ink,
 hairlines and one button style. Where a recipe and this section differ on a place, this section
-wins. Open these references first for the feel (never copy one): Daunt Books, Prufrock, Bourke
+wins. Open these references first for the feel (not to copy one): Daunt Books, Prufrock, Bourke
 Street Bakery, Gail's, Tartine, Bonanza (a still where Bonanza has film).
 
-**Never on a place:** an effect, WebGL, canvas, CSS gradient, grain, glass, print, scene, a moment
+**Kept off a place:** an effect, WebGL, canvas, CSS gradient, grain, glass, print, scene, a moment
 other than the one (two on a long page) `moments.mjs pick --page place` deals into its own section,
 a loop, count, UI fragment or diagram; feature or plan cards, tabs, accordions, switches, logo rows,
 timelines, fact strips (address or hours as labels), a calendar card, a map of a street the brief
@@ -312,10 +314,12 @@ rail, a carousel); a dark section except the one brand band.
 
 The nav is not a screen; `footer.closing` is one; a 2-screen section counts two.
 
+These three names mean only these lengths everywhere in the skill.
+
 - **Full page,** 12 to 20 photographs, 2 to 3 a screen, at most 6 screens: hero, visit, the offer
   (a second offer may follow: a roaster's beans after the menu), the place, then orders or booking
   when taken (last before the footer, its cards or form in place of the close), footer.closing.
-  Over 6 screens drop the place, never the booking.
+  Over 6 screens drop the place and keep the booking.
 - **Compact page,** 8 to 12 photographs, 4 or 5 screens: hero, visit, the offer, [the place],
   footer.closing.
 - **Short page,** under 8 usable photographs (below): 3 screens, 2,700px at most at 1440,
@@ -336,8 +340,6 @@ The nav is not a screen; `footer.closing` is one; a 2-screen section counts two.
   full-size look, under 8 frames in all (the client's own included) is the short page, whatever
   the trade (the library holds a bakery 4, a florist 3, pottery or a restaurant none: examples,
   not a list); 8 to 12 is the compact page, 12 or more the full page.
-
-These three names mean only these lengths everywhere in the skill.
 - **Photographs by section,** all distinct: hero 1; visit 1 (0 with a map); menu or prices 1; rooms
   2 to 6; goods 4; the place 3 (row), 1 (story) or a wall; orders 2 or 3, or booking 1; close 1. Nav
   panel photographs do not count.
@@ -360,13 +362,13 @@ it).
 
 ### Designed variety without effects
 
-A place earns its creativity from photographs, their arrangement and one moment of type, never
+A place earns its creativity from photographs, their arrangement and one moment of type, not
 from an effect (in testing: correct cafe and guesthouse pages scored creativity 2.5 to 4 and motion 3
 to 4.5 because every section was text beside one picture and nothing answered the pointer).
 
 - **Each picture builds one section.** The visit keeps its 6/6 split with one
   photograph; every other photographed section takes a composition, the offer and the place each a
-  different one, neighbours never the same. Text beside a single photograph happens once a page
+  different one, neighbours differing. Text beside a single photograph happens once a page
   besides the visit (`story`, or the booking form).
 - **The five compositions** (1200 column, gap 24; grid widths span-3 282, span-4 384, span-5 486,
   span-6 588; square corners, one grade, no words on any photograph):
@@ -383,25 +385,25 @@ to 4.5 because every section was text beside one picture and nothing answered th
   and `tall-small` take the photograph slot beside them (the groups narrow to span-6). The place
   deals `bleed`, `trio`, `strip`, `pair`, `wall` or `story` (below). Rooms keep their own grid.
 - **One display-type moment** (dealt `address|name`): `address` sets the street and district large (no street in the brief: the
-  district alone, never an invented street, `copy.md`) right under the visit section's h2 ("Find us" at the page's h2 size, so the heading scale holds):
+  district alone, since a street is not invented, `copy.md`) right under the visit section's h2 ("Find us" at the page's h2 size, so the heading scale holds):
   `<p class="type-moment"><a href="<map search>">Mill Street, Leith</a></p>`, page CSS
   `.type-moment { font: var(--display-weight) clamp(48px, 7vw, 104px)/1.02 var(--font-display);
   letter-spacing: -0.03em }`, one or two lines on the `.wrap`'s left line, the drawn underline on
   hover; `name` makes the
   close `close-word` (the h2 and the button, then the name across the `.wrap`), its photograph
-  going to the place's composition. Ink on the ground or on the brand
-  band, never outline, pale, rotated or on a photograph. One a page; the footer's name set wide is
-  then capped at `12vw` (about 170px at 1440) or left out.
+  going to the place's composition. Set it in ink on the ground or the brand band, clear of
+  photographs: outline, pale and rotated type stay off. One a page; the footer's name set wide is then
+  capped at `12vw` (about 170px at 1440) or left out.
 - **Hover you can see:** every photograph that leads somewhere is a link (a room to its booking, a
   goods photograph to its card, the place to its story) and zooms 1.03 inside its frame while its
   card lifts 2px; the head row's link carries the arrow; the nav words draw their underline
   (`motion.md`). Each section after the hero holds at least one such link.
 - **One main action a screen:** a transaction (Book a room, Order a cake) is the nav's button and
   the hero's, as on any page, and nowhere else but the booking or close and the phone bar. Get
-  directions is never repeated: the hero's one button and the phone bar's (and the nav's button on a desktop: two on a
+  directions is not repeated: the hero's one button and the phone bar's (and the nav's button on a desktop: two on a
   screen at most, `action-repeat`); the nav says "Visit"
   as a word to `#visit`, the visit block adds no second button for it, and the footer gives the
-  address linked to the map, never a button (in testing: Get directions in the bar, the hero and the
+  address linked to the map, as a link and not a button (in testing: Get directions in the bar, the hero and the
   footer read as clutter).
 - **List text at 16px:** menu rows, descriptions, room facts and hours at 16/24 at least (the muted
   colour, at that same size, marks a description); 13px only for a group label.
@@ -413,13 +415,13 @@ to 4.5 because every section was text beside one picture and nothing answered th
 - **Hero:** the place hero (`layout-v4.md` section 3). What, where and one fact: h1 "Bakery on Mill
   Street, Leith" (40 characters at most); sub-line "Sourdough, rye and cardamom buns from 7:30,
   Tuesday to Sunday." (80 at most); one button, the main action.
-- **Visit, always screen 2,** marked `data-place="visit"` and `id="visit"`, directly after the hero:
+- **Visit is screen 2,** marked `data-place="visit"` and `id="visit"`, directly after the hero:
   a panel on `--g-alt` (page CSS: `.visit { background: var(--g-alt); padding: 48px }`, on span-6
   only: a ground box 80% of the section or wider is a band and FAILs `one-section`) and a 1:1 or 4:3 photograph of the shopfront straight-on or the
   room from the door, 6/6, the panel left. With the `address` type moment the h2 and the street
   set large run across the `.wrap` above the split (the photograph then 4:3) and the panel opens
   with the open-now line; else the panel's top line is the h2 "Visit", the open-now line
-  (`[data-open-now]`) at its right, never a 13px eyebrow; the open-now line only with hours the brief gives (assumed
+  (`[data-open-now]`) at its right, not set as a 13px eyebrow; the open-now line only with hours the brief gives (assumed
   hours carry `data-assumed` and no such line, `copy.md`). 16px below, two columns 24 apart: the address on two lines at
   20/30, linked to the map search, the phone as a `tel:` link only when the brief gives one, then
   one secondary button: "Get directions" when the main action is something else and the brief gives the street ("See
@@ -431,9 +433,9 @@ to 4.5 because every section was text beside one picture and nothing answered th
   turnaround, or "By appointment" for a studio. At 390 the panel first (24px padding, address
   18/28), then the photograph at 342, which grows from its ratio to 4:5 at most into what the
   panel leaves of the screen (system.css), so the screen ends in the photograph, not an empty band:
-  keep it a `.pl-photo`, the last child of the split. Hours, address and directions are never only in the footer.
+  keep it a `.pl-photo`, the last child of the split. Hours, address and directions also appear above the footer.
 - **Map** only when the brief gives the street: `fx-map` baked still (`effects-creative.md`) in the
-  photograph's frame, the pin on the street line; never an embed, a contour or a dot pattern.
+  photograph's frame, the pin on the street line; a baked still, so no embed, contour or dot pattern.
 - **The offer** opens with a head row: the h2 on the left line, one line, 40 characters at most
   (32/40; 24/30 at 390); at its right, on its baseline, one 16px line and a link ("Full menu", "See
   all"); 56px to the content.
@@ -446,14 +448,14 @@ to 4.5 because every section was text beside one picture and nothing answered th
     `section-air`, SR-3: parts are told apart by air and weight), then `.rows` (each row closes
     with its own 1px rule, none above the first): the name at 16/24/500 left, the price right in tabular
     figures, an optional description at 16/24 muted; rows 44px (64 with a description), at most 6
-    with descriptions or 8 without, the rest behind the head row's link. Always text, whole, prices
-    visible: never an image, a PDF, tabs or an accordion. At 390 one column, the photographs after
+    with descriptions or 8 without, the rest behind the head row's link. Set it as whole text with
+    prices visible, not as an image, a PDF, tabs or an accordion. At 390 one column, the photographs after
     the first group.
   - **Rooms:** h2 "Rooms and prices", the side line "Breakfast 8 to 10. Check-in from 15, check-out
     by 11." Each room: a 4:3 photograph of the whole room, straight-on, window light; 20px; the name
     (`h3.t-card`, 20/28); the facts at 16/24 muted ("2 guests · 18 m² · garden side"); the price
     from with its season at 16/24; a "Book this room" link. `row`: three rooms on span-4 (384x288)
-    or four on span-3 (282x212); two rooms always `side`. `side`: the head as the first cell at the
+    or four on span-3 (282x212); two rooms take `side`. `side`: the head as the first cell at the
     left line, top-aligned with the tiles (two rooms span-4; three span-3; four: rooms 2x2 on span-4,
     `--h: 2`). Five or six rooms: rows of three on span-4 in a two-screen section. At 390 one column,
     342x256, 48px apart.
@@ -479,12 +481,12 @@ to 4.5 because every section was text beside one picture and nothing answered th
   main action, the reply line at 14px. Text fields in place of `type=date` on a page not in English. No photograph, texture or glass sits under the form.
   A booking system the brief names replaces the form.
 - **Close:** `close-photo`: the h2 (eight words at most), one line ("Open today 7:30 to 16:00"), the
-  main action, a 1:1 photograph never used above and never with words on it. On `colour-band` it
+  main action, a 1:1 photograph not used above and with no words on it. On `colour-band` it
   sits on `.ground-brand`, every word at 7:1 (`backgrounds.md`), the button inverted.
 - **Footer:** `footer-visit` (the address at 32/40 on span-7, linked to the map search, with one
   line on the way there and no button, the hours from the split line with today marked, the nav
   row, the legal row with the one credits line; then the name set wide across the `.wrap` in the
-  display face at 400, at most `12vw`, except on `colour-band` or with the `name` moment) or
+  display face at 400, at most `12vw` (about 170px at 1440), except on `colour-band` or with the `name` moment) or
   `footer-columns` (Visit, Contact as given, the nav's words, delivery or check-in or the
   newsletter; the legal row).
 - **Phone bar** (`nav.actionbar`, required): the order or booking as one full-width button; without
@@ -525,7 +527,7 @@ Each starts hero, visit; the rest in this order, 4 to 6 screens:
   <pairing>`; the next only when the first clashes with the client's own logo or photographs.
   Plan line 2 names it with one sentence on why it fits the trade, from what the palette answers
   in it ("flour-terracotta: a flour-white ground and the terracotta of a bread oven's tiles"),
-  never a fact the brief does not give. The client's own colours (a painted shopfront, a logo, a
+  not a fact the brief does not give. The client's own colours (a painted shopfront, a logo, a
   bag label the brief gives) replace the deal: `start.mjs brand --bg "#.." --ink "#.." --accent
   "#.." --type <pairing>`, the ground from its walls, paper or shopfront (colours quoted: a bare `#`
   starts a shell comment).
@@ -547,16 +549,16 @@ Each starts hero, visit; the rest in this order, 4 to 6 screens:
 ### The short page (under 8 photographs)
 
 Under 8 usable, whatever the trade (the count in Plan and length): three screens, 2,700px at most at 1440 (the tablet
-runs longer, below; four with no photograph, Its one moment below): hero, one `--h: 1` section holding the
+runs longer, below; four with no photograph, its one moment below): hero, one `--h: 1` section holding the
 visit and the offer, footer.closing. With one or two good photographs, the best is the hero's and
 the other is the section's, in one row with the groups (With its photograph, below). With none, the hero is a statement on `.ground-brand` (`deal.mjs --hero statement`: the
 h1, the sub-line, the inverted button) and the section has no picture on purpose (the one
 exception to "two picture-less sections are never neighbours").
-- **The section** is open type on the page ground, never a card or a ground box (across the `.wrap`
+- **The section** is open type on the page ground, not a card or a ground box (across the `.wrap`
   that is a band): the offer as ruled text in groups (a maker's tableware and its classes are two
   groups of rows, prices visible), then the visit block as three `span-4` columns on the grid
   (address, hours with today marked, access; a phone only when the brief gives one). A maker's
-  story is one 20/30 paragraph at the head of the visit block, never a section of its own.
+  story is one 20/30 paragraph at the head of the visit block, not a section of its own.
 - **With its photograph** (a bakery deals 4 frames, so this is the usual case): the groups and the
   photograph in one `.grid.grid--top` row, the photograph last (the next frame after the hero's, its
   `<img>` as `photos.mjs fetch` prints it), its top level with the group
@@ -609,9 +611,7 @@ exception to "two picture-less sections are never neighbours").
   screens at 1440 and 3 or 4 at the tablet.
 
 No mood stock, code ground, drawing, empty box or note. The report lists the shots to take
-(`photos.md`). At 8 good photographs it grows to the compact page, at 12 to the full page. A place
-with no photographs of its own takes the draft path and a live search first (Plan and length); the
-short page is for a place whose frames, counted as in Plan and length, total under 8.
+(`photos.md`).
 
 ## 5. Visuals
 

@@ -42,19 +42,19 @@ The texture for `paper` is a screenshot of a small HTML card holding the documen
 **Timings on an Apple-silicon Mac:**
 - A still at 96 samples and 1024 px takes about 18 s. The first run takes about 3 minutes while the shaders compile.
 - Motion at 40 samples and 768 px takes about 9 s a frame, so a 60-frame clip takes about 8 minutes.
-- `PREVIEW=1` renders 256 px at 8 samples in under a minute. Check the motion with it first.
+- `PREVIEW=1` renders 256 px at 8 samples in under a minute. Check the motion with it first; the `move` preview is under Motion.
 
-Keep the Mac awake for the whole batch (`caffeinate -dims -t <seconds>`): a sleeping Mac pauses an unattended render for hours.
+A sleeping Mac pauses an unattended render for hours, so keep it awake for the whole batch (`caffeinate -dims -t <seconds>`).
 
 ## Make it read native {#composition}
 
 From case studies (Stripe's BFCM books, Airbnb's 3D phones, Mercury's paper; 07/12/2026). Small 3D icons placed in leftover space or inside a card were judged "forced and awkward".
-- **One big hero object per slide or scene**, cropped by an edge. It overlaps the giant type or sits where the type is not. A small icon floating in a gap, or inside a card beside a second subject, is what read as forced and awkward, so the one object carries the scene.
+- **One big hero object per slide or scene**, cropped by an edge. It overlaps the giant type or sits where the type is not.
 - **The object carries the content.** Show the record itself as 3D paper with its real words, not an icon standing next to a card that holds the words.
 - **One light, one shadow, one style throughout the series.** `stage()` sets three area lights and a shadow catcher; keep its defaults across a set.
 - **Colour against the ground.** A dark-teal object vanishes on a mint ground, so render a deep version for mint and a light version for deep grounds.
 - **Textured paper uses the Standard view transform**, not AgX, which washes out the texture's colours. `paper()` and `phone()` already switch to Standard.
-- **Use neutral words on the object.** A 3D receipt reading RM 1,200 contradicts a real screen showing RM 1,650 beside it. Put "Dibayar" with a tick on the object, or match the amount to the screen.
+- **Words on the object agree with the screen.** A 3D receipt reading RM 1,200 contradicts a real screen showing RM 1,650 beside it, so the object carries neutral words ("Dibayar" with a tick) or the screen's own amount.
 
 ## Motion {#motion}
 
@@ -68,16 +68,17 @@ $PY blender3d_anim.py move stamp:PAID pop stamp-pop            # stamp with extr
 ```
 
 - **Entrances:** `pop` scales up with an overshoot and a quarter turn; `drop` falls from above with a tumble and a small bounce; `slide` comes in from the left with a turn.
-- **Sway:** yaw of plus or minus 5 degrees and a 0.05 bob, linear keys computed per frame from a sine. The first sway frame equals the last entrance frame and the last sway frame is one step before the first, so frames 28 to 117 wrap with no jump; a film holds the loop by wrapping to frame 28 (`loopFrom: 27` as a zero-based index in `motion-clip`'s `footage`). The sway is an option, not the default: a founder called a looping sway "really disturbing" and asked for motion "more natural instead of forced" (07/12/2026). By default a film plays the entrance and holds frame 28 (no `loopFrom`), and a hold longer than about 3 s gets a slow push-in on that rest frame (about 1% zoom over 10 s, eased out, centred on the object) so it never reads as frozen.
+- **Sway:** yaw of plus or minus 5 degrees and a 0.05 bob, linear keys computed per frame from a sine. The first sway frame equals the last entrance frame and the last sway frame is one step before the first, so frames 28 to 117 wrap with no jump; a film holds the loop by wrapping to frame 28 (`loopFrom: 27` as a zero-based index in `motion-clip`'s `footage`). The sway is an option, not the default: a founder called a looping sway "really disturbing" and asked for motion "more natural instead of forced" (07/12/2026).
+- **Hold:** By default a film plays the entrance and holds frame 28 (no `loopFrom`), and a hold longer than about 3 s gets a slow push-in on that rest frame (about 1% zoom over 10 s, eased out, centred on the object) so it never reads as frozen.
 - **Camera:** portrait 5:3, `sensor_fit = 'HORIZONTAL'` and `shift_y = (tall - 1) / 2` (0.333). Measured: the bottom square of the portrait frame then matches the still's framing exactly, so the same object placed from its still lands in the same spot; `(tall - 1) / 2 / tall` was wrong. The extra top is headroom for the entrance.
 - **Size and speed:** defaults are 720 px wide and 20 samples, about 10 s a frame on Apple silicon, so a 117-frame clip is 20 to 25 minutes. `PREVIEW=1` renders 240 px at 6 samples (a few seconds a frame); run it first. `FRAMES=1,28,60` renders only those frames (`0001.png`, ...), the way to check an entrance, the rest pose and the sway extremes without the whole clip.
-- **Batches:** a session restart kills a running render, so a batch script skips any clip whose frame count is already 117, and the Mac stays awake with `caffeinate -dims`.
+- **Batches:** a session restart kills a running render, so write the batch script to resume, skipping any clip whose frame count is already 117.
 - `blender3d_anim.py drop <name> <texture>` still renders the older paper drop (60 frames, 768 px).
 
-**Place the still first, then render motion.** `scripts/scene_place.py` maps a still onto the film's 1080x1920 canvas, proves the placement against the backdrop the scene already has, and then turns the animated frames into the full-frame JPG sequence a film plays:
+**Placement is settled on the still, before the slow motion render.** `scripts/scene_place.py` maps a still onto the film's 1080x1920 canvas, proves the placement against the backdrop the scene already has, and then turns the animated frames into the full-frame JPG sequence a film plays:
 
 1. Write a scenes file (JSON, format in the script's docstring): per scene a `ground` (picture or colour), the `backdrop` it must match, and `objects` with the `still`, its `frames` folder, a `place` and a `delay`. `place` is `square` (the still pasted at a size and x,y), `cropw` (cropped to its visible pixels, fixed width at x, a bottom offset) or `fit` (cropped, then centre, scale and rotation).
-2. `python3 scene_place.py scenes.json check` recomposes each still and prints the mean pixel difference to the backdrop. **Under 0.5 means the placement is right**; higher means the numbers are off, and `SAVE=dir` writes a side-by-side to look at. Fix placement here, in seconds, before any motion render.
+2. `python3 scene_place.py scenes.json check` recomposes each still and prints the mean pixel difference to the backdrop. **Under 0.5 means the placement is right**; higher means the numbers are off, and `SAVE=dir` writes a side-by-side to look at. A fix costs seconds here.
 3. Render the motion (`PREVIEW=1` first), then `python3 scene_place.py scenes.json frames` writes `footage/<scene>/001.jpg`... with each object offset by its `delay` frames and wrapped into its sway. It prints the `footage` entry for the film with `loopFrom`; drop `loopFrom` and keep frames up to the rest frame to hold instead (the default above).
 
 In `motion-clip` the sequence plays through the story's `footage` key (📖 `../../motion-clip/references/premium-motion.md#story-options`).

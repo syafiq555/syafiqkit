@@ -12,7 +12,8 @@ does not settle it, take the register least like the last page this session wrot
 
 Warm, wry, modest, a little literary, mildly against big companies. Paragraphs end on a deadpan twist;
 sincerity comes from honest, calm, quiet, actually; a strip of figures, three polished quotes, a pun in
-the footer. Use it only when the client asks for it, and then within the device budget.
+the footer. Every model writes it now, so keep it for a client who asks for it, and then within the
+device budget.
 
 ## 1. Facts only
 

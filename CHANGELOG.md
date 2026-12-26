@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.612.0
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**`/read-summary` does more without being asked.** Before a build, design or post it researches first, which takes longer and uses more tokens. A screen that looks or works badly loads `/uiux`, `/impeccable` and `/taste` together (seen working on Sonnet; Haiku loaded only `/uiux`). It checks claims at their source, and reads saved knowledge notes before writing a script or post.
+
+**Shorter handoff prompts.** `/continue-session` no longer writes "follow the Quick Start order", "ask me the open decisions" or "don't commit unless asked": `/read-summary` does those by itself.
+
+**Design and video skills refreshed.**
+- New video story openings and closes, and current TikTok, Instagram and YouTube rules (AI labels, reused content, Shorts length).
+- Updated AI video and image prices, and Cloudflare's free daily image count.
+- New options: designing a logo mark, picking an app font by job, naming each movement in a design brief, caption type pairing.
+- Wording across `/uiux`, `/taste`, `/impeccable`, `/motion-clip`, `/ai-animation`, `/product-still`, `/carousel-builder`, `/design-handoff`, `/explainer-deck`, `/learn-designer`, `/learn-feed` and the `/emil-*` skills now gives reasons in place of bare orders.
+
 ## 1.611.3
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session. `/done` now sends the product reviewer for a change with no screen too.

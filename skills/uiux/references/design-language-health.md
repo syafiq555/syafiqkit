@@ -12,19 +12,19 @@ A dated system shows itself at three layers, each with its own repair. Judge the
 
 **Framework and tooling:** DOM wired by jQuery selectors alongside a component framework; no bundler, so no code splitting and no dead-code removal; fixed-pixel layouts with no responsive units; no `prefers-reduced-motion` handling anywhere; a build that cannot produce a modern output target.
 
-Confirm the stack from what *loads* it: the layout's script tags, the entry point, the actual import sites, since a manifest only declares. A declared dependency is routinely installed and never wired.
+Confirm the stack from what *loads* it: the layout's script tags, the entry point, the actual import sites, since a manifest declares what could load, not what does. A declared dependency is routinely installed and never wired.
 
 ## Verdict routes
 
-- **Keep.** The language is consistent and its tokens exist. Work inside it. Departures are named and justified.
+- **Keep.** The language is consistent and its tokens exist. Work inside it, as § Working inside an app's language sets out.
 - **Modernise within.** The visual layer drifts but the library is sound. Introduce tokens *beside* existing values, not as a replacement; new work uses tokens by default and old screens migrate one at a time. Normalise spacing scale, radius, shadow and icon family first, since they are the cheapest and most visible fixes.
-- **Migrate off.** The library or framework blocks the product's needs (responsive layout, accessibility, performance). Propose the strangler shape: the new library or framework runs beside the old, one low-risk screen moves first, a route or feature flag picks the version, and the old one is removed only when nothing routes to it. Name the first screen and what "done" looks like for it.
+- **Migrate off.** The library or framework blocks the product's needs (responsive layout, accessibility, performance). Propose the strangler shape: the new library or framework runs beside the old, one low-risk screen moves first, a route or feature flag picks the version, and the old one goes once nothing routes to it, since removing it sooner breaks whatever still does. Name the first screen and what "done" looks like for it.
 
 A framework or tooling verdict has the largest blast radius: state it as a proposal with its cost, send execution to `brainstorming` as its own task, and name it before designing on top of it. `/done` writes it into the task doc, so the next session inherits the finding rather than rediscovering it.
 
 ## Working inside an app's language
 
-Work inside the app's conventions unless told otherwise, and say which one you break and why. A brief that pins a direction overrides them. A verdict beyond the visual layer is a finding with a blast radius, stated before designing, as its own task apart from a polish request.
+Work inside the app's conventions unless told otherwise, and say which one you break and why. A brief that pins a direction overrides them. Treat a verdict beyond the visual layer as the framework verdict above does: its own task, with its blast radius, so a polish doesn't quietly carry it.
 
 ## Sources
 

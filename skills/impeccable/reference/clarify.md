@@ -50,11 +50,11 @@ An actionable error answers:
 2. why, when known and useful;
 3. how to recover or what alternative remains.
 
-Do not expose internal codes as the primary message. Do not promise a cause or resolution the system cannot know. Treat privacy, payment, deletion, access loss, and blocked work seriously; warmth is welcome, jokes are not.
+Keep internal codes out of the primary message, and state only causes and resolutions the system can know. Treat privacy, payment, deletion, access loss, and blocked work seriously; warmth is welcome, jokes are not.
 
 ### Loading, empty, and success states
 
-Loading text names the real operation and sets an honest expectation when the wait is meaningful. Show determinate progress when available; never invent progress.
+Loading text names the real operation and sets an honest expectation when the wait is meaningful. Show determinate progress only from a real figure.
 
 An empty state distinguishes first use, no results, filters, permissions, and failure. Explain the state and provide the next useful action.
 
@@ -73,9 +73,9 @@ Voice stays consistent; tone adapts to the moment. Use plain language without fl
 - Allow expansion instead of abbreviating prematurely.
 - Make alt text convey the image's information; use empty alt for decoration.
 - Keep screen-reader names aligned with visible labels and outcomes.
-- Do not rely on punctuation, color, or iconography to carry the message alone.
+- Carry the message in words, with punctuation, color, and iconography as support.
 
-Maintain a short terminology glossary when inconsistency spans the product. Do not vary words for literary effect in an interface.
+Maintain a short terminology glossary when inconsistency spans the product. Keep one word per concept rather than varying it for literary effect.
 
 ## Verify
 

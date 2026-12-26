@@ -29,7 +29,7 @@ kinds it suits (`types`: software, tech, gaming, product, service); `demo.html` 
 | `free` | your own nodes and edges | free-approval |
 
 Filter by kind: `dg.presets()` gives the object; keep the ones whose `types` has the page's kind. Gaming and tech pages take the tech
-and gaming presets with pulses; a product or service page takes at most one, held still.
+and gaming presets with pulses; a product or service page takes at most one, held still. Size: a flat drawing takes the next size up when that fits; `"size": "band"` or `"card"` forces it.
 
 ```html
 <link rel="stylesheet" href="assets/diagrams/diagram.css">
@@ -37,7 +37,7 @@ and gaming presets with pulses; a product or service page takes at most one, hel
 <script type="module" src="assets/diagrams/mount.js"></script>
 ```
 
-Copy a preset into `data-diagram='{...}'`, then rename every label, icon and number to the client's own. A label with an apostrophe
+Copy a preset into `data-diagram='{...}'`, then rename every label, icon and number to the client's own, since kit sample text stays off a page (`copy.md`). A label with an apostrophe
 or a quote (`it's`) ends a single-quoted attribute, so then put the spec in a script inside the element:
 
 ```html
@@ -64,7 +64,7 @@ markup and the icon line. Inside a card it shows the real thing, never a mock-up
 
 ## Icons: one resolver, run it last
 
-`diagram.js` reads icon files and nothing else: no CDN, no tinting, no Simple Icons call at runtime. From the site root:
+The scan fetches what the page names, so run it once the specs are final, from the site root (`icons.md` has the resolver's rules):
 
 `node <skill>/scripts/icons.mjs scan index.html --out assets/icons`
 
@@ -90,5 +90,5 @@ moves the folder.
   and what it reaches; lines are hairlines; the core is an ink tile. The card never moves, nothing starts on scroll.
 - Grounds vary by default (`rings` round a hub, `none` under an orbit, a timeline or a sync, `dots` for flows; the diagram that leads
   a section adds `glow`); `ground` sets it. On kind other (the one still diagram of a product or service page) set
-  `"ground": "none"` and `"motion": {"pulse": "none"}`: pattern, glow and pulses are tech only. Size: a flat drawing takes the next size up when that fits; `"size": "band"` or `"card"` forces it.
+  `"ground": "none"` and `"motion": {"pulse": "none"}`: pattern, glow and pulses are tech only.
 - Lines: hub spokes are straight rays from the core's rim (`"curve": "curve"`, `"elbow"` or `"swirl"` change them); flows bend in rounded elbows.

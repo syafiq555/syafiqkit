@@ -2,7 +2,7 @@
 
 The rule and the required table format stay in `SKILL.md`. This is the counter-example, shown so a reviewer recognises the output to avoid.
 
-Wrong format (never do this):
+Wrong format, which scatters each change across lines and leaves out why:
 
 ```
 Before: transition: all 300ms

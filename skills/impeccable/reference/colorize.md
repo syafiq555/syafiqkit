@@ -1,6 +1,6 @@
 > **Additional context needed**: existing brand colors.
 
-Introduce color as hierarchy, meaning, and atmosphere. Preserve confirmed brand and semantic conventions; do not replace a visual world under the guise of colorizing it.
+Introduce color as hierarchy, meaning, and atmosphere. Preserve confirmed brand and semantic conventions and the visual world; colorizing is no cover for replacing it.
 
 ---
 
@@ -35,17 +35,17 @@ Build roles, not a bag of swatches:
 - success, warning, error, and information;
 - data categories or scales when needed.
 
-Use the project's existing color space. For a new web palette, prefer OKLCH because lightness and chroma can be adjusted predictably. Choose hue from product meaning and visual direction, never from a default category association.
+Use the project's existing color space. For a new web palette, prefer OKLCH because lightness and chroma can be adjusted predictably. Choose hue from product meaning and visual direction rather than a default category association.
 
 ## Apply at system scale
 
 - Let the strongest color own a deliberate region or role instead of scattering tiny accents.
-- Keep the primary action easy to find; do not spend its color on decoration.
+- Keep the primary action easy to find; keep its color off decoration.
 - Tint neutrals only when the brand hue genuinely creates cohesion. Neutral gray is valid when it serves the world.
 - On colored surfaces, derive secondary text from the foreground or surface hue rather than using washed-out generic gray.
 - Keep semantic meanings consistent, but respect platform and domain conventions instead of assuming fixed hues.
 - For data, use distinct lightness, chroma, shape, label, or pattern so color is not the only code.
-- In dark mode, design surface elevation and contrast explicitly; do not invert the light theme mechanically.
+- In dark mode, design surface elevation and contrast explicitly rather than inverting the light theme mechanically.
 - Define primitive values and semantic tokens when the project has a token system. Theme changes should normally remap semantic roles.
 
 Decoration without a relationship to hierarchy, state, content, or the visual world is not a color strategy.
@@ -60,9 +60,9 @@ Verify computed foreground/background pairs:
 | large text | 3:1 |
 | controls, icons, focus indicators | 3:1 |
 
-Do not rely on eyesight alone. Check interactive states, overlays, text on images, disabled content, and both themes. Simulate common vision deficiencies. Information conveyed by color also needs text, shape, iconography, or position.
+Eyesight alone misses failures, so compute. Check interactive states, overlays, text on images, disabled content, and both themes. Simulate common vision deficiencies. Information conveyed by color also needs text, shape, iconography, or position.
 
-When deriving OKLCH ramps, vary lightness and reduce chroma near white and black. Do not keep high chroma at extreme lightness merely to make the math uniform. Prefer explicit colors over chains of translucent overlays when alpha would make contrast context-dependent.
+When deriving OKLCH ramps, vary lightness and reduce chroma near white and black. Uniform math is no reason to keep high chroma at extreme lightness. Prefer explicit colors over chains of translucent overlays when alpha would make contrast context-dependent.
 
 ## Verify
 

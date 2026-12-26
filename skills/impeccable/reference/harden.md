@@ -28,8 +28,6 @@ Identify weaknesses and edge cases:
    - Number formats (1,000 vs 1.000)
    - Currency symbols
 
-Designs that only work with perfect data aren't production-ready.
-
 ## Hardening Dimensions
 
 Systematically improve resilience:
@@ -110,7 +108,7 @@ border-inline-end: 1px solid; /* Not border-right */
 ```
 
 **Arabic-script specifics** (Arabic, Persian, Urdu, Pashto, Kurdish):
-- Preserve Zero-Width Non-Joiner (U+200C). Persian and Kurdish use ZWNJ between compound-word parts to break cursive joining while keeping the word together. A filter or sanitizer that strips it changes meaning. Never normalize it away.
+- Preserve Zero-Width Non-Joiner (U+200C). Persian and Kurdish use ZWNJ between compound-word parts to break cursive joining while keeping the word together. Stripping it, by filter, sanitizer or normalizer, changes meaning.
 - Handle Yeh and Kaf variants. Persian uses ی (U+06CC) and ک (U+06A9), while Arabic uses ي (U+064A) and ك (U+0643). Preserve the original form in storage. For search and validation, treat the corresponding letters as equivalent so that Arabic-keyboard input matches Persian text. Rejecting one variant locks out users whose keyboard sends the other.
 - Support locale-aware digits. Persian (`fa-IR`) and Arabic locales use Eastern Arabic-Indic numerals (۰-۹ and ٠-٩). Use `Intl.NumberFormat` with the correct locale rather than hardcoding Western digits.
 
@@ -178,7 +176,7 @@ t('items', { count }) // Handles complex plural rules
 - Inline errors near fields
 - Clear, specific messages
 - Suggest corrections
-- Don't block submission unnecessarily
+- Block submission only when truly needed
 - Preserve user input on error
 
 **API errors**:
@@ -216,7 +214,7 @@ t('items', { count }) // Handles complex plural rules
 - Pagination or virtual scrolling
 - Search/filter capabilities
 - Performance optimization
-- Don't load all 10,000 items at once
+- Load 10,000 items in batches, not at once
 
 **Concurrent operations**:
 - Prevent double-submission (disable button while loading)
@@ -251,7 +249,7 @@ t('items', { count }) // Handles complex plural rules
 - Custom validation rules
 
 **Server-side validation** (always):
-- Never trust client-side only
+- Never trust client checks alone: they can be bypassed
 - Validate and sanitize all inputs
 - Protect against injection attacks
 - Rate limiting
@@ -287,8 +285,7 @@ t('items', { count }) // Handles complex plural rules
 
 **High contrast mode**:
 - Test in Windows high contrast mode
-- Don't rely only on color
-- Provide alternative visual cues
+- Pair color with a second visual cue
 
 ### Performance Resilience
 
@@ -333,13 +330,8 @@ const throttledScroll = throttle(handleScroll, 100);
 - Accessibility tests (axe, WAVE)
 
 **Avoid**:
-- Assume perfect input (validate everything)
-- Ignore internationalization (design for global)
 - Leave error messages generic ("Error occurred")
 - Forget offline scenarios
-- Trust client-side validation alone
-- Use fixed widths for text
-- Assume English-length text
 - Block entire interface when one component errors
 
 ## Verify Hardening

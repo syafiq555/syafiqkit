@@ -34,9 +34,10 @@ Thirteen objects in three families and one builder; each family's README is the 
   the product's picture, not an effect: on the page's flat ground or the lit ground on tech, stills
   by default, live only when asked (`data-product-mode="live"`), at most one live context, no
   print, no shader ground or moment beside it on site-kind other, no props unless a headline's
-  promise needs one. It is never an object of another kind (a wheel is not a bicycle), a drawn SVG, a
-  model of loose primitives the helper did not compose, mood stock or another maker's product. A
-  curved shell is composed of rounded boxes, cylinders and fillets at its real measurements; the render is the hero, and a `split` hero holding only an order form or an effect never stands in for it.
+  promise needs one. The render stands for this product, so an object of another kind (a wheel is
+  not a bicycle), a drawn SVG, a model of loose primitives the helper did not compose, mood stock
+  and another maker's product all stay out of its place. A
+  curved shell is composed of rounded boxes, cylinders and fillets at its real measurements; the render is the hero, and a `split` hero holding only an order form or an effect is no stand-in for it.
 - **A game without art files**: its hero is the game's name set large over a stand-in photograph of
   its setting (`deal.mjs --type software --kind gaming --has setting`, the `photo` hero), its world
   section the widest of those photographs full bleed; an effect may sit in a section of its own,
@@ -78,15 +79,14 @@ only; `data-scene` here is not a big scene, which is `data-big-scene`, `scenes.m
 
 `assets/objects/product-render`: the picture of a physical thing when the brief asks for 3D or a
 render: a product of site-kind other (a bike, a lamp, a chair), hardware (a robot arm, a drone, a
-device) or a game's hero object or world. Without that ask, a thing with no photographs is shown in
-photographs, the client's or stand-ins (`photos.md`, `sections.md`, Product and Gaming).
+device) or a game's hero object or world.
 `build.js` turns a JSON spec of the thing's own parts into a raymarched studio render (real
 materials, soft light and shadows, a softbox in glossy parts, a floor shadow, the page's accent on
 the parts that ask for it); `auto.js` mounts it; `make-posters.mjs` checks the spec and prints its
 posters and stills. The README beside them is the full contract; `views.html` shows the three worked
 specs in `specs/` (`city-bike` 64 parts, `desk-lamp` 19, `robot-arm` 28) in every view, a scene each
 and two colour switches (`?only=bike|lamp|arm`, `?mode=still|live`); `demo.html` the turntable. Copy
-their format, and never ship one as the client's product.
+their format; they are demos, and none of them ships as the client's product.
 
 ### Mount
 
@@ -251,10 +251,8 @@ leaves out the file lines.
 
 ### Limits
 
-- **Stills by default, live only when asked (`data-product-mode="live"`), at most one live
-  context:** run `make-posters.mjs` so every view has its still (with none made, `auto` would turn); the one live render, when asked, counts in the page's four contexts (`window.__tpGl`). Phones (max-width 700px or a coarse
-  pointer) and reduced motion get one sharp still frame and the context freed. A turning product
-  has a pause button in its frame's bottom-right corner.
+- **Phones (max-width 700px or a coarse pointer) and reduced motion** get one sharp still frame and the
+  context freed. A turning product has a pause button in its frame's bottom-right corner.
 - **Cost**: every part is evaluated per ray step (skipped when its bounding sphere is beyond the
   nearest hit). About 20 parts costs like a print object; 60-70 is fine on a laptop GPU, slow on a
   CPU. Keep a spec under 90.

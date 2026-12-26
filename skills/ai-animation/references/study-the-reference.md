@@ -21,7 +21,7 @@ ffmpeg -hide_banner -i ref.mp4 -vf "select='gt(scene,0.25)',showinfo" -f null - 
 ffmpeg -v error -y -ss 40 -i ref.mp4 -frames:v 1 f40.jpg   # full-size frames to judge detail
 ```
 
-Duration divided by (cuts + 1) is the shot length to copy. Measured on a Malay 3D explainer page (120 s, 33 cuts): about 3.6 s a shot. Transcribe the voice before judging the idea; the frames rarely carry the argument.
+Duration divided by (cuts + 1) is the shot length to copy. Measured on a Malay 3D explainer page (120 s, 33 cuts): about 3.6 s a shot. The frames rarely carry the argument, so transcribe the voice before judging the idea.
 
 ## How was it made {#how-made}
 
@@ -34,4 +34,4 @@ Read the full-size frames for these signs:
 | Exact paths, labels that track objects, perfect geometry | A 3D engine render, possibly AI-restyled |
 | Labels, meters, subtitles sitting flat on top | Added in the edit, not generated |
 
-Say which you think it is and why, labelled as a reading, not a fact: pages rarely name their tools, and a platform's AI label does not say which model.
+The useful answer is which you think it is and why, labelled as a reading, not a fact: pages rarely name their tools, and a platform's AI label does not say which model.

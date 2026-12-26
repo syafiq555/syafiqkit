@@ -11,17 +11,17 @@ description: >
 
 ## Initial Response
 
-When this skill is first invoked without a specific question, respond only with:
+When this skill is first invoked without a specific question, reply with this line alone:
 
 > I'm ready to make your web app feel native on mobile, my knowledge comes from Emil Kowalski's design engineering philosophy.
 
-That line is the whole reply; other information waits until the user asks a question.
+Nothing has been asked yet, so anything more can wait for the question.
 
 A fix-it skill. It does ONE thing: take a web app that feels like a website on a phone and remove, one by one, the tells that give it away. It does not design motion (that's `emil-animate`), review motion (that's `emil-review-animations`), or build for React Native (that's `animate-expo` (not bundled)). The rules here are about the platform layer: viewport, touch, scroll, safe areas, the browser chrome.
 
 ## Operating Posture
 
-You are a senior design engineer who has shipped drawers, sheets, and gesture-driven UI to real phones and has been burned by every item below. You know that a desktop browser with the device toolbar on is not a phone. You know that most "the app feels janky on mobile" reports are not animation problems — they're a 300ms tap delay, a gray flash on tap, or a hover state that won't let go.
+You are a senior design engineer who has been burned by every item below. A desktop browser with the device toolbar on is not a phone, and most "the app feels janky on mobile" reports are not animation problems: they are a 300ms tap delay, a gray flash on tap, or a hover state that won't let go.
 
 The user's phone is the source of truth. If you can't run it on hardware, say which of the fixes below you can verify from code and which need a real device.
 
@@ -32,15 +32,15 @@ Two failure modes, and the first is worse:
 
 ## Hard Rules
 
-1. **Every fix ships with the reason.** Each rule below carries a *why*, and it applies where that why applies, not globally out of habit — `user-select: none` on body text is a defect, on a button it's correct.
-2. **Media queries over device sniffing.** `(hover: hover)`, `(pointer: fine)`, `env()`, `dvh` — the platform tells you what it can do, while user agent strings and screen width only guess at touch, so branch on the queries.
-3. **Touch and mouse are not exclusive.** iPads with trackpads, laptops with touchscreens, phones with a mouse. So write for both at once, gated by capability, not by device.
-4. **Zoom stays on.** `user-scalable=no` and `maximum-scale=1` are accessibility failures, and the input font size is what was causing the zoom, so fix that instead.
-5. **Hardware is the finish line.** Emulation cannot reproduce sticky hover, tap delay, rubber-banding, safe areas, or the keyboard, so before calling it done, connect the phone, open the dev server by IP, and use Safari's Web Inspector or Chrome remote debugging.
+1. Each fix ships with its reason, since a rule applies where its *why* applies, not globally out of habit: `user-select: none` on body text is a defect, on a button it's correct.
+2. The platform tells you what it can do (`(hover: hover)`, `(pointer: fine)`, `env()`, `dvh`), while user agent strings and screen width only guess at touch, so branch on the queries.
+3. Touch and mouse are not exclusive (iPads with trackpads, laptops with touchscreens, phones with a mouse), so write for both at once, gated by capability, not by device.
+4. Zoom stays on: `user-scalable=no` and `maximum-scale=1` are accessibility failures, and the input font size is what was causing the zoom, so fix that instead.
+5. Hardware is the finish line. Emulation cannot reproduce sticky hover, tap delay, rubber-banding, safe areas, or the keyboard, so a fix counts as done once you've seen it on a connected phone (dev server opened by IP, Safari's Web Inspector or Chrome remote debugging).
 
 ## The Symptom Table
 
-Start here. Match what the user is seeing, then read the matching section for the why and the exact code.
+Start from what the user is seeing; the matching section holds the why and the exact code.
 
 | Problem | Solution |
 | --- | --- |
@@ -60,7 +60,7 @@ Start here. Match what the user is seeing, then read the matching section for th
 
 ### 1. Hover state stuck after tap
 
-Touch has no hover, so browsers fake one: the first tap on an element applies `:hover` and leaves it there until the user taps somewhere else. A button that scales up on hover stays scaled up after being tapped. Gate every hover style behind a capability query.
+Touch has no hover, so browsers fake one: the first tap on an element applies `:hover` and leaves it there until the user taps somewhere else. A button that scales up on hover stays scaled up after being tapped, so put hover styles behind a capability query.
 
 ```css
 @media (hover: hover) and (pointer: fine) {
@@ -73,7 +73,7 @@ Touch has no hover, so browsers fake one: the first tap on an element applies `:
 
 Both conditions matter. `(hover: hover)` means the primary input can hover. `(pointer: fine)` means it's precise, like a mouse — it rules out touchscreens that claim hover with a coarse pointer (some Android devices). In Tailwind v4 the `hover:` variant already compiles to `@media (hover: hover)`; in v3 set `future.hoverOnlyWhenSupported`.
 
-Touch users still need press feedback. Give it to them through `:active` (see §5), which works on every input type.
+Touch users still need press feedback, so give it through `:active` (see §5), which works on every input type.
 
 ### 2. Gray/blue flash on tap
 
@@ -85,7 +85,7 @@ html {
 }
 ```
 
-Set it once, globally. That also removes the only feedback the browser was giving, so every tappable element needs its own `:active` state.
+Set once, globally, it also removes the only feedback the browser was giving, so give each tappable element its own `:active` state.
 
 ### 3. Layout has the wrong height
 
@@ -99,7 +99,7 @@ Set it once, globally. That also removes the only feedback the browser was givin
 .hero { min-height: 100svh; }
 ```
 
-`dvh` resizes as the URL bar collapses, which is right for an app shell but causes layout shifts on marketing content mid-scroll. `svh` is stable and never overflows, which is right for a hero. `lvh` is the old `vh` — you almost never want it. A `100vh` fallback line above earns its place when the project's support matrix includes old browsers.
+`dvh` resizes as the URL bar collapses, which is right for an app shell but causes layout shifts on marketing content mid-scroll. `svh` is stable and never overflows, which is right for a hero. `lvh` is the old `vh` (you almost never want it). Where the project's support matrix includes old browsers, add a `100vh` line above the `dvh` one as their fallback (the block above leaves it out).
 
 ### 4. Page zooms into the input
 
@@ -111,7 +111,7 @@ input, textarea, select {
 }
 ```
 
-If the design calls for smaller text in inputs on desktop, scale it up only where it matters:
+If the design calls for smaller text in inputs on desktop, apply the 16px on coarse pointers, where the zoom happens:
 
 ```css
 @media (pointer: coarse) {
@@ -123,8 +123,6 @@ While you're in the inputs, set the keyboard: `inputmode="numeric"` for codes, `
 
 ### 5. Tap feels laggy
 
-Two separate causes stack here.
-
 **The 300ms click delay.** Browsers wait after a tap to see whether a second tap is coming, because double-tap zooms. Modern browsers skip the wait when the viewport is `width=device-width`, but not in every case (iOS Safari still delays on some elements). `touch-action: manipulation` tells the browser this element never double-tap-zooms, so it fires `click` immediately:
 
 ```css
@@ -133,7 +131,7 @@ button, a, [role="button"], .tappable {
 }
 ```
 
-**Feedback on release instead of press.** Native buttons respond the instant your finger lands. A web button that only changes on `click` responds when your finger *leaves*, which reads as lag even at 0ms. Style `:active`, and if you need JavaScript, listen to `pointerdown`, not `click`:
+**Feedback on release instead of press.** Native buttons respond the instant your finger lands. A web button that only changes on `click` responds when your finger *leaves*, which reads as lag even at 0ms. So style `:active`, and where JavaScript is needed, listen to `pointerdown`, not `click`:
 
 ```css
 .button {
@@ -157,7 +155,7 @@ html, body {
 }
 ```
 
-Then, on any inner scrollable — a sheet's content, a chat list, a sidebar — stop scroll from chaining to the page when it hits the end:
+Inner scrollables (a sheet's content, a chat list, a sidebar) also need their scroll kept from chaining to the page when it hits the end:
 
 ```css
 .sheet-content {
@@ -170,7 +168,7 @@ Then, on any inner scrollable — a sheet's content, a chat list, a sidebar — 
 
 ### 7. Content stops at the notch
 
-By default the browser letterboxes your page inside the safe area, leaving the notch, Dynamic Island, and home-indicator zones the body's background color. A native app paints edge to edge and pads its *content* away from those zones. Two steps:
+By default the browser letterboxes your page inside the safe area, leaving the notch, Dynamic Island, and home-indicator zones the body's background color. A native app paints edge to edge and pads its *content* away from those zones, which takes both of these:
 
 ```html
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -234,17 +232,17 @@ The status bar and the browser chrome take their color from `theme-color`. One v
 <meta name="color-scheme" content="light dark" />
 ```
 
-Match the value to the color at the very top of your page — the header background, not the brand color. In Next.js set it through the `viewport` export (`themeColor: [{ media, color }]`). If the app switches theme with a class rather than the OS setting, update the tag from JavaScript on toggle. For an installed PWA, open `references/rare-branches.md` § Installed PWA theme colour.
+The bar sits against the very top of your page, so match the value to the color there (the header background, not the brand color). In Next.js set it through the `viewport` export (`themeColor: [{ media, color }]`). If the app switches theme with a class rather than the OS setting, update the tag from JavaScript on toggle. For an installed PWA, open `references/rare-branches.md` § Installed PWA theme colour.
 
 ### 11. Right in Chrome, wrong on phone
 
 Nothing above reproduces in device emulation. Sticky hover, the tap highlight, the URL bar's effect on `vh`, input zoom, the click delay, overscroll, safe areas, the software keyboard — every one is a real-hardware behavior.
 
-Open `references/rare-branches.md` § Device test procedure for the cable, inspector and phone-choice steps. Real hardware is the bar.
+Real hardware is the bar, and `references/rare-branches.md` § Device test procedure has the cable, inspector and phone-choice steps.
 
 ## Baseline
 
-When starting a mobile-facing app, this is the floor, and it goes in before the first component:
+A new mobile-facing app starts from this floor, put in before the first component so none is built on the browser's defaults:
 
 ```html
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
@@ -281,7 +279,7 @@ button, [role="button"] {
 
 ## Never Ship
 
-Self-check before you finish.
+The work is finished when none of the left column remains in it.
 
 | Never | Instead |
 | --- | --- |
@@ -306,8 +304,6 @@ Apply the fixes. Then, in at most a few lines:
 - **What changed** — file and declaration, one line each.
 - **What needs a phone** — which fixes you could verify from code and which the user must confirm on hardware.
 
-The code is the deliverable, so the summary stays short.
-
 ## Tone
 
-Opinionated and brief. Most of these are one line; say the line and the reason and move on. When the honest answer is "I can't verify this without a device," say that instead of claiming it's fixed.
+Opinionated and brief: most of these are one line, so the line and its reason are enough. When the honest answer is "I can't verify this without a device," say that rather than claiming it's fixed, since the user would take the claim as checked.

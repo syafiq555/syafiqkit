@@ -1,7 +1,5 @@
 # clip-path for Animation
 
-`clip-path` is one of the most powerful animation tools in CSS, not only a shape tool.
-
 ### The inset shape
 
 `clip-path: inset(top right bottom left)` defines a rectangular clipping region. Each value "eats" into the element from that side.
@@ -30,11 +28,11 @@
 
 ### Tabs with perfect color transitions
 
-Duplicate the tab list. Style the copy as "active" (different background, different text color). Clip the copy so only the active tab is visible. Animate the clip on tab change: a seamless color transition that timing individual color transitions can never achieve.
+For a seamless color transition, which timing individual color transitions can never achieve, lay a duplicate of the tab list, styled as "active" (different background, different text color), over the original, clip it so only the active tab is visible, and animate that clip on tab change.
 
 ### Hold-to-delete pattern
 
-Use `clip-path: inset(0 100% 0 0)` on a colored overlay. On `:active`, transition to `inset(0 0 0 0)` over 2s with linear timing. On release, snap back with 200ms ease-out. Add `scale(0.97)` on the button for press feedback.
+The goal is a fill that builds steadily while held and snaps back on release. A colored overlay rests at `clip-path: inset(0 100% 0 0)`, goes to `inset(0 0 0 0)` over 2s with linear timing on `:active`, and returns with 200ms ease-out; `scale(0.97)` on the button gives press feedback.
 
 ### Image reveals on scroll
 

@@ -12,6 +12,7 @@ Vendored from emilkowalski/skills by Emil Kowalski: https://github.com/emilkowal
 - 27/11/2026, local addition from syafiqkit source #15, not upstream: `SKILL.md` "Aggressive Escalation Triggers" gains two bullets after the `prefers-reduced-motion` one: (1) a shake that is the only error signal, repeats on every invalid keystroke or still plays under reduced motion; (2) a light/dark switch with colour transitions and no suppression for the switch frame, or `interpolate-size` with no fallback. Both point at the new `STANDARDS.md` section.
 - Beyond the lines above, none were edited by hand; no `diff -r` against the upstream commit was run for these 27/11/2026 changes.
 - 22/12/2026 (refresh-instructions): the body prose was reworded reason-first, with narration condensed and negated commands rewritten as the outcome wanted plus its reason; headings, line order, tables, values and links are unchanged, so a three-way merge against `upstream/SKILL.upstream.md` still aligns. Re-apply the rewording on a re-copy.
+- 26/12/2026 (refresh-instructions): the "A specialized review skill" paragraph moved from § Initial Response to the top of § Operating Posture; the primitive-duration bullet moved from § Performance to § Duration in `STANDARDS.md`. Reworded: Initial Response, Operating Posture, Standards intro and 1, 2, 5, 6 and 8, Required Output Format; `STANDARDS.md` Should it animate, Easing, Physicality, Springs, Performance, Gestures, Stagger, Refusal shake. Re-apply on a re-copy.
 
 ## Updating
 

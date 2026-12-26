@@ -39,9 +39,9 @@ For one-shot entrances (a hero, a personal site intro). Each element carries its
 }
 ```
 
-- `both` is required. `backwards` applies the first keyframe during the delay, so later items don't flash their final state before they animate. `forwards` keeps the end state.
+- Keep `both`, because it does two jobs. `backwards` applies the first keyframe during the delay, so later items don't flash their final state before they animate. `forwards` keeps the end state.
 - Omitting `to` makes the keyframe animate to the element's own styles.
-- Changing a custom property on a parent recalculates styles for every descendant. That's fine for a one-shot entrance, but don't drive per-frame values (a drag) through an inherited variable on a large tree.
+- Changing a custom property on a parent recalculates styles for every descendant. That's fine for a one-shot entrance, but per-frame values (a drag) on a large tree belong on the element itself, or every frame pays that recalculation.
 
 ## Overlap: Motion variants with a non-uniform stagger
 
@@ -236,7 +236,7 @@ The images morph into the bin *and* drop with it. Show the bin's front face with
 
 ## Imperative orchestration (`useAnimate`)
 
-Use this only when several elements coordinate across several events and you need to await completion.
+This is worth its harder upkeep where several elements coordinate across several events and you need to await completion.
 
 ```tsx
 const [scope, animate] = useAnimate();
@@ -283,5 +283,5 @@ function startIdle() {
 }
 ```
 
-- Target elements with `data-animate` selectors inside `scope` instead of keeping a ref per element.
-- Await `Promise.all` when the durations differ. Awaiting just one animation is only safe when they all share a duration.
+- `data-animate` selectors inside `scope` reach every element, so none needs its own ref.
+- When the durations differ, await `Promise.all`: awaiting just one animation is safe when they all share a duration and not otherwise.

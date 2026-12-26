@@ -8,7 +8,7 @@ description: >
 
 **When the arguments ask what is open, blocked or left across every doc, naming no one feature or doc ("this one" names one)**, call `Skill(syafiqkit:unblock)` now, before reading any Quick Start: one read first becomes the answer and misses what the user then points out.
 
-A change of scope (a new domain, a second repo, a host another repo owns, a claim that shifts) brings unread docs, so read them ahead of any question. Treat a regression as fresh discovery, since the doc that explained the behaviour rarely owns why it broke. Live measurement feels rigorous but replaces no doc (tell: every citation is a query or line number, the domain's docs unopened; 📖 `references/doc-authority.md` § Incidents behind the read-summary rules).
+A change of scope (a new domain, a second repo, a host another repo owns, a claim that shifts) brings unread docs, so read them ahead of any question. Treat a regression as fresh discovery, since the doc that explained the behaviour rarely owns why it broke. Live measurement replaces no doc (📖 `references/doc-authority.md` § Incidents behind the read-summary rules).
 
 ---
 
@@ -20,7 +20,7 @@ A change of scope (a new domain, a second repo, a host another repo owns, a clai
 
 **Knowing the folder skips the search, not the layers, short docs included**. The goal is the sections the question needs, reached through the outline (`grep -n '^## '`), then a ranged `Read` of the `<!--LLM-CONTEXT` block and `## Quick Start {#quick-start}`, which decide whether this is the doc. For "explain how X works", the sections needed are those whose headings describe X; for what is open, 📖 `references/branches.md#open-items`; for why, a decision record. A whole `current.md` (a `cat`, or a spanning `Read` range) earns its cost for building there or when the Quick Start contradicts what you saw, outline still first. Name a missing or overlong Quick Start as a defect.
 
-A doc that lands may cover a nearby topic, so check it addresses the user's symptom. Confirm an empty search with something you know is there before concluding no doc exists. A file a doc points at may live upstream, so check there (📖 `references/branches.md#upstream`) before you report it missing. A matched line that answers your question is a reason to open its file, since grep shows only what the query hit.
+A doc may cover a nearby topic, so check it addresses the symptom. Confirm an empty search with something you know is there before concluding no doc exists. A file a doc points at may live upstream, so check there (📖 `references/branches.md#upstream`) before you report it missing. A matched line that answers your question is a reason to open its file, since grep shows only what the query hit.
 
 ---
 
@@ -44,7 +44,7 @@ Follow every pointer whose trigger names your question's subject or your next wo
 - CLAUDE.md files auto-load additively by directory, but a folder's loads only once you read a file under it, and refreshes move rules into folder files on purpose. Before answering or acting on an area you haven't opened a file in, `Read` that folder's `CLAUDE.md` and follow the root's 📖 pointers into it. `.claude/rules/*.md` loads every session. Check `/context` for what loaded.
 - Other repos' `CLAUDE.md`/`CLAUDE.local.md`; `~/.claude/notes/` for people, money.
 - **Recorded calls** (a recorder tool such as `insighter`, found by `ToolSearch`, or meeting notes): for design work or a build others have a say in (not a one-line fix), and for what was said, wanted or agreed, search them: name first, then screen words by that day. **The final reply carries `Calls: [what they held, or nothing found]`**, or the user takes the search as never run (📖 `../_shared/references/recorded-calls.md`).
-- A question about how to do, choose, price or design something: `grep -m1 '^Subjects:' ~/.claude/knowledge/INDEX.md 2>/dev/null` before WebSearch or memory; a fitting subject opens 📖 `references/branches.md#knowledge-store`.
+- A question about how to do, choose, price or design something, or a script, post or video to make: `grep -m1 '^Subjects:' ~/.claude/knowledge/INDEX.md 2>/dev/null` before WebSearch or memory; a fitting subject opens 📖 `references/branches.md#knowledge-store`.
 
 Grep misses companion pointers, so follow them; `ls` a broken path, since it reads as a missing fact.
 
@@ -111,6 +111,8 @@ Lead with the user's items (tagged, asked, or said they'd look), then the rest w
 
 ### Task description
 
+**Unasked:** a build, design or post gets `haiku` research first (design research too if seen; none for an obvious fix); claims are checked at source before you state them; a `Next:` prompt asks its open decisions through `AskUserQuestion` first, follows the Quick Start order and leaves code uncommitted.
+
 A bug report, feature request or work description: read the docs, then implement. An "investigate" or "why" ask stops at findings and blast radius, while a "fix" or build ask implements. "Let's continue" or "do the next steps" builds what doc and live state show unblocked, names the rest, then runs `done` (`quick-done` for a small single-domain build not heading for `/ship`). With no topic named, start from the newest task doc and recent commits, after checking `ListAgents` that no live session is holding that work.
 
 **A build plan is ready for approval once each item is researched**, by one `haiku` agent per item in parallel (📖 `../haiku/SKILL.md`), each brief starting with this skill on its item and asking for its decision records and spec rows (📖 `references/branches.md#build-plan-research`). A plan citing only task docs is not yet researched, so present it after they report. Name in it, ahead of the first edit, any pass the project sets before shipping (score loop, design review), and run the design skills a brief names ahead of the first screen edit, copy included; picking a direction leaves both still owed.
@@ -127,11 +129,11 @@ A transcript or meeting notes to record or act on. 📖 `references/branches.md#
 
 ### Skill routing
 
-**This skill is the preamble; the rest of the request belongs to whichever skill owns it**, matched on what is wanted, not the words used. Invoke the owner with `Skill`, these docs as context; a screenshot, `Explore`, `Agent` or plan in its place leaves it unused.
+**This skill is the preamble; the rest of the request belongs to whichever skill owns it**, matched on what is wanted, not the words used. Invoke the owner with `Skill`, these docs as context; a screenshot, `Explore` or plan in its place leaves it unused.
 
 That holds for any request, single-job included: "improve the design", "this page not nice" or "is the width consistent" is `uiux`'s. 📖 `references/branches.md#skill-routing` maps job to skill.
 
-**Before invoking a design, still or motion owner, write `Goal: for [who], so they [feel or do]: [what]` as reply text (Skill arguments never reach the user), search the recorded calls and write their `Calls:` line (§ Reading Order), and say back what they like in any example sent.**
+**Before invoking a design, still or motion owner, write `Goal: for [who], so they [feel or do]: [what]` as reply text (Skill arguments never reach the user), search the recorded calls and write their `Calls:` line (§ Reading Order), and say back what they like in any example sent.** A screen that looks or works badly takes three `Skill` calls (`uiux`, `impeccable`, `taste`) and a `haiku` research `Agent` before any plan.
 
 A reply you draft for the user to send, asked for or not, goes through `casual-message` before it appears, since an inline draft drifts from their voice. This means a reply the user wants, not one inferred from a bare screenshot (📖 `references/branches.md#bare-screenshot`).
 

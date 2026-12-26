@@ -4,7 +4,7 @@ Detail for SKILL.md section 1. The brief itself still notes what the film borrow
 
 ## Refreshing an existing clip {#refresh}
 
-A refresh, re-record or improvement starts from the brief, not from a patch to the capture script. Incident (01/12/2026): a hand-patched refresh had to be redone once the brief was written.
+A refresh, re-record or improvement starts from the brief, not from a patch to the capture script (01/12/2026: a hand-patched refresh was redone once the brief was written).
 
 ## Starting points {#research}
 
@@ -16,18 +16,18 @@ Lit 3D objects in brand colours (icons, a record as 3D paper, a drop-in that lan
 
 ## Batches and series {#series}
 
-A batch of films (a content calendar, a series) varies per film inside one system: its own story structure, ground order, caption style and picture material, with free stock footage mixed in for mood beside the real screens. Run parallel `haiku` research per style family first: 📖 `../../_shared/references/series-variation.md`.
+A batch of films (a content calendar, a series) varies per film inside one system: its own story structure, ground order, caption style and picture material, with free stock footage mixed in for mood beside the real screens. Parallel `haiku` research per style family comes first: 📖 `../../_shared/references/series-variation.md`.
 
 ## A film that teaches a physical skill {#teaching-film}
 
-A how-to film of a manoeuvre or a hands-and-feet procedure is judged on whether a learner can do it afterwards, so a film that only shows the steps fails it (19/12/2026: a 60 s hill-start film needed two user corrections, "animate how the driver reacts as if they are driving", then "research how to help the student understand", before it taught). Before the storyboard, research what learners get stuck on (forums in the audience's own language, one URL per claim) and write the stuck points into the brief, then apply what learning research supports:
+A how-to film of a manoeuvre or a hands-and-feet procedure is judged on whether a learner can do it afterwards, so a film that only shows the steps fails it (19/12/2026: a 60 s hill-start film needed two user corrections, "animate how the driver reacts as if they are driving", then "research how to help the student understand", before it taught). So the brief, before any storyboard, names what learners get stuck on (from forums in the audience's own language, one URL per claim), and the film answers it with what learning research supports:
 
-- **The doer's eye view.** Film from the learner's own seat, hands and feet in view; first-person viewpoint helped learning a procedure (Fiorella, van Gog, Hoogerheide and Mayer 2017, Journal of Educational Psychology 109(5); not re-opened when this was written).
+- **The doer's eye view.** Shot from the learner's own seat, hands and feet in view; first-person viewpoint helped learning a procedure (Fiorella, van Gog, Hoogerheide and Mayer 2017, Journal of Educational Psychology 109(5); not re-opened when this was written).
 - **Short numbered chunks, split where the idea changes.** Segmenting showed d = 0.35 on transfer and d = 0.42 on retention (Castro-Alonso et al. 2021 review, https://pmc.ncbi.nlm.nih.gov/articles/PMC7940870/, opened 19/12/2026).
 - **Light only the control in use.** The same review supports signalling both with added elements (arrows, frames) and without (contrast, colour), so a dimmed panel with one lit control needs no arrows. `controls_panel.py` does this (📖 `exact-motion-restyle.md#controls-panel`).
 - **A mistake appears with its reason.** The 2025 special-issue commentary by Narciss and Alemdag (https://pmc.ncbi.nlm.nih.gov/articles/PMC11803059) reports conflicting findings on erroneous examples and names reflecting on why an error happened as the process that helps. It is a commentary, not a meta-analysis, and gives no effect size to quote.
 - **A short recap at the end** that replays the steps in order.
-- **Each step's goal comes in the viewer's words before its cue.** Say what they are trying to achieve ("the car must not roll back") before the proxy cue ("lift until it shakes"), or the cue is a rule to memorise.
+- **Each step's goal comes in the viewer's words before its cue.** What they are trying to achieve ("the car must not roll back") comes before the proxy cue ("lift until it shakes"), or the cue is a rule to memorise.
 
 ## Shape picks {#shapes}
 
