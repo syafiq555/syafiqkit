@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.615.5
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**Two fixes to `/refresh-instructions`.** Its report now opens with before and after side by side, with old and new lines quoted. Its final check now catches an instruction that was reworded into a description, so it no longer reads as something to do.
+
 ## 1.615.4
 
 Notes for people editing this plugin only; nothing you use changed. The `git diff --cached` check under 1.615.3 still applies.

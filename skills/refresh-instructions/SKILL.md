@@ -152,7 +152,7 @@ Inside git with an upstream, a teammate's push mid-run can be overwritten by you
 
 ### 10. Report pass-by-pass
 
-Report what each pass moved; the net diff hides rewording posing as restructuring. The report also shows before and after side by side (size per file, and a few quoted old and new lines), since the user had to ask for that comparison after a run that reported only sizes (26/12/2026). A credential target's snapshots, masked copy and check file stay until `/done`'s reviewers return. Secrets left in a snapshot outlive the run, so then delete every one, any backup an agent made on its own included (📖 `../haiku/references/verifying.md` § Surplus writes).
+The report opens on before and after side by side: size per file, and a few old and new lines quoted from the files, with any line that now reads worse named as such. The user has had to ask for this comparison twice, so a report without quoted pairs is unfinished (26/12/2026). Then what each pass moved, since the net diff hides rewording posing as restructuring. A credential target's snapshots, masked copy and check file stay until `/done`'s reviewers return. Secrets left in a snapshot outlive the run, so then delete every one, any backup an agent made on its own included (📖 `../haiku/references/verifying.md` § Surplus writes).
 
 ## Editing this skill
 
