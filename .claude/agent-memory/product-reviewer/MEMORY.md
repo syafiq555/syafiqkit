@@ -14,3 +14,4 @@
 - [Mod pane dedup set misses sibling fields](mod-pane-covered-set-misses-sibling-fields.md) — Other docs 'covered' set lacked decisions; measure on a real repo, not a 1-file fixture
 - [Token-limit condense review checks](token-limit-condense-review-checks.md) — anchor grep, tiktoken without -I, re-count working tree for peer edits
 - [Condensed reference, inbound claims](condensed-reference-inbound-claims.md) — check what each citation says the file holds, not only the anchor
+- [Release size claims on a refresh](refresh-release-claims.md): check the changelog's "shorter" per skill, since an unhobble pass can grow a small file

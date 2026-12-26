@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.611.1
+
+**Fixes to the 1.611.0 refresh.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+- `/merge-task-docs` copies every folder before deleting it, gitignored ones included, and does not write over a doc another session is editing.
+- `/task-summary` leaves another session's lines in a shared doc alone.
+- `/done` reaches its rules on test sets, reviewer questions and agent reports again, and waits for the reviews before writing docs.
+
 ## 1.611.0
 
 **The wrap-up and doc-writing skills are shorter and read more easily.** Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session. Docs you already have stay valid.

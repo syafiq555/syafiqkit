@@ -86,7 +86,7 @@ Skipped by design: code review, simplify, product review, cleanup scan. The code
 (only when something open surfaced, and last: one to four go through one AskUserQuestion call instead of this block; shape and thresholds in `../_shared/references/decision-first-output.md`)
 ```
 
-When `task-summary` surfaces its own Decisions output (a stub worth creating, a doc stale enough to act on), let that replace the Decisions section above, in its own report.
+When `task-summary` surfaces its own Decisions output (a stub worth creating, a doc stale enough to act on), that appears in its own report, in place of the Decisions section above.
 
 With work parked and the session ending, offer a continuation prompt via `syafiqkit:continue-session` as one line, after the Summary and before the open questions, for the user to take up or skip. What was deferred and whether the session visibly compacted are your signals, since context left isn't observable from inside.
 

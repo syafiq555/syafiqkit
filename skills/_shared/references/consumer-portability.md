@@ -40,7 +40,7 @@ Published skills across the ecosystem simply assume bash; there is no official A
 
 - **A command whose output the model interprets** — state the INTENT alongside it ("count the skills"), so a non-POSIX session can reach the same answer differently.
 - **A command that must run verbatim** (a measurement whose exact form matters) — fine to embed, but it belongs to a maintainer workflow, not a consumer path. Say which.
-- Let a consumer-facing step succeed on tools you verified are present and no others, since a consumer's shell may lack the rest.
+- A consumer-facing step depends only on tools you have verified are present, since a consumer's shell may lack the rest.
 
 ## Examples: a rule illustrated with a tool only the author has
 

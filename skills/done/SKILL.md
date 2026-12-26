@@ -76,7 +76,7 @@ Ownership shows in diff *content*, not memory: `ListAgents` finds the live peers
 
 ### Brief and Dispatch
 
-**A file partition scopes reads, not git: `stash`, `checkout -- .`, `reset`, `clean` and `restore` destroy unrecoverable work, `push` leaves the machine, and `commit` and package installs change the shared tree, so every agent prompt bans `stash`, `checkout -- .`, `reset`, `clean`, `restore`, `commit`, `push` and package installs by name (unenforced), and asks the agent to stop every background command or wait loop it started before it reports.** **A partition does not cover shared resources** (a test database, a dev server port), so each batch has one named suite runner. Where the suite shares one test database, every other agent runs no tests at all, since a filtered run still rebuilds that schema under the runner (16/12/2026: a reviewer's `--filter` run gave the runner 4 missing-table errors); where each run gets its own database, an agent runs only its own filtered files. 📖 `${CLAUDE_SKILL_DIR}/references/dispatch.md` § Partitioning by Write Authority.
+**A file partition scopes reads, not git: `stash`, `checkout -- .`, `reset`, `clean` and `restore` destroy unrecoverable work, `push` leaves the machine, and `commit` and package installs change the shared tree, so every agent prompt bans `stash`, `checkout -- .`, `reset`, `clean`, `restore`, `commit`, `push` and package installs by name (unenforced), and asks the agent to stop every background command or wait loop it started before it reports.** **A partition does not cover shared resources** (a test database, a dev server port), so each batch has one named suite runner. Where the suite shares one test database, every other agent runs no tests at all, since a filtered run still rebuilds that schema under the runner (16/12/2026: a reviewer's `--filter` run gave the runner 4 missing-table errors); where each run gets its own database, an agent runs only its own filtered files. 📖 `${CLAUDE_SKILL_DIR}/references/dispatch.md` § Shared Resources.
 
 An agent spawned with `name:` has its findings silently absent unless it reports via `SendMessage`, so its brief asks for that.
 
@@ -84,13 +84,13 @@ An agent spawned with `name:` has its findings silently absent unless it reports
 
 ### While They Run and After
 
-**While they run**, Steps 2 to 5 below are the work to get on with. Previewing changes in parallel breaks the check that makes delegation safe. The harness re-invokes you, so **ending the turn** is how you wait, and a repeated call that returned nothing new with no other work queued is the cue. 📖 `${CLAUDE_SKILL_DIR}/../_shared/references/explore-delegation.md` § The Waiting Game
+**While they run**, Step 2 and Step 5's gates are the work to get on with, and Steps 3 and 4 wait for the reports so the docs hold what they found. Previewing changes in parallel breaks the check that makes delegation safe. The harness re-invokes you, so **ending the turn** is how you wait, and a repeated call that returned nothing new with no other work queued is the cue. 📖 `${CLAUDE_SKILL_DIR}/../_shared/references/explore-delegation.md` § The Waiting Game
 
 A `<task-notification>` says an agent finished, not what it found. **Once all agents complete**, `git rev-parse HEAD`, `git status -sb` and the remaining steps need a fresh look, since an agent that committed or pushed shifts every later check. An agent `ListAgents` still shows as working after its report needs a `TaskStop` (25/12/2026: one's loop ran four hours). A no-`Write` reviewer cannot keep its own `Memory notes` lines, so saving each one comes ahead of Step 3 (📖 `${CLAUDE_SKILL_DIR}/references/dispatch.md` § Memory Notes From a Reviewer Without Write).
 
-Each agent sees one slice and a universal "clean" proves little, so their reports get reconciled against each other (📖 `${CLAUDE_SKILL_DIR}/references/after-agents.md` § What the Agents Could Not See). Cross-agent findings are applied *after* both return, by you or a fresh dispatch rather than a message to a running agent.
+Each agent sees one slice and a universal "clean" proves little, so their reports get reconciled against each other (📖 `${CLAUDE_SKILL_DIR}/references/after-agents.md` § What the Agents Could Not See, § Settling Disagreements and § Verifying What Came After the Agents). Cross-agent findings are applied *after* both return, by you or a fresh dispatch rather than a message to a running agent.
 
-Every reviewer question, however low the reviewer ranks it, goes into one `AskUserQuestion` call ahead of Step 4, so the task doc records answers. § Reviewer Questions of the same file says which to research first and which not to ask, ahead of building that call.
+Every reviewer question, however low the reviewer ranks it, goes into one `AskUserQuestion` call ahead of Step 4, so the task doc records answers. A question about behaviour is researched, and the code under each premise opened, before it goes into an option. Before building that call, § Reviewer Questions of the same file says which to research first and which not to ask.
 
 ## Step 2: Clean up temp code
 
@@ -130,13 +130,13 @@ The exit is earned when the work matches the approved plan, not merely this skil
 
 Each Output row stands on something you invoked (📖 `${CLAUDE_SKILL_DIR}/references/exit-and-output.md` § When Each Row Is Fillable).
 
-**Every test covering what changed is green on its last run**, so a fix made after the last run gets its tests run again. **A red test suite blocks the exit, whoever caused it**: a pre-existing failure is still yours to fix, so "fails on master too" needs a row saying it was fixed. Keep the full runner output, since a `tail` drops the failure names a fix needs, and on a red run or a shared checkout read `references/exit-and-output.md` § Red Suites and Interrupted Turns.
+**Every test covering what changed is green on its last run**, so a fix made after the last run gets its tests run again, and a subset that leaves out changed tests does not count. **A red test suite blocks the exit, whoever caused it**: a pre-existing failure is still yours to fix, so "fails on master too" needs a row saying it was fixed. Keep the full runner output, since a `tail` drops the failure names a fix needs, and on a red run or a shared checkout read 📖 `${CLAUDE_SKILL_DIR}/references/exit-and-output.md` § Red Suites and Interrupted Turns.
 
-**Steps a CLAUDE.md adds to `/done` bind this run too.** A grep of the loaded instructions for `/done` ahead of the Output finds them, and each gets done rather than offered. A huddle write merges rather than appends, so read `references/exit-and-output.md` § Steps a CLAUDE.md Adds to /done before it.
+**Steps a CLAUDE.md adds to `/done` bind this run too.** A grep of the loaded instructions for `/done` ahead of the Output finds them, and each gets done rather than offered. A huddle write merges rather than appends, so read 📖 `${CLAUDE_SKILL_DIR}/references/exit-and-output.md` § Steps a CLAUDE.md Adds to /done before it.
 
 **The session, read from the top, shows what a reader would lose**: anything that lives just in this conversation (a plan in prose, a rule to stop doing, anything parked). A grep of the docs shows whether it landed, since a diff proves bytes moved, not that the right fact moved, and a missing one goes back to Step 4.
 
-**Work the user sent mid-turn is where the wrap-up gets lost**, so after an interruption the run resumes at the step it left, with this file read again.
+**Work the user sent mid-turn is where the wrap-up gets lost**, so after an interruption the run resumes at the step it left, with this file read again (📖 `${CLAUDE_SKILL_DIR}/../_shared/references/one-turn-chain.md`).
 
 ## Output
 

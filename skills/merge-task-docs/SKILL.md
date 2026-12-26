@@ -59,9 +59,11 @@ The table comes with what stays standalone and why. Up to three decisions hide i
 
 Every source path is still intact now, so this is the moment to learn who points at them: one sweep for each source doc's path gives the "needs updating" set as raw `file path + line + matched line` (repo-wide, that is a job for the `Explore` agent).
 
-Step 5's `rm -rf` takes the whole folder unreviewed, and sibling files (`stories.md`, `script.sql`, screenshots) escape a plain scan. So list every file in each source folder, read each one, and either fold it into the merged doc or a theme file or satisfy yourself it is safe to delete. Git restores only what was committed, so copy a source folder with uncommitted edits (`git status --short <folder>` not empty) whole to a temp folder now, as the way back if Step 5 has to restore it.
+Step 5's `rm -rf` takes the whole folder unreviewed, and sibling files (`stories.md`, `script.sql`, screenshots) escape a plain scan. So list every file in each source folder, read each one, and either fold it into the merged doc or a theme file or satisfy yourself it is safe to delete. Git restores only what was committed, and a gitignored folder reads clean in `git status` while git holds none of it, so copy every source folder whole to a temp folder now, as the way back if Step 5 has to restore it.
 
 ### Step 4 — Write the merged docs
+
+Writing over a doc another session is editing loses its lines, so run the diff-ownership check on the target and each source before the first write (📖 `../_shared/references/diff-ownership.md`), and leave a contested target unwritten until its owner answers.
 
 Each merge group ends as one doc that loses nothing its sources knew:
 
@@ -111,7 +113,7 @@ grep -rnE "(tasks/<domain>/|\.\./)<deleted-feature>([^A-Za-z0-9_-]|$)" /path/to/
 grep -rn "current.md" /path/to/tasks/ | head -1   # control: sanity check the search works
 ```
 
-After a delete, a broken search looks the same as a clean tree, so the zero means something only once the control has hit. A grep hit, or a `doc_contract.py` error naming the deleted folder (a dead link, an index row with no folder), is a referrer Step 6 missed, so restore the folder (from git, or from Step 3's copy where it had uncommitted edits), finish Step 6 and delete again. Other `doc_contract.py` errors belong to legacy docs the merge never touched, so let the delete stand and list them in the Output.
+After a delete, a broken search looks the same as a clean tree, so the zero means something only once the control has hit. A grep hit, or a `doc_contract.py` error naming the deleted folder (a dead link, an index row with no folder), is a referrer Step 6 missed, so restore the folder from Step 3's copy, finish Step 6 and delete again. Other `doc_contract.py` errors belong to legacy docs the merge never touched, so let the delete stand and list them in the Output.
 
 ### Step 7 — Validate
 

@@ -4,7 +4,7 @@ For Step 4: invoking `task-summary`, then measuring and judging what it wrote.
 
 ## Invoking task-summary
 
-`task-summary`'s rule that only broadly applying patterns go in CLAUDE.md relies on Step 3 deciding first.
+`task-summary` has a rule that only patterns which apply broadly go in CLAUDE.md, and it relies on Step 3 deciding first.
 
 **A builder's doc edits do not count.** A builder or other agent editing task docs updates the files its brief named and leaves the hub's Quick Start and the project's derived views (every `ARCHITECTURE*.md` and `PRD.md`, and the rules inside `.claude/agents/*.md`) as they were. So unless `task-summary` itself already ran this session, the invoke stays bare: args claiming the agents' doc work is complete would be wrong while the hub and derived views are stale.
 
