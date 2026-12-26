@@ -121,3 +121,13 @@ Found while surveying: `update-claude-docs` had no ownership handling at all, wh
 - Out of scope by user decision: a version-file disagreement (`plugin.json` 1.140.5 vs `marketplace.json` 1.140.4) left in the working tree by a prior fan-out race, observed while planning. Reported, not fixed — no parity check added, so the same working-tree shape recurred at 1.173.0 and was again reconciled by taking the next number (D-guard-the-act-not-the-dispatcher). Worth noting what the recurrence taught: a disagreement seen in the working tree says nothing about what shipped, and reading one as shipped drift is a claim `git show <sha>:<path>` across the history disproves in one command.
 
 **Status**: committed · **Reversible**: yes
+
+### D-own-lines-commit — `/commit` Builds a Shared-File Commit From HEAD Plus Your Lines, Made by the Script — committed — 1.615.3
+
+**Problem**: a pathspec commit takes a peer's lines in a shared file, and the hand-built private index was twice done with a throwaway script on 26/12/2026.
+
+**Decision**: `skills/commit/scripts/commit-own.py` (the user picked "Add to /commit"). `--copy` writes HEAD's version of each shared file and records its blob, `--content` commits the edited copy, `--add` takes files wholly yours.
+
+**Rejected**: a hand-trimmed patch (1.615.0): with a peer's edit on the neighbouring line it could delete or move a line and exit 0. A copy made by the agent with `git show`: a peer commit made after it was silently reverted.
+
+**Consequences**: four review rounds found silent loss or publication paths that the tests of the time passed, and twenty small-model runs that only checked for the peer's line passed the first version. A change to this script is reviewed with throwaway-repo reproductions and tested on the whole committed content. The last round's fixes (1.615.3) have tests and no review.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.615.4
+
+Notes for people editing this plugin only; nothing you use changed. The `git diff --cached` check under 1.615.3 still applies.
+
 ## 1.615.3
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
