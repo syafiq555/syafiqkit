@@ -103,7 +103,7 @@ Verify with `python3 ${CLAUDE_SKILL_DIR}/scripts/check_after.py <snapshot> <resu
 
 - Renumbering strands citations in siblings, so after every pass grep the whole set for citation syntax (`step [0-9]`, `rule [0-9]`, `line [0-9]`, `§ <heading>`) rather than old labels, until each hit names what it meant.
 - A sibling another agent is editing is a closed destination: the prompt names it and asks for sibling-bound text listed verbatim in the report and left in place, since an agent once listed a block and deleted its only copy too (16/12/2026).
-- A larger set goes out in waves, and one too big to verify from one context takes a manager agent per unit, whose brief copies the bullets of 📖 `references/process-details.md#manager-per-unit` word for word. A commit can capture a half-checked set, so every commit, like the cross-file citation sweep, stays with you.
+- A larger set goes out in waves, and one too big to verify from one context takes a manager agent per unit (a unit is one joined file, step 2a, worked in a copy outside the repo that you install), whose brief copies the bullets of 📖 `references/process-details.md#manager-per-unit` word for word. A commit can capture a half-checked set, so every commit, like the cross-file citation sweep, stays with you.
 
 ### 5. Snapshot again
 

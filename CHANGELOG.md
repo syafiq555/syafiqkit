@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.617.6
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**Large `/refresh-instructions` runs combine first and stay out of your repo until checked.** Each manager now works on one joined file, in a copy outside the repo, and the result is copied in after its links are checked.
+
 ## 1.617.5
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
