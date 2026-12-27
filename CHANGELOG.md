@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.620.0
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**Got a screen recording of someone using your system? `/uiux` can now measure it.** It tells you how many minutes they spent in each app or page, how often they switched, and in what order, so you can see where the day goes before redesigning anything. It needs `ffmpeg` and `tesseract` on your computer, and the video stays there.
+
+**Questions about a recorded call also use the screen video when there is one.** The talk says "it's not coming out"; the video shows which button was missed. Most screen videos have no sound, so the two are matched by the clock.
+
 ## 1.619.0
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

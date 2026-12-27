@@ -2,6 +2,15 @@
 
 Deterministic instruments for the defects a screenshot read misses. Node 22+, no npm install. Chrome, Edge or a Playwright Chromium must be installed.
 
+## screen-timeline.py
+
+```
+python3 -I screen-timeline.py <video> --probe <second> --crop X,Y,W,H [--frame-out frame.jpg]
+python3 -I screen-timeline.py <video> --crop X,Y,W,H --page "Calendar=app.example.com/calendar" [--page ...] [--step 10] [--json out.json]
+```
+
+From a recording of someone using a system: minutes per app or page, the least number of switches, and the order they went in. Needs Python 3, `ffmpeg` and `tesseract` rather than Node. Run `--probe` first on two or three seconds to get the crop onto the address bar alone, since bookmarks and tab titles in the crop count as pages. `--crop` is fractions of the picture (left, top, width, height). A visit shorter than `--step` is missed, blurry seconds come back as "unreadable", and a guided call shows some switches the guide asked for, so report all three beside the figures. An 82-minute 3K recording took about 30 seconds at `--step 20` on an M-series Mac.
+
 ## save-login.mjs
 
 ```

@@ -2,6 +2,8 @@
 
 Read this when asked to review, audit or critique an existing screen ("what's wrong with this", "is this good", "audit the page"). A critique's job is judgement, so fixing waits until the reader has the findings and picks changes.
 
+**When the ask is how a person really uses it** and a recording of them exists, start from the recording rather than the screens: what they were trying to finish, where they stopped, and how often they left for another tool (📖 `../../_shared/references/recorded-calls.md` § How, step 6). The friction is often between screens, which a review of each screen alone misses.
+
 ## How to run it: two views, kept apart
 
 Two separate reviews, so neither colours the other:

@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+"""screen-timeline: which app or page was on screen through a recording, for how long, and how often the person switched.
+
+  python3 -I screen-timeline.py VIDEO --probe 60 --crop X,Y,W,H [--frame-out FILE.jpg]
+  python3 -I screen-timeline.py VIDEO --crop X,Y,W,H --page "Calendar=app.example.com/calendar" [--page ...] [--step 10] [--json FILE]
+
+--crop is the address bar as fractions of the picture (left, top, width, height). --probe prints what is read at one
+second, so the crop is right before the full run. --page is "Name=part of the address"; the closest and longest
+match wins, a misread letter in six is allowed, and "Name=re:PATTERN" takes a regular expression instead.
+Needs ffmpeg, ffprobe and tesseract. Reads the video only; writes just the files you name.
+"""
+import argparse, json, os, re, shutil, subprocess, sys
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+
+UNREAD = 'unreadable'
+
+
+def squash(text):
+    return re.sub(r'[^a-z0-9/]', '', text.lower())
+
+
+def closeness(needle, text):
+    """Letters matched, less three for each wrong one; None past one wrong, missing or extra letter in six."""
+    row = [0] * (len(text) + 1)
+    for i, a in enumerate(needle, 1):
+        previous, row[0] = row[0], i
+        for j, b in enumerate(text, 1):
+            previous, row[j] = row[j], min(row[j] + 1, row[j - 1] + 1, previous + (a != b))
+    wrong = min(row)
+    return None if wrong > len(needle) // 6 else len(needle) - 3 * wrong
+
+
+def name_of(text, pages):
+    flat = squash(text)
+    best, winner = None, UNREAD
+    for name, kind, want in pages:
+        if kind == 're':
+            found = re.search(want, re.sub(r'\s', '', text), re.I)
+            score = len(found.group()) if found and found.group() else None
+        else:
+            score = closeness(want, flat)
+        if score is not None and (best is None or score > best):
+            best, winner = score, name
+    return winner
+
+
+def clock(seconds):
+    return f'{seconds // 60}:{seconds % 60:02d}'
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('video')
+    ap.add_argument('--crop', default='0,0,1,0.16')
+    ap.add_argument('--page', action='append', default=[])
+    ap.add_argument('--step', type=int, default=10)
+    ap.add_argument('--probe', type=int)
+    ap.add_argument('--frame-out')
+    ap.add_argument('--json')
+    a = ap.parse_args()
+
+    missing = [t for t in ('ffmpeg', 'ffprobe', 'tesseract') if not shutil.which(t)]
+    if missing:
+        sys.exit(f"Not installed: {', '.join(missing)}. On a Mac: brew install ffmpeg tesseract")
+    if not os.path.isfile(a.video):
+        sys.exit(f'No such file: {a.video} (macOS puts a special space before AM or PM in recording names; use a glob)')
+    try:
+        x, y, w, h = (float(v) for v in a.crop.split(','))
+    except ValueError:
+        sys.exit('--crop takes four fractions: left,top,width,height')
+    if not (0 <= x < 1 and 0 <= y < 1 and 0 < w <= 1 - x + 1e-9 and 0 < h <= 1 - y + 1e-9) or a.step < 1:
+        sys.exit('--crop must stay inside the picture, and --step must be 1 or more')
+
+    os.environ['OMP_THREAD_LIMIT'] = '1'
+    speed_up = ['-hwaccel', 'videotoolbox'] if sys.platform == 'darwin' else []
+
+    def read(second):
+        base = ['ffmpeg', '-nostdin', '-v', 'error', *speed_up, '-ss', str(second), '-i', a.video, '-frames:v', '1']
+        best = ''
+        for flip in (',negate', ''):
+            vf = f'crop=iw*{w}:ih*{h}:iw*{x}:ih*{y},scale=1900:-2,format=gray{flip}'
+            png = subprocess.run([*base, '-vf', vf, '-f', 'image2pipe', '-vcodec', 'png', '-'], capture_output=True).stdout
+            if not png:
+                return ''
+            text = subprocess.run(['tesseract', '-', '-', '--psm', '11'], input=png, capture_output=True).stdout.decode(errors='replace')
+            text = ' '.join(text.split())
+            if a.probe is None and name_of(text, pages) != UNREAD:
+                return text
+            best = max(best, text, key=len)
+        return best
+
+    pages = []
+    for rule in a.page:
+        name, _, want = rule.partition('=')
+        if not name or not want:
+            sys.exit(f'--page takes "Name=part of the address", got: {rule}')
+        pages.append((name, 're', want[3:]) if want.startswith('re:') else (name, 'text', squash(want)))
+
+    if a.probe is not None:
+        if a.frame_out:
+            subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-ss', str(a.probe), '-i', a.video, '-frames:v', '1', a.frame_out])
+        text = read(a.probe)
+        print(f'read at {clock(a.probe)}: {text or "(nothing)"}')
+        if pages:
+            print('page:', name_of(text, pages))
+        return
+    if not pages:
+        sys.exit('Name at least one page: --page "Calendar=app.example.com/calendar"')
+
+    length = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', a.video],
+                            capture_output=True, text=True).stdout.strip()
+    seconds = list(range(0, int(float(length)), a.step))
+    with ThreadPoolExecutor(min(8, os.cpu_count() or 4)) as pool:
+        seen = list(zip(seconds, pool.map(lambda s: name_of(read(s), pages), seconds)))
+
+    known = [(s, n) for s, n in seen if n != UNREAD]
+    runs = [r for i, r in enumerate(known) if i == 0 or known[i - 1][1] != r[1]]
+    minutes = {n: round(c * a.step / 60, 1) for n, c in Counter(n for _, n in seen).most_common()}
+    for name, count in minutes.items():
+        print(f'{count:6.1f} min  {name}')
+    print(f'switches: at least {max(0, len(runs) - 1)} (one look every {a.step} s, shorter visits are missed)')
+    print(' | '.join(f'{clock(s)} {n}' for s, n in runs))
+    if a.json:
+        with open(a.json, 'w', encoding='utf-8') as f:
+            json.dump({'step': a.step, 'minutes': minutes, 'seen': seen}, f, indent=1)
+
+
+if __name__ == '__main__':
+    main()
