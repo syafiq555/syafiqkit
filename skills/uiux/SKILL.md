@@ -116,6 +116,8 @@ Shallow UI breaks silently in loading, zero-row, one-row, error, disabled and te
 
 ## Design for people who scan
 
+**In a row or table, long text moves to a second line and gives its width to the short values beside it** (a unit code, a date, a chip stays whole, with a clear gap between columns), and no sentence leaves one word alone on its last line: reviewers keep sending finished screens back for this (📖 `app-kit/references/app-screens.md` § 7.4; `references/design-incidents.md` § A long note squeezed the column beside it).
+
 One bold action per screen, rare actions in a menu, and only home, search and print work unlabelled. People cannot find things in a menu: 📖 `../score-loop/references/findability.md` before drawing a new one or moving a page. 📖 `references/designing-for-scanners.md` § Scanning checklist, for the rest and the progressive-disclosure traps.
 
 **Passes edit wording as hard as the layout**, so a design diff changes strings as well as classes. A first-time reader gets the fewest words they need to act correctly: what the screen already says is cut, and structure carries the rest. The fact that changes what the reader does (a deadline, a fee, who will see it, what is irreversible) stays, since cutting a consequence's only mention leaves the reader without it. 📖 `references/designing-for-scanners.md` § Words.

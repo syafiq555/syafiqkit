@@ -69,3 +69,13 @@ Headless test, 22/11/2026: the run ended with "say if you want those passes too"
 ## Demo data hid the extreme case
 
 05/12/2026, the user on a home seeded with 3 categories: "for any uiux should see extreme case instead of test data too".
+
+## A long note squeezed the column beside it
+
+The same reviewer, on two products, each time from a screenshot of a finished screen:
+
+- 27/11/2026, an empty cart: "text hanging need adjust. ready to checkout can put second line for this case" ("out." sat alone on the last line).
+- 24/12/2026, an admin list: "Can add a bit gap here so got some space between column. Text can move second line if long." The fix got "Nice, it's neat".
+- 27/12/2026, an import table: "If possible the yellow text, make half of it move to 2nd line, so that unit has more space". The note ran 77 characters while "SURIA-B2" broke in two beside it, at every width from 1120 to 1920.
+
+Each screen had passed the checker, which had no rule for it; `starved-cell`, `long-note` and `hanging-word` came from these three. One row with a longer unit value widened the column and hid the third case, so test a table with only short values in the narrow column too.

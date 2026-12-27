@@ -41,6 +41,9 @@ Renders the page at each width (default 320, 375, 768, 1280) and colour scheme (
 | `tap-target` | FAIL / WARN | widths up to 430px: under 24x24 FAIL, under 44x44 WARN; measures the element's own box, except a stretched link (an `::after` or `::before` pinned to all four edges), which is measured by the positioned box it covers |
 | `cursor` | FAIL / WARN | clickable element without a pointer cursor (FAIL for `button` and `a[href]`) |
 | `sibling-size`, `sibling-align`, `uneven-gap` | WARN | three or more consecutive look-alike siblings with uneven heights, off-grid edges or unequal gaps; the odd one is named |
+| `starved-cell` | WARN | a short value (4 to 20 characters, no comma, no `<br>`) breaks over two or more lines in a table row, or in a repeated grid or flex row of three or more cells, while a cell beside it is at least 120px and twice as wide |
+| `long-note` | WARN | a note in the same kinds of row runs past 75 characters on one line with another cell to its right |
+| `hanging-word` | WARN | centred text or a heading of two or three lines leaves one word alone on the last, under half the width of the longest line |
 | `card-in-card` | WARN | a bordered or shadowed rounded box inside another within two levels, both over 120px wide; a link styled as a button (under 80px tall, no heading, paragraph, list or image inside) is a control, not a card |
 | `h-overflow` | FAIL | the page scrolls sideways, or text runs past the edge under a hidden `overflow-x` |
 | `em-dash` | FAIL | an em dash in visible text, a placeholder or a pseudo-element |

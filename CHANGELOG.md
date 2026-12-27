@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.618.0
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**`/uiux` keeps short values whole when a long note sits beside them.** In a table or list row, a long reason or warning now takes a second line, so a unit code, date or chip next to it stays on one line with a clear gap between columns. It also asks for centred text and headings that don't leave one word alone on the last line.
+
+The screen check (`check-render`) reports three new warnings: `starved-cell`, `long-note` and `hanging-word`. They are warnings, so a page that passed before still passes, but a design pass now has to fix each one or say why it stays.
+
 ## 1.617.8
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

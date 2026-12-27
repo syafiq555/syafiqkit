@@ -539,6 +539,87 @@ export function defects(opts) {
       }
     }
 
+    // ---- room inside rows: a long note must not take the width a short value beside it needs ----
+    const linesOf = (range) => {
+      const lines = [];
+      for (const r of range.getClientRects()) {
+        if (r.width < 1) continue;
+        const line = lines.find((l) => Math.abs(l.top - r.top) < r.height * 0.5);
+        if (line) { line.left = Math.min(line.left, r.left); line.right = Math.max(line.right, r.right); }
+        else lines.push({ top: r.top, height: r.height, left: r.left, right: r.right });
+      }
+      return lines.map((l) => ({ ...l, width: l.right - l.left }));
+    };
+    // one passage of text as a reader sees it: a block with only inline children, else the bare text node
+    const inline = (el) => /^(inline|contents)$/.test(cs(el).display);
+    const passages = new Map();
+    for (const t of texts) {
+      if (t.el instanceof SVGElement || /^(TEXTAREA|SELECT)$/.test(t.el.tagName)) continue;
+      let el = t.el;
+      while (inline(el) && el.parentElement && el.parentElement !== document.body) el = el.parentElement;
+      const whole = [...el.querySelectorAll('*')].slice(0, 40).every((k) => inline(k) && !(k instanceof SVGElement));
+      const target = whole ? el : t.node;
+      if (!passages.has(target)) passages.set(target, whole ? el : t.el);
+    }
+    const repeatCache = new Map();
+    const repeats = (el) => {
+      const p = el.parentElement;
+      if (!p) return false;
+      if (!repeatCache.has(p)) { const n = {}; for (const k of p.children) { const s = sig(k); n[s] = (n[s] || 0) + 1; } repeatCache.set(p, n); }
+      return repeatCache.get(p)[sig(el)] >= 2;
+    };
+    const cellOf = (el) => {
+      for (let c = el, hop = 0; c && c.parentElement && c !== document.body && hop < 8; c = c.parentElement, hop++) {
+        if (/^(TH|THEAD|NAV|HEADER|FOOTER|BUTTON|A)$/.test(c.tagName) || c.getAttribute('role') === 'columnheader') return null;
+        const row = c.parentElement;
+        const d = cs(row);
+        const tableRow = row.tagName === 'TR' || row.getAttribute('role') === 'row';
+        if (!tableRow && !(/grid|flex/.test(d.display) && !/column/.test(d.flexDirection) && repeats(row))) continue;
+        const cr = c.getBoundingClientRect();
+        const beside = [...row.children].filter((k) => k !== c && isVisible(k)).map((k) => k.getBoundingClientRect()).filter((r) => (r.left >= cr.right - 2 || r.right <= cr.left + 2) && r.top < cr.bottom && r.bottom > cr.top);
+        if (beside.length >= (tableRow ? 1 : 2)) return { cell: c, row, width: cr.width, widest: Math.max(...beside.map((r) => r.width)), next: beside.some((r) => r.left >= cr.right - 2) };
+      }
+      return null;
+    };
+    const lastWordAlone = (target, line) => {
+      const walker = document.createTreeWalker(target, NodeFilter.SHOW_TEXT);
+      let node = target.nodeType === 3 ? target : null;
+      for (let n = walker.nextNode(); n; n = walker.nextNode()) if (n.nodeValue.trim()) node = n;
+      const m = node && /\S+\s*$/.exec(node.nodeValue);
+      if (!m) return false;
+      const range = document.createRange();
+      range.setStart(node, m.index);
+      range.setEnd(node, m.index + m[0].trimEnd().length);
+      const r = range.getBoundingClientRect();
+      return Math.abs(r.top - line.top) < line.height * 0.5 && Math.abs(r.left - line.left) <= 1;
+    };
+    for (const [target, el] of passages) {
+      const text = target.textContent.replace(/\s+/g, ' ').trim();
+      if (text.length < 4) continue;
+      const authored = target.nodeType === 1 && !!target.querySelector('br');
+      const short = !authored && text.length <= 20 && !text.includes(',');
+      const centred = !authored && (cs(el).textAlign === 'center' || /^H[1-6]$/.test(el.tagName));
+      if (!short && text.length <= 75 && !centred) continue;
+      const range = document.createRange();
+      range.selectNodeContents(target);
+      const lines = linesOf(range);
+      if (!lines.length) continue;
+      const widest = Math.max(...lines.map((l) => l.width));
+      if (short && lines.length >= 2) {
+        const at = cellOf(el);
+        if (at && at.widest >= 120 && at.widest >= at.width * 2) add('starved-cell', 'WARN', at.cell, 'A short value breaks over ' + lines.length + ' lines ("' + snip(text) + '", ' + tidy(at.width) + 'px) while a cell beside it is ' + tidy(at.widest) + 'px wide', 'Cap the long text (max-width about 44ch) so it takes a second line, and keep the short value on one line (white-space: nowrap).', 'col' + [...at.row.children].indexOf(at.cell));
+      }
+      if (text.length > 75) {
+        const perLine = Math.round(text.length * widest / lines.reduce((x, l) => x + l.width, 0));
+        const at = perLine > 75 ? cellOf(el) : null;
+        if (at && at.next) add('long-note', 'WARN', el, 'A note inside a row runs about ' + perLine + ' characters on one line, up against the next column: "' + snip(text, 50) + '"', 'Cap it (max-width about 44ch) so it takes a second line and a clear gap stays before the next column.');
+      }
+      const last = lines[lines.length - 1];
+      if (centred && lines.length >= 2 && lines.length <= 3 && text.length <= 120 && last.width < widest * 0.5 && lastWordAlone(target, last)) {
+        add('hanging-word', 'WARN', el, 'One word hangs alone on the last line: "' + snip(text, 60) + '"', 'Balance the lines (text-wrap: balance), or break before the last phrase.');
+      }
+    }
+
     // ---- horizontal overflow ----
     const de = document.documentElement;
     const clipped = (el) => { for (let a = el.parentElement; a && a !== document.documentElement; a = a.parentElement) { const c = cs(a); if (c.position === 'fixed') return true; if (a !== document.body && (c.overflowX !== 'visible')) return true; } return false; };

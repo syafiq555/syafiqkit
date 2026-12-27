@@ -514,12 +514,14 @@ House rule, from testing; the study has none. People down the left on a fixed 16
   everywhere ("$16,531.54"); abbreviate only in a capacity line ("12.7k of 20.0k"). A sign on every
   change ("-$0.09", "+10,100 (+0.20%)"). No space after the currency sign (one screen's "$ 89.00"
   beside "$15.00" is flagged).
-- **The identity column gets the most width**, about a third to a half of the table, and stays whole at desktop width: shorten names editorially first (drop the issuer every row shares, the share class, "Ltd"), the same short name at every width.
+- **The identity column gets the most width**, about a third to a half of the table, and stays whole at desktop width: shorten names editorially first (drop the issuer every row shares, the share class, "Ltd"), the same short name at every width. That width is for the name, not for a note under it.
+- **A long note takes a second line so the short values beside it stay whole.** Under a name, a reason or warning is capped at about 44 characters a line (`max-width: 44ch`), and codes, dates, amounts and chips stay on one line (`white-space: nowrap`; a list of codes breaks between codes, not inside one). That leaves a clear gap before the next column, at least the table's own column gap. A long note left uncapped claims the table's spare width, and "SURIA-B2" breaks at its hyphen beside a half-empty cell. `check-render` warns of the measurable cases as `starved-cell` and `long-note`; a gap that only looks tight is still yours to see.
+- **No word sits alone on the last line** of centred text or a heading, an empty state's sentence most of all: `text-wrap: balance`, or a break before the last phrase (`hanging-word` in `check-render`).
 - **One right edge per row or card**: every right-aligned figure in a card or row ends on the same padding line (a figure 18px short reads as a second edge).
 - **Two measures stack in one cell** rather than taking two columns: a count over its 12px grey percentage, a date over its time, a money value over its units, both lines on one right edge.
 - **Dates** in ISO form and right-aligned where rows get compared ("2024-02-15"); in words for recency ("Today", "Yesterday", "6 days").
 - **IDs** in a monospace at body size, truncated to about 8 characters with an ellipsis and a copy icon 12px after.
-- Truncate to one line with an ellipsis rather than wrapping inside a word.
+- Truncate a name or ID to one line with an ellipsis rather than wrapping inside a word; a note wraps instead, since its end often holds the reason.
 - **A breakdown in a narrow card** ("Headingley 6 · Chapel Allerton 5 · Meanwood 3") goes in fixed mini-columns, or each item is `nowrap` with its separator attached to the next item, so no line ends on a dangling "·".
 - **An edited cell shows that it changed** (house rule, from testing). A changed value in an editable grid carries a mark (a dot, a tinted border), and the header or a caption names the baseline ("vs the usual Monday"); a bare grey "+5" beside a stepper read as noise.
 
