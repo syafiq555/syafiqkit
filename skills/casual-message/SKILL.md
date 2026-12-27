@@ -10,7 +10,7 @@ Write what the sender would have typed themselves, only faster. The goal is a me
 
 ## What separates this from `gchat-format`
 
-A reply to a project's customer or student goes to its own customer-facing skill where it has one (`customer-reply`, or one its CLAUDE.md names).
+A reply to a project's customer or student goes to its own customer-facing skill where it has one (its CLAUDE.md names it).
 
 `gchat-format` converts a document that exists independently of who reads it (a release note, a status update). This skill writes a message to a person. The destination is not the axis: a Chat DM to a colleague belongs here, a WhatsApp broadcast to a client group may not. A WhatsApp Status caption is neither: one plain paragraph whose links can't be tapped, sent to the sender's own chat to forward (📖 `references/worked-cases.md#status-caption`).
 

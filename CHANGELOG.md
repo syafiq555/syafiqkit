@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.621.0
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**`/refresh-instructions` now always combines a whole skill before working on it.** Name only some of a skill's files and the join stops and lists the ones left out, where before a big skill could be refreshed in separate groups.
+
+**If the rules themselves are about to change, it settles those first.** You get one page of the agreed way of working to correct, and the files are rewritten from that page instead of from the old rules.
+
 ## 1.620.0
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

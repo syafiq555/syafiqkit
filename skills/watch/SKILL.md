@@ -40,7 +40,7 @@ Before the first `CronCreate`, check what `CronList` cannot see, because two wat
 
 ### The job's prompt
 
-The job's prompt opens `watch check:`, which is how a later run finds it. For another skill, the rest says to invoke it through the `Skill` tool with its args (`watch check: invoke the customer-reply skill with args recheck`). For sheets, the prompt runs the change gate itself: read 📖 `references/sheets.md` § The scheduled job before `CronCreate`. The alert route stays out of the prompt, even when the user names one, because a baked-in route goes stale when they move between a channel and Remote Control and the job would have to be replaced.
+The job's prompt opens `watch check:`, which is how a later run finds it. For another skill, the rest says to invoke it through the `Skill` tool with its args (`watch check: invoke the <name> skill with args recheck`). For sheets, the prompt runs the change gate itself: read 📖 `references/sheets.md` § The scheduled job before `CronCreate`. The alert route stays out of the prompt, even when the user names one, because a baked-in route goes stale when they move between a channel and Remote Control and the job would have to be replaced.
 
 ### Tell the user
 

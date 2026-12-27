@@ -4,6 +4,8 @@
   join_units.py join  <workdir> <file>...
       copies each source to <workdir>/original/, writes <workdir>/joined.md with a
       SOURCE marker before each, and makes an empty <workdir>/out/
+      a skill is one join, so naming some of its files and not the rest (SKILL.md,
+      references/*.md) stops here; --leave-out "<why>" joins them anyway
   join_units.py check <workdir> <source-folder>
       before installing <workdir>/out/*.md into <source-folder>: reports a source
       changed since the join, a source with no output, and every {#anchor},
@@ -20,9 +22,23 @@ ANCHOR = re.compile(r"\{#([A-Za-z0-9_-]+)\}")
 POINTER = re.compile(r"[A-Za-z0-9_./-]+\.md(?:#\{?[A-Za-z0-9_-]+\}?)?")
 
 
-def join(work, sources):
+def left_out(sources):
+    named = {source.resolve() for source in sources}
+    missing = set()
+    for source in named:
+        folder = next((f for f in (source.parent, source.parent.parent) if (f / "SKILL.md").exists()), None)
+        if folder:
+            missing |= {folder / "SKILL.md", *folder.glob("references/*.md")} - named
+    return sorted(missing)
+
+
+def join(work, sources, why=None):
     if not sources:
         sys.exit(__doc__)
+    missing = left_out(sources)
+    if missing and not why:
+        names = "\n  ".join(str(path) for path in missing)
+        sys.exit(f"one skill is one join; not named here:\n  {names}\nadd them, or say why with --leave-out \"<why>\"")
     names = [source.name for source in sources]
     if len(set(names)) != len(names):
         sys.exit("two sources share a file name; join them in separate units")
@@ -69,8 +85,13 @@ def check(work, source_folder):
 
 
 def main(argv):
+    why = None
+    if "--leave-out" in argv:
+        at = argv.index("--leave-out")
+        why = argv[at + 1] if at + 1 < len(argv) else None
+        argv = argv[:at] + argv[at + 2:]
     if len(argv) >= 4 and argv[1] == "join":
-        join(Path(argv[2]), [Path(name) for name in argv[3:]])
+        join(Path(argv[2]), [Path(name) for name in argv[3:]], why)
     elif len(argv) == 4 and argv[1] == "check":
         check(Path(argv[2]), Path(argv[3]))
     else:
