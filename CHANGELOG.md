@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.617.7
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**`/refresh-instructions` joins and checks large sets with a script.** It combines the files into one working copy and reports any lost anchor or link before the result is copied back.
+
 ## 1.617.6
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
