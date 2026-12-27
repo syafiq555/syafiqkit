@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.618.2
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**`/uiux` can measure a screen that has no address of its own**, such as the result after a file upload: it now says how to save that state as a page the checking scripts can open.
+
 ## 1.618.1
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
