@@ -1,12 +1,17 @@
 ---
 name: uiux
 description: >
-  Improve, polish or redesign an app screen, critique it, research other apps. Use whenever a screen looks off, ugly, cluttered or confusing and should be better, even if they never say "design". Phrases: "improve the design", "this page not nice", "make it nicer", "use design skills". Landing pages go to taste; a designer's brief to design-handoff.
+  Design a new app or screen, improve or redesign one, critique it, research other apps. Use whenever a screen looks off, ugly, cluttered or confusing, even if they never say "design". Phrases: "design a new app", "improve the design", "this page not nice", "use design skills". Landing pages go to taste; a designer's brief to design-handoff.
 ---
 
 # Apply Design Judgement
 
-**Step 0, before any tool call: write one line of text, `Goal: for [who uses the screen], so they [feel or do]: [what changes]`, then start.** Next, if others have a say, search recorded calls and write `Calls: [what they held]` (📖 `../_shared/references/recorded-calls.md`). A vague ask gets three rough directions to pick from (pictures for new work) before building (📖 `../_shared/references/design-intake.md`); check the result against it.
+**Step 0, in this order:**
+
+1. Before any tool call, write `Goal: for [who uses the screen], so they [feel or do]: [what changes]`; check the result against it.
+2. `Read` 📖 `references/redesign-recipe.md` § Find your example and § The seven steps, then your row's block, before any plan, and **name the block in the reply**, a plan-only answer too. A form, button or avatar also takes 📖 `references/component-rules.md` (one full-name field, no required surname, submit never greyed out).
+3. If others have a say, search recorded calls and write `Calls: [what they held]` (📖 `../_shared/references/recorded-calls.md`).
+4. A vague ask gets three rough directions to pick from (pictures for new work) before building (📖 `../_shared/references/design-intake.md`).
 
 Five failures recur: inconsistent UI (surface-by-surface, unaware of what the app already has); generic UI (stock defaults unchecked); shallow UI (happy path only); desktop-first UI (one width designed, not all); crowded UI (every brief item answered instead of the one a reader came for).
 
@@ -26,7 +31,7 @@ A request for every design skill ("use all", "use the design skills", "the UI/UX
 
 A go-live check is measured, not designed: 📖 `references/go-live-check.md` before running any check of a site about to launch or just launched.
 
-Motion and touch response belong to `ui-motion` (Emil Kowalski's approach), even inside a polish or redesign nobody calls animation: transitions, drawers, toasts and more (📖 `references/motion-routing.md` § Cases nobody calls motion). `ui-motion` takes the task as its argument.
+Motion and touch response belong to `ui-motion`, even inside a polish or redesign nobody calls animation: transitions, drawers, toasts and more (📖 `references/motion-routing.md` § Cases nobody calls motion). `ui-motion` takes the task as its argument.
 
 **When a design already exists:** A prototype, Figma file, Claude Design project or annotated screenshots means a port: reproduce what is there, and reserve judgement for what the platform forces. 📖 `references/porting-existing-designs.md` before reading or asking about the design and before briefing any builder.
 
@@ -34,7 +39,7 @@ Motion and touch response belong to `ui-motion` (Emil Kowalski's approach), even
 
 An email (reminder, receipt, order update) is a design pass here, but the look deal does not fit it: 📖 `references/email-templates.md` before the first option.
 
-When starting from nothing (no app language to read): name what you're designing FOR (audience, subject, job, asked in that order), then the smallest system that keeps the second screen consistent with the first (📖 `references/greenfield-minimum-system.md`).
+When starting from nothing (no app language to read): name what you're designing FOR (audience, subject, job, asked in that order), then the smallest system that keeps the second screen consistent with the first (📖 `references/greenfield-minimum-system.md`; a whole app: its § A whole app: the order).
 
 **Whichever job it is, write a one-line design read before any code:** audience, subject, job, and how bold or restrained this surface should be. Ask when the read genuinely forks; otherwise state it and proceed; approval gates still apply. A critique writes none.
 
@@ -44,7 +49,7 @@ Scope by blast radius, not phrasing. Scope a change to a shared atom (card, dial
 
 **Deal a new look (palette, type, layout language) by script, because a direction nobody confirmed is the template's, and show it as two or three real screens beside today's, each its own direction (hero, layout and composition), since one layout in three fonts or palettes is one option: the user picks, because a score or "closest to current" picks for them** (📖 `references/design-pass-details.md` § New look: the deal). A plan naming the winner before anything is rendered, or options differing only in type or colour, skips that pick. In an app with components, build the options as copies of the real page, since prototype CSS there rebuilds what exists. A shipped copy would put throwaway code live, so none ships (unenforced): the pick replaces the real page, then delete the copies and unused variants (same §). Run both reviewers on a new flow or direction before it goes for approval (📖 `references/direction-approval.md`).
 
-Where stakes are highest, reach for a rendering tool, since a text mockup shows layout order and hierarchy and none of type, weight or colour (📖 `references/design-pass-details.md` § Rendering tools over text mockups).
+Where stakes are highest, reach for a rendering tool, since a text mockup shows no type, weight or colour (📖 `references/design-pass-details.md` § Rendering tools over text mockups).
 
 ## When the user asks for research, or how real products solve it
 
@@ -52,11 +57,9 @@ Where stakes are highest, reach for a rendering tool, since a text mockup shows 
 
 Research includes real-world case studies beyond the subject's own pages: live products, named, where the same situation occurs, each with a URL you or an agent fetched (📖 `references/research-dispatch.md` § Case studies beside the subject).
 
-It also reaches outside the user's own domain on any question, with at least two renowned-UX products beside the domain's best (📖 `references/case-study-research.md` § Renowned-UX library), so a brief whose products all sell or do what the user's does is unfinished.
+It also reaches outside the user's own domain on any question, with at least two renowned-UX products beside the domain's best (📖 `references/case-study-research.md` § Renowned-UX library), so a brief whose products all do what the user's does is unfinished; a report mostly "not stated" earns one re-brief (📖 `references/research-dispatch.md` § A report mostly "not stated").
 
-A report mostly "not stated" earns one re-brief at a different source kind before relaying (📖 `references/research-dispatch.md` § A report mostly "not stated").
-
-Research is the first half, so invoke this skill afresh for a UI builder's brief and again for its return, and cite that in the verdict (📖 `references/research-dispatch.md` § Research is the first half).
+Research is the first half: invoke this skill afresh for a UI builder's brief and for its return, and cite that (📖 `references/research-dispatch.md` § Research is the first half).
 
 A design principle the user supplied (a screenshot, a reel) is a source to read, not research to replace (📖 `references/case-study-research.md`).
 
@@ -72,7 +75,7 @@ A redesign, a revamp, a "not nice" or "looks AI-made" goes to the look deal firs
 
 **After the probe (step 1; with nothing to probe, before the first deal or edit), show the user three sets of five lines (product, character, world, moments, signature), each a different direction, beside today's screen, for them to pick, mix or correct before you deal or edit anything**. Character and world then steer the deal; a dealt look that contradicts them is redealt. A polish, critique or one-element fix goes ahead without them, and a run nobody can answer (headless, `/goal`, scheduled) states them in its report and proceeds. Steps 3 to 6 then run on the chosen direction, not on today's look. Offer each direction with its rubric score and top finding, rendered beside its busy state and on a real role's data (📖 `references/direction-approval.md` § Scoring and rendering each direction), after an `impeccable detect` run, since without one it is unchecked (commands: `references/direction-approval.md`).
 
-**The redesign recipe runs on every pass, customer and admin screens alike; 📖 `references/redesign-recipe.md` § Find your example and your screen's block comes first, before any plan, a plan-only answer too**: each fix gets a "so you can ___" line, and the report shows it with its example block; the subject, its one action and the deciding figure lead. Admin drops photo heroes and glass.
+**The redesign recipe (Step 0) runs on every pass, customer and admin screens alike**: each fix gets a "so you can ___" line in the report; the subject, its one action and the deciding figure lead. Admin drops photo heroes and glass.
 
 **Screens built, redesigned or polished ship motion graphics, phone and desktop, asked for or not.** Before step 3, 📖 `references/motion-routing.md` § Motion every screen ships names the moments; step 6 shows them or says "motion unverified". A one-element fix or critique keeps to its scope and reports a missing one.
 
@@ -98,9 +101,9 @@ Use the real logo, or set the name as text and say the logo is missing: a placeh
 
 ## Verify by Looking
 
-A redesign is judged against what it replaces, so capture the before state and set both side by side. Single-element fixes need no baseline; section polishes usually do; page redesigns need one (step 6 shows both).
+A redesign is judged against what it replaces, side by side. Single-element fixes need no baseline; section polishes usually do; page redesigns need one (step 6 shows both).
 
-Reproduce what you can fully read, and name the rest as unverified (📖 `references/verification-checklist.md` § Reproduction limits). Before trusting a capture, read 📖 `references/verification-traps.md`.
+Reproduce what you can read; name the rest unverified (📖 `references/verification-checklist.md` § Reproduction limits). Before trusting a capture, read 📖 `references/verification-traps.md`.
 
 A builder's screenshots are a set to grade, not a sample: open every one, on a fresh invocation of this skill, so the verdict cites as many as the builder produced (📖 `references/verification-checklist.md` § Grading a builder's set).
 
@@ -112,13 +115,13 @@ Shallow UI breaks silently in loading, zero-row, one-row, error, disabled and te
 
 **Seed data hides the extremes users reach, so renders cover them**: the longest text each form allows (read its validation limit), 20+ items, one, none, a section switched off, and every size or layout option staff can pick. Directions and graded rounds show them beside the busy state, and a judge's brief names them (📖 `references/design-incidents.md` § Demo data hid the extreme case).
 
-**Loading** shows a pending state at the final size, since stale content reads as broken. Empty states invite action; errors explain the way forward, not just name the absence. Lazy-loading is design: what you defer decides what users find. A figure needs a way to act; with no honest next step, state its meaning rather than invent a destination (📖 `references/designing-for-scanners.md` §§ Words, Lazy-loading is design, Hierarchy; `references/design-incidents.md` § The stale slider reads as a bug).
+**Loading** shows a pending state at the final size, since stale content reads as broken. Empty states invite action; errors explain the way forward. What you lazy-load decides what users find. A figure needs a way to act; with no honest next step, state its meaning rather than invent a destination (📖 `references/designing-for-scanners.md` §§ Words, Lazy-loading is design, Hierarchy; `references/design-incidents.md` § The stale slider reads as a bug).
 
 ## Design for people who scan
 
 **In a row or table, long text moves to a second line and gives its width to the short values beside it** (a unit code, a date, a chip stays whole, with a clear gap between columns), and no sentence leaves one word alone on its last line: reviewers keep sending finished screens back for this (📖 `app-kit/references/app-screens.md` § 7.4; `references/design-incidents.md` § A long note squeezed the column beside it).
 
-One bold action per screen, rare actions in a menu, and only home, search and print work unlabelled. People cannot find things in a menu: 📖 `../score-loop/references/findability.md` before drawing a new one or moving a page. 📖 `references/designing-for-scanners.md` § Scanning checklist, for the rest and the progressive-disclosure traps.
+One bold action per screen, rare ones in a menu, and only home, search and print work unlabelled. People cannot find things in a menu: 📖 `../score-loop/references/findability.md` before drawing a new one or moving a page. 📖 `references/designing-for-scanners.md` § Scanning checklist, for the rest and the progressive-disclosure traps.
 
 **Passes edit wording as hard as the layout**, so a design diff changes strings as well as classes. A first-time reader gets the fewest words they need to act correctly: what the screen already says is cut, and structure carries the rest. The fact that changes what the reader does (a deadline, a fee, who will see it, what is irreversible) stays, since cutting a consequence's only mention leaves the reader without it. 📖 `references/designing-for-scanners.md` § Words.
 

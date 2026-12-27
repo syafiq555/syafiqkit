@@ -1,5 +1,5 @@
 <!--LLM-CONTEXT
-Status: ✅ Grading method proven on sources #1 to #28; verdicts live in the decisions files
+Status: ✅ Grading method proven on sources #1 to #29; verdicts live in the decisions files
 Domain: plugin-maintenance/external-guidance; not here: skill-density and condense decisions → ../doc-condensation/
 Gotchas (critical; full list in ## Critical Gotchas below):
   - A generic-advice claim describes a different system: match its assumed dynamics before weighing it (D55)
@@ -9,14 +9,14 @@ Related:
   - ../agent-architecture/current.md (sibling feature: agent delegation + verification rigor)
   - ../madr-structure/current.md (sibling feature: the MADR format itself)
   - ../output-style-hook/current.md (sibling feature: the ayghri/i-have-adhd source: findings adopted, structure rejected)
-Last updated: 2026-12-22 (source #28: loosening instructions, tested on Haiku)
+Last updated: 2026-12-27 (source #29: @zeeuiux, whole apps and component rules)
 -->
 
 # Plugin Maintenance: Evaluating External Guidance
 
 ## Quick Start (read this first in next session) {#quick-start}
 
-**Where we are**: Outside guidance is judged per claim against measured local evidence: adopt, already adopted, reject or unverified, each with the command or ADR that decided it. A usable artifact also gets a build decision (depend / adapt / build) per capability. Sources #1 to #28 are graded; the record is under Sources graded and in the decisions files.
+**Where we are**: Outside guidance is judged per claim against measured local evidence: adopt, already adopted, reject or unverified, each with the command or ADR that decided it. A usable artifact also gets a build decision (depend / adapt / build) per capability. Sources #1 to #29 are graded; the record is under Sources graded and in the decisions files.
 
 **Immediate next actions** (any order):
 1. Reply to the consumer on their sequencing question (companion dirs first). Draft under Next Steps; Syafiq sends it, since who they are is not recorded here. It is ready to send (1.437.1 shipped long ago).
@@ -89,6 +89,8 @@ Sources graded before #6 are D-ids: the Claude 5 context-engineering article, a 
 - **Source #26 (2026-12-13)** was @theglidestudio on Instagram through `learn-designer`: 299 of 329 posts listed, 60 picked as one per screen problem (Syafiq's choice over all 299 or the newest 50), giving 60 blocks in `redesign-examples-glide.md` (55 reels, 5 carousels, all invented demo screens set to music, so the lesson is in the frames and needs no transcript). Their timings lose to `emil-*` and the wait rules. Fresh judges 13, 15, 18/20; a fresh headless run asked only for a plan opened no example until `uiux/SKILL.md` said to read it before any plan. Shipped in 1.578.98. A judge caught a wrong dot count and 5 carousels written as reels, so check a catalogue agent's counts and post links against the frames.
 
 - **Source #27 (2026-12-17)** was @ux.kia (Kia, a UX designer in Jakarta, posts in Indonesian) on Instagram, run as `learn-designer` and `learn-feed`: 14 of 19 posts reached signed out (the reels tab gave 2 past the grid's 12), 12 fetched, 10 design posts read by the session itself, no catalogue agents: 2 real-product redesigns (Tokopedia, Lynk.id), 8 blocks and a table of thirty named styles in `redesign-examples-kia.md`. New to the recipe: say each thing once, name what already works and keep it, say what is safe before the way on after a failure. The style table explains a style a person names; it never deals directions, since ten skins of one layout are not options. 2 tips went to the knowledge store. Fresh judges 17, 19/20; three of the first judge's "wrong quote" findings were themselves wrong on the full frames, so check a judge's frame claims before editing. Fresh sessions opened a Kia block unprompted on a failed-payment page and an order-tracking page. Built as 1.591.3.
+
+- **Source #29 (2026-12-27)** was @zeeuiux on Instagram through `learn`, both paths: 207 of 207 posts reached signed in, 9 design posts giving 6 blocks in `redesign-examples-zee.md`, 9 notes in the knowledge store, and 55 tip carousels from 2022 and 2023 checked rule by rule. New: `component-rules.md` (avatars, button states, form fields), each claim researched by a haiku agent and every cited page opened by the session, because four of seven of the designer's button claims did not hold; and an order for a whole app in `greenfield-minimum-system.md`. Fresh judges 13, then 18/20; the first found rules credited to pages that do not state them. Two plain requests opened none of it until `uiux`'s Step 0, its description and `read-summary` named the new jobs (trigger test 22/22 against 17/22; a new app used to go to `brainstorming`). Built as 1.619.0.
 
 ---
 
@@ -207,9 +209,9 @@ The other gotchas here live in the Grading a claim table above, in Bugs Fixed (`
 
 ---
 
-## Last Session (2026-12-22) {#last-session}
+## Last Session (2026-12-27) {#last-session}
 
-- Source #28 graded; what it changed is in `../skill-authoring/current.md` (the refreshed-skill decision).
+- Source #29 graded and built (1.619.0); the recipe was refreshed in the same pass (42.7 to 39.3 KB).
 
 ## Next Steps {#next-steps}
 

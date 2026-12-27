@@ -1,11 +1,11 @@
 <!--LLM-CONTEXT
-Status: ✅ 1.578.12 shipped (09/12/2026); 1.578.76 makes the gate topic-free, reading the index Subjects line on demand (12/12/2026); 97 notes from three feeds and one research note; ✅ 1.580.4 (13/12/2026): film studios are filed too and `motion-clip` reads the store; 165 notes indexed (24/12/2026)
+Status: ✅ 1.578.12 shipped (09/12/2026); 1.578.76 makes the gate topic-free, reading the index Subjects line on demand (12/12/2026); 97 notes from three feeds and one research note; ✅ 1.580.4 (13/12/2026): film studios are filed too and `motion-clip` reads the store; 174 notes indexed (27/12/2026)
 Domain: plugin-maintenance / knowledge-store; not here: a designer's feed feeding uiux's redesign recipe → external-guidance
 Gotchas (critical; full list in ## Gotchas below):
   - Agent fact-check verdicts are snippet-level leads: 3 of 5 hand-checked DIFFERS were wrong (09/12 and 11/12/2026)
   - This repo is public and a push cannot be taken back, so the store's third-party content stays in `~/.claude/knowledge/` (unenforced: no hook in `.githooks` checks for it)
 Related: tasks/plugin-maintenance/external-guidance/current.md (learn-designer, the sibling feed skill); tasks/plugin-maintenance/doc-routing/current.md (how read-summary finds docs)
-Last updated: 2026-12-24
+Last updated: 2026-12-27
 -->
 
 # syafiqkit: knowledge store for creator feeds
@@ -13,7 +13,7 @@ Last updated: 2026-12-24
 ## Quick Start (read this first in next session) {#quick-start}
 
 **Next action**: none owed; open items are in Next Steps.
-**Current state**: 165 notes indexed (24/12/2026), of which 33 on short-video openings and AI animation craft (@viralish, @tudormorari.ai) also feed three skills (`motion-clip/current.md`, D-short-video-reference). Also included: film studios, two interface design tips (@ux.kia: fonts by use, words for motion), and three `motion-technique` notes from one creator's reels (@withian.t; filed from a single shared reel link, a feed of one; 20/12/2026).
+**Current state**: 174 notes indexed (27/12/2026), of which 33 on short-video openings and AI animation craft (@viralish, @tudormorari.ai) also feed three skills (`motion-clip/current.md`, D-short-video-reference). Also included: @zeeuiux (9 notes on brand ideas, launch films, prompting and pricing; the designs went to the recipe), film studios, two interface design tips (@ux.kia: fonts by use, words for motion), and three `motion-technique` notes from one creator's reels (@withian.t; filed from a single shared reel link, a feed of one; 20/12/2026).
 **Success looks like**: a later session asked about margins or a free replacement reads the index unprompted, quotes figures as the creator's claims, and skips the store for how a project's own code or setup works.
 **Blocked**: nothing blocked.
 **Gotchas**: agent verdicts are leads, not proof; the whisper `small` model misspells company names, so the caption's spelling wins.

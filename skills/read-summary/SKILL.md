@@ -131,7 +131,7 @@ A transcript or meeting notes to record or act on. 📖 `references/branches.md#
 
 **This skill is the preamble; the rest of the request belongs to whichever skill owns it**, matched on what is wanted, not the words used. Invoke the owner with `Skill`, these docs as context; a screenshot, `Explore` or plan in its place leaves it unused.
 
-That holds for any request, single-job included: "improve the design", "this page not nice" or "is the width consistent" is `uiux`'s. 📖 `references/branches.md#skill-routing` maps job to skill.
+Single-job requests too: "improve the design", "this page not nice", "design a whole app", "is the width consistent" are `uiux`'s. 📖 `references/branches.md#skill-routing` maps job to skill.
 
 **Before invoking a design, still or motion owner, write `Goal: for [who], so they [feel or do]: [what]` as reply text (Skill arguments never reach the user), search the recorded calls and write their `Calls:` line (§ Reading Order), and say back what they like in any example sent.** A screen that looks bad or confuses, not a bug, takes three `Skill` calls (`uiux`, `impeccable`, `taste`) and a `haiku` research `Agent` before any plan.
 

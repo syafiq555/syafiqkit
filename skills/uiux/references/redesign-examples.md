@@ -186,6 +186,23 @@ Each block: the post, the designer's job line (their words, where they say it), 
 - A daily ring "45 of 60 XP, Daily goal, 15 XP to go"; a roleplay card with a big green "Start +40 XP" button.
 - Look: light, 20px cards. Not when: lessons are not one ordered path. Admin reading: a setup checklist as one row of steps with a progress ring.
 
+### Mahsa's measured sizes {#ex-mahsa-sizes}
+How these were measured, and how far to trust them: redesign-recipe.md § Mahsa Nasiri's look.
+
+| Element | Size on a 390pt phone | Seen in |
+|---|---|---|
+| Deciding figure, one of several | about 36pt bold, tabular, unit in small grey beside it ("11.06 km") | Strava stats |
+| Deciding figure, alone as the hero | about 130pt in a thin weight, its noun on the next line at about 29pt light ("142", "Stars ready to redeem") | Starbucks |
+| Its label | about 14pt grey, above the figure | Strava "Distance", "Pace", "Time" |
+| Section title | about 22pt semibold, no divider above | Monzo "Pots", "Recent activity" |
+| Second figure | about 20pt semibold | Monzo joint account "£1,042.16" |
+| Row title, row meta | about 17pt regular, 14pt grey under it | Monzo "Extra plan, Today, 09:42" |
+| Primary round control | about 76pt circle, filled ink | Strava pause |
+| Secondary round controls | about 54pt circles, white with a soft shadow, label under | Strava lock and stop, Monzo quick actions |
+| Separate tab button | about 64pt white circle set beside a floating tab bar | Starbucks Rewards star |
+| Pill button inside a card | about 40pt tall, full card width | Starbucks Redeem |
+| Tile and chip radius | about 16 to 20pt; product cards about 21pt; bottom sheet top corners about 24pt | Monzo pots, Strava gear chips, Starbucks reward cards |
+
 ### Desktop app shell: Ariakit's Notes concept {#ex-ariakit-app-shell}
 [DgLBG5PllsW](https://www.instagram.com/p/DgLBG5PllsW/) (five details, one per slide) and [DgAudA9CJwl](https://www.instagram.com/p/DgAudA9CJwl/) (the toggle in motion) · "5 details of an app shell #UI that you only notice when they're missing" · job (inferred): move between open items without losing the sidebar or the tab strip · wrong: "Stop making your sidebar toggle jump around" (drawn as a red "192 px" arrow: the toggle travelling from the bar's left to the tab strip's end).
 - Layout, top to bottom: one top bar (square sidebar toggle at the far left, the orange Notes logo and name beside it, then the tab strip: "Trip" raised and selected with "×", "Ideas" with "×", a ">" scroll button, "+") · left sidebar ("All notes" filled as selected, Travel, Home, Archive) · the content panel.

@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.619.0
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**`/uiux` now has rules for three parts that first drafts get half right**, each checked against published design guidance (GOV.UK, W3C, Shopify, Microsoft, GitHub and others):
+
+- **Forms:** one full-name field and never a required surname, since many Malaysians have none; one phone field that takes the number as typed; nothing chosen for people on a question.
+- **Buttons:** what to show while loading, after an error, when switched off and before a delete. A form's submit button stays on and says what is missing.
+- **Profile pictures:** what shows when there is no photo, how "online" reads without colour, and four faces then "+3".
+
+**`/uiux` learned from an eighth designer, Zee (@zeeuiux).** Ask for a whole new app ("our clinic wants a new app, 20 screens") and it now reaches `/uiux`, where before it went to `/brainstorming`. It works in order: a one-page brief, every screen in grey, one screen in three looks for you to pick, then the rest built from your pick, so the screens look like one app. New examples cover money split into owed, late and due, booking with company credits, a photo that logs a meal, live tracking, and landing pages in three colours and one font.
+
+The example guide `/uiux` opens before every design is shorter, with the steps straight after the table of screens, and your plan now names the example it started from. `/done` also checks a small form edit against the new form rules. Nothing already built needs redoing.
+
 ## 1.618.3
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

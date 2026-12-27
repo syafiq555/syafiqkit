@@ -32,13 +32,15 @@ The check is done when three rows from different agents hold up against their fr
 
 📖 `merging.md` for where it lands, how each move sorts, and the scenario-choice format. Each recurring move is already in the recipe (add the example as evidence), new (add it to the step that owns it, or a new step only if no step does), or a clash. A clash keeps both as a scenario choice naming the screen and job each suits, so the recipe grows in range instead of flipping with each new designer (the plugin owner's call, 09/12/2026). Add new examples to § Find your example's table under the screen and job they serve.
 
+**A component tip is checked before it becomes a rule**: one haiku researcher per component (avatars, buttons, forms) looks for each claim at published design systems and usability research, you open every page a rule will cite, and the result goes into `../../uiux/references/component-rules.md` with the source named on that claim alone. On 27/12/2026 four of seven claims about buttons did not hold (errors shown on the button, a label that changes along with its pressed state), and a judge still found three rules credited to a page that says something else. Tips from a feed's older years mostly repeat the skill: 55 carousels from 2022 and 2023 gave a handful of rules.
+
 Which-component-when captions, with post links, go into that designer's `## Which component` section, or into a new one at the end of their examples file headed `## Which component, from <Designer>'s posts {#<name>-components}` (that file then joins the table's "Which pattern" row). In a split run, read the other share's captions here too, for principle tips.
 
 Then `wc -c` the `redesign-*.md` files: one past 40 KB gets `refresh-instructions` before scoring, because a session stops reading near the top of the recipe (09/12/2026: the Ariakit merge took it to 59 KB and the owner had to ask for the refresh).
 
 ## Score the merged recipe {#score}
 
-Use `score-loop` against the rubric (📖 `catalogue-schema.md` § Rubric). Stop at 18/20 from a fresh judge plus one fresh headless session that, given a real screen to fix, opens the recipe and uses a new designer's example. On an installed copy, score the drafted file and skip the headless session: nothing it opens has changed.
+Use `score-loop` against the rubric (📖 `catalogue-schema.md` § Rubric). Stop at 18/20 from a fresh judge plus one fresh headless session that, given a real screen to fix, opens the recipe and uses a new designer's example. Send that session one plain request per new file or new job, through `/syafiqkit:read-summary` as the owner types it, and read which files it opened: on 27/12/2026 the first two runs opened none of the new rules (one never reached `uiux`), until `uiux`'s first step named them. On an installed copy, score the drafted file and skip the headless session: nothing it opens has changed.
 
 ## Hand over (step 8) {#handover}
 

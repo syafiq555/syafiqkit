@@ -63,6 +63,8 @@ The set is these files in `../../uiux/references/`:
 - `redesign-examples-omar.md`: Omar's identity, app and bar blocks.
 - `redesign-examples-glide.md`: The Glide Studio's phone motion and state blocks.
 - `redesign-examples-kia.md`: Kia's marketplace, landing, checkout, transfer and sign-in blocks, and the thirty named styles.
+- `redesign-examples-zee.md`: Zee's whole apps, three-colour landing pages and motion list.
+- `component-rules.md`: avatars, button states and form fields, each rule checked at its source, with a designer's pick that no source states marked by name; a designer's component tips go here the same way.
 - `redesign-sources.md`: post counts, phrase counts, how each designer shows a redesign, source links.
 
 A block whose heading names no designer is Mahsa's.
@@ -78,6 +80,7 @@ The merge has kept every block anchor when `grep -c '{#' redesign-*.md` is no lo
 These places name the designers by hand, so each stays stale until it names the new one:
 
 - the recipe's opening line;
+- § Each designer's look, its line on how far to trust each one;
 - § Find your example's opening paragraph (which designer phone and desktop screens start from, and which examples file an "<Designer>" name opens);
 - the recipe's § Examples line, and this section's file list when a designer gets their own examples file;
 - every per-designer paragraph of the sources file (Designers, words counted, showing, other posts, read dates, link bullet);

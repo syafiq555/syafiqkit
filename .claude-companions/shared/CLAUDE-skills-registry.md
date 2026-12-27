@@ -104,7 +104,7 @@ These skills accept explicit user command:
 | `setup-tools` | Someone asks how to get or set up the Sheets, Chat, WhatsApp, web page reader or `remote` tools, or one won't connect on their machine |
 | `claude-server-token` | A server's Claude agent reports "credentials expired", "OAuth session expired", a blank `refreshToken` or a 401, or keeps losing its login every few weeks |
 | `setup-playwright` | "E2E tests are flaky", "specs pass alone but fail together" |
-| `uiux` | Design judgement for UI work at any scope: polish, rethink, redesign, critique a screen (no edits), research. Public-facing page looks go to `taste`. Also fires on a screenshot or a report of what someone saw. A pass fixes what it finds, measures with `scripts/check-render.mjs` (Node 22+, Chrome) and shows before and after |
+| `uiux` | Design judgement for UI work at any scope: a new app or screen, polish, rethink, redesign, critique a screen (no edits), research. Public-facing page looks go to `taste`. Also fires on a screenshot or a report of what someone saw. A pass fixes what it finds, measures with `scripts/check-render.mjs` (Node 22+, Chrome) and shows before and after |
 | `learn` | Fires on a pasted Instagram, TikTok or YouTube profile, post or reel with "I like these designs, use them" (a UI designer), "extract the information", "keep what they teach" or "help us make decisions from it" (any other feed, a film studio's included), even without the word "learn". One screen to fix is `uiux` |
 | `taste` | Asked to build, redesign or polish a public-facing page, or told one looks generic, cheap or "AI-made" |
 | `design-handoff` | About to volunteer a layout or component list for a screen someone else designs, or asked for "the prompt" for another designer |

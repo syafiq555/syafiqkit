@@ -552,10 +552,11 @@ House rule, from testing; the study has none. People down the left on a fixed 16
 
 ### 7.7 Media
 
-16px logos in dense rows; 24-32px avatars; 48-50px in two-line rows. Circles for people, tokens and
-companies; a 2-3px radius for artwork and flags; 8px for photographs. One fixed media slot down the
+16px logos in dense rows; 24-32px avatars; 48-50px in two-line rows. Circles for people and tokens;
+companies too in the study, though a square tells a team or company from the people beside it; a 2-3px radius for artwork and flags; 8px for photographs. One fixed media slot down the
 list so the text starts on one edge (a 50px slot with the text 16px after it). Media-to-text gap
-10-16px, median 12.
+10-16px, median 12. What an avatar shows (fallback, status, stacks): 📖 `../../references/component-rules.md`
+§ Avatars.
 
 ### 7.8 Actions and paging
 
@@ -587,6 +588,8 @@ The study holds forms on three screens and one settings page, so this section re
 
 ### 8.1 Fields
 
+- **Names, phone, required marks and lists**: 📖 `../../references/component-rules.md` § Form fields, before
+  the first field (one full-name field, no required surname).
 - **Label above the field**, 14px at 500, 8-10px gap. No floating labels and no placeholder standing
   in for a label.
 - **Inputs** 38-40px in forms (radius 8-10); toolbar and filter controls 28-40px, median 32. One
@@ -627,6 +630,7 @@ The study holds forms on three screens and one settings page, so this section re
 Controls run 27-40px tall (median 34; 32 is the commonest), with a 6-8px radius in the tight styles
 and full pills in the soft ones. One filled primary per screen, usually near-black; a secondary is
 white with a 1px border; a tertiary is text. The controls in one row share one height.
+The states each needs: 📖 `../../references/component-rules.md` § Button states.
 
 ## 9. Type and colour
 

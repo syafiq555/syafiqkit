@@ -4,6 +4,8 @@
 
 Taste is the differentiator when everyone's software is good enough. The three notes (taste is trained, unseen details compound, beauty is leverage) are in [philosophy.md](philosophy.md); read it when the user asks why the craft bar sits where it does.
 
+A button's loading, error, disabled and other states, a form's fields and an avatar's marks have their rules in 📖 `../../uiux/references/component-rules.md`; this file covers how they feel.
+
 ## Review Format (Required)
 
 A UI code review comes out as one markdown table, one row per issue found, with Before / After / Why columns, so each change sits beside its replacement and the reasoning (the Why column), which "Before:" and "After:" lines in a list lose. The table looks like this:

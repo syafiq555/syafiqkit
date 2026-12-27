@@ -75,7 +75,7 @@ A prior decision to wait on X is input: if its blocker is gone, ask what that un
 
 For a request that carries a second job:
 
-- Improve, polish, redesign, research or check (width, spacing, alignment, consistency) an app screen → `uiux`
+- Improve, polish, redesign, research or check (width, spacing, alignment, consistency) an app screen, or design a new screen or whole app → `uiux` (27/12/2026: "how do we design the whole app?" was answered from memory and skipped its order)
 - Video, reel or post link as an idea or style to make ("this one is nice idea") → `video` (`stills` for a still or slides); its intake says back what is liked (13/12/2026: answered from task docs, no goal line)
 - Same link to study how it was made → `learn` first (one link is a feed of one, filing a `motion-technique` note); `video` only when a film is then wanted (17/12/2026: a study went straight to film-making and was redone)
 - A press or motion that feels off → `ui-motion`; a public page's look → `taste`; designer brief → `design-handoff`

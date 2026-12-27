@@ -2,11 +2,11 @@
 
 Background for redesign-recipe.md: where each designer's posts came from, how often each one says a step's words, and how each designer shows a redesign. The moves and rules stay in the recipe. Open this file when you cite a source or a count, when a move's origin is questioned, when a redesign has to be shown the way a designer shows one, or when adding a designer.
 
-Each topic below has one entry per designer, in the same order (Mahsa, Ariakit, Adrien, Ale, Omar, Glide, Kia).
+Each topic below has one entry per designer, in the same order (Mahsa, Ariakit, Adrien, Ale, Omar, Glide, Kia, Zee).
 
 ## Designers {#designers}
 
-The recipe is distilled from these seven designers, checked against admin design systems and NN/g research.
+The recipe is distilled from these eight designers, checked against admin design systems and NN/g research.
 
 - **Mahsa:** 22 phone app redesigns by Mahsa Nasiri (@uidesignmahsa, mavelo.io), catalogued 08/12/2026.
 - **Ariakit:** 8 desktop app shell and component designs by Ariakit (@ariakitjs, ariakit.org, a React component library), catalogued 09/12/2026.
@@ -15,6 +15,7 @@ The recipe is distilled from these seven designers, checked against admin design
 - **Omar:** 18 design posts by Omar Farook (@buildwithomar), read 11/12/2026, all on invented or unnamed products built by AI tools while he speaks the prompts.
 - **Glide:** 60 phone-screen fix posts (55 reels, 5 carousels) by The Glide Studio (@theglidestudio), read 13/12/2026, all on invented demo screens, set to music with the words on screen.
 - **Kia:** 10 design posts by Kia (@ux.kia, a UX designer in Jakarta), read 17/12/2026: 2 real-product redesigns (Tokopedia, Lynk.id), 5 posts on two invented apps (Seatmate, Lembar) and an invented transfer screen, and 3 reels of one screen in ten styles. Spoken and written in Indonesian.
+- **Zee:** 9 design posts by Zeeshan Ahmed (@zeeuiux, founder of the agency Cigul), read 27/12/2026: 1 client app (Sportefy), 4 posts on three invented apps, 1 of six invented landing pages, 1 set of landing animations, and 2 component posts (avatars, button states). Built with Claude.
 
 ## Words counted {#words-counted}
 
@@ -38,6 +39,7 @@ The recipe is distilled from these seven designers, checked against admin design
 - **Omar.** Counted 11/12/2026 by script over the captions and transcripts of the 19 design and tip posts fetched: "one prompt at a time" in 4 (DgifOpXziX2, DgdoOKMRJkK, DfqWmHCmU9p, DehQ_HED3f5), "personality" in 4 (Dgv-X3TRcHW, DgdoOKMRJkK, DgQ7Xy7gIH8, DflFgmBjib8), "generic" in 2 (DfsgCbAiXDo, DflFgmBjib8).
 - **Glide.** Counted 13/12/2026 by script over the 60 picked captions: "three fixes" in 13, "three small fixes" in 5, "send this to your designer" in 16, "save this for your next build" in 22.
 - **Kia.** Counted 17/12/2026 by script over the 14 captions and 12 transcripts: "kelihatan" (can be seen) in 7 posts, "bingung" (confused) in 4 (Dg3C9y6gB4B, DghULAwgSe0, DgSB2ZTAQCR, DgFJCdfgN46), "error" in 4, "cukup" (just the one is enough) in 3, "langkah berikutnya" (the next step) in 2.
+- **Zee.** Counted 27/12/2026 by script over the newest 50 captions and their transcripts: "screens" in 7 posts, "taste" in 4, "lock one" in 2. His steps are printed on slides, which the count does not read.
 
 ## How each designer shows a redesign {#showing}
 
@@ -48,6 +50,7 @@ The recipe is distilled from these seven designers, checked against admin design
 - **Omar:** one small control or section changes live, one spoken prompt per change ("one prompt at a time"), the CSS value flashed on screen, his face below the screen; he often reopens a past one after comments call it generic. His one tip, on an orb he says is in a shipped product ([DXZChgPiF1V](https://www.instagram.com/reel/DXZChgPiF1V/)): build a showpiece alone first, "start that in cloud chat generate the code and then feed it back into the terminal and start to iterate from there" (Whisper's "cloud" is Claude).
 - **Glide:** one post per problem: the fault in a question ("Where did it go?"), a WRONG state, three numbered fixes played on the same screen with the timing printed, then wrong and right side by side.
 - **Kia:** a red tag "Masalah" (problem) on the old part and a green tag "Kenapa diubah" (why it changed) on the new, each a short title and one sentence, with the part outlined; a slider wipes before into after at the end. They also name what stays and call the expected effect a guess to test. For `uiux`'s step 6, add one line for what was kept on purpose.
+- **Zee:** Claude's stock draft first, then one named fix at a time with its size drawn on the screen ("16", "72", "28"), in his carousels beside the prompt that asks for it, and the draft wiped into the final at the end. For `uiux`'s step 6, a pass with several fixes can show them in that order.
 
 ## Other posts {#other-posts}
 
@@ -58,6 +61,7 @@ The recipe is distilled from these seven designers, checked against admin design
 - **Omar:** 47 other posts among the newest 66: tool and workflow posts (13 filed as knowledge notes through `learn-feed`), desk setup, promotion and personal. Older posts were not read.
 - **Glide:** 239 of the 299 listed posts not fetched (repeat problems and posts about their reel service), as the plugin owner chose one per problem.
 - **Kia:** 4 of the 14 posts reached: 2 tips (five free fonts by use, eight motion words) filed as knowledge notes through `learn-feed`, and 2 adverts (a Figma kit, a portfolio service) not opened. 5 older posts were out of reach.
+- **Zee:** 198 other posts. 55 design-tip carousels (2022 and 2023) were read slide by slide and checked against these skills: nearly all repeat what is here, a few lose to better sources (12px body text, a menu hidden behind an icon, a preselected answer), and what held is in component-rules.md. 9 posts on brand, film, pricing and prompting are knowledge notes through `learn`. The rest are plugin and font lists, freelancing tips, tool promotion and events, sorted by caption. One reel sells "secret Claude codes" (`/ghost`, `/god mode`); Claude Code's command list has none of them (checked 27/12/2026), so leave them out.
 
 ## Sources and links {#sources-and-links}
 
@@ -78,6 +82,8 @@ Quotes are on the pages.
   - Posts: https://www.instagram.com/theglidestudio/ (299 of 329 reachable from the grid, all captions read; 60 posts fetched, 0 failed, giving 60 blocks in redesign-examples-glide.md).
 - **Kia**, read 17/12/2026:
   - Posts: https://www.instagram.com/ux.kia/ (14 of 19 reachable signed out, 12 from the grid and 2 more from the reels tab; by caption 2 redesigns, 8 concepts, 2 tips, 2 adverts; 12 fetched, 0 failed, giving 10 design posts in 8 blocks and the style table in redesign-examples-kia.md).
+- **Zee**, read 27/12/2026:
+  - Posts: https://www.instagram.com/zeeuiux/ (207 of 207 reached, all captions and slides; 29 reels and the video slides of 14 carousels fetched, 0 failed, giving 9 design posts in 6 blocks in redesign-examples-zee.md and 2 sections of component-rules.md, whose own sources are listed there).
 - **Other sources** (not designers):
   - Carbon: one primary action, https://carbondesignsystem.com/patterns/common-actions/ ("a single primary button with all others being secondary"); tables, toolbar, batch bar, row heights, https://carbondesignsystem.com/components/data-table/usage/
   - Atlassian: one page header per page, https://atlassian.design/components/page-header/usage
