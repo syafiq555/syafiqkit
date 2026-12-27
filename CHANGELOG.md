@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.618.3
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**`/video` catches two more faults in films restyled with Google Flow, and one in teaching scripts.** It now asks for one camera shot per clip and for every painted sign to be read at full size, since Flow can misspell a word for part of a scene; it also says how to fix a sign or a left-right mix-up without paying for a new clip. For a film that teaches a skill, it counts how many lines tell the viewer what to do before the voices are made.
+
 ## 1.618.2
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

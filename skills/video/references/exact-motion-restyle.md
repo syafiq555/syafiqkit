@@ -93,6 +93,9 @@ Upload the plain render and ask the side agent panel for a video edit; for sever
 - **360p through the side panel.** The box under an opened clip generates at 720p for three times the credits. A file attached before it has finished processing is silently left out, and the quote jumps (20 credits, not 6).
 - **Approving spends the credits**, so read the quoted cost before approving and reject one that is off (unenforced: Flow is a website, with no script of ours in front of it).
 - **A retry needs the render uploaded again under a new name**, since the edited asset's current version is now the restyle.
+- **One camera shot per clip.** With a cut inside, Flow held the first shot's subject and dropped the second shot's content (27/12/2026), so each shot is its own upload.
+- **Every painted word gets read at full size, through the whole clip.** Flow respells signs and can change the spelling partway: a stop sign read "BERIIENTI" for half its scene and passed two reviews of small contact sheets. Pasting the clean sign from a later frame over the bad ones, tracked by its colour, fixed it for no credits; captions and labels are safest drawn on top afterwards.
+- **A take that is right except for left and right can be mirrored** for no credits when it holds still or nothing in it reads one way, with any lettering put back the right way round.
 - **With a still camera, patch small inventions in the edit.** An extra kerb came back in two shots; a feathered patch of lawn from the same frame covered it for no credits. Each take is lit a little differently, so lawn, road and car colour get matched across shots afterwards (`grade_groups.py`).
 
 A side mirror's view is a render too: a camera at the mirror looking back, the picture flipped left to right, restyled and set inside a drawn mirror frame. It showed viewers the turn cue that top-down shots could not.
