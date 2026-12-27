@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.618.1
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**The new row warnings no longer misread mixed text sizes.** `check-render` counted a large figure beside small text ("12 days") as two lines and could report `starved-cell` for it. `starved-cell` still warns when a short value really breaks in two beside a wide cell, `long-note` when a note in a row runs past 75 characters a line, and `hanging-word` when centred text or a heading leaves one word alone on its last line.
+
 ## 1.618.0
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

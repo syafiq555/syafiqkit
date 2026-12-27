@@ -544,9 +544,9 @@ export function defects(opts) {
       const lines = [];
       for (const r of range.getClientRects()) {
         if (r.width < 1) continue;
-        const line = lines.find((l) => Math.abs(l.top - r.top) < r.height * 0.5);
-        if (line) { line.left = Math.min(line.left, r.left); line.right = Math.max(line.right, r.right); }
-        else lines.push({ top: r.top, height: r.height, left: r.left, right: r.right });
+        const line = lines.find((l) => Math.min(l.bottom, r.bottom) - Math.max(l.top, r.top) > 0.5 * Math.min(l.bottom - l.top, r.height));
+        if (line) { line.left = Math.min(line.left, r.left); line.right = Math.max(line.right, r.right); line.top = Math.min(line.top, r.top); line.bottom = Math.max(line.bottom, r.bottom); }
+        else lines.push({ top: r.top, bottom: r.bottom, left: r.left, right: r.right });
       }
       return lines.map((l) => ({ ...l, width: l.right - l.left }));
     };
@@ -591,7 +591,7 @@ export function defects(opts) {
       range.setStart(node, m.index);
       range.setEnd(node, m.index + m[0].trimEnd().length);
       const r = range.getBoundingClientRect();
-      return Math.abs(r.top - line.top) < line.height * 0.5 && Math.abs(r.left - line.left) <= 1;
+      return r.bottom > line.top + (line.bottom - line.top) * 0.5 && Math.abs(r.left - line.left) <= 1;
     };
     for (const [target, el] of passages) {
       const text = target.textContent.replace(/\s+/g, ' ').trim();
