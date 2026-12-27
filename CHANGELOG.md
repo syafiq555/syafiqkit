@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.617.8
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**`/md-to-pdf` makes PDFs that read well on a phone.** It now says how to size the page to a phone's width so the text isn't tiny, and why table styling in the front matter seems to be ignored.
+
 ## 1.617.7
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

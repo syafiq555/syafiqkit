@@ -110,6 +110,8 @@ Read the PDF and confirm diagrams rendered and tables are formatted correctly. A
 | Mermaid `<br/>` in participant names | Works in mmdc but renders as literal text in md-to-pdf code blocks |
 | `--dest` flag not supported | `md-to-pdf` outputs to same dir as input, use `mv` to relocate |
 | PDF page breaks mid-table | Add `<div style="page-break-before: always"></div>` before sections |
+| The reader opens it on a phone, so A4 text arrives tiny | A phone fits the page to its screen, so give the page the phone's width: under `css:` in the front matter `@page { size: 100mm 300mm; margin: 8mm 7mm; }`, and `preferCSSPageSize: true` under `pdf_options:`. 100mm shows 14px text near full size; at 130mm it already drops to about 11px. For a single page, set the height to fit, then confirm with `pdfinfo` (Pages: 1) and by opening the render |
+| Front-matter `css:` on tables is ignored (boxes, tall rows stay) | The built-in stylesheet's table rules are more specific: mark `td` padding and borders `!important` |
 | Emoji rendering (🔴 ✅ 🟡) | Works in md-to-pdf (Chromium-based), no issues |
 | `xychart-beta` line series near-invisible (pale lavender) on default theme | Pass `-c theme.json` to mmdc with `{"themeVariables": {"xyChart": {"plotColorPalette": "#2563eb, #dc2626"}}}`, one color per series, then verify the PNG visually |
 | `mmdc` fails with "Could not find chrome-headless-shell" | Puppeteer's own browser is not installed. Point it at an installed Chrome: write `{"executablePath":"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome","args":["--no-sandbox"]}` to a file and pass `-p <file>` (that path is macOS; use the machine's Chrome or Chromium), or run `npx puppeteer browsers install chrome-headless-shell` once |
