@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.622.8
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**`/unblock` now runs `/done` by itself after building what you picked, before anything is deployed.** It already promised a finished wrap-up, but could stop at "tests pass" and leave you to ask for the review.
+
 ## 1.622.7
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
