@@ -114,7 +114,7 @@ Syafiq: motion graphics are a required part of UI in every project, phone includ
 
 ## Last Session
 
-Ended 26/12/2026 with 1.616.4 (`unblock` and `weekly-report` refreshed and nine gaps closed); no team note posted for 1.615.5 onwards.
+Ended 28/12/2026 with 1.621.1 pushed (`7c163e88`); a fresh install from GitHub got it and its script tests passed there. The note for 1.617.2 to 1.621.1 was handed to WhatsApp for the Syafiqkit group the same day, so the next note starts after 1.621.1.
 
 ## Next Steps {#next-steps}
 
