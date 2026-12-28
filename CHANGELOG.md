@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.622.7
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**A reminder to a client about something they still owe you now opens with understanding, not the deadline (`/casual-message`).** The draft starts with how much they have on, gives the date as your reason for asking, and makes "not yet" easy to say when the plan can move. Nothing you already sent changes.
+
 ## 1.622.6
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
