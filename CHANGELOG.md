@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.622.2
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**`/stills` can build wide desktop slides (16:9)** for a laptop or projector, beside the phone and Instagram sizes. When you need a deck you can edit in Google Slides, it now points you to `/explainer-deck`. A slide folder you already have keeps its old copy of the script until you copy it again.
+
 ## 1.622.1
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

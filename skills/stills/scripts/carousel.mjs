@@ -59,6 +59,16 @@ export const PRESETS = {
       {name: 'right 6% (65 px)', x0: 1015, y0: 0, x1: 1080, y1: 1920},
     ],
   },
+  desktop: {
+    label: 'Desktop slide, 16:9 (projector or laptop)',
+    w: 1920, h: 1080, pad: 100, minCap: 24, noCount: true,
+    safe: {top: 60, bottom: 80, right: 100, left: 100},
+    bands: [
+      {name: 'left 100 px margin', x0: 0, y0: 0, x1: 100, y1: 1080},
+      {name: 'right 100 px margin', x0: 1820, y0: 0, x1: 1920, y1: 1080},
+      {name: 'bottom 80 px margin', x0: 0, y0: 1000, x1: 1920, y1: 1080},
+    ],
+  },
   'instagram-carousel': {
     label: 'Instagram feed carousel, 4:5 (3:4 profile grid trims about 34 px a side)',
     w: 1080, h: 1350, pad: 60, minCap: 28,

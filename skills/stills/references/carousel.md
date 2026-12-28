@@ -39,7 +39,7 @@ Before laying out a new series, look at three or four posts of the same job on p
 
 `build.mjs` imports `build` (and optionally `slide`) from `../carousel.mjs` and passes a list of `<section class="slide">` strings. The base classes (`.bar .logo .logo-tile .count .body h1 h2 .lead .accent .num .card .row .k .v .chip .note .hint .cta .shot`) read only brand tokens and place the bar and body inside the preset's safe area, so a slide built from them starts inside the bands. Per-post size tweaks go in the `css` string; colours in inline styles use `var(--...)`, since a hex sits outside the brand sheet. On the 4:5 preset the body is shorter (about 1100 px), so cut content rather than shrink type, since type below the minimum fails the text-size check.
 
-The presets (`tiktok`, `tiktok-photo`, `instagram-reels`, `instagram-carousel`, `youtube-shorts`) and their sources are in 📖 `presets.md`; a new platform is one more entry there and in `PRESETS`, with its source.
+The presets (`tiktok`, `tiktok-photo`, `instagram-reels`, `instagram-carousel`, `youtube-shorts`, `desktop` for a 16:9 slide) and their sources are in 📖 `presets.md`; a new platform is one more entry there and in `PRESETS`, with its source.
 
 **A TikTok photo post builds with `tiktok-photo`, not `tiktok`:** TikTok shows photo posts zoomed under its tabs and adds its own n/N counter, so a slide that passes `tiktok` puts the logo under the tabs. `tiktok` stays for slides cut into a video.
 

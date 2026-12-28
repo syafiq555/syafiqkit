@@ -14,6 +14,8 @@ A still is a program, the same way a `video` film is: HTML places real screensho
 |---|---|
 | A step picture, feature art, hero, share card, store screenshot | §§ 1 to 5 below |
 | A carousel, photo slides or slide post: words only, building, safe-zone check, review page, in-app preview | 📖 `references/carousel.md`, read before writing the first word or slide; § 2 below also covers its screenshots |
+| A deck that explains how something works, or one to be edited in Google Slides or .pptx | `syafiqkit:explainer-deck`, since flat slide images cannot be edited |
+| A picture-only 16:9 set, shown as it is | 📖 `references/carousel.md`, `desktop` preset |
 | A series in two shapes, film cover, bar chart, before/after diagram, 3D device or 3D object, a layout pack of a built site | 📖 `references/still-routes.md`, read before composing; its real screens still follow § 2 |
 
 A set of social posts or stills varies per image inside one system rather than repeating one template with new words: 📖 `../_shared/references/series-variation.md`.
