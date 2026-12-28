@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.622.4
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**The sprint deck's calendar now shows your own planned days too (`/weekly-report`, "plan our sprint").** They come from each person's huddle, yours included.
+
 ## 1.622.3
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
