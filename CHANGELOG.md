@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.622.5
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**`/unblock` now tests whether an item is still a good idea before listing it as buildable.** For a suggestion that came from a review, it checks who else uses the value it would change and whether something already does the job.
+
 ## 1.622.4
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
