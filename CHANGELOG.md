@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.622.3
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**Changing a sprint deck you already shared (`/weekly-report`, "plan our sprint"):** every changed slide is now opened as Google draws it after each upload, because a table that grew can run off the page. It also says more plainly how to tell whether someone edited the deck before it is replaced.
+
+**`/read-summary`:** "what's left across the project" asked in the middle of a session goes to `/unblock` again. 1.622.1 had dropped that line by mistake.
+
 ## 1.622.2
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

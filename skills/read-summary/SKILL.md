@@ -8,7 +8,7 @@ description: >
 
 **When the arguments ask what is open, blocked or left across every doc, naming no one feature or doc ("this one" names one)**, call `Skill(syafiqkit:unblock)` now, before reading any Quick Start: one read first becomes the answer and misses what the user then points out.
 
-**To plan the team's sprint or its deck** ("lead the sprint"), call `Skill(syafiqkit:weekly-report)`: `unblock` skips the last deck.
+**To plan the team's sprint or its deck** ("lead the sprint"), call `Skill(syafiqkit:weekly-report)`, since `unblock` does not read the last sprint's deck.
 
 A change of scope (a new domain, a second repo, a host another repo owns, a claim that shifts) brings unread docs, so read them ahead of any question. Treat a regression as fresh discovery, since the doc that explained the behaviour rarely owns why it broke. Live measurement replaces no doc (📖 `references/doc-authority.md` § Incidents behind the read-summary rules).
 
@@ -18,17 +18,17 @@ A change of scope (a new domain, a second repo, a host another repo owns, a clai
 
 **The nearest `.claude/syafiqkit.json` decides which files count as task docs, so it comes first**: `d=$PWD; until [ "$d" = "$HOME" ] || [ "$d" = / ]; do cat "$d/.claude/syafiqkit.json" 2>/dev/null && { echo; echo "$d"; break; }; d=$(dirname "$d"); done`. Its `taskDocs` globs, from that folder, are task docs owing no Quick Start; search them, and tell `Explore`.
 
-**A domain index answers first.** Where `tasks/<domain>/CLAUDE.md` exists (one row per folder: what it owns, where mix-ups belong), pick the folder from its rows. With no row fitting, search doc bodies and headers under `tasks/` by content (§ Agents) and rank the hits yourself.
+**A domain index answers first.** Where `tasks/<domain>/CLAUDE.md` exists (one row per folder: what it owns, where mix-ups belong), pick the folder from its rows. With no row fitting, search doc bodies and headers under `tasks/` by content (§ Agents) and rank the hits.
 
-**Knowing the folder skips the search, not the layers, short docs included**. The goal is the sections the question needs, reached through the outline (`grep -n '^## '`), then a ranged `Read` of the `<!--LLM-CONTEXT` block and `## Quick Start {#quick-start}`, which decide whether this is the doc. For "explain how X works", the sections needed are those whose headings describe X; for what is open, 📖 `references/branches.md#open-items`; for why, a decision record. A whole `current.md` (a `cat`, or a spanning `Read` range) earns its cost for building there or when the Quick Start contradicts what you saw, outline still first. Name a missing or overlong Quick Start as a defect.
+**Knowing the folder skips the search, not the layers, short docs included**. The goal is the sections the question needs, reached through the outline (`grep -n '^## '`), then a ranged `Read` of the `<!--LLM-CONTEXT` block and `## Quick Start {#quick-start}`, which decide whether this is the doc. For "explain how X works", the sections needed are those whose headings describe X; for what is open, 📖 `references/branches.md#open-items`; for why, a decision record. A whole `current.md` (a `cat`, or a spanning `Read` range) earns its cost for building there or when the Quick Start contradicts what you saw, outline still first. A missing or overlong Quick Start is a defect: name it.
 
-A doc may cover a nearby topic, so check it addresses the symptom. Confirm an empty search with something you know is there before concluding no doc exists. A file a doc points at may live upstream, so check there (📖 `references/branches.md#upstream`) before you report it missing. Open the file behind a matching line, since grep shows only the hit.
+A doc may cover a nearby topic: check it addresses the symptom. Confirm an empty search with something you know is there before saying no doc exists. A file a doc points at may live upstream, so check there (📖 `references/branches.md#upstream`) before you report it missing. Open the file behind a match, since grep shows only the hit.
 
 ---
 
 ## Agents
 
-When no doc is named and no domain index row fits, dispatch the `Explore` agent with batched searches, so its misses stay out of this context. Carry on with other work and take its hit list as your grep; with nothing else to do, end the turn, since its return arrives unpolled. Its conclusions are leads until you open the files they rest on. 📖 `../_shared/references/explore-delegation.md` (§ The Waiting Game; its ⚠️ on the returning report).
+When no doc is named and no domain index row fits, dispatch the `Explore` agent with batched searches, so misses stay out of this context. Its hit list is your grep; with no other work, end the turn: its return arrives unpolled. Its conclusions are leads until you open the files they rest on. 📖 `../_shared/references/explore-delegation.md` (§ The Waiting Game; its ⚠️ on the returning report).
 
 ### Validating Generated Agents
 
@@ -56,7 +56,7 @@ Grep misses companion pointers, so follow them; `ls` a broken path, since it rea
 
 Task docs are authoritative for **decisions and gotchas**: why the code works this way (ADRs, rejected options), traps and invariants, vocabulary, ownership and blast radius, why a third-party tool was picked, and that an env difference was once chosen. They are **not** authoritative on the running system: what prod's DB, `.env` or a bucket holds now, whether a flag is on or a row exists, whether an "open" bug is still open, what a third-party tool actually does (its delete/write scope lives in its source), or whether the envs still differ in the chosen way. Decisions are the doc's to settle; states are yours to measure.
 
-**The mirror trap**: answer a settled decision from the doc, since a question, prose options or an explanation of why the system behaves so re-opens it (behaviour questions like "why did it charge me?" most of all). What is left to ask is what the user's own context decides: a preference, a priority, a fact they alone hold.
+**The mirror trap**: answer a settled decision from the doc, since a question, prose options or an explanation of the behaviour re-opens it ("why did it charge me?" most of all). What is left to ask is what the user's own context decides: a preference, a priority, a fact they alone hold.
 
 Where doc and live system disagree, the live system wins once its state has settled, since a value mid-reaction can make a correct doc look stale. Where stale docs bite hardest: 📖 `references/doc-authority.md` § Measuring live state, and its `#mid-reaction` when something is still in flight.
 
@@ -98,7 +98,7 @@ A question about current state is finished once the docs, then investigation, ha
 - **Name what a screenshot is evidence of.** A video's soundtrack is evidence too: transcribe it before diagnosing (📖 `references/branches.md#investigation` for the transcriber).
 - **A chat message's attached image**: the listing shows only file names, so fetch each with `attachment_download` (webp to PNG before `Read`) and view it before answering or building (📖 `references/branches.md#investigation`).
 - **"Where do I get X" or "is there a way to"** gets every place the product offers it: read the menu or route definitions and open each candidate screen.
-- **Where work stands now, or any ask the user forwards, also reads the team's chat and the remote** (📖 `references/branches.md#upstream`), since decisions, handovers and asks land there before any doc; so read chat ahead of naming what is next or who a reply or file goes to. List the latest messages, since a keyword search misses other wording, of the space the project's instructions name, plus the user's DM with anyone an item turns on.
+- **Where work stands now, or any ask the user forwards, also reads the team's chat and the remote** (📖 `references/branches.md#upstream`), since decisions, handovers and asks land there before any doc; so read chat before naming what is next or who a reply or file goes to. List the latest messages, since a keyword search misses other wording, of the space the project's instructions name, plus the user's DM with anyone an item turns on. "What's left" project-wide is `unblock`'s.
 - **A chat with a person**: `grep -rli '<name>' ~/.claude/notes`; read its Quick Start.
 - **Check each item from chat or tracker text against its task doc (grep row number or subject), and live data against the system, before listing or sending, since such a line is a lead, not its state** (📖 `references/branches.md#investigation`).
 - **Before reporting something "not sent", "still to ask" or "no reply", check the direct chat with that person**, since docs miss side channels.
