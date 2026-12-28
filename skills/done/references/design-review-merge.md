@@ -40,6 +40,16 @@ It is `ui-motion` asked to review the motion (`ui-motion/references/review.md`).
 
 A deck is graded from its rendered pages, not at widths. `impeccable`'s detector is limited to web markup, so on a deck its critique runs the design review alone, and the Design row says so. A render check for overflow is not this review: on 14/11/2026 a 31-slide deck passed every render check, and its owner asked for the design skills because it looked generic.
 
+### Films
+
+A film has no URL, so everything here that opens a page (`check-render`, `impeccable detect`, `taste`'s scripts, `check-pass.mjs`) is reported as not run, in place of a `PASS COMPLETE` line. For a film this section decides, over the rest of the file:
+
+- **Reviewers**: two isolated agents, given frames of the finished file. One is the design critic, scoring the ten criteria of 📖 `../../video/references/film-judging.md#rubric`, on-screen words included. The other has not seen the script and gets the order in `#cold-viewer` of the same file. A film built with `video`'s engine runs its `check` and `verify` too.
+- **Score**: the critic's total out of the criteria assessed, in place of the Nielsen total.
+- **Finish**: fix the findings, then a new cold viewer sees the fixed cut; done when they find nothing wrong, only things that could be nicer. A second scoring round is `score-loop`'s, run when asked for.
+- **Show**: a contact sheet or key frames as PNG, and the path of the film. A fix that changes what the film teaches, or lines the user approved, goes to the user.
+- **Row**: both reviewers, the score, what was fixed, the cut the last viewer saw, and what is left.
+
 ### Proving the pass is complete
 
 On 09/12/2026 three real defects stayed hidden until the measuring scripts ran. So the Design row rests on `uiux`'s `scripts/check-pass.mjs <pass folder> --screens <each changed screen> --since <changed files>` (with `--interactive` when a screen has controls, and `--public` for a landing or marketing page, which then needs `taste`'s `consistency.mjs --out <pass>/<name>` and `copy-lint.mjs --json > <pass>/copy-lint.json` in the pass folder in place of the app-kit `inspect.mjs --app` and `lint.mjs --app`; an app screen keeps those two) printing `PASS COMPLETE`, and the row quotes that line (a native app has no URL to measure: the row lists the record `uiux/references/design-pass-details.md` § Check-pass capture names lists for it); `PASS INCOMPLETE` names the half still to run (12/12/2026: a drawer pass with three skills invoked and check-render cited had skipped four halves, and the re-run found seven defects).

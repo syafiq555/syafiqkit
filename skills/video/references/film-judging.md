@@ -27,6 +27,16 @@ Fresh agent each round (Sonnet), report only, banned verbs named (no edits, no g
 
 A judge's claim is a lead until the source bears it out, so that check comes before building on it.
 
+## Cold viewer {#cold-viewer}
+
+A teaching film, or any film whose pictures state facts, also gets a viewer who has not seen the script, since its maker reads the meaning into the frames. Give them half-size frames at 2 a second from the finished file, plus the file itself for finer and full-size frames, and this order:
+
+1. Watch silently from the first frame, before opening anything else, and note where they think it is going and the first moment they lose track.
+2. Compare with the source of truth (the client's drawing, the form, the product), named by path. Look for a sign or caption that stays up after its moment, a jump, a thing shown where it should not be, and an end card that names places but not what to do.
+3. Report each finding with its second, whether it was seen at full size, a fix, and what was checked and found fine.
+
+**The fixed cut goes to another new viewer**, since fixes bring faults of their own: on a 77 s track film the third look found the save card had lost the film's main warning in the round before (29/12/2026). It is finished when a new viewer finds nothing wrong, only things that could be nicer; a last one-line fix is checked on its own frames, and the report says so.
+
 ## Plateau {#lessons}
 
 Scores moved 14 to 16 over three rounds (margins, a complete line on frame 0, line before card), then 15 with no change beyond noise. A plateau after round 3 is the cue to stop scoring and let the owner watch. Gaps that stayed: tiny text inside the phone at phone size, a one-word beat, the series teal in place of the guide's navy.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.622.11
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**`/done` and `/full-done` now know how to review a film.** The page checkers need a web address, so a finished video used to have no set review. It now gets a design critique and a viewer who has not seen the script, and the fixed cut goes to a new viewer. Pages, decks and films already reviewed are unaffected.
+
 ## 1.622.10
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
