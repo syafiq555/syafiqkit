@@ -80,3 +80,7 @@ wr-tasks	weekly-report	give me your tasks for these two weeks, KL is collecting 
 n1	uiux	our clinic wants a new app, about 20 screens, help me design it
 n2	uiux	design a whole new app for a futsal court, no brand yet
 n3	uiux	i need the screens for a staff leave app, start from zero
+wr-sprint1	weekly-report	kl asked me to lead the sprint later, help me plan it for everyone
+wr-sprint2	weekly-report	for all others then we construct our sprint, if don't know can ask others for more info
+wr-sprint3	weekly-report	prepare the sprint planning deck for all our projects
+wr-sprint-rs	weekly-report	/syafiqkit:read-summary KL asked me to lead the sprint later, help me plan it for everyone

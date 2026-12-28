@@ -1,17 +1,17 @@
 ---
 name: weekly-report
 description: >
-  Gather the user's share of a lead's report across projects, carry last week over, draft for
-  Chat. Use whenever a week goes up to a lead, even if only asked what to feed in. Phrases:
-  "weekly update for KL", "what do we report to HL", "what do I feed KL this week", "run the weekly
-  report". Tracker watching: watch.
+  Gather a lead's weekly report across projects, or plan the whole team's next sprint and its deck.
+  Use whenever a week goes up to a lead, even if only asked what to feed in, or someone leads sprint
+  planning. Phrases: "weekly update for my boss", "run the weekly report", "plan our sprint", "I'm
+  leading the sprint". Tracker watching: watch.
 ---
 
 # Weekly report
 
 A boss's weekly report is a count of what the team owns, not a diary. The boss reads it for three things: what he must act on, whether any project is in trouble, and whether anything was dropped since last week.
 
-**Which run?** A weekly report for the lead runs the sections below; the huddle or timesheet and the upcoming task list are the two runs at the end of this file. A request that names the huddle is a huddle run alone, even typed as `/weekly-report` with "for the week and next week", unless its own words also ask for a report or name the lead; the reply then says no report was drafted, so the user can ask for one. When the words do ask for both, the huddle comes first.
+**Which run?** A weekly report for the lead runs the sections below; the huddle or timesheet, the user's own upcoming task list and the whole team's sprint plan are the three runs at the end of this file. "Give me your tasks" is one person's list; "I'm leading the sprint" or "plan our sprint" is the team's. A request that names the huddle is a huddle run alone, even typed as `/weekly-report` with "for the week and next week", unless its own words also ask for a report or name the lead; the reply then says no report was drafted, so the user can ask for one. When the words do ask for both, the huddle comes first.
 
 ## Sources live outside the skill
 
@@ -102,3 +102,30 @@ The gathering still applies, with the window turned forward: each project agent 
 ### Reading it back
 
 Read the answer out short, project by project, then draft it through `casual-message`.
+
+## Team sprint plan run
+
+**Invoked to plan the whole team's sprint** (someone asked the user to lead planning: "help lead the sprint later"), the result is a deck the room can settle the sprint from. Nothing goes to the lead, so the opening question, the report's sections and leave-out list, the project agents, the sending and the baseline file stay out. It is finished when each person has a slide that matches the records, every fact only a teammate knows is either answered or shown as an open question, and the user has the deck's link.
+
+### What each person already carries
+
+The last sprint's deck comes first, then each person's huddle, the chat spaces, trackers and task docs, since the deck names project owners a huddle leaves out (28/12/2026: a project looked ownerless from two huddles, while the last deck had its builder and overseer). `sources.md` lists the decks; where it does not, search Drive for the last one and add it there. Where `sources.md` is missing or lacks any of these, settle the projects, repos, teammates, chat spaces, trackers, where huddles are logged and the state whose holidays apply with the user in one question, and save them there; the boss's headings are for the report alone. With no earlier deck, confirm each project's owner with the user.
+
+- **The team is who works here now**, taken from this week's huddles and chat, since a commit-author list keeps people who have left.
+- **Built means it is where the team tests it**: after a fetch, compare each project's deploy branch, or what its server runs, with main, since a planned row outlives work finished early. A project with no such place reads "merged, not checked as deployed".
+- **Working days leave out public holidays** of the team's state, looked up for the sprint and for the next big deadline. A figure the team was already told that turns out wrong is corrected on the slide.
+- **Load is read per person across every project**: set each one's open work, in rough days, against their working days, less leave and support time, and flag whoever it does not fit, since a sprint that fits one project can still land two big jobs on one person in the same weeks.
+
+### Asking the team
+
+Each teammate gets one short message through `casual-message`, early enough to answer before the meeting. It says what was already taken from their records, then asks only what no record holds: whether an unlisted project is starting, what is due in the second week, any leave, whether the load is too much. The whole team reads a slide, so anything private (hiring, money, a client's price, health), whether a teammate said it or a chat, call or tracker holds it, goes on one only if the team has already seen it or its owner gave it for the plan.
+
+### The deck
+
+`explainer-deck` builds it, from an outline the user has approved; a plan deck needs no running example or mechanism pictures. A shape that worked: days left to the next big deadline, what is built against what is left, a calendar of fixed dates coloured by person, one slide per person (this week, next week, waiting on), what can block the team and who chases each, and the choices to settle, each with a suggested pick and its reason. Every person's slide has the same columns, with "To confirm today" where they have not answered; a date, owner or status shown on two slides matches; and a client's lateness is worded as the client's. The user picks who can open it.
+
+A later reply goes into the same link, on every slide showing a fact it changes: the person's, the calendar, the counts, the blockers, the choices. Before each upload, check the deck's last-changed time against your own last upload. Where someone has edited it since, change it in place by `explainer-deck`'s steps for a hand-edited deck, because a rebuild wipes their edits.
+
+### What is saved
+
+At the first upload, and after each later one, save the outline, who was asked, what they answered, where the deck's spec sits and the upload time as `~/.claude/references/weekly-report/sprint-<yyyy-mm-dd>.md`, and the deck's link in `sources.md`, since a late reply often arrives in a new session and the next sprint starts from them. The file has its own name because the weekly run reads `notes-` files into the lead's report, and these answers were not given for that. What the room decides goes into the project's own sprint plan doc once the meeting has happened; until then the picks are suggestions.

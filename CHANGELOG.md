@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.622.0
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**`/weekly-report` can now plan the whole team's sprint.** Leading sprint planning? Say "plan our sprint" or "I'm leading the sprint", or type `/weekly-report plan our sprint`. It reads the last sprint's deck and everyone's records, writes each teammate a short message asking only what the records don't say, checks what is really deployed, and leaves public holidays out of the working days. Then it builds the deck with `/explainer-deck`, once you approve the outline, and adds late replies at the same link.
+
+The first time, it asks you for your projects, teammates and the state whose holidays apply, and saves them. It needs the Google Sheets and Chat tools (`/setup-tools`) to read decks and send messages. Your weekly report, huddle and own task list work as before.
+
+**`/read-summary` sends "plan our sprint" there** instead of listing what is left to build.
+
 ## 1.621.2
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

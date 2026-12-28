@@ -8,6 +8,8 @@ description: >
 
 **When the arguments ask what is open, blocked or left across every doc, naming no one feature or doc ("this one" names one)**, call `Skill(syafiqkit:unblock)` now, before reading any Quick Start: one read first becomes the answer and misses what the user then points out.
 
+**When the arguments ask to plan the whole team's sprint** ("asked me to lead the sprint", "plan our sprint", a sprint planning deck), call `Skill(syafiqkit:weekly-report)` now: its team sprint plan run starts from the last sprint's deck and everyone's records, which `unblock` does not read.
+
 A change of scope (a new domain, a second repo, a host another repo owns, a claim that shifts) brings unread docs, so read them ahead of any question. Treat a regression as fresh discovery, since the doc that explained the behaviour rarely owns why it broke. Live measurement replaces no doc (📖 `references/doc-authority.md` § Incidents behind the read-summary rules).
 
 ---
