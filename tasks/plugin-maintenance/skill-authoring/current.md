@@ -17,7 +17,7 @@ Last updated: 28/12/2026
 ## Quick Start (read this first in next session) {#quick-start}
 
 **Next action**: Run the two trigger tests, neither recorded as done, in a session started AFTER 2026-09-17 rather than the authoring session, since a mid-session reload registers the name but not the description (Registration gotcha table). They pass when "reply to syazwan, make it like my standard whatsapp message" reaches `casual-message` over `gchat-format`, and when `/read-summary what's unblocking for me to do ?`, typed in a real project, has `unblock` ask its decisions through `AskUserQuestion` (headless runs cannot show that). The `tackle` half is retired (deleted 26/11/2026; "let's continue" now belongs to `read-summary`).
-**Current state** (28/12/2026): 1.621.2 is the newest release on `origin/master`. The Syafiqkit group has a note up to 1.621.1, so the next note starts at 1.621.2. Consumers pick up a release with `claude plugin update syafiqkit@syafiqkit`.
+**Current state** (28/12/2026): 1.621.2 is the newest release on `origin/master`. The Syafiqkit group has a note up to 1.621.2, so the next note starts after it. Consumers pick up a release with `claude plugin update syafiqkit@syafiqkit`.
 **Success looks like**: Each of the four phrasings routes to the intended skill.
 
 ## Overview
@@ -114,7 +114,7 @@ Syafiq: motion graphics are a required part of UI in every project, phone includ
 
 ## Last Session
 
-Ended 28/12/2026 with 1.621.2 (the review findings on 1.621.1, and a review before every plugin push); the 1.617.2 to 1.621.1 note and a made-up clinic app picture went to the Syafiqkit group.
+Ended 28/12/2026 with 1.621.2 (the review findings on 1.621.1, and a review before every plugin push); the notes up to 1.621.2, a made-up clinic app picture and a recording result were handed to WhatsApp for the Syafiqkit group.
 
 ## Next Steps {#next-steps}
 
