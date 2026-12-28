@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.622.10
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**`/refresh-instructions` over task docs from several domains now checks their claims against the code first** (unless you ask only for tidying), settles facts that move between domains, and has fresh reviewers check across them, so a tidied doc is not a stale one.
+
 ## 1.622.9
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

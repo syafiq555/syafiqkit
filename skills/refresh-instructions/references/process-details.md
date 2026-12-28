@@ -84,6 +84,14 @@ Copy those bullets into the brief word for word, since a brief written from SKIL
 
 The cross-file citation sweep stays with the caller, and so does every commit, which could capture a half-checked set. So does the before-and-after scenario test on skill files: once the last unit is in, one fresh agent answers decision scenarios from the originals and then from the new files and reports where they differ, since a manager's reviewers see one unit and compare text (26/12/2026: ten units passed their reviews, and the test run afterwards found `/done` no longer re-checking tests after a late fix). A manager's reader-task walk covers its own unit only, so after the wave the caller runs one more walk from the root `CLAUDE.md` over every unit that moved rules into or out of a shared file, and fixes any dead end that lands in another unit's files.
 
+## Truth first over many task docs {#truth-first}
+
+No pass checks every claim against the code, so over a tree of task docs a tidied stale line reads as checked. Unless the user asked only for tidying, the caller adds three stages around the per-domain units (28/12/2026: a test run over three domains, combined first and split by section, fixed about 370 stale claims by the agents' count while the set shrank only 2.5%, and the user chose a full per-domain refresh with that truth check for the rest):
+
+- **Before the passes**, one read-only agent per domain checks each status, "not deployed" and open item against git and the code, and writes its findings with their evidence to a file outside the repo. One agent then merges the files into a plan: which doc owns each shared fact, and where two docs disagree. Each unit's prompt carries its part.
+- **After the units return**, a unit cannot edit another's file, so each unit's prompt asks it to leave text bound for another domain in place and list it verbatim in its report, with anything it found stale elsewhere. Once every unit is installed, one agent settles those lists across the domains, confirming each destination holds the fact before the source turns into a pointer.
+- **Before reporting or committing**, one fresh reviewer follows pointers across domains and another checks the newly written status claims against the code, since each unit's own reviewers saw one domain. The run is done when each finding is fixed, or listed in the report with why it stands.
+
 ## Deep Pass 3 brief {#deep-pass-3-brief}
 
 Round one on the global `CLAUDE.md` and its 16 companions (22/12/2026) turned imperatives into "since X" clauses, grew most files and left a router at 19 absolutes. Pass 3's prompt carries this, and a manager's brief carries it word for word. Syafiq, 22/12/2026: "all wording even if seen like maybe it's fine to be hobbled, but it always hv better ways of writing to be unhobbled", then "always for this skill".
