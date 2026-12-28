@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.622.6
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**A client asking "why don't these two figures match" now gets an answer they can follow the first time (`/casual-message`).** The draft lists the records behind the gap, asks whether they should count, says what each column it names means, and says where to do the step (their Excel or your website) with a picture. Nothing you already sent changes.
+
 ## 1.622.5
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
