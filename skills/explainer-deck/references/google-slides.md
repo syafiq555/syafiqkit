@@ -4,6 +4,7 @@
 
 - syafiqkit's `gsheets` MCP switched on in this project (its README's `bin/enable`). Without it, every step below is by hand.
 - The right Google account: the server signs in as one account per config folder, so ask the user which account should own the deck (a work client's deck in the work account) before the first upload.
+- Keep the deck folder outside `~/.claude`: the Drive tools treat it as a credentials folder and refuse to write an export inside it.
 - `pdftoppm` (Poppler) and `magick` (ImageMagick) on PATH for the contact sheet.
 
 ## Upload and update

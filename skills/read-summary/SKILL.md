@@ -8,7 +8,7 @@ description: >
 
 **When the arguments ask what is open, blocked or left across every doc, naming no one feature or doc ("this one" names one)**, call `Skill(syafiqkit:unblock)` now, before reading any Quick Start: one read first becomes the answer and misses what the user then points out.
 
-**When the arguments ask to plan the whole team's sprint** ("asked me to lead the sprint", "plan our sprint", a sprint planning deck), call `Skill(syafiqkit:weekly-report)` now: its team sprint plan run starts from the last sprint's deck and everyone's records, which `unblock` does not read.
+**To plan the team's sprint or its deck** ("lead the sprint"), call `Skill(syafiqkit:weekly-report)`: `unblock` skips the last deck.
 
 A change of scope (a new domain, a second repo, a host another repo owns, a claim that shifts) brings unread docs, so read them ahead of any question. Treat a regression as fresh discovery, since the doc that explained the behaviour rarely owns why it broke. Live measurement replaces no doc (📖 `references/doc-authority.md` § Incidents behind the read-summary rules).
 
@@ -41,7 +41,7 @@ A project's `.claude/agents/*.md` holds only what its template held on generatio
 Follow every pointer whose trigger names your question's subject or your next work; each layer holds facts the previous one didn't. `Related:` lists are menus: name each one you leave unopened, with why, so the user can catch a wrong skip.
 
 - A project doc set under `docs/`: `ARCHITECTURE-ESSENTIALS.md` first and **whole** (nothing points at it), then `ARCHITECTURE.md` and `PRD.md` as needed (📖 `references/branches.md#docs-set`, read before reporting something missing). On a date or decision the task doc wins over these; on whether something is built the code wins over both.
-- Task doc (`current.md`): read in layers (§ Discovery: Finding the Right Doc). If redirected (Merged into, Supersedes, top-level pointer), follow to the live doc, where later facts land.
+- Task doc (`current.md`): read in layers (§ Discovery). If redirected (Merged into, Supersedes, top-level pointer), follow to the live doc, where later facts land.
 - Decisions and related files: follow `📖` pointers and `Related:` sections. Take a large verbatim copy through its outline (📖 `references/doc-authority.md` § Reading a large verbatim copy through its outline), and give a document that exists only as a PDF, scan, photo or screenshot a `doc-to-md` copy, checked for empty pages, before quoting any claim from it (a bug or glanced screenshot needs none; 📖 `references/branches.md#scanned-copies`).
 - CLAUDE.md files auto-load additively by directory, but a folder's loads only once you read a file under it, and refreshes move rules into folder files on purpose. Before answering or acting on an area you haven't opened a file in, `Read` that folder's `CLAUDE.md` and follow the root's 📖 pointers into it. `.claude/rules/*.md` loads every session. Check `/context` for what loaded.
 - Other repos' `CLAUDE.md`/`CLAUDE.local.md`; `~/.claude/notes/` for people, money.
@@ -58,7 +58,7 @@ Task docs are authoritative for **decisions and gotchas**: why the code works th
 
 **The mirror trap**: answer a settled decision from the doc, since a question, prose options or an explanation of why the system behaves so re-opens it (behaviour questions like "why did it charge me?" most of all). What is left to ask is what the user's own context decides: a preference, a priority, a fact they alone hold.
 
-Where doc and live system disagree, the live system wins once its state has settled, since a value mid-reaction can make a correct doc look stale. Where stale docs bite hardest: 📖 `references/doc-authority.md` § Measuring live state. 📖 `references/doc-authority.md#mid-reaction` when something is still in flight.
+Where doc and live system disagree, the live system wins once its state has settled, since a value mid-reaction can make a correct doc look stale. Where stale docs bite hardest: 📖 `references/doc-authority.md` § Measuring live state, and its `#mid-reaction` when something is still in flight.
 
 Read the code path an "OPEN" bug blames before changing anything, since the doc's diagnosis is a hypothesis (📖 `references/doc-authority.md` § A doc's diagnosis for an open bug is a hypothesis, not a fact).
 
@@ -98,7 +98,7 @@ A question about current state is finished once the docs, then investigation, ha
 - **Name what a screenshot is evidence of.** A video's soundtrack is evidence too: transcribe it before diagnosing (📖 `references/branches.md#investigation` for the transcriber).
 - **A chat message's attached image**: the listing shows only file names, so fetch each with `attachment_download` (webp to PNG before `Read`) and view it before answering or building (📖 `references/branches.md#investigation`).
 - **"Where do I get X" or "is there a way to"** gets every place the product offers it: read the menu or route definitions and open each candidate screen.
-- **Where work stands now, or any ask the user forwards, also reads the team's chat and the remote** (📖 `references/branches.md#upstream`), since decisions, handovers and asks land there before any doc; so read chat ahead of naming what is next or who a reply or file goes to. List the latest messages, since a keyword search misses other wording, of the space the project's instructions name, plus the user's DM with anyone an item turns on. A project-wide "what's blocked / left" is the opening rule's case, so hand it to `unblock` first.
+- **Where work stands now, or any ask the user forwards, also reads the team's chat and the remote** (📖 `references/branches.md#upstream`), since decisions, handovers and asks land there before any doc; so read chat ahead of naming what is next or who a reply or file goes to. List the latest messages, since a keyword search misses other wording, of the space the project's instructions name, plus the user's DM with anyone an item turns on.
 - **A chat with a person**: `grep -rli '<name>' ~/.claude/notes`; read its Quick Start.
 - **Check each item from chat or tracker text against its task doc (grep row number or subject), and live data against the system, before listing or sending, since such a line is a lead, not its state** (📖 `references/branches.md#investigation`).
 - **Before reporting something "not sent", "still to ask" or "no reply", check the direct chat with that person**, since docs miss side channels.

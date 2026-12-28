@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.622.1
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**Planning a sprint with `/weekly-report` ("plan our sprint"): the deck is checked before your team sees it.** Every line about a client, a vendor or their IT person is read again at its newest chat, email, tracker reply or test sheet. A line that can't be checked reads "not confirmed" on the slide. It can also write the post that sends the deck round, with the meeting time, what each person should check and the choices to settle.
+
+**`/explainer-deck`:** a deck about where work stands today also has its client and vendor lines read again before it goes out. The deck's own build can't catch an old fact, because it compares lines only with the notes the deck was made from. Decks you already shared are not rechecked.
+
+**`/full-done` reviews the design of decks, documents and films too,** including ones made outside the project, where before it could skip them as "no screen changed".
+
 ## 1.622.0
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
