@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.622.9
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**`/refresh-instructions` over many task docs now combines a whole domain before restructuring it, not one folder at a time**, then gives each section its own agent. Wording only.
+
 ## 1.622.8
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
