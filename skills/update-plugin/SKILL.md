@@ -133,6 +133,8 @@ A patch that withdraws a practice (a step, command or rule removed) reaches ever
 
 ## Step 6 — Before calling it done
 
+**A patch that adds or changes a script or a workflow step goes to a code reviewer and a product reviewer before the push**, from whichever repo the session runs in, since pushing this plugin is the release and no later `/done` sees it (28/12/2026: of the releases 1.617.2 to 1.621.0 one had a recorded review, and three of the rest were broken). A wording-only patch says so instead.
+
 Re-read what changed until it holds up: the new text addresses what was missed, a count of how many times the file and its references now assert the idea shows no redundancy, the pattern is likely enough to recur to deserve a permanent rule, an addition to a dense file has been weighed against what it could replace, and the fix embodies the instinct it teaches.
 
 ## Output

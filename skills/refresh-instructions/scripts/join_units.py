@@ -3,7 +3,7 @@
 
   join_units.py join  <workdir> <file>...
       copies each source to <workdir>/original/, writes <workdir>/joined.md with a
-      SOURCE marker before each, and makes an empty <workdir>/out/. Paths under
+      SOURCE marker before each (SKILL.md first, its frontmatter on top), and makes an empty <workdir>/out/. Paths under
       original/ and out/ are relative to the folder the sources share, so
       references/a.md goes back to out/references/a.md
       a skill is one join, so naming some of its files and not the rest (SKILL.md,
@@ -54,16 +54,22 @@ def join(work, sources, why=None):
         sys.exit(f"{work} already holds a join; use a new folder")
     (work / "original").mkdir(parents=True)
     (work / "out").mkdir()
+    sources.sort(key=lambda source: source.name != "SKILL.md")
     parts = []
+    front = ""
     for source in sources:
         name = source.relative_to(root)
         data = source.read_bytes()
         copy = work / "original" / name
         copy.parent.mkdir(parents=True, exist_ok=True)
         copy.write_bytes(data)
-        parts.append(f"<!-- SOURCE: {name.as_posix()} -->\n\n{data.decode('utf-8')}")
+        text = data.decode("utf-8")
+        opening = re.match(r"---\n.*?\n---\n", text, re.S)
+        if opening and not parts:
+            front, text = opening.group(0) + "\n", text[opening.end():]
+        parts.append(f"<!-- SOURCE: {name.as_posix()} -->\n\n{text}")
     (work / "root.json").write_text(json.dumps(str(root)), encoding="utf-8")
-    joined = "\n".join(parts)
+    joined = front + "\n".join(parts)
     (work / "joined.md").write_text(joined, encoding="utf-8")
     print(f"{len(sources)} files, {len(joined.encode())} bytes: {work / 'joined.md'}")
     print(f"paths under {work / 'out'} are relative to {root}")
@@ -82,8 +88,8 @@ def check(work):
     if not originals or not outputs:
         sys.exit("nothing to check: original/ or out/ is empty")
     failed = False
-    for original in originals:
-        name = original.relative_to(work / "original")
+    names = {original.relative_to(work / "original"): original for original in originals}
+    for name, original in names.items():
         live = root / name
         if not live.exists() or live.read_bytes() != original.read_bytes():
             print(f"CHANGED SINCE JOIN: {live}")
@@ -96,7 +102,6 @@ def check(work):
         failed = True
     for pointer in sorted(found(POINTER, originals) - found(POINTER, outputs)):
         print(f"pointer gone: {pointer}")
-    names = {original.relative_to(work / "original") for original in originals}
     placed = [(output, output.relative_to(work / "out")) for output in outputs]
     if not any(name in names for _, name in placed):
         print(f"WRONG FOLDER: no output matches a source; paths under out/ are relative to {root} (expected only if every source merged under a new name)")

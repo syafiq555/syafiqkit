@@ -8,8 +8,6 @@ description: >
 
 Three passes on the same file, in order: **restructure** → **condense** → **unhobble**, with a reorganization of the set between condense and unhobble (step 6b). Files that serve one job are first joined into one (step 2a).
 
-Mechanics live in `syafiqkit:haiku`.
-
 ## Should you run all three passes?
 
 | Condition | Action |
@@ -81,7 +79,7 @@ Each prompt needs:
 
 - A pass agent's `commit`, `push`, `stash`, `reset`, `checkout -- .` or `clean` can publish or discard work, so the prompt's own text bans them (shared-file lists get skipped)
 - Target file type and shape (task doc index: Full Template, keeping subject headings)
-- Protected facts
+- Protected facts, minus what the agreed page drops, and that page
 - A structural boundary for this pass: `condense` measures row counts (deliberate deletions); `unhobble-instructions` names whether anything became a principle or left the hot path.
 - Moving text into an existing file by blind append duplicates it, so the agent reads the destination first and, where the rule is there, points at it and drops the source copy.
 - Your verified current-state facts, for every pass (1 included) and parallel agent, since a restructure rewrites status lines too. Re-check results land on a dated record as one status section dated today; per-row cells bloat it. An over-budget file that comes out larger is a failed pass.
@@ -90,11 +88,11 @@ Each prompt needs:
 
 ### 4. Dispatch Pass 1, then verify
 
-Verify with `python3 ${CLAUDE_SKILL_DIR}/scripts/check_after.py <snapshot> <result>` (tokens, frontmatter, spans, pointers, headings). It cannot see meaning, so read the whole file too. Rows turned into decision blocks can carry invented fields (📖 `references/verifying.md#decision-blocks`). A split also gets 📖 `../_shared/references/verifying-a-relocation.md` before Pass 2, its reader-task walk left to step 8b.
+Verify with `python3 ${CLAUDE_SKILL_DIR}/scripts/check_after.py <snapshot> <result>` (`--joined` until the split). It cannot see meaning, so read the whole file too. Rows turned into decision blocks can carry invented fields (📖 `references/verifying.md#decision-blocks`). A split also gets 📖 `../_shared/references/verifying-a-relocation.md` before Pass 2, its reader-task walk left to step 8b.
 
 **After every pass** (📖 `references/verifying.md#after-pass-incidents` when a pass report looks clean but odd):
 
-- A failed verification pauses the run, since the next pass would compound the loss: patch or revert, then snapshot again before continuing.
+- A failed verification (unless it lists lost items and the agreed page drops each one) pauses the run, since the next pass would compound the loss: patch or revert, then snapshot again before continuing.
 - The next agent may silently revert a patch made between verify and dispatch, so the next prompt states the post-patch state for it to check before editing (counts for a condense prompt, facts for Pass 3).
 - An identifier survives while the claim around it flips, so re-measure boundaries rather than count survivors. A "no edits warranted" verdict is legitimate and also the cheapest fail-state, so re-take any number its reasoning rests on. A pass that made no principle and moved nothing off the hot path, or claims changes without saying whether it did either, only reworded.
 - Done: anchors and pointers resolve, and an extraction shows both sides (sources shrank, companion appeared).
@@ -159,4 +157,4 @@ The report opens on before and after side by side: size per file, and a few old 
 
 ## Editing this skill
 
-Edits here go through 📖 `../update-plugin`: the source checkout, never an installed copy.
+Edits go through 📖 `../update-plugin`, in the source checkout.

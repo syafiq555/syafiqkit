@@ -29,7 +29,7 @@ A request for every design skill ("use all", "use the design skills", "the UI/UX
 
 **A terminal screen (a TUI, a CLI's output, a Claude Code mod) is a design pass here with different instruments**: 📖 `references/terminal-screens.md` before the first capture or plan. The browser scripts don't run, so capture screens at the reader's width (a phone over SSH or Mosh is about 46 columns). A capture shows no pictures, and over Mosh they do not arrive (`references/terminal-screens.md` § What a capture cannot show), so the reader's own device is the last check.
 
-**A screen recording of someone using the system** is measured before any design: `scripts/screen-timeline.py` (usage: `scripts/README.md`) gives minutes per page and switches. Then 📖 `references/critique-mode.md`.
+**A screen recording of someone using the system** is measured before any design: `scripts/screen-timeline.py` (usage: `scripts/README.md`). Then carry on with the job asked for; "where does the time go" alone is a critique.
 
 A go-live check is measured, not designed: 📖 `references/go-live-check.md` before running any check of a site about to launch or just launched.
 

@@ -44,6 +44,18 @@ class JoinUnits(unittest.TestCase):
         self.assertIn("SOURCE: hooks/CLAUDE.md", (self.work / "joined.md").read_text())
         self.assertEqual(self.run_script("check", self.work).returncode, 0)
 
+    def test_frontmatter_stays_on_top_and_the_pass_check_accepts_it(self):
+        front = "---\nname: demo\n---\n"
+        files = [self.write("docs/notes.md", "# A {#a}\n"), self.write("demo/SKILL.md", front + "# Demo {#demo}\n")]
+        self.join_unchanged(files)
+        joined = (self.work / "joined.md").read_text()
+        self.assertTrue(joined.startswith(front + "\n<!-- SOURCE: demo/SKILL.md -->"))
+        after = self.write("after.md", front + "# Demo {#demo}\n# A {#a}\n")
+        check = SCRIPT.parent / "check_after.py"
+        result = subprocess.run([sys.executable, str(check), "--joined", str(self.work / "joined.md"), str(after)],
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
     def test_changed_source_fails(self):
         files = self.skill()
         self.join_unchanged(files)

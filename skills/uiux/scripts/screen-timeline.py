@@ -6,7 +6,8 @@
 
 --crop is the address bar as fractions of the picture (left, top, width, height). --probe prints what is read at one
 second, so the crop is right before the full run. --page is "Name=part of the address"; the closest and longest
-match wins. A misread letter in six is allowed over the whole address and one in eight within each part after a "/",
+match wins. With no address bar (a desktop or phone app), crop the window title or screen heading and name pages by
+the words there: "Cart=My Cart". A misread letter in six is allowed over the whole address and one in eight within each part after a "/",
 so /staff is not taken for /stock. "Name=re:PATTERN" takes a regular expression instead.
 Needs ffmpeg, ffprobe and tesseract. Reads the video only; writes just the files you name.
 """
@@ -21,22 +22,27 @@ def squash(text):
     return re.sub(r'[^a-z0-9/]', '', text.lower())
 
 
-def closeness(needle, text, letters_per_miss=6):
-    """Letters matched, less three for each wrong one; None past one wrong, missing or extra letter in letters_per_miss."""
+def misses(needle, text):
+    """For each place in text, the fewest wrong, missing or extra letters in a copy of needle that ends there."""
     row = [0] * (len(text) + 1)
     for i, a in enumerate(needle, 1):
         previous, row[0] = row[0], i
         for j, b in enumerate(text, 1):
             previous, row[j] = row[j], min(row[j] + 1, row[j - 1] + 1, previous + (a != b))
-    wrong = min(row)
-    return None if wrong > len(needle) // letters_per_miss else len(needle) - 3 * wrong
+    return row
 
 
 def address_score(want, text):
-    parts = [part for part in want.split('/')[1:] if part]
-    if any(closeness(part, text, 8) is None for part in parts):
+    """Letters matched, less three for each wrong one; None when the site or any part after it is not there."""
+    site, *parts = [part for part in want.split('/') if part]
+    wrong = min(misses(want, text))
+    if wrong > len(want) // 6:
         return None
-    return closeness(want, text)
+    for end, missed in enumerate(misses(site, text)):
+        rest = text[end:]
+        if missed <= len(site) // 6 and all(min(misses(part, rest)) <= len(part) // 8 for part in parts):
+            return len(want) - 3 * wrong
+    return None
 
 
 def name_of(text, pages):
@@ -55,6 +61,7 @@ def name_of(text, pages):
 
 def page_rule(rule):
     name, _, want = rule.partition('=')
+    want = re.sub(r'^(https?://)?(www\.)?', '', want.strip(), flags=re.I)
     if name and want.startswith('re:'):
         if not want[3:]:
             sys.exit(f'--page {name}: the pattern after re: is empty')

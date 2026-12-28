@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.621.2
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**Screen recordings in `/uiux`: more kinds covered, fewer mix-ups.** The instructions now say how to measure a desktop or phone app with no address bar, by its window title or screen heading. Addresses pasted with `https://` or `www.` work. On a site whose own name contains a page name (`stock.example.com`), other pages are no longer counted as that page. Asking to improve a screen with a recording now goes on to the improvement, where before it stopped at a critique.
+
+**`/refresh-instructions` no longer fails its own check on a joined skill.** The check after each pass stopped a correct result because of the joined file's top lines and size. A rule you agreed to drop no longer stops the run, as long as the agreed page names it; every lost item is now listed, not just the first few.
+
+**`/update-plugin` gets its changes reviewed before pushing.** This is for whoever maintains the plugin; nothing changes for you.
+
 ## 1.621.1
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

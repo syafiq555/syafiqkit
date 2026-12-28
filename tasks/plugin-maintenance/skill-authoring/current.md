@@ -1,5 +1,5 @@
 <!--LLM-CONTEXT
-Status: ✅ Live at 1.621.1 (origin/master, 28/12/2026)
+Status: ✅ Live at 1.621.2 (origin/master, 28/12/2026)
 Domain: plugin-maintenance; not here: whether outside advice about skills applies → external-guidance
 Gotchas (critical, full list in ## Gotchas below):
   - A mid-session reload registers a skill's NAME but not its description, so a trigger test done then measures nothing
@@ -17,7 +17,7 @@ Last updated: 28/12/2026
 ## Quick Start (read this first in next session) {#quick-start}
 
 **Next action**: Run the two trigger tests, neither recorded as done, in a session started AFTER 2026-09-17 rather than the authoring session, since a mid-session reload registers the name but not the description (Registration gotcha table). They pass when "reply to syazwan, make it like my standard whatsapp message" reaches `casual-message` over `gchat-format`, and when `/read-summary what's unblocking for me to do ?`, typed in a real project, has `unblock` ask its decisions through `AskUserQuestion` (headless runs cannot show that). The `tackle` half is retired (deleted 26/11/2026; "let's continue" now belongs to `read-summary`).
-**Current state** (25/12/2026): 1.608.0 (listing relief) is on `origin/master` (`120323fe`); a fresh install from GitHub in a throwaway config got 1.608.0, and the release note went to the Syafiqkit WhatsApp group. Consumers pick up a release with `claude plugin update syafiqkit@syafiqkit`.
+**Current state** (28/12/2026): 1.621.2 is the newest release on `origin/master`. The Syafiqkit group has a note up to 1.621.1, so the next note starts at 1.621.2. Consumers pick up a release with `claude plugin update syafiqkit@syafiqkit`.
 **Success looks like**: Each of the four phrasings routes to the intended skill.
 
 ## Overview
@@ -87,7 +87,7 @@ How skills in this plugin get created, scoped against their siblings, and verifi
 
 **`unblock` and `weekly-report`: refreshed, then nine older gaps closed (26/12/2026, 1.616.3 and 1.616.4).** Syafiq chose "All nine", stop rule 18/20 in at most 3 rounds; fresh judges scored 17 then 19, and the last round's small wrinkles were fixed without another round. The one that bit: in a DM the gchat send tool refuses a preview older than the newest message, so a report split in parts is shown whole first and then previewed and sent one part at a time. A huddle and task-list trigger edit was dropped because the old description already routed them (`trigger-ab.sh`, 14/14 both arms). No headless run of either skill; a real split send is unproven.
 
-**Releases pushed from another project's session skipped review (28/12/2026, fixed in 1.621.1).** `/ship` found that of 1.617.2 to 1.621.0 only 1.619.0 had a recorded review; the others went out through `update-plugin` inside other repos. Reviewing them before the team note found that `join_units.py check` failed on every skill with `references/`, `screen-timeline.py` counted unnamed pages as named ones, and `uiux/SKILL.md` never mentioned a recording. The fixes took two review rounds, and each script now has a test file beside it. No `score-loop` pass, since these repair announced behaviour; one headless Haiku run on `/uiux` plus a recording reached the script.
+**Releases pushed from another project's session skipped review (28/12/2026; the defects were fixed in 1.621.1 and 1.621.2, where `update-plugin` Step 6 also gained a review before the push).** `/ship` found that of 1.617.2 to 1.621.0 only 1.619.0 had a recorded review; the others went out through `update-plugin` inside other repos. Reviewing them before the team note found that `join_units.py check` failed on every skill with `references/`, `screen-timeline.py` counted unnamed pages as named ones, and `uiux/SKILL.md` never mentioned a recording. The fixes took two review rounds, and each script now has a test file beside it. No `score-loop` pass, since these repair announced behaviour; one headless Haiku run on `/uiux` plus a recording reached the script.
 
 ### Motion is mandatory in uiux (13/12/2026, 1.578.96) {#motion-floor}
 
@@ -114,9 +114,12 @@ Syafiq: motion graphics are a required part of UI in every project, phone includ
 
 ## Last Session
 
-Ended 28/12/2026 with 1.621.1 pushed (`7c163e88`); a fresh install from GitHub got it and its script tests passed there. The note for 1.617.2 to 1.621.1 was handed to WhatsApp for the Syafiqkit group the same day, so the next note starts after 1.621.1.
+Ended 28/12/2026 with 1.621.2 (the review findings on 1.621.1, and a review before every plugin push); the 1.617.2 to 1.621.1 note and a made-up clinic app picture went to the Syafiqkit group.
 
 ## Next Steps {#next-steps}
+
+### Ideas from colleagues
+- [ ] Heatmaps for `/uiux` (Munajaf, 28/12/2026, "saja bagi idea", "for tha futuree"; Syafiq answered "Boleh, nanti aku tengok"): the app records where people click, and Claude reads that data beside a screen recording. Not researched. It needs something installed in the app, unlike the recording tool, so check first what an existing analytics tool already gives (the PostHog tools connected here list heatmaps).
 
 ### Merge the design and video skills (Syafiq, 26/12/2026)
 

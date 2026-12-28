@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""Usage: check_after.py [--loosened] <before.md> <after.md>. --loosened is for a result the unhobble pass rewrote: lost numbered items and headings print CHECK for a read by eye instead of failing. Prints a gate table and exits 1 when a hard gate fails: tokens (CAP env, default 5000 for a SKILL.md), frontmatter, backtick spans, quoted strings, pointers, headings and anchors, numbered items, table rows, added em dashes. A quoted-string FAIL can come from quotes paired across paragraphs: check it by eye."""
+"""Usage: check_after.py [--loosened] [--joined] <before.md> <after.md>. --joined is for a joined working file that will be split later: its token count is shown, not capped. --loosened is for a result the unhobble pass rewrote: lost numbered items and headings print CHECK for a read by eye instead of failing. Prints a gate table and exits 1 when a hard gate fails: tokens (CAP env, default 5000 for a SKILL.md), frontmatter, backtick spans, quoted strings, pointers, headings and anchors, numbered items, table rows, added em dashes. A quoted-string FAIL can come from quotes paired across paragraphs: check it by eye."""
 import re, sys
 loosened = "--loosened" in sys.argv
-if loosened:
-    sys.argv.remove("--loosened")
+joined = "--joined" in sys.argv
+sys.argv = [arg for arg in sys.argv if arg not in ("--loosened", "--joined")]
 try:
     import tiktoken
 except ImportError:
     tiktoken = None
 
-before = open(sys.argv[1]).read()
-after = open(sys.argv[2]).read()
+MARKER = re.compile(r"^<!-- SOURCE: .* -->\n?", re.M)
+before = MARKER.sub("", open(sys.argv[1]).read())
+after = MARKER.sub("", open(sys.argv[2]).read())
 
 def fm(t):
     m = re.match(r"---\n(.*?)\n---", t, re.S)
@@ -36,19 +37,19 @@ rows = []
 if tiktoken:
     enc = tiktoken.get_encoding("cl100k_base")
     tb, ta = len(enc.encode(before)), len(enc.encode(after))
-    rows.append(("tokens", f"{tb} -> {ta}", ta <= int(__import__("os").environ.get("CAP","5000"))))
+    rows.append(("tokens", f"{tb} -> {ta}", joined or ta <= int(__import__("os").environ.get("CAP","5000"))))
 else:
     rows.append(("tokens", "NOT COUNTED (pip install tiktoken); the other gates ran", True))
 rows.append(("frontmatter identical", str(fm(before) == fm(after)), fm(before) == fm(after)))
 sb, sa = spans(before), spans(after)
 lost_spans = sorted({x for x in set(sb) if sb.count(x) > sa.count(x)})
-rows.append(("code spans lost", f"{len(lost_spans)} {lost_spans[:6]}", not lost_spans))
+rows.append(("code spans lost", f"{len(lost_spans)} {lost_spans}", not lost_spans))
 qlost = sorted(quoted(before) - quoted(after))
-rows.append(("quoted strings lost", f"{len(qlost)} {qlost[:4]}", len(qlost) == 0))
+rows.append(("quoted strings lost", f"{len(qlost)} {qlost}", len(qlost) == 0))
 plost = sorted(pointers(before) - pointers(after))
-rows.append(("pointer targets lost", f"{len(plost)} {plost[:6]}", len(plost) == 0))
+rows.append(("pointer targets lost", f"{len(plost)} {plost}", len(plost) == 0))
 hlost = sorted(headings(before) - headings(after))
-rows.append(("headings removed/renamed", f"{len(hlost)} {hlost[:6]}", len(hlost) == 0))
+rows.append(("headings removed/renamed", f"{len(hlost)} {hlost}", len(hlost) == 0))
 alost = sorted(anchors(before) - anchors(after))
 rows.append(("{#anchors} lost", f"{len(alost)} {alost}", len(alost) == 0))
 emd = after.count("\u2014") - before.count("\u2014")

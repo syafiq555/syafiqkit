@@ -25,12 +25,24 @@ class PageNames(unittest.TestCase):
             ("system.yourcompany.com.my/reports", "system.yourcompany.com.my/orders"),
             ("app.example.com/inbox", "app.example.com/index"),
             ("app.example.com/clinic/payments", "app.example.com/clinic/patients"),
+            ("stock.example.com/staff", "stock.example.com/stock"),
+            ("admin.example.com/login", "admin.example.com/admin"),
         ]:
             self.assertEqual(seen(shown, f"Named={named}"), timeline.UNREAD, shown)
 
     def test_named_page_is_found_through_a_misread(self):
         for shown in ["https://app.example.com/calendar?week=2", "app.exarnple.com/calendar", "app.example.com/ca1endar"]:
             self.assertEqual(seen(shown, "Calendar=app.example.com/calendar"), "Calendar", shown)
+
+    def test_page_named_like_its_site_is_found(self):
+        self.assertEqual(seen("https://stock.example.com/stock?page=2", "Stock=stock.example.com/stock"), "Stock")
+
+    def test_pasted_address_with_scheme(self):
+        for pasted in ["https://app.example.com/calendar", "HTTPS://www.app.example.com/calendar", "www.app.example.com/calendar"]:
+            self.assertEqual(seen("app.example.com/calendar", f"Calendar={pasted}"), "Calendar", pasted)
+
+    def test_heading_of_an_app_with_no_address_bar(self):
+        self.assertEqual(seen("9:41 My Cart Edit", "Cart=My Cart", "Orders=My Orders"), "Cart")
 
     def test_longest_match_wins(self):
         rules = ["Orders=app.example.com/orders", "Refunds=app.example.com/orders/refunds"]
