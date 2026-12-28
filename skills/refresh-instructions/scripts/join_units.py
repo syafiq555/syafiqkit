@@ -3,17 +3,23 @@
 
   join_units.py join  <workdir> <file>...
       copies each source to <workdir>/original/, writes <workdir>/joined.md with a
-      SOURCE marker before each, and makes an empty <workdir>/out/
+      SOURCE marker before each, and makes an empty <workdir>/out/. Paths under
+      original/ and out/ are relative to the folder the sources share, so
+      references/a.md goes back to out/references/a.md
       a skill is one join, so naming some of its files and not the rest (SKILL.md,
       references/*.md) stops here; --leave-out "<why>" joins them anyway
-  join_units.py check <workdir> <source-folder>
-      before installing <workdir>/out/*.md into <source-folder>: reports a source
+  join_units.py check <workdir>
+      before installing <workdir>/out/ over the sources: reports a source
       changed since the join, a source with no output, and every {#anchor},
       markdown file name or file#anchor present in the sources and gone from out/
 
 Writes only inside <workdir>. A lost anchor or a changed source exits 1; a lost
 pointer is listed for a person to judge, since a redirect or merge can drop one.
+Each output is listed with the path it will be copied to; one marked "new" had no
+source there, and a check where no output matches a source exits 1.
 """
+import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -39,48 +45,64 @@ def join(work, sources, why=None):
     if missing and not why:
         names = "\n  ".join(str(path) for path in missing)
         sys.exit(f"one skill is one join; not named here:\n  {names}\nadd them, or say why with --leave-out \"<why>\"")
-    names = [source.name for source in sources]
-    if len(set(names)) != len(names):
-        sys.exit("two sources share a file name; join them in separate units")
+    absent = [str(source) for source in sources if not source.is_file()]
+    if absent:
+        sys.exit("no such file: " + ", ".join(absent))
+    sources = list(dict.fromkeys(source.resolve() for source in sources))
+    root = Path(os.path.commonpath([source.parent for source in sources]))
     if (work / "original").exists():
         sys.exit(f"{work} already holds a join; use a new folder")
     (work / "original").mkdir(parents=True)
     (work / "out").mkdir()
     parts = []
     for source in sources:
+        name = source.relative_to(root)
         data = source.read_bytes()
-        (work / "original" / source.name).write_bytes(data)
-        parts.append(f"<!-- SOURCE: {source.name} -->\n\n{data.decode('utf-8')}")
+        copy = work / "original" / name
+        copy.parent.mkdir(parents=True, exist_ok=True)
+        copy.write_bytes(data)
+        parts.append(f"<!-- SOURCE: {name.as_posix()} -->\n\n{data.decode('utf-8')}")
+    (work / "root.json").write_text(json.dumps(str(root)), encoding="utf-8")
     joined = "\n".join(parts)
     (work / "joined.md").write_text(joined, encoding="utf-8")
     print(f"{len(sources)} files, {len(joined.encode())} bytes: {work / 'joined.md'}")
+    print(f"paths under {work / 'out'} are relative to {root}")
 
 
 def found(pattern, paths):
     return {match.group(0) for path in paths for match in pattern.finditer(path.read_text(encoding="utf-8"))}
 
 
-def check(work, source_folder):
-    originals = sorted((work / "original").glob("*.md"))
-    outputs = sorted((work / "out").glob("*.md"))
+def check(work):
+    if not (work / "root.json").exists():
+        sys.exit(f"{work} holds no join made by this version; join again in a new folder")
+    root = Path(json.loads((work / "root.json").read_text(encoding="utf-8")))
+    originals = sorted((work / "original").rglob("*.md"))
+    outputs = sorted((work / "out").rglob("*.md"))
     if not originals or not outputs:
         sys.exit("nothing to check: original/ or out/ is empty")
     failed = False
     for original in originals:
-        live = source_folder / original.name
+        name = original.relative_to(work / "original")
+        live = root / name
         if not live.exists() or live.read_bytes() != original.read_bytes():
             print(f"CHANGED SINCE JOIN: {live}")
             failed = True
-        if not (work / "out" / original.name).exists():
-            print(f"no output for: {original.name}")
+        if not (work / "out" / name).exists():
+            print(f"no output for: {name}")
     lost_anchors = sorted(found(ANCHOR, originals) - found(ANCHOR, outputs))
     if lost_anchors:
         print("LOST ANCHORS:", ", ".join(lost_anchors))
         failed = True
     for pointer in sorted(found(POINTER, originals) - found(POINTER, outputs)):
         print(f"pointer gone: {pointer}")
-    for output in outputs:
-        print(f"{output.stat().st_size:>8}  {output.name}")
+    names = {original.relative_to(work / "original") for original in originals}
+    placed = [(output, output.relative_to(work / "out")) for output in outputs]
+    if not any(name in names for _, name in placed):
+        print(f"WRONG FOLDER: no output matches a source; paths under out/ are relative to {root} (expected only if every source merged under a new name)")
+        failed = True
+    for output, name in placed:
+        print(f"{output.stat().st_size:>8}  {root / name}{'' if name in names else '  (new)'}")
     sys.exit(1 if failed else 0)
 
 
@@ -92,8 +114,8 @@ def main(argv):
         argv = argv[:at] + argv[at + 2:]
     if len(argv) >= 4 and argv[1] == "join":
         join(Path(argv[2]), [Path(name) for name in argv[3:]], why)
-    elif len(argv) == 4 and argv[1] == "check":
-        check(Path(argv[2]), Path(argv[3]))
+    elif len(argv) == 3 and argv[1] == "check":
+        check(Path(argv[2]))
     else:
         sys.exit(__doc__)
 

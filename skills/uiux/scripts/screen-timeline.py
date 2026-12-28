@@ -6,7 +6,8 @@
 
 --crop is the address bar as fractions of the picture (left, top, width, height). --probe prints what is read at one
 second, so the crop is right before the full run. --page is "Name=part of the address"; the closest and longest
-match wins, a misread letter in six is allowed, and "Name=re:PATTERN" takes a regular expression instead.
+match wins. A misread letter in six is allowed over the whole address and one in eight within each part after a "/",
+so /staff is not taken for /stock. "Name=re:PATTERN" takes a regular expression instead.
 Needs ffmpeg, ffprobe and tesseract. Reads the video only; writes just the files you name.
 """
 import argparse, json, os, re, shutil, subprocess, sys
@@ -20,15 +21,22 @@ def squash(text):
     return re.sub(r'[^a-z0-9/]', '', text.lower())
 
 
-def closeness(needle, text):
-    """Letters matched, less three for each wrong one; None past one wrong, missing or extra letter in six."""
+def closeness(needle, text, letters_per_miss=6):
+    """Letters matched, less three for each wrong one; None past one wrong, missing or extra letter in letters_per_miss."""
     row = [0] * (len(text) + 1)
     for i, a in enumerate(needle, 1):
         previous, row[0] = row[0], i
         for j, b in enumerate(text, 1):
             previous, row[j] = row[j], min(row[j] + 1, row[j - 1] + 1, previous + (a != b))
     wrong = min(row)
-    return None if wrong > len(needle) // 6 else len(needle) - 3 * wrong
+    return None if wrong > len(needle) // letters_per_miss else len(needle) - 3 * wrong
+
+
+def address_score(want, text):
+    parts = [part for part in want.split('/')[1:] if part]
+    if any(closeness(part, text, 8) is None for part in parts):
+        return None
+    return closeness(want, text)
 
 
 def name_of(text, pages):
@@ -36,13 +44,40 @@ def name_of(text, pages):
     best, winner = None, UNREAD
     for name, kind, want in pages:
         if kind == 're':
-            found = re.search(want, re.sub(r'\s', '', text), re.I)
+            found = want.search(re.sub(r'\s', '', text))
             score = len(found.group()) if found and found.group() else None
         else:
-            score = closeness(want, flat)
+            score = address_score(want, flat)
         if score is not None and (best is None or score > best):
             best, winner = score, name
     return winner
+
+
+def page_rule(rule):
+    name, _, want = rule.partition('=')
+    if name and want.startswith('re:'):
+        if not want[3:]:
+            sys.exit(f'--page {name}: the pattern after re: is empty')
+        try:
+            return name, 're', re.compile(want[3:], re.I)
+        except re.error as problem:
+            sys.exit(f'--page {name}: not a valid pattern ({problem})')
+    if not name or not squash(want).strip('/'):
+        sys.exit(f'--page takes "Name=part of the address", got: {rule}')
+    return name, 'text', squash(want)
+
+
+def length_of(video):
+    def ask(*what):
+        return subprocess.run(['ffprobe', '-v', 'error', *what, '-of', 'csv=p=0', video], capture_output=True, text=True).stdout.split()
+    stored = ask('-show_entries', 'format=duration')
+    if stored and stored[0] != 'N/A':
+        return float(stored[0])
+    frames = ask('-select_streams', 'v:0', '-show_entries', 'packet=pts_time')
+    times = [float(t.strip(',')) for t in frames if re.fullmatch(r'-?[\d.]+,?', t)]
+    if not times:
+        sys.exit(f'Could not read a length from {video}: is it a complete video file?')
+    return max(times) - min(times)
 
 
 def clock(seconds):
@@ -90,14 +125,12 @@ def main():
             best = max(best, text, key=len)
         return best
 
-    pages = []
-    for rule in a.page:
-        name, _, want = rule.partition('=')
-        if not name or not want:
-            sys.exit(f'--page takes "Name=part of the address", got: {rule}')
-        pages.append((name, 're', want[3:]) if want.startswith('re:') else (name, 'text', squash(want)))
+    pages = [page_rule(rule) for rule in a.page]
+    length = length_of(a.video)
 
     if a.probe is not None:
+        if a.probe > length:
+            sys.exit(f'--probe {a.probe} is past the end: the recording is {clock(int(length))} long')
         if a.frame_out:
             subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-ss', str(a.probe), '-i', a.video, '-frames:v', '1', a.frame_out])
         text = read(a.probe)
@@ -108,9 +141,7 @@ def main():
     if not pages:
         sys.exit('Name at least one page: --page "Calendar=app.example.com/calendar"')
 
-    length = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', a.video],
-                            capture_output=True, text=True).stdout.strip()
-    seconds = list(range(0, int(float(length)), a.step))
+    seconds = list(range(0, max(1, int(length)), a.step))
     with ThreadPoolExecutor(min(8, os.cpu_count() or 4)) as pool:
         seen = list(zip(seconds, pool.map(lambda s: name_of(read(s), pages), seconds)))
 

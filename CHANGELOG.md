@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.621.1
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**Screen recordings are measured correctly, and `/uiux` starts there.** Give `/uiux` a recording of someone using your system and it now measures it before designing; in 1.620.0 only a critique did. The minutes are closer too: a page you did not name could be counted as another on the same site (`/staff` as `/stock`), and now shows as "unreadable". Name pages that are nearly the same (`/report` and `/reports`) yourself, since those still count as one. If you measured a recording with 1.620.0, run it again. Browser recordings with no stored length work, and a broken file or a bad page rule gives a plain message.
+
+**`/refresh-instructions` can check a whole skill.** When it works on a copy, its last check before copying files back reported every file in `references/` as changed, even untouched ones. That check now also lists where each file will go. Two files with the same name, such as two `CLAUDE.md` files, can now be joined. A run with more than one file now uses the joining script; it asks for `SKILL.md` and everything in `references/`, and you can leave a file out by saying why.
+
+**Rules you drop on purpose stay dropped.** When you agree new rules first, every later step is told about that page, so an old rule is not put back as "lost". Folded agent notes are also deleted in a way another session's commit cannot pick up on its own.
+
 ## 1.621.0
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

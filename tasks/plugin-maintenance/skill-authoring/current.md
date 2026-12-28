@@ -1,5 +1,5 @@
 <!--LLM-CONTEXT
-Status: ✅ Live at 1.616.5 (origin/master, 26/12/2026)
+Status: ✅ Live at 1.621.1 (origin/master, 28/12/2026)
 Domain: plugin-maintenance; not here: whether outside advice about skills applies → external-guidance
 Gotchas (critical, full list in ## Gotchas below):
   - A mid-session reload registers a skill's NAME but not its description, so a trigger test done then measures nothing
@@ -9,7 +9,7 @@ Related:
   - ../doc-condensation/current.md (sibling feature: the pointer-defers-a-rule finding behind the deferred `skill-creator` item)
   - ../motion-clip/current.md (a skill created 2026-10-15 from one real run, then generalised after review)
   - decisions/skill-listing-budget.md (descriptions sized to the 1% listing budget, 1.510.0; intent-style descriptions after an A/B test, 1.510.28 to 1.510.30)
-Last updated: 26/12/2026
+Last updated: 28/12/2026
 -->
 
 # Plugin Maintenance: Skill Authoring
@@ -86,6 +86,8 @@ How skills in this plugin get created, scoped against their siblings, and verifi
 **`/full-done` no longer refreshes docs (Syafiq, 26/12/2026, 1.616.0: "can we remove refresh instructions from full done ?").** It is the design pass, then `done`, then `ship` when typed; a doc refresh is typed on its own as `/refresh-instructions`. No `score-loop` pass, since a step was only removed; the wrap-up reviewers found no leftover reference.
 
 **`unblock` and `weekly-report`: refreshed, then nine older gaps closed (26/12/2026, 1.616.3 and 1.616.4).** Syafiq chose "All nine", stop rule 18/20 in at most 3 rounds; fresh judges scored 17 then 19, and the last round's small wrinkles were fixed without another round. The one that bit: in a DM the gchat send tool refuses a preview older than the newest message, so a report split in parts is shown whole first and then previewed and sent one part at a time. A huddle and task-list trigger edit was dropped because the old description already routed them (`trigger-ab.sh`, 14/14 both arms). No headless run of either skill; a real split send is unproven.
+
+**Releases pushed from another project's session skipped review (28/12/2026, fixed in 1.621.1).** `/ship` found that of 1.617.2 to 1.621.0 only 1.619.0 had a recorded review; the others went out through `update-plugin` inside other repos. Reviewing them before the team note found that `join_units.py check` failed on every skill with `references/`, `screen-timeline.py` counted unnamed pages as named ones, and `uiux/SKILL.md` never mentioned a recording. The fixes took two review rounds, and each script now has a test file beside it. No `score-loop` pass, since these repair announced behaviour; one headless Haiku run on `/uiux` plus a recording reached the script.
 
 ### Motion is mandatory in uiux (13/12/2026, 1.578.96) {#motion-floor}
 
