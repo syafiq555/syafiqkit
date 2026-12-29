@@ -90,6 +90,10 @@ Verify a flow with a Playwright spec (`setup-playwright`) rather than a browser-
 
 Run builders on screens whose files don't overlap in parallel, and have each re-run the specs for the files it touched; a spec already green on an untouched surface waits for the final pass ("is there a need ... to keep running full test again and again ?", 18/11/2026).
 
+## Nothing removed
+
+**"Nothing removed" is said once every row, label and control of the old screen has been ticked off against its source**, because an owner reads one missing item as a feature taken away, and a screenshot or a count of visible buttons misses the usual ones: rows inside folded groups, rows a script builds or reorders, controls shown only in some states. Feed both sides the same data, or the pair compares two records and not two designs (29/12/2026: the claim was wrong twice, the second time with 15 rows missing from closed groups and the allergy shown differently on each side).
+
 ## Reproduction limits
 
 Reproduce only what you can fully read. Where the real page won't fit (too many files, an unlocated component, an unresolved branch), the gap fills from the design system as a plausible page that looks faithful and isn't; "likely" or "presumably" about a layout is the tell. Name the unreadable part and what it leaves unverified.

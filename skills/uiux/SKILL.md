@@ -105,7 +105,7 @@ Use the real logo, or set the name as text and say the logo is missing: a placeh
 
 A redesign is judged against what it replaces, side by side. Single-element fixes need no baseline; section polishes usually do; page redesigns need one (step 6 shows both).
 
-**"Nothing removed" is said once every row, label and control of the old screen has been ticked off against its source**, because an owner reads one missing item as a feature taken away, and a screenshot or a count of visible buttons misses the usual ones: rows inside folded groups, rows a script builds or reorders, controls shown only in some states. Feed both sides the same data, or the pair compares two records and not two designs (29/12/2026: the claim was wrong twice, the second time with 15 rows missing from closed groups and the allergy shown differently on each side).
+**"Nothing removed" is said once every old row, label and control is ticked off against its source**, folded groups included (📖 `references/verification-checklist.md` § Nothing removed).
 
 Name what you could not reproduce as unverified (📖 `references/verification-checklist.md` § Reproduction limits). Before trusting a capture, read 📖 `references/verification-traps.md`.
 

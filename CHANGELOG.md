@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.622.19
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**`/uiux` is shorter again**: the detail of the new "nothing removed" check moved to its reference file. Wording only.
+
 ## 1.622.18
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
