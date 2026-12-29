@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.622.18
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**`/uiux` now checks a redesign row by row before saying nothing was removed**, folded groups and script-built rows included, with the same data on both sides of a comparison. **`/sizing` now reads a call's requests against the quotation first**, so work already in the price is not sized as extra. Wording only.
+
 ## 1.622.17
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
