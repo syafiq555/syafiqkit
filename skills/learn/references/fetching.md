@@ -36,6 +36,17 @@ yt-dlp --flat-playlist --print "%(url)s" "https://www.tiktok.com/@<handle>" > po
 - Listing: `yt-dlp --flat-playlist --print "%(url)s" "https://www.youtube.com/@<handle>/videos"` listed videos (measured 09/12/2026, two entries).
 - Per video: `--skip-download --write-info-json --write-auto-subs --sub-langs en` wrote the description (`description` in the `.info.json`, 395 characters on the test video) and an English auto-caption `.vtt` that stands in for the transcript (measured 09/12/2026, one video). A video without auto-captions needs Whisper like any other.
 
+**Threads** (text posts, filed as notes; measured 29/12/2026, one marketing creator). The page holds the words, so a feed of text posts needs no download or transcript, only the `claude-in-chrome` tools.
+
+- Logged out, `https://www.threads.com/@<handle>` shows about 5 threads. In the user's signed-in Chrome, scrolling it reached 492 of the profile's stated 693 before the run was stopped, going back 13 months. A sign-in button means this Chrome is signed out, and signing in is the user's act, so offer the partial run.
+- The account at stake is the user's, so never call Threads' internal API from the page (unenforced). A profile that is missing, or marked private even if this account can see it, ends the run with that line, since a private feed is not ours to learn from.
+- Collect while scrolling, into a `Map` on `window` keyed by the code in each post's `/post/<code>` link: one entry per `div[data-pressable-container="true"]`, its text and its `time` element's `datetime`. Keep only links starting `/@<handle>/post/`, since replies and quoted posts match the same selector. Start the loop without awaiting it and read the count in a later call, since a script call has a time limit.
+- A count that stops rising may only be a slow load: it sat at 183 until a jump to the bottom loaded more, which skips rows, so walk the skipped stretch again.
+- **Save before leaving the profile, since a page change empties `window`**: put the collected text on the page in an `<article>`, read it with `get_page_text` about 60,000 characters at a time (a longer result came back cut short), and write it to `<scratch>/posts.txt`.
+- **The profile showed only the first two parts of a thread** ("View 7 more"), and the first was often just the opener. For step 2 these visible parts are the caption. Step 3 counts the threads chosen to open, and no time per thread was measured, so give none.
+- Open each chosen thread's own page (a single post link starts here): the same selector gives the parts in order, the creator's run ending at the first entry by someone else. Write it to `<scratch>/posts/<code>/thread.txt` before opening the next; those are the agents' post files.
+- A picture post is read from a screenshot of its own page. A video there has no tested route, so file its text alone and list it at hand over as not watched.
+
 ## Captions first {#captions-first}
 
 Captions are the cheap pass and what sorting runs on, so get them all in one go before any media:

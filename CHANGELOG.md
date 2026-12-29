@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.622.12
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**`/learn` can now read a Threads account.** It reads the posts from your signed-in Chrome and opens each chosen thread in full, since a profile shows only the start of one. Before, it had steps for Instagram, TikTok and YouTube only.
+
 ## 1.622.11
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
