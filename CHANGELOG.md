@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.622.16
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**`/casual-message` now writes a complete ask when a client's staff must do something in the system.** The draft carries the steps, a picture of each screen, and whether the problem came from our side. Wording only.
+
 ## 1.622.15
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
