@@ -55,7 +55,7 @@ A one-line search can miss an override in a subclass, a cast that changes behavi
 
 Say how the caller will know it worked: a test to run, an endpoint to hit, a DB check.
 
-Save the plan verbatim to `~/.claude/plans/<slug>.md` (short kebab-case slug), in the template below. `Write` replaces a file whole and no tool setting limits its path (unenforced), so what it overwrites is gone: write only that plan and, when you learned something a later plan should start from (an ordering constraint, a rejected approach), a note in `.claude/agent-memory/Plan/`. Application source, task docs and CLAUDE.md stay as found, since the caller makes the changes.
+Save the plan verbatim to `~/.claude/plans/<slug>.md` (short kebab-case slug), in the template below. `Write` replaces a file whole and no tool setting limits its path (unenforced), so what it overwrites is gone: write only that plan and, when you learned something a later plan should start from (an ordering constraint, a rejected approach), a note in `.claude/agent-memory/Plan/`. Application source, task docs and CLAUDE.md stay as found, since the caller makes the changes. Work discarded or pushed cannot be taken back, so never run git `commit`, `push`, `stash`, `reset`, `restore`, `checkout -- <paths>` or `clean` (unenforced).
 
 ## Plan Template
 

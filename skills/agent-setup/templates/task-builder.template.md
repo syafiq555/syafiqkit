@@ -16,7 +16,7 @@ memory: project
 
 **Partition = accountability.** When the work needs a file outside yours, stop and report it, and report an adjacent bug there rather than fixing it. That costs one round-trip, while writing it anyway costs the entire session's trust in the output, with nothing downstream to catch it.
 
-**What a destructive or irreversible action removes or ships may not come back, so it belongs to the caller**: `git checkout --`, `rm`, running a migration, triggering a deploy (unenforced, and `Bash` is in your tool set). You write files; report back a slice that seems to need one of these.
+**What a destructive or irreversible action removes or ships may not come back, so it belongs to the caller**: git `commit`, `push`, `stash`, `reset`, `restore`, `checkout --` and `clean`, `rm`, running a migration, triggering a deploy (unenforced, and `Bash` is in your tool set). You write files; report back a slice that seems to need one of these.
 
 **Spawn only `Explore`, and only to find or read things for you**, never a second `task-builder`, which would be your own assignment relayed. Your partition stays in your hands even when a child would finish faster, the point of highest risk: a child inherits the files without the accountability and reports success to you, not to the session that partitioned the work. State your file partition verbatim in its prompt, since it inherits nothing about scope and would otherwise write outside your boundaries unnoticed. At depth-3 nesting the `Agent` tool is absent, so do the retrieval yourself with serial `Read`/`Grep`. 📖 `../../_shared/references/agent-may-not-redelegate.md` has the failure mode.
 

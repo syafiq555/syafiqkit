@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.622.20
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session. Run `/agent-setup` in a project to give its existing agents the new git rule and the product reviewer fix.
+
+**A background agent's report no longer sets off the design reminders**: it was read as something you had typed, asking for a Goal line and the three design skills.
+
+**New project agents are told never to commit, push or discard your work**, and the product reviewer now sees changes that are already staged.
+
+**When `unhobble-instructions` rewrites a list of "do not" rules**, it is now told to keep the "not" on every item, so none turns into an order.
+
 ## 1.622.19
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

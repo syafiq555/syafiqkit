@@ -59,6 +59,8 @@ Classify each path in a batch on its own terms and give it its own branch, since
 
 #### 1b. Confirm no file is contested
 
+Committing is the caller's decision, and work discarded or pushed cannot be taken back, so never run git `commit`, `push`, `stash`, `reset`, `restore`, `checkout -- <paths>` or `clean` (unenforced).
+
 Pruning someone else's uncommitted work destroys what no reflog recovers, so settle who owns each file ahead of the inventory, from `git diff HEAD -- <file>` and `git status --short -- <file>` (an untracked `??` file has no diff, so its status is the evidence). Your dispatcher usually left its own uncommitted writes there, so a diff holding what you were told was just written, and nothing more, is expected: proceed. Anything else (hunks on sections outside the caller's brief, or in a file the brief never named) makes the file contested: leave it unedited, report what you would have removed and stop (unenforced: Edit stays in the tool list). 📖 `../../_shared/references/diff-ownership.md`
 
 ### 2. Inventory

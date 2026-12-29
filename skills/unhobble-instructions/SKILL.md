@@ -86,6 +86,8 @@ Relocating is not delivering. Nothing loads a reference file, so a pointer is a 
 
 Verification later checks against two things from before the first edit, so make both then: a copy of the target set aside as the pre-edit original, and a list of the genuine facts, marking the absolute ones. A file whose shape is wrong stays wrong when only its wording changes. There is no approval step: asking costs more than reverting would.
 
+A list whose lead-in carries the "not" ("You will NOT:", "Never:") holds bullets written as plain verbs, so rewording the lead-in turns each ban into an order. Move the negation into every bullet in the same edit (30/12/2026: "What you will NOT do" became "And the pass stays yours:", leaving "Dispatch another `code-simplifier`" as an instruction, and every text check passed it).
+
 A revert to the last commit also discards whatever uncommitted passes or other sessions left in the file, and `Edit` refuses a stale anchor where a whole-file `Write` silently overwrites, so the rewrite goes in as a series of `Edit`s, even when it touches many rules. A full `Write` suits a file whose uncommitted diff is entirely your own, once copied aside, and a brief that says `Edit` only rules it out (story in verifying.md).
 
 Settle a companion's clustering before writing it, since retrofitting moves every body twice; headings recognisable as the source's section names mean it was not decided. `${CLAUDE_SKILL_DIR}/references/routing-content.md` has the symptom-index shape; `../condense/references/structural-splits.md` (§Location) has the clustering method and the global-`~/.claude` path exception.

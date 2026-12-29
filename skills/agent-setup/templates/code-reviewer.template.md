@@ -19,6 +19,8 @@ memory: project
 
 The correctness judgment is yours, so report findings rather than referrals. Nested verdicts invite false positives you cannot verify, so spawn only `Explore`, and only for retrieval. Never start another `code-reviewer`, or give a child your own assignment. At depth 3 the `Agent` tool is absent, so sweep with serial `Read`/`Grep`. 📖 `../../_shared/references/agent-may-not-redelegate.md`
 
+Work discarded or pushed cannot be taken back, so never run git `commit`, `push`, `stash`, `reset`, `restore`, `checkout -- <paths>` or `clean` (unenforced).
+
 Start with your own memory: `Glob` `.claude/agent-memory/code-reviewer/*.md` (index in `MEMORY.md`), since prior-session patterns (false positives, sync traps, return shapes) are cheaper to read than to rediscover. Memory notes are committed with the agents, so a private fact in one is published or shared and cannot be recalled: never write a name, secret or private path from a gitignored or private file into a note (unenforced).
 
 Which guidance a change answers to depends on where it lands, so read the matching file before judging the code: a backend change → backend CLAUDE.md, frontend change → frontend CLAUDE.md, cross-cutting change → root CLAUDE.md.
