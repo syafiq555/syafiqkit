@@ -13,7 +13,7 @@ description: >
 3. If others have a say, search recorded calls and write `Calls: [what they held]` (📖 `../_shared/references/recorded-calls.md`).
 4. A vague ask gets three rough directions to pick from (pictures for new work) before building (📖 `../_shared/references/design-intake.md`).
 
-Five failures recur: inconsistent UI (surface-by-surface, unaware of what the app already has); generic UI (stock defaults unchecked); shallow UI (happy path only); desktop-first UI (one width designed, not all); crowded UI (every brief item answered instead of the one a reader came for).
+Recurring failures: inconsistent UI (surface-by-surface, blind to what the app has); generic UI (stock defaults unchecked); shallow UI (happy path only); desktop-first UI (one width, not all); crowded UI (every brief item answered instead of the one a reader came for).
 
 ## Look at the Picture
 
@@ -27,7 +27,7 @@ A landing page, marketing site or portfolio is `taste`'s job whatever the verb, 
 
 A request for every design skill ("use all", "use the design skills", "the UI/UX" meaning those skills, or a task-doc item or brief that names `uiux`, `impeccable` and `taste` for the pass) brings `uiux`, `impeccable` and `taste` in together from the first call, on any page type: `taste` takes its review path, not a full run (§ A design pass ends in a better screen, step 2), and every finding is fixed in the same pass (📖 `references/design-incidents.md` § Every design skill runs when asked for all).
 
-**A terminal screen (a TUI, a CLI's output, a Claude Code mod) is a design pass here with different instruments**: 📖 `references/terminal-screens.md` before the first capture or plan. The browser scripts don't run, so capture screens at the reader's width (a phone over SSH or Mosh is about 46 columns). A capture shows no pictures, and over Mosh they do not arrive (`references/terminal-screens.md` § What a capture cannot show), so the reader's own device is the last check.
+**A terminal screen (a TUI, a CLI's output, a Claude Code mod) is a design pass here with different instruments**: 📖 `references/terminal-screens.md` before the first capture or plan. The browser scripts don't run, so capture screens at the reader's width (a phone over SSH or Mosh is about 46 columns). A capture shows no pictures and Mosh delivers none, so the reader's own device is the last check (same file, § What a capture cannot show).
 
 **A screen recording of someone using the system** is measured before any design: `scripts/screen-timeline.py` (usage: `scripts/README.md`). Then carry on with the job asked for; "where does the time go" alone is a critique.
 
@@ -99,7 +99,7 @@ A one-word theme names a direction, not a costume: spend it on one element and k
 
 Five questions test shaped against defaulted: 📖 `references/ai-look-tells.md` § Five questions.
 
-Use the real logo, or set the name as text and say the logo is missing: a placeholder mark ships silently and the brand's owner is never asked (📖 `references/design-incidents.md` § A fabricated logo reads as a finished decision).
+Use the real logo, or set the name as text and say the logo is missing: a placeholder mark ships silently (📖 `references/design-incidents.md` § A fabricated logo reads as a finished decision).
 
 ## Verify by Looking
 
@@ -127,7 +127,7 @@ Shallow UI breaks silently in loading, zero-row, one-row, error, disabled and te
 
 One bold action per screen, rare ones in a menu, and only home, search and print work unlabelled. People cannot find things in a menu: 📖 `../score-loop/references/findability.md` before drawing a new one or moving a page. 📖 `references/designing-for-scanners.md` § Scanning checklist, for the rest and the progressive-disclosure traps.
 
-**Passes edit wording as hard as the layout**, so a design diff changes strings as well as classes. A first-time reader gets the fewest words they need to act correctly: what the screen already says is cut, and structure carries the rest. The fact that changes what the reader does (a deadline, a fee, who will see it, what is irreversible) stays, since cutting a consequence's only mention leaves the reader without it. 📖 `references/designing-for-scanners.md` § Words.
+**Passes edit wording as hard as the layout**. A first-time reader gets the fewest words they need to act correctly: what the screen already says is cut, and structure carries the rest. The fact that changes what the reader does (a deadline, a fee, who will see it, what is irreversible) stays. 📖 `references/designing-for-scanners.md` § Words.
 
 A gap-list brief produces a crowded page: rank the list, or its elements bury the one figure the reader came for (📖 `references/designing-for-scanners.md` § Gap-list briefs).
 

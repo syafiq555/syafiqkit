@@ -4,7 +4,7 @@ Domain: plugin-maintenance / headless-watch; not here: connecting Sheets, Chat o
 Gotchas (critical; full list in ## Critical Gotchas below):
   - Never `--channels` on a scheduled run: the Telegram plugin kills the existing poller on load
   - The installed copy at ~/.claude/watchers/bin/watcher.sh only changes on `install`
-Related: skills/watch/SKILL.md (§ Unattended run), ~/.claude/.claude-companions/shared/CLAUDE-headless.md#phone-channel
+Related: skills/watch/SKILL.md (§ Unattended run), ~/.claude/.claude-companions/shared/CLAUDE-headless-phone.md#phone-channel
 Last updated: 2026-12-21
 -->
 

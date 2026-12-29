@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.622.25
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**The `/uiux` instructions fit inside their size limit again.** Claude Code keeps only the first part of a skill once a long session is condensed, and `/uiux` had grown slightly past that. A few repeated words were cut; what it does is unchanged.
+
 ## 1.622.24
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
