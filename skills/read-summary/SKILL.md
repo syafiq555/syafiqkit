@@ -137,7 +137,7 @@ Single-job requests too: "improve the design", "this page not nice", "design a w
 
 **Before invoking a design, still or motion owner, write `Goal: for [who], so they [feel or do]: [what]` as reply text (Skill arguments never reach the user), search the recorded calls and write their `Calls:` line (§ Reading Order), and say back what they like in any example sent.** A screen that looks bad or confuses, not a bug, takes three `Skill` calls (`uiux`, `impeccable`, `taste`) and a `haiku` research `Agent` before any plan.
 
-A reply you draft for the user to send, asked for or not, goes through `casual-message` before it appears, since an inline draft drifts from their voice. What someone showed the user in private is answered to that person, never offered as a message to whoever it is about, since that shows who told. This means a reply the user wants, not one inferred from a bare screenshot (📖 `references/branches.md#bare-screenshot`).
+A reply you draft for the user to send, asked for or not, goes through `casual-message` before it appears, since an inline draft drifts from their voice. This means a reply the user wants, not one inferred from a bare screenshot (📖 `references/branches.md#bare-screenshot`).
 
 #### Bare chat screenshot
 

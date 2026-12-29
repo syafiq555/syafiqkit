@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.622.14
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**`/casual-message` is back under its size limit**, so none of it is dropped in a long session. Wording only.
+
 ## 1.622.13
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
