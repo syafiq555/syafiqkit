@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Usage: check_after.py [--loosened] [--joined] <before.md> <after.md>. --joined is for a joined working file that will be split later: its token count is shown, not capped. --loosened is for a result the unhobble pass rewrote: lost numbered items and headings print CHECK for a read by eye instead of failing. Prints a gate table and exits 1 when a hard gate fails: tokens (CAP env, default 5000 for a SKILL.md), frontmatter, backtick spans, quoted strings, pointers, headings and anchors, numbered items, table rows, added em dashes. A quoted-string FAIL can come from quotes paired across paragraphs: check it by eye."""
+"""Usage: check_after.py [--loosened] [--joined] <before.md> <after.md>. --joined is for a joined working file that will be split later: its token count is shown, not capped. --loosened is for a result the unhobble pass rewrote: lost numbered items and headings print CHECK for a read by eye instead of failing. Prints a gate table and exits 1 when a hard gate fails: tokens (CAP env, default 5000 for a SKILL.md), frontmatter, backtick spans, quoted strings, pointers, headings and anchors, numbered items, table rows, mermaid diagrams, added em dashes. A quoted-string FAIL can come from quotes paired across paragraphs: check it by eye."""
 import re, sys
 loosened = "--loosened" in sys.argv
 joined = "--joined" in sys.argv
@@ -52,6 +52,22 @@ hlost = sorted(headings(before) - headings(after))
 rows.append(("headings removed/renamed", f"{len(hlost)} {hlost}", len(hlost) == 0))
 alost = sorted(anchors(before) - anchors(after))
 rows.append(("{#anchors} lost", f"{len(alost)} {alost}", len(alost) == 0))
+def diagrams(t):
+    return [m.group(2) for m in re.finditer(r"^[ \t]*(`{3,}|~{3,})[ \t]*mermaid[^\n]*\n(.*?)^[ \t]*\1[ \t]*$", t, re.S | re.M)]
+
+def labels(d):
+    return set(re.findall(r"\w+", d))
+
+db, left = diagrams(before), diagrams(after)
+na_d = len(left)
+unmatched = []
+for d in sorted(db, key=lambda d: -max([len(labels(d) & labels(k)) / max(1, len(labels(d) | labels(k))) for k in left] or [0])):
+    best = max(left, key=lambda k: len(labels(d) & labels(k)) / max(1, len(labels(d) | labels(k))), default=None)
+    if best is None:
+        unmatched.append(" / ".join(x.strip() for x in d.strip().splitlines()[:2])[:90])
+    else:
+        left.remove(best)
+rows.append(("mermaid diagrams", f"{len(db)} -> {na_d} {unmatched}", na_d >= len(db)))
 emd = after.count("\u2014") - before.count("\u2014")
 rows.append(("em dashes added", str(emd), emd <= 0))
 rows.append(("Tell: lines", f"{before.count('Tell:')} -> {after.count('Tell:')}", True))

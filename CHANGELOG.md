@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.622.21
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**`/refresh-instructions` now runs on Haiku.** Every agent it starts uses Haiku, the managers and the checks of status claims included, and one is re-run on Sonnet only after its own work failed a check. Sonnet stays for the last reviewers and the reader test. A refresh of 20 doc groups had passed US$320, about 90% of it on Sonnet.
+
+**It tells you the size before it starts**: how many agents, on which model. As a guide, about US$1.50 for one file.
+
+**A refresh can no longer drop a diagram unnoticed.** Its checker now fails when a mermaid diagram is missing from the result; 16 had gone from one run without a reviewer seeing it.
+
+**A refresh manager no longer spends its only report while still waiting on its passes.**
+
+Not tested yet: a whole refresh on Haiku from start to finish.
+
 ## 1.622.20
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session. Run `/agent-setup` in a project to give its existing agents the new git rule and the product reviewer fix.

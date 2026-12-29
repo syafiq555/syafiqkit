@@ -47,11 +47,27 @@ On a task-doc set, settle each file's shape before its Pass 1 prompt: index, the
 
 ## Pass 3 (unhobble) prompts {#pass-3}
 
-- Pass 3 is judgement work, so it takes Sonnet.
+- Pass 3 is judgement work, where a haiku agent fails most: it has invented an incident, reversed a rule and claimed a move it never made (📖 § Which model each agent runs on). Read its result against the pre-Pass-3 snapshot whole, and re-run a failed one on `sonnet`.
 - Open the prompt with its goal, to loosen rather than repair, and paste § Deep Pass 3 brief into it in full (a prompt that only cites it has not carried it), however tight the file is (the goal-and-finish-line form follows claude.dev, "Unhobbling agent harnesses", Lance Martin, 08/12/2026). Rules that `unhobble-instructions`' fates (1) or (3) keep, named hard rules on the protected list and any rule on an irreversible act keep full strength, stake first, since an unhobble pass has softened a hard rule before (§ The protected-fact list).
 - It asks for a source in the report behind every added reason (the target file, a quoted repo file and line, or "plain behaviour of" the named command) and says a reason explains the rule without changing what the reader does. The doc itself cites a heading or anchor, since a line number stales on the next edit (16/12/2026: told to quote file and line, three of six unhobble agents wrote "`current.md` line 79" into the doc text).
 - An `Edit` with an empty `new_string` eats the newline and fuses list items, which every prompt passes on: a removal uses a non-empty replacement.
 - A Tell is spare where the rule beside it names the same concrete symptom, and quoting both proves it; any other Tell stays (09/12/2026: one condense agent dropped 9 of 13 Tells on a default-keep brief, and Pass 3 agents added reasons that changed an action or cited nothing).
+
+## Which model each agent runs on {#model-tier}
+
+One test moves an agent up, for that one re-run: its haiku output failed a check. The last column says what failing looks like for each.
+
+| Agent | Starts on | What failing looks like |
+|---|---|---|
+| Pass 1, 2 and 3, restores, the between-pass reviewer | `haiku` | `check_after.py` fails, or your read or a reviewer finds one of the four failures below; the re-run starts from the snapshot taken before that pass, and the next pass is back on `haiku` |
+| Manager, truth check before the passes, the agents that merge or settle findings | `haiku` | its report skips a pass, or a finding you open in the file or code is wrong |
+| Final reviewer (SKILL.md step 8), the two reviewers before reporting (§ Truth first), reader walk (8b) | `sonnet` | - |
+
+The first two rows hold nearly all the work, so they set the cost. The last row holds one or two agents per unit, on `sonnet` because nothing after them would catch a wrong "pass"; the between-pass reviewer has the final reviewer behind it, so it starts on `haiku`. Name the model in every call, since an unnamed one inherits the caller's, often the dearest. Opus waits for the user to ask.
+
+Four haiku failures read as success in its report, and the script gates catch only the last, so look for the others yourself before accepting a pass: a joined file still stacked as its old files (`before-pass-1.md#join`, Measure: read the outline), a move whose destination never received the text (grep a phrase of it there), a fact or reason that is in no source (open the source each added reason names), and a dropped diagram. Sonnet drops diagrams too: on 30/12/2026 sixteen went from twenty units with no reviewer naming one, so `check_after.py` now fails on a lost ```mermaid block. The final reviewer's brief asks for the same four.
+
+**To scale from** (measured 30/12/2026): about US$0.15 an agent on `haiku` and US$1 on `sonnet`. One file is about 5 agents (three passes and two reviewers), so roughly US$1.50, plus a restore where something was lost and a walk where it was split; a unit with its own manager and truth check is about 12 to 16. The line tells the user what is coming, so they can stop it or narrow the set; it is no reason to do the passes by hand or drop a reviewer, which is the failure § A manager per unit guards against (30/12/2026: a test session read a large figure here, dispatched nobody and changed two lines). The figure exists because a refresh of 20 units, nearly all on `sonnet`, passed US$320 before the user learned its size from the bill and asked for haiku; managers were a third of Sonnet's reading and truth checks a sixth, so moving the passes alone would have left half the cost.
 
 ## Budget figures {#budget-figures}
 
@@ -63,14 +79,14 @@ A single unit goes to one manager too when the user asks for an agent to run the
 
 The harness runs at most 20 subagents at once and does not retry a rejected dispatch, so a larger set goes out in waves from a queue kept on disk.
 
-A set of a dozen or more units (22/11/2026: 20 docs) is too much for one context to verify pass by pass, so each unit gets one manager agent (`sonnet`, named in the call) that loads this skill and dispatches its own `haiku` passes. The caller keeps one shared brief file on disk and a queue file, so each dispatch prompt is a few lines naming the unit, the brief and the banned git verbs (in the prompt's own text, since a verb list left only in the brief is skipped), and a wave resumes after a slot frees. Managers and their pass agents share the harness's 20, so cap the managers and give each its allowance of pass agents at once.
+A set of a dozen or more units (22/11/2026: 20 docs) is too much for one context to verify pass by pass, so each unit gets one manager agent that loads this skill and dispatches its own passes, all on the models of § Which model each agent runs on. The brief copies that section's table, since the manager names the model in each call it makes. The caller keeps one shared brief file on disk and a queue file, so each dispatch prompt is a few lines naming the unit, the brief and the banned git verbs (in the prompt's own text, since a verb list left only in the brief is skipped), and a wave resumes after a slot frees. Managers and their pass agents share the harness's 20, so cap the managers and give each its allowance of pass agents at once.
 
 A manager reads its own judgement as an exit: in that run, 3 of the first 6 hand-edited an over-budget file, called it "already tight" or "risk higher than gain", skipped the passes and the fresh reviewer, and reported done. So these go in the brief, in so many words:
 
 - however tight a file over budget looks, it needs the passes, and a hand edit is not one of them;
 - a file under budget still needs a deep Pass 3 agent, and the finish line is a real loosening: a unit reported with no pass run, or with Pass 3 only swapping commands for "since X" clauses, has failed and is re-dispatched (22/12/2026: three of sixteen managers skipped every pass as "already tight"; round one's other Pass 3 runs only added reasons and files grew);
 - hand-done passes are the failure all this guards against, so without the `Agent` tool the first line of the report says so and the manager stops there;
-- a manager's own timer outlives its report and re-notifies the caller with nothing new (22/12/2026: five times after one manager's final report), so while pass agents run it ends its turn and lets their completion notices resume it;
+- a manager's own timer outlives its report and re-notifies the caller with nothing new (22/12/2026: five times after one manager's final report), so while pass agents run it ends its turn and lets their completion notices resume it. Where the harness gives a subagent one hand-back call, that call is kept for the finished report, so a turn ending to wait sends none (30/12/2026: a manager spent it on "placeholder" and was refused a second);
 - a manager's own read and greps miss what fresh eyes catch (28/11/2026: four managers replaced both reviewers with their own greps; the losses they missed included a deleted "check each sentence against BRS" to-do and a softened "Never"), so the between-pass reviewer, step 8's final reviewer and, where the unit was split or rules moved between files, step 8b's reader-task walker are fresh agents. The report is complete when it names each one's dispatch with its finding count; the caller runs any missing one before committing that unit;
 - the unit ends under both budgets the reader's dashboard checks (for a task doc: about 300 lines for `current.md` and about 40 KB per `decisions/` file), since a unit cut under one can still end over the other (two units ended at 317 and 301 lines);
 - a unit is the joined file, not a list of files: its files that serve one job are joined into one working copy (SKILL.md step 2a, `before-pass-1.md#join`) before Pass 1, since files refreshed one by one only grow (27/12/2026: nine managers were briefed per file list, the user asked "bine first ?" and the run was reset);
@@ -88,7 +104,7 @@ The cross-file citation sweep stays with the caller, and so does every commit, w
 
 No pass checks every claim against the code, so over a tree of task docs a tidied stale line reads as checked. Unless the user asked only for tidying, the caller adds three stages around the per-domain units (28/12/2026: a test run over three domains, combined first and split by section, fixed about 370 stale claims by the agents' count while the set shrank only 2.5%, and the user chose a full per-domain refresh with that truth check for the rest):
 
-- **Before the passes**, one read-only agent per domain checks each status, "not deployed" and open item against git and the code, and writes its findings with their evidence to a file outside the repo. One agent then merges the files into a plan: which doc owns each shared fact, and where two docs disagree. Each unit's prompt carries its part.
+- **Before the passes**, one read-only `haiku` agent per domain checks each status, "not deployed" and open item against git and the code, and writes its findings with their evidence to a file outside the repo. One agent then merges the files into a plan: which doc owns each shared fact, and where two docs disagree. Each unit's prompt carries its part.
 - **After the units return**, a unit cannot edit another's file, so each unit's prompt asks it to leave text bound for another domain in place and list it verbatim in its report, with anything it found stale elsewhere. Once every unit is installed, one agent settles those lists across the domains, confirming each destination holds the fact before the source turns into a pointer.
 - **Before reporting or committing**, one fresh reviewer follows pointers across domains and another checks the newly written status claims against the code, since each unit's own reviewers saw one domain. The run is done when each finding is fixed, or listed in the report with why it stands.
 
