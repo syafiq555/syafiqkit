@@ -29,6 +29,19 @@ Options seen in one creator's Malay explainers (@himpunanceritalawak.com, 13/11 
 - **Middle:** name the clever workarounds the viewer would try and knock each down with its mechanism. Show the easy form of a task, then the hard step that picture left out. Show both wrong extremes with their visible results, then one steady rule. Number the mistakes, each with a bright tag, and hold "why this exists" until after the list. After explaining a hidden cause, replay the failure with the quick fix in it. Reveal a cutaway one labelled part at a time and end on a cost the viewer can count.
 - **Close:** return to the opening image with a new meaning, or end a comparison on one before-and-after pair naming who now does the work. Either can sit with the one next step.
 
+## A loop the viewer doesn't notice {#loop}
+
+Someone asking for a "loop" video usually means an edited film with many shots that really finishes, yet the viewer does not notice it has started again. One unbroken ride or a repeating animation reads as something else, so say which you mean to build and show the join in the plan before building (30/12/2026: two samples built to other readings were both refused).
+
+What three looping shorts did (9 to 25 s; frames and auto-captions read, audio not heard; watched by one session, so a lead):
+
+- **The last sentence is left open and the first line completes it**, while still working as a cold opening ("…and before I forget" into "here is…"; `youtube.com/shorts/9wafxM-vA0E`).
+- **An ordinary cut carries one action or object across**: a hand lifts a potato puff, the next frame a hand holds puffs (`youtube.com/shorts/HE_rKC9B6BY`). The first and last frames need not match.
+- **Nothing says it is over**: no thanks, follow or comment ask, logo card or fade, and 0 to 0.6 s of quiet at the join. A licence or credit line the end card would carry goes in the caption.
+- **Cuts come often all through**, so the restart looks like the next shot.
+
+The film is done when its last two seconds and first two seconds, played back to back, read as one continuous moment, which a reviewer who has not seen the script judges from the joined frames. No source found here shows a loop raises reach, so treat it as an experiment and read the retention graph.
+
 ## Rules to check before posting {#rules}
 
 Read 24/12/2026, the later additions 26/12/2026. Platforms change these, so reopen the page when a post depends on one.

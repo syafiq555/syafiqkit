@@ -55,7 +55,7 @@ Every claim on screen is true. Sessions invent metrics in the number beat, so a 
 
 A claim that expires while the clip circulates ("coming soon", a date) forces a re-render, so a call to action reads as it will after launch ("on iOS and Android"), and a dated line gets a stale-date note in the brief.
 
-The test of the story is whether the film could belong to another company with the logo swapped: a hook, caption or number that fits any product gives way to one only this product can say or show, and the brief records the answer in one line. A public post (TikTok, Reels, Shorts) has its own opening, topics, call-to-action rules and earlier posts' log, so read 📖 `../_shared/references/short-video.md` before the story.
+The test of the story is whether the film could belong to another company with the logo swapped: a hook, caption or number that fits any product gives way to one only this product can say or show, and the brief records the answer in one line. A public post (TikTok, Reels, Shorts) has its own opening, topics, call-to-action rules and earlier posts' log, so read 📖 `../_shared/references/short-video.md` before the story. An ask for a loop, or a video viewers don't notice restarting, means an edited film whose ending hides the restart, not a repeating animation: read its `#loop` before planning.
 
 Who is watching sets the voice: a showcase speaks from its user's side, even when the client paid for it, and a family film keeps the owner's name off screen. Voice and local-language caption rules: 📖 `references/review-lenses.md#brand`.
 
@@ -97,7 +97,7 @@ Each change after capturing costs a full re-render, so get the user's yes to the
 
 ## 3. Gather the real pictures
 
-Pictures go in `assets/screens/<name>.png` (or any path, as a screen's `file`). A sent film cannot be recalled, so they show demo data, not a real customer's account.
+Pictures go in `assets/screens/<name>.png` (or any path, as a screen's `file`). A sent film cannot be recalled, so they show demo data, not a real customer's account. Footage reused from an earlier film stays near the size it played there, since zooming in magnifies its softness (30/12/2026: a re-cut that zoomed 720p frames 1.6 to 2.4 times was refused as "very bad" beside the original); a closer shot needs its own source at that size.
 
 An unbuilt app is filmed from the team's design exports, since UI Claude draws is not the product (exception: a casual announcement from drawn pieces, step 1).
 

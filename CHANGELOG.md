@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.622.22
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**`/video` now knows what a "loop" video is**: an edited film with many shots whose ending hides the restart, not a repeating animation. Ask for one and it plans the join first: an unfinished last sentence the first line completes, one action carried across an ordinary cut, and no end card, follow ask or fade.
+
+**Reused footage is no longer zoomed in hard**, which made a re-cut look much worse than the film it came from.
+
+Nothing you made earlier changes.
+
 ## 1.622.21
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
