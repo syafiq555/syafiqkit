@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.622.15
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**`/notes-summary` now allows your notes to be backed up in your own private `~/.claude` repo.** It used to say they were never in git. They still stay out of project repos and shared docs. Wording only.
+
 ## 1.622.14
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

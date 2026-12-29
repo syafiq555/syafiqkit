@@ -8,13 +8,13 @@ description: >
 
 A personal session journal for the things that don't belong in code. Task docs (`tasks/**/current.md`) capture *feature work* for the team; auto-memory captures *facts*. This captures the third thing: **conversations, decisions, and dynamics that are yours alone** — what your boss actually meant, what you decided to do about it, what to watch next time. Living documentation, always reflecting current understanding — not a transcript dump.
 
-⚠️ **Privacy: These logs stay outside the repo, never committed, never in auto-memory.** Journal content is personal/sensitive (boss feedback, career thinking, relationship dynamics), and a private talk written into a shared place cannot be unwritten. Never write a journal entry into `tasks/`, the repo, or shared docs — the whole point is they stay on this machine only. Never write real passwords or secrets into a journal either — it's private, not a vault.
+⚠️ **Privacy: These logs stay out of every project repo, shared doc and auto-memory.** Journal content is personal/sensitive (boss feedback, career thinking, relationship dynamics), and a private talk written into a shared place cannot be unwritten. Never write a journal entry into `tasks/`, the repo, or shared docs — the whole point is that only the user reads them. The one git home allowed is the user's own private backup of `~/.claude`, where they keep one: an entry is committed there like their other settings, with a commit message that gives away nothing ("docs(notes): 29/12 entry"), after checking the remote is private. Never write real passwords or secrets into a journal either — it's private, not a vault.
 
 ⚠️ **Not for Claude behavior preferences.** A durable working-style or communication preference for Claude belongs in global `~/.claude/CLAUDE.md` (Working Style section), not here. A journal records what a *person* said/decided; CLAUDE.md records how *Claude* should act. Capture behavior-steering input via `update-claude-docs`, since a journal thread records what a person said, not how Claude should act.
 
 ## Why this shape
 
-It borrows task-summary's discipline (header, Quick Start, dated entries, density rules) because that discipline works, pointed at `~/.claude/notes/` (private, on this machine) instead of `tasks/` (committed).
+It borrows task-summary's discipline (header, Quick Start, dated entries, density rules) because that discipline works, pointed at `~/.claude/notes/` (private to the user) instead of `tasks/` (shared with the team).
 
 The privacy that makes this work also makes it undiscoverable: nothing under `tasks/` or in a project tree can link here, so a session doing project work reaches the journal only if it thinks to look. `read-summary`'s Read Order is where that looking is supposed to happen — a thread recording *why* a decision was made is only worth writing if a later session reading around that decision can find it.
 
@@ -38,7 +38,7 @@ Paths live at `~/.claude/notes/<domain-slug>/<thread-slug>.md` where both segmen
 
 Examples: `boss-hong-liang-ng/feedback-and-expectations.md`, `career/salary-review-2026.md`, `strategy/listmy-competitor-response.md`
 
-`~/.claude/notes/` is machine-local and private — not synced, not in git. If the user wants a portable/backed-up copy, mention they can drop one in a synced location too, but this stays the canonical home.
+`~/.claude/notes/` is private and the canonical home. Its backup is the user's private `~/.claude` repo when they have one; otherwise it lives on this machine alone, so mention they can keep a copy somewhere private.
 
 ## Resolving paths
 
