@@ -76,6 +76,8 @@ Open the matching section before these kinds of message: a team post asking a qu
 
 **A client group message cannot be recalled, so route a client ask before wording it.** Grep the project's CLAUDE.md and CLAUDE.local.md for how client asks route. Where the rule sends it through someone, draft it for that person in the team thread, not the client group, even with that person in it (📖 `references/incidents.md#client-ask-route`). A client who named a direct contact gets a status line and no ask, since the ask was already delegated, and a specialist a short reminder in their own field (📖 `references/incidents.md#direct-contact-named`). Unenforced.
 
+**What someone showed the sender in private goes back to that person only.** A message, or an offer to draft one, to the person it is about shows who told, even when it names nobody, and it cannot be unsent; so help the one who confided, with material they can use themselves. That draft carries no "keep this between us" line unless the sender asks for one (📖 `references/incidents.md#shared-in-private`). Unenforced.
+
 Estimates, a colleague's earlier version and a work split follow `references/structured-messages.md#estimates-and-split`; with dates, estimates or a work split, length follows the content until the sender overrides.
 
 The recipient waits on a promise, so do what this session can do now before drafting, an edit of a few minutes included, and keep promises for what needs their answer or someone else's input (📖 `references/incidents.md#done-before-promise`).

@@ -218,6 +218,10 @@ Backs: SKILL.md § Speaking for the sender.
 
 Measured 07/12/2026: a rate-card ask drafted for a client WhatsApp group came back "can send to hl, let hl send to them".
 
+### Shared in private {#shared-in-private}
+
+29/12/2026: a colleague showed the sender screenshots of their own debate with the boss. After researching both sides, the reply offered to draft a proposal to the boss; the sender: "if i msg [the boss] then it will be known she told me". The redraft to the colleague then opened with a request to keep it quiet, refused at send: "drop the precaution".
+
 ### Client named a direct contact {#direct-contact-named}
 
 Backs: SKILL.md § Speaking for the sender (the who-sends-a-client-ask bullet).

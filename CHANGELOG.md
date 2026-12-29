@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.622.13
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**`/casual-message` now protects the person who told you something in private.** It helps you reply to them, and no longer suggests messaging the person it was about, which would show who told you. Wording only.
+
 ## 1.622.12
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
