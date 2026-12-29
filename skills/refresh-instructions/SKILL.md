@@ -69,7 +69,7 @@ Join the targets that serve one job into one working file with `python3 ${CLAUDE
 
 ### 3. Write each pass's prompt
 
-**Every agent runs on `haiku`, named in its call, managers and pre-pass truth checks included; one whose output fails a check (step 4) is re-run on `sonnet`.** The last reviewers (step 8, § Truth first) and reader walk (8b) start on `sonnet`, since nothing after them checks haiku's work (📖 `references/process-details.md#model-tier`).
+**Passes, restores, between-pass reviewers, managers and truth checks run on `haiku`, named in the call; one that fails a check (step 4) is re-run on `sonnet`.** The last reviewers (step 8, § Truth first) and reader walk (8b) start on `sonnet`, since nothing after them checks haiku's work (📖 `references/process-details.md#model-tier`).
 
 `haiku`'s body never re-attaches and a prompt written from recall drops clauses, so load `Skill(haiku)` before each pass's prompt (Pass 1, 2 and 3). A repeat load can answer "already loaded" and attach nothing; then open `../haiku/SKILL.md` at `## Writing the prompt`. One skill per prompt, since several overwrite each other.
 

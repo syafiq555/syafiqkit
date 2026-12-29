@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.622.24
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**`/refresh-instructions` now catches a diagram swapped for another, not only one deleted.** After each pass a script compares the file before and after. It used to count the diagrams, so losing one while gaining another passed. It now looks for each old diagram by the words in it, names any it cannot find, and says what to do about it. In the final pass, a diagram that was only reworded is flagged for the session to read instead of failing.
+
+Smaller fixes in the same script: it says when the token count is only an estimate, and several files merged into one for a refresh no longer fail because their front matter (the settings at the top of a file) now sits further down.
+
+Nothing you refreshed earlier changes.
+
 ## 1.622.23
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
