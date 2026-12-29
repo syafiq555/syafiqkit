@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.622.23
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**Loop videos, the parts 1.622.22 missed.** Ask `/video` for a loop (an edited film whose ending you don't notice) and it now also handles:
+
+- a film with no voice: the unfinished line is on screen instead
+- the music, which the sound script would otherwise end with a closing chord and fade (the workaround is read from the code, not yet run)
+- a logo, credit or licence line that still has to be there
+- checking the join, with one command for a frame sheet and one for a file you can watch round
+
+A loop still has no evidence behind it for more reach. Nothing you made earlier changes.
+
 ## 1.622.22
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

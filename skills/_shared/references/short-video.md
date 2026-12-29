@@ -35,12 +35,16 @@ Someone asking for a "loop" video usually means an edited film with many shots t
 
 What three looping shorts did (9 to 25 s; frames and auto-captions read, audio not heard; watched by one session, so a lead):
 
-- **The last sentence is left open and the first line completes it**, while still working as a cold opening ("…and before I forget" into "here is…"; `youtube.com/shorts/9wafxM-vA0E`).
+- **The last line is left open and the first line completes it**, spoken where the film has a voice and on screen where it has none, while the first line still works as a cold opening ("…and before I forget" into "here is…"; `youtube.com/shorts/9wafxM-vA0E`). An on-screen last line stays up to the final frame with no exit animation. With a voice-over, generate the last and first halves as one sentence in one take and cut it at the join, since a half read alone sounds finished. New lines for an earlier film use its provider and voice settings, and a paid voice needs the same yes as any paid send.
 - **An ordinary cut carries one action or object across**: a hand lifts a potato puff, the next frame a hand holds puffs (`youtube.com/shorts/HE_rKC9B6BY`). The first and last frames need not match.
-- **Nothing says it is over**: no thanks, follow or comment ask, logo card or fade, and 0 to 0.6 s of quiet at the join. A licence or credit line the end card would carry goes in the caption.
+- **Nothing says it is over**: no thanks, follow ask, logo card or fade, and hardly any quiet at the join (the three had 0 to 0.6 s). Leave out a comment ask too, since it reads as a sign-off.
 - **Cuts come often all through**, so the restart looks like the next shot.
 
-The film is done when its last two seconds and first two seconds, played back to back, read as one continuous moment, which a reviewer who has not seen the script judges from the joined frames. No source found here shows a loop raises reach, so treat it as an experiment and read the retention graph.
+**The sound does not wind down.** `score.py` ends every bed on a sting and fades the last 1.2 s, a real track included, so a loop needs the bed to run past the cut: with D the film's length, try `"duration": D+3, "ending": D+1, "groove": [0, D+1]` in `cues.json` and `-t D` on the `loudnorm` output, with D a whole number of bars so the beat restarts in time (read from the code, not yet run).
+
+**A required logo, credit or licence line still has to be there.** A logo or credit sits small on screen all through; a licence line goes mid-film, or in the caption where its terms allow and the film is posted rather than sent as a file. A required end card that cannot move breaks the loop, so say so and let the user choose. A sent or embedded file loops only if its player repeats.
+
+The film is done when the join reads as one moment. `ffmpeg -stream_loop 1 -i film.mp4 -vf "trim=start=S:duration=4,setpts=PTS-STARTPTS,fps=5,scale=270:-1,tile=5x4:padding=8" -frames:v 1 join.png`, with S the film's length less 2, makes the sheet a reviewer who has not seen the script judges, and `ffmpeg -stream_loop 2 -i film.mp4 -c copy thrice.mp4` the file the user watches and hears. No source found here shows a loop raises reach, so treat it as an experiment and read the retention graph.
 
 ## Rules to check before posting {#rules}
 
