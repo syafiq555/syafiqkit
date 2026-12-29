@@ -35,6 +35,8 @@ A teaching film, or any film whose pictures state facts, also gets a viewer who 
 2. Compare with the source of truth (the client's drawing, the form, the product), named by path. Look for a sign or caption that stays up after its moment, a jump, a thing shown where it should not be, and an end card that names places but not what to do.
 3. Report each finding with its second, whether it was seen at full size, a fix, and what was checked and found fine.
 
+**When viewers disagree with each other or with the film, open the source itself, enlarged**, not a written summary of it: two viewers split on whether a car crosses a yellow box, and the client's own drawing showed the film right and our route table wrong (29/12/2026). Fix whichever was wrong, the summary included.
+
 **The fixed cut goes to another new viewer**, since fixes bring faults of their own: on a 77 s track film the third look found the save card had lost the film's main warning in the round before (29/12/2026). It is finished when a new viewer finds nothing wrong, only things that could be nicer; a last one-line fix is checked on its own frames, and the report says so.
 
 ## Plateau {#lessons}

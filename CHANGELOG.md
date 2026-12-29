@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.622.17
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**`/video` now knows a cheaper way to film a route over a map.** AI repaints one still of your plain map and code moves everything over it, so roads cannot shift and the map costs no video credits. It also says how to attach a clip in Google Flow so the price quote is right, how to correct a good take without starting over, and to check the original drawing when two reviewers disagree. Wording only.
+
 ## 1.622.16
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
