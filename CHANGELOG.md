@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.622.27
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**Design reviews in `/done` and `/uiux` no longer skip a part your change added because the reviewer was told it was there before.** Each part is now looked up in the code changes first, and only what the work did not touch is left out. A menu or header that was already there is still not redesigned, but the reviewer says whether the new part looks right beside it. Example: a new blue title bar was labelled as the client's old one, so two reviewers skipped it, and it clashed with the green menu above.
+
 ## 1.622.26
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
