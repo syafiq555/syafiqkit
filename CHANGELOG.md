@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.622.33
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**`/sizing` now checks a client's written requirement against what was agreed on the call before giving hours.** A document can describe a flow differently from the meeting, and sizing it as written could leave out a step both sides had already agreed. Where the two differ, it sizes the agreed version and names the difference, so the client can confirm it. Hours you already have are not affected; ask it to size again if the document and the call disagreed.
+
 ## 1.622.32
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
