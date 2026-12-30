@@ -34,7 +34,7 @@ These skills accept explicit user command:
 | `sizing` | Hours for work ahead (code check plus commit pace), or invoice line items from git commits |
 | `md-to-pdf` | Markdown to PDF with rendered Mermaid diagrams |
 | `doc-to-md` | `.docx`, `.pdf`, `.xlsx`, scan or photo of a document to Markdown, so each version is a readable diff; scanned pages read by OCR on the machine (Apple Vision on a Mac, tesseract elsewhere), each scanned page kept as a picture for diagrams |
-| `docx-red-edits` | Edit someone else's Word file with red changes, their formatting untouched (Word Track Changes is `docx`) (typed only) |
+| `docx-red-edits` | Red line someone else's Word file: tracked changes with margin notes and a red reading copy, or plain red text for owners who mark up by hand |
 | `sign-pdf` | Sign and date a PDF form with the user's own signature image, after they confirm it; writes a copy, never sends. Certificate signing and form filling are not it (typed only) |
 | `hobby-review` | Debrief of a finished book, game or show against its taste rubric (typed only) |
 | `excalidraw-board` | Task doc or worklist → black-and-white Excalidraw board. Charts are `dataviz` (typed only) |
@@ -84,6 +84,7 @@ These skills accept explicit user command:
 | `judgement` | About to send an unmeasured either/or ("should I fold this in", "is this in scope"), or about to stay silent on a real finding |
 | `haiku` | Brute-force work over more items than one context reads well (every case of a script against the code, every commit since a date, every row of a register), unnamed: split across parallel haiku agents |
 | `pull-db` | Session involves remote database work |
+| `docx-red-edits` | Changes are to go into a Word file another person owns ("update the quotation directly", "put our changes inside his file", "with track changes on"), or you are about to write a separate change list for one |
 | `reclaim-disk` | Laptop storage low or full, "free up space", "what's eating my disk", Docker or System Data too large |
 | `video` | Asked for a launch clip, promo, explainer or reel, to add music to one, for "full animation" like a reference reel, a cartoon story series made by an AI video model, or which AI video tool to use or what one video costs, without naming the skill |
 | `stills` | Website or marketing images built from the product's screens are outdated or wanted ("update the images on our site", "feature image", "transparent version", "phone version"), a client asks for the "skeleton" or layout of the built site for their designers, or a carousel, photo slides, a swipe or slide post, or a safe-zone or text-size check, without naming the skill |

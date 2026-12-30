@@ -84,3 +84,8 @@ wr-sprint1	weekly-report	kl asked me to lead the sprint later, help me plan it f
 wr-sprint2	weekly-report	for all others then we construct our sprint, if don't know can ask others for more info
 wr-sprint3	weekly-report	prepare the sprint planning deck for all our projects
 wr-sprint-rs	weekly-report	/syafiqkit:read-summary KL asked me to lead the sprint later, help me plan it for everyone
+rl1	docx-red-edits	update the quotation directly i think use red line
+rl2	docx-red-edits	my boss sent his Word quotation, put our changes inside it so he can see what we changed
+rl3	docx-red-edits	add these three clauses into their contract.docx with track changes on
+rl4	docx-red-edits	mark our edits in red in the proposal he shared, don't touch his formatting
+rl5	doc-to-md	what changed between these two versions of the contract, v1.docx and v2.docx

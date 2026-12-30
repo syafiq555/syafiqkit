@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.623.0
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**Ask for a red line and your changes go straight into the other person's Word file as real tracked changes.** `/docx-red-edits` used to colour text red only, and only when you typed its name. Now "update the quotation directly, use red line" is enough. The owner accepts or rejects each change in Word, with their formatting left as it was.
+
+- **Notes in the margin** for what is theirs to decide, such as prices, dates and payment terms, instead of an edit.
+- **A copy to read as a PDF**, with the changes in red and the notes in blue, since many PDF exports hide tracked changes.
+- **A check that undoing every change gives back their exact file**, so nothing slips in unmarked.
+- **Red text by hand still works** for owners who mark up that way.
+
+Before the file goes on to a client, the owner settles each change and removes the notes: Claude lists what is still inside. A paragraph with a link, picture, tab or text box is left for you to edit in Word, and Claude says which. Checked against Anthropic's own Word skill (github.com/anthropics/skills, `skills/docx`) and Microsoft's Document Inspector page.
+
 ## 1.622.33
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
