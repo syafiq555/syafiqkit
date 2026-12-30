@@ -103,6 +103,7 @@ The reader lands at the bottom of the terminal (the owner, 07/12/2026), so what 
 
 ## Open Questions
 
+- A promised line the code does not show built is open: list it by name after the Summary, even when every row reads ✅ (30/12/2026: a plan row read "Done" with "sample picture was not looked at" beside it, so a missing screen layout stayed unsaid until the user asked what else was left out). Building it needs no question; whose call or input it waits on does.
 - A product gap that stayed a recommendation, or any call the user owns, goes last. One to four go in one `AskUserQuestion` call rather than a written list, and five or more add a `## Decisions` block directly above that call. See `${CLAUDE_SKILL_DIR}/../_shared/references/decision-first-output.md` for shape, tests, and rationale. Nothing open means no block at all.
 - A brief to finish everything means these questions reach the user before the wrap-up, in the session where they can answer, since a line in the task doc finishes nothing.
 - A product-behaviour question held for a later round gets its research started now (📖 `${CLAUDE_SKILL_DIR}/../_shared/references/decision-first-output.md` § Earning the decision).

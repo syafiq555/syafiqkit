@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.622.30
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**`/done` checks your scope line by line before telling you what is left.** A wrap-up could say a project was finished apart from one item while its own notes said part of another was never checked. A line that says "done, except" now counts as open and is listed.
+
+**`/uiux`'s design checks no longer ask for a hand cursor on the label of a text box or dropdown.** Labels of tick boxes, radio buttons and file pickers are still checked.
+
 ## 1.622.29
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

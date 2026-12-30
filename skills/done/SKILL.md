@@ -124,7 +124,7 @@ Gate B is answered by the commands in § Gate B of the same file, run from the p
 
 ## Exit Gate: Verify Steps Ran Before Writing Output
 
-The exit is earned when the work matches the approved plan, not merely this skill's steps, and part-done work gets finished.
+The exit is earned when the work matches the approved plan or scope, not merely this skill's steps, and part-done work gets finished. **Before the Output says what is left, check each promised line (the scope or plan, ones already marked done included, or each thing asked for when there is neither) against the code**, since tests cover only what was built. What the code lacks, or a line reading "done, except", is open and listed (📖 `${CLAUDE_SKILL_DIR}/references/exit-and-output.md` § Open Questions).
 
 **Files changed since dispatch have had no review**, so code written after the Step 1 fan-out goes to a reviewer (and a product reviewer on the Step 1 rule), and a Review row listing fixes with no agent dispatched after them is the slip. A few one-line patches may skip it, with the Review row saying so (design fixes excepted: `design-review-merge.md` § Fixes Wait for the Code Agents).
 

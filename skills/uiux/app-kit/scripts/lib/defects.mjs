@@ -455,6 +455,7 @@ export function defects(opts) {
       if (!inScope(el) || !isVisible(el)) continue;
       if (el.matches(':disabled, [aria-disabled="true"], [disabled]')) continue;
       if (el.matches('label') && el.querySelector('input[type="hidden"]')) continue;
+      if (el.matches('label:not([onclick])') && el.control && ![...(window.__uiuxClickEls || [])].includes(el) && !el.control.matches('input[type="checkbox"], input[type="radio"], input[type="file"], button')) continue;
       const cur = cs(el).cursor;
       if (cur === 'pointer') continue;
       if (!/^(default|auto|text)/.test(cur)) continue;
