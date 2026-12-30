@@ -15,3 +15,7 @@ A day whose commits span about 1.2h of real activity, plus a 27-minute model run
 ## Incident 2026-09-01: a comparable cited without being read {#incident-2026-09-01}
 
 An entry said it was "cross-checked on the 27/08 entry's rate", but the 27/08 entry had never been opened. The 01/09 entry billed 8.00h against that entry's 4.00h, for a strictly harder day. The citation made the figure look calibrated when nothing had been read.
+
+## Incident 2026-12-30: sized from the slow features only {#incident-2026-12-30}
+
+A client's second list of changes was sized at 9.2h, on top of 4.6h already counted for one connection in it, and was built and tested on made-up data in about 40 minutes of clock time the same evening. The user: "see we do quite fast". The script had timed each feature by the gap before its commit and left out every gap under 5 minutes, which is what finished work committed together looks like: 50 of 123 features in one repo, 35 of 57 in another. The estimate then took the upper quarter of the rest, 71 minutes per 400 lines. Tested on 26 past weeks, that method said 3.3 times what the week took (middle half 1.5 to 5.2), and all work of the last 30 days divided by its lines 0.92 times (0.64 to 1.53, 29 weeks). The new count's own first version kept the lines of a commit that follows a long break without its time, which read too fast, and added up two repos worked on at once as separate hours; the reviewer caught both before release. No logged estimate had its actual filled in, so nothing had shown it.

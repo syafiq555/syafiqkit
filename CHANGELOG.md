@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.624.0
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**`/sizing` no longer sizes work from your slowest features.** It timed each feature by the gap before its commit and dropped the ones committed close together, which are the fast ones, so estimates came out several times too high. It now divides the time of all your work in the last 30 days, tests, fixes and docs included, by the lines of code you wrote. Against 29 past weeks in three projects the new figure was usually 0.64 to 1.53 times what the week took; sizing from the slow end of the old list was typically 3.3 times.
+
+- **Hours you sized before this release are likely too high.** Ask it to size again, and check any figure you already gave someone.
+- **Your saved pace needs measuring once more**: run `/sizing` in a project with recent work and ask it to save your pace.
+- **It shows what past estimates really took** when the `Actual` column in `~/.claude/sizing/estimates.md` starts with hours, such as `1.5`. Estimates dated up to 30/12/2026 are listed apart, so they do not shrink new ones.
+- **A project whose commits do not say "feat" now gets a pace too.**
+- **Work that is mostly SQL, data or documents** has few counted lines, so it is compared with a past job of its kind instead.
+
 ## 1.623.0
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

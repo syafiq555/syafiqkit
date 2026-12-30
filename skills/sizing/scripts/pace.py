@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Measure how one person builds: time per feature, fixes needed afterwards, and working hours per feature.
+"""Measure how one person builds: minutes per 400 lines with everything included, and past features to compare with.
 
 pace.py REPO [REPO ...]            measure these repos
 pace.py REPO ... --sessions        also count working hours from Claude Code session files
 pace.py REPO ... --sessions --save keep the result as this person's profile
 pace.py --profile                  print the saved profile (for a repo with no history)
 
-Looks back 3 months, then a year when that holds fewer than 5 similar features, unless --since is given.
+The pace covers the last 30 days, or the whole period when those hold little code. The feature list looks back 3 months,
+then a year when that holds fewer than 5 similar features, unless --since is given.
 
 Options: --since "6 months ago"  --author REGEX  --min 200  --max 900  --like LINES  --show 8
 """
@@ -30,6 +31,10 @@ STAMP = re.compile(rb'"timestamp":"(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)')
 IDLE = 10 * 60
 ENOUGH = 5
 SHORTEST, LONGEST = 5, 240
+UNIT, SITTING, BULK, ENOUGH_LINES = 400, 90, 5000, 3000
+RECENT = 30 * 86400
+LOG = HOME / "sizing" / "estimates.md"
+METHOD_SINCE = "20261231"
 
 
 def git(repo, *args, tolerate_failure=False):
@@ -64,6 +69,47 @@ def features_in(rows, low, high):
     ]
 
 
+def all_in(rows, start):
+    minutes = lines = counted = 0
+    for previous, row in zip(rows, rows[1:]):
+        gap = (row["at"] - previous["at"]) / 60
+        if row["at"] < start or row["lines"] > BULK or gap > SITTING:
+            continue
+        lines += row["lines"]
+        minutes += gap
+        counted += 1
+    return minutes, lines, counted
+
+
+def pace(histories):
+    together = sorted((row for rows in histories for row in rows), key=lambda row: row["at"])
+    for start, window in ((datetime.now().timestamp() - RECENT, "the last 30 days"), (0, "the whole period above")):
+        minutes, lines, counted = all_in(together, start)
+        if minutes and lines >= ENOUGH_LINES:
+            return {"minutes_per_400": round(UNIT * minutes / lines), "pace_lines": lines, "pace_commits": counted, "pace_window": window}
+    return {}
+
+
+def past_estimates():
+    if not LOG.exists():
+        return None
+    rows = [[cell.strip() for cell in line.strip().strip("|").split("|")] for line in LOG.read_text().splitlines() if re.match(r"\| *\d{1,2}/\d{1,2}/\d{4} *\|", line)]
+    number = re.compile(r"(\d+(?:\.\d+)?)(?:\s*h(?:ours?)?)?(?=\s|$)(?!\s*(?:day|week|min))")
+    done = {"this method": [], "the older, slower method (no correction for a new one)": []}
+    methods = list(done)
+    for row in rows:
+        if len(row) > 5 and number.match(row[3]) and number.match(row[5]):
+            recent = "".join(part.zfill(2) for part in reversed(row[0].split("/"))) >= METHOD_SINCE
+            done[methods[0 if recent else 1]].append((float(number.match(row[3])[1]), float(number.match(row[5])[1])))
+    parts = [
+        f"{len(pairs)} by {method} said {sum(said for said, _ in pairs):g} h and took {sum(took for _, took in pairs):g} h"
+        for method, pairs in done.items()
+        if pairs
+    ]
+    blank = len(rows) - sum(map(len, done.values()))
+    return "past estimates: " + "; ".join([*parts, f"{blank} of {len(rows)} have no actual hours"])
+
+
 def session_files(repo):
     root = Path(git(repo, "rev-parse", "--show-toplevel").strip()).resolve()
     name = re.sub(r"[^A-Za-z0-9]", "-", str(root))
@@ -89,9 +135,16 @@ def working_hours(repo, start):
 
 def summary(result):
     out = [f"measured {result['measured']} over {result['repos']} since {result.get('since', '3 months ago')}"]
+    if "minutes_per_400" in result:
+        out.append(
+            f"pace: {result['minutes_per_400']} min per {UNIT} added lines, tests, fixes and docs included "
+            f"({result['pace_lines']} lines in {result['pace_commits']} commits of every kind, {result['pace_window']}). Size from this one"
+        )
+    else:
+        out.append("pace: not in this record (too little code, or saved by an older version): measure more repos, with --sessions --save to keep it")
     if result["features"]:
         out.append(
-            f"speed: {result['typical_minutes']} min per feature of {result['size'][0]} to {result['size'][1]} added lines "
+            f"slower features: {result['typical_minutes']} min per feature of {result['size'][0]} to {result['size'][1]} added lines "
             f"(middle half {result['middle'][0]} to {result['middle'][1]}, {result['features']} features)"
         )
         if result["left_out"]:
@@ -112,12 +165,13 @@ def summary(result):
 
 
 def measure(options, since):
-    found, feature_lines, fix_lines, hours, shipped = [], [], [], 0.0, 0
+    found, feature_lines, fix_lines, hours, shipped, histories = [], [], [], 0.0, 0, []
     for repo in options.repos:
         author = options.author or git(repo, "config", "user.email", tolerate_failure=True).strip()
         if not author:
             sys.exit(f"{repo}: no git user.email, so pass --author")
         rows = commits(repo, since, author)
+        histories.append(rows)
         sized = features_in(rows, options.min, options.max)
         found += sized
         feature_lines += [row["lines"] for row in rows if FEATURE.match(row["subject"])]
@@ -128,7 +182,7 @@ def measure(options, since):
                 hours += worked
                 shipped += sum(1 for row in sized if row["at"] >= first)
     timed = [item for item in found if SHORTEST <= item["minutes"] <= LONGEST]
-    return timed, len(found) - len(timed), feature_lines, fix_lines, hours, shipped
+    return timed, len(found) - len(timed), feature_lines, fix_lines, hours, shipped, histories
 
 
 def main():
@@ -154,14 +208,15 @@ def main():
         return
 
     since = options.since or "3 months ago"
-    timed, left_out, feature_lines, fix_lines, hours, shipped = measure(options, since)
+    timed, left_out, feature_lines, fix_lines, hours, shipped, histories = measure(options, since)
     if not options.since and len(timed) < ENOUGH:
         since = "12 months ago"
-        timed, left_out, feature_lines, fix_lines, hours, shipped = measure(options, since)
-    if not timed:
-        print("No comparable features here. Use --profile, or measure the person's other repos.")
+        timed, left_out, feature_lines, fix_lines, hours, shipped, histories = measure(options, since)
+    speed = pace(histories)
+    if not timed and not speed:
+        print("Too little history here. Use --profile, or measure the person's other repos.")
         return
-    spans = sorted(item["minutes"] for item in timed)
+    spans = sorted(item["minutes"] for item in timed) or [0]
     result = {
         "measured": datetime.now().strftime("%d/%m/%Y"),
         "repos": f"{len(options.repos)} repo{'s' if len(options.repos) > 1 else ''}",
@@ -176,9 +231,14 @@ def main():
         "feature_lines": sum(feature_lines),
         "fix_share": round(100 * sum(fix_lines) / max(1, sum(feature_lines) + sum(fix_lines))),
     }
+    result.update(speed)
     if shipped and hours:
         result.update(working_hours=round(hours, 1), features_in_sessions=shipped, hours_per_feature=round(hours / shipped, 2))
     print(summary(result))
+    if options.like and speed:
+        print(f"{options.like} lines at that pace: {options.like * speed['minutes_per_400'] / UNIT / 60:.1f} h")
+    if not options.author or options.mine:
+        print(past_estimates() or "past estimates: no log yet")
     if options.save:
         kept = json.loads(PROFILE.read_text()) if PROFILE.exists() else {}
         if options.author and not options.mine:
@@ -188,6 +248,9 @@ def main():
         PROFILE.parent.mkdir(parents=True, exist_ok=True)
         PROFILE.write_text(json.dumps(result, indent=2) + "\n")
         print(f"saved to {PROFILE}")
+    if not timed:
+        return
+    print("closest past features, the fast ones left out:")
     target = options.like or statistics.median(item["lines"] for item in timed)
     for item in sorted(timed, key=lambda row: abs(row["lines"] - target))[: options.show]:
         day = datetime.fromtimestamp(item["at"]).strftime("%d/%m/%Y")
