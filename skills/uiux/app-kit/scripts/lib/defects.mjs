@@ -350,8 +350,11 @@ export function defects(opts) {
       if (!prev) textEls.set(t.el, { left: t.rect.left, top: t.rect.top, right: t.rect.right, bottom: t.rect.bottom });
       else { prev.left = Math.min(prev.left, t.rect.left); prev.top = Math.min(prev.top, t.rect.top); prev.right = Math.max(prev.right, t.rect.right); prev.bottom = Math.max(prev.bottom, t.rect.bottom); }
     }
+    // a closed <details> lays its content out without painting it, so nothing on screen collides with it; the other checks still read it
+    const painted = (el) => !el.checkVisibility || el.checkVisibility();
     const shownText = new Map();
     for (const [T, tr] of textEls) {
+      if (!painted(T)) continue;
       const vr = visibleRect(T);
       const s = { left: Math.max(tr.left, vr.left), top: Math.max(tr.top, vr.top), right: Math.min(tr.right, vr.right), bottom: Math.min(tr.bottom, vr.bottom) };
       if (s.right - s.left > 4 && s.bottom - s.top > 4) shownText.set(T, s);
@@ -371,6 +374,7 @@ export function defects(opts) {
     for (let i = 0; i < interactives.length && pairs < 40; i++) {
       const A = interactives[i];
       if (/^(checkbox|radio)$/.test(A.type || '') && effOp(A) < 0.2) continue;
+      if (!painted(A)) continue;
       const ar = visibleRect(A);
       if (ar.width <= 4 || ar.height <= 4) continue;
       const aPos = cs(A).position;
@@ -379,6 +383,7 @@ export function defects(opts) {
         const B = interactives[j];
         if (A.contains(B) || B.contains(A) || !!A.closest(MODAL) !== !!B.closest(MODAL)) continue;
         if (!!bottomBarOf(A) !== !!bottomBarOf(B)) continue;
+        if (!painted(B)) continue;
         const bPos = cs(B).position;
         if (!own(B) && B.childElementCount === 0 && (bPos === 'absolute' || bPos === 'fixed') && !B.matches('input, select, textarea')) continue;
         const br = visibleRect(B);

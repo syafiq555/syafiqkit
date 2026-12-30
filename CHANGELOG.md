@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.622.28
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**`/uiux`'s design checks raise two fewer false alarms.** Text inside a closed "Show" section is no longer reported as overlapping the row below it, since nobody sees it until it is opened (to check how it looks open, open it with `--steps`). And a flat line drawn along the inside edge of a button or menu item, such as the mark for the current page, no longer fails as a shadow or glow. Text that overlaps on screen, and buttons with an outer or blurred shadow, are still caught.
+
 ## 1.622.27
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

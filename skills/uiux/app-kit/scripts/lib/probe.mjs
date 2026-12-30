@@ -286,6 +286,8 @@ export function probe() {
   lowContrast.sort((a, b) => a.ratio - b.ratio);
 
   // --- buttons
+  // an inset shadow with no blur is a drawn line (a menu's current-page mark), not a shadow or glow
+  const floats = (v) => v !== 'none' && v.split(/,(?![^(]*\))/).some((one) => { const [, , blur = '0'] = one.replace(/[a-z-]+\([^)]*\)/g, '').match(/-?[\d.]+(?=px)/g) || []; return !/rgba?\(0, 0, 0, 0\)/.test(one) && !(/\binset\b/.test(one) && parseFloat(blur) === 0); });
   const buttons = [];
   for (const el of document.querySelectorAll('a, button, [role="button"], input[type="submit"]')) {
     const r = el.getBoundingClientRect(); if (r.height < 28 || r.height > 84 || r.width < 64 || r.width > Math.min(W * 0.96, 900)) continue;
@@ -297,7 +299,7 @@ export function probe() {
     buttons.push({
       text: (el.innerText || el.value || '').replace(/\s+/g, ' ').trim().slice(0, 40), filled: bg.a >= 0.5, bg: bg.a >= 0.5 ? hex(bg) : null, bgHsl: bg.a >= 0.5 ? hsl(bg) : null, fg: hex(rgba(cs.color)),
       radius: rad >= r.height / 2 - 1 ? 'pill' : Math.round(rad), h: Math.round(r.height), top: Math.round(r.top + SY),
-      shadow: cs.boxShadow !== 'none' && !/^rgba?\(0, 0, 0, 0\)/.test(cs.boxShadow), gradient: grad, upper: cs.textTransform === 'uppercase', mono: isMono(cs.fontFamily),
+      shadow: floats(cs.boxShadow), gradient: grad, upper: cs.textTransform === 'uppercase', mono: isMono(cs.fontFamily),
     });
   }
   const mode = (arr) => { const m = new Map(); for (const a of arr) m.set(JSON.stringify(a), (m.get(JSON.stringify(a)) || 0) + 1); const top = [...m.entries()].sort((a, b) => b[1] - a[1])[0]; return top ? JSON.parse(top[0]) : undefined; };
