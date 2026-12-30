@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.622.29
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**Asking for a plain reminder now gets one that works with your laptop off.** `/headless-watch` used to set up a timer on your Mac even when there was nothing to check, so a sleeping or switched-off laptop meant no reminder. It now puts a time-only reminder in your calendar, with a notification on your phone.
+
 ## 1.622.28
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
