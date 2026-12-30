@@ -4,6 +4,8 @@
 //
 //   node lint.mjs [files or directories ...] [--app] [--json]
 //
+// A plain .php page is read when named itself; a folder leaves .php out, since most of it is server code.
+//
 // Exit code 1 when any FAIL is found. Zero dependencies.
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, extname, relative, resolve } from 'node:path';
@@ -22,16 +24,16 @@ const TEMPLATE_SUFFIX = /\.(blade\.php|html\.twig|html\.erb)$/;
 const SKIP = new Set(['node_modules', '.git', '.next', '.nuxt', '.svelte-kit', 'dist', 'build', 'out', '.vercel', '.taste-skill', 'coverage', '.turbo', 'vendor']);
 
 const files = []; const tooBig = [];
-const walk = (p) => {
+const walk = (p, named = false) => {
   let st; try { st = statSync(p); } catch { return; }
   if (st.isDirectory()) { for (const f of readdirSync(p)) if (!SKIP.has(f) && !f.startsWith('.')) walk(join(p, f)); }
-  else if ((EXT.has(extname(p)) || TEMPLATE_SUFFIX.test(p)) && !/\.min\.|\.d\.ts$|(^|[\\/])(package-lock\.json|yarn\.lock|pnpm-lock\.yaml|bun\.lockb?|[^\\/]+\.lock)$/.test(p)) { if (st.size < 4000000) files.push(p); else tooBig.push(p); }
+  else if ((EXT.has(extname(p)) || TEMPLATE_SUFFIX.test(p) || (named && extname(p) === '.php')) && !/\.min\.|\.d\.ts$|(^|[\\/])(package-lock\.json|yarn\.lock|pnpm-lock\.yaml|bun\.lockb?|[^\\/]+\.lock)$/.test(p)) { if (st.size < 4000000) files.push(p); else tooBig.push(p); }
 };
 for (const r of roots) {
   try { statSync(resolve(r)); } catch { console.error(`Not found: ${r}`); process.exit(2); }
-  walk(resolve(r));
+  walk(resolve(r), true);
 }
-if (!files.length) { console.error(`No source files (${[...EXT].join(' ')} .blade.php) under: ${roots.join(', ')}`); process.exit(2); }
+if (!files.length) { console.error(`No source files (${[...EXT].join(' ')} .blade.php, or a .php file named itself) under: ${roots.join(', ')}`); process.exit(2); }
 if (tooBig.length) console.error(`Skipped (over 4 MB, check by hand): ${tooBig.join(', ')}`);
 
 // Each rule: [level, id, regex, message]. Tested per line. `code` lines (inside <pre>/<code>) skip the mono rule.

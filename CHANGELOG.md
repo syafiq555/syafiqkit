@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.622.26
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**`/uiux`'s design check now reads plain PHP pages.** On a PHP site without Laravel, the source check skipped every `.php` page, and the final check then said only that a step was missing. Name the page and it is read (a folder still leaves `.php` out, since most of it is server code), and the final check now says why a result was not counted and what to run.
+
 ## 1.622.25
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

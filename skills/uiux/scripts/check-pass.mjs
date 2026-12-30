@@ -168,7 +168,7 @@ if (args.includes('--public')) {
   const freshInspects = inspects.filter(fresh);
   need(freshInspects.length > 0, 'app-kit inspect --app', freshInspects.length ? `${freshInspects.length} report(s)` : inspects.length ? 'older than the last edit' : 'no inspect report');
   const lint = text('lint.txt');
-  need(Boolean(lint && readFileSync(lint.path, 'utf8').includes('LINT')), 'app-kit lint --app', lint ? 'lint.txt' : 'no lint.txt');
+  need(Boolean(lint && readFileSync(lint.path, 'utf8').includes('LINT')), 'app-kit lint --app', !lint ? 'no lint.txt' : readFileSync(lint.path, 'utf8').includes('LINT') ? 'lint.txt' : `lint.txt holds no result (${readFileSync(lint.path, 'utf8').trim().split('\n')[0].slice(0, 120) || 'empty'}): run lint.mjs --app on the changed files by name, .php pages included`);
 }
 
 if (!args.includes('--no-critique')) {
