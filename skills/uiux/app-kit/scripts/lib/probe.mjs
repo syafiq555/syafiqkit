@@ -815,9 +815,72 @@ export function app() {
   }
   const chipHues = new Set(chips.map((c) => Math.round(c.hue / 30)));
   // 5. numbers: tables and KPI figures
-  const numRe = /^[−\-+]?[$€£¥]?\s?\d[\d,.\s]*(%|[kKmMbB]|\s?(ms|s|h|min|GB|MB|kB|x))?$/;
-  const cells = [...B.querySelectorAll('td, [role="cell"], [role="gridcell"]')].filter((el) => numRe.test((el.innerText || '').trim()));
-  const leftNums = cells.filter((el) => { const a = getComputedStyle(el).textAlign; const inner = el.firstElementChild ? getComputedStyle(el.firstElementChild).textAlign : a; return /left|start/.test(a) && /left|start/.test(inner) && getComputedStyle(el).justifyContent !== 'flex-end'; }).length;
+  const numRe = /^[−\-+]?(?:[$€£¥₹₱฿₫₩]|RM|Rp|(?:S|A|US|HK|NT)\$|(?:MYR|SGD|USD|IDR|THB|PHP|VND|INR|AUD|EUR|GBP|JPY|CNY|HKD)(?=\s?\d))?\s?[−\-+]?\d[\d,.\s]*(%|[kKmMbB]|\s?(ms|s|h|min|GB|MB|kB|x))?$/;
+  // One verdict per column, from where the digits are drawn: a cell's own text-align says nothing about a flex or
+  // stacked child inside it, and a page-wide share hides one wrong column among right ones.
+  const identRe = /\b(phone|mobile|tel|fax|postcode|post code|zip|code|sku|barcode|ean|id|ref|reference|account|acc|ic|passport|serial|tracking|awb|invoice|order|no|number|date|day|time|year|month|version|port|ip|poskod|kod|telefon|akaun|rujukan|tarikh|masa|tahun|bulan)\b|#|№/i;
+  const countRe = /\b(how many|number of|no\.? of|jumlah|harga|bilangan|total|count|qty|quantity|amount|value|price|fee|cost)\b|\b(orders|codes|days|invoices|accounts)$/i;
+  const wordUnit = /\s(?!am$|pm$)[a-z]{2,10}$/;
+  const isNum = (t) => numRe.test(t) || (wordUnit.test(t) && numRe.test(t.replace(wordUnit, '')));
+  const firstLine = (el) => {
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), rects = [];
+    for (let n = w.nextNode(); n; n = w.nextNode()) {
+      if (!n.nodeValue.trim() || !shown(n.parentElement, getComputedStyle(n.parentElement))) continue;
+      const g = document.createRange(); g.selectNodeContents(n);
+      for (const r of g.getClientRects()) if (r.width > 0.5 && r.height > 1) rects.push(r);
+    }
+    if (!rects.length) return null;
+    const top = rects.reduce((a, r) => (r.top < a.top ? r : a));
+    const line = rects.filter((r) => r.top < top.top + top.height / 2);
+    return { l: Math.min(...line.map((r) => r.left)), r: Math.max(...line.map((r) => r.right)) };
+  };
+  const numCols = [];
+  for (const table of B.querySelectorAll('table, [role="table"], [role="grid"]')) {
+    if (table.parentElement.closest('table, [role="table"], [role="grid"]') || getComputedStyle(table).direction === 'rtl') continue;
+    const own = (el) => el.closest('table, [role="table"], [role="grid"]') === table;
+    const byCol = new Map(), heads = new Map(), held = []; // held: rows a rowspan still covers, per column
+    for (const row of table.querySelectorAll('tr, [role="row"]')) {
+      if (!own(row)) continue;
+      let col = 0; const taken = held.map((n) => n > 0);
+      held.forEach((n, i) => { if (n > 0) held[i] = n - 1; });
+      for (const cell of row.children) {
+        while (taken[col]) col++;
+        const at = col; col += cell.colSpan || +cell.getAttribute('aria-colspan') || 1;
+        for (let i = at; i < col; i++) held[i] = Math.max(held[i] || 0, (cell.rowSpan || 1) - 1);
+        const cs = getComputedStyle(cell);
+        if (cell.matches('th[scope="row"], [role="rowheader"]')) continue;
+        if (cell.matches('th, [role="columnheader"]')) { if (!byCol.size && (!heads.has(at) || col - at === 1)) heads.set(at, { text: (cell.textContent || '').trim(), cell }); continue; }
+        if (!cell.matches('td, [role="cell"], [role="gridcell"]') || col - at > 1 || !shown(cell, cs)) continue;
+        if (cell.tagName === 'TD' && cs.display !== 'table-cell') continue; // rows turned into cards on a phone
+        const t = (cell.innerText || '').trim().split('\n')[0].trim();
+        if (!t || /^[-–—]+$/.test(t)) continue;
+        if (!byCol.has(at)) byCol.set(at, { filled: 0, nums: [] });
+        const c = byCol.get(at); c.filled++;
+        if (!isNum(t) || cell.querySelector('button, input, select, textarea')) continue;
+        const box = firstLine(cell); if (!box) continue;
+        const r = cell.getBoundingClientRect();
+        c.nums.push({ t, l: box.l, r: box.r, padL: r.left + parseFloat(cs.borderLeftWidth) + parseFloat(cs.paddingLeft), padR: r.right - parseFloat(cs.borderRightWidth) - parseFloat(cs.paddingRight) });
+      }
+    }
+    for (const [at, c] of byCol) {
+      const th = heads.get(at), head = th ? th.text : '';
+      if (c.nums.length < 3 || c.nums.length / c.filled < 0.6) continue;
+      if (identRe.test(head) && !countRe.test(head)) continue;
+      const bare = c.nums.map((n) => n.t);
+      if (bare.every((t) => /^\d{5,}$/.test(t)) || bare.some((t) => /^(0\d|\+\d{8})/.test(t)) || (at === 0 && bare.every((t, i) => +t === +bare[0] + i))) continue; // codes, row numbers
+      const spread = Math.max(...c.nums.map((n) => n.r)) - Math.min(...c.nums.map((n) => n.r));
+      const flushLeft = c.nums.every((n) => n.l - n.padL <= 3 && n.padR - n.r > 3);
+      let headOff = false;
+      const hb = th && shown(th.cell, getComputedStyle(th.cell)) && !(th.cell.colSpan > 1) ? firstLine(th.cell) : null;
+      if (hb) {
+        const hs = getComputedStyle(th.cell), hr = th.cell.getBoundingClientRect();
+        headOff = hb.l - (hr.left + parseFloat(hs.paddingLeft)) <= 3 && hr.right - parseFloat(hs.paddingRight) - hb.r > 12;
+      }
+      const off = spread > 3 || flushLeft;
+      numCols.push({ head: head.slice(0, 30) || `column ${at + 1}`, sample: bare.slice(0, 3).join(', '), off, headOff: !off && headOff });
+    }
+  }
+  const offCols = numCols.filter((c) => c.off), offHeads = numCols.filter((c) => c.headOff);
   const figures = [];
   for (const el of all) { if (el.children.length) continue; const t = (el.innerText || '').trim(); if (!numRe.test(t) || t.length < 2) continue; const cs = getComputedStyle(el); if (!shown(el, cs)) continue; figures.push({ size: parseFloat(cs.fontSize), tabular: /tabular-nums/.test(cs.fontVariantNumeric) || /"tnum"/.test(cs.fontFeatureSettings), weight: +cs.fontWeight }); }
   const tabularShare = figures.length ? Math.round((figures.filter((f) => f.tabular).length / figures.length) * 100) / 100 : null;
@@ -876,7 +939,7 @@ export function app() {
     tiles,
     panels: { count: panels.length, radii: [...radii.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6), heavyBorders, borderSamples, heavyShadows, softShadows, shadowSamples, glass },
     chips: { count: chips.length, hues: chipHues.size, samples: chips.slice(0, 4) },
-    numbers: { cells: cells.length, leftAligned: leftNums, figures: figures.length, tabularShare, kpiMax: figures.length ? Math.max(...figures.map((f) => f.size)) : null },
+    numbers: { columns: numCols.length, offRight: offCols.slice(0, 6), offCount: offCols.length, offHeads: offHeads.slice(0, 6).map((c) => c.head), figures: figures.length, tabularShare, kpiMax: figures.length ? Math.max(...figures.map((f) => f.size)) : null },
     rows: rows.length ? { count: rows.length, median: rows.sort((a, b) => a - b)[Math.floor(rows.length / 2)] } : null,
     chartHues: hues.size,
     placeholders,

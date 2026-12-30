@@ -509,7 +509,9 @@ House rule, from testing; the study has none. People down the left on a fixed 16
 
 - **Numbers right-aligned**, in tabular figures or a monospace. Every left-aligned numeric column and
   every column of proportional digits in the study is flagged (durations "00:00:12" and "00:00:04"
-  that jitter, cents that drift).
+  that jitter, cents that drift). `inspect.mjs --app` names each column that misses (`numeric-align`), judged from where the
+  digits are drawn, since a cell set to the right can hold a stacked child that starts on the left. Phone numbers,
+  postcodes, codes and dates are not amounts, so it leaves them out.
 - **Fixed decimals per metric**: money 2, percentages 1 or 2, counts none. Thousands separators
   everywhere ("$16,531.54"); abbreviate only in a capacity line ("12.7k of 20.0k"). A sign on every
   change ("-$0.09", "+10,100 (+0.20%)"). No space after the currency sign (one screen's "$ 89.00"

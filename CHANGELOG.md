@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.622.31
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**`/uiux`'s design check now catches a column of numbers sitting on the left of a table.** Prices, counts and percentages belong on the right so the digits line up. The check used to look at the whole page at once and did not read "RM 12.50" as a number, so a price column on the left passed. It now judges each column, names the ones to fix, and also warns when the header sits on the left over figures on the right. Phone numbers, postcodes, order numbers and dates are left alone (Malay headers such as "Poskod" too), where some of them used to raise a false alarm.
+
+Amounts written with RM or another currency code now also count in the checks for equal-width digits and for oversized figures, so a screen that passed before may show a new warning.
+
 ## 1.622.30
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
