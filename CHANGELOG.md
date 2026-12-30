@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.622.32
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**`/stills` now shows people what to click when the picture is for someone who has to do something.** Asked to show two choices, it could picture only the result of each one. It now plans the screens in order with the button to press ringed, starting with where to find the page, and keeps each picture short enough to open in a chat by putting shared steps in their own picture. Hero images, share cards and feature art are made as before.
+
 ## 1.622.31
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
