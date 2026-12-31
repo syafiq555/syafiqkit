@@ -106,7 +106,7 @@ Check a link in the draft the way the recipient will open it. A file the session
 
 ## Syntax
 
-`*bold*`, `_italic_`, `~strike~` and links are the same on WhatsApp and in Chat's composer. A draft headed for a Chat send tool follows its Markdown instead: open `references/structured-messages.md#chat-send-markdown` first, and quote the earlier message a Chat reply answers. Bullets differ: `* ` in Chat's composer, `- ` on WhatsApp, where a line opening with `*` reads as Chat syntax (📖 `references/incidents.md#whatsapp-bullets`).
+`*bold*`, `_italic_`, `~strike~` and links are the same on WhatsApp and in Chat's composer. A draft headed for a Chat send tool follows its Markdown instead: open `references/structured-messages.md#chat-send-markdown` first, and quote the earlier message a Chat reply answers. Bullets differ: `* ` in Chat's composer, `- ` on WhatsApp, where a line opening with `*` reads as Chat syntax (📖 `references/incidents.md#whatsapp-bullets`). Every line of a WhatsApp `> ` quote carries text, since an empty one shows as a bare `>`, so a quoted message goes in with its blank lines removed.
 
 A draft for the WhatsApp send tool (`message_send`) goes out as written, as one bubble in the syntax above, and one asking about their photo, list or figure quotes it (`quote`), even when newest, the quote standing in for a greeting or "about X" (📖 `references/incidents.md#quote-not-lead-in`). A file goes in its own send, draft as caption; a `message_edit` replacement changes only what needs fixing. Length limit and picture order: 📖 `references/structured-messages.md#whatsapp-send`.
 

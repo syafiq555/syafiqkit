@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.632.3
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session. Nothing to regenerate.
+
+**A quoted message on WhatsApp keeps its quote bar.** `/casual-message` drops the blank lines inside a quote, which otherwise show as a lone `>`.
+
 ## 1.632.2
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session. Nothing to regenerate.
