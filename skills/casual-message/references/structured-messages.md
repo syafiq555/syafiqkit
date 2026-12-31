@@ -46,6 +46,8 @@ A decision-maker who isn't in the work day to day may not remember the feature t
 
 **A reply whose body is figures per case (several scenarios, options or plans, each with several figures of its own) takes a bold label per case with one `- ` line per figure, even as a thread reply to one person,** since figures packed into one comma line are hard to follow. Keep the sender's voice for the lead line and a closing bottom line (📖 `incidents.md#cost-simulation-lines`). Three or more draft lines that each pack several figures separated by commas have missed this.
 
+**To a client who has to choose between rules or agree to one, those figures come with a picture, made and shown with the draft without being asked,** since comparing amounts across cases from lines of text is slow, and the sender otherwise asks for the picture after the text has gone (📖 `incidents.md#figures-picture`). It lays the cases side by side with who gets and who pays what, uses the message's own figures, and carries the company logo where the project's instructions ask for it on client files. Open it and check each figure against the text before it goes, with the text first and the picture right after it. One or two figures stay as text.
+
 ## Estimates, earlier version and work split {#estimates-and-split}
 
 **Estimates stay estimates.** Name the assumptions they rest on (inputs arriving on time, an external system behaving as documented) and say when they will firm up. How confident to sound is the sender's to add, not yours. Keep an outside party's deadline apart from the internal target: different numbers, different owners.

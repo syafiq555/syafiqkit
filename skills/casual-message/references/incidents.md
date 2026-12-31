@@ -78,6 +78,12 @@ Backs: structured-messages.md#figures-per-case.
 
 Measured 23/11/2026: a cost-simulation reply to the CEO (four storage sizes, each with monthly cost, yearly cost, packs, income and net) went out as casual lines and came back "use gchat-format, abit hard to understand"; edited in place as one labelled block per size, it was accepted.
 
+### Rule with figures sent without its picture {#figures-picture}
+
+Backs: structured-messages.md#figures-per-case.
+
+Measured 31/12/2026: a client was sent who pays for points at three shops on two kinds of day, as text, and the sender asked for a diagram of it; the same afternoon the changed rule went out as text again and the sender asked again ("can construct picture too and send").
+
 ### Anniversary wish built from categories {#anniversary-categories}
 
 Backs: structured-messages.md#heartfelt-partner-family.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.629.1
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session. Nothing to regenerate.
+
+**`/casual-message` makes a picture when a client has to choose between rules with figures.** When a message sets out who gets and who pays what in several cases, the draft now comes with a picture of the cases side by side, checked against the text, without you asking for it. A message with one or two figures stays as text. Wording only.
+
 ## 1.629.0
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session. Nothing to regenerate.
