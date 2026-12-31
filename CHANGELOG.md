@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.626.0
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**Notes saved with `/learn` are now used without being asked for.** When a session starts, Claude is told to check your notes for the kind of work at hand before giving it to you: a price, a reply, a script, a screen, or a code or bug approach, even when you only asked it to "check" a chat. It works with or without a skill. If you have no notes, nothing changes.
+
 ## 1.625.3
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

@@ -8,7 +8,7 @@ A refresh, re-record or improvement starts from the brief, not from a patch to t
 
 ## Starting points {#research}
 
-Start with the user's `learn` notes, if any: `grep -iwE 'motion-technique|film|video|promo|launch|explainer' ~/.claude/knowledge/INDEX.md`, open up to 5 that fit (`sources/<creator>/<id>.md`), and name what you borrowed, as seen in that creator's reel, in the brief and reply. Then an agent brings back how strong teams make this kind of film, a URL per claim; without web access it uses known examples and says so.
+Start with the user's `learn` notes, if any: `grep -iwE 'motion-technique|film|video|promo|launch|explainer' ~/.claude/knowledge/INDEX.md`, then grep it again for the film's own job (hook, script, post, publish, retention, price) and open up to 5 that fit (`sources/<creator>/<id>.md`), and name what you borrowed, as seen in that creator's reel, in the brief and reply. Then an agent brings back how strong teams make this kind of film, a URL per claim; without web access it uses known examples and says so.
 
 An earlier film for the client shows what worked, not the structure to reuse.
 

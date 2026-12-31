@@ -1,11 +1,11 @@
 <!--LLM-CONTEXT
-Status: ✅ 1.578.12 shipped (09/12/2026); 1.578.76 makes the gate topic-free, reading the index Subjects line on demand (12/12/2026); 97 notes from three feeds and one research note; ✅ 1.580.4 (13/12/2026): film studios are filed too and `motion-clip` reads the store; 174 notes indexed (27/12/2026)
+Status: ✅ 1.578.12 shipped (09/12/2026); 1.578.76 makes the gate topic-free, reading the index Subjects line on demand (12/12/2026); 97 notes from three feeds and one research note; ✅ 1.580.4 (13/12/2026): film studios are filed too and `motion-clip` reads the store; 174 notes indexed (27/12/2026); ✅ 1.626.0 (31/12/2026) the store is opened by the kind of work, not only how-to questions
 Domain: plugin-maintenance / knowledge-store; not here: a designer's feed feeding uiux's redesign recipe → external-guidance
 Gotchas (critical; full list in ## Gotchas below):
   - Agent fact-check verdicts are snippet-level leads: 3 of 5 hand-checked DIFFERS were wrong (09/12 and 11/12/2026)
   - This repo is public and a push cannot be taken back, so the store's third-party content stays in `~/.claude/knowledge/` (unenforced: no hook in `.githooks` checks for it)
 Related: tasks/plugin-maintenance/external-guidance/current.md (learn-designer, the sibling feed skill); tasks/plugin-maintenance/doc-routing/current.md (how read-summary finds docs)
-Last updated: 2026-12-27
+Last updated: 2026-12-31
 -->
 
 # syafiqkit: knowledge store for creator feeds
@@ -14,13 +14,13 @@ Last updated: 2026-12-27
 
 **Next action**: none owed; open items are in Next Steps.
 **Current state**: 174 notes indexed (27/12/2026), of which 33 on short-video openings and AI animation craft (@viralish, @tudormorari.ai) also feed three skills (`motion-clip/current.md`, D-short-video-reference). Also included: @zeeuiux (9 notes on brand ideas, launch films, prompting and pricing; the designs went to the recipe), film studios, two interface design tips (@ux.kia: fonts by use, words for motion), and three `motion-technique` notes from one creator's reels (@withian.t; filed from a single shared reel link, a feed of one; 20/12/2026).
-**Success looks like**: a later session asked about margins or a free replacement reads the index unprompted, quotes figures as the creator's claims, and skips the store for how a project's own code or setup works.
+**Success looks like**: a later session about to hand over a price, a reply, a script, a screen or a tool choice reads the fitting note unprompted, whatever words the request used, and quotes figures as the creator's claims.
 **Blocked**: nothing blocked.
 **Gotchas**: agent verdicts are leads, not proof; the whisper `small` model misspells company names, so the caption's spelling wins.
 
 ## Overview
 
-`learn-feed` turns a creator's feed (a film studio's included, a UI designer's not) into one note per post (a principle, one example, one claim to check) under `~/.claude/knowledge/sources/<creator>/`, plus `INDEX.md`, a one-line-per-note index with the gate rules at its top. `read-summary` greps the index only when a question's subject matches; `motion-clip` greps it for film techniques before writing a film's story.
+`learn-feed` turns a creator's feed (a film studio's included, a UI designer's not) into one note per post (a principle, one example, one claim to check) under `~/.claude/knowledge/sources/<creator>/`, plus `INDEX.md`, a one-line-per-note index with the gate rules at its top. A session searches the index for the kind of work before handing it over (📖 `skills/_shared/references/knowledge-notes.md`); `video` greps it for film techniques before writing a film's story.
 
 ## Key Technical Decisions
 
@@ -31,7 +31,8 @@ Last updated: 2026-12-27
 | A note keeps the principle plus ONE example and at most one claim to check, never every figure (user, 09/12/2026) | The goal is how to think about a situation; a table of numbers goes stale and buries the idea. A post that is only a news figure is not filed. The 54 first notes were rewritten this way (53 kept, 1 removed), 27% smaller overall and 40% smaller outside the unchanged verdict lists |
 | Each note carries `use_when`, `as_of`, `source_kind`, `verification`, `status` | Provenance and a relevance line are what a later reader needs to decide whether and how far to trust a note |
 | Gate: on-demand reading of the index's `Subjects:` line. Two places name the moment: one inline bullet in `read-summary`'s Reading Order (any how-to, choose, price or design question), and a `## Knowledge Store` section near the top of the user's global `CLAUDE.md` that fires outside a project (Syafiq, 12/12/2026). No question kinds are listed anywhere. | A short pointer to a reference failed 3 of 3 fresh runs. The bullet naming the moment (before WebSearch or memory) worked. A list of question kinds had to be widened per feed (11/12/2026: the 30 developer-tool notes were unreachable until it was), and a plain logo question never opened the store at all. Headless `claude -p --model haiku` (3 how-to questions and 2 controls, 2 runs each, 12/12/2026): before, 0 of 6 opened the store. With the global bullet as a list item deep in `~/.claude/CLAUDE.md` (line 108 of 195), 13 of 18 did (runs of 6, 5 and 2; misses went straight to WebSearch). Moved to its own `## Knowledge Store` section near the top as "your first tool call is...", 12 of 12 did, and 7 of 8 controls skipped it (a recipe question once opened it). A temporary new topic added only to `Subjects:` plus one note was found. A SessionStart hook also scored 7 of 7 and was dropped: Syafiq prefers CLAUDE.md, so where a rule sits in that file is the lever. |
-| The store may answer tool and process questions, never how a project's own code, deploys or screens work now (user chose widening, 11/12/2026) | The earlier header rule ("never for code, deploys, UI") blocked the developer notes |
+| Code and bug work search the store too, for a tool or approach choice (Syafiq, 31/12/2026: "we never know i might also learn from creators"). A note still says nothing about how a project's own code or deploys work now | The earlier rule kept the store out of code work |
+| 31/12/2026, widens the Gate row above: search by the kind of work, once it is known, in any session. Told by the global `CLAUDE.md` and, for colleagues, a SessionStart line printed only where the index exists. A per-message `UserPromptSubmit` reminder was built, tested and removed (Syafiq) | Audit of 324 `read-summary` runs since 09/12: 34 searched; of 290 that did not, Haiku judged 28 had a fitting note (leads, not checked one by one), 14 of those asks starting "check". Replays of 6 invented work cases opened a fitting note in 4 to 5 per run, with or without the reminder; bug-fix and meeting-time controls opened none. Not in `RULESET.md`: it loads for users with no notes |
 | A URL inside a note is not a page the session saw | A test answer cited a note's old agent-checked URL as its own source |
 | `Check later` is the one claim the Example's figure rests on (or a real-world input to a modelled one); the agent verdict list keeps only that line; a model note's Principle ends with one sentence naming the calculation's shape (user, 09/12/2026) | The earlier shape verified a side fact, left 77 verdicts describing claims the note no longer states, and lost the recipe a session needs to rebuild a break-even. Notes with no matching claim say `- none (no claim checked behind the example)` and carry no verdict list. Notes shrank from 2,776 to 1,405 bytes on average |
 | Index plus one note per post, grep over embeddings, provenance fields on every note | Researched 09/12/2026 by Haiku agents, pages read by them, not re-opened by me: Claude Code's memory is an index of one-liners with topic files read on demand ([docs](https://code.claude.com/docs/en/memory)); its team found agentic search beat vector RAG, with stale indexes the cost of embeddings ([Pragmatic Engineer](https://newsletter.pragmaticengineer.com/p/building-claude-code-with-boris-cherny), [Cline](https://cline.bot/blog/why-cline-doesnt-index-your-codebase-and-why-thats-a-good-thing)); Cursor kept embeddings at codebase scale ([Cursor](https://cursor.com/blog/semsearch)); source, creator, published and captured dates on a note follow the Reel2MD plugin ([listing](https://community.obsidian.md/plugins/reel-to-md)); separating source-backed facts from inference follows a second-brain write-up ([Towards AI](https://pub.towardsai.net/claude-second-brain-build-a-memory-that-can-prove-what-it-knows-2a3f9d2d203a)); the collector's fallacy is the failure to avoid ([zettelkasten.de](https://www.zettelkasten.de/posts/collectors-fallacy)) |
@@ -59,6 +60,9 @@ Last updated: 2026-12-27
 - [ ] The headless `motion-clip` run that found the notes ran before the sentence was shortened and the skill refreshed (13/12/2026); re-run it on the next film request or before relying on it
 
 ### Retrieval and answer quality
+- [ ] Re-count real use around 07/01/2027 (`~/.claude/scripts/knowledge-usage.py`, baseline 34 of 324); if notes are still missed, add the per-message reminder. Single-turn replays cannot show whether a long session forgets the start text
+- [ ] An itemised-quote request still searches the client's product name, not pricing words (missed in every replay)
+- [ ] Forked sessions and agents a session starts get no start text
 - [ ] A consumer-phrased money question ("how much of a beer is tax") bypassed the store twice; widen the `read-summary` bullet's trigger only if it recurs
 - [ ] Tool answers rarely show what a note added beyond a web search (fresh judge 7/10, 11/12/2026): have the answer apply the note's principle or say it added nothing
 

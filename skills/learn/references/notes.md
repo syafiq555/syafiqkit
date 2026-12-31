@@ -1,6 +1,6 @@
 # A feed into the knowledge store {#notes}
 
-A later session should use the store without being told to: `~/.claude/knowledge/INDEX.md` plus one note per post under `sources/<creator>/`. `read-summary` opens the index only when a question's subject matches (its Reading Order says when), so a note earns its place by naming the decision it helps (`use_when`), and a feed with nothing decision-grade ends the run with that finding. Step numbers below are those of `../SKILL.md`.
+A later session should use the store without being told to: `~/.claude/knowledge/INDEX.md` plus one note per post under `sources/<creator>/`. A session opens the index only when the work at hand matches a subject (📖 `../../_shared/references/knowledge-notes.md`), so a note earns its place by naming the decision it helps (`use_when`), and a feed with nothing decision-grade ends the run with that finding. Step numbers below are those of `../SKILL.md`.
 
 ## Sorting and size (steps 1 to 4) {#sort}
 

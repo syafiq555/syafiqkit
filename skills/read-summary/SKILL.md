@@ -46,7 +46,7 @@ Follow every pointer whose trigger names your question's subject or your next wo
 - CLAUDE.md files auto-load additively by directory, but a folder's loads only once you read a file under it, and refreshes move rules into folder files on purpose. Before answering or acting on an area you haven't opened a file in, `Read` that folder's `CLAUDE.md` and follow the root's 📖 pointers into it. `.claude/rules/*.md` loads every session. Check `/context` for what loaded.
 - Other repos' `CLAUDE.md`/`CLAUDE.local.md`; `~/.claude/notes/` for people, money.
 - **Recorded calls** (a recorder tool such as `insighter`, found by `ToolSearch`, or meeting notes): for design work or a build others have a say in (not a one-line fix), and for what was said, wanted or agreed, search them: name first, then screen words by that day. **The final reply carries `Calls: [what they held, or nothing found]`**, or the user takes the search as never run (📖 `../_shared/references/recorded-calls.md`).
-- A question about how to do, choose, price or design something, or a script, post or video to make: `grep -m1 '^Subjects:' ~/.claude/knowledge/INDEX.md 2>/dev/null` before WebSearch or memory; a fitting subject opens 📖 `references/branches.md#knowledge-store`.
+- A question about how to do, choose, price or design something, or a script, post or video: `grep -m1 '^Subjects:' ~/.claude/knowledge/INDEX.md 2>/dev/null` before WebSearch or memory; a fit opens 📖 `../_shared/references/knowledge-notes.md`.
 
 Grep misses companion pointers, so follow them; `ls` a broken path, since it reads as a missing fact.
 

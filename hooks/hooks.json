@@ -1,5 +1,5 @@
 {
-  "description": "Injects syafiqkit's output-style ruleset at session start, reminds Claude to run all three design skills when a message names them, asks for the design-intake Goal line first on any design, still or motion message, and loads the syafiqkit menu mod.",
+  "description": "Injects syafiqkit's output-style ruleset at session start, reminds Claude to run all three design skills when a message names them, asks for the design-intake Goal line first on any design, still or motion message, tells a session about the user's saved notes where they exist, and loads the syafiqkit menu mod.",
   "modules": ["./src/mod.js"],
   "hooks": {
     "UserPromptSubmit": [
@@ -27,6 +27,11 @@
             "command": "if [ -f \"$CLAUDE_PLUGIN_ROOT/hooks/RULESET.md\" ]; then /bin/cat \"$CLAUDE_PLUGIN_ROOT/hooks/RULESET.md\"; else echo 'The syafiqkit files this session loaded from are gone, usually because the plugin was updated while the session was open, so its skills and output-style rules are missing here. Tell the user once: restart this session (or start a new one) to get them back.'; fi",
             "timeout": 5,
             "statusMessage": "Loading syafiqkit output style..."
+          },
+          {
+            "type": "command",
+            "command": "[ -f \"$HOME/.claude/knowledge/INDEX.md\" ] || exit 0; echo \"Saved notes: in any session, before advice, a price, a reply or chase list, a script, a screen, or a tool or code approach, grep -iw ~/.claude/knowledge/INDEX.md for the kind of work (pricing, offer, follow up, hook), not the product named, and open the notes that fit; silent if none. Judge the kind by what the work turned out to be. Rules: $CLAUDE_PLUGIN_ROOT/skills/_shared/references/knowledge-notes.md\"",
+            "timeout": 5
           }
         ]
       },

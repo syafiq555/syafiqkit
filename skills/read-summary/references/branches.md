@@ -18,16 +18,6 @@ A "gap" is often a documented exclusion: read `PRD.md` before reporting one, `AR
 
 A document the work rests on (contract, spec, invoice, signed form, etc.) that exists only as a PDF, scan, photo or screenshot gets a `doc-to-md` copy (OCR; scanned pages kept as pictures) before it is quoted. `pdftotext` on a scan returns blank with no error, so check the copy for empty pages. A bug screenshot or glanced page needs no copy.
 
-## The knowledge store {#knowledge-store}
-
-The index (`~/.claude/knowledge/INDEX.md`, built by `learn`) holds one line per note: `as_of | creator/id | status | type | title | use_when | [topics]`; the note is `sources/<creator>/<id>.md`. `grep -iw` the question's nouns against it (matching lines only; a noun that is part of a creator's folder name matches all their lines), open at most 5 notes (most nouns matched, newest on ties) and read each Principle and Example.
-
-- A figure is the creator's claim: quote it "per <creator>, as of <date>"; a decision (price, quote, go/no-go, adopting a tool) re-checks the primary source first.
-- The `Checked` list is an agent's snippet-level lead (3 of 5 hand-checked disagreements were wrong), so it upgrades nothing. A URL in a note is not a page you saw: cite it once opened, else leave it out and say "per <creator>".
-- A film note (`-technique` type) is what a session saw, not the creator's claim or always their work, so the wording is "seen in <creator>'s reel". It does not age like a figure.
-- Other notes over 90 days old by `as_of` are leads (over 12 months, say so). A figure found wrong at its primary source gets `status: needs-recheck`; rerun `learn`'s `scripts/build-index.py` to index it. `needs-recheck` or `superseded` notes stay leads.
-- Subjects fits but no note answers: one line saying so, then WebSearch or memory; a miss is not a finding about the topic.
-
 ## Investigation details {#investigation}
 
 Video soundtrack: reuse an installed speech-to-text model, such as `~/.local/share/motion-clip/venv/bin/mlx_whisper` (not on PATH, so `which` misses it; 29/11/2026: a second copy was built in `/tmp`). Several voice notes: `setup-tools`' `scripts/transcribe-voice-notes.sh`, one transcript per note.
