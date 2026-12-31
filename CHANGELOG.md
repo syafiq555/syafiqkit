@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.625.2
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**A deck from `/explainer-deck` that proposes something now starts with an introduction.** The first slide after the title says what the audience asked for, what was done about it and what today covers. Findings come next, and the suggestion after them.
+
+- The outline you approve shows this order, so say so there if you want the suggestion first.
+- **A title slide's tagline** takes its colour from `heroBig` in the theme; unset, it is light blue. The spec guide now says so.
+
+Decks already made stay as they are.
+
 ## 1.625.1
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
