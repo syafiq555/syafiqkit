@@ -44,6 +44,10 @@ What comes back is any rejected alternative, quoted wording, measured figure or 
 
 The literal-span check is 📖 `../../unhobble-instructions/references/verifying.md`. Accept a result when its report lists every survivor with its reason, enforcement or `reason unknown` label, no literal is lost and the count dropped. Where the list or a label is missing or a literal is lost, send it back with those lines named. A count that did not drop goes back once with its survivors named, and then stands when each survivor has a fate (`process-details.md#deep-pass-3-brief`) or a `reason unknown` label. Take the labelled ones to the user. A manager decides the same way, so put this in its brief too.
 
+## Word diff of outward-acting rules (step 8) {#word-diff}
+
+A reword can reverse a rule while every gate passes (31/12/2026: "quote none as settled" became "quote these as open"). So where a file's rules make something leave the machine or act in a way that can't be undone, the caller reads its whole word diff before installing (`git diff --no-index --word-diff`). Each reversed line goes back to its original wording and the diff is read again; a file with many goes back to Pass 3 on `sonnet` from the step 7 copy.
+
 ## Body against description (step 8) {#body-against-description}
 
 27/10/2026: a pass made `condense`'s body ask before a split its description calls automatic, and no byte, pointer or anchor check saw it.
