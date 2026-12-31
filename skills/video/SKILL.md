@@ -14,7 +14,7 @@ description: >
 |---|---|
 | A film of real screens, drawn UI, photos or type | The screen film, §0 to §6 below |
 | A wholly AI-generated animated short ("full animation" like a reference, story explainer, cartoon series), which AI video tool, or what one video costs | 📖 `references/ai-film.md`, before the first tool call after step 0. Generations cost credits or money, so pictures are approved before any video credit |
-| Manoeuvres that must move exactly, and animated stills or AI clips laid over them (a wholly AI-generated film takes the row above) | 📖 `references/exact-motion-restyle.md` |
+| Manoeuvres that must move exactly, and animated stills or AI clips laid over them (a wholly AI-generated film takes the row above); a film cut to a voice, or a line or shot to change in one already finished (§ voice-patch) | 📖 `references/exact-motion-restyle.md` |
 | A Blender shot that looks like a toy, or that the user asks to look real without AI (only on request: about half an hour to render 6 seconds) | 📖 `../stills/references/blender-3d.md#realistic-scene`, read before giving a plan or a time |
 | Captions, stickers or titles over their own footage | Every render here is an opaque full frame: say so first, then 📖 `references/overlay-on-footage.md` |
 

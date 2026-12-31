@@ -52,7 +52,7 @@ PANEL = pathlib.Path(sys.argv[1]).resolve()
 PLAN = pathlib.Path(sys.argv[2]).resolve()
 OUT = pathlib.Path(sys.argv[3]).resolve()
 CFG = json.loads(PANEL.read_text())
-FPS = CFG.get("fps", 30)
+FPS = CFG.get("fps") or json.loads(PLAN.read_text()).get("fps", 30)
 W, H = CFG.get("size", [1080, 1920])
 X0, Y0, X1, Y1 = CFG.get("box", [60, 1170, 1020, 1500])
 K = (X1 - X0) / 960
@@ -235,8 +235,8 @@ def main():
             rings.append((cut["end"] - r["last"], cut["end"], r["xy"], r.get("text", "")))
     keys.sort(key=lambda k: k[0])
     frames = sorted(OUT.glob("f_*.jpg"))
-    for i, f in enumerate(frames):
-        t = i / FPS
+    for f in frames:
+        t = int(f.stem[2:]) / FPS
         show = any(a <= t < b for a, b in spans)
         active = [r for r in rings if r[0] <= t < r[1]]
         if not show and not active:

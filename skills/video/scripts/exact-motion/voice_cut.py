@@ -2,6 +2,7 @@
 
   python3 voice_cut.py plan.json OUT_DIR              # all frames into OUT_DIR, plus OUT_DIR/timeline.json
   ONLY=1.0,15.5 python3 voice_cut.py plan.json OUT_DIR   # check stills at those seconds only
+  SHOTS=5,6 python3 voice_cut.py plan.json PATCH_DIR     # those shots' frames only (counted from 0), into an empty folder
   The full pipeline (word timings, sound, mux, verify) is in references/exact-motion-restyle.md § Cutting to a voice-over;
   voice_cut.example.json beside this script is a starter plan.
 
@@ -130,7 +131,7 @@ def frames_of(clip):
                 part.mkdir(parents=True)
                 (part / "source.txt").write_text(os.path.abspath(src), encoding="utf-8")
                 subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-i", str(src), "-vf", f"fps={FPS}",
-                                "-q:v", "3", str(part / "%05d.jpg")], check=True)
+                                "-q:v", "3", str(part).replace("%", "%%") + "/%05d.jpg"], check=True)
                 part.rename(cache)
                 drop_superseded(src, st)
             fs = sorted(glob.glob(str(cache / "*.jpg")))
@@ -183,12 +184,31 @@ def source(shot):
     return still_source(shot, shot.get("zoom", [1.0, 1.12]))
 
 
+PATCHING = "SHOTS" in os.environ
+
+
+def picked_shots():
+    if not PATCHING:
+        return set(range(len(P["shots"])))
+    raw = os.environ["SHOTS"]
+    if os.environ.get("ONLY"):
+        sys.exit("set SHOTS or ONLY, not both")
+    try:
+        picked = {int(x) for x in raw.split(",")}
+    except ValueError:
+        sys.exit(f"SHOTS takes shot numbers such as 5,6, not {raw!r}")
+    if not picked <= set(range(len(P["shots"]))):
+        sys.exit(f"SHOTS={raw}: this plan's shots run from 0 to {len(P['shots']) - 1}")
+    return picked
+
+
+PICKED = picked_shots()
 shots = []
 after = 0.0
 for i, s in enumerate(P["shots"]):
     start = 0.0 if i == 0 else find(s["at"], after) - 0.08
     bstart = find(s["banner_at"], start) if s.get("banner_at") else start
-    shots.append({**s, "start": start, "bstart": bstart, "src": source(s)})
+    shots.append({**s, "start": start, "bstart": bstart, "src": source(s) if i in PICKED else None})
     after = start + 0.1
 for i, s in enumerate(shots):
     s["end"] = shots[i + 1]["start"] if i + 1 < len(shots) else DUR
@@ -199,7 +219,7 @@ SPEED_MIN, SPEED_MAX = 0.67, 1.5
 def check_speeds():
     bad = 0
     for i, s in enumerate(shots):
-        if "clip" not in s:
+        if "clip" not in s or i not in PICKED:
             continue
         fs = frames_of(s["clip"])
         a, b = s.get("from", 0.0), s.get("to", (len(fs) - 1) / FPS)
@@ -212,7 +232,7 @@ def check_speeds():
         hint = f"; suggest to={a + length:.2f}" if fits else "; file too short for a window this long, pick another clip or from"
         print(f"speed warning: shot {i} at {s['at']!r} clip {s['clip']} window {a:.2f}-{b:.2f} ({window:.2f}s) "
               f"shot {length:.2f}s plays {speed:.2f}x{hint}", file=sys.stderr)
-    print(f"speed check: {bad} of {sum('clip' in s for s in shots)} clip shots outside {SPEED_MIN} to {SPEED_MAX}x", file=sys.stderr)
+    print(f"speed check: {bad} of {sum('clip' in shots[i] for i in PICKED)} clip shots outside {SPEED_MIN} to {SPEED_MAX}x", file=sys.stderr)
     if bad and (P.get("strict_speed") or os.environ.get("STRICT_SPEED") == "1"):
         sys.exit(f"strict speed: {bad} shot(s) stretched past {SPEED_MIN} to {SPEED_MAX}x; fix the windows or unset strict_speed / STRICT_SPEED")
 
@@ -353,8 +373,17 @@ def subtitle(im, t, sy):
             break
 
 
+def shot_at(t):
+    return next((i for i, s in enumerate(shots) if s["start"] <= t < s["end"]), len(shots) - 1)
+
+
+def frame_path(n):
+    return OUT / f"f_{n:05d}.jpg"
+
+
 def render(t):
-    i, s = next(((i, s) for i, s in enumerate(shots) if s["start"] <= t < s["end"]), (len(shots) - 1, shots[-1]))
+    i = shot_at(t)
+    s = shots[i]
     p = max(0.0, min(0.999, (t - s["start"]) / (s["end"] - s["start"])))
     im = tint_and_flash(s["src"](p), s, t)
     if LOGO and t < VOICE_END + 0.3:
@@ -374,11 +403,16 @@ def render(t):
 
 
 if __name__ == "__main__":
+    owner = [shot_at(n / FPS) for n in range(int(DUR * FPS))]
+    numbers = [n for n, i in enumerate(owner) if i in PICKED]
+    if PATCHING and set(OUT.glob("f_*.jpg")) - {frame_path(n) for n in numbers}:
+        sys.exit(f"{OUT} holds frames of other shots: give SHOTS an empty folder")
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "timeline.json").write_text(json.dumps({
-        "duration": DUR, "voice_end": VOICE_END,
-        "cuts": [{"start": round(s["start"], 4), "end": round(s["end"], 4), "at": s["at"], "banner": s.get("banner"),
-                  "banner_start": round(s["bstart"], 4), "red": s.get("banner") in RED} for s in shots]}, indent=1))
+        "duration": DUR, "voice_end": VOICE_END, "fps": FPS,
+        "cuts": [{"start": round(s["start"], 4), "end": round(s["end"], 4),
+                  "first_frame": sum(o < i for o in owner), "at": s["at"], "banner": s.get("banner"),
+                  "banner_start": round(s["bstart"], 4), "red": s.get("banner") in RED} for i, s in enumerate(shots)]}, indent=1))
     only = os.environ.get("ONLY")
     if only:
         for t in map(float, only.split(",")):
@@ -386,7 +420,6 @@ if __name__ == "__main__":
         sys.exit()
     for old in OUT.glob("f_*.jpg"):
         old.unlink()
-    n = int(DUR * FPS)
-    for i in range(n):
-        render(i / FPS).save(OUT / f"f_{i:05d}.jpg", quality=88)
-    print("frames", n, "duration", DUR)
+    for n in numbers:
+        render(n / FPS).save(frame_path(n), quality=88)
+    print("frames", len(numbers), "duration", DUR)

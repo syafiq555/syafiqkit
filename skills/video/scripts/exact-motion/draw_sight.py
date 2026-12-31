@@ -22,9 +22,10 @@ from PIL import Image, ImageDraw
 spec_path, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
 spec = json.loads(spec_path.read_text())
 color = tuple(spec.get("color", [255, 196, 0]))
-cuts = {c["at"]: c for c in json.loads((out / "timeline.json").read_text())["cuts"]}
-frames = sorted(out.glob("f_*.jpg"))
-fps = 30
+timeline = json.loads((out / "timeline.json").read_text())
+cuts = {c["at"]: c for c in timeline["cuts"]}
+frames = {int(f.stem[2:]): f for f in out.glob("f_*.jpg")}
+fps = timeline.get("fps", 30)
 
 
 def ease(u):
@@ -42,9 +43,9 @@ for shot in spec["shots"]:
     start, end = cut["start"], cut["end"]
     on = start + (shot.get("on") or 0.0)
     off = start + shot["off"] if shot.get("off") is not None else end
-    for i in range(int(start * fps), min(len(frames), int(end * fps) + 1)):
+    for i in range(int(start * fps), int(end * fps) + 1):
         t = i / fps
-        if not (on <= t < off):
+        if i not in frames or not (on <= t < off):
             continue
         alpha = ease((t - on) / 0.3) * ease((off - t) / 0.3)
         p = (t - start) / (end - start)

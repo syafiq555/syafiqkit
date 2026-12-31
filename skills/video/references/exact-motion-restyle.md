@@ -124,12 +124,25 @@ ffmpeg -framerate <the plan's fps, 30 by default> -i out/f_%05d.jpg -i score.wav
 
 The cues give a whoosh per cut, a chime per banner, an alert per red banner, and the voice ducking the music. It is done when frames from the finished file look right and it sounds right; the share copy and cover follow the main skill's step 6. `render.mjs verify` reads an engine story, so it does not apply here.
 
-**Changing a line or two in a finished film is a patch, not a rebuild.** Used 21/12/2026 to replace two shots and two lines in a 93 s film:
+### Changing a line or shot in a finished film {#voice-patch}
 
-1. Only the new lines are recorded, with the script before and after them passed as ElevenLabs `previous_text` and `next_text`, and the same voice, model and speed change as the original. They splice into the voice file inside the silences either side, and the later word times shift by the difference.
-2. `voice_cues.py` and `score.py` run again on the new timeline, so later sounds move with the voice.
-3. Only the changed shots render. `voice_cut.py` unpacks every clip in the plan when it starts, even with `ONLY=`, and long 4K sources take minutes, so it gets a plan copy whose other shots point at any still.
-4. Old film, new frames and old film join by frame number, and the patch is done when the three frames either side of each join are clean: one leftover frame of the old shot showed there as a flash.
+This is a patch, not a rebuild: only the changed shots render, and the old film supplies the rest. The hand-made version of it replaced two shots and two lines in a 93 s film on 21/12/2026.
+
+1. Copy the film's `out/timeline.json` to `film-timeline.json` first, since the join needs the old timing and any later run into `out` overwrites it.
+2. **Only when words change**: record just that line, with the script before and after it sent as ElevenLabs' `previous_text` and `next_text`, and the voice, model and speed of the original. `ffmpeg -i voice.mp3 -af silencedetect=n=-35dB:d=0.15 -f null -` prints the silences; pick a second inside the one before the old line (`S`) and the one after it (`E`). Transcribe `line.mp3` alone with the command in § Cutting to a voice-over, item 1, with `line.mp3` and `line-words.json` as its two file names, then:
+
+```
+python3 $SK/exact-motion/splice_line.py voice.mp3 words.json line.mp3 line-words.json S E new
+```
+
+   `new/` gets the voice and its words, with every other word's timing kept; the plan's `words` then points at `new/words.json`. Transcribing the whole voice again moved cuts by up to 8 frames on a real film (31/12/2026), and the join refuses that. Where the new wording changes a phrase the plan, `panel.json` or `sight.json` looks up, write it as `new|old` there (`sight.json` copies the plan's `at` exactly).
+3. `SHOTS=5,6 python3 $SK/exact-motion/voice_cut.py plan.json patch` renders shots 5 and 6 (counted from 0 in the plan's order) into the empty folder `patch`. A line belongs to the shot whose phrase comes at or just before it, and to the next one too when it runs over the cut. A speed warning means the longer line stretched the clip: set its `to` as suggested and run again. A film with a panel or sight-line gets it on the patch too: `controls_panel.py panel.json plan.json patch`, `draw_sight.py sight.json patch`.
+4. Make the whole film's `score.wav` again with the first four commands of § Cutting to a voice-over, item 4, reading `patch/timeline.json` in place of `out/timeline.json` and the new voice in place of `voice.mp3`. With no words changed and no timing moved, the film's existing `score.wav` still fits.
+5. `python3 $SK/exact-motion/join_patch.py film.mp4 film-timeline.json patch score.wav film-patched.mp4` works out the join points and writes the new film. It stops and names a shot that changed by more than one frame without being re-rendered.
+
+The patch is done when the pictures in `patch/joins` (three frames either side of each join) are clean, since one leftover frame of the old shot shows as a flash, and the film sounds right through each splice.
+
+**A second patch starts from the patched film**: `film-patched.mp4` is now the film, `patch/timeline.json` is its `film-timeline.json`, `new/voice.mp3` and `new/words.json` are its voice and words, and the next line and shots go into new folders.
 
 Measured on one film, a 77 s Malay explainer (27 shots, 13/12/2026): swapping the voice moved all 27 cuts with no plan edits.
 

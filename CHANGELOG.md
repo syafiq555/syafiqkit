@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.630.0
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session. Nothing to regenerate.
+
+**Changing a line or shot in a finished narrated film from `/video` no longer renders the whole film.** Ask for the change; only the shots it touches render, and they are joined into the old film.
+
+- By hand: `splice_line.py` puts a re-recorded line into the voice and keeps every other word's timing, `SHOTS=5,6 python3 voice_cut.py plan.json patch` renders shots 5 and 6 (counted from 0), then `join_patch.py` makes the new film. A longer line moves what follows it.
+- Tried on a real 80-second film with one longer line and one new banner: 193 of 2,429 frames were rendered.
+- The old film is never written over. A patch refuses a folder holding other shots' frames, and the join stops when a shot changed length without being rendered again.
+- The controls panel and the sight-line work on a patch, and follow the plan's fps instead of always 30.
+- Films cut with a project's own older copy of `voice_cut.py` need the plugin's copy to be patched this way.
+
 ## 1.629.2
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session. Nothing to regenerate.
