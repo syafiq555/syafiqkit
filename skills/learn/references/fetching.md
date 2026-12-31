@@ -62,6 +62,8 @@ About 100 posts took one session on 08/12/2026. Listing and download take minute
 
 ## Per post {#per-post}
 
+**The chosen posts in one run:** write their links, one per line, to `<scratch>/chosen.txt`, then `bash <skill base directory>/scripts/media.sh <scratch> <scratch>/chosen.txt` downloads each Instagram video (with the retry and throttle pause of § When a fetch fails) and writes its contact sheet and `.wav`. With `mlx_whisper` installed, `<that python> -I <skill base directory>/scripts/transcribe.py <scratch>` then writes every transcript, loading the model once. Both skip what is done, so run them again after a failure. It is a long run, so start it in the background. The sections below say what they do, and what to do by hand for TikTok downloads or another transcriber.
+
 **Instagram**, logged out, per post link:
 
 ```
@@ -73,7 +75,7 @@ This adds only a reel's `.mp4`, beside what § Captions first already wrote: an 
 **TikTok**, every post link, slideshow or video:
 
 ```
-gallery-dl -D <post id> --write-metadata <link>
+gallery-dl -D <scratch>/posts/<post id> --write-metadata <link>
 ```
 
 A slideshow comes down as `<id>_01.jpg`, `_02.jpg`... plus its `.mp3`; a video as `.mp4`. The caption is `desc` in each `.json`. `yt-dlp` fetches only a slideshow's audio and cover, and its maintainers say slideshow images will never be supported (yt-dlp issue 17865: "Use gallery-dl to download them"), so download TikTok with `gallery-dl`.

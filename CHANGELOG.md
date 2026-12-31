@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.629.0
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session. Nothing to regenerate.
+
+**`/learn` fetches and reads a feed with its own scripts.** Before, Claude wrote the download, video and checking steps again on each feed. Now one script downloads the chosen Instagram posts and makes a picture sheet and audio file per video, one turns the audio into text (needs `mlx_whisper`), and one checks the shape of the notes before they are filed. Each can be run again after a failure and skips what is done. TikTok downloads stay as before, into the folder the steps now name.
+
 ## 1.628.1
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session. Nothing to regenerate.

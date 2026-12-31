@@ -20,16 +20,9 @@ A later session should use the store without being told to: `~/.claude/knowledge
 
 ## Catalogue and check (steps 5 and 6) {#catalogue}
 
-About 11 posts per agent. The finish line is one new file per post in the scratch folder, shaped by 📖 `note-schema.md`, minus the filing fields and the `Checked by agent` section filing adds. One principle and one example keep a note from becoming a table of figures; a news figure (a price, a count) with no principle stays unfiled. The brief also says "Write tool, new files only" and to take proper nouns' spelling from the caption, since Whisper misspells them.
+About 11 posts per agent. The finish line is one new file per post, `<scratch>/notes/<post code>.md`, shaped by 📖 `note-schema.md`, minus the filing fields and the `Checked by agent` section filing adds. One principle and one example keep a note from becoming a table of figures; a news figure (a price, a count) with no principle stays unfiled. The brief also says "Write tool, new files only" and to take proper nouns' spelling from the caption, since Whisper misspells them.
 
-Before filing, script the shape:
-
-- every frontmatter field;
-- `Principle`, `Example`, `Check later` present, `Takeaway` optional;
-- `Example` one line ending in the claim tag, or a film note's seen-in-frames tag (a full stop after it is allowed), with the date equal to `as_of`;
-- the `Checked by agent` heading matched by its prefix;
-- `Check later` at most one line;
-- no em or en dashes.
+Before filing, check the shape with `python3 -I <skill base directory>/scripts/check-notes.py <scratch>/notes <scratch>/chosen.txt`: every frontmatter field, the three required headings, `Example` as one line ending in its claim tag with the `as_of` date, `Check later` at most one line, no long dashes, and which posts got no note (in a split run, the recipe's posts show there too).
 
 Give an agent that returns no file or a malformed one one more run. A script can't see meaning, so open three notes against their input files too (when re-shaping filed notes, against the old note's wording: a rewrite can reframe a claim or flip a direction while every figure survives).
 
