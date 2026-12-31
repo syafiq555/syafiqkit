@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.624.1
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**`/video` now knows what to do when Google Flow puts something in the wrong place.** Asking Flow again to move one car returned the same picture and spent the credits, so the guide says how to move it in the edit for free.
+
+- **Traffic and sports takes are checked on enlarged frames first**, against your own render, since a car one lane over is easy to miss at small size.
+- **A look right, then left, can come back looking like one direction.** The guide gives the framing, arrows and corner face that made it read.
+
+Nothing you made before needs redoing.
+
 ## 1.624.0
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
