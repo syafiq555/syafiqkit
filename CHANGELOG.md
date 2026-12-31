@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.631.3
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session. Nothing to regenerate.
+
+**`/sizing` counts work done on a second Claude account.** It read session logs from `~/.claude` only, so hours worked under another account (a folder such as `~/.claude-2`) were left out. It now reads every `~/.claude*` folder on the machine. `/read-summary` looks in the same places for a past session. With more than one account, the efficiency line (working hours per feature) goes up, on one project from 22 to 113 hours over 14 days, so don't compare it with an older figure. The pace used to size work comes from commits and stays the same. A saved profile keeps the old efficiency until you run the script again with `--sessions --save`.
+
 ## 1.631.2
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session. Nothing to regenerate.

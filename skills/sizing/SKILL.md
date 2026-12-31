@@ -44,7 +44,7 @@ Beside the pace, the script prints clues to compare with:
 
 - **Slower features**, the time before each commit that did not land with others, and the past features closest in size. They are there to compare with; the pace gives the item's one figure, neither added to nor averaged with these.
 - **Quality**, the share of added lines that went into fixes. The pace already carries that time; a high share is worth telling the reader, since it means more rounds.
-- **Efficiency**, working hours in Claude sessions per feature of the same size, as far back as session files are kept (often a few weeks). Sessions running side by side count once and work done from another folder is missed, so it comes out low, which suits it to comparing one period or project with another and rules it out for sizing an item.
+- **Efficiency**, working hours in Claude sessions per feature of the same size, as far back as session files are kept (often a few weeks). Sessions running side by side count once and work done from another project's folder is missed, so it comes out low, which suits it to comparing one period or project with another and rules it out for sizing an item.
 
 ### Estimates against actuals {#estimates-log}
 
@@ -88,7 +88,7 @@ Commit timestamps show time that really passed, which no table can. `git log --f
 
 Two ways the clock misleads:
 
-- **Commits that all land at once:** a session that lands everything at ship time has a near-zero span, which says nothing about the work. The transcripts hold the span the commits miss, as the first and last `"timestamp"` of each `~/.claude/projects/<project>/*.jsonl` naming the feature, and they are still better evidence than pace or the table. Sessions that ran side by side share the same hours, so the union of their spans is the time worked, while their sum bills an hour twice.
+- **Commits that all land at once:** a session that lands everything at ship time has a near-zero span, which says nothing about the work. The transcripts hold the span the commits miss, as the first and last `"timestamp"` of each `~/.claude*/projects/<project>/*.jsonl` naming the feature (a second Claude account keeps its own folder, such as `~/.claude-2`, so logs missing from one may sit in another), and they are still better evidence than pace or the table. Sessions that ran side by side share the same hours, so the union of their spans is the time worked, while their sum bills an hour twice.
 - **Wall-clock time is not billable time:** first message to last commit takes in planning, unrelated work and gaps. The time between one commit and the next is closer to the work itself.
 
 #### When the Clock Gives Nothing

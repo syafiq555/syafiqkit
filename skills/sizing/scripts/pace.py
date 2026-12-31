@@ -13,6 +13,7 @@ Options: --since "6 months ago"  --author REGEX  --min 200  --max 900  --like LI
 """
 import argparse
 import json
+import os
 import re
 import statistics
 import subprocess
@@ -110,10 +111,17 @@ def past_estimates():
     return "past estimates: " + "; ".join([*parts, f"{blank} of {len(rows)} have no actual hours"])
 
 
+def session_roots():
+    found = [folder / "projects" for folder in Path.home().glob(".claude*")]
+    if os.environ.get("CLAUDE_CONFIG_DIR"):
+        found.append(Path(os.environ["CLAUDE_CONFIG_DIR"]).expanduser() / "projects")
+    return sorted({root.resolve() for root in found if root.is_dir()})
+
+
 def session_files(repo):
     root = Path(git(repo, "rev-parse", "--show-toplevel").strip()).resolve()
     name = re.sub(r"[^A-Za-z0-9]", "-", str(root))
-    folders = [HOME / "projects" / name, *(HOME / "projects").glob(f"{name}--claude-worktrees-*")]
+    folders = [folder for home in session_roots() for folder in (home / name, *home.glob(f"{name}--claude-worktrees-*"))]
     return [path for folder in folders for path in folder.glob("*.jsonl")]
 
 
