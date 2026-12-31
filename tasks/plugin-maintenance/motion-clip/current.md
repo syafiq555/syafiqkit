@@ -125,6 +125,10 @@ Score loop: 11, 15, 16 of 20 (fresh sonnet judges, target 18 not met at the thre
 
 Engine and story file, music cues, OpenFilm checks, voice-over, the HyperFrames trial and the one-line decisions table (centring, Three.js, title cards, showcase, store presets, 30 fps and the rest) live in `decisions/engine-and-voice.md`: D-engine-and-story, D-cues-from-film, D-openfilm-borrow, D-voice-over, D-openfilm-default (superseded 2026-10-21), D-hyperframes-trial.
 
+### D-grid-film: labelled grid, camera path and shot names, outside the story engine [committed] · 2026-12-31
+
+`scripts/grid_film.py` (guide `references/grid-film.md`) joins existing clips into a named grid or draws a camera's path under one. It is a PIL and ffmpeg script rather than an engine feature, since the engine animates stills and this plays clips. `prompt-recipe.md#names` lists shot names to offer, untested on any model. Source: one AI creator's feed, filed in the knowledge store. Judge 13 then 16 of 20 (bar 17, two rounds); its four last points were fixed and not re-scored. A fresh Haiku session asked in plain words did not open `video`; named, it reached the script. The wrap-up's reviewers then found bad input still crashing, wide frames left mostly empty, no key on the path drawing and small reference pictures, all fixed and tried again, not re-scored. Tested on synthetic clips only, so the first real film is its first real test.
+
 ---
 
 ## Critical Gotchas

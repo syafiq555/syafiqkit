@@ -5,7 +5,7 @@ A later session should use the store without being told to: `~/.claude/knowledge
 ## Sorting and size (steps 1 to 4) {#sort}
 
 - A missing tool costs depth, not the run: carry on captions-only (`media_access: caption`), naming it and its install command.
-- An id under `~/.claude/knowledge/sources/<creator>/` has its note, so report it as already filed.
+- An id under `~/.claude/knowledge/sources/<creator>/`, as a note's name or in a note's `covers:` line, is filed, so report it as already filed.
 - Captions are enough to type the rest: engagement bait is `not-knowledge` and stays unfiled, and a feed of nothing else ends the run.
 - A single post link is a feed of one.
 - Over 50, the choices are all, newest N or captions only. For one topic from a big feed, offer newest N kept by caption too: reading 52 captions took about 8 minutes on 12/12/2026 and picked out the 18 relevant posts. Captions carry most figures; the video adds spoken and on-screen detail.
@@ -20,7 +20,9 @@ A later session should use the store without being told to: `~/.claude/knowledge
 
 ## Catalogue and check (steps 5 and 6) {#catalogue}
 
-About 11 posts per agent. The finish line is one new file per post, `<scratch>/notes/<post code>.md`, shaped by 📖 `note-schema.md`, minus the filing fields and the `Checked by agent` section filing adds. One principle and one example keep a note from becoming a table of figures; a news figure (a price, a count) with no principle stays unfiled. The brief also says "Write tool, new files only" and to take proper nouns' spelling from the caption, since Whisper misspells them.
+A feed that reposts one format (the same grid of camera moves under each new sponsor) is filed as one note per distinct technique, not per post, since near-copies crowd the index and a search returns five of the same. Name each note after its best post, list the other posts it stands for in a `covers: [codes]` frontmatter line so a later run skips them, tell the user how many posts became how many notes (the check below lists the rest as having none, which is then expected), and write a handful like that yourself (31/12/2026: 40 reels, 9 notes).
+
+Otherwise it is about 11 posts per agent. The finish line is one new file per post, `<scratch>/notes/<post code>.md`, shaped by 📖 `note-schema.md`, minus the filing fields and the `Checked by agent` section filing adds. One principle and one example keep a note from becoming a table of figures; a news figure (a price, a count) with no principle stays unfiled. The brief also says "Write tool, new files only" and to take proper nouns' spelling from the caption, since Whisper misspells them.
 
 Before filing, check the shape with `python3 -I <skill base directory>/scripts/check-notes.py <scratch>/notes <scratch>/chosen.txt`: every frontmatter field, the three required headings, `Example` as one line ending in its claim tag with the `as_of` date, `Check later` at most one line, no long dashes, and which posts got no note (in a split run, the recipe's posts show there too).
 

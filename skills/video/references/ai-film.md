@@ -24,7 +24,7 @@ The plan is where these two files save money, so read both before the first line
 
 The plan is done when it holds a script and voice shaped for a short explainer (📖 `prompt-recipe.md#story`), with three openings tried against the four checks and the winner named; panels sketched on the script's phrases, each marked simple or hard, with any that changes nothing dropped; and every character, place and prop by name with the panels it appears in, its pictures approved before any video credit (a character's set: `prompt-recipe.md#bible`). Narration stays a separate voice track (📖 `voice-captions-backgrounds.md#voice-over`) unless the section 3 test proves otherwise.
 
-The prompts follow from that plan: 📖 `prompt-recipe.md` for prompt order, the bible and character pictures, the shot list, camera, chaining and exclusions; for a transformation, a loop, a hidden cut or a drawn character in real footage, 📖 `plan-and-look.md#shots`.
+The prompts follow from that plan: 📖 `prompt-recipe.md` for prompt order, the bible and character pictures, the shot list, camera (and `#names`, a list to offer when the user has not said how a shot should look), chaining and exclusions; for a transformation, a loop, a hidden cut or a drawn character in real footage, 📖 `plan-and-look.md#shots`.
 
 ## 5. Generate cheap, finish once
 

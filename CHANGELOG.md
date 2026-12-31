@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.631.0
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session. Nothing to regenerate.
+
+**`/video` can now put clips side by side with a name on each, and draw the camera's path under a clip.** Ask for a comparison of camera moves, angles or lighting, or for a top view of a move.
+
+- About 12 clips read well in three columns, with your reference pictures underneath. The clips are ones you already have; making new ones with an AI video tool costs credits, and you are asked first.
+- The camera path is drawn from what you describe, so check the clip really made that move.
+- It needs `ffmpeg`, plus the Python packages `numpy` and `Pillow`. The films are silent.
+
+**When you haven't said how an AI shot should look, `/video` offers names to pick from** (camera moves, angles, lighting, composition). No video model is proven to follow them, so test one first.
+
+**`/learn` copes better with a big or repetitive feed.** It keeps what each pass over an Instagram profile finds when one pass misses posts, and files one note per technique when a creator reposts the same thing.
+
 ## 1.630.0
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session. Nothing to regenerate.

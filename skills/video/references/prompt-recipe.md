@@ -52,6 +52,15 @@ Give a clip **one move** (Kling, Luma, Pika), with its start and end ("start on 
 
 **Dolly moves the camera, zoom changes the lens** (Google). A push-in on a still subject holds better than on a fast one (Kling). Some advanced angles (Dutch, dolly zoom) are "not officially supported" (Google), so they need a test before a film relies on them. Shot sizes in the guides' words: extreme close-up, close-up, medium, full, wide or establishing, over-the-shoulder, point-of-view.
 
+## Names to offer {#names}
+
+When the user has not said how a shot should look, offer them a few of these in chat, each with a few words on what it looks like, since people pick from a list more easily than they describe a shot. These are film vocabulary with no model proven to obey any of them: test one before a film relies on it, keep one move per clip, and write its start and end as above.
+
+- **Move:** dolly in or out, truck left or right, pan, tilt, pedestal, crane up or down, arc, aerial orbit, drone pull away, tracking (side, backward, follow), dolly zoom, snap zoom, whip pan, camera roll, push past reveal, spiral rise, rack focus, locked.
+- **Angle:** eye level, high, low, dutch, top down, bird's eye, worm's eye, ground level, profile, three quarter (shot sizes are under `#camera`).
+- **Light:** side, golden hour, chiaroscuro, silhouette, overhead, sunbeams, practical lamps, headlights, gobo shadow, coloured RGB.
+- **Composition:** rule of thirds, centred, symmetry, leading lines, frame in frame, negative space, layered depth, diagonal.
+
 ## Sound {#sound}
 
 Give sound its own sentence (Google) and ask the model for ambience and effects only, since narration is a separate track (ElevenLabs Multilingual v2 lists Malay, https://elevenlabs.io/docs/overview/capabilities/text-to-speech). Native speech in non-English languages is unproven and vendors report lips and audio drifting apart, so test it before a film depends on it.

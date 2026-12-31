@@ -16,6 +16,7 @@ description: >
 | A wholly AI-generated animated short ("full animation" like a reference, story explainer, cartoon series), which AI video tool, or what one video costs | 📖 `references/ai-film.md`, before the first tool call after step 0. Generations cost credits or money, so pictures are approved before any video credit |
 | Manoeuvres that must move exactly, and animated stills or AI clips laid over them (a wholly AI-generated film takes the row above); a film cut to a voice, or a line or shot to change in one already finished (§ voice-patch) | 📖 `references/exact-motion-restyle.md` |
 | A Blender shot that looks like a toy, or that the user asks to look real without AI (only on request: about half an hour to render 6 seconds) | 📖 `../stills/references/blender-3d.md#realistic-scene`, read before giving a plan or a time |
+| Several clips compared side by side with name tags (a cheat sheet), or a top view of a camera's path under a clip | 📖 `references/grid-film.md` |
 | Captions, stickers or titles over their own footage | Every render here is an opaque full frame: say so first, then 📖 `references/overlay-on-footage.md` |
 
 Long teaching videos and editing shot footage are out of scope.
