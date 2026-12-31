@@ -1,7 +1,10 @@
 import { beforeEach, describe, expect, test } from 'bun:test'
-import { UNREADABLE, ingestChats, ingestContacts, ingestEdits, ingestMappings, ingestMessages, rowFromMessage } from '../src/ingest.ts'
+import { makeEventBuffer } from '@whiskeysockets/baileys/lib/Utils/event-buffer.js'
+import pino from 'pino'
+import { DELETED, UNREADABLE, ingestChats, ingestContacts, ingestDeletes, ingestEdits, ingestMappings, ingestMessages, rowFromMessage } from '../src/ingest.ts'
 import { Store } from '../src/store.ts'
-import { freshness } from '../src/tools.ts'
+import { findQuoted } from '../src/reply.ts'
+import { checkChange, freshness, messageLine } from '../src/tools.ts'
 
 const PN = '60123456789@s.whatsapp.net'
 const LID = '999111@lid'
@@ -205,5 +208,112 @@ describe('missed chats beside a mapped number', () => {
     ingestChats(store, [{ id: '888222@lid', conversationTimestamp: 2000 }])
     ingestMessages(store, [text('M', PN, 2001, 'lain orang')])
     expect(store.missedChats(0).map((c) => c.jid)).toEqual(['888222@lid'])
+  })
+})
+
+describe('deletes', () => {
+  const revoke = (id: string, extra: Record<string, unknown> = {}) => {
+    const key = { remoteJid: PN, fromMe: false, ...extra }
+    return { key: { ...key, id }, update: { message: null, messageStubType: 1, key: { ...key, id: `${id}DEL` } } }
+  }
+  const now = 10 * 86400
+
+  test('a message deleted before the sync read it shows as deleted, not as a missed message', () => {
+    const ev = makeEventBuffer(pino({ level: 'silent' }) as never)
+    ev.on('messages.upsert', ({ messages }) => void ingestMessages(store, messages as never[]))
+    ev.on('messages.update', (updates) => void ingestDeletes(store, updates as never[]))
+    ev.on('chats.update', (chats) => ingestChats(store, chats as never[]))
+    ingestMessages(store, [text('OLD', PN, now - 7000, 'baik')])
+    ev.buffer()
+    ev.emit('messages.upsert', { messages: [text('X', PN, now - 600, 'nama wakil')], type: 'notify' } as never)
+    ev.emit('chats.update', [{ id: PN, conversationTimestamp: now - 600 }])
+    ev.emit('messages.update', [revoke('X')] as never)
+    ev.flush()
+    const rows = store.messages({ chat: PN, limit: 10 })
+    expect(rows.map((m) => [m.ts, m.body])).toEqual([[now - 7000, 'baik'], [now - 600, DELETED.body]])
+    expect(freshness(store, undefined, now)).not.toContain('reached the phone but not this store')
+  })
+
+  test('a stored message that is deleted later keeps its text, is marked, and cannot be quoted', () => {
+    ingestMessages(store, [text('A', PN, 100, 'nama wakil')])
+    expect(ingestDeletes(store, [revoke('A')])).toBe(1)
+    const [row] = store.messages({ chat: PN, limit: 10 })
+    expect(messageLine(store, row!)).toContain('nama wakil (since deleted for everyone)')
+    expect(findQuoted(store, PN, 'nama wakil')).toHaveProperty('error')
+    expect(findQuoted(store, PN, 'A')).toEqual({ error: 'that message was deleted, so it cannot be quoted.' })
+  })
+
+  test('an own message deleted on the phone cannot be edited or deleted again', () => {
+    ingestMessages(store, [text('M', PN, 100, 'salah hantar', { fromMe: true })])
+    expect(ingestDeletes(store, [revoke('M', { fromMe: true })])).toBe(1)
+    for (const kind of ['edit', 'delete'] as const) expect(checkChange(store, { chat: PN, id: 'M', text: 'x' }, kind, 110)).toMatchObject({ error: expect.stringContaining('already deleted') })
+    expect(messageLine(store, store.messages({ chat: PN, limit: 1 })[0]!)).not.toContain('{id M}')
+  })
+
+  test('in a one-to-one chat only the author can delete, and other updates mark nothing', () => {
+    ingestMessages(store, [text('A', PN, 100, 'asal')])
+    expect(ingestDeletes(store, [revoke('A', { fromMe: true })])).toBe(0)
+    expect(ingestDeletes(store, [{ key: { id: 'A', remoteJid: PN }, update: { status: 3 } }])).toBe(0)
+    expect(store.messages({ chat: PN, limit: 1 })[0]?.deleted).toBe(false)
+  })
+
+  test('a group admin deleting a message is named, whether it was stored or not', () => {
+    const ADMIN = '60111111111@s.whatsapp.net'
+    ingestContacts(store, [{ id: ADMIN, name: 'Admin Ali' }])
+    ingestMessages(store, [text('A', GROUP, 100, 'asal', { participant: PN }), text('MINE', GROUP, 101, 'saya', { fromMe: true })])
+    const byAdmin = { remoteJid: GROUP, participant: ADMIN }
+    expect(ingestDeletes(store, [revoke('A', byAdmin), revoke('MINE', byAdmin)])).toBe(2)
+    const ev = makeEventBuffer(pino({ level: 'silent' }) as never)
+    ev.on('messages.upsert', ({ messages }) => void ingestMessages(store, messages as never[]))
+    ev.buffer()
+    ev.emit('messages.upsert', { messages: [text('B', GROUP, 102, 'lagi', { participant: PN })], type: 'notify' } as never)
+    ev.emit('messages.update', [revoke('B', byAdmin)] as never)
+    ev.flush()
+    const lines = store.messages({ chat: GROUP, limit: 5 }).map((m) => messageLine(store, m))
+    expect(lines[0]).toContain('Aina: asal (since deleted for everyone by Admin Ali)')
+    expect(lines[1]).toContain('You: saya (since deleted for everyone by Admin Ali)')
+    expect(lines[2]).toEndWith('] [a message was deleted by Admin Ali before this device read it]')
+    expect(store.labelOf(ADMIN)).toBe('Admin Ali')
+  })
+
+  test('a history copy that says deleted marks the stored message', () => {
+    ingestMessages(store, [text('A', PN, 100, 'asal')])
+    ingestMessages(store, [{ key: { id: 'A', remoteJid: PN, fromMe: false }, messageTimestamp: 100, message: null, messageStubType: 1 }])
+    expect(messageLine(store, store.messages({ chat: PN, limit: 1 })[0]!)).toContain('asal (since deleted for everyone)')
+  })
+
+  test('an author keeps being the author when the hidden id is mapped after the delete', () => {
+    ingestMessages(store, [text('A', LID, 100, 'asal')])
+    expect(ingestDeletes(store, [revoke('A', { remoteJid: LID })])).toBe(1)
+    ingestMappings(store, [{ lid: LID, pn: PN }])
+    expect(messageLine(store, store.messages({ chat: PN, limit: 1 })[0]!)).toContain('asal (since deleted for everyone)')
+  })
+
+  test('a delete under the hidden id finds a message stored under the phone number', () => {
+    ingestMessages(store, [text('A', LID, 100, 'asal', { remoteJidAlt: PN })])
+    expect(ingestDeletes(store, [revoke('A', { remoteJid: LID })])).toBe(1)
+    expect(store.messages({ chat: PN, limit: 1 })[0]?.deleted).toBe(true)
+  })
+
+  test('a delete that brings the phone number finds a message stored under the hidden id', () => {
+    ingestMessages(store, [text('A', LID, 100, 'asal')])
+    expect(ingestDeletes(store, [revoke('A', { remoteJid: LID, remoteJidAlt: PN })])).toBe(1)
+    expect(store.messages({ chat: PN, limit: 1 })[0]?.deleted).toBe(true)
+  })
+
+  test('a deleted stub with no time is not stored', () => {
+    expect(ingestMessages(store, [{ key: { id: 'Z', remoteJid: PN }, message: null, messageStubType: 1 }])).toBe(0)
+  })
+
+  test('a deleted row does not rename its sender and is never the fetch anchor', () => {
+    ingestMessages(store, [text('R', GROUP, 60, 'hai', { participant: PN }), { key: { id: 'D', remoteJid: GROUP, participant: PN }, messageTimestamp: 50, pushName: 'Orang Lain', message: null, messageStubType: 1 }])
+    expect(store.labelOf(PN)).toBe('Aina')
+    expect(store.anchor(GROUP)?.id).toBe('R')
+  })
+
+  test('the sweep keeps the newest real message, not a newer deleted row', () => {
+    ingestMessages(store, [text('R', GROUP, 40, 'hai', { participant: PN }), { key: { id: 'D', remoteJid: GROUP, participant: PN }, messageTimestamp: 50, message: null, messageStubType: 1 }])
+    store.prune(1000)
+    expect(store.messages({ chat: GROUP, limit: 5 }).map((m) => m.id)).toEqual(['R'])
   })
 })

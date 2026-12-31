@@ -16,6 +16,8 @@ export interface MessageRow {
   hasMedia?: boolean
   quote?: string | null
   edited?: boolean
+  deleted?: boolean
+  deletedBy?: string | null
 }
 
 export interface ChatInfo {
@@ -51,6 +53,7 @@ interface RawMessage {
   raw: string | null
   quote?: string | null
   edited?: string | null
+  deleted?: string | null
 }
 
 const VACUUM_AFTER = 1000
@@ -62,7 +65,7 @@ CREATE TABLE IF NOT EXISTS aliases (lid TEXT PRIMARY KEY, pn TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS messages (
   chat TEXT NOT NULL, id TEXT NOT NULL, ts INTEGER NOT NULL, from_me INTEGER NOT NULL,
-  sender TEXT NOT NULL, sender_name TEXT NOT NULL DEFAULT '', body TEXT NOT NULL, kind TEXT NOT NULL, raw TEXT, quote TEXT, edited TEXT,
+  sender TEXT NOT NULL, sender_name TEXT NOT NULL DEFAULT '', body TEXT NOT NULL, kind TEXT NOT NULL, raw TEXT, quote TEXT, edited TEXT, deleted TEXT,
   PRIMARY KEY (chat, id)
 );
 CREATE INDEX IF NOT EXISTS messages_chat_ts ON messages (chat, ts);
@@ -97,7 +100,7 @@ export class Store {
     this.db.run('PRAGMA busy_timeout = 5000')
     this.db.run(SCHEMA)
     const columns = this.db.query('PRAGMA table_info(messages)').all() as { name: string }[]
-    for (const column of ['raw', 'quote', 'edited']) if (!columns.some((c) => c.name === column)) this.addColumn(column)
+    for (const column of ['raw', 'quote', 'edited', 'deleted']) if (!columns.some((c) => c.name === column)) this.addColumn(column)
     if (path !== ':memory:') for (const file of [path, `${path}-wal`, `${path}-shm`]) if (existsSync(file)) chmodSync(file, 0o600)
   }
 
@@ -144,6 +147,7 @@ export class Store {
       this.db.query('UPDATE OR IGNORE messages SET chat = ?2 WHERE chat = ?1').run(lid, pn)
       this.db.query('DELETE FROM messages WHERE chat = ?1').run(lid)
       this.db.query('UPDATE messages SET sender = ?2 WHERE sender = ?1').run(lid, pn)
+      this.db.query('UPDATE messages SET deleted = ?2 WHERE deleted = ?1').run(lid, pn)
       const chat = this.db.query('SELECT name, last_ts FROM chats WHERE jid = ?1').get(lid) as { name: string | null; last_ts: number } | null
       if (chat) this.upsertChat(pn, chat.name, chat.last_ts)
       this.db.query('DELETE FROM chats WHERE jid = ?1').run(lid)
@@ -257,7 +261,7 @@ export class Store {
     const removed = this.db
       .query(
         `DELETE FROM messages WHERE ts < ?1 AND rowid NOT IN (
-           SELECT rowid FROM (SELECT rowid, ROW_NUMBER() OVER (PARTITION BY chat ORDER BY ts DESC, rowid DESC) AS n FROM messages) WHERE n = 1)`,
+           SELECT rowid FROM (SELECT rowid, ROW_NUMBER() OVER (PARTITION BY chat ORDER BY kind = 'deleted', ts DESC, rowid DESC) AS n FROM messages) WHERE n = 1)`,
       )
       .run(olderThan).changes
     if (removed > VACUUM_AFTER) this.db.run('VACUUM')
@@ -285,12 +289,18 @@ export class Store {
     return result.changes > 0
   }
 
+  markDeleted({ chat, id, by }: { chat: string; id: string; by: string }): boolean {
+    const anyoneMay = chat.endsWith('@g.us') ? 1 : 0
+    const result = this.db.query('UPDATE messages SET deleted = ?3 WHERE chat = ?1 AND id = ?2 AND (sender = ?3 OR ?4 = 1)').run(chat, id, by, anyoneMay)
+    return result.changes > 0
+  }
+
   removeMessage(chat: string, id: string): void {
     this.db.query('DELETE FROM messages WHERE chat = ?1 AND id = ?2').run(chat, id)
   }
 
   anchor(chat: string): { id: string; ts: number; fromMe: boolean; sender: string } | null {
-    const r = this.db.query('SELECT id, ts, from_me, sender FROM messages WHERE chat = ?1 ORDER BY ts ASC, rowid ASC LIMIT 1').get(chat) as { id: string; ts: number; from_me: number; sender: string } | null
+    const r = this.db.query("SELECT id, ts, from_me, sender FROM messages WHERE chat = ?1 AND kind != 'deleted' ORDER BY ts ASC, rowid ASC LIMIT 1").get(chat) as { id: string; ts: number; from_me: number; sender: string } | null
     return r ? { id: r.id, ts: r.ts, fromMe: r.from_me === 1, sender: r.sender } : null
   }
 
@@ -340,6 +350,6 @@ export class Store {
   }
 
   private toRow(r: RawMessage): MessageRow {
-    return { chat: r.chat, id: r.id, ts: r.ts, fromMe: r.from_me === 1, sender: r.sender, senderName: r.sender_name, body: r.body, kind: r.kind, hasMedia: r.raw != null, quote: r.quote ?? null, edited: r.edited != null }
+    return { chat: r.chat, id: r.id, ts: r.ts, fromMe: r.from_me === 1, sender: r.sender, senderName: r.sender_name, body: r.body, kind: r.kind, hasMedia: r.raw != null, quote: r.quote ?? null, edited: r.edited != null, deleted: r.deleted != null || r.kind === 'deleted', deletedBy: r.deleted ?? null }
   }
 }

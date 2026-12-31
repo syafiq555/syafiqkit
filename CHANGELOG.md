@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.627.0
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then reconnect the WhatsApp server with `/mcp` or start a new session. The first sync afterwards adds one column to the local message store; stored messages are kept.
+
+**The WhatsApp tools now show a deleted message as deleted.** Before, a message that was sent and deleted before the tool next checked WhatsApp left only a warning that something "probably reached the phone", so you had to open the phone to find out.
+
+- Deleted before it was read: `[deleted a message before this device read it]`, at the time it was sent. In a group it reads `[a message was deleted by X before this device read it]`, and X may be an admin and not the author.
+- Read first and deleted later: the words stay for the usual 30 days, marked `(since deleted for everyone)`, with a name when someone other than the author deleted it. WhatsApp itself hides such words, so treat them as withdrawn. A message marked deleted cannot be quoted, edited or deleted again through the tools.
+- Not seen: a message you deleted only for yourself, and a delete whose message never reached this computer. The warning for a chat with an unseen message now says a delete can be the cause.
+- Messages deleted before this update are not marked.
+- Tested with the WhatsApp library's own event handling, not yet with a real delete.
+
 ## 1.626.0
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

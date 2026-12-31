@@ -40,10 +40,13 @@ export const clip = (body: string): string => flatten(body).slice(0, EXCERPT).tr
 export const quotingLine = (store: Store, row: MessageRow): string => `[${localTime(row.ts)}] ${store.speaker(row)}: ${clip(row.body)}`
 
 export function findQuoted(store: Store, chat: string, quote: string): { row: MessageRow } | { error: string } {
-  const needle = quote.trim().toLowerCase()
+  const wantedId = quote.trim()
+  const needle = wantedId.toLowerCase()
   if (!needle) return { error: 'quote is empty.' }
-  const rows = store.messages({ chat, limit: LOOKBACK })
-  const byId = rows.find((m) => m.id === quote.trim())
+  const stored = store.messages({ chat, limit: LOOKBACK })
+  if (stored.some((m) => m.deleted && m.id === wantedId)) return { error: 'that message was deleted, so it cannot be quoted.' }
+  const rows = stored.filter((m) => !m.deleted)
+  const byId = rows.find((m) => m.id === wantedId)
   if (byId) return { row: byId }
   const hits = rows.filter((m) => flatten(m.body).toLowerCase().includes(needle))
   if (hits.length === 1) return { row: hits[0]! }

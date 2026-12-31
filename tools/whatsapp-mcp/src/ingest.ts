@@ -5,6 +5,7 @@ type Loose = Record<string, any>
 type Resolve = (jid: string) => string
 
 const SKIPPED_CHATS = ['status@broadcast']
+const REVOKE_STUB = 1
 const CIPHERTEXT_STUB = 2
 export const UNREADABLE = { kind: 'unreadable', body: '[message not received on this device: read it on the phone]' }
 
@@ -12,10 +13,18 @@ export function isUnreadableStub(msg: Loose): boolean {
   return Number(msg?.messageStubType) === CIPHERTEXT_STUB && !msg?.message && msg?.category !== 'peer'
 }
 
+export const DELETED = { kind: 'deleted', body: '[deleted a message before this device read it]' }
+
+export function isDeletedStub(msg: Loose): boolean {
+  return Number(msg?.messageStubType) === REVOKE_STUB && !msg?.message
+}
+
 function pick(primary: string | undefined, alternate: string | undefined, resolve: Resolve): string {
   if (primary?.endsWith('@lid') && alternate && !alternate.endsWith('@lid')) return alternate
   return resolve(primary ?? alternate ?? '')
 }
+
+const senderOf = (key: Loose, chat: string, resolve: Resolve): string => (key.fromMe ? 'me' : pick(key.participant, key.participantAlt, resolve) || chat)
 
 const canonicalOf =
   (store: Store): Resolve =>
@@ -27,18 +36,19 @@ export function rowFromMessage(msg: Loose, resolve: Resolve = (jid) => jid): Mes
   if (!key?.id || !key.remoteJid) return null
   const chat = pick(key.remoteJid, key.remoteJidAlt, resolve)
   if (!chat || SKIPPED_CHATS.includes(chat) || chat.endsWith('@newsletter')) return null
-  const content = describe(msg.message) ?? (isUnreadableStub(msg) ? UNREADABLE : null)
+  const deleted = isDeletedStub(msg)
+  const content = describe(msg.message) ?? (deleted ? DELETED : isUnreadableStub(msg) ? UNREADABLE : null)
   const media = mediaPart(msg.message)
-  if (!content) return null
+  if (!content || (deleted && !seconds(msg.messageTimestamp))) return null
   const fromMe = Boolean(key.fromMe)
-  const sender = fromMe ? 'me' : pick(key.participant, key.participantAlt, resolve) || chat
+  const sender = senderOf(key, chat, resolve)
   return {
     chat,
     id: String(key.id),
     ts: seconds(msg.messageTimestamp),
     fromMe,
     sender,
-    senderName: fromMe ? '' : String(msg.pushName ?? ''),
+    senderName: fromMe || deleted ? '' : String(msg.pushName ?? ''),
     body: content.body,
     kind: content.kind,
     raw: media ? packRaw(media) : null,
@@ -55,14 +65,22 @@ export function ingestMappings(store: Store, mappings: Loose[] | undefined): voi
   }
 }
 
+function learnAlias(store: Store, key: Loose | undefined): void {
+  const lid = key?.remoteJid
+  const pn = key?.remoteJidAlt
+  if (typeof lid === 'string' && typeof pn === 'string' && store.canonical(lid) === lid) store.upsertAlias(lid, pn)
+}
+
 export function ingestMessages(store: Store, messages: Loose[]): number {
   let added = 0
   const resolve = canonicalOf(store)
   store.db.transaction(() => {
     for (const msg of messages) {
       try {
+        learnAlias(store, msg.key)
         const row = rowFromMessage(msg, resolve)
         if (row && store.addMessage(row)) added++
+        else if (row?.kind === DELETED.kind) store.markDeleted({ chat: row.chat, id: row.id, by: row.sender })
       } catch (err) {
         console.error(`whatsapp: skipped one message: ${(err as Error).message}`)
       }
@@ -84,6 +102,21 @@ export function ingestEdits(store: Store, updates: Loose[]): number {
     }
   })()
   return edits
+}
+
+export function ingestDeletes(store: Store, updates: Loose[]): number {
+  let deletes = 0
+  const resolve = canonicalOf(store)
+  store.db.transaction(() => {
+    for (const { key, update } of updates) {
+      if (!isDeletedStub(update) || !key?.id || !key.remoteJid) continue
+      learnAlias(store, key)
+      const chat = pick(key.remoteJid, key.remoteJidAlt, resolve)
+      const by = senderOf(key, chat, resolve)
+      if (store.markDeleted({ chat, id: String(key.id), by })) deletes++
+    }
+  })()
+  return deletes
 }
 
 export function ingestChats(store: Store, chats: Loose[]): void {

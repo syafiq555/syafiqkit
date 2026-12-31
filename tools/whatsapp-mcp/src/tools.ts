@@ -30,14 +30,21 @@ function missedNote(store: Store, nowSec: number): string {
   if (!missed.length) return ''
   const names = missed.slice(0, MISSED_SHOWN).map((c) => `${store.labelOf(c.jid)} (${localTime(c.ts)})`)
   const more = missed.length > MISSED_SHOWN ? ` and ${missed.length - MISSED_SHOWN} more` : ''
-  return ` WhatsApp showed activity in these chats that this store has no message for, so a message probably reached the phone but not this store (a pin can do this too): ${names.join('; ')}${more}. Read them on the phone before saying nothing is waiting there.`
+  return ` WhatsApp showed activity in these chats that this store has no message for, so a message probably reached the phone but not this store (a pin, or a message its sender has since deleted, can do this too): ${names.join('; ')}${more}. Read them on the phone before saying nothing is waiting there.`
+}
+
+function deletedNote(store: Store, m: MessageRow): string {
+  if (!m.deletedBy || m.kind === 'deleted') return ''
+  if (m.deletedBy === m.sender) return ' (since deleted for everyone)'
+  return ` (since deleted for everyone by ${m.deletedBy === 'me' ? 'You' : store.labelOf(store.canonical(m.deletedBy))})`
 }
 
 export function messageLine(store: Store, m: MessageRow, withChat = false): string {
   const where = withChat ? `${store.labelOf(m.chat)} | ` : ''
+  if (m.kind === 'deleted' && chatKind(m.chat) === 'group') return `[${localTime(m.ts)}] ${where}[a message was deleted by ${store.speaker(m)} before this device read it]`
   const media = m.hasMedia && /^[A-Za-z0-9]+$/.test(m.id) ? ` {media id ${m.id}}` : ''
-  const own = m.fromMe && !m.hasMedia && /^[A-Za-z0-9]+$/.test(m.id) ? ` {id ${m.id}}` : ''
-  return `[${localTime(m.ts)}] ${where}${store.speaker(m)}: ${flatten(m.body)}${m.edited ? ' (edited)' : ''}${media}${own}${quoteNote(store, m)}`
+  const own = m.fromMe && !m.deleted && !m.hasMedia && /^[A-Za-z0-9]+$/.test(m.id) ? ` {id ${m.id}}` : ''
+  return `[${localTime(m.ts)}] ${where}${store.speaker(m)}: ${flatten(m.body)}${m.edited ? ' (edited)' : ''}${deletedNote(store, m)}${media}${own}${quoteNote(store, m)}`
 }
 
 function quotedRef(store: Store, chat: string, id: string | undefined): string {
@@ -209,6 +216,7 @@ export function checkChange(store: Store, { chat, id, recipient, was, text }: Ch
   if (recipient !== undefined && recipient !== label) return { error: `${rule.failed}: recipient "${recipient}" does not match this chat ("${label}"). Preview again.` }
   const row = store.ownMessage(target.jid, id)
   if (!row) return { error: `${rule.failed}: no message of yours with id ${id} is stored in ${label}. Only your own messages can be changed; read the chat to find its id (a message sent from another device in the last couple of minutes appears only after messages_list has synced).` }
+  if (row.deleted) return { error: `${rule.failed}: that message is already deleted.` }
   if (was !== undefined && was !== excerptOf(row)) return { error: `${rule.failed}: that message no longer reads as the preview showed. Preview again.` }
   if (nowSec - row.ts > rule.seconds) return { error: `${rule.failed}: the message is ${rule.limit}.` }
   const problem = kind === 'edit' ? newTextProblem(row, text) : null
