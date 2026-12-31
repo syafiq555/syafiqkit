@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.632.2
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session. Nothing to regenerate.
+
+**`/unblock` checks your own to-dos too.** Actions for you and owed tests or follow-ups are now checked against session logs and chat before they are listed, and ones weeks old with no sign either way are offered to drop. Its headline counts match the lines below it.
+
 ## 1.632.1
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session. Nothing to regenerate.
