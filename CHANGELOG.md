@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.625.3
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**A message from `/casual-message` that proposes something ends by asking what the other person thinks.** It now does this for a single plan too, not only when there are options to choose from, so a draft closes on "what do u think?" instead of "is this okay for you?".
+
 ## 1.625.2
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

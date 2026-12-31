@@ -66,7 +66,7 @@ A message posted through a Chat send tool is Markdown: `**bold**` is bold, a sin
 
 ## Options and priced choices {#options-and-priced}
 
-Lists that stay inline are, for example, what the sender did, steps, facts or offers. On a proposed change the closing ask reads like "what do u think?", since a last line asking the decider to pick ("which one u prefer?") reads as already decided.
+Lists that stay inline are, for example, what the sender did, steps, facts or offers. On a proposed change the closing ask reads like "what do u think?", since a last line asking the decider to pick ("which one u prefer?") or approve ("is this okay for you?") reads as already decided. It holds for a single plan too, a client DM included (31/12/2026: the sender swapped "Is this okay for you?" for "What do u think?").
 
 Backs: SKILL.md § What this produces (alternatives).
 
