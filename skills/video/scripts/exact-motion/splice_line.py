@@ -22,9 +22,9 @@ voice, words, line, line_words = map(pathlib.Path, sys.argv[1:5])
 S, E, new = float(sys.argv[5]), float(sys.argv[6]), pathlib.Path(sys.argv[7])
 if not 0 <= S < E:
     sys.exit(f"S ({S}) has to come before E ({E})")
-for name, source in (("voice.mp3", voice), ("words.json", words)):
-    if (new / name).resolve() == source.resolve():
-        sys.exit(f"{new} holds the old voice or words: give a new folder")
+for name in ("voice.mp3", "words.json"):
+    if (new / name).exists():
+        sys.exit(f"{new / name} already exists: give a new folder")
 old, fresh = json.loads(words.read_text()), json.loads(line_words.read_text())
 for s in old + fresh:
     if s["text"].strip() and not s.get("words"):

@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.631.1
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session. Nothing to regenerate.
+
+**Fixes for changing a line or shot in a finished film (new in 1.630.0).** Three rare cases passed without a warning, and now come out right or stop with a message:
+
+- Sound a touch shorter than the picture could cut up to three frames off the end.
+- A kept shot only a frame or two long could move the shots after it by one frame.
+- `splice_line.py` could write over a `voice.mp3` or `words.json` already in the output folder. It now asks for a new folder.
+
 ## 1.631.0
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session. Nothing to regenerate.

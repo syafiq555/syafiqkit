@@ -80,7 +80,7 @@ for i in range(len(now) - 1):
         continue
     last = runs[-1] if runs else None
     held = doubtful(i, 1) if last and last[0] and not fresh else 0
-    if not fresh and b - a <= held + doubtful(i + 1, -1):
+    if not fresh and min(b - doubtful(i + 1, -1), a + len(frames)) <= a + held:
         sys.exit(f"shot {i} is too short in the old film to take from there: add it to SHOTS")
     if last and last[0] == fresh and last[2] == a and last[2] - last[1] == last[4]:
         last[2], last[4], last[5] = b, last[4] + len(frames), i
@@ -101,12 +101,12 @@ for k, (fresh, a, b, held, need, last) in enumerate(runs):
             src += f",setpts=PTS-STARTPTS,tpad=start={held}:start_mode=clone:stop={need - (end - a)}:stop_mode=clone"
     parts.append(f"{src},setpts=PTS-STARTPTS,format=yuv420p,setsar=1[v{k}]")
 graph = ";".join(parts) + ";" + "".join(f"[v{k}]" for k in range(len(runs))) + f"concat=n={len(runs)}:v=1[v]"
-subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", *inputs, "-filter_complex", graph, "-map", "[v]", "-map", "1:a",
+subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", *inputs, "-filter_complex", graph, "-map", "[v]", "-map", "1:a", "-af", "apad",
                 "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k", "-ac", "2",
                 "-shortest", "-movflags", "+faststart", str(out)], check=True)
 
 total = now[-1]
-if abs(frame_count(out) - total) > 3:
+if frame_count(out) != total:
     sys.exit(f"{out} came out at {frame_count(out)} frames, not {total}: do not use it")
 
 joins, at = [], 0
