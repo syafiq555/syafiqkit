@@ -9,14 +9,14 @@ Related:
   - ../agent-architecture/current.md (sibling feature: agent delegation + verification rigor)
   - ../madr-structure/current.md (sibling feature: the MADR format itself)
   - ../output-style-hook/current.md (sibling feature: the ayghri/i-have-adhd source: findings adopted, structure rejected)
-Last updated: 2026-12-27 (source #29: @zeeuiux, whole apps and component rules)
+Last updated: 2026-12-31 (source #30: @glean_ux, card and form fixes, component inventory)
 -->
 
 # Plugin Maintenance: Evaluating External Guidance
 
 ## Quick Start (read this first in next session) {#quick-start}
 
-**Where we are**: Outside guidance is judged per claim against measured local evidence: adopt, already adopted, reject or unverified, each with the command or ADR that decided it. A usable artifact also gets a build decision (depend / adapt / build) per capability. Sources #1 to #29 are graded; the record is under Sources graded and in the decisions files.
+**Where we are**: Outside guidance is judged per claim against measured local evidence: adopt, already adopted, reject or unverified, each with the command or ADR that decided it. A usable artifact also gets a build decision (depend / adapt / build) per capability. Sources #1 to #30 are graded; the record is under Sources graded and in the decisions files.
 
 **Immediate next actions** (any order):
 1. Reply to the consumer on their sequencing question (companion dirs first). Draft under Next Steps; Syafiq sends it, since who they are is not recorded here. It is ready to send (1.437.1 shipped long ago).
@@ -91,6 +91,8 @@ Sources graded before #6 are D-ids: the Claude 5 context-engineering article, a 
 - **Source #27 (2026-12-17)** was @ux.kia (Kia, a UX designer in Jakarta, posts in Indonesian) on Instagram, run as `learn-designer` and `learn-feed`: 14 of 19 posts reached signed out (the reels tab gave 2 past the grid's 12), 12 fetched, 10 design posts read by the session itself, no catalogue agents: 2 real-product redesigns (Tokopedia, Lynk.id), 8 blocks and a table of thirty named styles in `redesign-examples-kia.md`. New to the recipe: say each thing once, name what already works and keep it, say what is safe before the way on after a failure. The style table explains a style a person names; it never deals directions, since ten skins of one layout are not options. 2 tips went to the knowledge store. Fresh judges 17, 19/20; three of the first judge's "wrong quote" findings were themselves wrong on the full frames, so check a judge's frame claims before editing. Fresh sessions opened a Kia block unprompted on a failed-payment page and an order-tracking page. Built as 1.591.3.
 
 - **Source #29 (2026-12-27)** was @zeeuiux on Instagram through `learn`, both paths: 207 of 207 posts reached signed in, 9 design posts giving 6 blocks in `redesign-examples-zee.md`, 9 notes in the knowledge store, and 55 tip carousels from 2022 and 2023 checked rule by rule. New: `component-rules.md` (avatars, button states, form fields), each claim researched by a haiku agent and every cited page opened by the session, because four of seven of the designer's button claims did not hold; and an order for a whole app in `greenfield-minimum-system.md`. Fresh judges 13, then 18/20; the first found rules credited to pages that do not state them. Two plain requests opened none of it until `uiux`'s Step 0, its description and `read-summary` named the new jobs (trigger test 22/22 against 17/22; a new app used to go to `brainstorming`). Built as 1.619.0.
+
+- **Source #30 (2026-12-31)** was @glean_ux (Sushrut) through `learn`, both paths: 251 posts listed, 132 fetched; 29 blocks in `redesign-examples-sushrut.md` and `-features.md`, 98 notes in the knowledge store, and `component-inventory.md` from one day-in-the-life reel the owner pointed at, which the caption sort had typed as career. Judges gave 13, 14, 16, 16 of 20 against the recipe rubric; the owner released below the 18 target. Haiku catalogue agents misread two screens (a field label's place, a move marked "not drawn" that a frame drew), so compare a block with its frames before trusting it. `redesign-recipe.md` is 40,902 bytes against the 40 KB line, so the next designer needs a trim or a split first. Built as 1.628.0.
 
 ---
 

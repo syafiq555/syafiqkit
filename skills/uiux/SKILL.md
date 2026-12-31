@@ -9,7 +9,7 @@ description: >
 **Step 0, in this order:**
 
 1. Before any tool call, write `Goal: for [who uses the screen], so they [feel or do]: [what changes]`; check the result against it.
-2. `Read` 📖 `references/redesign-recipe.md` § Find your example and § The seven steps, then your row's block, before any plan, and **name the block in the reply**, a plan-only answer too. A form, button or avatar also takes 📖 `references/component-rules.md` (one full-name field, no required surname, submit never greyed out).
+2. `Read` 📖 `references/redesign-recipe.md` § Find your example and § The seven steps, then your row's block, before any plan, and **name the block in the reply**, a plan-only answer too. A form, button or avatar also takes 📖 `references/component-rules.md` (one full-name field, no required surname, submit never greyed out). Parts that differ between screens: 📖 `references/component-inventory.md`.
 3. If others have a say, search recorded calls and write `Calls: [what they held]` (📖 `../_shared/references/recorded-calls.md`).
 4. A vague ask gets three rough directions to pick from (pictures for new work) before building (📖 `../_shared/references/design-intake.md`).
 
@@ -89,7 +89,7 @@ The pass, in order. Paths relative to `${CLAUDE_SKILL_DIR}`; siblings sit beside
 3. **Fix** everything that needs no question, reusing the atoms the probe listed; fix a prototype's tell in the atom the build reuses, or it ships again, and a component's phone and desktop forms share one look (📖 `references/design-incidents.md` § Options built as HTML hid the real parts).
 4. **Measure** with `node scripts/check-render.mjs <url>` on every changed screen after the last edit, with the flags its screen needs (📖 `references/design-pass-details.md` § Captures (step 4)). Fix each FAIL and WARN, or name it as an exemption with its reason. Click through a screen people operate at a phone and a desktop width, and run shared headers and navs at laptop widths, since stills and the default widths miss those breaks (📖 `references/design-pass-details.md` § Laptop widths and clickthrough). Re-run the step 2 detectors on the built page at both widths. A screen is not done while check-render has not run since its last edit, or while a detector flagged a direction and none has run on the built page.
 5. **Look**: open (`Read`) the after captures yourself at phone and desktop width, plus the `-blur8` capture (📖 `references/design-pass-details.md` § Look (step 5): the contact sheet and the blur test), before any of them is shown, since the script cannot judge hierarchy, crowding or readability (📖 `references/verification-checklist.md` § Captures a static shot misses).
-6. **Show**, once `node scripts/check-pass.mjs <pass folder> --screens <each changed screen> --since <changed files>` (plus `--interactive` for a screen people operate; `--public` for a marketing page; `--no-motion` once the reason is said) prints `PASS COMPLETE` (names, a native app's record: `references/design-pass-details.md` § Check-pass capture names): a measuring half that did not run fails here. Then show four pictures, before and after at 375 and at 1280, and say what changed (`references/design-pass-details.md` § Showing on a phone: how each surface receives them). Where the user follows from a phone (Remote Control, the mobile app), send the pictures with `SendUserFile` (`display: render`), since a path reaches a phone as a "Load Image" link.
+6. **Show**, once `node scripts/check-pass.mjs <pass folder> --screens <each changed screen> --since <changed files>` (plus `--interactive` for a screen people operate; `--public` for a marketing page; `--no-motion` once the reason is said) prints `PASS COMPLETE` (names, a native app's record: `references/design-pass-details.md` § Check-pass capture names): a measuring half that did not run fails here. Then show four pictures, before and after at 375 and at 1280, and say what changed (`references/design-pass-details.md` § Showing on a phone: how each surface receives them). Where the user follows from a phone (Remote Control, the mobile app), send the pictures with `SendUserFile` (`display: render`).
 
 ## The Tension
 
@@ -103,7 +103,7 @@ Use the real logo, or set the name as text and say the logo is missing: a placeh
 
 ## Verify by Looking
 
-A redesign is judged against what it replaces, side by side. Single-element fixes need no baseline; section polishes usually do; page redesigns need one (step 6 shows both).
+A redesign is judged against what it replaces, side by side. Single-element fixes need no baseline; section polishes usually do; page redesigns need one.
 
 **"Nothing removed" is said once every old row, label and control is ticked off against its source**, folded groups included (📖 `references/verification-checklist.md` § Nothing removed).
 

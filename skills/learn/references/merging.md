@@ -64,6 +64,7 @@ The set is these files in `../../uiux/references/`:
 - `redesign-examples-glide.md`: The Glide Studio's phone motion and state blocks.
 - `redesign-examples-kia.md`: Kia's marketplace, landing, checkout, transfer and sign-in blocks, and the thirty named styles.
 - `redesign-examples-zee.md`: Zee's whole apps, three-colour landing pages and motion list.
+- `redesign-examples-sushrut.md` and `redesign-examples-sushrut-features.md`: Sushrut's card, list and form blocks, and feature ideas on real apps.
 - `component-rules.md`: avatars, button states and form fields, each rule checked at its source, with a designer's pick that no source states marked by name; a designer's component tips go here the same way.
 - `redesign-sources.md`: post counts, phrase counts, how each designer shows a redesign, source links.
 

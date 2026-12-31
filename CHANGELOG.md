@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.628.0
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session. Nothing to regenerate.
+
+**`/uiux` learned from another designer.** 29 screen designs by Sushrut (@glean_ux) joined the redesign recipe: cards, lists, forms, dialogs and a few feature ideas. Five habits they repeat are now in the steps: grow the photo a choice rests on, fill one button only, drop icons and labels that just repeat the value, set the value bigger than its label, and separate list items with space instead of boxes.
+
+**A shared part that looks different between screens is collected first.** When a button, input or card differs across an app, `/uiux` now gathers its real versions, builds one with named variants and shows them all on one page. Ask it to "make our buttons consistent".
+
 ## 1.627.0
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then reconnect the WhatsApp server with `/mcp` or start a new session. The first sync afterwards adds one column to the local message store; stored messages are kept.
