@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.632.5
+
+- "send to team" reaches `/gchat-format` again (2 of 2 test runs on Sonnet, 1 of 2 before).
+- A project agent run as a stand-in (written this session, so not loaded yet) now keeps the model its file names, and one with no edit tools is told to report only.
+- `/done` asks about a missing user journey with the other review questions, before it updates the docs.
+- `/condense` gives a `SKILL.md` its own limit: over 5,000 tokens, part of it moves into `references/`. Run with no file named, it now measures skill files too.
+- Action: `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
 ## 1.632.4
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session. Nothing to regenerate.

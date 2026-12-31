@@ -89,3 +89,16 @@ rl2	docx-red-edits	my boss sent his Word quotation, put our changes inside it so
 rl3	docx-red-edits	add these three clauses into their contract.docx with track changes on
 rl4	docx-red-edits	mark our edits in red in the proposal he shared, don't touch his formatting
 rl5	doc-to-md	what changed between these two versions of the contract, v1.docx and v2.docx
+d1	unblock	what's unblocking for me?
+d2	unblock	what's blocked
+d3	unblock	what else left
+d4	uiux	here's a screenshot of the orders list, can improve this?
+d5	uiux	why does this screen look like this
+d6	read-summary	do the next steps
+d7	gchat-format	send to team: payment fix is live, refunds come next week, need everyone to test by Friday
+d8	gchat-format	format this for Google Chat: ## Release - faster renders - fixed login
+d9	casual-message	tell Aina that the report is ready
+d10	taste	make our shop page premium
+d11	uiux	the marketplace storefront rails and product grid look messy
+d12	taste	make our shop's about page look premium
+d13	uiux	our shop home page with rows of products looks messy, redesign it

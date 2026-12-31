@@ -81,7 +81,7 @@ A `name:`d agent is a background teammate whose plain-text final output never re
 
 ## Project Agents and Fallbacks
 
-Project agents register at session start, so one written this session fails with *"Agent type not found"*, and a project that just generated its agents has no plugin fallbacks either. `/reload-plugins` doesn't help, since project agents aren't plugins. Dispatch `Agent(subagent_type: "general-purpose")` with "read `.claude/agents/<name>.md` and adopt it as your brief, then …", which keeps its role, process and false-positive tables, and name that dispatch in the `/done` Output.
+Project agents register at session start, so one written this session fails with *"Agent type not found"*, and a project that just generated its agents has no plugin fallbacks either. `/reload-plugins` doesn't help, since project agents aren't plugins. Dispatch `Agent(subagent_type: "general-purpose")` with "read `.claude/agents/<name>.md` and adopt it as your brief, then …", which keeps its role, process and false-positive tables, and name that dispatch in the `/done` Output. A file read as text applies none of its frontmatter, so pass its `model:` as the call's `model`, and state its tool limit in the brief: the stand-in holds every tool, so a file whose `tools:` or `disallowedTools:` keeps `Edit` and `Write` from it means report only, leaving every file as it is (unenforced).
 
 ### Memory Notes From a Reviewer Without Write
 

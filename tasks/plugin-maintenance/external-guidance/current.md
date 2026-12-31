@@ -228,7 +228,6 @@ The other gotchas here live in the Grading a claim table above, in Bugs Fixed (`
 - [ ] The ceiling ideas (wireframes, a "pick in 30 seconds" opener, missing block sizes, a second admin example) and the 36 uncatalogued posts are unbuilt: `decisions/source-20-mahsa-redesigns.md#left`. `uiux/SKILL.md` sat at 4,972 tokens when it shipped and is at 4,640 (measured 11/12/2026), so about 360 tokens of room remain.
 
 ### Open calls
-- [ ] Decide whether the re-attach ceiling wants a recurring measurement rather than periodic clearing passes. `D-ceiling-cleared` held for three weeks before five skills drifted back over, and the re-crossing was found by accident while answering an unrelated question. The measurement is one command over `skills/*/SKILL.md`; the open question is where it should live so that it runs without someone thinking to ask. Four skills re-crossed on 2026-09-29; the current state is `../doc-condensation/current.md` blocker 5.
 - [ ] Open, from issue #28: the "four or more" tell shipped as "several" because house style bans mechanical thresholds, and the product reviewer's objection is unresolved. The count forced an enumeration step, and every other check in that section is phrased as an act to perform, while the end-state wording of the theme tell no longer forces. Settle it on the next pass over that tell.
 
 ### Deferred / accepted

@@ -6,19 +6,21 @@ Fewest tokens that keep the same or better meaning (📖 `../../_shared/referenc
 
 **This file owns CLAUDE.md size policy, thresholds and split decisions alike,** so no other skill or agent carries its own number. `claude-md-pruner` delegates staleness and duplication here; `task-doc.md` owns task docs on the same principle.
 
-## First output: the section table {#section-table}
-
-**On a file over its trigger, the first thing you produce, ahead of any backup, peer check, draft or cut, is a table in your reply: each `##`/`###` section, its bytes (`awk` per section) and the moment a reader opens it, as `section | bytes | moment` with all three columns filled.** A draft with no table above it never made the split decision from the sections. The table settles it:
-
-- Three or more moments, or a file word cuts alone will not take clearly under its trigger: split by moment in this same pass, without asking the user, even when barely over.
-- One or two moments: trim by the cut-until-a-fact-would-go rule below, splitting if that leaves it clearly over.
-- Under its trigger: it stays as is and the reply says so, unless layer-named or dense, which `#split-decision` splits or restructures.
-
 ## When it applies {#trigger}
 
 **Trigger: over 200 lines or 40KB** (40,960 bytes) for root CLAUDE.md and every `CLAUDE.local.md`. The local file is appended to CLAUDE.md and loads every session, so "overage expected" is no reason to skip it: on 2026-10-19 a pass declined a 418-line / 55 KB local file, the user rejected that, and the fix was a router of about 230 lines, still over and due another trim toward 200, with verbatim moves into the gitignored `.claude-companions/local/` (credentials can follow). Subdirectory CLAUDE.md layers have more slack, same logic. A pre-existing `.claude-companions/<shared|local>/CLAUDE-*.md` is a condense target too, so a bare invocation runs `Glob .claude-companions/**/*.md` alongside `**/CLAUDE.md`. A skill's `references/*.md` that a run reads first is a target like any CLAUDE.md.
 
 **40 KB is a trigger and no more. A condense has no landing figure: it cuts until the next cut would remove a fact a future session acts on, then stops wherever that is** (the user, 20/11/2026: "Should always go with no budget"). What keeps the file small afterwards is an intake rule written into it (new incidents go to the companion owning the topic; the file takes one principle line and a pointer): a target number reads as a floor, and a file condensed to just under it is back over within days (a global CLAUDE.md at ~39.5 KB was over 40 KB again on 23/10, 27/10 and 06/11/2026). The same holds for a budget the file declares itself (📖 `../../_shared/references/declared-budget.md`).
+
+**A `SKILL.md` has its own trigger: over 5,000 tokens** (`python3 -I ${CLAUDE_SKILL_DIR}/../ship/scripts/skill-limits.py <SKILL.md>` counts them), since only the first 5,000 come back after a compaction and anything below that line is silently gone. A skill over it splits into `references/`: rare branches and incident stories move behind a `📖` pointer that names when to open them, while the rules every run needs stay in the body.
+
+## First output: the section table {#section-table}
+
+**On a file over its trigger, the section table goes in your reply before any backup, peer check, draft or cut**: each `##`/`###` section, its bytes (`awk` per section) and the moment a reader opens it, as `section | bytes | moment` with all three columns filled. It comes first because a draft written before it has never made the split decision from the sections, so the table is what settles that decision:
+
+- Three or more moments, or a file word cuts alone will not take clearly under its trigger: split by moment in this same pass, without asking the user, even when barely over.
+- One or two moments: trim by the cut-until-a-fact-would-go rule above, splitting if that leaves it clearly over.
+- Under its trigger: it stays as is and the reply says so, unless layer-named or dense, which `#split-decision` splits or restructures.
 
 ## Before You Start {#ownership-gate}
 
@@ -48,7 +50,7 @@ Size is the first test, not the only one: a file can be under budget yet wrong. 
 
 A dense file under budget restructures in place, with `{#anchor}` subsections grouped by reader-search axis (where they are when the symptom hits), not subsystem. A section whose entries share no reader (headings would make sensible separate filenames) splits. The section table above settles this ahead of compressing (a `refresh-instructions` run settles it before its Pass 1).
 
-A split producing multiple companions is index-based by default: a thin router names which sibling answers which symptom. A split or new companion whose topic overlaps an existing one gives both a `Not here: <topic> → <file>` line under their opening line: the split is the moment both topics are known. 📖 `split-decision-tree.md` (lever selection, index-file shape, pointer requirements).
+A split into several companions is index-based by default: a thin router names which sibling answers which symptom. When a split or new companion overlaps an existing topic, both get a `Not here: <topic> → <file>` line under their opening line, since the split is the moment both topics are known. 📖 `split-decision-tree.md` (lever selection, index-file shape, pointer requirements).
 
 ### Compression: In-Place {#compress-in-place}
 
@@ -77,9 +79,9 @@ The house-style opinion is what this plugin holds correct (📖 `../../_shared/r
 
 **The report rests on 📖 `../../_shared/references/two-tier-condense.md` § Verify, read and run first:** a separate pass of old against new, reading for a rule whose scope or force changed, because one dropped word can widen a rule while every heading, anchor and pointer still matches. A count is not proof that nothing was lost.
 
-Every run reports both `wc -l` and `wc -c`, before and after. A line drop with bytes flat means content moved, not deleted. The figures say how much to account for, the content when to stop: a byte drop past ~10% means content left (name where it went), and past ~33%, name the rules judged non-essential and why. A cut that crosses either figure carries on while narration or movable stories remain (20/11/2026: two condense runs stopped at 9.6% and 8.4%, citing the ~10% line, on files still at 240 and 342 of 200 lines). If an extraction went to a companion or subdir, that destination should have grown by roughly what the source lost: shrink on both sides means content went nowhere.
+Each run's report carries both `wc -l` and `wc -c`, before and after, since a line drop with bytes flat means content moved, not deleted. The figures say how much to account for, the content when to stop: a byte drop past ~10% means content left (name where it went), and past ~33%, name the rules judged non-essential and why. A cut that crosses either figure carries on while narration or movable stories remain (20/11/2026: two condense runs stopped at 9.6% and 8.4%, citing the ~10% line, on files still at 240 and 342 of 200 lines). If an extraction went to a companion or subdir, that destination should have grown by roughly what the source lost: shrink on both sides means content went nowhere.
 
-For table rows, `comm -23` the first columns of old and new (`awk -F'|' '{print $2}'`) and account for each hit in the diff. A verbatim split is verified on whole lines too (OLD is the pre-split file, NEW_FILES every file the text moved into): run `comm -23 <(grep -v '^[[:space:]]*$' OLD | sort -u) <(cat NEW_FILES | grep -v '^[[:space:]]*$' | sort -u)` until every line it lists is one you edited on purpose, since any other is content that did not arrive.
+For table rows, `comm -23` the first columns of old and new (`awk -F'|' '{print $2}'`) and account for each hit in the diff. A verbatim split is verified on whole lines too (OLD is the pre-split file, NEW_FILES every file the text moved into): run `comm -23 <(grep -v '^[[:space:]]*$' OLD | sort -u) <(cat NEW_FILES | grep -v '^[[:space:]]*$' | sort -u)` and keep going until every line it lists is one you edited on purpose, since any other is content that did not arrive.
 
 A split, cut or move touching a pointer, anchor or companion can cost a pointer its file or `{#anchor}`, or a companion its last pointer, so the companion check in `../SKILL.md` § Commands runs clean ahead of the report.
 
@@ -93,7 +95,7 @@ A pass is finished when no line still holds narration, repetition or a movable i
 
 ⚠️ **A pointer's CONDITION is content.** Merging a list of `📖`s onto one line looks like good shrinking: it deletes every condition and keeps every path, so validity checks pass. A pointer is opened only when its condition says so. Measured 2026-09-11: eleven companions collapsed to one bullet-separated line, four dropped outright, and agents would never read any of them. So each pointer keeps its trigger. Several sharing a section fit a table keyed on the MOMENT (`before you change a <title> or any JSON-LD → read the SEO companion`), whose lead line states the deferral fact (the companion waits for its condition), so the next pass reads the shape as deliberate rather than as verbosity to squeeze.
 
-⚠️ **A pointer changed by a reorg may be the right one.** A changed `📖 <path>` is not automatically a violation: if a concurrent reorg left the old path dead, reverting to "preserve verbatim" re-breaks it. `git status --short` tells them apart: old path `D` (deleted) plus new path present means a real reorg, which the companion check from § Verification then confirms.
+⚠️ **A pointer changed by a reorg may be the right one.** A changed `📖 <path>` is not automatically a violation: if a concurrent reorg left the old path dead, reverting to "preserve verbatim" re-breaks it. In `git status --short`, an old path `D` (deleted) with the new path present is a real reorg, which the companion check from § Verification confirms.
 
 ⚠️ **A section is a unit of placement, not a unit of genericness: judging it as one verdict deletes whatever minority did not fit the label.** A 145-line `## Transaction & Query Patterns` section was cut whole as "entirely generic", a verdict that reads as decisive and hides the mixed case. About three quarters of it was generic (eager-loading before loops, `DB::raw()` not binding, basic `lockForUpdate`), and cutting that was right; the rest held three project-specific failure modes (a nested transaction that leaves state uncommitted, an empty-output directory check, a silent logger), one with a copy in a task doc and two with no copy anywhere in the tree. **So the cut is judged per rule, not per section.** A rule naming a project-specific symbol (a class, a method, a column) earns a grep of the repo for another home before it goes, and homelessness settles it. The cheap tripwire is anchor loss: a diff of `{#anchor}` slugs old vs. new, ahead of reading the report, since a vanished `{#transactions}`-shaped anchor is what surfaces a whole-section deletion.
 

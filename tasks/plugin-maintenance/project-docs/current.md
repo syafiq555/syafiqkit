@@ -46,8 +46,8 @@ The plugin's core doc set: `docs/PRD.md` (Shape Up pitch plus standard PRD secti
 
 ## Next Steps {#next-steps}
 
-### Blocked on a decision from Syafiq
-- [ ] 🟡 Success targets for ruleset adherence and skill auto-fire (PRD metrics): kept `[TBD]`
+### Left blank on purpose
+- [ ] 🟡 Success targets for ruleset adherence and skill auto-fire (PRD metrics) stay `[TBD]` (Syafiq, 31/12/2026: leave blank).
 
 ### Deferred / accepted
 - [ ] 🟡 Roadmap left `[TBD]`; open work currently lives in task-doc Quick Starts only

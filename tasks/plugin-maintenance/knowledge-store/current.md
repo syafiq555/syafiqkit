@@ -67,7 +67,6 @@ Last updated: 2026-12-31
 - [ ] Tool answers rarely show what a note added beyond a web search (fresh judge 7/10, 11/12/2026): have the answer apply the note's principle or say it added nothing
 
 ### Budgets and tooling
-- [ ] Skill listing is at 21,982 of 22,000 characters (13/12/2026): the next description growth is blocked by the pre-commit
 - [ ] `status` flips by hand today (`needs-recheck` on a failed primary-source check, `superseded` on replacement); decide whether a step or script should do it
 - [ ] Product review gaps not built: a recheck route from `/done` or `update-claude-docs` into the store, and scaling step 6 to the claim count on a re-run
 

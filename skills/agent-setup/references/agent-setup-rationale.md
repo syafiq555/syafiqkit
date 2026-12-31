@@ -36,4 +36,4 @@ A trap or expected-gap row can name a rule a later client answer reversed, or a 
 
 ## Registration fallback
 
-The harness reads `.claude/agents/` when a session starts, so `Agent(subagent_type: "code-reviewer")` right after writing the file fails with "Agent type not found", even though the frontmatter is fine. `/reload-plugins` reloads plugins, not project agents. Where setup and delegation adjoin, such as `/done` run immediately after this skill, dispatch `general-purpose` with the agent file as its brief.
+The harness reads `.claude/agents/` when a session starts, so `Agent(subagent_type: "code-reviewer")` right after writing the file fails with "Agent type not found", even though the frontmatter is fine. `/reload-plugins` reloads plugins, not project agents. Where setup and delegation adjoin, such as `/done` run immediately after this skill, dispatch `general-purpose` with the agent file as its brief. Its frontmatter does not apply that way, so pass the file's `model:` as the call's `model`, and where its `tools:` or `disallowedTools:` keeps `Edit` and `Write` from it, tell the stand-in to report only and leave every file as it is (unenforced).

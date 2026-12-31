@@ -135,7 +135,7 @@ Earlier session records: [reader-task walk and prior sessions](decisions/verific
 
 ## Next Steps {#next-steps}
 
-- [ ] Run `/refresh-instructions` on `skills/condense/` (the user, 26/12/2026: "later need to refresh agian"). The 26/12/2026 merge of `condense-claude-md` and `condense-task-doc` moved both procedures into `references/claude-md.md` and `references/task-doc.md` with their rules unchanged. In the same pass: give `SKILL.md` files their own trigger (5,000 tokens) and say that a skill splits into `references/` while an agent file stays one file, since both now fall under the CLAUDE.md marks of 200 lines or 40 KB.
+- [ ] `skills/condense/references/` other than `claude-md.md` and `task-doc.md` (refreshed 31/12/2026, 1.632.5) have not had a refresh pass.
 - [ ] "condense this task doc" and "this current.md is massive, trim it down" reached no skill in 5 of 5 Haiku runs each, before and after the merge (26/12/2026, `trigger-ab.sh`).
 
 **Re-measure a row before planning against it, and put the date of the measurement in the row** (why: the "deferred backlog row" trap in Critical Gotchas).
@@ -143,7 +143,6 @@ Earlier session records: [reader-task walk and prior sessions](decisions/verific
 **Older contradictions found by the 26/12/2026 reviews, unfixed**
 - [ ] Headless Haiku before/after of `/task-summary` (`/done` and `/merge-task-docs` ran 26/12/2026, Last Session).
 - [ ] `merge-task-docs` deletes a leftover redirect stub without asking.
-- [ ] `done` puts a missing-journey question after the Summary while every reviewer question is asked before Step 4.
 
 **Automated gates**
 - [ ] `refresh-instructions`, found by its own refresh (26/12/2026), unfixed: `check_after.py` prints lost code spans, so on a file holding passwords it could print one; step 1 runs task-doc siblings in parallel while step 2a joins them; Pass 3 has two acceptance tests; a Pass 2 prompt names "≤300 lines" while prompts carry no figure; no rule deletes secret snapshots when `/done` is not run; `seccheck.py check` passes a missing secret and `skill-limits.py` exits 0 when over. Rewording a rule set barely shortens it (61 to 61 KB; five desk files 433 to 442 lines): fewer lines needs content removed.

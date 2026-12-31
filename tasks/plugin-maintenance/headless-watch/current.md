@@ -16,9 +16,8 @@ Last updated: 2026-12-21
 
 **Immediate next actions (in order)**:
 0. Full checks run on haiku since 27/11 (owner's call; test full run on unchanged sheets: 8 turns, US$0.019, quiet, baseline kept). Eyeball the first real haiku alert for accuracy; if it misreads a row, go back to `MODEL=sonnet`.
-1. Read `~/.claude/watchers/crp45-sheets/run.log` after a working day: count full runs against gate runs, and check that alerts matched rows that really were our turn.
-2. Check the next morning message carries the stop command (`crp45-sheets` reinstalled on 1.496.0's script 27/11: hourly, weekdays 9 to 19, `status` scheduled, 0 failures).
-3. If full runs fire on edits that never need us (many `quiet ($0.5…)` lines), make `gate.md` compare something narrower than `modifiedTime`.
+1. The `crp45-sheets` log ends on 04/12/2026, so the job is not running; reinstall it only if the tracker needs watching again.
+2. After a reinstall: if full runs fire on edits that never need us (many `quiet ($0.5…)` lines), make `gate.md` compare something narrower than `modifiedTime`.
 
 **Key facts for cold start**:
 - Live job: `bash ~/.claude/watchers/bin/watcher.sh status crp45-sheets`; stop with `... uninstall crp45-sheets`.

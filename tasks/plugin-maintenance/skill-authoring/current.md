@@ -17,7 +17,7 @@ Last updated: 28/12/2026
 ## Quick Start (read this first in next session) {#quick-start}
 
 **Next action**: none blocking; open items are in Next Steps.
-**Current state** (31/12/2026): the Syafiqkit group has a release note up to 1.631.1, so the next note starts after it. Consumers pick up a release with `claude plugin update syafiqkit@syafiqkit`. "Design skills" now mostly runs all three: 15 of 20 asks in this Mac's session logs from 01/12 to 31/12 (`skills/skill-creator/scripts/asks-reached.py`; an earlier hand count, 26/11 to 10/12, found 2 of 35).
+**Current state** (31/12/2026): the Syafiqkit group has a release note up to 1.632.4, so the next note starts after it. Consumers pick up a release with `claude plugin update syafiqkit@syafiqkit`. "Design skills" now mostly runs all three: 15 of 20 asks in this Mac's session logs from 01/12 to 31/12 (`skills/skill-creator/scripts/asks-reached.py`; an earlier hand count, 26/11 to 10/12, found 2 of 35). Of the trigger phrases 1.510.30 dropped, only `gchat-format`'s "send to team" went back in 1.632.5; the `unblock`, `read-summary` and `casual-message` ones already reached their skill without a change, and rewordings of `uiux` and `taste` (the shop page) did not raise their totals.
 **Success looks like**: a request reaches the skill that owns it without its name.
 
 ## Overview
@@ -144,7 +144,7 @@ Ended 28/12/2026 with 1.622.6 (`/casual-message` replies on two figures that don
 - [ ] 🟡 `sizing`: one Haiku run in the first trigger test missed "how many hours..." and "make the invoice lines"; that run was cut off by a time limit, and later runs all passed.
 - [ ] 🟡 The mod's `/task-docs` still marks a description against 1,536 (`hooks/src/core/constants.js` `SKILL_DESC_MAX_CHARS`, read by `format.js`; still 1,536 on 25/12/2026); the working limit is 350. A mod change needs its own score loop (CLAUDE.md § Testing Changes). Owner of that display: `tasks/plugin-maintenance/mod/`.
 - [ ] 🟡 The pre-commit block is new (a listed total over 22,000 fails), so watch the first commits under it. `skill-limits.py --total` measures 19,488 across 63 listed entries on 25/12/2026 (1.608.0).
-- [ ] 🟠 Restore the trigger phrases the 1.510.30 rewrite dropped, after a `trigger-ab.sh` run on exactly those requests (Syafiq's call, 01/12/2026: restore after an A/B, not untested). Dropped, against `8c9e49f`: `unblock` "what's unblocking", "what's blocked", "what else left"; `uiux` "a screenshot with 'can improve this' or 'why does it look like this'"; `read-summary` "do the next steps"; `gchat-format` "send to team", "format this for Google Chat", "convert Markdown or plain text"; `casual-message` "tell Y that…"; `taste` "a marketplace storefront of rails and grids" (now "shop" sits in `taste` and "storefronts" in `uiux`, so "make our shop page premium" matches both). The `unblock` proactive row in `.claude-companions/shared/CLAUDE-skills-registry.md` still names the old phrases.
+- [ ] 🟡 `/syafiqkit:read-summary this page really not nice` through the hand-off reaches no design skill in most Sonnet runs (31/12/2026: 1 of 3 on the old wording, 0 of 3 on a rewording that was dropped).
 
 ### `unblock` follow-ups
 

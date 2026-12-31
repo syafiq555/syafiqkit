@@ -37,7 +37,7 @@ Messaging a still-running agent reads as out of brief, and a well-built agent re
 - **Behaviour questions:** research them before they reach the user (`../../_shared/references/decision-first-output.md` § Earning the decision has the trigger, pass and skip cases). 17/11/2026: three unresearched order-screen questions came back as "/haiku research" and "did u check brs or how other platform handle this?".
 - **Each premise:** open the code it rests on before it goes into an option (2026-10-23: an option about pushes on older Android was unchecked; that permission screen never appears there, so the question was asked again).
 - **Later rounds:** a finding surfacing after the first batch is researched in the run that found it.
-- **A genuine missing journey** goes to the user as a question at the END of the Output, after the Summary: build now, or defer to the task doc's Next Steps.
+- **A genuine missing journey** is a reviewer question like the rest, so it goes in that one call ahead of Step 4 (build now, or defer to the task doc's Next Steps) and the task doc records the answer.
 
 ## Step 2 Consumer Checks
 
