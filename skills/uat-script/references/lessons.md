@@ -20,7 +20,7 @@ Measured on two client projects (a WooCommerce plugin's UAT, October to November
 ## Status and sign-off {#status}
 
 - A check a tester can run today is Not run; Waiting is for a check the client asked to hold: a note leaving "Waiting" as their choice parked two runnable checks.
-- A sign-off tab was drafted and removed: the client accepts UAT by email. Per-module counts give the evidence in place of signature cells; ask before adding them.
+- One client's sign-off tab was drafted and removed, since that client accepts UAT by email and the per-module counts are the evidence. Another contract asks for a written sign-off, so the tab is the `sign_off` key: on when the contract says so, otherwise ask first.
 - A tester can move a Status without writing a name or remark, so a change shows only in the Summary counts: compare those as well as the rows.
 
 ## Once testers are in the sheet {#testers-in-sheet}

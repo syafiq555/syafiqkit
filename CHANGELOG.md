@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.625.0
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**A UAT workbook from `/uat-script` now opens and prints properly for the client.** In an email or phone preview every total used to read 0, and a printed page was cut off after the first columns.
+
+- **Four things you can add in the config**: `logo`, `records` (a CSV that becomes a Test records tab), `sign_off` (a tab with name, position, date and open defects accepted) and a tab name on each login, which becomes a link.
+- **Check tabs print on A3**, since their columns are too small to read on A4.
+- **The Manual section column** shows only when a check fills it.
+- **Mistakes in your files are named**: a row with missing cells, a tab name over 31 characters, a module name with a wildcard, or a missing logo now stop the build with the reason. A tab name with an apostrophe no longer breaks the totals.
+- **The guide lists the columns a checks file needs**, and how to write text the tester types.
+
+A project that copied the scripts keeps its old ones: copy the files in `scripts/` again to get this. If the client already works in a shared sheet, `check_published.py` lists a new Sign-off or Test records tab as missing there: add it by hand, since a publish never writes those.
+
 ## 1.624.2
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

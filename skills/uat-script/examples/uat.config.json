@@ -2,6 +2,9 @@
   "title": "Example Marketplace UAT script: Stage 1",
   "cases_dir": "cases",
   "output": "dist/UAT-Stage1.xlsx",
+  "logo": "logo.png",
+  "records": "records.csv",
+  "sign_off": true,
   "tabs": ["Shopper", "Seller Centre", "Customer Service", "Finance", "Super Admin", "Journeys", "Still being built"],
   "modules": ["1. Storefront", "2. Customer", "3. Sellers", "6. Cart and checkout", "7. Orders", "14. Payouts", "16. Roles and controls"],
   "requirements": {
@@ -28,8 +31,8 @@
     ["Revised", "The team keeps this sheet up to date as the site changes. When a check's steps or expected result change, its Revised column shows the date. A check you already marked keeps your result, so look at it again."]
   ],
   "logins": [
-    ["Shopper", "A registered shopper with a delivery address"],
-    ["Finance", "Staff, Finance role"]
+    ["Shopper", "A registered shopper with a delivery address", "Shopper"],
+    ["Finance", "Staff, Finance role", "Finance"]
   ],
   "connections": [
     ["Online payment", "Test mode only. No real money moves."]

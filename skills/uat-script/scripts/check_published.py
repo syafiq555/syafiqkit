@@ -5,7 +5,7 @@ Usage: GOOGLE_SHEETS_TOKEN=... python3 check_published.py <workbook.xlsx> <sprea
 
 Compares the text of the check tabs (first header cell "ID"). Every other tab
 (Read me, Logins, Modules, Test records) is only tested for columns added by
-hand on the sheet and for rows of the workbook whose first cell is not on it. Summary and Defects are not looked at.
+hand on the sheet and for rows of the workbook whose first cell is not on it. Summary, Defects and Sign-off are not looked at.
 
 Prints check IDs, tab names, row numbers, column letters and header names, never
 any other cell: a Logins tab can hold passwords. Exit 0 no findings, 1 findings,
@@ -23,7 +23,7 @@ from openpyxl import load_workbook
 from openpyxl.utils import get_column_letter
 
 TESTER_COLUMNS = {'Status', 'Tester', 'Date', 'Remarks', 'Revised'}
-SKIPPED_TABS = {'Summary', 'Defects'}
+SKIPPED_TABS = {'Summary', 'Defects', 'Sign-off'}
 CHECK_KEY = 'ID'
 
 

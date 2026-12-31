@@ -13,7 +13,7 @@ merged, matched row by row on the check ID:
 - checks that exist only on the sheet are kept and listed.
 A tab is written in one all-or-nothing call, and skipped whole when its columns,
 IDs or merged cells make the right place to write uncertain. Read me, Logins,
-Modules, Test records, Summary and Defects are never written.
+Modules, Test records, Summary, Defects and Sign-off are never written.
 
 Exit 0 done (or nothing to do), 1 a tab was skipped, 2 could not run.
 """
@@ -135,7 +135,7 @@ def main() -> int:
                  for s in sheets_call(token, sheet_id, '?fields=sheets(properties,merges)')['sheets']}
         for tab in book.sheetnames:
             built = built_rows(book, tab)
-            if tab in SKIPPED_TABS or header(built)[:1] != [CHECK_KEY]:
+            if tab in {*SKIPPED_TABS, 'Test records'} or header(built)[:1] != [CHECK_KEY]:
                 continue
             if tab not in grids:
                 plan = {'skip': 'tab not on the sheet'}
