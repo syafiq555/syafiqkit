@@ -109,7 +109,7 @@ export class Browser {
     // On exit Chrome still holds the profile's files: stop it first, then remove the folder.
     let pid = 0;
     const drop = () => {
-      try { if (pid) { if (process.platform === 'win32') spawnSync('taskkill', ['/pid', String(pid), '/T', '/F'], { stdio: 'ignore' }); else process.kill(pid, 'SIGKILL'); } } catch {}
+      try { if (pid && proc.exitCode === null && proc.signalCode === null) { if (process.platform === 'win32') spawnSync('taskkill', ['/pid', String(pid), '/T', '/F'], { stdio: 'ignore' }); else process.kill(pid, 'SIGKILL'); } } catch {}
       try { rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); } catch {}
     };
     process.once('exit', drop);
@@ -209,6 +209,9 @@ export class Browser {
     try { this.ws.close(); } catch {}
     try { this.proc.kill(); } catch {}
     await sleep(300);
+    // A Chrome that ignores the request, or a helper process still holding its output pipe, would keep the script alive.
+    try { if (this.proc.exitCode === null && this.proc.signalCode === null) this.proc.kill('SIGKILL'); } catch {}
+    try { this.proc.stderr.destroy(); this.proc.unref(); } catch {}
     try { rmSync(this.dir, { recursive: true, force: true, maxRetries: 3 }); } catch {}
   }
 }
@@ -242,7 +245,10 @@ export class Page {
     const loaded = new Promise((resolve) => { off = this.browser.on(this.sessionId, 'Page.loadEventFired', () => resolve('load')); });
     const nav = await this.send('Page.navigate', { url }, timeoutMs).catch((e) => ({ errorText: e.message }));
     if (nav.errorText && !/ERR_ABORTED/.test(nav.errorText)) { off(); throw new Error('navigate: ' + nav.errorText); }
-    const how = await Promise.race([loaded, sleep(timeoutMs).then(() => 'timeout')]);
+    let timer;
+    const timedOut = new Promise((resolve) => { timer = setTimeout(() => resolve('timeout'), timeoutMs); });
+    const how = await Promise.race([loaded, timedOut]);
+    clearTimeout(timer);
     off();
     await sleep(settleMs);
     return how;

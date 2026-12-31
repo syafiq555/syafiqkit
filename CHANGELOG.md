@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.631.2
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session. Nothing to regenerate.
+
+**The `/uiux` scripts that open a browser stop within a few seconds of finishing.** Recording a click-through or making a contact sheet used to hold up whatever ran next: about 25 seconds after every run, and sometimes minutes when the browser did not quit. The `/taste` capture scripts have their own browser code and are unchanged.
+
 ## 1.631.1
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session. Nothing to regenerate.
