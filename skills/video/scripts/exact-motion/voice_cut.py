@@ -109,6 +109,13 @@ def fit(im, zoom=1.0):
 _frames = {}
 
 
+def drop_superseded(src, st):
+    current = f"{src.stem}-{int(st.st_mtime)}-{st.st_size}-"
+    for note in (OUT / ".frames").glob("*/source.txt"):
+        if note.read_text(encoding="utf-8") == os.path.abspath(src) and not note.parent.name.startswith(current):
+            shutil.rmtree(note.parent, ignore_errors=True)
+
+
 def frames_of(clip):
     if clip not in _frames:
         src = BASE / clip
@@ -121,9 +128,11 @@ def frames_of(clip):
                 part = cache.with_name(cache.name + ".part")
                 shutil.rmtree(part, ignore_errors=True)
                 part.mkdir(parents=True)
+                (part / "source.txt").write_text(os.path.abspath(src), encoding="utf-8")
                 subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-i", str(src), "-vf", f"fps={FPS}",
                                 "-q:v", "3", str(part / "%05d.jpg")], check=True)
                 part.rename(cache)
+                drop_superseded(src, st)
             fs = sorted(glob.glob(str(cache / "*.jpg")))
         if not fs:
             sys.exit(f"no frames for {clip}")

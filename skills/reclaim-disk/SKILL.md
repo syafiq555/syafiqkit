@@ -40,7 +40,7 @@ A document in a temp folder may be the only copy, so search the projects folders
 
 Docker's `--volumes` flag would delete the local databases, so prune build cache and unused images only. Pruning needs the Docker daemon, so if it was off, start it for the prune and quit it afterwards, leaving it as you found it.
 
-**Between batches.** Every report states free space before and after, in GB, so re-run the `df` from step 1 after each batch. macOS can take a minute or more to hand space back after a large delete, so re-measure before calling a batch a disappointment. Current Docker Desktop hands freed space back to macOS by itself, so re-measure `Docker.raw` with `du` after a short wait before reaching for older reclaim recipes.
+**Between batches.** Every report states free space before and after, in GB, so re-run the `df` from step 1 after each batch. Check the item is gone too: macOS puts a special space before AM/PM in screenshot and recording names, so a typed name misses the file (`11.34.47?PM.mov` matches it). macOS can take a minute or more to hand space back after a large delete, so re-measure before calling a batch a disappointment. Current Docker Desktop hands freed space back to macOS by itself, so re-measure `Docker.raw` with `du` after a short wait before reaching for older reclaim recipes.
 
 When an approved batch is paused for a reason (a busy disk, a restart coming), resume it once the reason is gone: time a handful, and finish it if they run well, rather than leaving the rest for the user to ask about.
 

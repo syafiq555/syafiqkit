@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.628.1
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session. Nothing to regenerate.
+
+**Narrated films cut with `/video` no longer pile up old frames.** `voice_cut.py` keeps each clip's unpacked frames in `out/.frames` so the next run starts fast. When you re-made a clip, the old frames stayed: one project held 1.26 GB of them. Now the new set replaces the old one.
+
+- Frames saved before this update are not removed automatically. Once a film is finished you can delete its `out/.frames` folder; the next run unpacks the clips again.
+- A project with its own copy of `voice_cut.py` keeps the old behaviour until you replace that copy.
+
+**`/reclaim-disk` knows rendered video frames.** It now tells a frame cache that can go from finished frames and source clips that should stay, and checks that a deleted screen recording is really gone.
+
 ## 1.628.0
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session. Nothing to regenerate.

@@ -7,7 +7,7 @@ Gotchas (critical; more in ## Critical Gotchas below):
   - SKILL.md is at 4,683 of the 5,000 tokens kept after compaction (24/12/2026, `skills/ship/scripts/skill-limits.py`), so new detail goes in references/, behind a short pointer
   - `voice.mjs`'s ElevenLabs/OpenAI paths have never run with a real key (ElevenLabs' API itself was run directly for Malay on 13/12/2026)
 Related: tasks/plugin-maintenance/skill-authoring/current.md, decisions/media-and-approvals.md
-Last updated: 2026-12-24
+Last updated: 2026-12-31
 -->
 
 # syafiqkit: motion-clip skill
@@ -140,7 +140,7 @@ Engine and story file, music cues, OpenFilm checks, voice-over, the HyperFrames 
 | Judges read a borderless tiled sheet as pieces in corners (four of six did, 10/12/2026) | Tile with `padding=8:margin=8:color=0x222222` so each frame is separate, and say in the brief that each frame centres its pieces |
 | `-color_primaries`/`-color_trc` flags left the video tagged `unknown` once a `scale` filter ran (the filter's frame properties win) | Set them in the chain: `setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709:range=tv`. Untagged, `#2D6EE9` played back as `#256DEE`; tagged, `#2C6CE7` |
 | An engine edit changes what an existing film renders | Count an edit as safe when old and new engine give identical output, compared (Syafiq's machine only) in two scratch copies of `~/herd/autorentic-launch-clips-1406`, one of them carrying the skill's `templates/film.html` and `scripts/render.mjs`: matching sha256 on the stills from `PLAYWRIGHT_DIR=~/herd/autorentic node render.mjs stills <w> <h> x <times>` and a clean `cmp` of the `render.mjs cues` output. Byte-identical at 12 timestamps across three sizes on 2026-10-21 |
-| A longer earlier render left stale frames, and a frame cache keyed by name alone reused them | `scripts/exact-motion/voice_cut.py` clears old `f_*.jpg` before each render; the cache keys on mtime, size and fps and builds in a `.part` folder (1.578.84, verified on the Azlan film) |
+| A longer earlier render left stale frames, and a frame cache keyed by name alone reused them | `scripts/exact-motion/voice_cut.py` clears old `f_*.jpg` before each render; the cache keys on mtime, size and fps and builds in a `.part` folder (1.578.84, verified on the Azlan film). Each cached set records its clip's path in `source.txt`, so a re-made clip's older sets go once the new one is saved (1.628.1). The path stays unresolved, since resolving a symlink let one name delete frames another was reading. Sets saved before 1.628.1 have no record and stay |
 
 ### Capture (Flutter)
 | Issue | Rule |
@@ -182,6 +182,7 @@ Scores (fresh judge each round): 14, 15, 17, 18. Round 3 added two readings (con
 
 ### Next build
 - [ ] 🟡 Not run for 1.605.0 and 1.605.1 (D-short-video-reference), each to be tried on the next real film: Flow saved characters, the Seedance 3D blockout, holding frames on twos on a real clip, Wan 3.0, Kling 4.5
+- [ ] 🟡 `voice_cut.py` cannot render a frame range, though the guide's patch steps say only the changed shots render: `ONLY=` writes check stills, and a full run deletes `f_*.jpg` and renders everything (read in the code 31/12/2026). Build `FRAMES=a-b`, or reword the steps
 - [ ] 🟡 If teaching films continue: a `sign` key in `voice_cut.py` that switches a "now" sign on from `frames.json` (today it is drawn by hand or through `controls_panel.py`'s `cap`), and a `sweep_cue.py` that varies start point, lane width and steering speed and prints what clears
 - [ ] 🟡 Illustrated announcement gaps from round 4 (14 and 12 of 20): the 9:16 frame leaves empty bands above and below (a vertical stack layout), no photo sample in the starter, `labels` is self-declared so a placeholder listed there passes. Not these gaps: 1.578.21 built, from the `/done` motion and simplify reviews, confetti burst and fall, `drift`, per-key `snap`, ease-out exits and shared drawing helpers; not re-judged
 - [ ] 🟡 Illustrated announcement round-4 asks, not proven either way: the "You" tab clipped in the opening close-up; a duplicate 0 and 0.8 s frame; the closing counter scene mostly an empty field; a `source` that only has to be non-empty.
