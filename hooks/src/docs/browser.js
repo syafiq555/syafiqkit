@@ -48,6 +48,6 @@ export function isDiagramFault(output) {
 export function diagramError(output) {
   if (LAUNCH_FAILURE.test(output)) return 'no browser could draw it: install Brave or Google Chrome, then start a new session'
   const lines = output.split('\n').map((line) => line.trim()).filter((line) => line && !line.startsWith('at '))
-  const start = lines.findIndex((line) => /^\w*Error\b/.test(line))
-  return lines.slice(Math.max(start, 0), Math.max(start, 0) + 3).join(' ') || 'mermaid-cli failed'
+  const start = Math.max(lines.findIndex((line) => /^\w*Error\b/.test(line)), 0)
+  return lines.slice(start, start + 3).join(' ') || 'mermaid-cli failed'
 }
