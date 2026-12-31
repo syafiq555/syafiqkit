@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.625.1
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**Diagrams under answers draw with a browser you already have.** They could stop with "Diagram not drawn" when the drawing tool's own hidden browser was missing.
+
+- It tries Brave, then Google Chrome, then Playwright's headless browser. With none of them, it uses the tool's own as before.
+- When no browser works, the line now says to install Brave or Google Chrome instead of showing a cut-off error.
+- A diagram that already failed stays failed until you start a new session.
+
 ## 1.625.0
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

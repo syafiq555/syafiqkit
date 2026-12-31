@@ -2,12 +2,29 @@ import { hostFsRead, hostFsWrite, hostProcessRun } from '../core/api.js'
 import { MAX_BASE64, MERMAID_PACKAGE, MERMAID_TIMEOUT_MS } from '../core/constants.js'
 import { homeOf, lockDown, messageOf } from '../core/format.js'
 import { bumpPictures, invalidatePane, state } from '../core/state.js'
+import { diagramError, findBrowsers, isDiagramFault } from './browser.js'
 import { safeExists } from './discovery.js'
 import { hashOf, pngSize } from './images.js'
 import { segments } from './markdown.js'
 import { enqueue, newQueue, readLook } from './typeset.js'
 
 const queue = newQueue()
+
+async function draw($, home, dir, argv) {
+  const config = dir + '/puppeteer.json'
+  let output = ''
+  for (const browser of [...await findBrowsers($, home), '']) {
+    if (browser) await hostFsWrite($, config, JSON.stringify({ executablePath: browser }))
+    const ran = await hostProcessRun($,
+      browser ? [...argv, '-p', config] : argv,
+      { cwd: dir, timeoutMs: MERMAID_TIMEOUT_MS, ...(browser ? { env: { PUPPETEER_SKIP_DOWNLOAD: '1' } } : {}) },
+    )
+    if (ran.exitCode === 0) return
+    output = ran.stderr || ran.stdout || ''
+    if (isDiagramFault(output)) break
+  }
+  throw new Error(diagramError(output))
+}
 
 async function convert($, job) {
   try {
@@ -23,11 +40,7 @@ async function convert($, job) {
     if (!(await safeExists($, rendered))) {
       await hostFsWrite($, mmd, job.source)
       await lockDown($, dir, '700')
-      const ran = await hostProcessRun($,
-        ['npx', '--yes', MERMAID_PACKAGE, '-i', mmd, '-o', png, '-s', '2', '-t', dark ? 'dark' : 'default', '-b', dark ? 'transparent' : 'white'],
-        { cwd: dir, timeoutMs: MERMAID_TIMEOUT_MS },
-      )
-      if (ran.exitCode !== 0) throw new Error((ran.stderr || ran.stdout || 'mermaid-cli failed').slice(-300))
+      await draw($, home, dir, ['npx', '--yes', MERMAID_PACKAGE, '-i', mmd, '-o', png, '-s', '2', '-t', dark ? 'dark' : 'default', '-b', dark ? 'transparent' : 'white'])
       await hostFsWrite($, rendered, 'ok')
     }
     const { base64 } = await hostFsRead($, png, { as: 'bytes' })

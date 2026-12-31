@@ -3594,7 +3594,7 @@ const ANSWER_TEXT = [
   'The recording is at `/Users/test/out/demo.mp4`.',
 ].join('\n')
 
-const stubAnswerIo = (on: any, runs: string[][], decodes = false, counts?: { env: number; sleeps: number; gate: Promise<unknown> }) => {
+const stubAnswerIo = (on: any, runs: string[][], decodes = false, counts?: { env: number; sleeps: number; gate: Promise<unknown> }, installed: string[] = []) => {
   stubSession(on, [], [], [], ['env.get', 'fs.exists', ...(counts ? ['clock.sleep'] : [])])
   on('env.get', () => {
     if (counts) counts.env += 1
@@ -3607,7 +3607,7 @@ const stubAnswerIo = (on: any, runs: string[][], decodes = false, counts?: { env
       return { value: undefined }
     })
   }
-  on('fs.exists', (_$: any, e: any) => ({ value: String(e.path).startsWith('/Users/test/out/') }))
+  on('fs.exists', (_$: any, e: any) => ({ value: String(e.path).startsWith('/Users/test/out/') || installed.includes(String(e.path)) }))
   on('fs.write', (_$: any, e: any) => {
     runs.push(['write', String(e.path)])
     return { value: undefined }
@@ -3679,6 +3679,19 @@ test('four pictures finishing together wake the transcript once, not once each, 
   }
   expect(counts.env).toBe(envBefore)
   expect(pictureWork()).toBe(runsBefore)
+})
+
+test('a diagram is drawn with an installed Brave, so npx downloads no browser of its own', async ($, on) => {
+  const runs: string[][] = []
+  stubAnswerIo(on, runs, false, undefined, ['/Applications/Brave Browser.app/Contents/MacOS/Brave Browser', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'])
+  stubRender(on)
+  await $.session.start({ surface: 'terminal', isInteractive: true, cwd: '/work' })
+  const ui = await mountAnswer($, ANSWER_TEXT)
+  const draws = runs.filter((run) => run[0] === 'npx')
+  expect(draws.length).toBe(1)
+  expect(draws[0]).toContain('-p')
+  expect(runs.some((run) => run[0] === 'write' && run[1] === '/Users/test/.claude/doc-pane-cache/puppeteer.json')).toBe(true)
+  await ui.unmount()
 })
 
 test('an answer another mod already drew as pictures is left alone', async ($, on) => {
