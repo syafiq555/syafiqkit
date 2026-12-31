@@ -19,9 +19,8 @@ Last updated: 2026-12-31 (source #30: @glean_ux, card and form fixes, component 
 **Where we are**: Outside guidance is judged per claim against measured local evidence: adopt, already adopted, reject or unverified, each with the command or ADR that decided it. A usable artifact also gets a build decision (depend / adapt / build) per capability. Sources #1 to #30 are graded; the record is under Sources graded and in the decisions files.
 
 **Immediate next actions** (any order):
-1. Reply to the consumer on their sequencing question (companion dirs first). Draft under Next Steps; Syafiq sends it, since who they are is not recorded here. It is ready to send (1.437.1 shipped long ago).
-2. Test `learn-designer`'s installed-copy handling headless (Next Steps, Checks to run).
-3. Re-read source #6's facts against the live pages before relying on them; each carries its page and read date, the only part that ages.
+1. Test `learn-designer`'s installed-copy handling headless (Next Steps, Checks to run).
+2. Re-read source #6's facts against the live pages before relying on them; each carries its page and read date, the only part that ages.
 
 **Blocked**: none recorded.
 
@@ -216,9 +215,6 @@ The other gotchas here live in the Grading a claim table above, in Bugs Fixed (`
 - Source #29 graded and built (1.619.0); the recipe was refreshed in the same pass (42.7 to 39.3 KB).
 
 ## Next Steps {#next-steps}
-
-### Reply owed
-- [ ] Their sequencing call (build companion dirs first, as the prerequisite unblocking 5 of 6 routing verdicts) is sound and unanswered. Reply to them (grading of their findings: `decisions/applying-verdicts.md#D-consumer-22-graded`). Draft: "Your pick was right: create `.claude-companions/` first, then run `/condense` on each of your three CLAUDE.md files, which moves sections into companions. Of your 14 findings on the plugin itself, 10 were already handled by later releases, two we kept on purpose, and two were real and are now fixed (`hobby-review`'s gate count, `brainstorming`'s over-broad trigger). Update the plugin to 1.613.1 or later to pick those up." 1.437.1 has shipped, so it can go now.
 
 ### Checks to run
 - [ ] Re-run `learn-designer` on @ux.kia in a few weeks: the usability series is at episode 1 of 10. Syafiq chose to skip the 5 older posts that need an Instagram sign-in (17/12/2026).

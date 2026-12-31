@@ -15,7 +15,7 @@ Last updated: 2026-12-17
 **Where we are**: shipped. Twelve skills open with a "Step 0" goal line (the nine plus `emil-gestures`, `emil-remove-animations`, `design-handoff`); the full rule is `skills/_shared/references/design-intake.md`; a `UserPromptSubmit` hook in `hooks/hooks.json` adds a goal-line reminder to design, still and motion messages. Precise asks, links, screenshots, Malay requests, asks with no `/read-summary`, and "ok" replies pass.
 
 **Immediate next actions (in order)**:
-1. The open gap: a vague ask through `/read-summary` that loads an owner with long arguments (the motion clip, the full redesign) puts the goal inside the Skill arguments instead of the reply, even with the hook (rounds 5 to 7). Next idea to try: have the owner skill print the goal line from its own arguments as its first reply, rather than asking read-summary to
+1. Re-test the gap found in rounds 5 to 7: a vague ask through `/read-summary` put the goal inside the Skill arguments instead of the reply. `read-summary` has since gained a rule for it (1.610.11, § Skill routing), with no re-test recorded.
 2. Decide whether redesign directions must be rendered pictures rather than five-line word sets (§ Next Steps)
 
 **Blocked**: nothing.
@@ -81,7 +81,7 @@ Syafiq agreed (17/12/2026, through the Chief session) that design work must not 
 ## Next Steps {#next-steps}
 
 - [ ] 🟡 Test `product-still`, `carousel-builder`, `impeccable` and `design-handoff` searching recorded calls when called directly; `taste`, `motion-clip` and `unblock` did so in fresh runs (§ Recorded calls before design work)
-- [ ] 🟠 Close the read-summary hand-off gap (cases 1 and 2 in `score-loop.md`): try making each owner's Step 0 echo the goal from its own arguments as its first reply, so the line is written where the model already puts it; re-test those two cases at least twice
+- [ ] 🟠 Re-test the read-summary hand-off (cases 1 and 2 in `score-loop.md`), at least twice, against the rule `read-summary` § Skill routing now holds. If the goal line is still missing, the next idea is each owner's Step 0 echoing the goal from its own arguments as its first reply.
 - [ ] 🟡 Redesign directions still arrive as five-line word sets beside today's screenshots (round 4 case 2: "These are words only"); decide with Syafiq whether a redesign of an existing screen must render one rough thumbnail per direction
 - [ ] 🟡 Still untested: the could-not-open-link fallback and "(guess)" on guessed halves. Round 5 covered the rest (no prefix, "ok", Malay pass; the screenshot case passed only with the hook)
 - [ ] 🟡 `taste` § 4 step 1 does not say a fresh build stops for the pick or shows one hero capture each (the reference's table says so); `taste` is at 4999/5000, so this needs words cut elsewhere first

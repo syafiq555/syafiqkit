@@ -17,9 +17,9 @@ Last updated: 2026-12-26 (agent and setup-skill refresh) · 2026-12-07 (D-wrapup
 
 ## Quick Start (read this first in next session) {#quick-start}
 
-**Where we are**: Reference feature (ongoing); agent-definition and ownership-gate items are open. Scope is in Overview; Key Technical Decisions routes each question to its file.
+**Where we are**: Reference feature (ongoing); agent-definition items are open. Scope is in Overview; Key Technical Decisions routes each question to its file.
 
-**Immediate next actions**: the first open item under Next Steps (the ownership gates). **Blocked**: Nothing blocked.
+**Immediate next actions**: the first open item under Next Steps (the stand-in agent's frontmatter). **Blocked**: Nothing blocked.
 
 **Before editing**: read [Critical Gotchas](#critical-gotchas) and [Cold-start facts](#cold-start-facts) (releases, decision ids, removed skills).
 
@@ -156,13 +156,10 @@ Judged whether to implement cross-session messaging as a general feature. Two of
 
 ## Next Steps {#next-steps}
 
-### Missing ownership gates on rewrite skills
-- [ ] 🟠 Add a peer or uncommitted-work gate before the rewrite step in `unhobble-instructions` and `self-organize-agent-memory`, following the ownership gate `condense`'s `references/claude-md.md` already has (see Verified above). Grep the action (the in-place rewrite), not the dispatcher (D-guard-the-act-not-the-dispatcher).
-
 ### Gaps in `agent-setup` and the refresh (found 26/12/2026)
 - [ ] 🟡 The `general-purpose` stand-in for a not-yet-loaded agent applies none of its frontmatter, so a stand-in `product-reviewer` can write and runs on the caller's model. Fix both copies: `agent-setup-rationale.md` § Registration fallback and `done/references/dispatch.md`.
 ### Agent-definition coverage
-- [ ] 🟡 `.claude/agents/claude-md-pruner.md` cites a `## What to keep` heading in `condense` and a demotion rule in `templates.md` that a review did not find; `~/.claude/agents/Plan.md` reads a memory folder it may not write to.
+- [ ] 🟡 `~/.claude/agents/Plan.md` reads a memory folder it may not write to.
 - [ ] 🟡 Add a 📖 pointer to `agent-may-not-redelegate.md` in `condense`'s two procedure files, where they mention `claude-md-pruner`. They do not dispatch it; the pruner delegates sizing policy to them. `unhobble-instructions` no longer mentions `claude-md-pruner` (grep finds none), so it is not on this list.
 - [ ] 🟡 Add one properly scoped `Explore` dispatch example under "Writing the constraint" in `agent-may-not-redelegate.md`. It may already be inferable from the gathering-vs-judgment framing; check before adding.
 

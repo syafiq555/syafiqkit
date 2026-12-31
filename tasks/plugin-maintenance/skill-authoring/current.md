@@ -16,9 +16,9 @@ Last updated: 28/12/2026
 
 ## Quick Start (read this first in next session) {#quick-start}
 
-**Next action**: Run the two trigger tests, neither recorded as done, in a session started AFTER 2026-09-17 rather than the authoring session, since a mid-session reload registers the name but not the description (Registration gotcha table). They pass when "reply to syazwan, make it like my standard whatsapp message" reaches `casual-message` over `gchat-format`, and when `/read-summary what's unblocking for me to do ?`, typed in a real project, has `unblock` ask its decisions through `AskUserQuestion` (headless runs cannot show that). The `tackle` half is retired (deleted 26/11/2026; "let's continue" now belongs to `read-summary`).
-**Current state** (28/12/2026): 1.622.6 is the newest release on `origin/master`. The Syafiqkit group has a note up to 1.622.6 (`/weekly-report` changes left out), so the next note starts after it. Consumers pick up a release with `claude plugin update syafiqkit@syafiqkit`.
-**Success looks like**: Each of the four phrasings routes to the intended skill.
+**Next action**: none blocking; open items are in Next Steps.
+**Current state** (31/12/2026): the Syafiqkit group has a release note up to 1.631.1, so the next note starts after it. Consumers pick up a release with `claude plugin update syafiqkit@syafiqkit`. "Design skills" now mostly runs all three: 12 of 17 asks in this Mac's session logs from 01/12 to 31/12 (2 of 35 in the 26/11 to 10/12 count).
+**Success looks like**: a request reaches the skill that owns it without its name.
 
 ## Overview
 
@@ -135,14 +135,9 @@ Ended 28/12/2026 with 1.622.6 (`/casual-message` replies on two figures that don
 - [ ] 1.612.0 (26/12/2026): the design and video skills were refreshed, and `read-summary` now does unasked what Syafiq kept typing (research first, three design skills on a screen complaint, claims checked at source, knowledge notes for scripts and posts, the three follow-up prompt lines), so `continue-session` stopped writing those lines. **Not met on Haiku:** two headless runs on "this orders page not nice" loaded `uiux` only and dispatched no research, the second after the rule moved to the routing step; one Sonnet run loaded all three and dispatched research. Rewording again is not the fix (`#rule-placement` in the root `CLAUDE.md`). No `score-loop` pass run.
 - [ ] Found by the refresh, older than it, unfixed: `product-still` (`series.mjs` assumes 3x captures while the skill says 2x; layout pack omits Playwright in its own folder; `composition.md`'s best example gives 7.8 px against a 10 px target); `ai-animation/references/finishing.md` trims both clip ends, removing a chained clip's start frame; `emil-choreograph` asks both to scale duration by distance and to share one; `taste` reuses the `copy-reveal` id and states WebGL caps three ways.
 
-### "design skills" does not reliably run the design skills
+### Trigger tests
 
-
-- [ ] Built 2026-12-10 (1.578.38, a `UserPromptSubmit` reminder in `hooks/hooks.json`, which still carries it, checked 25/12/2026), **not yet shown to fix it**: fresh headless sessions loaded all three with and without it (4 of 4 before), so the misses only show in long sessions. Re-count from the session logs about two weeks on (due about 24/12/2026, not yet done). Deduplicated recount from this Mac's session logs, 26/11 to 10/12/2026: 35 asks, 2 all three, 12 one only, 8 none, 8 passed to agents, 5 not requests (handoffs, talk). The count misses skills run inside subagents. Syafiq: "when we do ui also we just say design skills, and that one also never trigger any other skills too". Two fresh headless runs the same day (`/read-summary use design skills: ...`) loaded all three, so the miss is in longer, mid-session use. `uiux/SKILL.md` already states the run-all-three rule, so rewording is unlikely to help: see root `CLAUDE.md` § Where a rule goes.
-
-### Blocking issue closure
-
-- [ ] 🔴 Trigger-test all four phrasings in a fresh session (see Quick Start): the one check that settles the overlap risk
+- [ ] 🟡 No log evidence either way for two phrasings: "reply to <name>, make it like my standard whatsapp message" should reach `casual-message` over `gchat-format`, and `/read-summary what's unblocking for me to do ?` in a real project should have `unblock` ask its decisions through `AskUserQuestion`.
 
 ### Skill listing budget
 
@@ -157,7 +152,6 @@ Ended 28/12/2026 with 1.622.6 (`/casual-message` replies on two figures that don
 
 ### `unblock` and `weekly-report` follow-ups (26/12/2026)
 
-- [ ] 🟡 `tools/gchat-mcp/README.md` still says Claude asks a question before the permission prompt, while `main.ts` says to add no such step.
 - [ ] 🟡 `~/.claude/references/weekly-report/sources.md` has no commit command for ICE-U, Loupe or CRP45 Wellness (Wellness is its own git repo, so the CRP45 command misses it).
 - [ ] 🟡 `weekly-report`: private spaces are read by you rather than an agent, yet the upcoming-task run has project agents read the lead's DMs.
 

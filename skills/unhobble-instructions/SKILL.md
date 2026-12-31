@@ -84,6 +84,8 @@ Relocating is not delivering. Nothing loads a reference file, so a pointer is a 
 
 ## Rewriting
 
+**A rewrite can destroy a live peer's uncommitted work for good, so settle who wrote a dirty target's lines before the first edit** (unenforced; 📖 `../_shared/references/diff-ownership.md`). A dirty file alone is the baseline, earlier passes of this run included. The stop needs a sign that a live session wrote the lines (the brief says so, or a peer `ListAgents` shows in this checkout is on that work), and the report then names the file.
+
 Verification later checks against two things from before the first edit, so make both then: a copy of the target set aside as the pre-edit original, and a list of the genuine facts, marking the absolute ones. A file whose shape is wrong stays wrong when only its wording changes. There is no approval step: asking costs more than reverting would.
 
 A list whose lead-in carries the "not" ("You will NOT:", "Never:") holds bullets written as plain verbs, so rewording the lead-in turns each ban into an order. Move the negation into every bullet in the same edit (30/12/2026: "What you will NOT do" became "And the pass stays yours:", leaving "Dispatch another `code-simplifier`" as an instruction, and every text check passed it).

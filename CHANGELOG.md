@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.632.1
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session. Nothing to regenerate.
+
+**Rewrite skills stop before overwriting another session's work.** `/unhobble-instructions` and `/self-organize-agent-memory` now check an uncommitted file before rewriting it: when another open session wrote those lines, they stop or wait and name the file. Your own uncommitted edits, and earlier passes of a `/refresh-instructions` run, do not stop them. Nothing enforces this; it is an instruction the skill follows.
+
+**Small fixes.** Renaming task docs now counts decision headings written as `### D-name`. `/update-plugin` files an architecture decision in one place. `/condense` keeps a warning mark in CLAUDE.md where a miss costs a lot, as the CLAUDE.md house style already said.
+
 ## 1.632.0
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

@@ -19,6 +19,8 @@ Last updated: 2026-12-26 (ruleset refreshed, 1.610.11)
 2. Waiting on the #37 reporter to confirm the Windows shell-form fix (1.488.0, tested on macOS only).
 3. See the restart line once in a live session (Next Steps).
 
+The source-checkout prune has retired a copy live (`syafiqkit-inline/prune.log`, 31/12/2026: `retired 1.622.30`).
+
 Settled 29/11/2026: the full 1.455.0 ruleset reached a fresh `SessionStart:clear` with no "Output too large" line. The 287 MB per cached copy stays as it is (Syafiq: "Leave it"): it is this machine's `directory` source copying `tools/*/node_modules`, while a colleague's GitHub install measured 52 MB, since git carries no `node_modules`.
 
 **Key facts for cold start**: the size check is `wc -m hooks/RULESET.md` under a UTF-8 locale; it must stay under 10,000. The headroom is about 1,000 characters; if a session misses a detail the 2026-10-08 cut dropped, `git show bd98189:hooks/RULESET.md` holds the pre-cut wording to restore from.
@@ -151,7 +153,6 @@ A `reclaim-disk` run found 105 retired syafiqkit copies in the plugin cache (22 
 - [ ] Measure the "It can't be done" exception (1.455.0) from outside, on a transcript started after it shipped: of the replies that conclude something is impossible or unsupported, how many open with a recommended route and name other checked routes. It sits seventh of eight in the least-recalled section, so expect decay like rule 1; log the rate in Adherence Measurements before rewording it
 - [ ] See the restart line in a live session (D-stale-session-notice): rename `RULESET.md` in the installed version folder, run `/clear`, and check that the model tells the user to restart. Today it is tested only from `env -i`
 - [ ] Confirm the Windows fix on a real machine (issue #37, 1.488.0): the reporter (Windows 11, Git Bash, launched from cmd.exe) updates and reports whether both `SessionStart` errors are gone and the ruleset prints. #37 was closed on ship (owner's call, 27/11/2026) with a comment asking them to confirm; reopen it if they report a failure. If prune fails with a `done\r`-style syntax error, the plugin clone applied CRLF despite `.gitattributes`
-- [ ] See the source-checkout prune retire a copy live (1.578.79): after a day with 11+ releases, `~/.claude/plugins/data/syafiqkit-inline/prune.log` should show `source checkout, pruning …` followed by `retired <version>` lines, and the cache should hold about 10 retired copies plus the last day's. On 12/12 the first live run logged the switch but had nothing old enough to retire
 
 ### Deferred / accepted
 - [ ] 🟡 `fork` matcher, add once its behaviour is confirmed (D-fork-excluded)

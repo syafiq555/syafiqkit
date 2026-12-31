@@ -59,7 +59,7 @@ These conversions are house style and apply everywhere:
 - "Never X" + "Always Y" + WHY paragraph → one sentence: the outcome wanted plus its reason
 - `Symptom | Cause | Fix` redundancy → state mechanism once
 - Incident narrative → mechanism + class-name pointer only
-- `⚠️` prefix on a callout → the bolded claim alone as the lead, since house style keeps `⚠️` out of every CLAUDE.md
+- `⚠️` prefix on a callout whose miss costs little → the bolded claim alone as the lead; the mark stays, rarely, where a miss costs a lot (📖 `../../update-claude-docs/references/structure.md` §4, Emphasis)
 
 Collapsing `Symptom | Cause | Fix` to prose is legitimate when clearer, provided the greppable specifics in Cause cells survive (exception class, exact expression, `See <Class>` pointer). Kept columns hold their names, since a rename breaks positional `awk` checks.
 

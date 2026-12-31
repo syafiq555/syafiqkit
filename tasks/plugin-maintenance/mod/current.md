@@ -274,6 +274,6 @@ Detail, evidence and what was seen live per row: `decisions/builds.md` (rows 1 t
 - [ ] Doc list design: warnings show twice (third line and Changed lately); the status mark reads only the first emoji; `u: ↑ Top` hotkey off screen unverified; one grid leaves the note ~20 columns at 60 to 75
 - [ ] Navigation: finding one file in a 200-file set on the narrow terminal and Desktop All diffs
 - [ ] Copy and polish: colourer rough edges (row 22), long folder name, Shrink picker no longer names the oversized file, narrow layout loads default-focus diffs, `tasks` folder with its own `current.md`, no Dart or Vue language server
-- [ ] Deferred: mod on the phone from a cloud session (rerun `/phoneprobe`); Code Mode not adopted 22/11/2026 (`decisions/design-calls.md` § D-code-mode-not-now); answer pictures macOS-first, README should say they stand aside for cc-intelligent-ui
+- [ ] Deferred: mod on the phone from a cloud session (rerun `/phoneprobe`); Code Mode not adopted 22/11/2026 (`decisions/design-calls.md` § D-code-mode-not-now)
 - [ ] Deferred: one `git diff` per batch and poll back-off (measure first); narrow layout has no toolbar; a foreground `gitRun` lane; Discard all on the diff page not built on purpose (needs its own confirm)
 

@@ -16,8 +16,9 @@ Last updated: 2026-12-31
 
 `/motion-clip` makes 15 to 30 second promo and explainer films from real pictures, as code, in three aspect ratios, with an optional music bed and voice-over. The engine is the only path; each film is one `story.js` file.
 
+- **Trigger**: "make a launch clip ..." without the skill name reached the video skill on 20/12 and 26/12/2026 (session logs).
 - **Built**: the engine, the illustrated-announcement style (1.578.18) and the exact-motion scripts, whose newest part is the learner steering speed for "turn now" films (1.603.2, corrected in 1.603.4; § Files).
-- **Unblocked, next** (Next Steps checkboxes): the illustrated-announcement gaps from round 4 (its score loop ended 12 to 14 of 20 at its four-round cap, short of 18+); the trigger test in a fresh session, still open and marked 🔴 blocking in Next Steps (the skill itself is already on origin/master); the Autorentic App Store cut recaptured with demo data; the travelling-world gaps (target 18 not met, phone text unreadable).
+- **Unblocked, next** (Next Steps checkboxes): the illustrated-announcement gaps from round 4 (its score loop ended 12 to 14 of 20 at its four-round cap, short of 18+); the Autorentic App Store cut recaptured with demo data; the travelling-world gaps (target 18 not met, phone text unreadable).
 - **Waiting on a decision or a key**: the first App Store upload (Apple's rule 2.3.4 on animated stills is unsettled, so the question goes to Apple before anything is uploaded); the paid voice paths in `voice.mjs` (ElevenLabs, OpenAI) until a real key runs them.
 
 ---
@@ -176,9 +177,6 @@ Engine and story file, music cues, OpenFilm checks, voice-over, the HyperFrames 
 ---
 
 ## Next Steps {#next-steps}
-
-### Blocking release to colleagues
-- [ ] 🔴 Trigger test in a session started after the upgrades ship ("make a launch clip for X" or "make a promo video for <product>", without the skill name)
 
 ### Score loop: launch moves, 1.578.60 (11/12/2026)
 

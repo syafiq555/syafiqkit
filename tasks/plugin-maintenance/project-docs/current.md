@@ -13,7 +13,7 @@ Last updated: 2026-11-16
 
 ## Quick Start (read this first in next session) {#quick-start}
 
-**Next action**: none blocking; the open items below are 🟡 (agents' task-doc rows, PRD metrics, roadmap).
+**Next action**: none blocking; the open items below are 🟡 (PRD metrics, roadmap).
 **Current state**: All Next Steps from the first pass are done, at 1.363.0 in both manifests. The seven generated agents carry a Bootstrap row to the docs; `claude-md-pruner` also covers `docs/` and protects the tags. `product-reviewer`'s row cites the PRD only, on purpose (completeness reviewer, not a silent-rule checker). Essentials holds 20 entries, each tagged with the `CLAUDE.md` section it extracts. `plugins/vue-lsp/` is removed. A GitHub install ships `docs/` and `tasks/` with the rest of the repo (Key Technical Decisions).
 **Success looks like**: A session opening this repo reads `docs/ARCHITECTURE-ESSENTIALS.md` whole before its first edit, and agents bootstrap from the same files.
 
@@ -45,10 +45,6 @@ The plugin's core doc set: `docs/PRD.md` (Shape Up pitch plus standard PRD secti
 | Hand-run cleanup obeys no pruner guard | State the tag convention in the invocation |
 
 ## Next Steps {#next-steps}
-
-### Blocking handoff
-- [x] 1.363.0 pushed 2026-10-07: `git ls-remote origin master` returned 84fc1b3 matching local HEAD; GitHub's `docs/` listing shows the three files and `plugin.json` reads 1.363.0
-- [ ] 🟡 Agents' task-doc rows enumerate feature folders and omit `skill-authoring` and `project-docs`; this predates the set and was left alone (`update-plugin`'s routing row was fixed)
 
 ### Blocked on a decision from Syafiq
 - [ ] 🟡 Success targets for ruleset adherence and skill auto-fire (PRD metrics): kept `[TBD]`

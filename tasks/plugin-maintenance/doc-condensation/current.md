@@ -142,10 +142,7 @@ Earlier session records: [reader-task walk and prior sessions](decisions/verific
 
 **Older contradictions found by the 26/12/2026 reviews, unfixed**
 - [ ] Headless Haiku before/after of `/task-summary` (`/done` and `/merge-task-docs` ran 26/12/2026, Last Session).
-- [ ] `task-summary/references/merge-rename.md` greps `^## D`, which misses `### D-` headings.
 - [ ] `merge-task-docs` deletes a leftover redirect stub without asking.
-- [ ] `update-plugin` sends an architecture decision to `current.md` in Steps 1-2 and to `decisions/` in Step 5.
-- [ ] `condense`'s `references/claude-md.md` keeps `⚠️` out of every CLAUDE.md; `update-claude-docs/references/structure.md` §4 allows it.
 - [ ] `done` puts a missing-journey question after the Summary while every reviewer question is asked before Step 4.
 
 **Automated gates**

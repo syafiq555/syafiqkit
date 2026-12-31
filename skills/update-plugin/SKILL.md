@@ -46,7 +46,7 @@ The rows worth having are gaps (trigger misfires, wrong steps, missing rules, wo
 | Reusable work built inside a project that no skill or plugin tool carries (a generic generator or checker, a procedure found by trial and error, an API call hand-rolled with a minted token) | A new skill via `skill-creator`, an existing skill's body, or a new or extended plugin MCP server when the reusable part reaches an outside system (an API, a Google file, a vendor portal) | Recommend one and ask before building; the session that built it is the cheapest time to lift it out |
 | New skill created this session | The plugin's `.claude-companions/shared/CLAUDE-skills-registry.md` and `README.md` | Entry with trigger and purpose |
 | Existing skill changed meaningfully | CHANGELOG + `Last updated` note | What the change enables |
-| Architecture or composition decision | the owning `tasks/plugin-maintenance/<topic>/current.md` (Step 2 lists the topics) | Decision and rationale |
+| Architecture or composition decision | the owning topic under `tasks/plugin-maintenance/` (Step 2 names the index) | Decision and rationale |
 | Skill or reference reads bloated | This file (after this session) | Tightening pass — see Step 4 |
 | Correction to update-plugin's own logic | This file (update-plugin/SKILL.md) | The step that misfired |
 
@@ -64,7 +64,7 @@ Start with a grep of the CHANGELOG for the rule's mechanism, since a pattern of 
 |--------|------|
 | `skills/<name>/SKILL.md` → `description:` | Trigger was wrong or missed |
 | `skills/<name>/SKILL.md` → body | Workflow step, rule, or gotcha was wrong/missing |
-| `tasks/plugin-maintenance/{agent-architecture,doc-condensation,doc-routing,external-guidance,madr-structure,output-style-hook,skill-authoring,project-docs}/current.md` | Architecture or composition decision; `external-guidance` owns verdicts on outside advice, `project-docs` owns the repo's own `docs/` set |
+| `tasks/plugin-maintenance/<topic>/` (pick from `tasks/plugin-maintenance/CLAUDE.md`) | Architecture or composition decision; `external-guidance` owns verdicts on outside advice, `project-docs` owns the repo's own `docs/` set |
 | `.claude-companions/shared/CLAUDE-skills-registry.md` + `README.md` skill tables | A skill was added, renamed, removed, folded or hidden. All but an addition also strand whatever expected it: a line in another skill naming it (Claude cannot invoke a hidden one, so give the file path), its rows in `skills/skill-creator/references/trigger-cases-sample.tsv`, and the notes and copy counts in vendored `SOURCE.md` files (a rename or removal also breaks scripts in users' projects that call a file under `skills/<name>/`, so search the project folders for that path and name it in the release note, and each `~/.claude/watchers/*/job.env` whose `SKILL=` names it: repoint those once the new version is installed, and agents `/agent-setup` already generated in other projects keep the old name, so when an agent template held it the CHANGELOG entry tells the reader to run `/agent-setup` there). The two registries are both hand-maintained; the registry file splits by how a skill fires, so one that auto-fires needs its proactive row too. A wrong-table filing reads as registered and no sweep surfaces it |
 | `CHANGELOG.md` | A skill changed meaningfully |
 | `skills/agent-setup/templates/<agent>.template.md` + every generated copy | A behavioral fix to an agent that has a template |
@@ -125,7 +125,7 @@ Apply the most targeted edit for the kind of change:
 
 **A rule moved out of a reference and inlined.** Readers walk numbered steps and do not return to a rules list, so place it where that skill acts rather than where it explains.
 
-**Architecture decision.** Append it to `decisions/*.md` as `Decision | Rationale`, with the rationale explaining why.
+**Architecture decision.** Append it to the topic's `decisions/*.md` (its `current.md` where the topic has none) as `Decision | Rationale`, with the rationale explaining why.
 
 Any patch from this step, including a tightening pass from Step 4, bumps the plugin version + CHANGELOG per `CLAUDE.md`'s Version Bumping convention. The invocation might ask to skip one; treat "skip the changelog" as covering the version bump too, since they are one convention.
 
