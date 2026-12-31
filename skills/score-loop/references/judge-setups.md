@@ -77,6 +77,10 @@ For drawn deck pictures the measuring instrument is `../explainer-deck/scripts/m
 
 Settled before round 1: which text a size or contrast check covers (on screenshots of an app, only text a ring or the voice points at, and the capital letter is what gets measured), how a mid-transition frame is judged (on its settled frame), and what a size floor measures: font size and glyph ink height differ by about a third, so "12 px tall" read both ways scored the same slide 1 and 2 in alternate rounds (02/12/2026). On a deck run (24/11/2026), two fresh judges failed text size by eye while a judge handed the PIL method measured every label above the line. The eyeballed blank-page figure on a 40-page manual is in `worked-example.md`.
 
+### When fresh judges disagree
+
+On a plateau, one agent reads every round's report and sorts each failed check into: the same defect came back, a different defect under the same check, or judges reading the check differently. The third group needs wording, not building: give each such check one measured reading, take the strictest reading a judge actually used (one no judge used, or an easier one, goes to the user first, since it would buy the score), and mark the next round as a new baseline, whose score is not compared with the ones before. Save each judge's report to a file when it returns, or there is nothing to compare. (31/12/2026, a site menu: fresh judges gave 21, 24, 26, 23, 24 of 28 while the builder kept fixing single misses; the user had to ask for research. Seven checks had been read two ways. With one reading each, and the real fixes found on the way, the next round scored 27.)
+
 ## Design skills in the batch
 
 A round graded by `product-reviewer` judges alone got the user to say "Use design skills" (22/11/2026). A reviewer reading screenshots misses what the design checks measure.

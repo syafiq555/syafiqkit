@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.632.7
+
+- `/score-loop` now notices a stall when scores bounce (24, 26, 23, 24), not only when they stay flat, and starts research without being asked.
+- With a new judge each round, that research first compares the judges' reports, since a check two judges read differently needs clearer wording, not another fix. When a check is reworded, the next round is a new baseline.
+- Action: `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
 ## 1.632.6
 
 - `/refresh-instructions` now measures what each task opens before rewording a tidy, rule-heavy set, and offers loading less first.
