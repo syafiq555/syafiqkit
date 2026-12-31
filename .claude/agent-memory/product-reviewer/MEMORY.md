@@ -18,3 +18,4 @@
 - [Skill rename strands project agents](skill-rename-consumer-agents.md) — release note must say to run /agent-setup
 - [Test neighbouring peer edits](test-neighbouring-peer-edits.md) — compare the whole committed file, not just that the other line is absent
 - [Moved headings and unread state](moved-headings-and-unread-state.md) — walk every run mode; saved state needs a reader
+- [Video renderer copies](video-separate-renderer-copies.md) — phone-proof and cards films don't get changes to the main render.mjs

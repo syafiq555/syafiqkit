@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.632.0
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**`/video` renders films faster with the same picture.** This covers films built on the main engine (`film.html`); phone-proof and card films have their own renderer and are unchanged. On the sample film a full 20 s render went from 16 s to 4 s, and on a richer one from 23 s to 6 s (4 workers, one Mac), with every frame identical to before on both. Your machine and film will give other figures. A film that shows anything besides its canvas is still captured the old way, and so is one whose canvas differs from the screen at the times sampled before the render (every 2 s and the last frame). To force the old way, for example to compare the two, set `CAPTURE=screenshot`.
+
+To get this in an older film folder, ask `/video` to copy the new `scripts/render.mjs` over the folder's `render.mjs`, leaving `film.html` alone. It is optional: the old copy still renders the same picture, only slower.
+
 ## 1.631.4
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session. Nothing to regenerate.

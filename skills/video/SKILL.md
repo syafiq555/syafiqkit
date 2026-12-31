@@ -75,7 +75,7 @@ Teaching and explainer films have three styles: news-style teaching (`explainer`
 
 Copy the engine, scripts, helpers, `assets/` and every picture into the clip folder, since the render server serves that folder alone (file list and example film: 📖 `references/story-starters.md#starters`; paths: 📖 `references/review-lenses.md#render-pitfalls`).
 
-Everything about one film lives in `story.js`, key by key (📖 `references/story-starters.md#keys`), so leave the engine `film.html` unedited. Each film keeps its own engine copy, and an old one silently ignores a newer key, so port the feature in (📖 `references/review-lenses.md#render-pitfalls`, "Engine copies"; a story built by code is wrapped first, same section).
+Everything about one film lives in `story.js`, key by key (📖 `references/story-starters.md#keys`), so leave the engine `film.html` unedited. Each film keeps its own engine copy, and an old one silently ignores a newer key, so port the feature in (📖 `references/review-lenses.md#render-pitfalls`, "Engine copies"; a story built by code is wrapped first, same section). Its `render.mjs`, unlike its `film.html`, is safe to replace with `scripts/render.mjs` (a `film.html` film only).
 
 `check` fails timers or state between frames (📖 `references/review-lenses.md#check-warnings`), so draw every value from `t`. The starter's `align: 'center'` stays, since side layouts go left-aligned without it. Engine features (springs, camera sizes, centring, 3D devices and fields, title cards): 📖 `references/story-starters.md#engine`. A 3D object enters with one smooth move, then holds on a slow push-in (📖 `references/brief-research.md#three-d-objects`).
 

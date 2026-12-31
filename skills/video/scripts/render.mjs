@@ -804,12 +804,71 @@ try {
     const filmDuration = await page.evaluate(() => window.cues?.duration);
     const frames = Math.round(FPS * (process.env.DUR || !(filmDuration > 0) ? DUR : filmDuration));
     const pages = [page, ...await Promise.all(Array.from({ length: Math.min(WORKERS, frames) - 1 }, () => openPage(false)))];
-    const frameAt = async (worker, t) => {
-      await worker.evaluate((t) => window.seek(t), t);
-      return worker.locator('canvas').first().screenshot();
+    const probes = [...new Set([...Array.from({ length: Math.ceil(frames / FPS / 2) }, (_, i) => i * 2), (frames - 1) / FPS])];
+    const pageShape = () => {
+      const own = document.querySelector('canvas');
+      return [
+        [...document.querySelectorAll('body *, html > :not(head):not(body)')].every((el) => el === own || el.tagName === 'SCRIPT'),
+        document.styleSheets.length,
+        ...[document.documentElement, document.body, own].map((el) => `${el.getAttribute('style')}|${el.className}`),
+      ].join();
     };
+    const shotOf = (worker) => worker.locator('canvas').first().screenshot();
+    const screenshotAt = async (worker, t) => {
+      await worker.evaluate((t) => window.seek(t), t);
+      return shotOf(worker);
+    };
+    const shapes = new Map();
+    const shapeOf = async (worker) => {
+      if (!shapes.has(worker)) {
+        await worker.evaluate(`window.pageShape = ${pageShape}`);
+        shapes.set(worker, await worker.evaluate(() => window.pageShape()));
+      }
+      return shapes.get(worker);
+    };
+    const canvasAt = async (worker, t) => {
+      const shape = await shapeOf(worker);
+      const png = await worker.evaluate(async ({ t, shape }) => {
+        await window.seek(t);
+        if (window.pageShape() !== shape) return null;
+        try {
+          return document.querySelector('canvas').toDataURL('image/png').split(',')[1];
+        } catch {
+          return null;
+        }
+      }, { t, shape });
+      return png;
+    };
+    const readCanvas = async (worker, t) => {
+      const png = await canvasAt(worker, t);
+      return png === null ? shotOf(worker) : Buffer.from(png, 'base64');
+    };
+    const whyScreenshot = async () => {
+      if (process.env.CAPTURE === 'screenshot') return 'CAPTURE=screenshot was set';
+      if (!(await shapeOf(page)).startsWith('true,')) return 'the page holds elements besides the canvas';
+      for (const t of probes) {
+        const read = await canvasAt(page, t);
+        if (read === null) return `the canvas cannot be read directly at ${t} s`;
+        const shot = (await canvas.screenshot()).toString('base64');
+        const same = await page.evaluate(async (pngs) => {
+          const [a, b] = await Promise.all(pngs.map(async (png) => {
+            const bitmap = await createImageBitmap(new Blob([Uint8Array.from(atob(png), (c) => c.charCodeAt(0))], { type: 'image/png' }));
+            const x = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d', { willReadFrequently: true });
+            x.drawImage(bitmap, 0, 0);
+            return x.getImageData(0, 0, bitmap.width, bitmap.height);
+          }));
+          if (a.width !== b.width || a.height !== b.height) return false;
+          const left = new Uint32Array(a.data.buffer), right = new Uint32Array(b.data.buffer);
+          return left.every((v, i) => v === right[i]);
+        }, [read, shot]);
+        if (!same) return `the canvas alone differs from what is on screen at ${t} s`;
+      }
+      return null;
+    };
+    const slowReason = await whyScreenshot().catch((e) => `the canvas could not be read (${e.message.split('\n')[0]})`);
+    if (slowReason) console.error(`capturing by screenshot, which is slower: ${slowReason}`);
+    const frameAt = slowReason ? screenshotAt : readCanvas;
     if (pages.length > 1) {
-      const probes = [...new Set([...Array.from({ length: Math.ceil(frames / FPS / 2) }, (_, i) => i * 2), (frames - 1) / FPS])];
       const drawn = await Promise.all(pages.map(async (worker) => {
         const hashes = [];
         for (const t of probes) hashes.push(createHash('sha256').update(await frameAt(worker, t)).digest('hex'));
