@@ -82,3 +82,24 @@ $PY blender3d_anim.py move stamp:PAID pop stamp-pop            # stamp with extr
 3. Render the motion (`PREVIEW=1` first), then `python3 scene_place.py scenes.json frames` writes `footage/<scene>/001.jpg`... with each object offset by its `delay` frames and wrapped into its sway. It prints the `footage` entry for the film with `loopFrom`; drop `loopFrom` and keep frames up to the rest frame to hold instead (the default above).
 
 In `video` the sequence plays through the story's `footage` key (📖 `../../video/references/premium-motion.md#story-options`).
+
+## A realistic scene, when the user asks for one {#realistic-scene}
+
+A street, a room or a car that should look real, not one brand object. **It is made only when the user asks for this look**, since a 6-second shot renders for about half an hour (Syafiq, 31/12/2026: "when requested only"). A film keeps its current look until then, and the reply gives the render time before a full render starts. AI repaint of a plain render still looks more real (📖 `../../video/references/exact-motion-restyle.md#flow-restyle`), while Blender alone keeps every line, lane and object where it was put.
+
+A scene that looks like a toy is usually cubes in flat colours, not Blender's limit. These made the difference on a view from a car's driver's seat, most visible first:
+
+- **Light from a real sky photo**: an HDRI as the world, turned until its sun (the brightest pixel) lights the side the camera sees.
+- **Scanned surfaces** for road, walls, roof and cloth: colour, roughness and normal maps, with uneven dirt on top. A tint fixes a scan whose colour is wrong for the place.
+- **Real plants**: one tree model placed several times, grass as thousands of small copies, on both sides of the camera.
+- **A downloaded model for the hero object**, since a car shaped from boxes gives the scene away. Real glass can black out a cabin, so swap it for a mostly transparent mix and add a soft light the camera cannot see.
+- **Something behind the camera**, or mirrors and glossy paint reflect an empty field. A mirror aimed wrong is corrected by feeding its material a fixed normal, with no change to the model.
+- **Motion blur** on fast moves (`render.use_motion_blur`, shutter 0.4). It needs keyframes: objects set by hand before each frame render perfectly sharp. A wheel spins only when its mesh is centred on its own origin.
+
+**Where the parts come from**: Poly Haven's skies, textures and models are CC0, free for paid work with no credit (https://polyhaven.com/license, read 31/12/2026). Its download API is free too and asks each program to name itself in the user-agent. A model from any other site carries its own licence, so read that site's page before use, "no AI" terms above all when a render may later go to an AI tool. Downloading is the user's yes, with the source and size named. Open a downloaded `.blend` with scripts off (`preferences.filepaths.use_scripts_auto_execute = False`).
+
+**Time, on an M4 Mac at 720x1280 and 40 Cycles samples**: 8.5 s a frame, 13 s with motion blur and more houses (144 frames, 32 minutes). Building that scene took Claude under an hour before its first full render, so quote the render and the user's own review time, not days of modelling. Eevee was no faster on this scene (8 to 15 s), so time a few real frames of your own before choosing. The first frame after motion blur is switched on can sit about 5 minutes at almost no processor use while shaders compile; that happens once.
+
+**Order that wasted the least**: stills at half size without grass (about 3 s each) until each moment looks right, then one full-size frame, then the whole clip in the background (`caffeinate -dims`), skipping frames already on disk so it can resume. Empty the frames folder when the scene changed, or old frames stay in. Finish on enlarged crops of the windows, mirrors, wheels and shadows, where the faults were, and check a reviewer's claim on such a crop before rendering again.
+
+In a script, `import bpy` comes before `import bmesh`, or bmesh is not found.

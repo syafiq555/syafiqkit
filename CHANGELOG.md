@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.624.2
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
+**Ask for a realistic Blender scene and `/stills` and `/video` now know how to build one.** The guide used to cover single brand objects only. It now says what makes a street or a car look real (a sky photo, scanned surfaces, a downloaded model, motion blur), where the free parts come from and what to check.
+
+- **Only when you ask for it**: 6 seconds took 32 minutes to render on an M4 Mac, so your films keep their current look otherwise.
+- **An AI repaint still looks more real.** Blender alone is for shots where no line or car may move.
+- **Read the licence of a model from anywhere but Poly Haven**, above all if the picture may later go to an AI tool.
+
+Nothing you made before needs redoing.
+
 ## 1.624.1
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session.

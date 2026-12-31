@@ -36,6 +36,8 @@ The cue also has to work from the learner's eye, which is a check by hand since 
 
 ## Rendering the plain shots {#render-plain}
 
+When the user asks for a real look from Blender itself, with no AI repaint, or asks why the plain render looks like a toy: 📖 `../../stills/references/blender-3d.md#realistic-scene` (about half an hour for 6 seconds, so only on request).
+
 `scene_multicam.py` runs in Blender's Python (`BPY` = the bpy venv's python). Cameras come from a JSON file (`cameras.example.json`: top, follow, fixed, crane, orbit), and § Shot grammar below says which angles to render. `--stills` renders the five check stills that step 3 looks at first, and `MOVES` and `FRAC` pick the frame range per shot, so every angle shows the same motion. `MARKS=1` adds trail dots for a diagram; leave it unset for restyle input. A client's real photo becomes a shot as a 4.5 s slow push-in clip (ffmpeg `zoompan`), restyled like any plain render.
 
 Eevee at 540x960 has taken from 0.15 s a frame (400 frames in about a minute) to 0.8 s, depending on the scene and what else the Mac was doing, and at 810x1440 about 1.25 s (18 shots, about 55 minutes on 19/12/2026), so a quoted render time comes from a few timed frames of your own scene. Shots rendered side by side share one graphics chip, so one or two at a time is the useful limit.
