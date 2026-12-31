@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.631.4
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session. Nothing to regenerate.
+
+**`/refresh-instructions` keeps its final checks on Haiku, and has you read the changes to outward-acting rules.** The last reviewers and the reader walk now start on `haiku`, like the other passes, and move to `sonnet` only after a failed check. Before files whose rules send something or cannot be undone are installed, the run reads their whole word diff, since a reword once turned "quote none as settled" into "quote these as open" while every automatic check passed. The other reviewer verdicts have no second check.
+
 ## 1.631.3
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session. Nothing to regenerate.

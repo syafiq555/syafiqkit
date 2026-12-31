@@ -69,7 +69,7 @@ Join the targets that serve one job into one working file with `python3 ${CLAUDE
 
 ### 3. Write each pass's prompt
 
-**Passes, restores, between-pass reviewers, managers and truth checks run on `haiku`, named per call; one failing a check (step 4) is re-run on `sonnet`.** The last reviewers (step 8, § Truth first) and reader walk (8b) start on `sonnet`, since nothing after them checks haiku's work (📖 `references/process-details.md#model-tier`).
+**Passes, restores, between-pass reviewers, managers and truth checks run on `haiku`, named per call; one failing a check (step 4) is re-run on `sonnet`.** The last reviewers (step 8, § Truth first) and reader walk (8b) start on `haiku` too; no agent checks their work, and your step 8 diff read covers outward-acting rules alone (📖 `references/process-details.md#model-tier`).
 
 `haiku`'s body never re-attaches and a prompt written from recall drops clauses, so load `Skill(haiku)` before each pass's prompt (Pass 1, 2 and 3). A repeat load can answer "already loaded" and attach nothing; then open `../haiku/SKILL.md` at `## Writing the prompt`. One skill per prompt, since several overwrite each other.
 
@@ -135,6 +135,7 @@ Copy the files to a new folder, which Pass 3 is checked against (6a, 8).
 A prompt that only cites the brief has not carried it, so paste `references/process-details.md#deep-pass-3-brief` into Pass 3's prompt in full.
 
 - Verify with `check_after.py --loosened`, and read each `CHECK` row: it passes when every step's content survives and no citation names a removed number or heading.
+- Where a file's rules make something leave the machine or act in a way that can't be undone, read its whole word diff yourself before installing (`git diff --no-index --word-diff`), since a reword can reverse a rule while every gate passes (31/12/2026: "quote none as settled" became "quote these as open"). Put each reversed line back to its original wording and read the diff again; a file with many goes back to Pass 3 on `sonnet` from the step 7 copy.
 - Reject a result that did not loosen, on your own counts, not the agent's: absolutes, command marks and passive orders in the pre-Pass-3 snapshot and the result, plus the lost literal code spans. A manager brief carries this too. When to send one back: 📖 `references/verifying.md#did-it-loosen`.
 - A rule on an act that can't be undone (commit, push, post, send, delete, create in a live system) is lost if only a pointer holds it, though a reviewer reads it as kept. So a fresh reviewer compares the pass-0 snapshot with the final files, and each such rule goes back inline at its step. A split-created file has no pass-0 copy, so the reviewer reads it against its source too. What else it restores is in the last bullet of `references/process-details.md#deep-pass-3-brief`; brief it from 📖 `references/verifying.md#irreversible-act-survival`.
 - Leave the frontmatter `description` as it is in every pass. No check compares it, so read the body against it after Pass 3 (📖 `references/verifying.md#body-against-description`).
