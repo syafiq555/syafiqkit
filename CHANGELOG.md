@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.632.6
+
+- `/refresh-instructions` now measures what each task opens before rewording a tidy, rule-heavy set, and offers loading less first.
+- Action: `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
 ## 1.632.5
 
 - "send to team" reaches `/gchat-format` again (2 of 2 test runs on Sonnet, 1 of 2 before).
