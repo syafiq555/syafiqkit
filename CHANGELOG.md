@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.629.2
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session. Nothing to regenerate.
+
+**Decks from `/explainer-deck` no longer carry file paths from your computer.** Each logo, screenshot and small icon was saved with its full path as the hidden picture description, your user name included, and Google Slides kept it. Now logos read "Logo", screenshots and section art take the slide's heading, and anything else reads "Picture". The slides look the same.
+
+- Decks built before this still hold the paths. Before sharing one outside your team, rebuild it and upload it to the same link. A rebuild replaces edits people made by hand, so for such a deck change each picture's alt text in Google Slides instead.
+
 ## 1.629.1
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session. Nothing to regenerate.

@@ -399,7 +399,7 @@ const lightLogo = (() => {
   return { file, h, w: h * dim.w / dim.h };
 })();
 function lightLogoOn(slide) {
-  if (lightLogo) slide.addImage({ path: lightLogo.file, x: W - M - lightLogo.w, y: 0.3, w: lightLogo.w, h: lightLogo.h });
+  if (lightLogo) slide.addImage({ path: lightLogo.file, x: W - M - lightLogo.w, y: 0.3, w: lightLogo.w, h: lightLogo.h, altText: 'Logo' });
 }
 function strip(slide, current) {
   if (!tracker) return;
@@ -430,7 +430,7 @@ function art(slide, s) {
   const file = path.resolve(specDir, s.art), d = pngSize(file);
   let h = 6.0, w = h * d.w / d.h;
   if (w > CW * 0.42) { w = CW * 0.42; h = w * d.h / d.w; }
-  slide.addImage({ path: file, x: W - M - w, y: 7.5 - 0.45 - h, w, h, altText: s.art_alt || '' });
+  slide.addImage({ path: file, x: W - M - w, y: 7.5 - 0.45 - h, w, h, altText: s.art_alt || s.heading || s.title || 'Illustration' });
   return CW - w - 0.4;
 }
 
@@ -537,7 +537,7 @@ const LAYOUT = {
     const file = path.resolve(specDir, s.image), dim = pngSize(file);
     const bhImg = 7.3 - y;
     const scale = Math.min(iw / dim.w, bhImg / dim.h), w = dim.w * scale, h = dim.h * scale;
-    slide.addImage({ path: file, x: ix + (iw - w) / 2, y, w, h });
+    slide.addImage({ path: file, x: ix + (iw - w) / 2, y, w, h, altText: s.heading });
   },
   video(slide, s) {
     heading(slide, { kicker: s.kicker || 'Watch', heading: s.heading, sub: s.sub, owner: s.owner }, 1.05);
@@ -553,13 +553,15 @@ const FULL = new Set(['title', 'section', 'hero']);
 let sectionNo = 0;
 for (const s of slides) {
   const slide = pres.addSlide();
+  const addImage = slide.addImage.bind(slide);
+  slide.addImage = (o) => addImage({ ...o, altText: o.altText || 'Picture' });
   base(slide);
   if (!FULL.has(s.type)) { strip(slide, s.section); lightLogoOn(slide); }
   if (s.type === 'section') sectionNo += 1;
   LAYOUT[s.type](slide, s, sectionNo);
   if (FULL.has(s.type) && spec.logo_on_dark) {
     const file = path.resolve(specDir, spec.logo_on_dark), dim = pngSize(file), h = 0.4, w = h * dim.w / dim.h;
-    slide.addImage({ path: file, x: W - M - w, y: 0.35, w, h });
+    slide.addImage({ path: file, x: W - M - w, y: 0.35, w, h, altText: 'Logo' });
   }
   notes(slide, s.notes);
 }
