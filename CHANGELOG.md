@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.632.4
+
+Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session. Nothing to regenerate.
+
+**Count whether your asks reach a skill.** `/skill-creator` now ships a script that reads your own session logs and reports how many asks worded a certain way reached the skill, so you can recount weeks after a change. Ask `/skill-creator` to "count how many of my asks reached" a skill. "Reached" means the skill was called before your next message, also when another skill called it, so it does not prove the skill fired on its own. It stays on your computer, and does not count skills run inside subagents, or headless and SDK runs.
+
 ## 1.632.3
 
 Update with `claude plugin update syafiqkit@syafiqkit`, then start a new session. Nothing to regenerate.

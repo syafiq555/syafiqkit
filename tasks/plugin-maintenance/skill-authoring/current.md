@@ -17,7 +17,7 @@ Last updated: 28/12/2026
 ## Quick Start (read this first in next session) {#quick-start}
 
 **Next action**: none blocking; open items are in Next Steps.
-**Current state** (31/12/2026): the Syafiqkit group has a release note up to 1.631.1, so the next note starts after it. Consumers pick up a release with `claude plugin update syafiqkit@syafiqkit`. "Design skills" now mostly runs all three: 12 of 17 asks in this Mac's session logs from 01/12 to 31/12 (2 of 35 in the 26/11 to 10/12 count).
+**Current state** (31/12/2026): the Syafiqkit group has a release note up to 1.631.1, so the next note starts after it. Consumers pick up a release with `claude plugin update syafiqkit@syafiqkit`. "Design skills" now mostly runs all three: 15 of 20 asks in this Mac's session logs from 01/12 to 31/12 (`skills/skill-creator/scripts/asks-reached.py`; an earlier hand count, 26/11 to 10/12, found 2 of 35).
 **Success looks like**: a request reaches the skill that owns it without its name.
 
 ## Overview

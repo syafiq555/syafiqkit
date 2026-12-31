@@ -59,7 +59,7 @@ The registration files (the skills registry, `README.md`, `CHANGELOG.md`, the ve
 
 The session that wrote the file can't invoke it yet. Skills are registered when the session starts, so a `Skill` call on one you just created returns `Unknown skill` no matter how correct the file is — run `/reload-skills` first, and read the "N skills available (M added)" line to confirm yours is among them. Worth knowing because the error names the skill rather than the registry, which reads as a bad `name:` field or a misplaced file and sends you editing something that was already right.
 
-A skill that never fires fails silently, so this check shows the work paid off. 📖 `references/trigger-testing.md` — how to test whether this description actually wins (`scripts/trigger-ab.sh` compares two wordings on real requests), how to catch overlap with existing skills (where two describe incompatible workflows for one request), and what a baseline eval looks like.
+A skill that never fires fails silently, so this check shows the work paid off. 📖 `references/trigger-testing.md` — how to test whether this description actually wins (`scripts/trigger-ab.sh` compares two wordings on real requests), how to catch overlap with existing skills (where two describe incompatible workflows for one request), and what a baseline eval looks like. After release, the same file says how to count whether real asks reached the skill.
 
 ## After
 

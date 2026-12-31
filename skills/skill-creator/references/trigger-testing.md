@@ -14,6 +14,8 @@ To choose between two wordings of a description, run the same set of about 20 re
    A brand-new skill that scores 0 everywhere is usually the budget, not the wording: the script holds the skill list at Claude Code's default 1%, and a full list drops the descriptions of never-used skills first. Rerun with `--budget <the user's skillListingBudgetFraction>`; a pass there with a fail at 1% means people on the default reach it only by typing its name, so say that in the changelog (17/12/2026: 0 of 6 at 1%, 6 of 6 at 2%).
 4. Read: it prints each case some arm missed (`old 1/3 (none)` means one right, the others reached no skill) and a total per arm. Keep the wording with the higher total, then fix the cases it still misses; a case both arms miss is the request's wording, not yours. `--plugin-dir` already replaces an installed plugin of the same name (checked 01/12/2026), and the script also switches the installed copy off as a safeguard.
 
+**After release, count what real asks did.** `python3 -I ${CLAUDE_SKILL_DIR}/scripts/asks-reached.py --ask '<words people type>' --skill <name[,name]> --since <date>` reads your own session logs and reports how many asks reached the skill, so a recount weeks later is measured the same way. A skill called by another skill counts too, so the figure does not prove the description fired on its own.
+
 ## Test the near-miss
 
 Name something adjacent that should route elsewhere, and confirm the description's exclusions actually send it there. A skill that fires too eagerly costs more than one that fires too rarely, because it displaces the right skill silently.
