@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.635.10
+
+- `/refresh-instructions` can split a joined document back into files with one command, rewriting its `#anchor` links and listing what outside files must repoint.
+- Action: `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.635.9
 
 - `/condense` no longer leaves a pointer to a scratch file where it moved text.

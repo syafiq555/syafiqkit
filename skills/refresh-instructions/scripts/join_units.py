@@ -8,6 +8,12 @@
       references/a.md goes back to out/references/a.md
       a skill is one join, so naming some of its files and not the rest (SKILL.md,
       references/*.md) stops here; --leave-out "<why>" joins them anyway
+  join_units.py split <workdir> <document> <plan.json>
+      plan: {"SKILL.md": ["anchor", ...], "references/a.md": ["anchor"]}, output
+      paths relative to out/. A heading with a listed {#anchor} starts that file's
+      text, which runs until the next listed one; the opening of the document goes
+      to the first file. Rewrites each #anchor that now lives elsewhere to
+      path#anchor, and prints what moved so outside pointers can be repointed
   join_units.py check <workdir>
       before installing <workdir>/out/ over the sources: reports a source
       changed since the join, a source with no output, and every {#anchor},
@@ -111,6 +117,103 @@ def check(work):
     sys.exit(1 if failed else 0)
 
 
+def split(work, document, plan_path):
+    plan = json.loads(plan_path.read_text(encoding="utf-8"))
+    text = document.read_text(encoding="utf-8")
+    if not isinstance(plan, dict) or not plan:
+        sys.exit('plan must be an object such as {"SKILL.md": ["anchor"], "references/a.md": ["anchor"]}')
+    outside = [name for name in plan if os.path.isabs(name) or ".." in Path(name).parts]
+    if outside:
+        sys.exit("plan paths are relative to out/: " + ", ".join(outside))
+    if text.startswith("---\n") and "SKILL.md" in plan and next(iter(plan)) != "SKILL.md":
+        sys.exit("list SKILL.md first in the plan, since the frontmatter goes to the first file")
+    owner = {}
+    for name, anchors in plan.items():
+        for anchor in anchors:
+            if anchor in owner:
+                sys.exit(f"plan lists #{anchor} twice")
+            owner[anchor] = name
+
+    lines = text.split("\n")
+    fenced, fence = [], None
+    for line in lines:
+        mark = re.match(r"\s*(`{3,}|~{3,})", line)
+        inside = fence is not None
+        if mark and fence is None:
+            fence, inside = mark.group(1), True
+        elif mark and mark.group(1).startswith(fence) and line.strip() == mark.group(1):
+            fence = None
+        fenced.append(inside)
+
+    where, current, blocks = {}, next(iter(plan)), {name: [] for name in plan}
+    for line, code in zip(lines, fenced):
+        anchors = [] if code else ANCHOR.findall(re.sub(r"`[^`]*`", "", line))
+        for anchor in anchors:
+            if anchor in where:
+                sys.exit(f"#{anchor} is on two lines")
+            if line.startswith("#"):
+                current = owner.get(anchor, current)
+            elif anchor in owner:
+                sys.exit(f"#{anchor} is not on a heading, so no file can start there")
+            where[anchor] = current
+        blocks[current].append((line, code))
+    absent = sorted(set(owner) - set(where))
+    if absent:
+        sys.exit("plan names headings the document lacks: " + ", ".join(absent))
+    empty = sorted(name for name, block in blocks.items() if not block)
+    if empty:
+        sys.exit("nothing would go into: " + ", ".join(empty))
+
+    unknown = set()
+
+    def relink(name, line):
+        here = os.path.dirname(name) or "."
+
+        def bare(match):
+            anchor = match.group(1)
+            if anchor not in where or where[anchor] == name:
+                return match.group(0)
+            return f"{os.path.relpath(where[anchor], here)}#{anchor}"
+
+        def named(match):
+            cited, anchor = match.group(1), match.group(2)
+            target = os.path.normpath(os.path.join(here, cited))
+            if target not in plan:
+                target = os.path.normpath(cited)
+            if anchor not in where or target not in plan:
+                return match.group(0)
+            if where[anchor] == name:
+                return f"#{anchor}"
+            return f"{os.path.relpath(where[anchor], here)}#{anchor}"
+
+        parts = re.split(r"(`[^`]*`)", line)
+        for at, part in enumerate(parts):
+            pointer = re.fullmatch(r"`(?:[\w./-]+\.md)?#[A-Za-z0-9_-]+`", part)
+            if at % 2 and not pointer:
+                continue
+            for anchor in re.findall(r"(?:^`|\]\()#([A-Za-z0-9_-]+)", part):
+                if anchor not in where:
+                    unknown.add((name, anchor))
+            part = re.sub(r"([\w./-]+\.md)#([A-Za-z0-9_-]+)", named, part)
+            parts[at] = re.sub(r"(?<![\w{./&-])#([A-Za-z0-9_-]+)", bare, part)
+        return "".join(parts)
+
+    for name, block in blocks.items():
+        target = work / "out" / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        body = "\n".join(line if code else relink(name, line) for line, code in block)
+        target.write_text(body.rstrip("\n") + "\n", encoding="utf-8")
+        print(f"{target.stat().st_size:>8}  {name}")
+
+    for name, anchor in sorted(unknown):
+        print(f"no heading for #{anchor}, left as written in {name}")
+    for original in sorted((work / "original").rglob("*.md")):
+        old = original.relative_to(work / "original").as_posix()
+        for anchor in ANCHOR.findall(original.read_text(encoding="utf-8")):
+            if anchor in where and where[anchor] != old:
+                print(f"moved: {old}#{anchor} -> {where[anchor]}#{anchor}")
+
+
 def main(argv):
     why = None
     if "--leave-out" in argv:
@@ -119,6 +222,8 @@ def main(argv):
         argv = argv[:at] + argv[at + 2:]
     if len(argv) >= 4 and argv[1] == "join":
         join(Path(argv[2]), [Path(name) for name in argv[3:]], why)
+    elif len(argv) == 5 and argv[1] == "split":
+        split(Path(argv[2]), Path(argv[3]), Path(argv[4]))
     elif len(argv) == 3 and argv[1] == "check":
         check(Path(argv[2]))
     else:

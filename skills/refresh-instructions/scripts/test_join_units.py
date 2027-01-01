@@ -92,6 +92,32 @@ class JoinUnits(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout)
         self.assertIn(f"{self.root / 'demo/references/b.md'}  (new)", result.stdout)
 
+    def split(self, plan, text):
+        self.work.mkdir(parents=True, exist_ok=True)
+        (self.work / "original").mkdir(exist_ok=True)
+        document = self.write("doc.md", text)
+        return self.run_script("split", self.work, document, self.write("plan.json", plan))
+
+    def test_split_rewrites_pointers_and_leaves_code_alone(self):
+        text = ("---\nname: demo\n---\n## Start {#start}\n`#2fa` [x](#2fa) `run #2fa` `references/b.md#start`\n"
+                "```\n## not {#z}\n#2fa\n```\n## Two {#2fa}\n`#start` `references/b.md#2fa`\n")
+        result = self.split('{"SKILL.md": ["start"], "references/b.md": ["2fa"]}', text)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        first = (self.work / "out/SKILL.md").read_text()
+        second = (self.work / "out/references/b.md").read_text()
+        self.assertTrue(first.startswith("---\nname: demo\n---\n"))
+        self.assertIn("`references/b.md#2fa` [x](references/b.md#2fa) `run #2fa` `#start`", first)
+        self.assertIn("```\n## not {#z}\n#2fa\n```", first)
+        self.assertIn("`../SKILL.md#start` `#2fa`", second)
+
+    def test_split_refuses_a_plan_that_would_misplace_or_escape(self):
+        text = "---\nname: demo\n---\n## Start {#start}\n## Two {#two}\n"
+        for plan, said in (('{"references/b.md": ["two"], "SKILL.md": ["start"]}', "SKILL.md first"),
+                           ('{"../x.md": ["start"]}', "relative to out/"), ("{}", "plan must be")):
+            result = self.split(plan, text)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn(said, result.stderr)
+
     def test_mistyped_path_leaves_nothing_behind(self):
         result = self.run_script("join", self.work, self.root / "nope.md")
         self.assertIn("no such file", result.stderr)
