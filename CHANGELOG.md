@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.635.11
+
+- `uiux` now knows when a dark-mode capture shows a false defect: an app that stores its own colour mode still thinks it is light.
+- Action: `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.635.10
 
 - `/refresh-instructions` can split a joined document back into files with one command, rewriting its `#anchor` links and listing what outside files must repoint.

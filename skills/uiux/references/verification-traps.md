@@ -32,6 +32,10 @@ On a Mac with Xcode, `../scripts/ios-safari-capture.sh open <url>` boots an iPho
 
 `check-render --storage-state` runs each width and scheme in a fresh browser context from the saved file, so a session the server has since dropped measures the login screen at every width (the script says "Redirected to a sign-in page" and exits 2). On 22/11/2026 a freshly saved Laravel session died within minutes, four times, with and without tests running, cause not found. Save the login with `../scripts/save-login.mjs` immediately before each batch, run one render per account at a time, and when it still redirects, measure those screens from the project's e2e captures instead and say so in the Design row. Keep the findings to those measured on the screen itself, since the saved-login failure measures the login screen at every width.
 
+## Dark capture: the app still thinks it is light
+
+`check-render --scheme dark` switches the browser preference and the page's theme class. An app that stores its own colour mode (Chakra's `chakra-ui-color-mode`, next-themes' `theme`) still holds light, so CSS turns dark while pictures and colours picked in code stay light: a side-menu logo looked invisible in the capture and was fine in real dark mode (01/01/2027). Before reporting a dark-only defect, set the stored mode to `dark` in a copy of the saved login (or in the browser before load) and capture again.
+
 ## E2E vs screenshot
 
 Screenshots verify static state: spacing, alignment, readability, contrast. Where a browser-driving agent exists, verify flows with it: test that a click does what's intended.
