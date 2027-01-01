@@ -8,7 +8,7 @@ The default idea for an app's menu, phone bar, pop-up menus and floating action 
 
 | Layer | Treatment |
 | --- | --- |
-| Side menu, phone top and bottom bars | Glass, 12px clear of the screen edges, large radius |
+| Side menu, phone top and bottom bars | Glass, clear of the screen edges by the page's own gutter (10 to 16px) so bars and cards share both edges, large radius |
 | Pop-up menus, flyouts, bulk-action and pay bars, a floating button's own list | Glass, same recipe |
 | Tables, cards, forms, figures, charts, page grounds | Solid. Apple: "Don't use Liquid Glass in the content layer" |
 | The one primary action | Solid brand fill, also when it sits on a glass bar |
@@ -22,10 +22,20 @@ An empty strip across the top costs height on every page. On a laptop, give its 
 
 ## Arrangement
 
-- Keep phone labels visible and the bar always there; a bar that shrinks or hides on scroll costs people their place (Apple: keep the tab bar visible; NN/g criticises the collapsing one).
+- Keep phone labels visible, unless the owner asks for none (§ A bar without words), and keep the bar always there; a bar that shrinks or hides on scroll costs people their place (Apple: keep the tab bar visible; NN/g criticises the collapsing one).
 - Four or five items. A button set apart from the bar (Menu, Search) makes the bar harder to scan (NN/g), so set one apart only when it opens something rather than goes somewhere.
 - Two bars that touch or sit side by side (menu and search, tabs and price) become one panel, or strips of the page show between them.
 - Inner radii follow the outer one: outer radius minus the padding.
+
+## A bar without words
+
+Labels are the safe default (Apple and NN/g both advise them). When the owner wants icons alone, the goal is that a newcomer still names every button, so the icons earn it before the words go:
+
+- **Test each role's bar from a picture alone.** Draw it with no words and ask two or more fresh readers, who know nothing of the app, what each button opens; swap any icon they misread and draw again. A document with lines was read as "contracts", the same page with a $ as "bills"; one person as "my profile", two people as "tenants". AI readers stand in for people, so say so and watch real use.
+- **The name lives elsewhere:** the page opens on its own name, and each icon keeps it as its accessible name.
+- **Equal slots, icon at the exact centre** of its slot and of any circle, about 24px. Measure centre against centre in the browser. Whole-pixel padding on the bar, since a fractional one leaves the sliding highlight half a pixel low.
+- **A page outside the bar lights the menu button**, or nothing says where the reader is.
+- **The app's guide gets a line naming each icon.**
 
 ## Recipe
 

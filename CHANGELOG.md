@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.635.2
+
+- `/uiux`'s floating menu guide now covers a phone bar with icons and no words: how to test that people can name each icon from a picture, where the page name goes instead, and how to centre everything exactly.
+- Action: `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
 ## 1.635.1
 
 - `/video` now says how to render without taking over your computer: `WORKERS=1 node render.mjs video ...` draws with one page instead of up to four, which suits a busy machine. Renders work as before unless you set it.
