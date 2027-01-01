@@ -13,6 +13,8 @@ After a session that created, used or debugged syafiqkit skills, patches the ski
 
 ## Step 0 — Ownership
 
+**Decide the target first: a project's own skill** (the `SKILL.md` or `references/` under the session repo's `.claude/skills/<name>/`) is one too, when the user asks for learnings to go into it. It is their file in their repo, so everything here that releases or files syafiqkit does not apply, wherever it appears below: the ownership check and consumer path, Step 2's table of plugin paths, the version bump, CHANGELOG, registries, the trigger script and its character budget, and the push. The method stays: scan the session for pushbacks and misses in that skill's work, patch the file in that skill that is read at the moment the rule must fire (checking which of its files write, read and verify the same thing), word it as Step 5 says, have it reviewed as Step 6 says before the commit, report as Output says, and commit by the project's own rules. For a syafiqkit skill, whichever project the session is in, carry on below.
+
 `claude plugin update` overwrites an installed copy, so a patch lasts only on the plugin's own dev checkout. This skill is usually invoked from a project, where a bare `git rev-parse` answers for the wrong repo, so ask the plugin dir's own git remote:
 
 ```bash
@@ -21,7 +23,7 @@ D=~/.claude/plugins/syafiqkit
   && git -C "$D" remote get-url origin 2>/dev/null | grep -q 'syafiq555/syafiqkit' && echo OWNER || echo CONSUMER
 ```
 
-On `CONSUMER` (or a non-git dir) the next update would overwrite any patch, so leave the files and version as they are (unenforced). A defect a real user hit is still worth capturing whoever can commit the fix, so a consumer's whole path is Step 1, then upstream; Steps 2 through 6 don't apply.
+On `CONSUMER` (or a non-git dir) the next update would overwrite any patch, so leave the files and version as they are (unenforced). A defect a real user hit is still worth capturing whoever can commit the fix, so for a syafiqkit skill a consumer's whole path is Step 1, then upstream; Steps 2 through 6 don't apply.
 
 Upstreaming files a GitHub issue under the user's identity, so it speaks for them: get the user's yes before filing (unenforced: no tool or hook gates `gh issue create`, so the rule is the only guard). 📖 **`references/upstream-consumer-finding.md`**: the auth check, drafting, `gh issue create`, and the fenced fallback when `gh` is missing or the user declines. The maintainer works from the issue alone, so give it the skill and version, what happened reproducibly, and the suggested fix.
 
@@ -147,4 +149,4 @@ Re-read what changed until it holds up: the new text addresses what was missed, 
 
 A signal you skipped on a judgement call rather than a clear non-issue is theirs to overrule, so ask it as a question after the report, last (`../_shared/references/decision-first-output.md`).
 
-**Consumer.** No files were touched, so the report follows the upstreaming flow in Step 0.
+**Consumer** (a syafiqkit skill). No files were touched, so the report follows the upstreaming flow in Step 0.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.633.0
+
+- `/update-plugin` can now put a session's learnings into a project's own skill (`.claude/skills/`), when you ask. It keeps the same method and skips the syafiqkit release steps.
+- Action: `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
 ## 1.632.7
 
 - `/score-loop` now notices a stall when scores bounce (24, 26, 23, 24), not only when they stay flat, and starts research without being asked.
