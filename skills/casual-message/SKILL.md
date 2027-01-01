@@ -42,6 +42,8 @@ Read the register off the phrasing; its degree follows who they are (📖 `refer
 
 A supplied draft or the thread's messages are the register; match it as it stands, and what is already shaped as the message goes as typed. A gist is not a draft: a line the sender types to you in shorthand or another language is the point to make, and shown as typed it goes out in the wrong language, so reword it into the thread's language and their voice first.
 
+**A draft sounds like the sender when each particle, filler and closing question already shows up in their own messages**, since one they never type reads as someone else writing in their name. **Writing to someone above the sender (a boss, a director), a proposal offers help and leaves the decision with them** ("if u want, we can…"), because a line granting permission or announcing how things will run reads as the sender being the boss. Each paragraph opens on what it follows from, so the point doesn't arrive out of nowhere.
+
 **A softer redraft ("too targeting", "not rude", "more empathic") changes the wording and keeps every point the sender gave, adding none**, since the points are why they are writing: move blame from the person to what happens ("after it's built it doesn't get checked"), leave out a new thank-you or offer, then check the redraft against their own lines, first message included. Name any point you would leave out outside the fence, for them to decide (📖 `references/incidents.md#softened-points-kept`).
 
 **A made-up status, answer or reason goes out in the sender's name, so where neither the request, the thread nor the record gives one, the draft carries a visible placeholder ("[alasan]") and you say outside the fence what is missing.**

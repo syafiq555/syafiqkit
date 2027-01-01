@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.635.4
+
+- `/casual-message` drafts stick to words you actually type, give each part its context, and when you write to your boss they offer help and leave the decision with them.
+- Action: `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
 ## 1.635.3
 
 - `/uiux`'s floating menu guide covers two more traps, both met on a real phone bar: glass that shows in Chrome but is solid on an iPhone, and a highlight that waits for the next page on a slow connection, so a tap looks ignored.
