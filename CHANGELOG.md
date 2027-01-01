@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.634.1
+
+- `/video` now starts a team, family or launch film with recorded music instead of the music it generates, which one user turned down as "not nice". `references/real-track.md` § Free recordings covers two free sources: finished songs from Mixkit, and GarageBand's loops on a Mac with GarageBand installed.
+- It also says how to cut a film to a song: sections on the song's bars, the key word on the drop, and a fixed volume so a quiet moment stays quiet.
+- Films you already made are unchanged, and the generated music still works. You still choose the track by ear.
+- Action: `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
 ## 1.634.0
 
 - `/sizing` now sizes repeated work, such as translating or renaming, from a count of the whole pile and how long a real piece of it took. It used to go by lines of code, and put a translation job at 22.5 hours; partway through, measured, it is heading for about 11.

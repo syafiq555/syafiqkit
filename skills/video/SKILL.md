@@ -127,7 +127,7 @@ node render.mjs check 1080 1920
 
 This `check` measures `score.wav`'s loudness, and a leftover one passes as current, so regenerate it each time, with plain `python3`. `music.mood` matches the brief's feeling (why not `-I`, and the three moods: 📖 `references/real-track.md#generated-bed`).
 
-**A real track** sounds genuinely different, and can bring a copyright claim, so check licence and Content ID before the user downloads it (📖 `references/real-track.md`, which also covers the drop cut and the README entry).
+**A real track** sounds genuinely different, so a film judged by feel (team, family, launch) starts with one: two free sources (finished songs, and GarageBand's loops on a Mac), and how to cut a film to them, are in 📖 `references/real-track.md#free-recordings`. Any other track can bring a copyright claim, so check licence and Content ID before the user downloads it (same file, which also covers the drop cut and the README entry).
 
 You cannot hear the result, so check the beat's start on the waveform, the loudness and clipping, and say a human ear is still needed.
 
