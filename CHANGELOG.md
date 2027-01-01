@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.635.5
+
+- `/uiux` and `/ui-motion` now cover moving between menu pages the way a phone app changes tabs, and check it with a dozen fast taps on a slowed processor, since single taps hide the lag.
+- The floating menu guide keeps one page name at the top of a phone screen, so a fast scroll up never shows it twice.
+- Action: `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
 ## 1.635.4
 
 - `/casual-message` drafts stick to words you actually type, give each part its context, and when you write to your boss they offer help and leave the decision with them.

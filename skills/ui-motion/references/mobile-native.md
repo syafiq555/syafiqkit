@@ -32,6 +32,7 @@ Start from what the user is seeing; the matching section holds the why and the e
 | Layout has wrong height | `100dvh` (app) or `100svh` (hero) |
 | Page zooms into input | Input font size 16px at the minimum |
 | Tap feels laggy | Feedback on pointer-down + `touch-action: manipulation` |
+| Fast taps between tabs queue up, or the lit tab lags | Lit tab as its own state, abandoned pages dropped: `../../uiux/references/mobile-first.md#moving-between-pages` |
 | Pull-to-refresh hijacks scroll | `overscroll-behavior: none` on `html, body` |
 | Content stops at the notch | `viewport-fit=cover` + `env(safe-area-inset-*)` |
 | Long-press selects button text | Add `user-select: none` |

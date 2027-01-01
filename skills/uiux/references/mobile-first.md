@@ -19,6 +19,16 @@ Read this before declaring a surface done. A layout that only works with a point
 - **A drag handle promises a swipe.** Users try to drag it, so a sheet that shows one either closes on a swipe down (`ui-motion`) or loses the handle.
 - **A shop's long browse pages (product, listing) whose top bar holds menu, search and cart hide the header on scroll down and bring it back on the first scroll up**, a middle path between a fixed header and one scrolled away for good. The rule is for browse pages; a short marketing page keeps its header fixed (`taste`, `references/motion.md`). Rental or booking listings take the rule by inference; the test was a product shop. Evidence (Sources below): Proof3's 19-day A/B/n test on Joseph Joseph, published by the vendor Mida, sitewide, desktop and tablet only. Against a permanently sticky header: revenue per user +15.55%, purchase conversion +6.27%, add to basket +2.88%; a header that scrolled away for good did worse than sticky (add to basket -15.10%, purchase conversion -1.86%). One vendor case study, no published sample size or significance, no phone test: phone use is inference, backed only by NN/g calling this "partially persistent" header common on mobile. NN/g: trigger the return on a few pixels of upward scroll and let it finish sliding in (300 to 400 ms); not every scroll up wants it (a shopper rereading a spec), so keep it unobtrusive. Craft judgement, not from either source: move it with `transform: translateY`, keep it shown near the top and while focus is inside it (a focused control should stay visible), and swap the slide for an instant change under `prefers-reduced-motion`.
 
+### Moving between pages {#moving-between-pages}
+
+The goal is a menu that feels like a phone app's tabs: every tap is answered, however fast they come. **Single taps hide the fault, so the check is about 12 taps, 120 to 180ms apart, on a production build with the processor slowed 4x**, each page visited once first. It passes when each tapped tab lights within about 100ms, no frame runs much past 100ms, and the last tap's page is the one that stays. (01/01/2027: single taps measured 85ms and looked done; the owner tapped fast and the live tab lit up to 1.6 s late.)
+
+- **The lit tab is its own state, set on the tap**, ahead of the page. Derived from the address or the finished page, it waits for both.
+- **The next tap drops the page still being built.** Otherwise every page passed through is built in full and the taps queue. In React that is `startTransition` around the navigation, for a page whose code is already here; a page still downloading shows its loading shape instead, which a transition would hold back.
+- **Code for the bar's pages is fetched once the current page settles**, and any other page's when its link is pressed. Fetch code ahead, not data, and nothing on data saver.
+- **A page seen before is simply there**: no entrance animation, at the scroll position it was left. Tapping the open tab goes to its top.
+- **Nothing above the page draws a placeholder for a banner most people never get**, since its removal pulls the whole page up.
+
 ## Layout and CSS
 
 - Write `min-width` media queries: the phone layout is the base, wider screens add columns. `max-width` queries produce a desktop layout that degrades.
@@ -35,6 +45,7 @@ Read this before declaring a surface done. A layout that only works with a point
 ## Sources
 
 - Thumb zones, one-handed use: https://www.smashingmagazine.com/2019/08/bottom-navigation-pattern-mobile-web-pages/ and https://parachutedesign.ca/blog/thumb-zone-ux/
+- Tabs: https://reactnavigation.org/docs/bottom-tab-navigator/ (no animation between tabs by default; a repeat press scrolls to the top) and https://react.dev/reference/react/startTransition (a second tab click need not wait for the first render). No public source was found for how WhatsApp does it
 - Target size criteria: https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html (24px AA) and https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html (44px AAA)
 - Mobile-first checklist shape: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/.claude/skills/ui-ux-pro-max/SKILL.md
 - Shop header that hides on scroll down and returns on scroll up: https://www.mida.so/case-studies-joseph-joseph-scroll-up-header (the test) and https://www.nngroup.com/articles/sticky-headers/ (partially persistent headers)

@@ -18,7 +18,7 @@ Glass shows only where something passes behind it. A menu beside the page, with 
 
 ## The top of the page
 
-An empty strip across the top costs height on every page. On a laptop, give its contents a home and drop it: the bell sits in the menu's header beside the logo (Notion's Inbox "always stays in this corner"), the account at the menu's foot, and the page opens on its own title, count and actions in one row. A strip stays when it carries search or a switcher people use. On a phone it becomes one floating bar: logo, role or place, bell.
+An empty strip across the top costs height on every page. On a laptop, give its contents a home and drop it: the bell sits in the menu's header beside the logo (Notion's Inbox "always stays in this corner"), the account at the menu's foot, and the page opens on its own title, count and actions in one row. A strip stays when it carries search or a switcher people use. On a phone it becomes one floating bar: logo, role or place, bell. When the page name shares that line, keep it as one element that never moves and let the scroll position drive only the glass behind it: a copy that swaps in on a timer shows the name twice after a fast flick to the top (📖 `mobile-first.md#moving-between-pages` for the taps).
 
 ## Arrangement
 
