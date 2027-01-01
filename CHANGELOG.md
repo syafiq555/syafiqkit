@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.633.1
+
+- `/update-plugin` on a project's own skill no longer reaches later steps that asked for a plugin version bump and changelog, and it checks that skill's git history for earlier failures.
+- Action: `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
 ## 1.633.0
 
 - `/update-plugin` can now put a session's learnings into a project's own skill (`.claude/skills/`), when you ask. It keeps the same method and skips the syafiqkit release steps.

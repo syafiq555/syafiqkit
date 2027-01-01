@@ -56,7 +56,7 @@ Project-specific findings and general communication preferences with no skill-tr
 
 ### Step 1a — When the rule was already there
 
-Start with a grep of the CHANGELOG for the rule's mechanism, since a pattern of prior failures says more than this incident. For a rule that has recurred, the redundancy is the defect and new wording leaves it standing, so cut back to one statement where it fires and change the *kind* of instrument. Open the file to confirm the diagnosis, because a plausible story about why a rule didn't fire can mirror the session's own failure.
+Start with a grep of the CHANGELOG (for a project skill, `git log -p` on its folder) for the rule's mechanism, since a pattern of prior failures says more than this incident. For a rule that has recurred, the redundancy is the defect and new wording leaves it standing, so cut back to one statement where it fires and change the *kind* of instrument. Open the file to confirm the diagnosis, because a plausible story about why a rule didn't fire can mirror the session's own failure.
 
 📖 **`references/rule-present-but-broken.md`**: open it for a first-time failure, or when the recurrence pattern does not settle it, to name which of the five failure points applied (never reached, read as satisfied, read at invocation, contradicted by another skill, unfalsifiable remedy).
 
@@ -108,7 +108,7 @@ When a SKILL.md is already dense, a new rule is the moment to ask what it could 
 
 **A patch that changes what a skill does gets a `score-loop` pass, its stop rule named before the first edit, plan mode or not** (owner `CLAUDE.md` § Testing Changes); a changed look also runs the design skills.
 
-Plan mode writes nothing yet, so after Step 0, put each patch (file, anchor, new wording), the version bump, the CHANGELOG entry and the `score-loop` item into the plan file as build items, ending with one to run Step 6 once built. Report the scan and roles tables, and say that nothing was written so the plan isn't taken for a patch.
+Plan mode writes nothing yet, so after Step 0, put each patch (file, anchor, new wording), for a syafiqkit skill the version bump and CHANGELOG entry, and the `score-loop` item into the plan file as build items, ending with one to run Step 6 once built. Report the scan and roles tables, and say that nothing was written so the plan isn't taken for a patch.
 
 The session's fix is its own guess, and vendors and practitioners have usually written down how they handle the same failure, so research the mechanism before writing a new rule or changing a workflow step. A `haiku` dispatch finds it when the search is wide (📖 `../haiku/SKILL.md`, its "For research" paragraph, sets the brief); a source the session already named needs no search. A citation is a lead until you have seen the line, so open two or three cited pages yourself and find the quoted line. Grade outside advice per `tasks/plugin-maintenance/external-guidance/current.md` (owner checkout; elsewhere, the URL check and the opened pages are the whole check). Moving a trigger word or repositioning an existing rule needs only the adjacent-skill read below. Creating a skill is `skill-creator`, which runs the same step.
 
@@ -129,13 +129,13 @@ Apply the most targeted edit for the kind of change:
 
 **Architecture decision.** Append it to the topic's `decisions/*.md` (its `current.md` where the topic has none) as `Decision | Rationale`, with the rationale explaining why.
 
-Any patch from this step, including a tightening pass from Step 4, bumps the plugin version + CHANGELOG per `CLAUDE.md`'s Version Bumping convention. The invocation might ask to skip one; treat "skip the changelog" as covering the version bump too, since they are one convention.
+Any syafiqkit patch from this step, including a tightening pass from Step 4, bumps the plugin version + CHANGELOG per `CLAUDE.md`'s Version Bumping convention. The invocation might ask to skip one; treat "skip the changelog" as covering the version bump too, since they are one convention.
 
 A patch that withdraws a practice (a step, command or rule removed) reaches every file that prescribed it, so grep for the practice's action beyond the files you edited before writing the CHANGELOG entry. 📖 `references/retracting-a-rule.md`: the measured case and the entry wording.
 
 ## Step 6 — Before calling it done
 
-**A patch that adds or changes a script or a workflow step goes to a code reviewer and a product reviewer before the push**, from whichever repo the session runs in, since pushing this plugin is the release and no later `/done` sees it (28/12/2026: of the releases 1.617.2 to 1.621.0 one had a recorded review, and three of the rest were broken). A wording-only patch says so instead.
+**A patch that adds or changes a script or a workflow step goes to a code reviewer and a product reviewer before the push** (a project skill: before the commit), from whichever repo the session runs in, since pushing this plugin is the release and no later `/done` sees it (28/12/2026: of the releases 1.617.2 to 1.621.0 one had a recorded review, and three of the rest were broken). A wording-only patch says so instead.
 
 Re-read what changed until it holds up: the new text addresses what was missed, a count of how many times the file and its references now assert the idea shows no redundancy, the pattern is likely enough to recur to deserve a permanent rule, an addition to a dense file has been weighed against what it could replace, and the fix embodies the instinct it teaches.
 
@@ -145,7 +145,7 @@ Re-read what changed until it holds up: the new text addresses what was missed, 
 
 1. **Scan inventory** (Step 1): a table of every skill invocation and every pushback, correction or confusion from the first turn, each with its disposition (patched, routed to a project doc, or skipped and why).
 2. **Roles** (Step 2): for each mechanism you patched, one row naming the skill file and line that writes it, reads it, maintains it and verifies it, or "n/a" with a reason. The skill where the defect showed up counts as one of the four; it is the one most often left out because it is already open. If the user later names a skill this table missed, the table was not really filled in.
-3. **Patches**: which files changed and how, and whether `CHANGELOG.md` or a `tasks/plugin-maintenance/<topic>/current.md` moved.
+3. **Patches**: which files changed and how, and for a syafiqkit skill whether `CHANGELOG.md` or a `tasks/plugin-maintenance/<topic>/current.md` moved.
 
 A signal you skipped on a judgement call rather than a clear non-issue is theirs to overrule, so ask it as a question after the report, last (`../_shared/references/decision-first-output.md`).
 
