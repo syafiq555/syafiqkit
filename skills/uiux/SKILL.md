@@ -67,7 +67,7 @@ A design principle the user supplied (a screenshot, a reel) is a source to read,
 
 ## Mobile-first is the default, not a viewport check
 
-Design at 375px first and let columns arrive with width. Read 📖 `references/mobile-first.md` (checklist, WCAG target sizes) before choosing a header or nav.
+Design at 375px first and let columns arrive with width. Read 📖 `references/mobile-first.md` and 📖 `references/floating-glass.md` before a header, menu or floating button.
 
 ## A design pass ends in a better screen, shown
 
@@ -77,7 +77,7 @@ A redesign, a revamp, a "not nice" or "looks AI-made" goes to the look deal firs
 
 **After the probe (step 1; with nothing to probe, before the first deal or edit), show the user three sets of five lines (product, character, world, moments, signature), each a different direction, beside today's screen, for them to pick, mix or correct before you deal or edit anything**. Character and world then steer the deal; a dealt look that contradicts them is redealt. A polish, critique or one-element fix goes ahead without them, and a run nobody can answer (headless, `/goal`, scheduled) states them in its report and proceeds. Steps 3 to 6 then run on the chosen direction, not on today's look. Offer each direction with its rubric score and top finding, rendered beside its busy state and on a real role's data (📖 `references/direction-approval.md` § Scoring and rendering each direction), after an `impeccable detect` run, since without one it is unchecked (commands: `references/direction-approval.md`).
 
-**The redesign recipe (Step 0) runs on every pass, customer and admin screens alike**: each fix gets a "so you can ___" line in the report; the subject, its one action and the deciding figure lead. Admin drops photo heroes and glass.
+**The redesign recipe (Step 0) runs on every pass, customer and admin screens alike**: each fix gets a "so you can ___" line in the report; the subject, its one action and the deciding figure lead. Admin drops photo heroes.
 
 **Screens built, redesigned or polished ship motion graphics, phone and desktop, asked for or not.** Before step 3, 📖 `references/motion-routing.md` § Motion every screen ships names the moments; step 6 shows them or says "motion unverified". A one-element fix or critique keeps to its scope and reports a missing one.
 

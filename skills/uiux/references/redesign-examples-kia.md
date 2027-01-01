@@ -116,4 +116,4 @@ Use it to understand a style a person names, or to find words for one they point
 | Neumorphism | same-grey cards raised by two shadows | almost nothing · buttons do not look pressable |
 | Aurora, holographic | pastel or rainbow gradient wash | a launch page · the stock AI look |
 
-On an app screen, `../app-kit/references/app-screens.md` still refuses glass, glow, gradients and neumorphic shadows. When a person asks for one of those by name, offer its type, colour and shape without the effect first, rendered beside the version they asked for.
+On an app screen, `../app-kit/references/app-screens.md` still refuses glow, gradients, neumorphic shadows and glass on content; a floating menu or bar may be glass (`floating-glass.md`). When a person asks for one of those by name, offer its type, colour and shape without the effect first, rendered beside the version they asked for.

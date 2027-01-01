@@ -843,7 +843,7 @@ Still banned, as on pages, and checked:
 | Banned | Instead |
 | --- | --- |
 | Gradients on grounds, buttons, cards, text and KPI tiles (the study's two gradient buttons are flagged) | Flat fills |
-| Glows, glass, backdrop blur | Opaque surfaces one tone step from the ground |
+| Glows anywhere; glass or backdrop blur on content (cards, tables, forms, figures, grounds) | Opaque surfaces one tone step from the ground. Glass belongs to the floating layer: menu, phone bar, pop-up menu, action bar (`../../references/floating-glass.md`) |
 | An icon in a coloured circle or tinted square on every KPI or card (0 of 23) | A label and a number |
 | Rainbow charts: more than four hues, a hue per bar, one subject in two hues | One hue per chart, neutrals for the rest |
 | Sparklines on KPIs (0 of 23) | The trend in its own chart, or nowhere |
@@ -890,6 +890,6 @@ Each row sets a habit of generated dashboards against what the 23 screens do ins
 | Placeholder people and companies, round vanity totals, growth on a week-old account | The product's own data, small numbers at their real size, totals summed from the rows. |
 | Pagination under a short list | Capped rows and "View all". |
 | An equal four-up grid whatever the data, with orphan cells and stretched cards | A column count chosen by the item count; spans that change by row and land on the same lines. |
-| Neon on dark, glowing borders, glass | True neutral darks, lightness steps, colour on the data. |
+| Neon on dark, glowing borders, glass cards | True neutral darks, lightness steps, colour on the data. |
 | A coloured icon per category in a list | One grey icon set; colour, if any, on the numbers. |
 | An illustration and "No data yet" in an empty chart | The zero line drawn, and one sentence in the frame. |

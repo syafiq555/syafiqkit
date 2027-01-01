@@ -131,7 +131,7 @@ The scenario lines follow by step, look choices last.
 
 The seven steps can leave a screen looking like every other one. On a redesign, a new screen or a "boring / AI-made" complaint, name **one** identity move for this product before building, and say it beside the "so you can" lines. All from Omar's posts unless said, so offer it rendered, as an option.
 
-**On an app screen, `../app-kit/references/app-screens.md` wins:** start from its "One element only this product has" (§ 2, "choose its face"), take no glows, glass, backdrop blur or illustrated banner from the blocks, and use moves 2, 3 and 5 only. Moves 4 and 6 are for public pages.
+**On an app screen, `../app-kit/references/app-screens.md` wins:** start from its "One element only this product has" (§ 2, "choose its face"), take no glows, glass cards or illustrated banner from the blocks (glass stays on the floating menu and bars: `floating-glass.md`), and use moves 2, 3 and 5 only. Moves 4 and 6 are for public pages.
 
 1. **Start from the mission, not a moodboard.** One sentence of what the product is for, then three or four words to design against ("Turn little walks into adventures for young families": cute, tactile, kid-sized, handmade).
 2. **Swap the default symbol for the trade's own object.** The sparkle or gradient orb becomes something from the work itself: for an architects' agent, a nested drawing cube.

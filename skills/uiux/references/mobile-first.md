@@ -10,6 +10,7 @@ Read this before declaring a surface done. A layout that only works with a point
 
 ## Navigation
 
+- The bar floats as frosted glass by default, clear of the edges (`floating-glass.md`: recipe, traps, contrast check).
 - Three to five primary destinations go in a bottom tab bar, where the product stays visible (a hamburger hides it). More than five means the information architecture needs a decision.
 - Icons carry a visible text label (tooltips do not exist on a phone; `designing-for-scanners.md` § Icons).
 - Hover-only affordances do not exist on a phone either. Anything revealed on hover needs a visible state or a tap path.
