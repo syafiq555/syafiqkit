@@ -10,6 +10,8 @@ description: >
 
 Fewest tokens that keep the same or better meaning (📖 `../_shared/references/writing-style.md`). Removes excess; adding content belongs to `update-claude-docs` and `task-summary`.
 
+A pointer left where text was moved names a file that will exist where the condensed one ships. A working copy or scratch file is gone after the run, so where the final home is not yet known, the fact stays in the text.
+
 ## Read the procedure for the file
 
 The two file kinds keep different things and have different size rules, so **read the matching procedure whole before touching the file**; this page alone holds neither. After a compaction, read it again.

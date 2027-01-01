@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.635.9
+
+- `/condense` no longer leaves a pointer to a scratch file where it moved text.
+- `/unhobble-instructions` takes the reason for a tracked file only from tracked sources, so private notes are not published.
+- `/refresh-instructions` now says how to split a joined set back into files and keep every section reachable from the index.
+- Action: `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.635.8
 
 - `/refresh-instructions` now gives its pass agents minimal instructions and leaves the rest to each pass skill, so a refresh no longer holds back condensing with its own keep list. A result that stays wrong is fixed in the skill.
