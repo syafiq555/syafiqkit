@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.635.0
+
+- `/uiux` now starts menus, phone bars, pop-up menus and floating action bars from a floating frosted-glass look, like Apple's. Tables, cards, forms and figures stay solid. It used to refuse glass on every app screen.
+- A new guide, `uiux/references/floating-glass.md`, holds the colours and CSS, what to do with an empty strip across the top, the traps we hit, and how to check that text stays readable with a dark button behind it.
+- An app that already has a look its owner picked keeps it.
+- Action: `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
 ## 1.634.1
 
 - `/video` now starts a team, family or launch film with recorded music instead of the music it generates, which one user turned down as "not nice". `references/real-track.md` § Free recordings covers two free sources: finished songs from Mixkit, and GarageBand's loops on a Mac with GarageBand installed.
