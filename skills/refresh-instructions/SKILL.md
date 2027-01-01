@@ -74,19 +74,16 @@ Join the targets that serve one job into one working file with `python3 ${CLAUDE
 
 `haiku`'s body never re-attaches and a prompt written from recall drops clauses, so load `Skill(haiku)` before each pass's prompt (Pass 1, 2 and 3). A repeat load can answer "already loaded" and attach nothing; then open `../haiku/SKILL.md` at `## Writing the prompt`. One skill per prompt, since several overwrite each other.
 
-Before any pass prompt, read 📖 `references/process-details.md` whole, since each is built from it.
+Before any pass prompt, read 📖 `references/process-details.md` whole.
 
 #### Every prompt
 
-Each prompt needs:
+**A prompt is minimal so the pass skill does the rest**: its instructions are tested, and a keep list or rule added here overrides them (Syafiq, 01/01/2027: "it should be given w minimal instructions and let the skill do the rest"). A result still wrong after its re-run is the skill's defect, so fix the skill through `update-plugin`, not the prompt. Beside the skill to load and the path, a prompt holds only what the agent cannot derive:
 
 - A pass agent's `commit`, `push`, `stash`, `reset`, `checkout -- .` or `clean` can publish or discard work, so the prompt's own text bans them (shared-file lists get skipped)
-- Target file type and shape (task doc index: Full Template, keeping subject headings)
-- Protected facts, minus what the agreed page drops, and that page
-- A structural boundary for this pass: `condense` measures row counts (deliberate deletions); `unhobble-instructions` names what became a principle or moved.
-- Moving text into an existing file by blind append duplicates it, so the agent reads the destination first and, where the rule is there, points at it and drops the source copy.
-- Your verified current-state facts, for every pass (1 included) and parallel agent, since a restructure rewrites status lines too. Re-check results land on a dated record as one status section dated today; per-row cells bloat it. An over-budget file that comes out larger is a failed pass.
-- From Pass 2 on, a sentence saying the uncommitted diff is the earlier pass's output, so an agent does not mistake it for a peer's and stop.
+- The owner's ask or agreed page, where text may move, and the file type where the path hides it
+- Your verified current-state facts, for every pass and parallel agent, since a restructure rewrites status lines too
+- From Pass 2 on, that the uncommitted diff is the earlier pass's output, so an agent does not mistake it for a peer's and stop
 - On a credential target a quoted secret stays in the transcript for good, so every pass and reviewer prompt asks for each secret byte-identical, quoted nowhere, the file opened with Read alone, since a grep prints it.
 
 ### 4. Dispatch Pass 1, then verify
@@ -133,7 +130,7 @@ Copy the files to a new folder, which Pass 3 is checked against (6a, 8).
 
 ### 8. Dispatch Pass 3, then verify
 
-A prompt that only cites the brief has not carried it, so paste `references/process-details.md#deep-pass-3-brief` into Pass 3's prompt in full.
+`unhobble-instructions` reads the deep form itself (`references/process-details.md#deep-pass-3-brief`), so the prompt adds nothing for it.
 
 - Verify with `check_after.py --loosened`, and read each `CHECK` row: it passes when every step's content survives and no citation names a removed number or heading.
 - Rules that send or can't be undone: read their word diff before installing (📖 `references/verifying.md#word-diff`).

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.635.8
+
+- `/refresh-instructions` now gives its pass agents minimal instructions and leaves the rest to each pass skill, so a refresh no longer holds back condensing with its own keep list. A result that stays wrong is fixed in the skill.
+- A set too big for one agent is still joined into one file first, then divided by the new document's sections, not back into its old files.
+- `/unhobble-instructions` now keeps orders reading as orders and ordered steps numbered.
+- Action: `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
 ## 1.635.7
 
 - `/refresh-instructions` now splits a very large joined set back by file for its passes, so a pass is no longer spent on one agent that cannot rewrite it all.
