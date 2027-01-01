@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.635.7
+
+- `/refresh-instructions` now splits a very large joined set back by file for its passes, so a pass is no longer spent on one agent that cannot rewrite it all.
+- Action: `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
 ## 1.635.6
 
 - `/md-to-pdf` now says why space above the first block disappears in a PDF and how to set it.
