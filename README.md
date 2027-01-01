@@ -101,7 +101,7 @@ Four skills can rewrite a CLAUDE.md, so pick by what you want: `/condense` to ma
 | `/pull-db` | Transfer MySQL/MariaDB DB from remote server to local dev, refresh a staging server from production, or copy a few safe tables into a throwaway test database to check a change on real rows |
 | `/reclaim-disk` | Free disk space on a developer's Mac: measure first, show a plan, clear the caches and build output you confirm, run an app's own temp cleanup, ask item by item before anything personal |
 | `/patch-advisory` | Answer a security advisory across your servers: probe every host and container read-only, judge which are really exposed (version, the precondition, reachability), patch or mitigate the ones you own with a rollback copy, verify the running process, record it and reply where it was asked (typed only) |
-| `/sizing` | Size work in hours before it starts, or turn commits into invoice lines |
+| `/sizing` | Size work in hours before it starts, size what is left partway when an estimate looks off, or turn commits into invoice lines |
 | `/design-handoff` | Write a brief for someone ELSE to design a screen (external designer, Claude Design, contractor) — purpose, audience, business and legal rules, measured failures; layout, components and step count stay theirs. Designing it yourself is `/uiux` |
 | `/gchat-format` | Convert Markdown to Google Chat syntax — for a document posted to a thread (release note, status update, announcement) |
 | `/casual-message` | Write a casual 1:1 message in your own voice — a WhatsApp reply, a colleague DM, "tell X that…"; short, in a copyable fence, matches how you actually talk (including casual Malay/Manglish) |

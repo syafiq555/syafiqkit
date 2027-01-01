@@ -1,14 +1,14 @@
 ---
 name: sizing
 description: >
-  Size work in hours: before it starts, from the code and how fast similar features were built; after,
-  as invoice lines from commits. Use whenever someone asks how long work takes or what to bill.
-  Phrases: "how many hours", "size this", "invoice".
+  Size work in hours: before it starts, or again partway when an estimate looks wrong, from how fast
+  similar work went; after, as invoice lines from commits. Use whenever someone asks how long work takes,
+  doubts an estimate, or what to bill. Phrases: "how many hours", "size this", "your sizing is off", "invoice".
 ---
 
 # Sizing
 
-Hours for work not started yet (§ Size Work Ahead) or for work already done (§ Bill Work Done). Both start from commit times, because a figure drawn from a feature list alone comes out several times too high for agent-assisted work.
+Hours for work not started yet (§ Size Work Ahead), for what is left of work under way (§ Sizing again partway), or for work already done (§ Bill Work Done). All start from time somebody measured (this repo's commits, a session, a past job of the same kind), because a figure drawn from a feature list alone comes out several times too high for agent-assisted work.
 
 ## Size Work Ahead {#size-ahead}
 
@@ -38,7 +38,7 @@ What makes a figure hold up:
 
 With none of these, a range labelled as a guess is the honest answer, and the smallest item, built first, turns it into a measurement for the rest. One person's pace says nothing about another's, so someone else's work rests on their own commits (`--author`) or what they say it took.
 
-**An item's hours are its expected lines times the pace the script prints**, minutes per 400 added lines over the last 30 days (or the longer period it names, when those hold too little code) with every kind of work included. The expected lines are counted the way the script counts them: code and tests, without SQL, JSON or docs, whose time is already in the pace. An item that is mostly SQL, data or documents has too few lines for this, so time a past one of its kind (the sessions row above) and say which. Tried on 29 past weeks in three repos, the figure was usually 0.64 to 1.53 times what the next week took. One item varies more than a week does, so a range of half to double is a fair judgement for it. The time of single features reads safer and is far too high: features committed in one go show no time and drop out of that list, so only the slow ones are left. Sizing from its upper quarter came out about 3 times too high (30/12/2026: 📖 `references/incidents.md#incident-2026-12-30`).
+**An item's hours are its expected lines times the pace the script prints**, minutes per 400 added lines over the last 30 days (or the longer period it names, when those hold too little code) with every kind of work included. The expected lines are counted the way the script counts them: code and tests, without SQL, JSON or docs, whose time is already in the pace. An item that is mostly SQL, or one document to write, has too few lines for this, so time a past one of its kind (the sessions row above) and say which; one step repeated over a pile of text, files or records goes by § Bulk work of one kind. Tried on 29 past weeks in three repos, the figure was usually 0.64 to 1.53 times what the next week took. One item varies more than a week does, so a range of half to double is a fair judgement for it. The time of single features reads safer and is far too high: features committed in one go show no time and drop out of that list, so only the slow ones are left. Sizing from its upper quarter came out about 3 times too high (30/12/2026: 📖 `references/incidents.md#incident-2026-12-30`).
 
 Beside the pace, the script prints clues to compare with:
 
@@ -46,9 +46,36 @@ Beside the pace, the script prints clues to compare with:
 - **Quality**, the share of added lines that went into fixes. The pace already carries that time; a high share is worth telling the reader, since it means more rounds.
 - **Efficiency**, working hours in Claude sessions per feature of the same size, as far back as session files are kept (often a few weeks). Sessions running side by side count once and work done from another project's folder is missed, so it comes out low, which suits it to comparing one period or project with another and rules it out for sizing an item.
 
+### Bulk work of one kind {#bulk}
+
+Work that repeats one step over a pile (translating, rewording, renaming across files, data entry, moving records) is sized from the pile, because the pace above describes new features and a pile goes at its own speed, often many times faster with agents side by side (01/01/2027: 📖 `references/incidents.md#incident-2027-01-01`). The aim is a figure someone else can rebuild: a count, a speed and who does what. Three things give it:
+
+- **The whole pile, counted in what the step uses up:** words, strings, rows or files, per part, the same way for every part and for the slice. Text inside code is counted without its keys and code, which a plain `wc -w` takes in and which can add a third, so the reply says what was counted. Every part is counted, since the one nobody opened can be the largest: in one job, the help guides held more words than all the screens together.
+- **How long a real slice took, its checking included.** A finished part of the same job answers it best; before one exists, a past job of the same kind does, and `~/.claude/sizing/estimates.md` is where those are written, so a `grep -i` there for the kind of work (translat, rename, import) comes before any guess. For translation with no row of your own, one measured job ran at about 35,000 English words an hour (the words people read, keys left out), fifteen small agents translating side by side and one agent reading every line. A borrowed speed is named as borrowed, and while any part rests on one, the reply ends by offering to time a small slice of it, since that turns the rest into arithmetic.
+- **Who does the checking.** An agent reads tens of thousands of words an hour and a person one or two thousand, so assuming a person reads it all multiplies the answer by twenty or more. The work is sized as it will really be done; a reader from outside, such as a native speaker, is a waiting row in the same table, like client testing above, with their hours and whose they are. The build and the wait each get a subtotal, so the reader sees both and neither is mistaken for the other.
+
+Hours here are one person's clock, as the pace is, so that person's agents working at the same moment count once. The reply says so beside the total (`about 15 agents side by side, counted once`), since with fewer the figure grows. Different people's hours add up, with the calendar time said beside them. A part unlike the slice (plain guides, when the slice was text inside code) takes a past speed of its own kind if the log has one and the slice's if not, as one figure with a range, since two totals leave the reader nothing to repeat. It is named as the least certain.
+
+The pile is rarely the whole job. A switch to turn it on, or text to move out of code, is ordinary work at the pace above, tests and fixes already in it. Checking screens or retaking pictures is a pile too: count them and time one. The pile's own test run gets a row, from how long the last such run took.
+
+Under the table, one line lets the reader rebuild the figure, and holds for a job sized partway too:
+
+`About 6 h (4 to 9) on one person's clock, about 15 agents side by side, counted once. Largest part: help guides, 28,000 words. Speed borrowed from the last translation; I can time a 2,000-word slice to replace it.`
+
+### Sizing again partway {#partway}
+
+"Your sizing looks off" is answered with a measurement, since by then part of the job has a real time. A figure worked out from the old estimate carries the old mistake into the new one, so the old figure is only there to compare with. With nothing started, the whole job is sized again as if for the first time. The answer holds:
+
+- **The new total first, spent plus left, against the old total**, with which way the old one missed and why. Hours left set against the old total compare two different things.
+- **Spent**, from the clock (commits or session times). Commits show nothing before the first one, so a slice under an hour timed that way is said to be rough.
+- **Left**, part by part, by what each part is: more of the same pile at the speed of the part done, a feature at the pace above, and anything unlike both as § Bulk work of one kind says for an unlike part, or as a labelled guess when it is no pile at all. The old estimate's row, trimmed, is not a measurement.
+- **A sentence to pass on, when the old figure already went to a client or a boss:** the old figure, the new one, why it moved and what is still unmeasured. Whether the price moves is theirs to decide.
+
+In the log, the new row covers what is left and gives the count and the speed it used ("28,400 words in 0.8 h"), which is what the next job of that kind looks for. The row it replaces gets an actual that starts with a word (`replaced; 10.7 h in all`), so the script leaves it out and the same hours are not counted twice.
+
 ### Estimates against actuals {#estimates-log}
 
-An estimate nobody compares with the result teaches nothing. `~/.claude/sizing/estimates.md` holds one row per item sized for real work: date, project, item, estimated hours, source used, and the actual, blank until the item ships and its commits or sessions show it. The script adds them up as `past estimates`, so the first step of a new sizing is filling the actuals of what has shipped since (a plain number first in the cell, then any note). Once five or more by this method are in and they land on one side, multiply the new figure by what they took over what they said, and say so, which tells the reader why it moved. The script lists estimates by the older, slower method apart, since their ratio would correct a mistake this method no longer makes. The rows name clients and their work, so the file belongs on this machine and nowhere shared. `profile.json` beside it holds figures only.
+An estimate nobody compares with the result teaches nothing. `~/.claude/sizing/estimates.md` holds one row per item sized for real work: date, project, item, estimated hours, source used, and the actual, blank until the item ships and its commits or sessions show it. The script adds them up as `past estimates`, so the first step of a new sizing is filling the actuals of what has shipped since (a plain number first in the cell, then any note). The actual of a bulk job starts with a word too (`bulk; 7.1 h`), since its miss says nothing about the pace of features. Once five or more by this method are in and they land on one side, multiply the new figure by what they took over what they said, and say so, which tells the reader why it moved. The script lists estimates by the older, slower method apart, since their ratio would correct a mistake this method no longer makes. The rows name clients and their work, so the file belongs on this machine and nowhere shared. `profile.json` beside it holds figures only.
 
 ## Bill Work Done {#bill-done}
 
@@ -93,20 +120,7 @@ Two ways the clock misleads:
 
 #### When the Clock Gives Nothing
 
-With no usable clock and no transcript, the person's measured pace (§ Pace) comes first, because it describes how that person really builds. The table is the last resort, for someone with no history, since it was written for hand-written work:
-
-| Type | Base Hours | Notes |
-|------|------------|-------|
-| `feat` | 1.5 - 4.0 | +1h new service/model, +0.5h UI |
-| `fix` | 0.25 - 1.5 | Quick ~15min, complex ~1.5h |
-| `refactor` | 1.0 - 2.5 | Scope-dependent |
-| `perf` | 1.0 - 2.0 | Requires profiling |
-| `chore` | 0.25 - 0.5 | Config, deps |
-| `docs`/`style` | 0.25 | Left out unless the client wants it |
-
-**Complexity modifiers**: +0.5h (migrations, complex UI, multiple services), +1h (external API)
-
-The table estimates by scope (files touched, features delivered), not by elapsed time. That holds for hand-written work, where the two correlate. Agent-assisted work breaks the correlation, and labelling the entry "agent-assisted, ~50% reduction" does not rescue a scope figure: halving a number that was never hours gives a smaller falsehood. One day drafted at 19.75h from scope alone settled at 9.00h against the clock (📖 `references/incidents.md#incident-2026-08-27`).
+With no usable clock and no transcript, the person's measured pace (§ Pace) comes first, because it describes how that person really builds. With no history either, 📖 `references/no-clock-hours.md` has a table by type of change; it was written for hand-written work, and the one agent-assisted day checked against the clock took about half of what it said.
 
 #### Checking Against Prior Entries
 

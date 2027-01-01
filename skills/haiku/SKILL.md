@@ -93,7 +93,7 @@ When the notification arrives, re-read this skill's Verification section from th
 
 **For research and judgement dispatches (no file to diff), checks 1–4 below all no-op.** Research: open two or three cited sources yourself and find each figure *on* the page. Where most cells come back "not stated", the brief aimed at the wrong pages: re-brief once at a different source kind before relaying (📖 `references/verifying-research.md` § A report where most cells say "not stated"). Judgement (a verdict, not a file mutation): before accepting one that changes what you do next (merge, delete, escalate), open the smallest artifact it rests on and check the quoted evidence is where it is claimed to be (📖 `references/verifying.md` § Judgement dispatches).
 
-A pass that rewords cells carrying reasoning, or delivers a judgement, needs its changed rows and basis read, not only its conclusion (📖 `references/verifying.md` § Judgement passes and reworded cells).
+A pass that rewords cells carrying reasoning, or delivers a judgement, needs its changed rows and basis read, not only its conclusion (📖 `references/verifying.md` § Judgement passes and reworded cells; translated text: § Translated text).
 
 A coverage verdict ("this sentence answers that requirement") comes back lenient, and at volume a spot read cannot catch it, so run a second strict pass over every row marked covered (📖 `references/verifying.md` § Coverage verdicts).
 

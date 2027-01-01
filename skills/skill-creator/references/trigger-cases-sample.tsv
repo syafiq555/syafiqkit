@@ -52,7 +52,7 @@ s33	reclaim-disk	my mac says the disk is almost full
 s36	headless-watch	every 10 minutes check if the site is down and only tell me on telegram if it is
 s37	judgement	i found another bug while fixing this one, should i fold it in
 s38	notes-summary	log what my boss said about my promotion in our 1:1
-s40	videomake a 30 second promo video from our app screens with music
+s40	video	make a 30 second promo video from our app screens with music
 u1	uiux	/syafiqkit:read-summary lets improve the design for the homepage gb mart
 u2	uiux	/syafiqkit:read-summary this page really not nice the design, need to improve
 u3	uiux	the variant pill can improve the design seems like something was off
@@ -61,7 +61,7 @@ lf-studio	learn	extract what this motion studio teaches https://www.instagram.co
 lf-reels	learn	keep the techniques in this editor's reels for our next launch video https://www.instagram.com/set_angle
 lf-biz	learn	save what they teach https://www.instagram.com/coffeechat999
 ld-ui	learn	I like her screen redesigns, use them on our app https://www.instagram.com/abiconnick
-mc-clip	videomake a launch clip for our new booking feature
+mc-clip	video	make a launch clip for our new booking feature
 st1	setup-tools	set up the web page reader for me
 st2	setup-tools	set up the Google Sheets tool
 st3	setup-tools	the gchat server wont connect
@@ -102,3 +102,10 @@ d10	taste	make our shop page premium
 d11	uiux	the marketplace storefront rails and product grid look messy
 d12	taste	make our shop's about page look premium
 d13	uiux	our shop home page with rows of products looks messy, redesign it
+z1	sizing	seems like ur sizing a bit off right ?
+z2	sizing	i bet that estimate also off
+z3	sizing	how many hours to translate the whole app into another language
+z4	sizing	we are halfway, how much longer for the rest
+z5	sizing	make the invoice lines for yesterday
+z6	uiux	the spacing and font size on this page look a bit off
+z7	unblock	what else is left to do on this project

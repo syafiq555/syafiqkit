@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.634.0
+
+- `/sizing` now sizes repeated work, such as translating or renaming, from a count of the whole pile and how long a real piece of it took. It used to go by lines of code, and put a translation job at 22.5 hours; partway through, measured, it is heading for about 11.
+- Say your sizing is off partway through a job and `/sizing` answers with the new total against the old one, the hours spent, the hours left part by part, and a sentence to pass on if the old figure already went out. "seems like ur sizing a bit off right ?" did not reach the skill before (0 of 3 test runs, now 3 of 3).
+- With nothing timed yet, it borrows the speed of a similar job from `~/.claude/sizing/estimates.md` and says so. A person's own check, such as a native speaker reading the text, gets its own waiting row and subtotal.
+- `/haiku` has you read translated text line by line beside the original, since automatic checks pass lines that say the wrong thing.
+- An estimate you already have for a translation or another repeated job is worth asking for again. Features and invoices are sized as before. In the log, a replaced estimate and a bulk job get an actual that starts with a word, such as `bulk; 7.1 h`, so they do not shift your feature estimates.
+- Action: `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
 ## 1.633.1
 
 - `/update-plugin` on a project's own skill no longer reaches later steps that asked for a plugin version bump and changelog, and it checks that skill's git history for earlier failures.

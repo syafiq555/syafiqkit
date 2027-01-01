@@ -76,6 +76,10 @@ A fact leaving this file is only a loss if this file was its home. A rewrite ski
 
 One four-agent run over a task-doc set inverted two statements, wrote a recommendation the doc's own decisions had retired, replaced a status line with an invented one, and reported a 1% no-op. What worked was moving the largest section out verbatim. A pass whose entire deliverable is a judgement about whether each rule earns its shape fails in a way the report hides: the verdict arrives with confident reasoning built on a figure nobody took. Dispatch it anyway, since it often lands, but read its basis rather than its conclusion. Every changed row of a reworded cell that carries reasoning gets read against the snapshot.
 
+## Translated text
+
+A translation passes every automatic check (keys, placeholders, types, tests) while saying the wrong thing, so each line is read beside its source for who acts, on what, by when, how much and on what condition. Fifteen Haiku translators on one shop (01/01/2027) passed theirs with a whole order held where the source held one item, "expected by" for a latest date, a return count for a refund count, and three different words for one thing. A word list shared by every translator, extended as the reading finds new terms, keeps the next batch from repeating them.
+
 ## A brief is a range in both directions
 
 Overshoot is the same miss and arrives labelled as a win. An agent briefed to cut to a *range* reads the number as a floor to beat. Rank the returned files by how far each landed from its brief and spend the meaning-read budget on the outlier first, in whichever direction it missed. Overshoot shows when an agent's report states its result as exceeding the target rather than as landing in it.
