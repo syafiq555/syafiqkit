@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.635.1
+
+- `/video` now says how to render without taking over your computer: `WORKERS=1 node render.mjs video ...` draws with one page instead of up to four, which suits a busy machine. Renders work as before unless you set it.
+- It also covers a film drawn by its own capture script: start with one or two browsers at low priority, and save finished pieces.
+- Action: `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
 ## 1.635.0
 
 - `/uiux` now starts menus, phone bars, pop-up menus and floating action bars from a floating frosted-glass look, like Apple's. Tables, cards, forms and figures stay solid. It used to refuse glass on every app screen.
