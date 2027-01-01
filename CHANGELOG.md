@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.635.6
+
+- `/md-to-pdf` now says why space above the first block disappears in a PDF and how to set it.
+- Action: `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
 ## 1.635.5
 
 - `/uiux` and `/ui-motion` now cover moving between menu pages the way a phone app changes tabs, and check it with a dozen fast taps on a slowed processor, since single taps hide the lag.
