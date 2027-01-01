@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.635.3
+
+- `/uiux`'s floating menu guide covers two more traps, both met on a real phone bar: glass that shows in Chrome but is solid on an iPhone, and a highlight that waits for the next page on a slow connection, so a tap looks ignored.
+- Action: `claude plugin update syafiqkit@syafiqkit`, then start a new session.
+
 ## 1.635.2
 
 - `/uiux`'s floating menu guide now covers a phone bar with icons and no words: how to test that people can name each icon from a picture, where the page name goes instead, and how to centre everything exactly.

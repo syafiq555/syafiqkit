@@ -69,6 +69,8 @@ Dark: the dark surface at about 80%, a light edge at 10 to 14%, no white inner l
 | The current page's tint disappears | A pale brand tint matches the glass. Use the brand at about 13% (light) or 20% (dark), with a deeper label colour |
 | Text behind stays sharp in a screenshot | Playwright's bundled headless browser can skip the blur: capture with `channel: 'chrome'` before changing any CSS |
 | The last row or the focused field hides under a bar | `padding-bottom` on the page and `scroll-padding` on the scroller, each the bar's height plus its gap (WCAG 2.4.11) |
+| The bar is solid on an iPhone while Chrome shows glass | The blur sits inside `@media not all and (prefers-reduced-transparency: reduce)`, a feature Safari does not know, so the block never applies. Turn the blur on without a condition and off in its own rule, as the recipe does. Chrome passes either way: read the computed style in Playwright's WebKit or an iPhone simulator |
+| A tap looks ignored on a slow connection | The highlight follows the address, which changes only once the next page has loaded (Next.js). Move it on the tap: `useLinkStatus()` inside the `Link` says the page is on its way and clears itself. Where the icon turns white on a solid highlight, delay that by about 100ms, or it is white on white until the highlight arrives |
 | A floating bar prints on every sheet | Hide it under `@media print` |
 | "Sticky" scrolls away | An ancestor with `overflow-x: hidden` is the scroller. Use `position: fixed` with a spacer |
 
