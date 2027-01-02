@@ -16,6 +16,8 @@ Make one per account with `LOGIN_PASSWORD=… node ../scripts/save-login.mjs --u
 
 `impeccable detect` takes no saved login, and a source-file scan runs regex rules only. Behind a login, `node ../scripts/detect-signed-in.mjs <url> --storage-state <file>` opens the page with that file at 1280 and 390 px and runs the detector on it (exit 1 findings, 2 not scanned; `--steps` for a state behind a click).
 
+**A login that works can still measure the wrong screen**: a record of another account shows a load error, and a what's-new pop-up covers the page, while the URL stays right. So use the login that owns the record, in a copy with pop-ups dismissed, and make every run wait for an element only the loaded screen has: `--wait-for` on `check-render`, a `{"waitFor": "<css>"}` first step in `--steps` for the recorder and the detector. `inspect.mjs` has neither, so open its fold picture before reading its findings (02/01/2027: a detector and an inspector both reported a pop-up over "Couldn't load" as a ticket page's faults).
+
 ## Reading an app's language (before the first edit)
 
 - Read `frontend/CLAUDE.md` or a similar conventions doc. Docs name tokens and rules, but the answer is often a component already built for this job. If none exists, infer the language from sibling pages and shared components.

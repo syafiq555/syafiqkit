@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.635.13
+
+- Design checks on a signed-in page now wait for the real screen. Before, a pop-up or a "Couldn't load" page could be measured and its faults reported as the screen's.
+- Action: `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.635.12
 
 - Design checks now work on a page behind a login: `uiux` has `scripts/detect-signed-in.mjs`, which opens it with your saved login at desktop and phone width and runs the `impeccable` fault detector there. Before, each session had to write that by hand.
