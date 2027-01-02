@@ -20,6 +20,15 @@ LOGIN_PASSWORD=<pw> node save-login.mjs --url <login page> --email <login> --out
 
 Opens the login page, fills the email and password fields (defaults: an email/`name=email` input and the password input), submits, waits until the page leaves the login path, and writes the cookies and that origin's localStorage as a Playwright storage-state file for `check-render --storage-state`. Exit 1 when it stays on the login page (wrong credentials, a second step, a different submit button). Pass the password through `LOGIN_PASSWORD`, not `--password`, so it stays out of shell history. Save it right before each batch: a server can drop a session within minutes.
 
+## detect-signed-in.mjs
+
+```
+node detect-signed-in.mjs <url> --storage-state auth.json [--widths 1280,390] [--scheme light|dark]
+                          [--steps steps.json] [--allow-password-field] [--out DIR]
+```
+
+Runs `impeccable detect` on a page behind a login, which the detector cannot open itself. It loads the file `save-login.mjs` wrote, opens the page at each width and prints the findings; `--out` also saves each as `detect-<width>.json` (`width`, `url`, `findings`). `--steps` takes the file `record-clickthrough.mjs` reads, for a slow page (`waitFor`) or a state behind a click. Exit 0 no findings, 1 findings, 2 when it could not run or a width was not scanned: a bad or other-site login file, a sign-in page or a password field on the page, an error or a page still loading, a failed step, or the detector itself. A page with a password field of its own (change password) takes `--allow-password-field`.
+
 ## probe-design-system.mjs
 
 ```

@@ -75,7 +75,7 @@ CLI scan:
 - `[target]` takes markup files/directories, not CSS-only files.
 - For URLs, skip CLI scan and use browser visualization.
 - For very large trees (500+ scannable files), narrow scope or ask.
-- Exit code 0 = no findings; 2 = findings. Report an empty result with what was scanned (files, URLs, viewports) rather than as clean: the detector does not judge layout. On component source (`.tsx`, `.jsx`, `.vue`, `.svelte`) only the regex rules run, and contrast, tiny-text and other rules that need a parsed page do not. Text mode says so ("findings are an undercount, not a clean bill of health"); `--json` drops that line, so a `[]` there is a partial scan. Report it as regex-only, and for the rendered rules scan the dev-server URL (`--cdp` against a logged-in browser when the page sits behind a login). `detect` takes no cookies or storage state, and `--cdp` neither navigates nor resizes: start a Chromium on `127.0.0.1` with `--remote-debugging-port`, load the saved login (a Playwright storage-state file) and the URL at the viewport wanted, run `detect --cdp <port> --target <part of the URL> --json`, and close that browser afterwards. Size the window on the browser context, since `--viewport` is refused with `--cdp`; and take `--target` from the page's URL as loaded, since an app can rewrite the query (Inertia reorders its parameters) and a target copied from the address you typed then matches no page.
+- `detect` exits 0 with no findings and 2 with findings. Report an empty result with what was scanned (files, URLs, viewports) rather than as clean: the detector does not judge layout. On component source (`.tsx`, `.jsx`, `.vue`, `.svelte`) only the regex rules run, and contrast, tiny-text and other rules that need a parsed page do not. Text mode says so ("findings are an undercount, not a clean bill of health"); `--json` drops that line, so a `[]` there is a partial scan. Report it as regex-only, and for the rendered rules scan the dev-server URL (a page behind a login goes through `uiux`'s script, next). `detect` takes no cookies or storage state, so there run `node <skill-base-dir>/../uiux/scripts/detect-signed-in.mjs <url> --storage-state <saved login> --out <dir>`, adding `--scheme dark` for a dark-only app: it opens the page signed in at 1280 and 390 px, runs `detect` on each, and exits 0 with no findings, 1 with findings, 2 when a page was not scanned (a lapsed login counts).
 - If the detector entrypoint is missing or fails to load, report deterministic scan unavailable and continue with browser/manual review.
 
 Browser visualization is required for a viewable target when browser automation is available. Use a localhost dev/static URL for local files; avoid `file://` unless the available browser explicitly supports this workflow. Overlay flow:
@@ -97,7 +97,7 @@ The app has one window, so the assessments take turns in it instead of opening t
 
 Return: CLI findings JSON/counts, browser console findings if applicable, false positives, and skipped/failed browser steps with concrete reasons.
 
-Usable CLI findings from Assessment B get reused: a parent rerun of `impeccable detect` is for a B that failed, was truncated, or omitted count, rule names, or file locations.
+Usable CLI findings from Assessment B get reused: a parent rerun of the detector (the signed-in script again, behind a login) is for a B that failed, was truncated, or omitted count, rule names, or file locations.
 
 ### Generate Combined Critique Report
 

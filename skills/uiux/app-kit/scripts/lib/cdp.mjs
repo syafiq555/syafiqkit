@@ -133,6 +133,7 @@ export class Browser {
         const m = buf.match(/DevTools listening on (ws:\/\/[^\s]+)/);
         if (m) { clearTimeout(t); resolve(m[1]); }
       });
+      proc.on('error', (error) => { clearTimeout(t); reject(new Error('Chrome could not be started: ' + error.message)); });
       proc.on('exit', (code) => { clearTimeout(t); reject(new Error('Chrome exited early, code ' + code + '\n' + buf.slice(-600))); });
     });
     const b = new Browser();

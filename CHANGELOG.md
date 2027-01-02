@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.635.12
+
+- Design checks now work on a page behind a login: `uiux` has `scripts/detect-signed-in.mjs`, which opens it with your saved login at desktop and phone width and runs the `impeccable` fault detector there. Before, each session had to write that by hand.
+- How: save a login once with `save-login.mjs`, then `node detect-signed-in.mjs <url> --storage-state <file>`. `--steps` reaches a menu or dialog behind a click.
+- It stops when it meets a sign-in form or the login is for another site, so a lapsed login no longer passes as a clean result.
+- Action: `claude plugin update syafiqkit@syafiqkit`.
+
 ## 1.635.11
 
 - `uiux` now knows when a dark-mode capture shows a false defect: an app that stores its own colour mode still thinks it is light.

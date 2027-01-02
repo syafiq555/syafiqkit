@@ -29,6 +29,8 @@ Core principles:
 
 **`UPDATE_AVAILABLE` in the context output:** this copy is vendored into syafiqkit, so the update is a re-copy from upstream per `SOURCE.md` § Updating; `npx impeccable update` would write a second copy into the current project's `.agent/` folder and leave this one stale.
 
+**`detect` on a page behind a login** scans the login page and returns a clean `[]`, since it takes no cookies. Run `node <skill-base-dir>/../uiux/scripts/detect-signed-in.mjs <url> --storage-state <saved login file>` in its place: it opens the page signed in at 1280 and 390 px and prints the findings (`--scheme dark` for a dark-only app). With no saved login yet, `../uiux/scripts/save-login.mjs` makes one.
+
 **`detect` or `shot` on a URL says "No Chrome … installation found":** the launcher already tried Playwright's Chromium, so none is installed. Set `IMPECCABLE_BROWSER` to a Chromium-based browser's executable (or run `npx playwright install chromium`) and retry; otherwise report the detector as not run and why.
 
 **Launcher unavailable:** On the first refusal or failure, skip the retry and send a separate message **before the next tool call**: “Context loading did not run; I’ll read the existing project context directly.” Then read the existing PRODUCT.md and DESIGN.md as they stand, leaving missing context missing, follow applicable steps 2–3, including reading [reference/craft-floor.md](reference/craft-floor.md) immediately before any UI edit, and continue through permitted tools. This applies to planning and editing; launcher failure alone does not block either.

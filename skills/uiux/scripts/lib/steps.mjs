@@ -84,6 +84,7 @@ export async function runStep(page, step, { width, pauseMs }) {
     await sleep(pauseMs);
     return null;
   }
+  if (!step.click && !step.clickLabel) return 'unknown step';
   const point = await page.eval(FIND, {
     css: step.click || '',
     label: step.clickLabel || '',

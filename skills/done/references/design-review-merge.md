@@ -28,7 +28,7 @@ It runs on the changed screens with its own two isolated reviewers, working from
 
 ### Screens behind a login
 
-**A screen behind a login is measured signed in, or the measurement is of the login page.** `check-render.mjs` and `uiux`'s `app-kit/scripts/inspect.mjs` take `--storage-state <file>` (the project's e2e login, valid for the URL's host); `impeccable detect` takes `--cdp` against a signed-in browser. A `[]` or clean report from a URL that redirected to `/login` describes the login page, so the final URL is the first thing to look at (20/11/2026: both skills' rendered halves scanned a checkout's login redirect).
+**A screen behind a login is measured signed in, or the measurement is of the login page.** `check-render.mjs` and `uiux`'s `app-kit/scripts/inspect.mjs` take `--storage-state <file>` (the project's e2e login, valid for the URL's host); `impeccable detect` takes none, so `node <uiux folder>/scripts/detect-signed-in.mjs <url> --storage-state <file>` runs it with that file (exit 2 means a page was not scanned). A `[]` or clean report from a URL that redirected to `/login` describes the login page, so the final URL is the first thing to look at (20/11/2026: both skills' rendered halves scanned a checkout's login redirect).
 
 ### `taste`'s review path
 
